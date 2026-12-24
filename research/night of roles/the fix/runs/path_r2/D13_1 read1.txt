@@ -1,0 +1,1 @@
+{"changes": [{"kind": "longer", "target": "beside", "name": "moon", "moments": [20], "how": "keep the moon beside the paper until the end of the doubling sentence", "amount": "normal", "word": "does", "text": null, "old": null, "state": null}], "assumed": "The note means the moon should stay beside the paper through moment 20, where the doubling sentence ends."}

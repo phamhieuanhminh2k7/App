@@ -1,0 +1,1 @@
+{"changes": [{"kind": "undo", "target": "background", "name": null, "moments": [9, 10], "how": "", "amount": "normal", "word": null, "text": null, "old": null, "state": null}], "assumed": "Putting back the white room background on the boring and question moments, undoing the earlier darker night background."}

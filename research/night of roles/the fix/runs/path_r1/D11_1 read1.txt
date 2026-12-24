@@ -1,0 +1,1 @@
+{"changes": [ {"kind": "idea", "target": "thing", "name": null, "moments": [20], "how": "show something else here, less boring", "amount": "normal", "word": null, "text": null, "old": null, "state": null} ], "assumed": "The note means moment 20, where the words say 'That is what doubling does.'"}

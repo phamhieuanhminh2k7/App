@@ -1,0 +1,853 @@
+<!doctype html><meta charset='utf-8'><style>html,body{margin:0;background:#000}canvas{width:100%}</style><canvas width='1080' height='1920'></canvas>
+<script>window.onerror=(m,s,l)=>{window.__error=(window.__error||'')+m+' line '+l+'; '}</script>
+<script>// THE FLOOR's page: one table of things with a timeline. Pieces only SCHEDULE; this draws, moves and traces.
+// DESIGN (given by the piece file): PIECES[name](call, kit), PIECES.always[...], KINDS[name] = {draw(ctx,p,kit), box(p,ctx)->[x0,y0,x1,y1], project(p,pt)->[x,y]}
+"use strict";
+var PIECES = { always: [] }, KINDS = {};
+var FLOOR = (function () {
+  const T = new Map(); let order = 0; const FAULTS = []; let CUR = { n: 0, name: "always" };
+  const ease = {
+    linear: q => q, inout: q => q * q * (3 - 2 * q), out: q => 1 - Math.pow(1 - q, 3), in: q => q * q * q,
+    spring: q => 1 - Math.exp(-6 * q) * Math.cos(5 * q) * (1 - q), back: q => 1 + 2.7 * Math.pow(q - 1, 3) + 1.7 * Math.pow(q - 1, 2)
+  };
+  const hex = s => typeof s === "string" && /^#[0-9a-fA-F]{6}$/.test(s);
+  const mix = (a, b, q) => {
+    if (typeof a === "number" && typeof b === "number") return a + (b - a) * q;
+    if (hex(a) && hex(b)) { const c = i => Math.max(0, Math.min(255, Math.round(parseInt(a.substr(i, 2), 16) + (parseInt(b.substr(i, 2), 16) - parseInt(a.substr(i, 2), 16)) * q))).toString(16).padStart(2, "0"); return "#" + c(1) + c(3) + c(5); }
+    if (Array.isArray(a) && Array.isArray(b) && a.length === b.length) return a.map((x, i) => mix(x, b[i], q));
+    return q < 0.5 ? a : b;
+  };
+  function value(tr, t) {                      // tr = segments of one property, sorted by start
+    let v = tr[0].v;
+    for (let i = 1; i < tr.length; i++) {
+      const s = tr[i]; if (s.t > t) break;
+      const next = tr[i + 1], until = next && next.t <= t ? next.t : t;   // where this segment was left
+      const q = s.d <= 0 ? 1 : Math.min(1, (until - s.t) / s.d);
+      v = mix(v, s.v, q >= 1 ? 1 : ease[s.e](q));
+    }
+    return v;
+  }
+  const props = (th, t) => { const p = {}; for (const k in th.p) p[k] = value(th.p[k], t); return p; };
+  function set(th, k, v, t, d, e) {
+    if (t > th.born + 0.01) th.events.push({ t: +t.toFixed(2), by: CUR.n, key: k });
+    if (!th.p[k]) { th.p[k] = [{ t: -1, v: (k === "a" || k === "scale") ? 1 : v, d: 0, e: "linear" }]; if (t <= th.born) { th.p[k][0].v = v; return; } }
+    const L = th.p[k]; L.push({ t, v, d: d || 0, e: e || "inout" }); L.sort((x, y) => x.t - y.t);
+  }
+  const kit = {
+    add(id, kind, p, at, o) {
+      at = Math.max(0, at || 0); o = o || {};
+      if (!KINDS[kind] && !BUILT[kind]) { FAULTS.push("unknown kind " + kind + " for " + id); return id; }
+      const old = T.get(id);
+      if (old && old.gone > at) { kit.to(id, p, at, o.dur == null ? 0.5 : o.dur); return id; }
+      const th = { id: old ? id + "~" + (order) : id, kind, born: at, gone: 1e9, p: {}, n: order++, owner: CUR, events: [], xf: [], map: null };
+      if (old) { T.set(old.id + "~old" + order, old); th.id = id; }
+      for (const k in p) th.p[k] = [{ t: -1, v: p[k], d: 0, e: "linear" }];
+      if (!th.p.a) th.p.a = [{ t: -1, v: 1, d: 0, e: "linear" }];
+      if (!th.p.scale) th.p.scale = [{ t: -1, v: 1, d: 0, e: "linear" }];
+      if (!th.p.z) th.p.z = [{ t: -1, v: 0, d: 0, e: "linear" }];
+      T.set(id, th);
+      const how = o.how || "fade", d = o.dur == null ? 0.3 : o.dur, a = p.a == null ? 1 : p.a;
+      if (how === "fade") { th.p.a = [{ t: -1, v: 0, d: 0, e: "linear" }, { t: at, v: a, d, e: "out" }]; }
+      if (how === "pop") { th.p.scale = [{ t: -1, v: 0.3, d: 0, e: "linear" }, { t: at, v: p.scale == null ? 1 : p.scale, d: Math.max(d, .35), e: "back" }]; th.p.a = [{ t: -1, v: 0, d: 0, e: "linear" }, { t: at, v: a, d: .15, e: "out" }]; }
+      if (how === "drop") { const y = p.y == null ? 0 : p.y; th.p.y = [{ t: -1, v: y - 160, d: 0, e: "linear" }, { t: at, v: y, d: Math.max(d, .45), e: "spring" }]; th.p.a = [{ t: -1, v: 0, d: 0, e: "linear" }, { t: at, v: a, d: .12, e: "out" }]; }
+      if (how === "draw") { th.p.part = [{ t: -1, v: 0, d: 0, e: "linear" }, { t: at, v: p.part == null ? 1 : p.part, d: Math.max(d, .5), e: "inout" }]; }
+      return id;
+    },
+    to(id, p, at, dur, e) {
+      const th = T.get(id); if (!th) { FAULTS.push("to: no thing " + id); return; }
+      at = Math.max(at || 0, 0);
+      for (const k in p) set(th, k, p[k], at, dur == null ? 0.5 : dur, e || "inout");
+    },
+    remove(id, at, dur) { const th = T.get(id); if (!th) return; dur = dur == null ? 0.25 : dur; set(th, "a", 0, at, dur, "linear"); th.gone = Math.min(th.gone, at + dur); },
+    has(id, at) { const th = T.get(id); return !!th && (at == null || (th.born <= at && th.gone > at)); },
+    get(id, at) { const th = T.get(id); return th ? props(th, at == null ? 1e8 : at) : null; },
+    ids(prefix, at) { return [...T.values()].filter(th => th.id.startsWith(prefix) && !th.id.includes("~") && (at == null ? th.gone >= 1e9 : th.born <= at && th.gone > at)).map(th => th.id); },
+    fault(s) { FAULTS.push(s); },
+    owner(name, n) { CUR = { n: n || 0, name }; },
+    measure(text, size, font) { const c = kit._ctx; c.font = size + "px " + (font || kit.font); return c.measureText(String(text)).width; },
+    t(i) { const W = kit.words; i = Math.max(0, Math.min(W.length - 1, i | 0)); return W[i].s; },
+    end(i) { const W = kit.words; i = Math.max(0, Math.min(W.length - 1, i | 0)); return W[i].e; }
+  };
+  const font = p => `${p.weight || ""} ${p.size}px ${p.font || kit.font}`;
+  const textOf = p => p.num != null ? (p.pre || "") + (p.dec ? p.num.toFixed(p.dec) : String(Math.round(p.num))) + (p.suf || "") : String(p.text == null ? "" : p.text);
+  function lines(c, p) {
+    const s = textOf(p); c.font = font(p);
+    if (!p.maxw || c.measureText(s).width <= p.maxw) return [s];
+    const out = []; let cur = "";
+    for (const w of s.split(" ")) { const x = cur ? cur + " " + w : w; if (cur && c.measureText(x).width > p.maxw) { out.push(cur); cur = w; } else cur = x; }
+    if (cur) out.push(cur); return out;
+  }
+  const paint = (c, p) => { if (p.fill) { c.fillStyle = p.fill; c.fill(); } if (p.stroke && p.lw !== 0) { c.strokeStyle = p.stroke; c.lineWidth = p.lw || 4; c.setLineDash(p.dash || []); c.stroke(); c.setLineDash([]); } };
+  const BUILT = {
+    rect: {
+      draw(c, p) { c.beginPath(); c.roundRect(p.x, p.y, Math.max(0, p.w), Math.max(0, p.h), Math.min(p.r || 0, Math.abs(p.w) / 2, Math.abs(p.h) / 2)); paint(c, p); },
+      box: p => [p.x, p.y, p.x + p.w, p.y + p.h]
+    },
+    circle: { draw(c, p) { c.beginPath(); c.arc(p.x, p.y, Math.max(0, p.r), 0, 7); paint(c, p); }, box: p => [p.x - p.r, p.y - p.r, p.x + p.r, p.y + p.r] },
+    line: {
+      draw(c, p) { const q = p.part == null ? 1 : p.part; if (q <= 0) return; c.beginPath(); c.moveTo(p.x, p.y); c.lineTo(p.x + (p.x2 - p.x) * q, p.y + (p.y2 - p.y) * q); c.strokeStyle = p.color || p.stroke; c.lineWidth = p.lw || 6; c.lineCap = "round"; c.setLineDash(p.dash || []); c.stroke(); c.setLineDash([]); },
+      box: p => [Math.min(p.x, p.x2), Math.min(p.y, p.y2), Math.max(p.x, p.x2), Math.max(p.y, p.y2)]
+    },
+    poly: {
+      draw(c, p) {
+        const P = p.pts || []; const q = p.part == null ? 1 : p.part; if (P.length < 2 || q <= 0) return; c.beginPath(); c.moveTo(P[0][0], P[0][1]);
+        const n = (P.length - 1) * q; for (let i = 1; i <= Math.floor(n); i++) c.lineTo(P[i][0], P[i][1]);
+        const k = Math.floor(n); if (k < P.length - 1 && n > k) c.lineTo(P[k][0] + (P[k + 1][0] - P[k][0]) * (n - k), P[k][1] + (P[k + 1][1] - P[k][1]) * (n - k));
+        if (q >= 1 && !p.open) c.closePath(); c.lineJoin = "round"; paint(c, p);
+      },
+      box: p => { const P = p.pts || [[0, 0]]; return [Math.min(...P.map(q => q[0])), Math.min(...P.map(q => q[1])), Math.max(...P.map(q => q[0])), Math.max(...P.map(q => q[1]))]; }
+    },
+    text: {
+      draw(c, p) {
+        const L = lines(c, p); c.textAlign = p.align || "center"; c.textBaseline = "middle"; c.lineJoin = "round"; const lh = p.size * 1.08;
+        L.forEach((s, i) => { const y = p.y + (i - (L.length - 1) / 2) * lh; if (p.outline) { c.strokeStyle = p.outline; c.lineWidth = p.olw || p.size * 0.16; c.strokeText(s, p.x, y); } c.fillStyle = p.color || "#ffffff"; c.fillText(s, p.x, y); });
+        if (p.strike > 0) { const b = BUILT.text.box(p, c); c.beginPath(); c.moveTo(b[0] - 10, b[3] - (b[3] - b[1]) * .25); c.lineTo(b[0] - 10 + (b[2] - b[0] + 20) * p.strike, b[1] + (b[3] - b[1]) * .25); c.strokeStyle = p.strikeColor || p.color; c.lineWidth = p.size * .09; c.stroke(); }
+      },
+      box(p, c) {
+        const L = lines(c, p); c.font = font(p); const w = Math.max(...L.map(s => c.measureText(s).width)), h = p.size * (0.74 + 1.08 * (L.length - 1));
+        const al = p.align || "center", x0 = al === "center" ? p.x - w / 2 : al === "right" ? p.x - w : p.x; return [x0, p.y - h / 2, x0 + w, p.y + h / 2];
+      }
+    },
+    group: { draw() { }, box: p => [0, 0, 0, 0] },
+    shapes: {
+      draw(c, p) {
+        const L = shapesAt(p), m = p.recolor || {}, col = n => { const h = (p.pal && p.pal[n]) || n; return m[String(h).toLowerCase()] || h; };
+        const k = p.size / 1000; c.translate(p.x, p.y); c.scale(k, k); const base = c.globalAlpha;
+        for (const q of L) {
+          const [type, a, colour, alpha, turn] = q; c.save(); c.globalAlpha = base * alpha; c.fillStyle = c.strokeStyle = col(colour);
+          if (type === "r") { const [x, y, w, h, rd] = a; c.translate(x, y); c.rotate(turn * Math.PI / 180); c.beginPath(); c.roundRect(-w / 2, -h / 2, w, h, Math.max(0, Math.min(rd, w / 2, h / 2))); c.fill(); }
+          if (type === "c") { c.beginPath(); c.arc(a[0], a[1], Math.max(0, a[2]), 0, 7); c.fill(); }
+          if (type === "p") { c.beginPath(); a.forEach((v, i) => i ? c.lineTo(v[0], v[1]) : c.moveTo(v[0], v[1])); c.closePath(); c.fill(); }
+          if (type === "l") { c.lineWidth = a[4]; c.lineCap = "round"; c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(a[2], a[3]); c.stroke(); }
+          if (type === "o") { const [x, y, rx, ry, th, start, part] = a; c.lineWidth = th; c.beginPath(); c.ellipse(x, y, rx, ry, turn * Math.PI / 180, start * Math.PI / 180, (start + 360 * part) * Math.PI / 180); c.stroke(); }
+          if (type === "t") { c.translate(a[1], a[2]); c.rotate(turn * Math.PI / 180); c.font = a[3] + "px Impact"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(a[0], 0, 0); }
+          c.restore();
+        }
+      },
+      box(p) {
+        let X0 = 1e9, Y0 = 1e9, X1 = -1e9, Y1 = -1e9; const add = (x, y) => { X0 = Math.min(X0, x); Y0 = Math.min(Y0, y); X1 = Math.max(X1, x); Y1 = Math.max(Y1, y); };
+        for (const [type, a, , alpha] of shapesAt(p)) {
+          if (alpha < 0.3) continue;
+          if (type === "r") { add(a[0] - a[2] / 2, a[1] - a[3] / 2); add(a[0] + a[2] / 2, a[1] + a[3] / 2); }
+          if (type === "c") { add(a[0] - a[2], a[1] - a[2]); add(a[0] + a[2], a[1] + a[2]); }
+          if (type === "p") a.forEach(v => add(v[0], v[1]));
+          if (type === "l") { add(a[0], a[1]); add(a[2], a[3]); }
+          if (type === "o") { add(a[0] - a[2], a[1] - a[3]); add(a[0] + a[2], a[1] + a[3]); }
+          if (type === "t") { add(a[1] - a[3], a[2] - a[3] / 2); add(a[1] + a[3], a[2] + a[3] / 2); }
+        }
+        const k = p.size / 1000; return X0 > X1 ? [p.x, p.y, p.x, p.y] : [p.x + X0 * k, p.y + Y0 * k, p.x + X1 * k, p.y + Y1 * k];
+      }
+    }
+  };
+  function shapesAt(p) { const F = (kit.assets.drawings || {})[p.set]; if (!F) return []; return F[Math.max(0, Math.min(F.length - 1, Math.round(p.s || 0)))]; }
+  function colours(p, th) {
+    const seen = new Set(), walk = v => { if (typeof v === "string") { if (hex(v)) seen.add(v.toLowerCase()); } else if (Array.isArray(v)) { if (v.length < 80) v.forEach(walk); } else if (v && typeof v === "object") for (const k in v) if (k !== "recolor" && k !== "data") walk(v[k]); };
+    walk(p);
+    if (th.kind === "shapes") for (const [, , n, alpha] of shapesAt(p)) { const h = (p.pal && p.pal[n]) || n, m = p.recolor || {}; if (alpha > 0.3) seen.add(String(m[String(h).toLowerCase()] || h).toLowerCase()); }
+    return [...seen].slice(0, 80);
+  }
+  function recolour(v, map, key) {
+    if (typeof v === "string") return map[v.toLowerCase()] || v;
+    if (Array.isArray(v)) return v.length && typeof v[0] === "number" ? v : v.map(x => recolour(x, map));
+    if (v && typeof v === "object" && key !== "data") { const o = {}; for (const k in v) o[k] = recolour(v[k], map, k); if (key === undefined) o.recolor = map; return o; }
+    return v;
+  }
+  // what a note did to a thing's place at this second: {k, cx, cy, dx, dy, a}
+  function xform(th, t) {
+    if (!th.xf.length) return null;
+    let r = { k: 1, cx: 0, cy: 0, dx: 0, dy: 0, a: 1 };
+    for (const x of th.xf) {
+      if (x.op === "scale") { r.k = x.k; r.cx = x.cx; r.cy = x.cy; }
+      if (x.op === "shift") { r.dx += x.dx; r.dy += x.dy; }
+      if (x.op === "enter") {
+        const q = Math.max(0, Math.min(1, (t - x.at) / x.dur)), m = 1 - ease[x.ease || "out"](q);
+        r.dx += m * x.dx; r.dy += m * x.dy; r.a *= t < x.at ? 0 : Math.min(1, q * 4);
+      }
+    }
+    return r;
+  }
+  function visible(t) {
+    const out = [];
+    for (const th of T.values()) { if (t < th.born || t > th.gone) continue; const p = props(th, t); if (p.a <= 0.01) continue; out.push({ th, p }); }
+    for (const v of out) {                       // a thing pinned to another: its place comes from the parent at this moment
+      if (v.th.map) v.p = recolour(v.p, v.th.map);
+      if (!v.p.pin) continue; const [pid, pt] = v.p.pin, par = T.get(pid); if (!par) continue; const pp = props(par, t), K = KINDS[par.kind];
+      const xy = K && K.project ? K.project(pp, pt) : [pp.x || 0, pp.y || 0]; if (!xy) { v.p.a = 0; continue; }
+      v.p.x = xy[0] + (v.p.dx || 0); v.p.y = xy[1] + (v.p.dy || 0);
+    }
+    for (const v of out) { const x = xform(v.th, t); if (x && x.a < 1) v.p.a *= x.a; }
+    out.sort((a, b) => (a.p.z - b.p.z) || (a.th.n - b.th.n)); return out.filter(v => v.p.a > 0.01);
+  }
+  const boxOf = (c, th, p, t) => {
+    const K = KINDS[th.kind] || BUILT[th.kind]; let b = K.box ? K.box(p, c) : [0, 0, 0, 0];
+    if (p.scale !== 1) { const cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2; b = [cx + (b[0] - cx) * p.scale, cy + (b[1] - cy) * p.scale, cx + (b[2] - cx) * p.scale, cy + (b[3] - cy) * p.scale]; }
+    const x = t == null ? null : xform(th, t);
+    if (x) b = [x.cx + (b[0] - x.cx) * x.k + x.dx, x.cy + (b[1] - x.cy) * x.k + x.dy, x.cx + (b[2] - x.cx) * x.k + x.dx, x.cy + (b[3] - x.cy) * x.k + x.dy];
+    return b;
+  };
+  function frame(c, t) {
+    c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.scale(c.canvas.width / kit.W, c.canvas.height / kit.H);
+    c.fillStyle = kit.look.ground || "#101014"; c.fillRect(0, 0, kit.W, kit.H);
+    for (const { th, p } of visible(t)) {
+      const K = KINDS[th.kind] || BUILT[th.kind]; c.save();
+      try {
+        const x = xform(th, t); if (x) { c.translate(x.dx, x.dy); if (x.k !== 1) { c.translate(x.cx, x.cy); c.scale(x.k, x.k); c.translate(-x.cx, -x.cy); } }
+        c.globalAlpha = Math.min(1, p.a);
+        if (p.scale !== 1 || p.rot) { const b = K.box ? K.box(p, c) : [0, 0, kit.W, kit.H], cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2; c.translate(cx, cy); if (p.rot) c.rotate(p.rot * Math.PI / 180); c.scale(p.scale, p.scale); c.translate(-cx, -cy); }
+        if (p.clip) { c.beginPath(); c.rect(p.clip[0], p.clip[1], p.clip[2], p.clip[3]); c.clip(); }
+        K.draw(c, p, kit);
+      } catch (e) { const m = th.kind + " " + th.id + ": " + e.message; if (!FAULTS.includes(m)) FAULTS.push(m); }
+      c.restore();
+    }
+    c.restore();
+  }
+  function trace(c, t) {
+    frame(c, t);
+    const words = [], things = [];
+    for (const { th, p } of visible(t)) {
+      let b; try { b = boxOf(c, th, p, t); } catch (e) { continue; }
+      b = b.map(Math.round);
+      if (th.kind === "text" && textOf(p).trim()) words.push({ id: th.id, col: colours(p, th), txt: textOf(p), b, a: +p.a.toFixed(2), size: Math.round(p.size * p.scale * ((xform(th, t) || { k: 1 }).k)), color: p.color, tag: p.tag || "" });
+      else things.push({ id: th.id, kind: th.kind, b, a: +p.a.toFixed(2), col: colours(p, th), sig: th.kind + JSON.stringify(p, (k, v) => typeof v === "number" ? Math.round(v / 3) : k === "data" ? undefined : v).slice(0, 400), tag: p.tag || "" });
+    }
+    return { t, words, things };
+  }
+  function start(data, canvas) {
+    const c = canvas.getContext("2d"); kit._ctx = c;
+    Object.assign(kit, { W: data.frame[0], H: data.frame[1], look: data.look, font: data.font, words: data.words, facts: data.facts, head: data.head, assets: data.assets, rows: data.rows, calls: data.calls, length: data.length });
+    const run = (name, fn, call) => { CUR = call ? { n: call.n, name: call.name } : { n: 0, name: "always" }; try { fn(call, kit); } catch (e) { FAULTS.push(name + ": " + e.message + " @ " + String(e.stack).split("\n")[1]); } };
+    for (const fn of PIECES.always) run("always", (x, k) => fn(k), null);
+    for (const call of data.calls) { if (!PIECES[call.name]) { FAULTS.push("no piece for " + call.name); continue; } run(call.n + " " + call.name, PIECES[call.name], call); }
+    for (const f of data.fixes || []) { try { applyFix(f); } catch (e) { FAULTS.push("fix " + f.op + ": " + e.message); } }
+    window.__rows = () => [...T.values()].map(th => {
+      const end = Math.min(th.gone, data.length), times = []; for (let t = th.born; t <= end + 1e-6; t += 0.25) times.push(t); times.push(Math.max(th.born, end - 0.3));
+      let box = null, mid = null, texts = [], cols = new Set(), size = 0, seen = 0, first = null, last = null;
+      for (const t of times) {
+        const v = visible(t).find(x => x.th === th); if (!v) continue;
+        let b; try { b = boxOf(c, th, v.p, t); } catch (e) { continue; }
+        if (first == null) first = t; last = t; seen++;
+        box = box ? [Math.min(box[0], b[0]), Math.min(box[1], b[1]), Math.max(box[2], b[2]), Math.max(box[3], b[3])] : b.slice();
+        if (!mid && t >= th.born + Math.min(1.2, (end - th.born) / 2)) mid = b;
+        if (th.kind === "text") { const s = textOf(v.p); if (s.trim() && texts[texts.length - 1] !== s) texts.push(s); size = Math.max(size, v.p.size * v.p.scale); }
+        for (const x of colours(v.p, th)) cols.add(x);
+      }
+      if (!seen) return null;
+      return { id: th.id, kind: th.kind, owner: th.owner, born: +th.born.toFixed(2), gone: +end.toFixed(2), first, last, box: box.map(Math.round), mid: (mid || box).map(Math.round), texts, colours: [...cols], size: Math.round(size), events: th.events.slice(0, 40), order: th.n };
+    }).filter(Boolean);
+    window.__frame = t => frame(c, t); window.__trace = t => trace(c, t); window.__faults = () => FAULTS;
+  }
+  function applyFix(f) {
+    if (f.op === "ground") { kit.look = Object.assign({}, kit.look, { ground: f.colour }); return; }
+    if (f.op === "add") { CUR = { n: -1, name: "note" }; kit.add(f.id, f.kind, f.props, f.at, { how: f.how || "fade" }); for (const k of f.keys || []) kit.to(f.id, k.p, k.t, k.d, "inout"); if (f.gone < kit.length) kit.remove(f.id, f.gone - 0.2, 0.2); return; }
+    for (const id of f.ids) {
+      for (const th of [...T.values()].filter(x => x.id === id)) {
+        if (f.op === "scale" || f.op === "shift" || f.op === "enter") th.xf.push(f);
+        if (f.op === "recolor") th.map = Object.assign({}, th.map, f.map);
+        if (f.op === "hide") th.born = th.gone = 1e9;
+        if (f.op === "until") { const a = th.p.a; th.p.a = a.filter(s => !(s.v === 0 && s.t >= th.gone - 0.6)); th.gone = f.t; }
+        if (f.op === "text") for (const s of th.p.text || []) s.v = String(s.v).split(new RegExp(f.old.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i")).join(f.text);
+        if (f.op === "time") {
+          if (f.at == null) { const b = th.born; th.born = Math.max(0, b + f.dt); for (const k in th.p) for (const s of th.p[k]) if (s.t >= 0 && s.t < b + 0.9) s.t = Math.max(0, s.t + f.dt); }
+          else for (const k in th.p) { for (const s of th.p[k]) if (s.t >= 0 && Math.abs(s.t - f.at) < 0.3) s.t = Math.max(th.born, s.t + f.dt); th.p[k].sort((a, b) => a.t - b.t); }
+        }
+        if (f.op === "stretch") for (const k in th.p) { const L = th.p[k]; L.forEach((s, i) => { if (s.d > 0) { s.d = s.d * f.f; const n = L[i + 1]; if (n && s.t + s.d > n.t && f.f > 1) s.d = Math.max(0.05, n.t - s.t); } }); }
+        if (f.op === "ease") for (const k in th.p) for (const s of th.p[k]) if (f.from.includes(s.e) && s.d > 0) s.e = f.to;
+      }
+    }
+  }
+  return { start, kit };
+})();
+</script>
+<script>
+(function(){
+function num(s){ var m = String(s).replace(/,/g,"").match(/-?\d+(\.\d+)?/); return m ? parseFloat(m[0]) : 0; }
+function cap(s){ s = String(s||""); return s.charAt(0).toUpperCase() + s.slice(1); }
+function mix(a,b,k){
+  var o = "#";
+  for (var i=1;i<7;i+=2) o += ("0"+Math.round(parseInt(a.substr(i,2),16)*(1-k)+parseInt(b.substr(i,2),16)*k).toString(16)).slice(-2);
+  return o;
+}
+function lum(c){ return 0.3*parseInt(c.substr(1,2),16)+0.6*parseInt(c.substr(3,2),16)+0.1*parseInt(c.substr(5,2),16); }
+
+KINDS.kv_box = {
+  draw: function(ctx,p){
+    if (p.w<=0 || p.h<=0) return;
+    if (p.fill){ ctx.fillStyle = p.fill; ctx.fillRect(p.x,p.y,p.w,p.h); }
+    if (p.stroke){ ctx.strokeStyle = p.stroke; ctx.lineWidth = p.lw||4; ctx.setLineDash(p.dash||[]); ctx.strokeRect(p.x,p.y,p.w,p.h); ctx.setLineDash([]); }
+  },
+  box: function(p){ return [p.x,p.y,p.x+p.w,p.y+p.h]; },
+  project: function(p){ return [p.x+p.w/2,p.y]; }
+};
+KINDS.kv_person = {
+  draw: function(ctx,p){
+    var h = p.h, x = p.x, y = p.y;
+    ctx.fillStyle = p.fill;
+    ctx.beginPath(); ctx.arc(x, y-h*0.86, h*0.13, 0, Math.PI*2); ctx.fill();
+    ctx.fillRect(x-h*0.17, y-h*0.70, h*0.34, h*0.36);
+    ctx.fillRect(x-h*0.13, y-h*0.36, h*0.11, h*0.36);
+    ctx.fillRect(x+h*0.02, y-h*0.36, h*0.11, h*0.36);
+  },
+  box: function(p){ return [p.x-p.h*0.18,p.y-p.h,p.x+p.h*0.18,p.y]; },
+  project: function(p){ return [p.x,p.y-p.h]; }
+};
+
+var ROLES = {
+  neutral:{bg:"#f3e7d3",ink:"#161314",p:["#8f836f","#292f3f"]},
+  believe:{bg:"#2e3b60",ink:"#f6f2e5",p:["#647498","#f3e7d3"]},
+  record:{bg:"#09090b",ink:"#f6f2e5",p:["#53586c","#f3e7d3"]},
+  later:{bg:"#dbe6ed",ink:"#161314",p:["#82919d","#292f3f"]}
+};
+var CARRIER = "#f75a1a";
+var MIN_SIZE = 48;
+
+function setup(kit){
+  var S = kit.KV = {};
+  var W = S.W = kit.W, H = S.H = kit.H;
+  S.base = 0.646*H;
+  S.facts = {}; S.list = [];
+  kit.facts.forEach(function(f){
+    var c = typeof f === "string" ? f.split("|").map(function(x){ return x.trim(); }) : f.map(String);
+    var g = String(c[3]).replace(/^group\s+/i,"").match(/^([^\s(]+)\s*(?:\((.*)\))?/) || [null,c[3],c[3]];
+    var o = {id:c[0], set:String(c[1]).replace(/^set\s+/i,""), role:String(c[2]).replace(/^role\s+/i,""), g:g[1], label:cap(g[2]||g[1]),
+      people:num(c[4]), v:num(c[5]), year:c[6], src:c[7]};
+    o.dec = Math.min(2, (String(o.v).split(".")[1]||"").length);
+    S.facts[o.id] = o; S.list.push(o);
+  });
+  S.groups = []; S.info = {};
+  S.list.forEach(function(f){ if (!S.info[f.g]){ S.info[f.g] = {label:f.label, people:f.people}; S.groups.push(f.g); } });
+  S.k = Math.max(1,S.groups.length);
+  S.colW = W/S.k;
+  var first = S.list[0] ? S.list[0].set : "";
+  S.whole = S.list.filter(function(f){ return f.set===first; }).reduce(function(a,f){ return a+f.v; },0) || 100;
+  S.nUnits = (S.whole>=20 && S.whole<=200) ? Math.round(S.whole) : 100;
+  var tallest = S.list.reduce(function(a,f){ return Math.max(a,Math.round(f.v*S.nUnits/S.whole)); },S.nUnits);
+  S.uh = 0.50*H/tallest;
+  S.ceil = 0.14*H;
+  S.carrier = String((kit.head && kit.head.carrier) || "").trim();
+  S.stage = {}; S.piles = {}; S.outline = {}; S.vals = {}; S.labels = {}; S.huge = null;
+  S.role = "neutral"; S.z = 0;
+
+  S.units = function(v){ return Math.max(v>0?1:0, Math.round(v*S.nUnits/S.whole)); };
+  S.col = function(g){ return Math.max(0,S.groups.indexOf(g)); };
+  S.cx = function(g){ return (S.col(g)+0.5)*S.colW; };
+  S.pal = function(){ return ROLES[S.role] || ROLES.neutral; };
+  S.gcol = function(g){
+    if (g===S.carrier) return CARRIER;
+    var others = S.groups.filter(function(x){ return x!==S.carrier; });
+    return S.pal().p[Math.max(0,others.indexOf(g))%2];
+  };
+  S.vcol = function(g){ return g===S.carrier ? CARRIER : S.pal().ink; };
+  S.on = function(fill){ return lum(fill)>110 ? "#161314" : "#f6f2e5"; };
+  S.fit = function(text,size,maxw){ var w = kit.measure(String(text),size); return w>maxw ? size*maxw/w : size; };
+  S.text = function(id,p,t,how,dur){
+    var q = {align:"center", weight:"bold", z:8};
+    if (typeof kit.font === "string") q.font = kit.font;
+    for (var k in p) q[k] = p[k];
+    q.size = Math.max(MIN_SIZE,q.size);
+    kit.add(id,"text",q,t,{how:how||"fade",dur:dur===undefined?0.25:dur});
+  };
+  S.own = function(id){ S.stage[id] = 1; return id; };
+  S.drop = function(id,t,dur){ if (kit.has(id)) kit.remove(id,t,dur===undefined?0.2:dur); delete S.stage[id]; };
+  S.clear = function(t){
+    Object.keys(S.stage).forEach(function(id){ S.drop(id,t); });
+    S.piles = {}; S.outline = {}; S.vals = {}; S.labels = {}; S.huge = null;
+  };
+  S.wipe = function(role,t){
+    if (!ROLES[role] || role===S.role) return;
+    S.role = role; S.z += 0.01;
+    var id = "ground"+Math.round(S.z*100);
+    kit.add(id,"kv_box",{x:0,y:0,w:W,h:0,fill:ROLES[role].bg,z:S.z},t,{how:"none"});
+    kit.to(id,{h:S.base},t,0.45,"inout");
+    if (kit.has(S.ground)) kit.remove(S.ground,t+0.5,0.05);
+    S.ground = id;
+    if (kit.has("heading")) kit.to("heading",{color:S.pal().ink},t+0.15,0.2);
+    if (kit.has("small")) kit.to("small",{color:S.pal().ink},t+0.15,0.2);
+    Object.keys(S.piles).forEach(function(g){ S.piles[g].forEach(function(u){ kit.to(u,{fill:S.gcol(g)},t+0.2,0.2); }); });
+    Object.keys(S.outline).forEach(function(g){ var o=S.outline[g]; kit.to(o.text,{color:S.pal().ink},t+0.2,0.2); });
+  };
+
+  /* people */
+  S.persons = []; var x = 0;
+  var rows = 5, cols = 0, gap = 0.6;
+  S.groups.forEach(function(g){ cols += Math.ceil(S.info[g].people/rows); });
+  var cell = (W*0.9)/Math.max(1,cols+gap*(S.k-1));
+  var rowH = 0.156*H/rows;
+  S.groups.forEach(function(g){
+    var n = Math.round(S.info[g].people);
+    for (var i=0;i<n;i++){
+      var p = {id:"person_"+g+"_"+i, g:g, i:i,
+        home:{x:W*0.05+(x+Math.floor(i/rows)+0.5)*cell, y:0.803*H+(i%rows+1)*rowH, h:Math.min(rowH*0.92,cell*2.2)}, away:false};
+      S.persons.push(p);
+    }
+    x += Math.ceil(n/rows)+gap;
+  });
+  S.of = function(g){ return S.persons.filter(function(p){ return p.g===g; }); };
+  S.awake = {};
+  S.rowFill = function(g){ return S.awake[g] ? (g===S.carrier?CARRIER:"#f3e7d3") : "#50586b"; };
+  S.wake = function(g,t){
+    S.awake[g] = true;
+    S.of(g).forEach(function(p){ if (!p.away) kit.to(p.id,{fill:S.rowFill(g)},t,0.3); });
+  };
+  S.walk = function(p,x,y,h,fill,t,dur){
+    p.away = true;
+    kit.to(p.id,{x:x,y:y,h:h,fill:fill,a:1},t,dur||0.9,"inout");
+  };
+  S.home = function(p,t){
+    if (!p.away) return;
+    p.away = false;
+    kit.to(p.id,{x:p.home.x,y:p.home.y,h:p.home.h,fill:S.rowFill(p.g),a:1},t,0.9,"inout");
+  };
+  S.allHome = function(t){ S.persons.forEach(function(p){ S.home(p,t); }); };
+
+  /* heading, labels, source */
+  S.heading = function(call,t){
+    var row = call.row || {};
+    if (row.heading){
+      var size = Math.max(60,S.fit(row.heading,96,W*0.88));
+      var p = {x:W/2,y:0.045*H,text:row.heading,size:size,color:S.pal().ink,maxw:W*0.88};
+      if (!kit.has("heading")) S.text("heading",p,t);
+      else kit.to("heading",p,t,0.02);
+    }
+    if (row.small){
+      var q = {x:W/2,y:0.095*H,text:row.small,size:Math.max(MIN_SIZE,S.fit(row.small,52,W*0.88)),color:S.pal().ink};
+      if (!kit.has("small")) S.text("small",q,t+0.1); else kit.to("small",q,t,0.02);
+    } else if (kit.has("small")) kit.remove("small",t,0.2);
+  };
+  S.label = function(g,t,x,w){
+    var id = "label_"+g, text = S.info[g].label;
+    var p = {x:x===undefined?S.cx(g):x, y:0.67*H, text:text, size:Math.max(MIN_SIZE,S.fit(text,52,(w||S.colW)-24)), color:"#f6f2e5", maxw:(w||S.colW)-16};
+    Object.keys(S.labels).forEach(function(o){ if (o!==g && kit.has("label_"+o)) kit.to("label_"+o,{color:"#7d8294"},t,0.2); });
+    if (S.labels[g] && kit.has(id)) kit.to(id,{x:p.x,color:p.color},t,0.3);
+    else { S.text(S.own(id),p,t+0.2); S.labels[g] = 1; }
+  };
+  S.source = function(f,t){
+    if (!f || !f.src) return;
+    var s = f.src + (f.year && f.year!=="-" ? ", "+f.year : "");
+    var p = {x:W/2,y:0.787*H,text:s,size:MIN_SIZE,color:"#acb2c2",maxw:W*0.9,z:20};
+    if (!kit.has("source")) S.text("source",p,t); else kit.to("source",p,t,0.02);
+  };
+
+  /* piles */
+  S.unit = function(g,j,uh){
+    var i = S.col(g), h = uh||S.uh;
+    var a = (j*7+i*3)%5, b = (j*11+i)%4;
+    return {x:i*S.colW+4+a*2, y:S.base-(j+1)*h, w:S.colW-8-a*2-b*2, h:Math.max(1.5,h-Math.min(2.5,h*0.25))};
+  };
+  S.top = function(g){ return S.base-((S.piles[g]||[]).length)*S.uh; };
+
+  /* values */
+  S.shrink = function(t){
+    var h = S.huge;
+    if (!h || h.t>t-0.2) return;
+    if (kit.has(h.id)) kit.to(h.id,h.rest,t,0.6,"inout");
+    S.huge = null;
+  };
+  S.rest = function(g){
+    var n = (S.piles[g]||[]).length, ph = n*S.uh, top = S.base-ph, inside = ph>=200;
+    var r = {x:S.cx(g), y:inside?top+90:top-80, size:145, color:inside?S.on(S.gcol(g)):S.vcol(g)};
+    var o = S.outline[g];
+    if (o){
+      var ly = ph>o.h+70 ? o.top-35 : Math.min(o.top-40, r.y-130);
+      if (inside && Math.abs(r.y-ly)<120) r.y = S.base-90;
+      kit.to(o.text,{y:ly, color: ph>o.h+70 ? S.on(S.gcol(g)) : S.pal().ink},S.now,0.5);
+    }
+    return r;
+  };
+  S.clearTop = function(x,w){
+    var y = S.base;
+    S.groups.forEach(function(g){
+      var i = S.col(g);
+      if (x+w/2<i*S.colW || x-w/2>(i+1)*S.colW) return;
+      var t = S.top(g);
+      if (S.vals[g] && S.base-t<200) t -= 150;
+      if (S.outline[g]) t = Math.min(t,S.outline[g].top-90);
+      y = Math.min(y,t);
+    });
+    return y;
+  };
+  S.spot = function(g,text,size){
+    size = S.fit(text,size,W*0.62);
+    var w = kit.measure(text,size), x = Math.min(W*0.94-w/2, Math.max(W*0.06+w/2, S.cx(g)));
+    var bottom = S.clearTop(x,w)-25, room = bottom-S.ceil;
+    if (size*0.76>room) size = Math.max(150,room/0.76);
+    return {x:x, y:Math.max(S.ceil+size*0.4, bottom-size*0.36), size:size};
+  };
+  S.land = function(f,n,t,tw){
+    var g = f.g, id = "val_"+g+"_"+n;
+    if (S.vals[g] && S.vals[g]!==id) S.drop(S.vals[g],t);
+    delete S.vals[g];
+    var at = S.spot(g,String(f.v),575);
+    S.text(S.own(id),{x:at.x,y:at.y,size:at.size,color:S.vcol(g),num:0,dec:f.dec},t,"fade",0.15);
+    kit.to(id,{num:f.v},t,Math.max(0.4,tw+0.3-t),"out");
+    S.vals[g] = id; S.now = t+1.4;
+    S.huge = {id:id, t:t, rest:S.rest(g)};
+    S.source(f,t);
+  };
+}
+
+function idsOf(call,kit){
+  var S = kit.KV, s = call.settings||{};
+  var raw = s.ids || (s.value ? [s.value] : String(call.target||"").split(/[\s,]+/));
+  var ids = [].concat(raw).filter(function(i){ return S.facts[i]; });
+  if (!ids.length) ids = S.list.filter(function(f){ return String(call.target||"").split(/[\s,]+/).indexOf(f.set)>=0; }).map(function(f){ return f.id; });
+  return ids;
+}
+function wordT(kit,w,fallback){ return (typeof w==="number" && kit.words[w]) ? kit.t(w) : fallback; }
+function askTime(kit,g){
+  var S = kit.KV, r = null;
+  kit.calls.forEach(function(c){
+    if (c.name!=="Gap asker") return;
+    var s = c.settings||{}, key = String(s.group||c.target||"");
+    var gg = S.facts[key] ? S.facts[key].g : key;
+    if (gg===g) r = {t:wordT(kit,s.ask_word,c.t0), set:S.facts[key]&&S.facts[key].set};
+  });
+  return r;
+}
+
+PIECES.always.push(function(kit){
+  setup(kit);
+  var S = kit.KV, W = S.W, H = S.H;
+  var c0 = kit.calls[0], ids = c0 ? idsOf(c0,kit) : [];
+  S.role = ids.length ? S.facts[ids[0]].role : "neutral";
+  if (!ROLES[S.role]) S.role = "neutral";
+  S.ground = "ground0";
+  kit.add(S.ground,"kv_box",{x:0,y:0,w:W,h:S.base,fill:S.pal().bg,z:0},0,{how:"none"});
+  kit.add("band","kv_box",{x:0,y:S.base,w:W,h:H-S.base,fill:"#191a23",z:5},0,{how:"none"});
+  S.persons.forEach(function(p){
+    kit.add(p.id,"kv_person",{x:p.home.x,y:p.home.y,h:p.home.h,fill:"#50586b",z:10},0,{how:"none"});
+  });
+  var size = 64, sp = size*0.24, lines = [], line = [], w = 0;
+  kit.words.forEach(function(o){
+    var ww = kit.measure(o.w,size);
+    if (line.length && w+sp+ww>W*0.88){ lines.push(line); line = []; w = 0; }
+    w += (line.length?sp:0)+ww;
+    line.push({o:o,w:ww});
+    if (/[.?!]$/.test(o.w)){ lines.push(line); line = []; w = 0; }
+  });
+  if (line.length) lines.push(line);
+  lines.forEach(function(l,n){
+    var start = Math.max(0,kit.t(l[0].o.i)-0.04);
+    var next = lines[n+1] ? Math.max(0,kit.t(lines[n+1][0].o.i)-0.04) : null;
+    var total = l.reduce(function(a,q){ return a+q.w; },0)+sp*(l.length-1);
+    var k = Math.min(1,W*0.88/total), x = W/2-total*k/2;
+    l.forEach(function(q){
+      var id = "cap"+q.o.i;
+      S.text(id,{x:x,y:0.752*H,text:q.o.w,size:size*k,color:"#a5abb9",align:"left",z:20},start,"none",0);
+      kit.to(id,{color:"#f6f2e5"},kit.t(q.o.i),0.05);
+      if (next!==null) kit.remove(id,Math.max(start+0.05,next-0.06),0.04);
+      x += (q.w+sp)*k;
+    });
+  });
+});
+
+PIECES["Big opener"] = function(call,kit){
+  var S = kit.KV, W = S.W, H = S.H, s = call.settings||{};
+  var f = S.facts[s.value] || S.facts[idsOf(call,kit)[0]];
+  if (!f) return kit.fault("Big opener has no value from the facts.");
+  var t = call.t0<0.6 ? 0 : call.t0;
+  S.clear(t); S.allHome(t); S.wipe(f.role,t); S.heading(call,t);
+  var size = S.fit(String(f.v),740,W*0.84), id = "val_open";
+  S.text(S.own(id),{x:W/2,y:S.ceil+size*0.38,size:size,color:S.vcol(f.g),num:Math.round(f.v*0.4),dec:f.dec},t,"none",0);
+  kit.to(id,{num:f.v},t,0.6,"out");
+  S.open = {id:id, f:f};
+  S.source(f,t);
+  S.wake(f.g,t+0.2);
+  if (String(s.under||"people")!=="nothing"){
+    var ps = S.of(f.g), cols = Math.min(ps.length,Math.max(1,Math.ceil(Math.sqrt(ps.length*3.5))));
+    var rows = Math.ceil(ps.length/cols), cw = W*0.84/cols, rh = Math.min(0.18*H/rows,150);
+    ps.forEach(function(p,i){
+      S.walk(p,W*0.08+(i%cols+0.5)*cw,0.45*H+(Math.floor(i/cols)+1)*rh,Math.min(rh*0.95,cw*2.2),S.vcol(f.g),t+0.3+i*0.9/ps.length,0.9);
+    });
+  }
+};
+
+PIECES["Answer holder"] = function(call,kit){
+  var S = kit.KV, W = S.W, H = S.H, s = call.settings||{};
+  var f = S.open ? S.open.f : S.facts[s.value];
+  var hid = S.facts[s.hidden] || S.facts[s.value];
+  if (!f) return kit.fault("Answer holder has no value on stage to move aside.");
+  var t = Math.min(call.t0,wordT(kit,s.move_word,call.t0));
+  S.heading(call,t);
+  var id = S.open ? S.open.id : "val_open";
+  var size = S.fit(String(f.v),520,W*0.38), cy = 0.27*H;
+  if (kit.has(id)) kit.to(id,{x:W*0.27,y:cy,size:size},t,0.45);
+  else S.text(S.own(id),{x:W*0.27,y:cy,size:size,color:S.vcol(f.g),num:f.v,dec:f.dec},t);
+  var bh = Math.max(size*0.85,0.2*H);
+  kit.add(S.own("empty_box"),"kv_box",{x:W*0.53,y:cy-bh/2,w:W*0.41,h:bh,stroke:"#a4a9b7",lw:8,dash:[24,16],z:3},t,{how:"fade",dur:0.2});
+  var a = cap(f.set), b = hid ? cap(hid.set) : "";
+  S.text(S.own("lab_known"),{x:W*0.27,y:cy+bh/2+45,text:a,size:S.fit(a,52,W*0.4),color:S.pal().ink},t+0.3);
+  if (b) S.text(S.own("lab_hidden"),{x:W*0.735,y:cy+bh/2+45,text:b,size:S.fit(b,52,W*0.4),color:S.pal().ink},t+0.3);
+  var tq = /after/i.test(String(s.mark)) ? Math.min(kit.length-0.5,Math.max(t+0.3,call.t1-0.2)) : t+0.15;
+  S.text(S.own("ask_hold"),{x:W*0.735,y:cy,text:"?",size:bh*0.85,color:S.pal().ink},tq,"pop",0.2);
+};
+
+PIECES["Crowd opener"] = function(call,kit){
+  var S = kit.KV, W = S.W, H = S.H, s = call.settings||{};
+  var t = wordT(kit,s.start_word,call.t0), ids = idsOf(call,kit);
+  S.clear(t); S.open = null;
+  if (ids.length) S.wipe(S.facts[ids[0]].role,t);
+  S.heading(call,t);
+  var ps = S.persons, N = ps.length;
+  var rows = Math.max(1,Math.round(Math.sqrt(N/1.6)));
+  var per = Math.ceil(N/rows), still = /stand/i.test(String(s.way));
+  S.groups.forEach(function(g){ S.awake[g] = true; });
+  ps.forEach(function(p,i){
+    var r = Math.floor(i/per), k = rows>1 ? r/(rows-1) : 1, n = Math.min(per,N-r*per);
+    var cw = W*(0.66+0.24*k)/per, h = Math.min(H*(0.045+0.055*k),cw*2.8);
+    var x = W/2+(i%per-(n-1)/2)*cw, y = 0.17*H+(0.46*H-10)*Math.pow((r+1)/rows,1.1);
+    var fill = p.g===S.carrier ? mix(CARRIER,S.pal().bg,0.3*(1-k)) : mix(S.pal().ink,S.pal().bg,0.55*(1-k));
+    S.walk(p,x,y,h,fill,t+(i%per)*0.03+r*0.08,still?0.6:1.1);
+  });
+};
+
+PIECES["Pile maker"] = function(call,kit){
+  var S = kit.KV, W = S.W, H = S.H, s = call.settings||{};
+  var ids = idsOf(call,kit), f = ids.length ? S.facts[ids[0]] : S.list[0];
+  if (!f) return kit.fault("Pile maker has no facts to make a pile from.");
+  var t = wordT(kit,s.start_word,call.t0);
+  S.clear(t); S.open = null; S.wipe(f.role,t); S.heading(call,t);
+  if (/away/i.test(String(s.people))) S.persons.forEach(function(p){ p.away = true; kit.to(p.id,{a:0},t,0.4); });
+  else S.allHome(t);
+  var g = S.groups[S.k-1], n = S.nUnits;
+  var full = Math.max(t+1.5,wordT(kit,s.full_word,t+1.5)+0.4);
+  S.piles[g] = [];
+  var fill = S.pal().p[0];
+  for (var j=0;j<n;j++){
+    var id = S.own("unit_"+call.n+"_"+j), p = S.unit(g,j);
+    var at = t+0.1+j*(full-t-0.7)/n;
+    kit.add(id,"kv_box",{x:p.x,y:Math.max(Math.min(p.y,S.ceil),p.y-300),w:p.w,h:p.h,fill:fill,z:2},at,{how:"fade",dur:0.15});
+    kit.to(id,{y:p.y},at,0.6,"in");
+    S.piles[g].push(id);
+  }
+  S.fullPile = g;
+  var text = String(Math.round(S.whole)), left = S.k>1 ? W-S.colW : W;
+  S.text(S.own("counter"),{x:left/2,y:0.32*H,size:S.fit(text,575,left*0.82),color:S.pal().ink,num:0},t+0.1);
+  kit.to("counter",{num:S.whole},t+0.1,full-t-0.1,"linear");
+  S.source(f,t);
+};
+
+PIECES["Share dealer"] = function(call,kit){
+  var S = kit.KV, s = call.settings||{}, ids = idsOf(call,kit);
+  if (!ids.length) return kit.fault("Share dealer has no values from the facts.");
+  var t0 = call.t0;
+  S.wipe(S.facts[ids[0]].role,t0); S.heading(call,t0);
+  S.drop("counter",t0);
+  if (!Object.keys(S.piles).length) return kit.fault("Share dealer has no pile to deal from.");
+  S.shrink(t0);
+  Object.keys(S.vals).forEach(function(g){ S.drop(S.vals[g],t0); });
+  S.vals = {}; S.huge = null;
+  var target = {};
+  S.groups.forEach(function(g){ target[g] = (S.piles[g]||[]).length; });
+  ids.forEach(function(i){ target[S.facts[i].g] = S.units(S.facts[i].v); });
+  var busy = t0+0.2, D = 1.0;
+  ids.forEach(function(i,k){
+    var f = S.facts[i], g = f.g;
+    var tw = wordT(kit,s.value_word&&s.value_word[i], t0+(k+1)*(call.t1-t0)/(ids.length+0.3));
+    var tk = wordT(kit,s.wake&&s.wake[i], tw-1);
+    S.wake(g,tk);
+    S.piles[g] = S.piles[g]||[];
+    var start = Math.max(busy,tw-1.6), moves = [];
+    function move(a,b){
+      var id = S.piles[a].pop();
+      S.piles[b] = S.piles[b]||[];
+      moves.push({id:id,b:b,j:S.piles[b].length});
+      S.piles[b].push(id);
+    }
+    S.groups.forEach(function(o){
+      if (o===g) return;
+      while ((S.piles[g].length<target[g]) && S.piles[o] && S.piles[o].length>target[o]) move(o,g);
+      while (S.piles[g].length>target[g] && (S.piles[o]||[]).length<target[o]) move(g,o);
+    });
+    S.shrink(start);
+    var spread = Math.max(0.2,Math.min(0.6,tw-start-D));
+    moves.forEach(function(m,n){
+      var p = S.unit(m.b,m.j), at = start+n*spread/moves.length;
+      var y0 = kit.get(m.id,at).y;
+      var peak = Math.min(y0,p.y,Math.max(S.ceil,Math.min(y0,p.y)-90));
+      var up = y0-peak, down = p.y-peak;
+      var du = Math.max(0.2,Math.min(0.8,D*up/Math.max(1,up+down)));
+      kit.to(m.id,{x:p.x,w:p.w},at,D,"inout");
+      kit.to(m.id,{y:peak},at,du,"linear");
+      kit.to(m.id,{y:p.y,fill:S.gcol(m.b)},at+du,D-du,"linear");
+    });
+    S.piles[g].forEach(function(u){ kit.to(u,{fill:S.gcol(g)},start+spread+D,0.2); });
+    S.label(g,tk);
+    var count = Math.max(start+spread+0.7,tw-0.5);
+    S.land(f,call.n,count,tw);
+    busy = Math.max(count+0.6,start+spread+D+0.05);
+  });
+};
+
+PIECES["Level marker"] = function(call,kit){
+  var S = kit.KV, W = S.W, H = S.H, s = call.settings||{};
+  var t = call.t0, sink = Math.max(t+0.3,wordT(kit,s.sink_word,t+0.5));
+  var old = [].concat(s.old_ids||[]).map(function(i){ return S.facts[i]; }).filter(Boolean);
+  if (!old.length){
+    var set = idsOf(call,kit)[0];
+    if (set) old = S.list.filter(function(f){ return f.set===S.facts[set].set; });
+  }
+  if (!old.length) return kit.fault("Level marker has no old values to keep as outlines.");
+  var next = null;
+  kit.calls.forEach(function(c){ if (!next && c.n>call.n && c.name==="Pile raiser") next = idsOf(c,kit)[0]; });
+  S.shrink(t); S.huge = null;
+  Object.keys(S.piles).forEach(function(g){
+    var drop = S.piles[g].length*S.uh+20, dur = Math.max(0.8,drop/700);
+    S.piles[g].forEach(function(u){
+      var y = kit.get(u,sink).y;
+      kit.to(u,{y:y+drop},sink,dur,"inout");
+      kit.remove(u,sink+dur+0.05,0.1);
+      delete S.stage[u];
+    });
+  });
+  S.piles = {};
+  Object.keys(S.vals).forEach(function(g){ S.drop(S.vals[g],sink); });
+  S.vals = {}; S.drop("counter",t);
+  if (next) S.wipe(S.facts[next].role,t);
+  S.heading(call,t);
+  old.forEach(function(f){
+    var g = f.g, h = S.units(f.v)*S.uh, top = S.base-h, i = S.col(g);
+    var box = S.own("outline_"+g), text = S.own("outline_text_"+g);
+    kit.add(box,"kv_box",{x:i*S.colW+8,y:top,w:S.colW-16,h:h,stroke:"#a4a9b7",lw:5,dash:[18,14],z:3},sink,{how:"fade",dur:0.4});
+    S.text(text,{x:S.cx(g),y:top-40,num:f.v,dec:f.dec,size:54,color:S.pal().ink,z:9},sink+0.25);
+    S.outline[g] = {box:box,text:text,h:h,top:top};
+    S.label(g,sink);
+  });
+  S.source(old[0],sink);
+  if (/big/i.test(String(s.turn)) && call.row && call.row.heading && kit.has("heading")){
+    var head = call.row.heading, big = Math.max(100,S.fit(head,230,W*0.86));
+    var tops = Math.min.apply(null,Object.keys(S.outline).map(function(g){ return S.outline[g].top; }).concat([S.base]));
+    if (tops<0.34*H) big = 100;
+    var rest = Math.max(60,S.fit(head,96,W*0.88));
+    var by = call.row.small ? 0.175*H : 0.15*H;
+    kit.to("heading",{y:by,size:big},t+0.1,0.5,"out");
+    kit.to("heading",{y:0.045*H,size:rest},Math.max(sink+0.6,t+1.4),0.5,"inout");
+  }
+};
+
+PIECES["Pile raiser"] = function(call,kit){
+  var S = kit.KV, s = call.settings||{}, ids = idsOf(call,kit);
+  if (!ids.length) return kit.fault("Pile raiser has no values from the facts.");
+  var t0 = call.t0;
+  S.wipe(S.facts[ids[0]].role,t0); S.heading(call,t0);
+  ids.forEach(function(i,k){
+    var f = S.facts[i], g = f.g;
+    var tw = wordT(kit,s.value_word&&s.value_word[i], t0+(k+1)*(call.t1-t0)/(ids.length+0.3));
+    var ask = askTime(kit,g);
+    var asked = ask && ask.t<tw && (!ask.set || ask.set===f.set);
+    var start = asked ? Math.max(ask.t+0.5,tw-0.25) : Math.max(t0+0.1,tw-0.65);
+    S.shrink(asked ? ask.t-0.35 : start-0.15);
+    S.wake(g,start);
+    if (S.vals[g]){ S.drop(S.vals[g],start); delete S.vals[g]; }
+    (S.piles[g]||[]).forEach(function(u){ S.drop(u,start); });
+    var n = S.units(f.v), drop = n*S.uh+20, dur = Math.max(0.8,drop/700);
+    S.piles[g] = [];
+    for (var j=0;j<n;j++){
+      var id = S.own("unit_"+call.n+"_"+g+"_"+j), p = S.unit(g,j);
+      kit.add(id,"kv_box",{x:p.x,y:p.y+drop,w:p.w,h:p.h,fill:S.gcol(g),z:2},start,{how:"none"});
+      kit.to(id,{y:p.y},start,dur,"inout");
+      S.piles[g].push(id);
+    }
+    S.label(g,start);
+    S.land(f,call.n,start,tw);
+  });
+};
+
+PIECES["Gap asker"] = function(call,kit){
+  var S = kit.KV, s = call.settings||{}, key = String(s.group||call.target||"");
+  var g = S.facts[key] ? S.facts[key].g : (S.info[key] ? key : S.groups[S.k-1]);
+  var t = wordT(kit,s.ask_word,call.t0), end = null;
+  kit.calls.forEach(function(c){
+    if (c.name!=="Pile raiser") return;
+    idsOf(c,kit).forEach(function(i){
+      var w = c.settings&&c.settings.value_word&&c.settings.value_word[i];
+      var tw = wordT(kit,w,c.t1);
+      if (S.facts[i].g===g && tw>t && end===null) end = Math.max(t+0.45,tw-0.3);
+    });
+  });
+  if (end===null) kit.calls.forEach(function(c){ if (end===null && c.t0>t+0.5) end = c.t0; });
+  S.shrink(t-0.35);
+  var x = S.cx(g), o = S.outline[g];
+  var top = o ? o.top-90 : S.top(g)-160;
+  var size = Math.max(180,Math.min(420,(top-S.ceil)/0.78));
+  S.text(S.own("ask_gap"),{x:x,y:Math.max(S.ceil+size*0.4,top-size*0.38),text:"?",size:size,color:S.vcol(g)},t,"pop",0.25);
+  if (end!==null) kit.remove("ask_gap",end,0.12);
+  delete S.stage.ask_gap;
+  S.label(g,t);
+};
+
+PIECES["People regrouper"] = function(call,kit){
+  var S = kit.KV, W = S.W, H = S.H, s = call.settings||{}, ids = idsOf(call,kit);
+  var t = wordT(kit,s.start_word,call.t0);
+  var gs = ids.length ? ids.map(function(i){ return S.facts[i].g; }) : S.groups.slice();
+  gs = gs.filter(function(g,i){ return gs.indexOf(g)===i; }).sort(function(a,b){ return S.col(a)-S.col(b); });
+  S.clear(t); S.open = null;
+  if (ids.length) S.wipe(S.facts[ids[0]].role,t);
+  S.heading(call,t);
+  S.persons.forEach(function(p){ if (gs.indexOf(p.g)<0) S.home(p,t); });
+  var bw = W/gs.length;
+  gs.forEach(function(g,k){
+    var ps = S.of(g), cols = Math.max(1,Math.ceil(Math.sqrt(ps.length*1.8))), rows = Math.ceil(ps.length/cols);
+    var cw = bw*0.82/cols, rh = Math.min(0.42*H/Math.max(1,rows),cw*2.3), x = (k+0.5)*bw;
+    S.awake[g] = true;
+    ps.forEach(function(p,i){
+      S.walk(p,x+(i%cols-(cols-1)/2)*cw,0.555*H-(rows-1-Math.floor(i/cols))*rh,rh*0.94,S.vcol(g),t+(i%cols)*0.02,0.8);
+    });
+    var text = String(S.info[g].people);
+    S.text(S.own("size_"+g),{x:x,y:0.605*H,text:text,size:S.fit(text,130,bw*0.8),color:S.vcol(g)},t+0.4,"pop");
+    S.label(g,t+0.1*k,x,bw);
+  });
+};
+
+PIECES["Pile lifter"] = function(call,kit){
+  var S = kit.KV, W = S.W, H = S.H, s = call.settings||{};
+  var list = [s.first,s.second].filter(function(i){ return S.facts[i]; });
+  if (list.length<2) list = String(call.target||"").split(/[\s,]+/).filter(function(i){ return S.facts[i]; });
+  if (list.length<2) list = idsOf(call,kit);
+  var fs = list.slice(0,2).map(function(i){ return S.facts[i]; });
+  if (fs.length<2) return kit.fault("Pile lifter needs two values from the facts.");
+  if (!S.facts[s.first]){
+    fs.sort(function(a,b){ return a.v-b.v; });
+    if (/larger/i.test(String(s.first))) fs.reverse();
+  } else if (fs[1].id===s.first) fs.reverse();
+  var t = call.t0;
+  kit.calls.forEach(function(c){
+    if (c.name!=="People regrouper" || c.n>=call.n || c.t1<call.t0-0.5) return;
+    var rt = wordT(kit,c.settings&&c.settings.start_word,c.t0);
+    t = Math.min(t,rt+0.85);
+  });
+  var gs = fs.map(function(f){ return f.g; });
+  var kept = gs.filter(function(g){ return S.labels[g]; });
+  kept.forEach(function(g){ delete S.stage["label_"+g]; });
+  S.clear(t); S.open = null;
+  kept.forEach(function(g){ S.labels[g] = 1; S.stage["label_"+g] = 1; });
+  S.wipe(fs[0].role,t); S.heading(call,t);
+  S.persons.forEach(function(p){ if (gs.indexOf(p.g)<0) S.home(p,t); });
+  var most = Math.max(fs[0].v,fs[1].v,1);
+  var per = Math.min(0.50*H/S.whole,0.31*H/most);
+  fs.forEach(function(f,k){
+    var bw = W/2, x = (k+0.5)*bw, ps = S.of(f.g);
+    var cols = Math.max(1,Math.ceil(Math.sqrt(ps.length*2))), rows = Math.ceil(ps.length/cols);
+    var cw = bw*0.86/cols, rh = Math.min(0.2*H/Math.max(1,rows),cw*2.3);
+    var ph = f.v*per, n = Math.max(1,S.units(f.v)), uh = ph/n;
+    S.awake[f.g] = true;
+    ps.forEach(function(p,i){
+      var px = x+(i%cols-(cols-1)/2)*cw, py = S.base-(rows-1-Math.floor(i/cols))*rh;
+      S.walk(p,px,py-ph,rh*0.94,S.vcol(f.g),t,0.8);
+    });
+    for (var j=0;j<n;j++){
+      var id = S.own("lift_"+call.n+"_"+k+"_"+j), y = S.base-(j+1)*uh;
+      kit.add(id,"kv_box",{x:k*bw+5+(j*7%5),y:y+ph+4,w:bw-12-(j*11%7),h:Math.max(1.5,uh-Math.min(2.5,uh*0.25)),fill:S.gcol(f.g),z:2},t,{how:"none"});
+      kit.to(id,{y:y},t,0.8,"inout");
+    }
+    var inside = ph>=330, text = String(f.v), size = S.fit(text,320,bw*0.75);
+    var vy = inside ? S.base-ph/2 : Math.max(S.ceil+size*0.4,S.base-ph-rows*rh-size*0.36-30);
+    var vid = S.own("val_"+f.g+"_"+call.n), tv = t+(inside?0.6:0.25);
+    S.text(vid,{x:x,y:vy,size:size,color:inside?S.on(S.gcol(f.g)):S.vcol(f.g),num:0,dec:f.dec},tv);
+    kit.to(vid,{num:f.v},tv,0.5,"out");
+    S.label(f.g,t+0.1*k,x,bw);
+  });
+  S.source(fs[0],t+0.3);
+};
+})();
+</script>
+<script>window.__DATA={"frame": [1080, 1920], "fps": 30, "look": {"ground": "#f3e7d3", "ground_neutral": "#f3e7d3", "ground_believe": "#2e3b60", "ground_record": "#09090b", "ground_later": "#dbe6ed", "ink_dark": "#161314", "ink_light": "#f6f2e5", "band": "#191a23", "asleep": "#50586b", "awake": "#f3e7d3", "carrier": "#f75a1a", "carrier_line": "#da5017", "outline": "#a4a9b7", "caption_dim": "#a5abb9", "source": "#acb2c2"}, "font": "'Bahnschrift SemiBold Condensed', 'Bahnschrift', 'Arial Narrow', sans-serif", "words": [{"i": 0, "w": "Fifty", "s": 0.15, "e": 0.48}, {"i": 1, "w": "coins.", "s": 0.48, "e": 0.8}, {"i": 2, "w": "That", "s": 1.25, "e": 1.54}, {"i": 3, "w": "is", "s": 1.54, "e": 1.73}, {"i": 4, "w": "what", "s": 1.73, "e": 2.01}, {"i": 5, "w": "the", "s": 2.01, "e": 2.24}, {"i": 6, "w": "poorest", "s": 2.24, "e": 2.66}, {"i": 7, "w": "half", "s": 2.66, "e": 2.95}, {"i": 8, "w": "would", "s": 2.95, "e": 3.27}, {"i": 9, "w": "hold,", "s": 3.27, "e": 3.55}, {"i": 10, "w": "if", "s": 3.73, "e": 3.92}, {"i": 11, "w": "the", "s": 3.92, "e": 4.16}, {"i": 12, "w": "world", "s": 4.16, "e": 4.49}, {"i": 13, "w": "shared", "s": 4.49, "e": 4.86}, {"i": 14, "w": "evenly.", "s": 4.86, "e": 5.23}, {"i": 15, "w": "The", "s": 5.68, "e": 5.92}, {"i": 16, "w": "real", "s": 5.92, "e": 6.2}, {"i": 17, "w": "number?", "s": 6.2, "e": 6.58}, {"i": 18, "w": "Take", "s": 7.03, "e": 7.31}, {"i": 19, "w": "one", "s": 7.31, "e": 7.54}, {"i": 20, "w": "hundred", "s": 7.54, "e": 7.96}, {"i": 21, "w": "people", "s": 7.96, "e": 8.33}, {"i": 22, "w": "and", "s": 8.33, "e": 8.57}, {"i": 23, "w": "one", "s": 8.57, "e": 8.81}, {"i": 24, "w": "hundred", "s": 8.81, "e": 9.23}, {"i": 25, "w": "coins.", "s": 9.23, "e": 9.55}, {"i": 26, "w": "Now", "s": 10.0, "e": 10.24}, {"i": 27, "w": "look", "s": 10.24, "e": 10.52}, {"i": 28, "w": "at", "s": 10.52, "e": 10.71}, {"i": 29, "w": "what", "s": 10.71, "e": 10.99}, {"i": 30, "w": "people", "s": 10.99, "e": 11.37}, {"i": 31, "w": "earn.", "s": 11.37, "e": 11.65}, {"i": 32, "w": "The", "s": 12.1, "e": 12.33}, {"i": 33, "w": "richest", "s": 12.33, "e": 12.75}, {"i": 34, "w": "ten", "s": 12.75, "e": 12.99}, {"i": 35, "w": "take", "s": 12.99, "e": 13.27}, {"i": 36, "w": "fifty-two.", "s": 13.27, "e": 13.73}, {"i": 37, "w": "The", "s": 14.18, "e": 14.42}, {"i": 38, "w": "middle", "s": 14.42, "e": 14.79}, {"i": 39, "w": "forty", "s": 14.79, "e": 15.12}, {"i": 40, "w": "take", "s": 15.12, "e": 15.4}, {"i": 41, "w": "forty.", "s": 15.4, "e": 15.73}, {"i": 42, "w": "The", "s": 16.18, "e": 16.42}, {"i": 43, "w": "poorest", "s": 16.42, "e": 16.83}, {"i": 44, "w": "fifty", "s": 16.83, "e": 17.16}, {"i": 45, "w": "take", "s": 17.16, "e": 17.44}, {"i": 46, "w": "eight.", "s": 17.44, "e": 17.77}, {"i": 47, "w": "Now", "s": 18.22, "e": 18.46}, {"i": 48, "w": "look", "s": 18.46, "e": 18.74}, {"i": 49, "w": "at", "s": 18.74, "e": 18.93}, {"i": 50, "w": "what", "s": 18.93, "e": 19.21}, {"i": 51, "w": "people", "s": 19.21, "e": 19.58}, {"i": 52, "w": "own.", "s": 19.58, "e": 19.82}, {"i": 53, "w": "The", "s": 20.27, "e": 20.51}, {"i": 54, "w": "richest", "s": 20.51, "e": 20.93}, {"i": 55, "w": "ten", "s": 20.93, "e": 21.16}, {"i": 56, "w": "hold", "s": 21.16, "e": 21.44}, {"i": 57, "w": "seventy-six.", "s": 21.44, "e": 22.0}, {"i": 58, "w": "The", "s": 22.45, "e": 22.68}, {"i": 59, "w": "middle", "s": 22.68, "e": 23.06}, {"i": 60, "w": "forty", "s": 23.06, "e": 23.38}, {"i": 61, "w": "hold", "s": 23.38, "e": 23.67}, {"i": 62, "w": "twenty-two.", "s": 23.67, "e": 24.18}, {"i": 63, "w": "And", "s": 24.63, "e": 24.86}, {"i": 64, "w": "the", "s": 24.86, "e": 25.1}, {"i": 65, "w": "poorest", "s": 25.1, "e": 25.52}, {"i": 66, "w": "fifty?", "s": 25.52, "e": 25.84}, {"i": 67, "w": "Two.", "s": 26.29, "e": 26.53}, {"i": 68, "w": "Half", "s": 26.98, "e": 27.26}, {"i": 69, "w": "of", "s": 27.26, "e": 27.45}, {"i": 70, "w": "all", "s": 27.45, "e": 27.69}, {"i": 71, "w": "people,", "s": 27.69, "e": 28.06}, {"i": 72, "w": "on", "s": 28.24, "e": 28.43}, {"i": 73, "w": "two", "s": 28.43, "e": 28.67}, {"i": 74, "w": "coins.", "s": 28.67, "e": 29.0}], "length": 30.8, "facts": [["e_top", "set even", "role neutral", "group top (richest ten)", "10 people", "10 coins", "-", "arithmetic: an even split"], ["e_mid", "set even", "role neutral", "group mid (middle forty)", "40 people", "40 coins", "-", "arithmetic: an even split"], ["e_bot", "set even", "role neutral", "group bot (poorest fifty)", "50 people", "50 coins", "-", "arithmetic: an even split"], ["i_top", "set income", "role record", "group top (richest ten)", "10 people", "52 coins", "2021", "World Inequality Report 2022"], ["i_mid", "set income", "role record", "group mid (middle forty)", "40 people", "40 coins", "2021", "World Inequality Report 2022"], ["i_bot", "set income", "role record", "group bot (poorest fifty)", "50 people", "8 coins", "2021", "World Inequality Report 2022"], ["w_top", "set wealth", "role later", "group top (richest ten)", "10 people", "76 coins", "2021", "World Inequality Report 2022"], ["w_mid", "set wealth", "role later", "group mid (middle forty)", "40 people", "22 coins", "2021", "World Inequality Report 2022"], ["w_bot", "set wealth", "role later", "group bot (poorest fifty)", "50 people", "2 coins", "2021", "World Inequality Report 2022"]], "head": {"whole": "all coins | unit: coin", "people": "the world's people", "set": "even | role: neutral ;; income | role: record ;; wealth | role: later", "carrier": "bot", "opens": "e_bot | hidden: w_bot", "ends": "w_bot | w_top", "missing": "pauses after 17 (0.5 s) and 66 (0.4 s) are shorter than the 0.8 s a question needs; pause after \"Two\" (0.4 s) is shorter than the 1 to 1.5 s of nothing; no agent answers an open question with a pile, so Gap asker lies on top of Pile raiser; Pile lifter cannot take over piles with outlines, so People regrouper comes first; the carrier falls from 50 to 2, so no Frame breaker ending with a value going past the old one, and its old outline is not on the last picture; no believe set in the facts"}, "assets": {}, "rows": {"1": {"call": 1, "heading": "Coins for the poorest fifty, shared evenly", "small": ""}, "2": {"call": 2, "heading": "If shared evenly", "small": ""}, "3": {"call": 3, "heading": "Income by group", "small": ""}, "4": {"call": 4, "heading": "Income by group", "small": ""}, "5": {"call": 5, "heading": "Income by group", "small": ""}, "6": {"call": 6, "heading": "Income by group", "small": ""}, "7": {"call": 7, "heading": "Wealth by group", "small": ""}, "8": {"call": 8, "heading": "Wealth by group", "small": ""}, "9": {"call": 9, "heading": "Wealth by group", "small": ""}, "10": {"call": 10, "heading": "Wealth by group", "small": ""}, "11": {"call": 11, "heading": "Wealth by group", "small": "Poorest fifty hold these coins"}}, "calls": [{"top": false, "name": "Big opener", "first": 0, "last": 14, "target": "e_bot", "settings_text": "under = people", "idea": "fifty huge, poorest half beneath", "n": 1, "settings": {"value": "e_bot", "under": "people", "note": ""}, "row": {"call": 1, "heading": "Coins for the poorest fifty, shared evenly", "small": ""}, "t0": 0.15, "t1": 5.23}, {"top": false, "name": "Answer holder", "first": 15, "last": 17, "target": "w_bot", "settings_text": "mark = at once", "idea": "\"real\" opens the empty place", "n": 2, "settings": {"value": "w_bot", "hidden": "w_bot", "move_word": 16, "mark": "at once", "note": ""}, "row": {"call": 2, "heading": "If shared evenly", "small": ""}, "t0": 5.68, "t1": 6.58}, {"top": false, "name": "Crowd opener", "first": 18, "last": 22, "target": "income", "settings_text": "way = walk", "idea": "one hundred people walk in", "n": 3, "settings": {"start_word": 18, "way": "walk", "note": "Call is 5 words, under six, so way is stand. The leader's walk setting is overridden by the rule."}, "row": {"call": 3, "heading": "Income by group", "small": ""}, "t0": 7.03, "t1": 8.57}, {"top": false, "name": "Pile maker", "first": 23, "last": 31, "target": "income", "settings_text": "people = return to the row", "idea": "hundred coins fall, then \"earn\"", "n": 4, "settings": {"start_word": 23, "full_word": 24, "people": "return to the row", "note": ""}, "row": {"call": 4, "heading": "Income by group", "small": ""}, "t0": 8.57, "t1": 11.65}, {"top": false, "name": "Share dealer", "first": 32, "last": 46, "target": "i_top i_mid i_bot", "settings_text": "last = remainder", "idea": "eight coins are left over", "n": 5, "settings": {"ids": ["i_top", "i_mid", "i_bot"], "wake": {"i_top": 33, "i_mid": 38, "i_bot": 43}, "value_word": {"i_top": 36, "i_mid": 41, "i_bot": 46}, "last": "remainder", "note": "Leader set last = remainder, but the facts do not show that the state taken over is one full pile, so the plain setting 'dealt' is used."}, "row": {"call": 5, "heading": "Income by group", "small": ""}, "t0": 12.1, "t1": 17.77}, {"top": false, "name": "Level marker", "first": 47, "last": 52, "target": "income", "settings_text": "turn = big heading", "idea": "\"own\" turns everything at once", "n": 6, "settings": {"old_ids": ["e_top", "e_mid", "e_bot"], "sink_word": 52, "turn": "big heading", "note": ""}, "row": {"call": 6, "heading": "Income by group", "small": ""}, "t0": 18.22, "t1": 19.82}, {"top": false, "name": "Pile raiser", "first": 53, "last": 62, "target": "w_top w_mid", "settings_text": "over = pass the line", "idea": "top breaks its old outline", "n": 7, "settings": {"ids": ["w_top", "w_mid"], "value_word": {"w_top": 57, "w_mid": 62}, "note": "The idea 'top breaks its old outline' conflicts with Pile raiser, which keeps new piles inside old outlines. Plain setting used; leader's 'over = pass the line' not applied."}, "row": {"call": 7, "heading": "Wealth by group", "small": ""}, "t0": 20.27, "t1": 24.18}, {"top": false, "name": "Pile raiser", "first": 63, "last": 67, "target": "w_bot", "settings_text": "over = stay under", "idea": "\"Two\" lands far below eight", "n": 8, "settings": {"ids": ["w_bot"], "value_word": {"w_bot": 67}, "note": "Pause after \"Two\" (0.4 s) is shorter than the 1 to 1.5 s of nothing this call needs."}, "row": {"call": 8, "heading": "Wealth by group", "small": ""}, "t0": 24.63, "t1": 26.53}, {"top": true, "name": "Gap asker", "first": 63, "last": 66, "target": "w_bot", "settings_text": "", "idea": "question mark, everything stands still", "n": 9, "settings": {"group": "w_bot", "ask_word": 66, "note": "-"}, "row": {"call": 9, "heading": "Wealth by group", "small": ""}, "t0": 24.63, "t1": 25.84}, {"top": false, "name": "People regrouper", "first": 68, "last": 74, "target": "w_bot w_top", "settings_text": "", "idea": "\"Half\" steps out as one group", "n": 10, "settings": {"ids": ["w_bot", "w_top"], "start_word": 68, "note": ""}, "row": {"call": 10, "heading": "Wealth by group", "small": ""}, "t0": 26.98, "t1": 29.0}, {"top": true, "name": "Pile lifter", "first": 72, "last": 74, "target": "w_bot w_top", "settings_text": "first = the smaller pile", "idea": "fifty people stand on two coins", "n": 11, "settings": {"first": "w_bot", "second": "w_top", "wake": {"on": 72, "two": 73, "coins": 74}, "note": ""}, "row": {"call": 11, "heading": "Wealth by group", "small": "Poorest fifty hold these coins"}, "t0": 28.24, "t1": 29.0}], "fixes": []};document.fonts.ready.then(()=>{});FLOOR.start(__DATA,document.querySelector('canvas'));</script>

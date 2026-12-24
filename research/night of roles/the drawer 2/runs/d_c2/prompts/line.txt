@@ -1,0 +1,160 @@
+You draw 1 pieces for a short vertical video. Each is written once and then used by many videos with other inputs.
+
+THE FIXED FORM OF A PIECE. Plain browser JavaScript; no imports, no network, no timers, no Math.random, no Date.
+KINDS["<id>"] = (function(){ ...helpers... return { draw(c, p, kit){...}, box(p){...}, report(p){...} }; })();
+- c is a canvas 2d context on a frame 1080 x 1920 px. Leave it as you found it (save / restore).
+- p are the props. p.x, p.y = the MIDDLE of your slot, p.w, p.h = its size (usually 960 x 1100, may differ: compute everything from them).
+  p.s = where the piece is in its states: 0 = first, 1 = second ... any number between = on the way. p.t = seconds, only for small idle movement.
+  p.col = {ground, ink, paper, accent, second, third}, hex colours. The piece's inputs are props too.
+- Code glides p.s from one state to the next, so every number between must give a sensible in-between picture (things move, grow, slide, fade; nothing pops in).
+  It is the same object in every state.
+- draw paints inside the slot only. The ground colour is already painted behind it.
+- box(p) returns [x0, y0, x1, y1] in frame px: the outline of what draw paints for these props.
+- report(p) returns {state: "<name of the state nearest to p.s>", anchors: {...}}.
+- All text goes through c.fillText, at least 40 px high, wholly inside the slot, never over other text.
+- Nothing from the example inputs is typed into the code: every name and number comes from p.
+
+BEFORE the code of each piece, answer this checklist for it, one short line each, as // comments at the top of its code (after the === line). Then write code that keeps every answer.
+// 1 STATES: for each state, the thing a viewer sees that the state before did not have.
+// 2 MOVES: which values glide with p.s, and what is seen half way between each two states (never a pop).
+// 3 BOX: how wide and tall the drawing is in each state as shares of the slot (a settled state uses at least 60% of the slot's width or height) and the box(p) formula that gives exactly that.
+// 4 ANCHORS: what report() gives and how it is computed.
+// 5 INPUTS: what changes with twice as many items, names three times as long, numbers in the millions, a tiny number: how the drawing still fits and no text touches text.
+// 6 LEAST SIZES: the smallest text in px (>= 40), the smallest part that matters in px (>= 24).
+// 7 DEPTH: for each solid thing its two tones, its contact shadow and one edge or surface detail.
+// 8 EDGES: what could leave the slot in which state, and what stops it.
+
+PIECE "line": a line chart over years
+states in order (s = 0, 1, 2 ...), each line must be true in the picture:
+  s=0 axes: two axes with the first and last year written
+  s=1 half: the line drawn over the first half of the years
+  s=2 full: the line drawn to the last year
+  s=3 marked: a big dot on the last point with its value written beside it
+what moves: the line draws itself left to right, the dot lands
+inputs: p.points = [[year, value], ...] (3 to 12), p.unit = a prefix for values
+example inputs of one video: {"points": [[2000, 12], [2004, 15], [2008, 22], [2012, 21], [2016, 34], [2020, 48]], "unit": ""}
+
+Answer with the code only. Before each piece write a line `=== <id>` and nothing else between pieces.
+
+YOUR CODE BEFORE:
+// 1 STATES: s0 axes and two years; s1 line to the middle year; s2 line to the last year; s3 big dot and its value.
+// 2 MOVES: the line's right end glides 0-2; the dot drops and grows 2-3, then the value fades in.
+// 3 BOX: about the full width and over 75% of the height in every state: axes and years, plus the falling dot.
+// 4 ANCHORS: the line's tip and the last point, from the same scale as draw.
+// 5 INPUTS: any count of points fits the width; large values turn compact; only two years are written.
+// 6 LEAST SIZES: text 44 px or more; line 24 px thick; final dot radius 30 px.
+// 7 DEPTH: line with a darker under-edge and light top stripe; dot with two tones, shadow and highlight.
+// 8 EDGES: a right gutter holds the value; headroom above the plot holds the falling dot.
+KINDS["line"] = (function(){
+  function cl(v){ return Math.max(0, Math.min(1, v)); }
+  function sm(v){ v = cl(v); return v*v*(3-2*v); }
+  function lp(a,b,t){ return a+(b-a)*t; }
+  function mix(a,b,t){
+    var x = parseInt(a.slice(1),16), y = parseInt(b.slice(1),16);
+    return "rgb(" + [16,8,0].map(function(k){ return Math.round(lp((x>>k)&255, (y>>k)&255, t)); }).join(",") + ")";
+  }
+  function font(px){ return "bold " + px + "px sans-serif"; }
+  function fmt(v,unit){
+    var a = Math.abs(v), u = ["","K","M","B","T"], i = 0, t;
+    if(a >= 10000){
+      while(a >= 999.5 && i < 4){ a /= 1000; i++; }
+      t = (a >= 100 ? Math.round(a) : Math.round(a*10)/10) + u[i];
+    } else t = String(Math.round(a*100)/100);
+    return (v<0?"-":"") + (unit||"") + t;
+  }
+  function layout(c,p){
+    var pts = (p.points||[]).slice().sort(function(a,b){ return a[0]-b[0]; });
+    var L = p.x-p.w/2, T = p.y-p.h/2, last = pts[pts.length-1] || [0,0], first = pts[0] || [0,0];
+    var label = fmt(last[1], p.unit), px = 60;
+    var tw = label.length*px*0.6;
+    if(c){ c.font = font(px); tw = c.measureText(label).width; }
+    var lw = Math.min(p.w*0.3, tw);
+    var left = L+40, right = L+p.w-lw-60, top = T+190, base = T+p.h-110;
+    var vals = pts.map(function(q){ return q[1]; });
+    var lo = Math.min.apply(null,[0].concat(vals)), hi = Math.max.apply(null,[0].concat(vals));
+    if(hi === lo) hi = lo+1;
+    var span = (last[0]-first[0]) || 1;
+    var P = pts.map(function(q){ return [ lp(left+30, right, (q[0]-first[0])/span), lp(base-30, top, (q[1]-lo)/(hi-lo)) ]; });
+    var s = p.s, prog = s <= 1 ? 0.5*sm(s) : 0.5+0.5*sm(s-1);
+    var end = P[P.length-1] || [right,base];
+    var rx = lp(left+30, right, prog), shown = [], tip = P[0] || [left,base];
+    for(var i=0;i<P.length;i++){
+      if(P[i][0] <= rx+0.001){ shown.push(P[i]); tip = P[i]; }
+      else {
+        if(i > 0){
+          var A = P[i-1], B = P[i];
+          tip = [rx, lp(A[1],B[1],(rx-A[0])/((B[0]-A[0])||1))];
+          shown.push(tip);
+        }
+        break;
+      }
+    }
+    var d = cl(s-2), drop = sm(d/0.7);
+    return { L:L, left:left, right:right, top:top, base:base, end:end, shown:shown, tip:tip, prog:prog, d:d, drop:drop,
+      dotY: end[1]-(1-drop)*120, dotR: 30*cl(d*3), label:label, lw:lw, first:first[0], last:last[0] };
+  }
+  function path(c,a,dy){
+    c.beginPath();
+    a.forEach(function(q,i){ if(i) c.lineTo(q[0],q[1]+dy); else c.moveTo(q[0],q[1]+dy); });
+  }
+  return {
+    draw: function(c,p){
+      var q = layout(c,p), k = p.col;
+      c.save();
+      c.lineCap = "round"; c.lineJoin = "round";
+      c.fillStyle = k.ink;
+      c.fillRect(q.left-12, q.top-50, 12, q.base-q.top+62);
+      c.fillRect(q.left-12, q.base, q.L+p.w-10-q.left+12, 12);
+      c.fillStyle = "rgba(0,0,0,0.16)";
+      c.fillRect(q.left, q.base+12, q.L+p.w-10-q.left, 8);
+      c.fillStyle = k.ink; c.font = font(44); c.textBaseline = "middle";
+      c.textAlign = "left"; c.fillText(String(q.first), q.left, q.base+60, 200);
+      c.textAlign = "center"; c.fillText(String(q.last), Math.min(q.right, q.L+p.w-100), q.base+60, 200);
+      if(q.prog > 0 && q.shown.length > 1){
+        var a = q.shown;
+        c.globalAlpha = 0.16; c.fillStyle = k.accent;
+        path(c,a,0); c.lineTo(q.tip[0],q.base); c.lineTo(a[0][0],q.base); c.closePath(); c.fill();
+        c.globalAlpha = 1;
+        c.lineWidth = 24; c.strokeStyle = mix(k.accent,"#000000",0.3); path(c,a,7); c.stroke();
+        c.strokeStyle = k.accent; path(c,a,0); c.stroke();
+        c.lineWidth = 6; c.strokeStyle = "rgba(255,255,255,0.35)"; path(c,a,-6); c.stroke();
+      }
+      if(q.d > 0){
+        c.fillStyle = "rgba(0,0,0," + (0.22*q.drop) + ")";
+        c.beginPath(); c.ellipse(q.end[0]+6, q.end[1]+16, 30, 20, 0, 0, Math.PI*2); c.fill();
+        c.fillStyle = mix(k.accent,"#000000",0.3);
+        c.beginPath(); c.arc(q.end[0], q.dotY, q.dotR, 0, Math.PI*2); c.fill();
+        c.fillStyle = k.accent;
+        c.beginPath(); c.arc(q.end[0]-2, q.dotY-3, q.dotR*0.82, 0, Math.PI*2); c.fill();
+        c.fillStyle = "rgba(255,255,255,0.6)";
+        c.beginPath(); c.arc(q.end[0]-9, q.dotY-11, q.dotR*0.22, 0, Math.PI*2); c.fill();
+        var al = cl((q.d-0.5)*2);
+        if(al > 0){
+          c.globalAlpha = al; c.fillStyle = k.ink; c.font = font(60); c.textAlign = "left";
+          c.fillText(q.label, q.end[0]+44, q.end[1], q.lw);
+        }
+      }
+      c.restore();
+    },
+    box: function(p){
+      var q = layout(null,p), y0 = q.top-50;
+      if(q.d > 0) y0 = Math.min(y0, q.dotY-q.dotR);
+      return [q.left-12, y0, q.L+p.w-10, q.base+86];
+    },
+    report: function(p){
+      var q = layout(null,p);
+      return { state: ["axes","half","full","marked"][Math.round(Math.max(0,Math.min(3,p.s)))],
+        anchors: { tip: [q.tip[0],q.tip[1]], last: [q.end[0],q.end[1]] } };
+    }
+  };
+})();
+
+
+Code ran it on every frame, with the example inputs (A, slot 960 x 1100, ground #1E37D8) and with inputs you had not seen (B: {"points": [[1901, 9800000], [1915, 9100000], [1929, 9400000], [1943, 6000000], [1957, 5200000], [1971, 3900000], [1985, 2100000], [1999, 1900000], [2013, 700000]], "unit": ""}; slot 900 x 900, ground #17171B). It found:
+- [inputs A] CONTRAST state 0: '2000' cannot be read on what lies under it (contrast 2.29): on the ground use p.col.paper or p.col.accent, keep p.col.ink for text on light fills
+- [inputs B] SMALL state 0 'axes': only 0.0% of the slot is painted: draw it much bigger
+- [inputs B] BOXLIE state 1 'half': box(p) says [118, 690, 980, 1426] but the painted outline is [144, 728, 488, 1336]
+- [inputs B] SAME between state 2 and 3: 'full' and 'marked' look almost the same
+- [inputs B] CONTRAST state 0: '1901' cannot be read on what lies under it (contrast 1.08): on the ground use p.col.paper or p.col.accent, keep p.col.ink for text on light fills
+- [inputs B] STAGE BLANK 0.3-0.8 s: nothing on screen
+Mend these, keep the rest. Answer with the whole corrected piece in the same form.

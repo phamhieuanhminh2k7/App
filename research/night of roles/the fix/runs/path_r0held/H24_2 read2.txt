@@ -1,0 +1,1 @@
+{"changes": [ {"kind": "undo", "target": "thing", "name": "office-tower", "moments": [17], "how": "move back to where it was before the earlier move to the right", "amount": "normal", "word": null, "text": null, "old": null, "state": null} ], "assumed": "The note undoes the earlier request to move the office tower to the right."}

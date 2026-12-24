@@ -1,0 +1,1 @@
+{"changes": [{"kind": "longer", "target": "thing", "name": "office-tower", "moments": [18], "how": "stay through the next sentence", "amount": "normal", "word": null, "text": null, "old": null, "state": null}], "assumed": "The tower is the office-tower picture, and the next sentence is 'A page does.' (moment 18)."}

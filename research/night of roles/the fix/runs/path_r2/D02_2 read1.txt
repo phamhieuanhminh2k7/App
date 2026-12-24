@@ -1,0 +1,1 @@
+{"changes": [{"kind": "size", "target": "words", "name": null, "moments": [2], "how": "bigger", "amount": "normal", "word": null, "text": null, "old": null, "state": null}], "assumed": "The note first mentions the paper, then corrects itself to the words, so the words in moment 2 are made bigger."}

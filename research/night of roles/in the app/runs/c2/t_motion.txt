@@ -1,0 +1,29 @@
+## moment 2: enter
+{"1": "rise", "2": "push up"}
+
+## moment 2: act
+{"1": {"in": "pop", "do": "", "of": ""}, "2": {"in": "rise", "do": "", "of": "ceiling."}}
+
+## moment 4: enter
+{"4": "cut"}
+
+## moment 4: act
+{"4": {"in": "slam", "do": "fall", "of": "leaks."}}
+
+## moment 10: enter
+{"10": "push left"}
+
+## moment 10: act
+{"10": {"in": "pop", "do": "split", "of": "split"}}
+
+## moment 18: enter
+{"18": "push left"}
+
+## moment 18: act
+{"18": {"in": "right", "do": "", "of": "coming"}}
+
+## moment 21: enter
+{"21": "clear"}
+
+## moment 21: act
+{"21": {"in": "rise", "do": "", "of": "days.", "arrive": "clear"}}

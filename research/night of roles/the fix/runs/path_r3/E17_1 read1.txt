@@ -1,0 +1,1 @@
+{"changes": [{"kind": "undo", "target": "background", "name": null, "moments": [9, 10], "how": "put back the background from before the darker change", "amount": "normal", "word": null, "text": null, "old": null, "state": null}], "assumed": "Undo the earlier darker background on moments 9 and 10 so the white background returns."}

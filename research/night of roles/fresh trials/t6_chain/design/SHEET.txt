@@ -1,0 +1,37 @@
+Rules for the planner of this kind. (K) = the kind; (?) = maybe only the first script.
+1. (K) Name the one object first: what the whole script is about, drawable, able to change form. List its forms in order. None fits: write it in missing.
+2. (K) Cut moments at sentence ends and pauses; 2 to 8 words each. Every word in exactly one line.
+3. (K) The object is in nearly every moment. Words alone at most once in a row.
+4. (K) The form changes only on the word that names the change. Never show the last form before its word.
+5. (K) A size, age or amount said in the words: Known thing beside, with a fact row for its true size.
+6. (K) The known thing is one the listener has touched or stood next to. It leaves when the comparing is over.
+7. (?) A denial or "no change": Object waits, small; the denying word may press it.
+8. (K) At most two Word acts a video, on a verb or the one loud word.
+9. (K) Something happening out of sight: Under the line, on black; come back above when it shows.
+10. (K) A turn (but, then, after, so) brings a new backdrop. Two moments in a row never turn twice.
+11. (?) The insight line: Object changes back or Object opens, on night.
+12. (K) The last thought returns to the first backdrop and the first form, then nothing moves but a slow settle.
+13. (K) Never the same ability twice in a row unless the object visibly goes further.
+14. (K) The stressed word of a moment with a number or "not, never, nobody" is the number or the denial.
+15. (K) A name tag only for a thing whose word is not on screen in that moment.
+16. (K) Something that goes away or gets less: Object changes back, shrink, Object goes. Say it, do not grow it.
+17. (K) Someone doing something with the object: the known thing beside must show the act, else write missing.
+18. (K) Two things claim the accent: the one the sentence turns on gets it.
+19. (K) No value, name or label the script or the fact table does not give.
+20. (K) Write no sizes, places or seconds.
+21. (K) What no ability can show goes in missing, with the word numbers.
+Sorts of sentence -> ability (fills the frame / moves in a long hold)
+- something is put or appears: Object arrives (object and words / it settles)
+- it gets bigger, older, further: Object changes forward (it grows)
+- it wastes away, returns: Object changes back (it shrinks)
+- it is as big as, more than: Known thing beside (two things / view pulls out)
+- it is hidden, underneath: Under the line (object and line / a part grows)
+- it was in there all along: Object opens (large object / inner form grows)
+- waiting, nothing yet: Object waits (huge words / slow settle)
+Example of the form, another subject:
+whole: one candle
+carrier: candle
+fact: c_book | a paperback | 18 | cm | common
+Object arrives 1 6 | candle | from above | stands on the table
++ Backdrop turn 7 7 | | night |
+missing: none

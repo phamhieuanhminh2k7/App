@@ -1,0 +1,1 @@
+{"changes": [ {"kind": "colour", "target": "words", "name": null, "moments": [19, 20], "how": "yellow", "amount": "normal", "word": null, "text": null, "old": null, "state": null} ], "assumed": "The last two screens are moments 19 and 20, so the on-screen words in those moments become yellow."}

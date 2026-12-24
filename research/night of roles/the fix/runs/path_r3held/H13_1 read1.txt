@@ -1,0 +1,1 @@
+{"changes": [{"kind": "energy", "target": "everything", "name": null, "moments": [1, 2, 3, 4], "how": "calmer", "amount": "normal", "word": null, "text": null, "old": null, "state": null}], "assumed": "The beginning means moments 1 to 4, and hyper means the energy should be calmer."}

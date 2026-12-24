@@ -1,0 +1,40 @@
+p1 | person | MIA | blue, wears a scarf | - | r5 | wants everybody safely home
+p2 | person | OTTO | green, wears a cap | - | r5 | wants the ship ready to fly
+p3 | person | LEA | yellow, wears a cap | - | r5 | wants to fly home alone
+p4 | person | BEN | violet, wears a scarf | - | r5 | wants to rest before the flight
+t1 | thing | - | key | - | r3 | -
+e1 | stand | p1 p2 p3 p4 | One key home. Who wants it alone? | - | r5 | seen
+e2 | walk | p1 p2 | - | - | r3 | seen
+e3 | walk | p3 | - | - | r6 | seen
+e4 | walk | p4 | - | - | r4 | seen
+e5 | work | p2 | OTTO polishes the key. | t1 | r3 | seen
+e6 | walk | p1 | - | - | r2 | seen
+e7 | walk | p2 | - | - | r9 | seen
+e8 | walk | p3 | - | - | r3 | hidden from the viewer
+e9 | work | p1 | MIA plans the way home. | - | r2 | seen
+e10 | take | p3 | - | t1 | r3 | hidden from the viewer
+e11 | work | p2 | OTTO warms the engine. | - | r9 | seen
+e12 | walk | p3 | - | - | r8 | hidden from the viewer
+e13 | work | p4 | - | - | r4 | seen
+e14 | walk | p3 | - | - | r10 | hidden from the viewer
+e15 | walk | p1 | - | - | r3 | seen
+e16 | put | p3 | - | t1 | r10 | hidden from the viewer
+e17 | find | p1 | MIA finds a bit of cap. | t1 | r3 | seen
+e18 | walk | p3 | - | - | r8 | hidden from the viewer
+e19 | alarm | p1 | The key is gone! | - | r3 | seen
+e24 | claim | p1 | MIA: the thief wears a cap. | - | r5 | seen
+e25 | claim | p1 | MIA: OTTO was at the key. | - | r5 | seen
+v1 | vote | p1 | MIA: OTTO. | p2 | r5 | seen
+v2 | vote | p2 | OTTO: LEA. | p3 | r5 | seen
+v3 | vote | p4 | BEN: OTTO. | p2 | r5 | seen
+v4 | vote | p3 | LEA: OTTO. | p2 | r5 | seen
+e26 | thrown out | - | OTTO has to go. | p2 | - | seen
+e27 | walk | p3 | - | - | r10 | seen
+e28 | walk | p1 p4 | OTTO had no key. They search on. | - | r10 | seen
+e29 | work | p3 | - | - | r10 | seen
+e30 | unmask | p1 p3 | LEA hid the key! | p3 | r10 | seen
+e31 | take | p1 | - | t1 | r10 | seen
+e32 | walk | p1 p4 | - | - | r5 | seen
+e33 | walk | p1 p4 | - | - | r3 | seen
+e34 | put | p1 | MIA brings it back. | t1 | r3 | seen
+e35 | end | p1 p4 | The key is back. OTTO was right. | - | r3 | seen

@@ -1,0 +1,1 @@
+{"changes": [ {"kind": "longer", "target": "thing", "name": "globe", "moments": [15], "how": "keep the globe on screen through the flowers line", "amount": "normal", "word": null, "text": null, "old": null, "state": null} ], "assumed": "The globe should stay on screen through the flowers line, moment 15, instead of leaving early."}

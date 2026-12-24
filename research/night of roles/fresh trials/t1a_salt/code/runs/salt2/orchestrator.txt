@@ -1,0 +1,14 @@
+THING: sea glass | One clear drinking glass standing for the sea: plain clear water; a thin river stream pouring into its top; a small rock resting on its rim, rained on, chipping and shrinking as grains slide in; water with a few faint grains; water rising off as vapour while the level drops; dry with a thin white salt crust at the bottom; repeated fill-and-dry leaving thicker salt layers; finally full of clear blue water over a deep salt bed, looking like the first glass with its salt revealed. | lightblue | cm
+BESIDE: teaspoon=14 ; pinch of salt=0.5
+1|salty|paper|low|Glass of clear water, a teaspoon dipping in; on "salty" the spoon lifts out and the glass shudders, "SEA" printed on the glass|teaspoon|shake salty
+2|rivers|blue|low|Spoon gone; on "rivers" a stream starts pouring into the glass from above and the water level climbs|-|-
+3|fresh|blue|right|The stream keeps pouring, clear and clean, and on "fresh" a label "FRESH" appears on the stream|-|punch fresh
+4|salt|night|small|The glass sits still with clear water, a "?" appearing on it on "from"|-|lift salt
+5|rock|cream|low|A small rock rests on the glass rim, rain streaks falling; on "wears" a chip breaks off the rock|-|press rain
+6|little|cream|high|The rock is visibly smaller; on "little" one tiny grain drops into the water|pinch of salt|-
+7|pinch|cream|low|The stream runs over the rock into the glass, carrying a few grains; on "pinch" they enter the water and on "ocean" sink to the bottom|pinch of salt|punch pinch
+8|sun|sky|low|On "sun" the stream and rock are gone and wavy vapour starts rising from the glass; on "lifts" the level begins to drop|-|lift sky
+9|leaves|sky|right|Vapour streams up and on "leaves" the glass is empty of water, a few grains left at the bottom|-|lift leaves
+10|stays|night|low|Still, dry glass; on "stays" the grains show bright as a thin white crust, "SALT" printed on the glass|-|-
+11|millions|orange|left|The glass fills and dries again and again in quick repeats from "millions", each time adding a salt layer, until on "years" the bed is deep|-|punch millions
+12|ocean|paper|low|The salt bed holds still; on "ocean" clear blue water fills the glass above the deep salt, "SEA" printed on it again, then rests|pinch of salt|-

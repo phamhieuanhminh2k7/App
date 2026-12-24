@@ -1,0 +1,1 @@
+{"changes": [{"kind": "time", "target": "label", "name": null, "moments": [9], "how": "later", "amount": "normal", "word": "hands", "text": null, "old": null, "state": null}], "assumed": "The note means the label 7 should appear at the word 'hands' (moment 10) instead of at moment 9."}

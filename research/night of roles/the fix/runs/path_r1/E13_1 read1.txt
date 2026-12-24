@@ -1,0 +1,1 @@
+{"changes": [{"kind": "longer", "target": "thing", "name": "office-tower", "moments": [18], "how": "keep the office-tower picture on through the next sentence", "amount": "normal", "word": null, "text": null, "old": null, "state": null}], "assumed": ""}

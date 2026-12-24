@@ -1,0 +1,1 @@
+{"changes": [{"kind": "size", "target": "beside", "name": "finger", "moments": [9, 25], "how": "bigger", "amount": "much", "word": null, "text": null, "old": null, "state": null}], "assumed": "The note asks to enlarge the finger beside the paper in moments 9 and 25, where it appears."}

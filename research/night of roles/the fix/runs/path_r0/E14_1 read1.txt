@@ -1,0 +1,1 @@
+{"changes": [ {"kind": "idea", "target": "thing", "name": null, "moments": [], "how": "replace the disliked picture with another picture", "amount": "normal", "word": null, "text": null, "old": null, "state": null} ], "assumed": "The note does not say which picture or moment it means, so this assumes the user dislikes a picture and wants a different one."}

@@ -1,0 +1,5 @@
+  draw carried: ok  $0.1140  64.3 s
+  draw chart: ok  $0.1098  65.55 s
+  draw map: ok  $0.1386  75.93 s
+  draw figure: ok  $0.2023  126.07 s
+missing: none 126 s

@@ -1,0 +1,1 @@
+{"changes": [ {"kind": "size", "target": "thing", "name": "phone-blank-screen", "moments": [14], "how": "bigger", "amount": "much", "word": null, "text": null, "old": null, "state": null} ], "assumed": "The phone in the video is the phone-blank-screen picture in moment 14."}

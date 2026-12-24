@@ -1,0 +1,5 @@
+(A new hard job written by the examiner: all six hard jobs of TEST JOBS had been run.) H7. A night at a fire station (animation).
+Order: "60 seconds, side and top drawn: a fire station with 2 trucks and 5 firefighters (two red helmets, two yellow, one white chief), a pole, an alarm lamp, a town map strip with 3 streets, a burning bakery, a hydrant, hoses, a cat on the roof. The narrator tells the night; a clock shows the time; the camera moves to whatever is spoken of."
+First write the narrator's 12 to 14 lines with start and end seconds (part of the order, fixed before anything).
+Smooth: every narrator line is acted inside its seconds; no two things in one place; the camera shows what the line speaks of, large enough; nothing on screen says a value before the voice; a firefighter is always where the story says (on a truck, on foot, on the roof); water flows only from a hose joined to the hydrant; the fire only gets smaller once water hits it; one fix touching one thing changes nothing else.
+No sound, silent.

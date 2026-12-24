@@ -1,0 +1,28 @@
+# 24 NEW NOTES, written after round 1, run only when the path was frozen. Nothing in the path was changed because of them.
+from notes import *
+NOTES = [
+ N("H01", "D", "size", "bro the finger is microscopic, pump it up... the whole paper bit where the finger is", lambda x: x.share(TH, M(9), bigger), [(TH + "|label|beside:.*", SHAPE, M(9)), (WD, SHAPE, M(9))]),
+ N("H02", "D", "colour", "for the space part can the sky go black", lambda x: x.share("ground", M(16), colour("black", "night")), [("ground", ["colour"], M(16, 17)), (WD, ["colour"], M(16, 17))]),
+ N("H03", "D", "remove", "no moon. take it away", lambda x: x.share("beside:moon", M(17, 18, 19), gone, .9), [("beside:moon", None, None)]),
+ N("H04", "D", "speed", "speed up the start, the first couple of lines drag", lambda x: x.share(TH, M(1, 2), faster), [(TH, ["speed"], M(1, 2, 3))]),
+ N("H05", "D", "move", "nudge the words up a little on the very first screen", lambda x: x.share(WD, M(1), lambda o, n: n and o["y"] - n["y"] > 20), [(WD, ["x", "y"], M(1))]),
+ N("H06", "D", "missing", "the bird looks weird", lambda x: True, []),
+ N("H07", "D", "two", "warmer background on the last line and make the paper smaller there", lambda x: x.share("ground", M(26), colour(*WARM)) and x.share(TH, M(26), smaller), [("ground", ["colour"], M(26)), (TH + "|label|beside:.*", SHAPE, M(26)), (WD, ["colour", "x", "y", "w", "h"], M(26))]),
+ N("H08", "D", "text", "on the moon bit the number on the paper should read 42x not 42", lambda x: x.share("label", M(17), lambda o, n: n and "42x" in n["text"].lower().replace(" ", "")), [("label", ["text"], M(17, 18, 19)), (TH, ["label"], None)]),
+ N("H09", "R", "size", "honeycomb's too small at the end", lambda x: x.share("thing:comb", M(19, 20), bigger), [("thing:comb", SHAPE, None), (WD, SHAPE, M(19, 20))]),
+ N("H10", "R", "colour", "paint the flowers pink", lambda x: x.share("thing:flowers", M(15), colour("pink"), .9), [("thing:flowers", ["colour"], None)]),
+ N("H11", "R", "move", "globe to the left pls", lambda x: x.share("thing:globe", M(11, 12, 13, 14), left), [("thing:globe", ["x", "y"], None), (WD, ["x", "y"], M(11, 12, 13, 14))]),
+ N("H12", "R", "remove", "i don't want any words on the flowers screen", lambda x: x.share(WD, M(15), gone, .9), [(WD, None, M(15))]),
+ N("H13", "R", "calmer", "the beginning is too hyper", lambda x: calmer(x, "thing:spoon", M(1, 2)), [(TH, ["speed", "act"], rng(1, 8)), (WD, ["act", "enter"], rng(1, 8))]),
+ N("H14", "R", "look", "make it feel like a kids video, fun colours", lambda x: x.share("ground", ALL, lambda o, n: n and n["colour"] != o["colour"]) or x.share(TH, ALL, lambda o, n: n and n["colour"] != o["colour"]), [("ground", ["colour"], None), (TH, ["colour", "speed", "act"], None), (WD, ["colour", "enter", "act"], None)]),
+ N("H15", "R", "add", "throw in a clock somewhere while he talks about their whole lives", lambda x: x.added(M(5)), [("thing:.*clock.*", None, M(5, 4)), (WD, ["x", "y", "w", "h"], M(4, 5))]),
+ N("H16", "R", "longer", "don't switch away from the globe so fast, hold it over the flowers line", lambda x: len(x.seen(x.ta, "thing:globe", M(15))) >= .7 * len(x.frames(M(15))), [("thing:globe|thing:flowers", None, M(15)), (WD, ["x", "y", "w", "h"], M(15))]),
+ N("H17", "E", "size", "shrink the counting card, it's huge", lambda x: x.share("thing:counting card", M(15), smaller), [("thing:counting card|label", SHAPE, M(15)), (WD, SHAPE, M(15))]),
+ N("H18", "E", "remove", "no need for the brackets around his face", lambda x: x.share("thing:brackets", M(3), gone, .9), [("thing:brackets|label", None, M(3)), (WD, ["x", "y", "w", "h"], M(3))]),
+ N("H19", "E", "colour", "the office building in red please", lambda x: x.share("thing:office-tower", M(17), colour("red"), .9), [("thing:office-tower", ["colour"], None)]),
+ N("H20", "E", "idea", "the phone thing is weak, come up with something better", lambda x: redone(x, M(14)), [(TH + "|label|beside:.*", None, M(14)), (WD, ["x", "y", "w", "h", "act", "enter"], M(14))]),
+ N("H21", "E", "earlier", "show the charge tag sooner, on \"invoice\"", lambda x: earlier(x, on("thing:labels", state="charge"), M(4), .3), [("thing:labels", ["state"], M(4)), ("label", ["text"], M(4))]),
+ N("H22", "E", "missing", "why is the car there", lambda x: True, []),
+ N("H23", "E", "look", "tone it down, this is for a bank, make it look serious", lambda x: look(x, DARK), [("ground", ["colour"], None), (TH, ["colour", "speed", "act"], None), (WD, ["colour", "enter", "act"], None)]),
+ N("H24", "E", "contradict", "scrap what i said, the tower was fine where it was", lambda x: x.share("thing:office-tower", M(17), left), [("thing:office-tower|label", ["x", "y"], M(17))], before=prior(M(17), dx=270), earlier_note="move the tower to the right"),
+]

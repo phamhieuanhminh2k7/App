@@ -1,0 +1,1 @@
+{"changes": [{"kind": "simpler", "target": "thing", "name": "labels", "moments": [4], "how": "reduce the clutter around the invoice label", "amount": "normal", "word": null, "text": null, "old": null, "state": null}], "assumed": "The note means the labels picture in moment 4 looks cluttered around the invoice label, so it should be simplified."}

@@ -1,0 +1,2 @@
+{"role": "retry bars", "model": "sonnet", "model_ids": ["claude-sonnet-5-6"], "in": 5606, "out": 4632, "cache_written": 0, "cache_read": 0, "dollars": 0.057532, "seconds": 29.55, "start": 1798125193.64, "try": 1, "ok": true, "error": "", "think": false, "effort": null, "plain": false}
+{"role": "retry cook", "model": "sonnet", "model_ids": ["claude-sonnet-5-6"], "in": 6947, "out": 6977, "cache_written": 0, "cache_read": 0, "dollars": 0.083664, "seconds": 43.26, "start": 1798125193.64, "try": 1, "ok": true, "error": "", "think": false, "effort": null, "plain": false}

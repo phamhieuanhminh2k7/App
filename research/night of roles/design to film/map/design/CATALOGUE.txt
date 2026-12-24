@@ -1,0 +1,32 @@
+VIEWS, named by what fills the frame and not by kilometres: globe = the round world; region = the one thing small with its neighbours, or two places and the way between them; close = the one thing about half the frame wide; ground = parts inside it, like streets or fields. (A view may be bare = nothing coloured, awake = many places lit, owned = areas in their sides' colours, or in `point`)
+Two sorts. SCENE calls own the view: every word of the script lies in exactly one. TOP calls lie on a scene and must fit inside its words.
+"takes over" and "leaves" are written view + paint. "same" = what stood there stays.
+
+SCENES
+Globe - the whole round world from space; places wake or go dark one by one or all but some; turns to another side | takes over: any, or nothing | leaves: globe awake or globe bare | settings: wake all, wake all but the one, wake some, put to sleep, turn, stand still
+Travel - one unbroken camera move between far and near, or sideways to another place | takes over: any | leaves: any | settings: in, out, along; lands on globe, region, close, ground
+Owners - areas take their side's colour, lose it, change hands, split or join, each with its name if wanted | takes over: region or close, any paint | leaves: same view owned, or bare | settings: spread, drain, change hands, split, join; names on, names off; bright, dimmed
+Course - a border, river, road, wall or route is drawn along its real course; or erased, moved to another course, broken, laid beside a second one so that the ground between them shows | takes over: region or close, any paint | leaves: same view, the course stays or is gone | settings: draw, erase, move, break, fade to a trace, second course; colour of a side, neutral or point
+Change of shape - one area grows or shrinks from one real outline to another, step by step or at once; may vanish, or come back | takes over: region or close, any paint | leaves: same view, new outline | settings: grow, shrink, vanish, come back, split; old outline stays as a thin trace, or not
+Versions - the same ground as two sides (or two times) tell it, one after the other: only what they disagree about changes colour | takes over: region or close, any paint | leaves: same view owned by the version shown last | settings: first version, second version, both by turns; name of the version on, off
+Damage - an area is hurt or healed where it lies: cracks run through it, it floods, dries out, burns, is covered, becomes a hole; or it closes and turns green again | takes over: region, close or ground, any paint | leaves: same view, the scar stays or is healed | settings: crack, flood, dry, burn, cover, hole, heal; at once, bit by bit; whole area, part
+Handing over - one area comes loose and is given, pushed back, taken, refused, brought home or swallowed | takes over: close, any paint | leaves: close owned, the area in a side's place, or home again | settings: give, push back, take, refuse, bring home; one way, to and fro
+Size against size - a true size shown by laying one area on or into another: copies fill the big one and are counted, or one lies on the other, or a rest is left | takes over: region or close, any paint | leaves: same view, both outlines | settings: fill with copies, lay over, side by side, rest left over; times shown, times not shown
+Moving away - an area, a town or a crowd of small things goes from one place to another, all at once or bit by bit, and leaves an empty outline | takes over: region, close or ground, any paint | leaves: same view, old place empty, new place filled | settings: at once, bit by bit, comes back; people, buildings, goods, water
+Under and over - the ground is cut open or seen from the side: height, depth, what lies below, what sinks or rises | takes over: close or ground | leaves: ground bare | settings: open, close again, sink, rise, dig; depth shown, not shown | not drawn
+Stay - the view stands: either TOPS do the work on it, or nothing new comes so that a word can land | takes over: any | leaves: same | settings: tops work, still
+
+TOPS
+Marker - a pulsing dot that finds a place, or several dots that light and go out one by one; with or without a sign over it | on: any view | leaves: dot stays, or gone | settings: dot, dot with question, dot with name; comes, moves on, goes; one, several; whose colour
+Year - a big year over the map, in the colour of the side or state it belongs to | on: region, close, ground | leaves: gone at the end of its call | settings: comes, runs forward, runs back
+Number - one measured number with its unit, above the thing it measures | on: any | leaves: gone | settings: count up, count down, stands; belongs to which thing
+Name - the name of a place, water, road or area lies on it | on: any | leaves: stays till the next travel, or gone | settings: land, water, way, point; comes, goes, crossed out
+Vehicle - one vehicle, or a line of them, rides a real course and leaves a trail, arrives, turns back or stops short | on: any | leaves: trail stays, or gone | settings: plane, ship, train, truck, walker, rider, pack animal; goes, comes back, stops short, again and again; one, a line; trail on, off; carries: nothing, goods, people, a building
+Sign - one thing is planted on an area, or pulled out, or falls | on: close, ground | leaves: stands, or gone | settings: flag, house, tower, fence, tree, machine, crate; planted, pulled out, falls; whose colour
+Figures - simple people stand, gather, part, walk off or shrink in number; one may wear a badge | on: close, ground | leaves: stand, or gone | settings: one, two, few, many; comes, parts, leaves; badge: none, crown, helmet, tool
+Speech tag - a side says at most 3 words out of its own ground; the other may answer | on: close, region | leaves: gone | settings: one side, answer; whose colour
+Verdict - a round plate lands on a thing and judges it; or is taken off again | on: any | leaves: gone together with what it judged, or alone | settings: cross, tick, question; removes the thing, leaves the thing
+Outline - a bright line runs round an area to say "this one" | on: any | leaves: stays, or gone | settings: comes, goes; whose colour or neutral
+Arrows - many small ones flow between two places, more or fewer | on: region, globe | leaves: gone | settings: in, out, both ways; thickens, thins, stops | not drawn
+
+NEVER CALL (always there, by code): captions, the ground with coast and water, the slow drift, the shadows and glow

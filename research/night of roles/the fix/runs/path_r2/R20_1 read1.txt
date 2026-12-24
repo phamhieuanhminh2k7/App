@@ -1,0 +1,1 @@
+{"changes": [ {"kind": "time", "target": "thing", "name": "jar", "moments": [9], "how": "later", "amount": "normal", "word": "fill", "text": null, "old": null, "state": "full"} ], "assumed": "The jar should stay empty until the narrator says 'fill'."}

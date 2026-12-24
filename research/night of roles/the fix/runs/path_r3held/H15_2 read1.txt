@@ -1,0 +1,1 @@
+{"changes": [ {"kind": "add", "target": "beside", "name": "clock", "moments": [5], "how": "a clock placed somewhere on screen while the narrator talks about their whole lives", "amount": "normal", "word": "their", "text": null, "old": null, "state": null} ], "assumed": "The video has no clock, so I added one beside the spoon during moment 5."}

@@ -1,0 +1,81 @@
+{
+ "one answer, before": {
+  "dollars": 0.00045310000000000006,
+  "credits": 0.453,
+  "read_fresh_or_written": 1249,
+  "read_from_cache": 0,
+  "written_by_it": 407,
+  "seconds": 3.3,
+  "answer": "=== t_colour ===\n{\"1\": \"night\", \"7\": \"cream\"}"
+ },
+ "one answer, stripped": {
+  "dollars": 0.0002212,
+  "credits": 0.221,
+  "read_fresh_or_written": 1207,
+  "read_from_cache": 0,
+  "written_by_it": 201,
+  "seconds": 2.4,
+  "answer": "=== t_colour ===\n{\"1\": \"night\", \"7\": \"cream\"}"
+ },
+ "crew of 6, before (the shared text in every message)": {
+  "dollars": 0.00554,
+  "credits": 5.539,
+  "read_fresh_or_written": 20370,
+  "read_from_cache": 0,
+  "written_by_it": 2935
+ },
+ "crew of 6, stripped (shared text in the system part, one goes first)": {
+  "dollars": 0.002103,
+  "credits": 2.104,
+  "read_fresh_or_written": 6709,
+  "read_from_cache": 13475,
+  "written_by_it": 1255
+ },
+ "its members, one by one": [
+  {
+   "credits": 0.678,
+   "read_fresh_or_written": 3364,
+   "read_from_cache": 0,
+   "written_by_it": 10
+  },
+  {
+   "credits": 0.231,
+   "read_fresh_or_written": 669,
+   "read_from_cache": 2695,
+   "written_by_it": 140
+  },
+  {
+   "credits": 0.318,
+   "read_fresh_or_written": 669,
+   "read_from_cache": 2695,
+   "written_by_it": 315
+  },
+  {
+   "credits": 0.269,
+   "read_fresh_or_written": 669,
+   "read_from_cache": 2695,
+   "written_by_it": 217
+  },
+  {
+   "credits": 0.346,
+   "read_fresh_or_written": 669,
+   "read_from_cache": 2695,
+   "written_by_it": 370
+  },
+  {
+   "credits": 0.262,
+   "read_fresh_or_written": 669,
+   "read_from_cache": 2695,
+   "written_by_it": 203
+  }
+ ],
+ "a system part over 20,000 letters, by a file": {
+  "dollars": 0.0013932000000000003,
+  "credits": 1.393,
+  "read_fresh_or_written": 12297,
+  "read_from_cache": 0,
+  "written_by_it": 327,
+  "seconds": 3.0,
+  "answer": "=== t_colour ===\n\n| # | Phrase | Ground set | Words | Accent |\n|---|---|---|---|---|\n| 1 | \"The night before\" | night | light | one warm accent |\n| 7 | \"In eighteen eighty-five\" | cream (old paper) | "
+ }
+}

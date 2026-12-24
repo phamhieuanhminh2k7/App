@@ -1,0 +1,1 @@
+{"changes": [{"kind": "energy", "target": "thing", "name": "paper", "moments": [11], "how": "calmer", "amount": "normal", "word": null, "text": null, "old": null, "state": null}], "assumed": "Read 'chill it out' as calmer energy for the paper in moment 11, where it fights back."}

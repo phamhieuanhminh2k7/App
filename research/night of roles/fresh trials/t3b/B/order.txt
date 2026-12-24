@@ -1,0 +1,36 @@
+You write the WHOLE animation of this order, as one JavaScript file.
+ORDER: "60 seconds, side and top drawn: a fire station with 2 trucks and 5 firefighters (two red helmets, two yellow, one white chief), a pole, an alarm lamp, a town map strip with 3 streets, a burning bakery, a hydrant, hoses, a cat on the roof. The narrator tells the night; a clock shows the time; the camera moves to whatever is spoken of."
+Silent. Flat, rich, clear cartoon drawing; big things; the world is seen from the side, the map strip from the top; 3 named streets (Oak, Mill, River); the bakery is on Mill Street.
+Wanted: every narrator line is acted inside its seconds; no two things in one place; the camera (a smooth zoom/pan of the world) shows what the line speaks of, large; nothing on screen says a value before the voice; a firefighter is always where the story says (on a truck, on foot, on the roof); water flows only from a hose joined to the hydrant; the fire only gets smaller once water hits it.
+THE NARRATOR, fixed: [line, start s, end s, text, things the line speaks of]. The page gives you these as window.LINES.
+[[1,0,4,"Nine at night. The station is quiet: two trucks, five firefighters.",["station"]],
+[2,4,9,"Two red helmets, two yellow, and the chief in white.",["R1","R2","Y1","Y2","C"]],
+[3,9,13.5,"Then the alarm lamp starts to flash.",["lamp"]],
+[4,13.5,18,"One by one they slide down the pole.",["pole"]],
+[5,18,22.5,"The map shows the way: the bakery on Mill Street is burning.",["map"]],
+[6,22.5,27.5,"Both trucks roll out and race across town.",["truck1","truck2"]],
+[7,27.5,32,"At the bakery, flames climb out of the windows.",["bakery","fire"]],
+[8,32,37,"A yellow helmet joins the hose to the hydrant.",["hydrant","Y1"]],
+[9,37,42,"Water on! The red helmets hit the fire, and it shrinks.",["fire","R1","R2"]],
+[10,42,46.5,"But look: a cat is stuck on the roof.",["cat"]],
+[11,46.5,52,"The chief climbs up and carries it down.",["C","cat"]],
+[12,52,56,"The last flame is out.",["bakery"]],
+[13,56,60,"Before midnight they are home again.",["station"]]]
+
+THE CONTRACT:
+The page: one canvas 1080x1920. Your file is plain browser JavaScript (no libraries, no images, no sound, no external fetch, no Math.random - frames must be the same every time) and defines two globals:
+  window.render(ctx, t)  draws the whole frame at second t (0..60). The page then draws the narrator's subtitle itself over y 1750..1900: keep that band free.
+  window.report(t)       tells what the frame at t shows (truthfully): {
+    boxes: {name:[x,y,w,h] in SCREEN pixels, only for things visible on screen at t}
+       names: station, truck1, truck2, pole, lamp, map, bakery, fire, hydrant, hose, cat, R1, R2 (red helmets), Y1, Y2 (yellow), C (chief, white)
+    crew: {R1,R2,Y1,Y2,C: one of "upstairs","pole","station","truck1","truck2","hydrant","front","roof","moving"},
+    lamp: true if flashing, hose: true if the hose is joined to the hydrant, water: true if water is flowing,
+    fire: size 0..1, cat: "roof"|"carried"|"ground"|"truck", clock: "HH:MM" }
+Rules a code check runs every 0.1 s:
+- In the second half of every narrator line, each thing the line speaks of is visible, inside the frame, and at least one of them is at least 220 px wide or tall (a person or cat at least 150 px tall).
+- No two firefighters overlap by more than 35% of the smaller box; the two trucks never overlap.
+- Lamp never flashes before second 9. Fire is not shown before second 18. Water only while hose is true. Fire never gets smaller before water first flows. Fire is 0 at second 55.
+- Clock starts 21:00 and never shows 23:00 or later before second 56.
+- crew at the end of the line: line 1 none on trucks; line 6 all on truck1/truck2; line 8 Y1 at hydrant; line 9 R1,R2 at front; line 11 C on roof or front (with the cat carried or on the ground); line 13 all at station/upstairs/truck.
+- A firefighter is never on a roof unless the story says (only C). The whole night is acted: every line changes something inside its seconds.
+Check your answer against every rule before you give it. Answer with only the JavaScript file.

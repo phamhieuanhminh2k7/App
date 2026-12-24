@@ -1,0 +1,190 @@
+{
+ "frames": 963,
+ "drawing": "../../drawings/snowball.py",
+ "colour": "snow",
+ "states": [
+  {
+   "at": 0,
+   "place": "small",
+   "ground": "night",
+   "beside": [],
+   "speed": "normal"
+  },
+  {
+   "at": 28,
+   "knobs": {
+    "days": 0.3
+   }
+  },
+  {
+   "at": 111,
+   "place": "small",
+   "ground": "night",
+   "beside": [],
+   "speed": "normal"
+  },
+  {
+   "at": 182,
+   "place": "small",
+   "ground": "night",
+   "beside": [],
+   "speed": "normal"
+  },
+  {
+   "at": 206,
+   "knobs": {
+    "days": 0
+   }
+  },
+  {
+   "at": 240,
+   "place": "low",
+   "ground": "night",
+   "beside": [],
+   "speed": "normal"
+  },
+  {
+   "at": 249,
+   "knobs": {
+    "days": 0.3
+   }
+  },
+  {
+   "at": 289,
+   "knobs": {
+    "days": 1
+   }
+  },
+  {
+   "at": 339,
+   "place": "low",
+   "ground": "night",
+   "beside": [],
+   "speed": "normal"
+  },
+  {
+   "at": 345,
+   "knobs": {
+    "days": 2
+   }
+  },
+  {
+   "at": 375,
+   "place": "low",
+   "ground": "blue",
+   "beside": [],
+   "speed": "normal"
+  },
+  {
+   "at": 388,
+   "knobs": {
+    "days": 3
+   },
+   "speed": "slow"
+  },
+  {
+   "at": 418,
+   "knobs": {
+    "grow": 1
+   }
+  },
+  {
+   "at": 460,
+   "place": "left",
+   "ground": "blue",
+   "beside": [],
+   "speed": "normal"
+  },
+  {
+   "at": 504,
+   "knobs": {
+    "circle": 0.6
+   }
+  },
+  {
+   "at": 515,
+   "knobs": {
+    "circle": 1
+   }
+  },
+  {
+   "at": 558,
+   "place": "low",
+   "ground": "orange",
+   "beside": [
+    "person"
+   ],
+   "speed": "normal"
+  },
+  {
+   "at": 570,
+   "knobs": {
+    "grow": 2,
+    "circle": 0
+   }
+  },
+  {
+   "at": 634,
+   "place": "low",
+   "ground": "blue",
+   "beside": [
+    "person"
+   ],
+   "speed": "normal"
+  },
+  {
+   "at": 639,
+   "knobs": {
+    "cut": 1
+   }
+  },
+  {
+   "at": 681,
+   "knobs": {
+    "cut": 2
+   }
+  },
+  {
+   "at": 744,
+   "place": "small",
+   "ground": "night",
+   "beside": [],
+   "speed": "normal"
+  },
+  {
+   "at": 789,
+   "knobs": {
+    "grow": 0,
+    "cut": 0,
+    "days": 0
+   }
+  },
+  {
+   "at": 816,
+   "place": "low",
+   "ground": "night",
+   "beside": [],
+   "speed": "normal"
+  },
+  {
+   "at": 835,
+   "knobs": {
+    "snow": 1
+   }
+  },
+  {
+   "at": 864,
+   "place": "low",
+   "ground": "night",
+   "beside": [],
+   "speed": "normal"
+  },
+  {
+   "at": 900,
+   "knobs": {
+    "snow": 2
+   }
+  }
+ ],
+ "acts": []
+}

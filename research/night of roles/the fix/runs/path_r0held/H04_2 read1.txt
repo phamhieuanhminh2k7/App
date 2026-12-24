@@ -1,0 +1,1 @@
+{"changes": [ {"kind": "speed", "target": "everything", "name": null, "moments": [1, 2], "how": "faster", "amount": "normal", "word": null, "text": null, "old": null, "state": null} ], "assumed": "I took 'the first couple of lines' to mean moments 1 and 2."}

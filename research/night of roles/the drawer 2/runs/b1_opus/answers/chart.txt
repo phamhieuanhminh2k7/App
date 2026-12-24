@@ -1,0 +1,299 @@
+=== bars
+KINDS["bars"] = (function(){
+  const names = ["axis", "grown", "biggest", "alone"];
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const mixN = (a, b, u) => a + (b - a) * u;
+  const ease = u => u * u * (3 - 2 * u);
+  const seg = (s, a, b) => ease(clamp((s - a) / (b - a), 0, 1));
+  const rgb = h => { h = String(h).replace("#", ""); if (h.length === 3) h = h.replace(/./g, "$&$&"); return [0, 2, 4].map(i => parseInt(h.substr(i, 2), 16) || 0); };
+  const mix = (a, b, u) => { const A = rgb(a), B = rgb(b); return "rgb(" + A.map((v, i) => Math.round(mixN(v, B[i], u))).join(",") + ")"; };
+  const lum = h => { const v = rgb(h); return v[0] * 0.3 + v[1] * 0.59 + v[2] * 0.11; };
+  const front = col => Math.abs(lum(col.paper) - lum(col.ground)) >= Math.abs(lum(col.ink) - lum(col.ground)) ? col.paper : col.ink;
+  let mc;
+  const wide = (t, size) => {
+    if (mc === undefined) { try { mc = document.createElement("canvas").getContext("2d"); } catch (e) { mc = null; } }
+    if (!mc) return t.length * size * 0.6;
+    mc.font = "bold 100px Arial"; return mc.measureText(t).width * size / 100;
+  };
+  const fit = (texts, w, max) => Math.min(max, Math.floor(100 * w / Math.max(1, ...texts.map(t => wide(t, 100)))));
+  const cut = (t, w, size) => { if (wide(t, size) <= w) return t; while (t.length > 1 && wide(t + "…", size) > w) t = t.slice(0, -1); return t.trim() + "…"; };
+  const decOf = v => Math.min(2, (String(v).split(".")[1] || "").length);
+  const form = (v, mode) => {
+    if (mode === 0) return { div: 1, suf: "", dec: decOf(v) };
+    const a = Math.abs(v), div = a >= 1e9 ? 1e9 : a >= 1e6 ? 1e6 : a >= 1e3 ? 1e3 : 1, suf = div === 1e9 ? "B" : div === 1e6 ? "M" : div === 1e3 ? "K" : "";
+    return { div, suf, dec: mode === 1 && (a / div).toFixed(1).slice(-1) !== "0" ? 1 : 0 };
+  };
+  const write = (v, f, unit) => (v < 0 ? "-" : "") + unit + (Math.abs(v) / f.div).toFixed(f.dec).replace(/\B(?=(\d{3})+(?!\d))/g, ",") + f.suf;
+  const geo = p => {
+    const s = clamp(p.s, 0, 3), unit = String(p.unit || "");
+    const items = (p.items || []).map(a => ({ name: String(a[0]), v: Number(a[1]) || 0 })), n = Math.max(1, items.length);
+    const x0 = p.x - p.w * 0.49, x1 = p.x + p.w * 0.49, y0 = p.y - p.h * 0.49, y1 = p.y + p.h * 0.49, cw = (x1 - x0) / n;
+    // names: one row if they fit, else staggered over two or three rows
+    let k = 1, nw = cw * 0.92, ns = fit(items.map(i => i.name), nw, 60);
+    while (ns < 42 && k < Math.min(3, n)) { k++; nw = cw * (2 * k + 1) / 3 * 0.94; ns = fit(items.map(i => i.name), nw, 48); }
+    ns = Math.max(42, ns);
+    const floor = y1 - k * ns * 1.2 - 16;
+    // values: written in full if they fit, else shortened
+    const vw = cw * 0.96;
+    let mode = 0, vs = 0;
+    for (; mode < 3; mode++) { vs = fit(items.map(i => write(i.v, form(i.v, mode), unit)), vw, 68); if (vs >= 42) break; }
+    mode = Math.min(mode, 2); vs = Math.max(42, vs);
+    let best = 0;
+    items.forEach((it, i) => { if (it.v > items[best].v) best = i; });
+    const top = items.length ? Math.max(0, items[best].v) : 0, m = top || 1;
+    const second = Math.max(0, ...items.filter((_, i) => i !== best).map(i => i.v)) / m;
+    const bigText = items.length ? write(items[best].v, form(items[best].v, mode), unit) : "";
+    const bs = Math.max(vs, fit([bigText], x1 - x0, Math.floor(p.h * 0.17)));
+    const H1 = floor - y0 - 14 - 0.95 * vs, lift = Math.max(0, 0.95 * vs + 8 - 0.6 * H1 * (1 - second));
+    const H3 = H1 - lift - 0.95 * (bs - vs), r = seg(s, 2, 2.5), grow = seg(s, 2.4, 3), H = mixN(H1, H3, r);
+    const bw = Math.min(cw * 0.66, 240);
+    const bars = items.map((it, i) => {
+      const a = 0.4 * i / n, g = seg(s, a, a + 0.6), cx = x0 + cw * (i + 0.5), h = H * Math.max(0, it.v) / m * g, isBest = i === best;
+      const size = isBest ? mixN(vs, bs, grow) : vs, text = write(it.v * g, form(it.v, mode), unit), room = isBest ? mixN(vw, x1 - x0, grow) : vw;
+      const tw = Math.min(room, wide(text, size)), base = floor - h - 14 - size * 0.15 - (isBest ? lift * r : 0);
+      const name = cut(it.name, nw, ns), hw = Math.min(nw, wide(name, ns)) / 2;
+      return { cx, h, isBest, size, text, room, base, on: clamp((s - a) / 0.25, 0, 1),
+        tx: clamp(cx, x0 + tw / 2, x1 - tw / 2), name, nx: clamp(cx, x0 + hw, x1 - hw), ny: floor + 14 + ns * 0.95 + (i % k) * ns * 1.2 };
+    });
+    return { s, x0, x1, y0, floor, bw, bars, best, ns, nw, bottom: floor + 16 + k * ns * 1.2 };
+  };
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col, fg = front(col), hot = seg(g.s, 1, 2), dim = seg(g.s, 2, 2.8);
+      c.save();
+      c.textAlign = "center"; c.textBaseline = "alphabetic";
+      g.bars.forEach(b => {
+        const x = b.cx - g.bw / 2, y = g.floor - b.h, fade = b.isBest ? 1 : 1 - 0.74 * dim;
+        if (b.h > 0.5) {
+          const r = Math.min(16, b.h / 2, g.bw / 4);
+          c.globalAlpha = fade;
+          c.fillStyle = b.isBest ? mix(col.second, col.accent, hot) : col.second;
+          c.beginPath(); c.roundRect(x, y, g.bw, b.h, [r, r, 0, 0]); c.fill();
+          c.save(); c.clip();
+          c.fillStyle = "rgba(0,0,0,0.14)"; c.fillRect(x + g.bw * 0.82, y, g.bw * 0.18, b.h);
+          c.fillStyle = "rgba(255,255,255," + (0.2 + (b.isBest ? hot * 0.08 * Math.sin((p.t || 0) * 2) : 0)) + ")";
+          c.fillRect(x + g.bw * 0.08, y, g.bw * 0.07, b.h);
+          c.restore();
+        }
+        if (b.on > 0) {
+          c.globalAlpha = b.on * (b.isBest ? 1 : 1 - 0.6 * dim);
+          c.fillStyle = fg; c.font = "bold " + b.size + "px Arial";
+          c.fillText(b.text, b.tx, b.base, b.room);
+        }
+        c.globalAlpha = b.isBest ? 1 : 1 - 0.5 * dim;
+        c.fillStyle = fg; c.font = "bold " + g.ns + "px Arial";
+        c.fillText(b.name, b.nx, b.ny, g.nw);
+      });
+      c.globalAlpha = 1; c.fillStyle = fg;
+      c.beginPath(); c.roundRect(g.x0, g.floor - 4, g.x1 - g.x0, 8, 4); c.fill();
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p);
+      const top = Math.min(g.floor - 4, ...g.bars.filter(b => b.on > 0).map(b => b.base - b.size * 0.8));
+      return [g.x0, top, g.x1, g.bottom];
+    },
+    report(p) {
+      const g = geo(p), b = g.bars[g.best], anchors = { floor: [p.x, g.floor] };
+      if (b) { anchors.biggest = [b.cx, g.floor - b.h]; anchors.value = [b.tx, b.base - b.size * 0.36]; }
+      return { state: names[Math.round(g.s)], anchors };
+    }
+  };
+})();
+=== ring
+KINDS["ring"] = (function(){
+  const names = ["empty", "filled", "apart", "beside"];
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const mixN = (a, b, u) => a + (b - a) * u;
+  const ease = u => u * u * (3 - 2 * u);
+  const seg = (s, a, b) => ease(clamp((s - a) / (b - a), 0, 1));
+  const rgb = h => { h = String(h).replace("#", ""); if (h.length === 3) h = h.replace(/./g, "$&$&"); return [0, 2, 4].map(i => parseInt(h.substr(i, 2), 16) || 0); };
+  const mix = (a, b, u) => { const A = rgb(a), B = rgb(b); return "rgb(" + A.map((v, i) => Math.round(mixN(v, B[i], u))).join(",") + ")"; };
+  const lum = h => { const v = rgb(h); return v[0] * 0.3 + v[1] * 0.59 + v[2] * 0.11; };
+  const front = col => Math.abs(lum(col.paper) - lum(col.ground)) >= Math.abs(lum(col.ink) - lum(col.ground)) ? col.paper : col.ink;
+  let mc;
+  const wide = (t, size) => {
+    if (mc === undefined) { try { mc = document.createElement("canvas").getContext("2d"); } catch (e) { mc = null; } }
+    if (!mc) return t.length * size * 0.6;
+    mc.font = "bold 100px Arial"; return mc.measureText(t).width * size / 100;
+  };
+  const cut = (t, w, size) => { if (wide(t, size) <= w) return t; while (t.length > 1 && wide(t + "…", size) > w) t = t.slice(0, -1); return t.trim() + "…"; };
+  const wrap = (text, w, size) => {
+    const out = []; let line = "";
+    text.split(/\s+/).filter(Boolean).forEach(word => {
+      const next = line ? line + " " + word : word;
+      if (line && wide(next, size) > w) { out.push(line); line = word; } else line = next;
+    });
+    if (line) out.push(line);
+    return out;
+  };
+  const setLabel = (text, w) => {
+    for (let m = 1; m <= 3; m++) for (let size = 64; size >= (m < 3 ? 48 : 42); size -= 2) {
+      const lines = wrap(text, w, size);
+      if (lines.length <= m && lines.every(l => wide(l, size) <= w)) return { lines, size };
+    }
+    const all = wrap(text, w, 42), lines = all.slice(0, 3);
+    if (all.length > 3) lines[2] = all.slice(2).join(" ");
+    return { lines: lines.map(l => cut(l, w, 42)), size: 42 };
+  };
+  const geo = p => {
+    const s = clamp(p.s, 0, 3), P = clamp(Number(p.percent) || 0, 0, 100), dec = P % 1 ? 1 : 0;
+    const x0 = p.x - p.w * 0.49, x1 = p.x + p.w * 0.49, h = p.h * 0.97;
+    const em = wide(P.toFixed(dec) + "%", 100) / 100;
+    // last state: ring left, words right
+    const R3 = Math.min(p.w * 0.19, h * 0.3), rx3 = x0 + R3 * 1.12, colL = rx3 + R3 * 1.12 + p.w * 0.03, CW = x1 - colL, tx3 = (colL + x1) / 2;
+    const lab = setLabel(String(p.label || ""), CW), n = lab.lines.length, L3 = lab.size;
+    const P3 = Math.min(CW / em, h * 0.4), gap3 = P3 * 0.16, tot3 = P3 * 0.74 + gap3 + n * L3 * 1.2, top3 = p.y - tot3 / 2;
+    const pb3 = top3 + P3 * 0.74, lt3 = pb3 + gap3;
+    // first states: ring in the middle, label under it; same line breaks in both places
+    const longest = Math.max(1, ...lab.lines.map(l => wide(l, 100))) / 100;
+    const L1 = Math.max(L3, Math.min(84, L3 * 1.35, p.w * 0.94 / longest)), gap1 = h * 0.025, block = n * L1 * 1.2;
+    const R1 = Math.max(40, Math.min(p.w * 0.42, (h - block - gap1) / 2.24)), tot1 = R1 * 2.24 + gap1 + block, top1 = p.y - tot1 / 2;
+    const ry1 = top1 + R1 * 1.12, ri = R1 * 0.7, P1 = Math.max(42, Math.min(ri * 0.78, ri * 1.35 / em)), pb1 = ry1 + P1 * 0.36, lt1 = top1 + R1 * 2.24 + gap1;
+    const u = seg(s, 2, 2.75), v = seg(s, 2.2, 3), g = seg(s, 0, 1), pull = seg(s, 1, 2);
+    const R = mixN(R1, R3, u), rx = mixN(p.x, rx3, u), ry = mixN(ry1, p.y, u), f = P / 100 * g, mid = -Math.PI / 2 + Math.PI * f;
+    const d = R * 0.09 * pull * (1 + 0.08 * Math.sin((p.t || 0) * 2));
+    return { s, R, rx, ry, f, mid, d, pull, th: R * 0.3, sx: rx + Math.cos(mid) * d, sy: ry + Math.sin(mid) * d,
+      text: (P * g).toFixed(dec) + "%", on: clamp(s / 0.25, 0, 1), ps: mixN(P1, P3, v), tx: mixN(p.x, tx3, v), pb: mixN(pb1, pb3, v),
+      lines: lab.lines, ls: mixN(L1, L3, v), lt: mixN(lt1, lt3, v), room: mixN(p.w * 0.96, CW, v), longest };
+  };
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col, fg = front(col), A = -Math.PI / 2, T = Math.PI * 2, rad = g.R - g.th / 2;
+      const arc = (x, y, a, b) => { c.beginPath(); c.arc(x, y, rad, A + T * a, A + T * b); c.stroke(); };
+      c.save();
+      c.lineCap = "butt"; c.lineWidth = g.th; c.strokeStyle = mix(col.ground, fg, 0.3);
+      if (g.f < 1) arc(g.rx, g.ry, g.f, 1);
+      if (g.f > 0) {
+        c.globalAlpha = 0.3; arc(g.rx, g.ry, 0, g.f); c.globalAlpha = 1;       // the place the slice came from
+        c.strokeStyle = col.accent; arc(g.sx, g.sy, 0, g.f);
+        c.lineWidth = g.th * 0.1; c.strokeStyle = "rgba(255,255,255,0.22)";    // light along the outer side
+        c.beginPath(); c.arc(g.sx, g.sy, g.R - g.th * 0.14, A, A + T * g.f); c.stroke();
+        c.strokeStyle = "rgba(0,0,0,0.14)";                                    // shade along the inner side
+        c.beginPath(); c.arc(g.sx, g.sy, g.R - g.th * 0.95, A, A + T * g.f); c.stroke();
+      }
+      c.fillStyle = fg; c.textAlign = "center"; c.textBaseline = "alphabetic";
+      if (g.on > 0) {
+        c.globalAlpha = g.on; c.font = "bold " + g.ps + "px Arial";
+        c.fillText(g.text, g.tx, g.pb, g.room); c.globalAlpha = 1;
+      }
+      c.font = "bold " + g.ls + "px Arial";
+      g.lines.forEach((l, i) => c.fillText(l, g.tx, g.lt + g.ls * (0.92 + 1.2 * i), g.room));
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p), b = [g.rx - g.R, g.ry - g.R, g.rx + g.R, g.ry + g.R];
+      const add = (x0, y0, x1, y1) => { b[0] = Math.min(b[0], x0); b[1] = Math.min(b[1], y0); b[2] = Math.max(b[2], x1); b[3] = Math.max(b[3], y1); };
+      if (g.f > 0) add(g.sx - g.R, g.sy - g.R, g.sx + g.R, g.sy + g.R);
+      if (g.on > 0) { const w = Math.min(g.room, wide(g.text, g.ps)) / 2; add(g.tx - w, g.pb - g.ps * 0.74, g.tx + w, g.pb + g.ps * 0.03); }
+      if (g.lines.length) { const w = Math.min(g.room, g.longest * g.ls) / 2; add(g.tx - w, g.lt, g.tx + w, g.lt + g.lines.length * g.ls * 1.2); }
+      return b;
+    },
+    report(p) {
+      const g = geo(p), r = g.R - g.th / 2;
+      return { state: names[Math.round(g.s)], anchors: {
+        ring: [g.rx, g.ry], slice: [g.sx + Math.cos(g.mid) * r, g.sy + Math.sin(g.mid) * r],
+        percent: [g.tx, g.pb - g.ps * 0.36], label: [g.tx, g.lt + g.lines.length * g.ls * 0.6] } };
+    }
+  };
+})();
+=== line
+KINDS["line"] = (function(){
+  const names = ["axes", "half", "full", "marked"];
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const mixN = (a, b, u) => a + (b - a) * u;
+  const ease = u => u * u * (3 - 2 * u);
+  const seg = (s, a, b) => ease(clamp((s - a) / (b - a), 0, 1));
+  const rgb = h => { h = String(h).replace("#", ""); if (h.length === 3) h = h.replace(/./g, "$&$&"); return [0, 2, 4].map(i => parseInt(h.substr(i, 2), 16) || 0); };
+  const mix = (a, b, u) => { const A = rgb(a), B = rgb(b); return "rgb(" + A.map((v, i) => Math.round(mixN(v, B[i], u))).join(",") + ")"; };
+  const lum = h => { const v = rgb(h); return v[0] * 0.3 + v[1] * 0.59 + v[2] * 0.11; };
+  const front = col => Math.abs(lum(col.paper) - lum(col.ground)) >= Math.abs(lum(col.ink) - lum(col.ground)) ? col.paper : col.ink;
+  let mc;
+  const wide = (t, size) => {
+    if (mc === undefined) { try { mc = document.createElement("canvas").getContext("2d"); } catch (e) { mc = null; } }
+    if (!mc) return t.length * size * 0.6;
+    mc.font = "bold 100px Arial"; return mc.measureText(t).width * size / 100;
+  };
+  const fit = (t, w, max) => Math.max(42, Math.min(max, Math.floor(100 * w / Math.max(1, wide(t, 100)))));
+  const write = (v, unit) => {
+    const dec = Math.min(2, (String(v).split(".")[1] || "").length);
+    return (v < 0 ? "-" : "") + unit + Math.abs(v).toFixed(dec).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  };
+  const geo = p => {
+    const s = clamp(p.s, 0, 3), data = (p.points || []).map(a => [Number(a[0]) || 0, Number(a[1]) || 0, String(a[0])]).sort((a, b) => a[0] - b[0]);
+    if (!data.length) data.push([0, 0, ""]);
+    const x0 = p.x - p.w * 0.49, x1 = p.x + p.w * 0.49, y0 = p.y - p.h * 0.49, y1 = p.y + p.h * 0.49;
+    const first = data[0], last = data[data.length - 1], r = Math.min(p.w, p.h) * 0.028;
+    const text = write(last[1], String(p.unit || "")), room = p.w * 0.3, vs = fit(text, room, Math.max(42, Math.min(120, p.h * 0.1))), tw = Math.min(room, wide(text, vs));
+    const xl = x0 + 5, xr = x1 - tw - r * 1.8;
+    const yw = p.w * 0.4, ys = Math.min(fit(first[2], yw, 60), fit(last[2], yw, 60));
+    const axis = y1 - ys * 1.2 - 24, top = y0 + Math.max(r * 3.2, vs * 0.5);
+    // the scale starts at zero, unless the values differ so little that nothing would show
+    const vals = data.map(d => d[1]), lo0 = Math.min(...vals), hi = Math.max(...vals), span = hi - lo0;
+    const lo = lo0 < 0 ? lo0 : (span > 0 && span < hi * 0.15 ? lo0 - span * 0.5 : 0), range = hi - lo || 1, years = last[0] - first[0] || 1;
+    const pts = data.map(d => [xl + (xr - xl) * (d[0] - first[0]) / years, axis - (axis - top) * (d[1] - lo) / range]);
+    const f = 0.5 * seg(s, 0, 1) + 0.5 * seg(s, 1, 2), xh = xl + (xr - xl) * f, path = [pts[0]];
+    if (f >= 1) path.push(...pts.slice(1));
+    else for (let i = 1; i < pts.length; i++) {
+      const a = pts[i - 1], b = pts[i];
+      if (b[0] <= xh) { path.push(b); continue; }
+      const u = (xh - a[0]) / (b[0] - a[0] || 1);
+      path.push([xh, mixN(a[1], b[1], u)]); break;
+    }
+    const end = pts[pts.length - 1], land = seg(s, 2, 2.65), say = seg(s, 2.45, 3);
+    const lw = Math.min(yw, wide(last[2], ys)) / 2, from = Math.max(y0 + r * 1.7, end[1] - p.h * 0.16);
+    return { s, x0, x1, y0, xl, xr, r, axis, top, pts, path, f, end, land, say, text, room, vs, tw, ys, yw,
+      firstYear: data.length > 1 ? first[2] : "", lastYear: last[2], lx: clamp(xr, x0 + lw, x1 - lw), yb: axis + 24 + ys * 0.92,
+      dotY: mixN(from, end[1], land), vx: end[0] + r * 1.75, vy: clamp(end[1], y0 + vs * 0.45, axis - vs * 0.45), bottom: axis + 24 + ys * 1.2 };
+  };
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col, fg = front(col), n = g.path.length, tip = g.path[n - 1];
+      c.save();
+      c.lineCap = "round"; c.lineJoin = "round";
+      c.strokeStyle = mix(col.ground, fg, 0.16); c.lineWidth = 3;                 // faint level lines
+      for (let i = 1; i <= 4; i++) { const y = g.axis - (g.axis - g.top) * i / 4; c.beginPath(); c.moveTo(g.xl, y); c.lineTo(g.xr, y); c.stroke(); }
+      if (g.f > 0) {
+        const trace = () => g.path.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]));
+        c.beginPath(); trace(); c.lineTo(tip[0], g.axis); c.lineTo(g.xl, g.axis); c.closePath();
+        c.globalAlpha = 0.18; c.fillStyle = col.accent; c.fill();
+        c.globalAlpha = clamp(g.f / 0.05, 0, 1);
+        c.beginPath(); trace(); c.strokeStyle = col.accent; c.lineWidth = Math.max(8, g.r * 0.5); c.stroke();
+        c.globalAlpha = 1;
+      }
+      c.strokeStyle = fg; c.lineWidth = 8;                                          // the two axes
+      c.beginPath(); c.moveTo(g.xl, g.y0 + 4); c.lineTo(g.xl, g.axis); c.lineTo(g.xr + g.r, g.axis); c.stroke();
+      c.lineWidth = 5;
+      g.pts.forEach(q => { c.beginPath(); c.moveTo(q[0], g.axis); c.lineTo(q[0], g.axis + 14); c.stroke(); });
+      c.fillStyle = fg; c.textBaseline = "alphabetic"; c.font = "bold " + g.ys + "px Arial";
+      c.textAlign = "left"; c.fillText(g.firstYear, g.x0, g.yb, g.yw);
+      c.textAlign = "center"; c.fillText(g.lastYear, g.lx, g.yb, g.yw);
+      if (g.land > 0) {
+        const on = clamp(g.land / 0.3, 0, 1);
+        c.fillStyle = col.accent;
+        c.globalAlpha = 0.3 * g.say;
+        c.beginPath(); c.arc(g.end[0], g.end[1], g.r * (1.42 + 0.1 * Math.sin((p.t || 0) * 3)), 0, 7); c.fill();
+        c.globalAlpha = on;
+        c.beginPath(); c.arc(g.end[0], g.dotY, g.r, 0, 7); c.fill();
+        c.strokeStyle = fg; c.lineWidth = g.r * 0.26;
+        c.beginPath(); c.arc(g.end[0], g.dotY, g.r * 0.87, 0, 7); c.stroke();
+      }
+      if (g.say > 0) {
+        c.globalAlpha = g.say; c.fillStyle = fg; c.textAlign = "left"; c.font = "bold " + g.vs + "px Arial";
+        c.fillText(g.text, g.vx - (1 - g.say) * g.r * 0.6, g.vy + g.vs * 0.36, g.room);
+      }
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p), lw = Math.min(g.yw, wide(g.lastYear, g.ys)) / 2;
+      let right = Math.max(g.xr + g.r + 4, g.lx + lw);
+      if (g.land > 0) right = Math.max(right, g.end[0] + g.r * 1.52);
+      if (g.say > 0) right = Math.max(right, g.vx + g.tw);
+      return [g.x0, g.y0, right, g.bottom];
+    },
+    report(p) {
+      const g = geo(p), tip = g.path[g.path.length - 1];
+      return { state: names[Math.round(g.s)], anchors: { origin: [g.xl, g.axis], tip: [tip[0], tip[1]], last: [g.end[0], g.end[1]], value: [g.vx + g.tw / 2, g.vy] } };
+    }
+  };
+})();

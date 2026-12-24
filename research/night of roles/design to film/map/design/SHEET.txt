@@ -1,0 +1,78 @@
+RULES FOR PLANNING A MAP STORY (for the leader)
+Mark: [kind] holds for every video of this kind; [maybe] seen in one video only, leave it when the text wants something else.
+
+THE WHOLE VIDEO
+1 [kind] Name the ONE THING first: a place, an area or a course that can be pointed at on the map. Several candidates: take the one the LAST sentence speaks of; still two: the one that something is done to, not the one that does it. It alone wears `point`.
+2 [kind] Name the sides (one, two) in the order they are spoken. No sides in the text: `one` is how it was before, `two` is how it became, for letters and for old and new places; the thing itself stays `point`. A third side is `guest`. An actor or a cause that is not a side is neutral. If a side and the one thing are the same area, it wears `point` and the side keeps only its name.
+3 [kind] The one thing is on the map from its first mention to the end. Each time it returns something has happened to it. Write in `returns` where it comes back.
+4 [maybe] Open far away and end on the same view as the opening, now with its meaning known. When the text opens on a detail, open close and end far, or stay close. If the point cannot be seen from the opening view, end on the first near view instead. The last view answers or repeats an earlier one; never a new place in the last sentence.
+5 [kind] One view change is the biggest: keep it for the turn of the story (the way in at the start does not count). Do not travel at every sentence.
+6 [kind] The order of the parts is the text's order. Never force sides, sizes or a visitor into a text that has none.
+
+CUTTING
+7 [kind] One SCENE per sentence or half sentence, 4 to 14 words. A short sentence of 1 to 3 words joins its neighbour, unless it is the turn (then it is a Stay (still) of its own) or a Travel, which may have 2 or 3.
+8 [kind] Every word lies in exactly one SCENE. Where only TOPS work, the scene is Stay. A TOP call starts on the word that names it and ends with its scene or earlier. If the idea says "stays" it runs on while its place is in view, also after a travel, and code keeps it there; do not call it again.
+9 [kind] At most 2 TOPS at one time (3 when the third is a Verdict on them), and never two that both show letters (Year, Number, Speech tag).
+10 [kind] A picture never comes before the word that names it. Only the opening marker and a course that will be spoken in the same sentence may stand earlier. When the naming word is the last of its sentence, the act starts on it and runs on into the next words: give it those words too.
+11 [kind] A scene must take over the view the one before it leaves. If it does not fit, put a Travel between, over the joining words ("then", "so", "but in").
+
+SORT OF SENTENCE -> CALL
+| everything, nearly all, except one | Globe wake all but the one, or Owners spread + Marker |
+| it lies here, between, next to | Travel in + Name or Owners names on |
+| a year and a decision on the map | Course draw + Year |
+| a decision that is only spoken of | Stay with Year, or with Outline on the place it is about |
+| a second, different course | Course second course: let the ground between the two show |
+| two sides say different things | Versions, one after the other, same view |
+| it belongs to nobody | Owners spread on the neighbours, the one thing left empty; a course: Course draw, then Stay (still) |
+| N times bigger or smaller | Size against size (the number is shown on the thing, not alone) |
+| it has, it owns, it lies at (a good thing) | Stay with one Vehicle or Sign that uses it, not the word written |
+| both want it, nobody wants it | Stay with two Signs, or Handing over to and fro |
+| A gives, refuses, blames | Handing over + Speech tag |
+| it grew, melted, dried, was lost | Change of shape; the old outline stays |
+| it broke, burnt, flooded, silted up, became empty ground | Damage; the scar stays |
+| people, houses or goods leave | Moving away; the empty place stays visible |
+| under the ground, deep, high, sinking | Under and over (may be hidden: then Outline + Number) |
+| somebody comes from far | Globe turn + Vehicle, then Travel in |
+| a small human story on the spot | Travel to close, one Sign, then Figures; one thing per word |
+| it failed, was refused, is not valid | Verdict cross, only on a thing that already stands there |
+| a measured size, distance, weight | Number on its thing, count up or down as the text says |
+| a list of places | Marker moves on, one per name, no travel between |
+| a list of things on one place | at most 3 Signs, one per word |
+| why?, a question, a turn of 1 to 3 words | Stay (still), everything else goes quiet |
+| a feeling, an opinion, a joke | Stay on the one thing, or Verdict; never a new object |
+
+THE TWO HARD CHOICES
+12 [kind] The word that carries a scene is the word after which the map is different (a verb of change, a number, "not", "but", the name). Never an adjective, never the first word by habit. Put the change on it and write it in the idea.
+13 [kind] A sentence that turns on one word ("..., not this", "but", "still"): show the first half completely, then change ONE thing on the turning word. Two calls, not one.
+
+JOINS (what the next scene inherits)
+14 [kind] Good join A: the area the last scene ended on stays where it is; only its paint, outline or neighbour changes.
+15 [kind] Good join B: the marker or a vehicle leads, the Travel follows it, the new view opens where it stops.
+
+MISTAKES OF A WEAK PLANNER
+16 An icon beside the word instead of something happening to the map. Rule: first ask what the sentence does to an area, a course or an owner.
+17 A number standing alone. Rule: every number names the thing it belongs to.
+18 A colour used for something else later. Rule: check each line against the `sides` line.
+19 A vehicle, figure or sign that stays after its sentence. Rule: every TOP ends with its scene unless the idea says "stays"; what the place HAS BECOME (a fence, a ruin) stays as long as the place is seen.
+20 The same call three times running (Stay and Travel do not count). Rule: twice only if the same area goes further.
+21 Everything in the first half. Rule: at least a third of the TOPS stand in the second half.
+22 Speech tags that repeat the caption. Rule: a tag says what the side MEANS, at most 3 words.
+
+FACTS
+23 [kind] Every place, course, outline, year and size goes on a `fact` line with where it comes from: said, table, or unsure. Never correct a number from memory: write unsure.
+24 [kind] A size spoken as "ten times" is computed by code from the outlines; if it does not come out within a tenth, code reports it.
+25 An old border, an old shoreline, a plan of a town: no shelf has it for certain. Write `fact ... unsure, needs an outline`, and still plan the scene.
+
+NOT COVERED: report as `MISSING:` anything with no place on earth, a talking person, a chart over years, more than four sides.
+
+THE FORM (first the head, then one line a call, scenes and tops in the order of their first word)
+thing: ... = point
+sides: one = ..., two = ..., guest = ...
+opens: <view + paint>   closes: <view + paint>   biggest: <word number>   returns: <word numbers>
+held: <what is not shown before which word number>
+fact: <place, course, outline or value> | <said, table, unsure> | <what it needs>
+ability first last | target | settings | idea in at most 6 words
+Example, invented:
+Course 21 29 | the old road | draw, one | runs until it meets water
+Year 22 24 | the old road | comes | stamp of the road
+Give nothing but the head, the lines, and at the end MISSING: and STUCK: (or none).

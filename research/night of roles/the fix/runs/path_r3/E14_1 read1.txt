@@ -1,0 +1,1 @@
+{"changes": [ {"kind": "idea", "target": "thing", "name": "pile-of-paper", "moments": [13], "how": "", "amount": "normal", "word": null, "text": null, "old": null, "state": null} ], "assumed": "The user dislikes the pile-of-paper picture at 13.0 s and wants it removed or replaced."}

@@ -1,0 +1,20 @@
+whole: all coins | unit: coin
+people: the world's people
+set: even | role: neutral
+set: income | role: record
+set: wealth | role: later
+carrier: bot
+opens: e_bot | hidden: w_bot
+ends: w_bot | w_top
+Big opener 0 14 | e_bot | under = people | fifty huge, poorest half beneath
+Answer holder 15 17 | w_bot | mark = at once | "real" opens the empty place
+Crowd opener 18 22 | income | way = walk | one hundred people walk in
+Pile maker 23 31 | income | people = return to the row | hundred coins fall, then "earn"
+Share dealer 32 46 | i_top i_mid i_bot | last = remainder | eight coins are left over
+Level marker 47 52 | income | turn = big heading | "own" turns everything at once
+Pile raiser 53 62 | w_top w_mid | over = pass the line | top breaks its old outline
+Pile raiser 63 67 | w_bot | over = stay under | "Two" lands far below eight
++ Gap asker 63 66 | w_bot | | question mark, everything stands still
+People regrouper 68 74 | w_bot w_top | | "Half" steps out as one group
++ Pile lifter 72 74 | w_bot w_top | first = the smaller pile | fifty people stand on two coins
+missing: pauses after 17 (0.5 s) and 66 (0.4 s) are shorter than the 0.8 s a question needs; pause after "Two" (0.4 s) is shorter than the 1 to 1.5 s of nothing; no agent answers an open question with a pile, so Gap asker lies on top of Pile raiser; Pile lifter cannot take over piles with outlines, so People regrouper comes first; the carrier falls from 50 to 2, so no Frame breaker ending with a value going past the old one, and its old outline is not on the last picture; no believe set in the facts

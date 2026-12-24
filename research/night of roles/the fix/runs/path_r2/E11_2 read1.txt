@@ -1,0 +1,1 @@
+{"changes": [{"kind": "idea", "target": "thing", "name": null, "moments": [20], "how": "another picture showing work happening while you sleep", "amount": "normal", "word": "while", "text": null, "old": null, "state": null}], "assumed": "The user wants a different picture for the 'while you sleep' line in moment 20, in place of the desk-with-computer."}

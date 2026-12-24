@@ -1,0 +1,14 @@
+# name - what it can do | takes over: states | leaves: states | settings
+Object arrives - the carried object comes into the picture and comes to rest | takes over: bare, any | leaves: object resting | settings: from above, from below, from side
+Object goes - the carried object goes out of the picture | takes over: object resting, object changed | leaves: bare | settings: up, down, side
+Object changes - the carried object moves to a later form, or back to an earlier one | takes over: any | leaves: object changed | settings: forward, back
+Object opens - the carried object is cut open and shows what it holds | takes over: object resting, object changed | leaves: object open | settings: cut, unfold
+Object closes - the open object becomes whole again and rests | takes over: object open | leaves: object resting | settings: fold, fade
+Known thing beside - a familiar thing stands beside the object at true scale, and the view pulls out or in | takes over: any | leaves: object compared | settings: pull out, push in, take away
+Under the line - the view goes under the surface line, or comes back above it | takes over: any | leaves: object changed, object resting | settings: under, above
+Object waits - nothing new; the object rests, small or large, under the words | takes over: any | leaves: same | settings: large, small
+Words alone - no picture; the words fill the frame | takes over: any | leaves: same | settings: none
+TOPS (laid on top with + ; own no words)
+Word act - one word does what it says, to itself or to the object | settings: press, split, grow, shrink, fall, struck
+Backdrop turn - a new backdrop from this word | settings: paper, black, green, sky, rust, night
+Word lines - stacks the words into lines filling one width; always on; never call | settings: none

@@ -1,0 +1,1 @@
+{"changes": [{"kind": "time", "target": "label", "name": "labels", "moments": [4], "how": "hold the angry customer label until the word customer", "amount": "normal", "word": "customer", "text": null, "old": null, "state": "label angry customer"}], "assumed": "The 'angry customer' label should appear on the word 'customer' instead of 'angry'."}

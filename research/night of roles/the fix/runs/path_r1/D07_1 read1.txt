@@ -1,0 +1,1 @@
+{"changes": [{"kind": "energy", "target": "thing", "name": "paper", "moments": [11], "how": "calmer", "amount": "normal", "word": null, "text": null, "old": null, "state": null}], "assumed": "The note means the moment with the words 'The paper fights back.' (moment 11), so the calmer energy applies only there."}

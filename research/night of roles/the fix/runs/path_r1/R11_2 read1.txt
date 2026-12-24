@@ -1,0 +1,1 @@
+{"changes": [{"kind": "idea", "target": "thing", "name": "flowers", "moments": [15], "how": "show a different picture for the two million flowers", "amount": "normal", "word": null, "text": null, "old": null, "state": null}], "assumed": "Replace the flowers picture in moment 15 with a different picture."}

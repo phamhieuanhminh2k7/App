@@ -1,0 +1,1 @@
+{"changes": [ {"kind": "move", "target": "thing", "name": "paper", "moments": [15], "how": "right", "amount": "much", "word": null, "text": null, "old": null, "state": null} ], "assumed": "Shove was taken as a large move, so the amount is much."}

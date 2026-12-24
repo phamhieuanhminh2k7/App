@@ -1,0 +1,5 @@
+<!DOCTYPE html><canvas width=1080 height=1920></canvas><script>
+const c=document.querySelector('canvas').getContext('2d'),T={Aro:[540,600,12],Bex:[820,960,15],Cole:[560,1330,18],Dun:[250,960,11]},I=[[40,340],[1040,340],[1040,1600],[40,1600]];
+window.state=t=>{const f=60+t*50,o={};for(const[n,v]of Object.entries(T))o[n]={x:v[0],y:v[1],icon:f>=v[0]?'rain':'sun'};return{front_x:f,towns:o,island:I}};
+window.seek=t=>{c.fillStyle='#246';c.fillRect(0,0,1080,1920);c.fillStyle='#fff';c.textAlign='center';for(const[n,v]of Object.entries(T)){c.font='60px Arial';c.fillText(n,v[0],v[1]+90);c.font='90px Arial';c.fillText(v[2]+'°',v[0],v[1]+180)}c.fillRect(state(t).front_x,0,8,1920)};
+</script>

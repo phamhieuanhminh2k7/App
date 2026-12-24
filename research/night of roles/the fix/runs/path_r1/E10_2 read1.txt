@@ -1,0 +1,1 @@
+{"changes": [{"kind": "add", "target": "thing", "name": "calendar", "moments": [13], "how": "a little calendar", "amount": "little", "word": "six", "text": null, "old": null, "state": null}], "assumed": "I took the calendar as a new small picture shown when he says 'by month six'."}

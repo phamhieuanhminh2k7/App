@@ -1,0 +1,1 @@
+{"changes": [{"kind": "text", "target": "label", "name": "pile-of-paper", "moments": [13], "how": "replace", "amount": "normal", "word": null, "text": "two hundred", "old": "200", "state": null}], "assumed": "The 'badge thing at the end' is taken to mean the pile-of-paper label '200' in moment 13, the only label reading 200."}

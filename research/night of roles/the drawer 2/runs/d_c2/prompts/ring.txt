@@ -1,0 +1,163 @@
+You draw 1 pieces for a short vertical video. Each is written once and then used by many videos with other inputs.
+
+THE FIXED FORM OF A PIECE. Plain browser JavaScript; no imports, no network, no timers, no Math.random, no Date.
+KINDS["<id>"] = (function(){ ...helpers... return { draw(c, p, kit){...}, box(p){...}, report(p){...} }; })();
+- c is a canvas 2d context on a frame 1080 x 1920 px. Leave it as you found it (save / restore).
+- p are the props. p.x, p.y = the MIDDLE of your slot, p.w, p.h = its size (usually 960 x 1100, may differ: compute everything from them).
+  p.s = where the piece is in its states: 0 = first, 1 = second ... any number between = on the way. p.t = seconds, only for small idle movement.
+  p.col = {ground, ink, paper, accent, second, third}, hex colours. The piece's inputs are props too.
+- Code glides p.s from one state to the next, so every number between must give a sensible in-between picture (things move, grow, slide, fade; nothing pops in).
+  It is the same object in every state.
+- draw paints inside the slot only. The ground colour is already painted behind it.
+- box(p) returns [x0, y0, x1, y1] in frame px: the outline of what draw paints for these props.
+- report(p) returns {state: "<name of the state nearest to p.s>", anchors: {...}}.
+- All text goes through c.fillText, at least 40 px high, wholly inside the slot, never over other text.
+- Nothing from the example inputs is typed into the code: every name and number comes from p.
+
+BEFORE the code of each piece, answer this checklist for it, one short line each, as // comments at the top of its code (after the === line). Then write code that keeps every answer.
+// 1 STATES: for each state, the thing a viewer sees that the state before did not have.
+// 2 MOVES: which values glide with p.s, and what is seen half way between each two states (never a pop).
+// 3 BOX: how wide and tall the drawing is in each state as shares of the slot (a settled state uses at least 60% of the slot's width or height) and the box(p) formula that gives exactly that.
+// 4 ANCHORS: what report() gives and how it is computed.
+// 5 INPUTS: what changes with twice as many items, names three times as long, numbers in the millions, a tiny number: how the drawing still fits and no text touches text.
+// 6 LEAST SIZES: the smallest text in px (>= 40), the smallest part that matters in px (>= 24).
+// 7 DEPTH: for each solid thing its two tones, its contact shadow and one edge or surface detail.
+// 8 EDGES: what could leave the slot in which state, and what stops it.
+
+PIECE "ring": a thick ring that shows one share of a whole
+states in order (s = 0, 1, 2 ...), each line must be true in the picture:
+  s=0 empty: an empty pale ring, the label under it
+  s=1 filled: the ring filled to the share, the percent counting up in its middle
+  s=2 apart: the filled slice pulls a little out of the ring
+  s=3 beside: the ring small at the left, the percent very large at the right, the label under the percent
+what moves: the arc sweeps, the number counts, the slice pulls out, the ring shrinks aside
+inputs: p.percent = 0..100, p.label = what the share is of
+example inputs of one video: {"percent": 62, "label": "goes to rent"}
+
+Answer with the code only. Before each piece write a line `=== <id>` and nothing else between pieces.
+
+YOUR CODE BEFORE:
+// 1 STATES: s0 pale ring and label; s1 filled arc and percent; s2 slice pulled out; s3 ring small at left, huge percent at right.
+// 2 MOVES: sweep and count glide 0-1; slice offset glides 1-2; ring size and place, text size and place glide 2-3.
+// 3 BOX: union of ring, slice, shadow and text; about 80% of the width in s0-s2 and over 90% in s3.
+// 4 ANCHORS: ring centre, middle of the slice and percent centre, from the layout.
+// 5 INPUTS: the label wraps (up to 4 lines, font 60 down to 40); percent is 0-100, a tiny one keeps one decimal.
+// 6 LEAST SIZES: text 40 px or more; ring thickness over 50 px.
+// 7 DEPTH: top face and darker side under it, soft contact shadow, light rim line.
+// 8 EDGES: radius leaves room for the pull and the label; text is fitted to its column.
+KINDS["ring"] = (function(){
+  var TAU = Math.PI*2;
+  function cl(v){ return Math.max(0, Math.min(1, v)); }
+  function sm(v){ v = cl(v); return v*v*(3-2*v); }
+  function lp(a,b,t){ return a+(b-a)*t; }
+  function mix(a,b,t){
+    var x = parseInt(a.slice(1),16), y = parseInt(b.slice(1),16);
+    return "rgb(" + [16,8,0].map(function(k){ return Math.round(lp((x>>k)&255, (y>>k)&255, t)); }).join(",") + ")";
+  }
+  function font(px){ return "bold " + px + "px sans-serif"; }
+  function wid(c,t,px){ if(!c) return String(t).length*px*0.58; c.font = font(px); return c.measureText(t).width; }
+  function wrap(c,text,px,max){
+    var lines = [], cur = "";
+    String(text).split(/\s+/).forEach(function(word){
+      var t = cur ? cur + " " + word : word;
+      if(wid(c,t,px) <= max){ cur = t; return; }
+      if(cur) lines.push(cur);
+      cur = "";
+      Array.from(word).forEach(function(ch){
+        if(cur && wid(c,cur+ch,px) > max){ lines.push(cur); cur = ch; } else cur += ch;
+      });
+    });
+    if(cur) lines.push(cur);
+    return lines;
+  }
+  function layout(c,p){
+    var L = p.x-p.w/2, T = p.y-p.h/2, colW = p.w*0.52;
+    var px = 60, lines = wrap(c,p.label,px,colW);
+    while(px > 40 && lines.length > 3){ px -= 4; lines = wrap(c,p.label,px,colW); }
+    if(lines.length > 4){ lines.length = 4; lines[3] = lines[3].slice(0,-1) + "…"; }
+    var lh = px*1.2, labH = lines.length*lh;
+    var pc = Math.max(0, Math.min(100, Number(p.percent)||0));
+    var f = sm(p.s), a = sm(p.s-1), e = sm(p.s-2);
+    var R = Math.min(p.w*0.38, (p.h-labH-90)/2.3);
+    var cy0 = p.y - (labH+50)/2;
+    var r1 = Math.min(p.w*0.175, p.h*0.3);
+    var r = lp(R,r1,e), cx = lp(p.x, L+r1*1.13+10, e), cy = lp(cy0, p.y, e);
+    var dec = Number.isInteger(pc) ? 0 : 1;
+    var endText = pc.toFixed(dec) + "%", text = (pc*f).toFixed(dec) + "%";
+    var colX = L + p.w - colW/2 - 10;
+    var small = Math.min(150, R*0.4);
+    var huge = Math.min(260, Math.floor(200*colW/Math.max(1, wid(c,endText,200))));
+    var numPx = lp(small, huge, e);
+    var numX = lp(p.x, colX, e), numY = lp(cy0, p.y - (labH+20)/2, e);
+    var labX = lp(p.x, colX, e);
+    var labY = lp(cy0 + R*1.14 + 40, p.y - (labH+20)/2 + huge*0.55 + 24, e);
+    var sweep = TAU*pc*f/100, mid = -Math.PI/2 + sweep/2, pull = r*0.12*a;
+    return { L:L, r:r, ri:r*0.66, cx:cx, cy:cy, sx:cx+Math.cos(mid)*pull, sy:cy+Math.sin(mid)*pull, sweep:sweep, mid:mid, f:f, text:text, numPx:numPx, numX:numX, numY:numY, lines:lines, px:px, lh:lh, labX:labX, labY:labY, colW:colW };
+  }
+  function arc(c,x,y,r,ri,sw){
+    var a0 = -Math.PI/2;
+    c.beginPath();
+    if(sw >= TAU-0.001){
+      c.arc(x,y,r,0,TAU); c.moveTo(x+ri,y); c.arc(x,y,ri,0,TAU,true);
+    } else {
+      c.arc(x,y,r,a0,a0+sw); c.arc(x,y,ri,a0+sw,a0,true); c.closePath();
+    }
+    c.fill();
+  }
+  return {
+    draw: function(c,p){
+      var q = layout(c,p), k = p.col, depth = q.r*0.05;
+      c.save();
+      c.fillStyle = "rgba(0,0,0,0.16)";
+      c.beginPath(); c.ellipse(q.cx, q.cy+q.r+depth, q.r*0.7, depth*0.8, 0, 0, TAU); c.fill();
+      c.fillStyle = mix(k.paper,k.ink,0.25); arc(c,q.cx,q.cy+depth,q.r,q.ri,TAU);
+      c.fillStyle = k.paper; arc(c,q.cx,q.cy,q.r,q.ri,TAU);
+      if(q.sweep > 0){
+        c.fillStyle = mix(k.accent,"#000000",0.3); arc(c,q.sx,q.sy+depth,q.r,q.ri,q.sweep);
+        c.fillStyle = k.accent; arc(c,q.sx,q.sy,q.r,q.ri,q.sweep);
+        c.strokeStyle = "rgba(255,255,255,0.4)"; c.lineWidth = 6;
+        c.beginPath(); c.arc(q.sx,q.sy,q.r-8,-Math.PI/2,-Math.PI/2+q.sweep); c.stroke();
+      }
+      c.textAlign = "center"; c.textBaseline = "middle"; c.lineJoin = "round";
+      var al = cl(q.f*4);
+      if(al > 0){
+        c.globalAlpha = al; c.font = font(q.numPx);
+        c.strokeStyle = k.ground; c.lineWidth = 10; c.strokeText(q.text, q.numX, q.numY);
+        c.fillStyle = k.ink; c.fillText(q.text, q.numX, q.numY);
+      }
+      c.globalAlpha = 1; c.fillStyle = k.ink; c.font = font(q.px);
+      q.lines.forEach(function(line,i){ c.fillText(line, q.labX, q.labY+i*q.lh, q.colW); });
+      c.restore();
+    },
+    box: function(p){
+      var q = layout(null,p), depth = q.r*0.05;
+      var x0 = q.cx-q.r, x1 = q.cx+q.r, y0 = q.cy-q.r, y1 = q.cy+q.r+depth*1.8;
+      function add(a,b,c,d){ x0 = Math.min(x0,a); y0 = Math.min(y0,b); x1 = Math.max(x1,c); y1 = Math.max(y1,d); }
+      if(q.sweep > 0) for(var i=0;i<=40;i++){
+        var t = -Math.PI/2 + q.sweep*i/40, x = q.sx+Math.cos(t)*q.r, y = q.sy+Math.sin(t)*q.r;
+        add(x,y,x,y+depth);
+      }
+      var w = 0;
+      q.lines.forEach(function(l){ w = Math.max(w, Math.min(q.colW, String(l).length*q.px*0.58)); });
+      if(q.lines.length) add(q.labX-w/2, q.labY-q.px*0.6, q.labX+w/2, q.labY+(q.lines.length-1)*q.lh+q.px*0.6);
+      if(q.f > 0){
+        var n = q.text.length*q.numPx*0.29;
+        add(q.numX-n, q.numY-q.numPx*0.55, q.numX+n, q.numY+q.numPx*0.55);
+      }
+      return [x0,y0,x1,y1];
+    },
+    report: function(p){
+      var q = layout(null,p), m = (q.r+q.ri)/2;
+      return { state: ["empty","filled","apart","beside"][Math.round(Math.max(0,Math.min(3,p.s)))],
+        anchors: { ring: [q.cx,q.cy], slice: [q.sx+Math.cos(q.mid)*m, q.sy+Math.sin(q.mid)*m], percent: [q.numX,q.numY] } };
+    }
+  };
+})();
+
+
+Code ran it on every frame, with the example inputs (A, slot 960 x 1100, ground #1E37D8) and with inputs you had not seen (B: {"percent": 4, "label": "of the day spent outdoors by a city office worker"}; slot 900 x 900, ground #17171B). It found:
+- [inputs A] CONTRAST state 0: 'goes to rent' cannot be read on what lies under it (contrast 2.29): on the ground use p.col.paper or p.col.accent, keep p.col.ink for text on light fills
+- [inputs B] SMALL state 3 'beside': the drawing is only 38% of the slot's width or height: draw it bigger
+- [inputs B] BOXLIE state 3 'beside': box(p) says [120, 768, 976, 1210] but the painted outline is [120, 824, 440, 1168]
+- [inputs B] CONTRAST state 0: 'of the day spent' cannot be read on what lies under it (contrast 1.08): on the ground use p.col.paper or p.col.accent, keep p.col.ink for text on light fills
+Mend these, keep the rest. Answer with the whole corrected piece in the same form.

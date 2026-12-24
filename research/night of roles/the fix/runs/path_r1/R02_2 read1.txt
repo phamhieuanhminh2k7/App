@@ -1,0 +1,1 @@
+{"changes": [{"kind": "size", "target": "thing", "name": "jar", "moments": [9, 10, 16, 17, 18], "how": "bigger", "amount": "normal", "word": null, "text": null, "old": null, "state": null}], "assumed": "The user wants the jar picture made bigger in every moment where it appears."}

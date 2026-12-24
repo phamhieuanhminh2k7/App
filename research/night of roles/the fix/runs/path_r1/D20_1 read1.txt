@@ -1,0 +1,1 @@
+{"changes": [{"kind": "time", "target": "label", "name": null, "moments": [9], "how": "show the label 7 on the paper only from the word hands", "amount": "normal", "word": "hands", "text": null, "old": null, "state": null}], "assumed": "The note's 128 is not in the video, so the note was read as the label 7 showing too early in moment 9, before the word hands."}

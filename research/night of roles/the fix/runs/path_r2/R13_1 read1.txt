@@ -1,0 +1,1 @@
+{"changes": [ {"kind": "longer", "target": "thing", "name": "flowers", "moments": [16, 17, 18], "how": "keep the flowers on screen for the next line too", "amount": "normal", "word": null, "text": null, "old": null, "state": null} ], "assumed": "Took 'the next line' to mean moments 16 to 18, the line 'And not one of those bees will ever see the jar full.'"}

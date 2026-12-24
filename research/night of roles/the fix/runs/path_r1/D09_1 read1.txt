@@ -1,0 +1,1 @@
+{"changes": [{"kind": "remove", "target": "beside", "name": "hand", "moments": [14], "how": "remove the hand shown beside the paper", "amount": "normal", "word": null, "text": null, "old": null, "state": null}], "assumed": ""}

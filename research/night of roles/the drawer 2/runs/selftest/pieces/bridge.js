@@ -1,0 +1,1 @@
+KINDS["bridge"] = { draw(c,p){ c.fillStyle=p.col.paper; c.fillRect(0,0,100,100); c.font="20px Arial"; c.fillText("x",p.x,p.y)}, box(p){return [0,0,1,1]}, report(p){return {state:"q"}} };

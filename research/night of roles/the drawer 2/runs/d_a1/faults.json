@@ -1,0 +1,33 @@
+{
+ "candle": [],
+ "bridge": [],
+ "piggy": [],
+ "bars": [],
+ "ring": [],
+ "line": [],
+ "courier": [
+  {
+   "kind": "BOXLIE",
+   "where": "state 1 'door'",
+   "what": "box(p) says [153, 847, 927, 1390] but the painted outline is [472, 848, 904, 1384]",
+   "inputs": "B"
+  },
+  {
+   "kind": "BOXLIE",
+   "where": "state 2 'down'",
+   "what": "box(p) says [153, 854, 927, 1390] but the painted outline is [544, 856, 904, 1384]",
+   "inputs": "B"
+  },
+  {
+   "kind": "BOXLIE",
+   "where": "state 3 'knock'",
+   "what": "box(p) says [153, 849, 927, 1390] but the painted outline is [488, 856, 904, 1384]",
+   "inputs": "B"
+  }
+ ],
+ "cook": [],
+ "student": [],
+ "route": [],
+ "sides": [],
+ "zoom": []
+}

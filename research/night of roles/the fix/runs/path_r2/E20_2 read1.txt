@@ -1,0 +1,1 @@
+{"changes": [{"kind": "time", "target": "thing", "name": "labels", "moments": [4], "how": "later", "amount": "normal", "word": "customer", "text": null, "old": null, "state": "label angry customer"}], "assumed": ""}

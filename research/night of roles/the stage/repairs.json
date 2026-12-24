@@ -92,7 +92,7 @@
  "A second (Sonnet)": {
   "before": {
    "EMPTY": 5,
-   "LONE": 4,
+   "LONE": 5,
    "STILL": 0,
    "TIMING": 2,
    "DOUBLE": 0,
@@ -105,9 +105,9 @@
   },
   "after": {
    "EMPTY": 5,
-   "LONE": 1,
+   "LONE": 0,
    "STILL": 0,
-   "TIMING": 2,
+   "TIMING": 3,
    "DOUBLE": 0,
    "LEFTOVER": 0,
    "BLANK": 0,
@@ -140,6 +140,7 @@
     3.0,
     9.1,
     10.5,
+    13.3,
     20.4
    ]
   },
@@ -158,7 +159,7 @@
     [
      13.0,
      15.4,
-     "used 3%"
+     "used 4%"
     ],
     [
      20.1,
@@ -171,19 +172,18 @@
      "used 7%"
     ]
    ],
-   "LONE": [
-    [
-     13.0,
-     13.5,
-     "'SHE' alone"
-    ]
-   ],
+   "LONE": [],
    "STILL": [],
    "TIMING": [
     [
      10.5,
      11.0,
      "'jar' 0.5 s before it is heard"
+    ],
+    [
+     13.0,
+     13.6,
+     "'flies,' 0.6 s before it is heard"
     ],
     [
      20.1,
@@ -203,7 +203,7 @@
  "drawer loan": {
   "before": {
    "EMPTY": 3,
-   "LONE": 0,
+   "LONE": 5,
    "STILL": 2,
    "TIMING": 3,
    "DOUBLE": 0,
@@ -247,7 +247,13 @@
      21.2
     ]
    ],
-   "join": []
+   "join": [
+    0.0,
+    7.4,
+    17.8,
+    21.2,
+    25.4
+   ]
   },
   "left": {
    "EMPTY": [

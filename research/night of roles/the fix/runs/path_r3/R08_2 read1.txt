@@ -1,0 +1,1 @@
+{"changes": [{"kind": "simpler", "target": "everything", "name": null, "moments": [16, 17, 18, 19, 20], "how": "reduce the number of things shown in the ending", "amount": "normal", "word": null, "text": null, "old": null, "state": null}], "assumed": "I read 'less busy' as simpler and applied it to the ending, moments 16 to 20."}

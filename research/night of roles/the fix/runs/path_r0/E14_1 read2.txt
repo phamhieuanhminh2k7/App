@@ -1,0 +1,1 @@
+{"changes": [{"kind": "idea", "target": "thing", "name": null, "moments": [1], "how": "replace this picture with another one", "amount": "normal", "word": null, "text": null, "old": null, "state": null}], "assumed": "The note does not say which picture it means, so I guessed the giant word 'only' in moment 1."}

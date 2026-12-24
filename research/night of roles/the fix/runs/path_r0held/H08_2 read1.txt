@@ -1,0 +1,1 @@
+{"changes": [ {"kind": "text", "target": "label", "name": "paper", "moments": [17, 18, 19], "how": "change the label from 42 to 42x", "amount": "normal", "word": null, "text": "42x", "old": "42", "state": null} ], "assumed": "The moon bit is moments 17 to 19, where the moon sits beside the paper, and the label there should read 42x."}

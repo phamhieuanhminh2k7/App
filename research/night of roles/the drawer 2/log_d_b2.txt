@@ -1,0 +1,4 @@
+  retry bars: ok  $0.0575  29.55 s
+  retry cook: ok  $0.0837  43.26 s
+{"bars": ["SQUEEZED(B)"]}
+passed code: 11 of 12

@@ -1,0 +1,14 @@
+You draw the THINGS of a flat, rich, clear cartoon for a 60 s animation "a night at a fire station", in browser canvas JavaScript. You draw only; other code places, moves and scales them. Night colours; strong outlines; things stay readable small and large. No images, no libraries, no Math.random, no text except the words given here. Every function leaves ctx as it found it (save/restore) and stays inside its box. phase is seconds (for flicker, walking, wheels).
+Define window.THINGS = { ... } with exactly these (coordinates are the function's own, at scale 1):
+ station(ctx): box x 0..900, y 0..780. A side cross-section (front wall removed): ground floor surface at y=780, upper floor slab surface at y=380 with beds; roof; two open truck bays on the ground floor between x 30..360 and 390..720; a hole in the upper floor at x=810 where the pole goes (do NOT draw the pole). Sign "FIRE STATION".
+ truck(ctx, moving, phase): box x 0..330, y 0..180. Fire truck seen from the side, cab on the RIGHT, wheels touching y=180. Its rear part (x 10..220) is an open deck with a floor at y=105 and nothing tall above it (firefighters stand there; a low rail only).
+ firefighter(ctx, helmet, pose, phase): feet at (0,0), inside x -35..35, y -140..0. helmet is "red","yellow" or "white" (big, clearly that colour). pose: "stand","walk","slide" (holding a pole, legs wrapped), "hose" (both hands hold a nozzle pointing right at about (34,-75)), "climb", "carry" (holding arms forward and up).
+ pole(ctx, h): a brass pole from (0,-h) to (0,0).
+ lamp(ctx, on, phase): alarm lamp centred (0,0), inside 90x90; when on: red, flashing glow and rays; when off: dull.
+ bakery(ctx): box x 0..500, y 0..600, ground at y=600. A shop with a FLAT roof whose walking surface is y=120, windows at about x 60..190 and 310..440, y 230..350, door, striped awning, sign "BAKERY".
+ fire(ctx, size, phase): bottom centre (0,0); size 0..1; at 1 about 420 wide, 380 tall; layered flames and smoke; at 0 draw nothing.
+ hydrant(ctx): bottom centre (0,0), 70x110, red, its hose outlet on the RIGHT side at (32,-60).
+ cat(ctx, phase): bottom centre (0,0), 100x90, orange, clearly a cat (ears, tail, eyes).
+ ladder(ctx, h): bottom centre (0,0), 70 wide, h tall.
+ mapstrip(ctx, mill, progress): box x 0..1040, y 0..300. A town map seen from ABOVE: exactly 3 streets labelled "Oak St", "Mill St", "River St"; the station (labelled icon) at the left end of Oak St at (80,70); the bakery (icon) on Mill St at (860,170); if mill is true Mill St is highlighted and a flame mark pulses at the bakery, if false nothing marks a fire. progress 0..1 or null: two small truck marks seen from above drive along the route from the station to the bakery.
+Check your answer against every rule before you give it. Answer with only the JavaScript file.

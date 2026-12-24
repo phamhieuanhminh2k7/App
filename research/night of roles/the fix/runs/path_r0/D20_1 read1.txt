@@ -1,0 +1,1 @@
+{"changes": [{"kind": "time", "target": "label", "name": null, "moments": [9], "how": "later", "amount": "normal", "word": "hands", "text": null, "old": null, "state": null}], "assumed": "The note's \"128\" is read as a slip for the \"7\" label, which appears too early in moment 9."}

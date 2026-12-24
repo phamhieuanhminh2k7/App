@@ -1,0 +1,1 @@
+{"changes": [{"kind": "add", "target": "beside", "name": "clock", "moments": [5], "how": "clock", "amount": "normal", "word": "lives", "text": null, "old": null, "state": null}], "assumed": "Add a clock beside the spoon during 'their whole lives'."}

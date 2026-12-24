@@ -1,0 +1,14 @@
+{
+ "wrong": [],
+ "found": {
+  "blank": [],
+  "lone_open": [],
+  "twice": [],
+  "word_on_word": [],
+  "thing_jump": [],
+  "word_on_thing": [],
+  "no_word": []
+ },
+ "max_change": 7.294002056121826,
+ "frames": 951
+}

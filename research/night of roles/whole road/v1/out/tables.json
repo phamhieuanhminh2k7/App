@@ -1,0 +1,251 @@
+{
+ "settings": {
+  "1": {
+   "act_word": 5,
+   "mood": "calm",
+   "mood_after": "happy",
+   "other_mood": "calm",
+   "side": "middle"
+  },
+  "2": {
+   "act_word": 5,
+   "mood": "calm",
+   "mood_after": "calm",
+   "other_mood": "calm",
+   "side": "middle"
+  },
+  "3": {
+   "act_word": 8,
+   "mood": "calm",
+   "mood_after": "asleep",
+   "other_mood": "calm",
+   "side": "middle"
+  },
+  "4": {
+   "act_word": 8,
+   "mood": "calm",
+   "mood_after": "asleep",
+   "other_mood": "calm",
+   "side": "middle"
+  },
+  "5": {
+   "act_word": 13,
+   "mood": "worried",
+   "mood_after": "tired",
+   "other_mood": "worried",
+   "side": "left",
+   "joiner_word": 11
+  },
+  "6": {
+   "act_word": 20,
+   "mood": "calm",
+   "mood_after": "calm",
+   "other_mood": "asleep",
+   "side": "middle"
+  },
+  "7": {
+   "act_word": 21,
+   "mood": "asleep",
+   "mood_after": "calm",
+   "other_mood": "asleep",
+   "side": "middle"
+  },
+  "8": {
+   "act_word": 24,
+   "mood": "calm",
+   "mood_after": "happy",
+   "other_mood": "worried",
+   "side": "middle",
+   "start_word": 23
+  },
+  "9": {
+   "act_word": 27,
+   "mood": "happy",
+   "mood_after": "calm",
+   "other_mood": "surprised",
+   "side": "middle",
+   "from_part": "yeast",
+   "to_part": "gas"
+  },
+  "10": {
+   "act_word": 34,
+   "mood": "sly",
+   "mood_after": "happy",
+   "other_mood": "in pain",
+   "side": "middle"
+  },
+  "11": {
+   "act_word": 37,
+   "mood": "calm",
+   "mood_after": "happy",
+   "other_mood": "worried",
+   "side": "middle",
+   "cause": "gluten"
+  },
+  "12": {
+   "act_word": 40,
+   "mood": "calm",
+   "mood_after": "calm",
+   "other_mood": "worried",
+   "side": "middle"
+  },
+  "13": {
+   "act_word": 46,
+   "mood": "happy",
+   "mood_after": "proud",
+   "other_mood": "surprised",
+   "side": "middle",
+   "start_word": 44
+  },
+  "14": {
+   "act_word": 50,
+   "mood": "happy",
+   "mood_after": "proud",
+   "other_mood": "surprised",
+   "side": "left"
+  },
+  "15": {
+   "act_word": 50,
+   "mood": "calm",
+   "mood_after": "surprised",
+   "other_mood": "calm",
+   "side": "middle"
+  },
+  "16": {
+   "act_word": 54,
+   "mood": "calm",
+   "mood_after": "sly",
+   "other_mood": "afraid",
+   "side": "right"
+  },
+  "17": {
+   "act_word": 57,
+   "mood": "worried",
+   "mood_after": "asleep",
+   "other_mood": "worried",
+   "side": "right"
+  },
+  "18": {
+   "act_word": 63,
+   "mood": "calm",
+   "mood_after": "proud",
+   "other_mood": "calm",
+   "side": "middle",
+   "cause": "gas"
+  },
+  "19": {
+   "act_word": 68,
+   "mood": "calm",
+   "mood_after": "happy",
+   "other_mood": "calm",
+   "side": "right"
+  },
+  "20": {
+   "act_word": 68,
+   "mood": "calm",
+   "mood_after": "in pain",
+   "other_mood": "calm",
+   "side": "middle"
+  },
+  "21": {
+   "act_word": 72,
+   "mood": "calm",
+   "mood_after": "calm",
+   "other_mood": "calm",
+   "side": "middle"
+  }
+ },
+ "rows": {
+  "1": {
+   "call": 1,
+   "labels": []
+  },
+  "2": {
+   "call": 2,
+   "labels": [
+    [
+     4,
+     "stick",
+     "Dough height"
+    ]
+   ]
+  },
+  "3": {
+   "call": 3,
+   "labels": []
+  },
+  "4": {
+   "call": 4,
+   "labels": []
+  },
+  "5": {
+   "call": 5,
+   "labels": []
+  },
+  "6": {
+   "call": 6,
+   "labels": []
+  },
+  "7": {
+   "call": 7,
+   "labels": []
+  },
+  "8": {
+   "call": 8,
+   "labels": []
+  },
+  "9": {
+   "call": 9,
+   "labels": []
+  },
+  "10": {
+   "call": 10,
+   "labels": []
+  },
+  "11": {
+   "call": 11,
+   "labels": []
+  },
+  "12": {
+   "call": 12,
+   "labels": []
+  },
+  "13": {
+   "call": 13,
+   "labels": []
+  },
+  "14": {
+   "call": 14,
+   "labels": []
+  },
+  "15": {
+   "call": 15,
+   "labels": []
+  },
+  "16": {
+   "call": 16,
+   "labels": []
+  },
+  "17": {
+   "call": 17,
+   "labels": []
+  },
+  "18": {
+   "call": 18,
+   "labels": []
+  },
+  "19": {
+   "call": 19,
+   "labels": []
+  },
+  "20": {
+   "call": 20,
+   "labels": []
+  },
+  "21": {
+   "call": 21,
+   "labels": []
+  }
+ },
+ "mended": []
+}

@@ -1,0 +1,495 @@
+=== route
+KINDS["route"] = (function(){
+  const names = ["land", "named", "route", "arrived"];
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const ph = (s, a, b) => { const t = clamp((s - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+  const rnd = n => { const v = Math.sin(n * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };
+  const rgb = h => { h = String(h).replace("#", ""); if (h.length === 3) h = h.split("").map(a => a + a).join(""); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16) || 0); };
+  const mix = (a, b, t) => { const A = rgb(a), B = rgb(b); return "#" + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, "0")).join(""); };
+  const lum = h => { const a = rgb(h); return 0.299 * a[0] + 0.587 * a[1] + 0.114 * a[2]; };
+  const on = (bg, col) => Math.abs(lum(bg) - lum(col.ink)) >= Math.abs(lum(bg) - lum(col.paper)) ? col.ink : col.paper;
+  const cool = h => { const a = rgb(h); return a[2] - a[0]; };
+  const over = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+  const geo = p => {
+    const M = { x: p.x - p.w / 2 + 8, y: p.y - p.h / 2 + 8, w: p.w - 16, h: p.h - 16 };
+    const pl = p.places || [];
+    return { M, u: Math.min(p.w / 960, p.h / 1100), pl, pts: pl.map(q => [M.x + M.w * (0.12 + 0.76 * q[1]), M.y + M.h * (0.12 + 0.76 * q[2])]) };
+  };
+  const coast = (M, pts) => {
+    const N = 72, cx = M.x + M.w / 2, cy = M.y + M.h / 2, P = [], rad = [], m = 0.1 * Math.min(M.w, M.h);
+    for (let i = 0; i < N; i++) {
+      const a = i / N * Math.PI * 2, ca = Math.cos(a), sa = Math.sin(a);
+      const lim = Math.pow(Math.pow(Math.abs(ca / (M.w * 0.48)), 8) + Math.pow(Math.abs(sa / (M.h * 0.48)), 8), -1 / 8);
+      let r = 1 / Math.hypot(ca / (M.w * 0.38), sa / (M.h * 0.38)) * (1 + 0.07 * Math.sin(3 * a + 1) + 0.05 * Math.sin(5 * a + 2.2) + 0.03 * Math.sin(11 * a));
+      pts.forEach(q => {
+        const d = Math.hypot(q[0] - cx, q[1] - cy); let da = Math.abs(a - Math.atan2(q[1] - cy, q[0] - cx)) % (Math.PI * 2);
+        if (da > Math.PI) da = Math.PI * 2 - da;
+        r = Math.max(r, (d + m) * Math.exp(-Math.pow(da / 0.42, 2)));
+      });
+      r = Math.min(r * (1 + 0.015 * Math.sin(17 * a)), lim);
+      rad.push(r); P.push([cx + ca * r, cy + sa * r]);
+    }
+    return { P, rad, cx, cy };
+  };
+  const trace = (c, P) => {
+    const n = P.length; c.beginPath(); c.moveTo((P[n - 1][0] + P[0][0]) / 2, (P[n - 1][1] + P[0][1]) / 2);
+    for (let i = 0; i < n; i++) { const b = P[(i + 1) % n]; c.quadraticCurveTo(P[i][0], P[i][1], (P[i][0] + b[0]) / 2, (P[i][1] + b[1]) / 2); }
+    c.closePath();
+  };
+  const fit = (c, text, size, room) => {
+    text = String(text); const m = () => { c.font = "bold " + size + "px Arial"; return c.measureText(text).width; };
+    let w = m(); if (w > room) { size = Math.max(40, Math.floor(size * room / w)); w = m(); }
+    let cut = text; while (w > room && cut.length > 1) { cut = cut.slice(0, -1); text = cut + "…"; w = m(); }
+    return { text, size, w };
+  };
+  const dirs = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]];
+  const labels = (c, pts, texts, size, M, obs) => {
+    const done = [], x0 = M.x + 12, y0 = M.y + 12, x1 = M.x + M.w - 12, y1 = M.y + M.h - 12;
+    return texts.map((n, i) => {
+      const t = fit(c, n, size, x1 - x0 - 36), w = t.w + 32, h = t.size * 1.35; let best = null;
+      [26, 44, 72, 110, 160, 220].forEach(d => dirs.forEach((v, k) => {
+        const x = clamp(pts[i][0] + v[0] * (w / 2 + d), x0 + w / 2, x1 - w / 2), y = clamp(pts[i][1] + v[1] * (h / 2 + d), y0 + h / 2, y1 - h / 2);
+        const r = [x - w / 2 - 5, y - h / 2 - 5, x + w / 2 + 5, y + h / 2 + 5];
+        let sc = d + k * 2;
+        done.forEach(o => { sc += over(r, o) * 50; }); obs.forEach(o => { sc += over(r, o) * o[4]; });
+        if (!best || sc < best.sc) best = { sc, x, y, w, h, t, r };
+      }));
+      done.push(best.r); return best;
+    });
+  };
+  const curve = pts => {
+    const L = [], marks = []; let d = 0;
+    const add = (x, y) => { if (L.length) { const q = L[L.length - 1]; d += Math.hypot(x - q[0], y - q[1]); } L.push([x, y, d]); };
+    pts.forEach((b, i) => {
+      if (!i) { add(b[0], b[1]); marks.push(0); return; }
+      const a = pts[i - 1], z = pts[i - 2] || a, e = pts[i + 1] || b, k = 0.32;
+      const m1 = [(b[0] - z[0]) * k, (b[1] - z[1]) * k], m2 = [(e[0] - a[0]) * k, (e[1] - a[1]) * k];
+      for (let j = 1; j <= 24; j++) {
+        const t = j / 24, t2 = t * t, t3 = t2 * t, f = q => (2 * t3 - 3 * t2 + 1) * a[q] + (t3 - 2 * t2 + t) * m1[q] + (3 * t2 - 2 * t3) * b[q] + (t3 - t2) * m2[q];
+        add(f(0), f(1));
+      }
+      marks.push(d);
+    });
+    return { L, marks, total: d };
+  };
+  const at = (L, d) => {
+    for (let i = 1; i < L.length; i++) if (L[i][2] >= d) { const a = L[i - 1], b = L[i], t = clamp((d - a[2]) / ((b[2] - a[2]) || 1), 0, 1); return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; }
+    return L[L.length - 1];
+  };
+  const facing = (pts, R, d) => {
+    let prev = 1; const dir = [];
+    for (let i = 1; i < pts.length; i++) { const dx = pts[i][0] - pts[i - 1][0]; if (Math.abs(dx) > 2) prev = dx > 0 ? 1 : -1; dir.push(prev); }
+    if (!dir.length) return 1;
+    let f = dir[0];
+    for (let i = 1; i < dir.length; i++) f += (dir[i] - dir[i - 1]) * ph(d, R.marks[i] - 30, R.marks[i] + 30);
+    return f;
+  };
+  const truck = (c, x, y, k, f, col, bob) => {
+    c.save(); c.translate(x, y); c.scale(k, k);
+    c.fillStyle = "rgba(0,0,0,0.28)"; c.beginPath(); c.ellipse(0, 0, 88, 10, 0, 0, 7); c.fill();
+    c.scale(f, 1); c.lineJoin = "round"; c.lineWidth = 5; c.strokeStyle = col.ink;
+    c.save(); c.translate(0, bob);
+    c.fillStyle = mix(col.ink, col.paper, 0.25); c.fillRect(-80, -28, 160, 12);
+    c.fillStyle = col.second; c.beginPath(); c.roundRect(-84, -100, 106, 76, 8); c.fill(); c.stroke();
+    c.fillStyle = "rgba(255,255,255,0.3)"; c.fillRect(-76, -92, 90, 12);
+    c.fillStyle = col.paper; c.beginPath(); c.moveTo(28, -78); c.lineTo(60, -78); c.lineTo(82, -50); c.lineTo(82, -24); c.lineTo(28, -24); c.closePath(); c.fill(); c.stroke();
+    c.fillStyle = mix(col.third, col.paper, 0.3); c.beginPath(); c.moveTo(38, -69); c.lineTo(56, -69); c.lineTo(70, -49); c.lineTo(38, -49); c.closePath(); c.fill();
+    c.restore();
+    [-50, 52].forEach(wx => { c.fillStyle = col.ink; c.beginPath(); c.arc(wx, -17, 17, 0, 7); c.fill(); c.fillStyle = col.paper; c.beginPath(); c.arc(wx, -17, 7, 0, 7); c.fill(); });
+    c.restore();
+  };
+  return {
+    draw(c, p) {
+      const g = geo(p), M = g.M, u = g.u, pts = g.pts, col = p.col, s = clamp(p.s, 0, 3), t = p.t || 0, n = pts.length;
+      const land = coast(M, pts), blue = cool(col.second) > cool(col.third) ? col.second : col.third, other = blue === col.second ? col.third : col.second;
+      const water = mix(blue, col.paper, 0.3), soil = mix(col.paper, col.ink, 0.06);
+      c.save();
+      c.beginPath(); c.roundRect(M.x, M.y, M.w, M.h, 40 * u); c.clip();
+      c.fillStyle = water; c.fillRect(M.x, M.y, M.w, M.h);
+      c.lineCap = "round"; c.lineJoin = "round";
+      c.strokeStyle = mix(water, col.paper, 0.45); c.lineWidth = 5 * u;
+      for (let i = 0; i < 34; i++) {
+        const x = M.x + rnd(i) * M.w + Math.sin(t * 0.8 + i) * 6, y = M.y + rnd(i + 50) * M.h, q = 16 * u;
+        c.beginPath(); c.moveTo(x - 2 * q, y); c.quadraticCurveTo(x - q, y - q, x, y); c.quadraticCurveTo(x + q, y - q, x + 2 * q, y); c.stroke();
+      }
+      trace(c, land.P);
+      c.strokeStyle = mix(water, col.paper, 0.3); c.lineWidth = 44 * u; c.stroke();
+      c.strokeStyle = mix(water, col.paper, 0.55); c.lineWidth = 22 * u; c.stroke();
+      c.fillStyle = soil; c.fill(); c.strokeStyle = mix(col.ink, col.paper, 0.25); c.lineWidth = 5 * u; c.stroke();
+      for (let i = 0; i < 46; i++) {
+        const k = Math.floor(rnd(i + 100) * 72), r = Math.sqrt(rnd(i + 200)) * 0.84 * land.rad[k], a = k / 72 * Math.PI * 2, x = land.cx + Math.cos(a) * r, y = land.cy + Math.sin(a) * r;
+        if (pts.some(q => Math.hypot(q[0] - x, q[1] - y) < 60 * u)) continue;
+        const h = (22 + 12 * rnd(i + 300)) * u;
+        c.fillStyle = mix(other, soil, 0.45); c.beginPath(); c.moveTo(x, y - h); c.lineTo(x + h * 0.5, y); c.lineTo(x - h * 0.5, y); c.closePath(); c.fill();
+        c.fillStyle = mix(col.ink, soil, 0.5); c.fillRect(x - 2 * u, y, 4 * u, 7 * u);
+      }
+      if (n) {
+        const R = curve(pts), L = R.L, k = ph(s, 1, 2);
+        if (k > 0 && R.total > 0) {
+          const end = R.total * k, tip = at(L, end);
+          c.beginPath(); c.moveTo(L[0][0], L[0][1]);
+          for (let i = 1; i < L.length && L[i][2] < end; i++) c.lineTo(L[i][0], L[i][1]);
+          c.lineTo(tip[0], tip[1]);
+          const grow = Math.min(1, k * 12);
+          c.strokeStyle = col.ink; c.lineWidth = 30 * u * grow; c.stroke();
+          c.strokeStyle = col.accent; c.lineWidth = 20 * u * grow; c.stroke();
+        }
+        pts.forEach(q => {
+          c.fillStyle = col.ink; c.beginPath(); c.arc(q[0], q[1], 21 * u, 0, 7); c.fill();
+          c.fillStyle = col.paper; c.beginPath(); c.arc(q[0], q[1], 14 * u, 0, 7); c.fill();
+          c.fillStyle = col.accent; c.beginPath(); c.arc(q[0], q[1], 8 * u, 0, 7); c.fill();
+        });
+        const last = pts[n - 1], obs = pts.map(q => [q[0] - 22 * u, q[1] - 22 * u, q[0] + 22 * u, q[1] + 22 * u, 3]);
+        L.forEach((q, i) => { if (i % 2 === 0) obs.push([q[0] - 14 * u, q[1] - 14 * u, q[0] + 14 * u, q[1] + 14 * u, 0.6]); });
+        obs.push([last[0] - 92 * u, last[1] - 108 * u, last[0] + 92 * u, last[1] + 8 * u, 5]);
+        const lab = labels(c, pts, g.pl.map(q => q[0]), Math.max(40, Math.round(48 * u)), M, obs);
+        const kn = lab.map((l, i) => { const a = i / n * 0.6; return ph(s, a, a + 0.4); });
+        lab.forEach((l, i) => {
+          if (kn[i] <= 0) return;
+          c.globalAlpha = kn[i]; c.strokeStyle = col.ink; c.lineWidth = 4 * u;
+          c.beginPath(); c.moveTo(pts[i][0], pts[i][1]); c.lineTo(pts[i][0] + (l.x - pts[i][0]) * kn[i], pts[i][1] + (l.y - pts[i][1]) * kn[i]); c.stroke();
+        });
+        c.globalAlpha = 1;
+        const kt = ph(s, 2, 2.15);
+        if (kt > 0) {
+          const d = R.total * ph(s, 2.08, 3), q = at(L, d), going = s > 2.08 && s < 2.98;
+          truck(c, q[0], q[1] - 3 * u, u * kt, facing(pts, R, d), col, Math.sin(t * (going ? 22 : 7)) * (going ? 2 : 0.8));
+        }
+        c.textAlign = "center"; c.textBaseline = "middle";
+        lab.forEach((l, i) => {
+          if (kn[i] <= 0) return;
+          const e = 0.85 + 0.15 * kn[i], x = pts[i][0] + (l.x - pts[i][0]) * e, y = pts[i][1] + (l.y - pts[i][1]) * e;
+          c.globalAlpha = kn[i]; c.fillStyle = col.ink; c.beginPath(); c.roundRect(x - l.w / 2, y - l.h / 2, l.w, l.h, l.h * 0.3); c.fill();
+          c.fillStyle = on(col.ink, col); c.font = "bold " + l.t.size + "px Arial"; c.fillText(l.t.text, x, y + 2);
+        });
+      }
+      c.restore();
+    },
+    box(p) { const M = geo(p).M; return [M.x, M.y, M.x + M.w, M.y + M.h]; },
+    report(p) { const g = geo(p), anchors = {}; g.pl.forEach((q, i) => { anchors[q[0]] = g.pts[i]; }); return { state: names[Math.round(clamp(p.s, 0, 3))], anchors }; }
+  };
+})();
+=== sides
+KINDS["sides"] = (function(){
+  const names = ["plain", "first", "both", "counted"];
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const ph = (s, a, b) => { const t = clamp((s - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+  const rgb = h => { h = String(h).replace("#", ""); if (h.length === 3) h = h.split("").map(a => a + a).join(""); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16) || 0); };
+  const mix = (a, b, t) => { const A = rgb(a), B = rgb(b); return "#" + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, "0")).join(""); };
+  const lum = h => { const a = rgb(h); return 0.299 * a[0] + 0.587 * a[1] + 0.114 * a[2]; };
+  const on = (bg, col) => Math.abs(lum(bg) - lum(col.ink)) >= Math.abs(lum(bg) - lum(col.paper)) ? col.ink : col.paper;
+  const over = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+  const sideOf = q => Number(q[3]) === 1 ? 1 : 0;
+  const geo = p => {
+    const s = clamp(p.s, 0, 3), x0 = p.x - p.w / 2, y0 = p.y - p.h / 2, band = Math.max(p.h * 0.26, 170), pl = p.places || [];
+    const M = { x: x0 + 6, y: y0 + band / 2 * (1 + ph(s, 2, 2.5)), w: p.w - 12, h: p.h - band - 34 };
+    const pts = pl.map(q => [M.x + M.w * (0.12 + 0.76 * q[1]), M.y + M.h * (0.12 + 0.76 * q[2])]);
+    return { s, x0, y0, band, M, pl, pts, u: Math.min(p.w / 960, p.h / 1100) };
+  };
+  const coast = (M, pts) => {
+    const N = 72, cx = M.x + M.w / 2, cy = M.y + M.h / 2, P = [], m = 0.12 * Math.min(M.w, M.h);
+    for (let i = 0; i < N; i++) {
+      const a = i / N * Math.PI * 2, ca = Math.cos(a), sa = Math.sin(a);
+      const lim = Math.pow(Math.pow(Math.abs(ca / (M.w * 0.49)), 8) + Math.pow(Math.abs(sa / (M.h * 0.49)), 8), -1 / 8);
+      let r = 1 / Math.hypot(ca / (M.w * 0.44), sa / (M.h * 0.44)) * (1 + 0.06 * Math.sin(3 * a + 1) + 0.05 * Math.sin(5 * a + 2.2) + 0.025 * Math.sin(11 * a));
+      pts.forEach(q => {
+        const d = Math.hypot(q[0] - cx, q[1] - cy); let da = Math.abs(a - Math.atan2(q[1] - cy, q[0] - cx)) % (Math.PI * 2);
+        if (da > Math.PI) da = Math.PI * 2 - da;
+        r = Math.max(r, (d + m) * Math.exp(-Math.pow(da / 0.45, 2)));
+      });
+      r = Math.min(r * (1 + 0.015 * Math.sin(17 * a)), lim);
+      P.push([cx + ca * r, cy + sa * r]);
+    }
+    return P;
+  };
+  const trace = (c, P) => {
+    const n = P.length; c.beginPath(); c.moveTo((P[n - 1][0] + P[0][0]) / 2, (P[n - 1][1] + P[0][1]) / 2);
+    for (let i = 0; i < n; i++) { const b = P[(i + 1) % n]; c.quadraticCurveTo(P[i][0], P[i][1], (P[i][0] + b[0]) / 2, (P[i][1] + b[1]) / 2); }
+    c.closePath();
+  };
+  const cell = (M, pts, i) => {
+    let V = [[M.x - 60, M.y - 60], [M.x + M.w + 60, M.y - 60], [M.x + M.w + 60, M.y + M.h + 60], [M.x - 60, M.y + M.h + 60]];
+    const a = pts[i];
+    pts.forEach((b, j) => {
+      const nx = b[0] - a[0], ny = b[1] - a[1];
+      if (j === i || Math.hypot(nx, ny) < 0.01) return;
+      const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, f = v => (v[0] - mx) * nx + (v[1] - my) * ny, out = [];
+      V.forEach((v, k) => {
+        const w = V[(k + 1) % V.length], fv = f(v), fw = f(w);
+        if (fv <= 0) out.push(v);
+        if ((fv < 0 && fw > 0) || (fv > 0 && fw < 0)) { const t = fv / (fv - fw); out.push([v[0] + (w[0] - v[0]) * t, v[1] + (w[1] - v[1]) * t]); }
+      });
+      V = out;
+    });
+    const W = [];
+    V.forEach((v, k) => {
+      const w = V[(k + 1) % V.length], n = Math.max(1, Math.ceil(Math.hypot(w[0] - v[0], w[1] - v[1]) / 20));
+      for (let q = 0; q < n; q++) {
+        const x = v[0] + (w[0] - v[0]) * q / n, y = v[1] + (w[1] - v[1]) * q / n, rx = x - M.x, ry = y - M.y;
+        W.push([x + 9 * Math.sin(ry / 41 + 1) + 5 * Math.sin((rx + ry) / 23), y + 9 * Math.sin(rx / 37 + 2) + 5 * Math.sin((rx - ry) / 29)]);
+      }
+    });
+    return W;
+  };
+  const poly = (c, V) => { c.beginPath(); V.forEach((v, i) => { if (i) c.lineTo(v[0], v[1]); else c.moveTo(v[0], v[1]); }); c.closePath(); };
+  const fit = (c, text, size, room) => {
+    text = String(text); const m = () => { c.font = "bold " + size + "px Arial"; return c.measureText(text).width; };
+    let w = m(); if (w > room) { size = Math.max(40, Math.floor(size * room / w)); w = m(); }
+    let cut = text; while (w > room && cut.length > 1) { cut = cut.slice(0, -1); text = cut + "…"; w = m(); }
+    return { text, size, w };
+  };
+  const labels = (c, g, size) => {
+    const M = g.M, pts = g.pts, done = [], x0 = M.x + 8, x1 = M.x + M.w - 8, y0 = M.y + 8, y1 = M.y + M.h - 8;
+    return g.pl.map((q, i) => {
+      const t = fit(c, q[0], size, x1 - x0 - 40), w = t.w + 32, h = t.size * 1.35; let best = null;
+      for (let a = -5; a <= 5; a++) for (let b = -5; b <= 5; b++) {
+        const x = clamp(pts[i][0] + a * 24, x0 + w / 2, x1 - w / 2), y = clamp(pts[i][1] + b * 24, y0 + h / 2, y1 - h / 2);
+        const r = [x - w / 2 - 5, y - h / 2 - 5, x + w / 2 + 5, y + h / 2 + 5];
+        let sc = Math.hypot(x - pts[i][0], y - pts[i][1]);
+        done.forEach(o => { sc += over(r, o) * 50; });
+        [[r[0], r[1]], [r[2], r[1]], [r[0], r[3]], [r[2], r[3]], [x, y], [x, y]].forEach(k => {
+          const own = Math.hypot(k[0] - pts[i][0], k[1] - pts[i][1]);
+          if (pts.some((o, j) => j !== i && Math.hypot(k[0] - o[0], k[1] - o[1]) < own - 0.01)) sc += 60;
+        });
+        if (!best || sc < best.sc) best = { sc, x, y, w, h, t, r };
+      }
+      done.push(best.r); return best;
+    });
+  };
+  return {
+    draw(c, p) {
+      const g = geo(p), M = g.M, u = g.u, s = g.s, col = p.col, P = coast(M, g.pts);
+      const pale = mix(col.paper, col.ink, 0.14), tint = [col.accent, col.second], tot = [0, 0], seen = [0, 0];
+      g.pl.forEach(q => { tot[sideOf(q)]++; });
+      c.save(); c.lineJoin = "round"; c.lineCap = "round";
+      c.save(); c.translate(0, 28); trace(c, P); c.fillStyle = "rgba(0,0,0,0.22)"; c.fill(); c.restore();
+      c.save(); c.translate(0, 16); trace(c, P); c.fillStyle = mix(col.ink, col.paper, 0.3); c.fill(); c.restore();
+      c.save(); trace(c, P); c.fillStyle = pale; c.fill(); c.clip();
+      const cells = g.pts.map((q, i) => cell(M, g.pts, i));
+      cells.forEach((V, i) => {
+        const sd = sideOf(g.pl[i]), a = sd + seen[sd]++ / tot[sd] * 0.5, k = ph(s, a, a + 0.5);
+        if (k <= 0 || !V.length) return;
+        const q = g.pts[i], R = Math.max.apply(null, V.map(v => Math.hypot(v[0] - q[0], v[1] - q[1]))) + 4;
+        c.save(); poly(c, V); c.clip(); c.fillStyle = tint[sd];
+        c.beginPath(); c.arc(q[0], q[1], R * k, 0, 7); c.fill(); c.restore();
+      });
+      c.strokeStyle = col.paper; c.lineWidth = 7 * u;
+      cells.forEach(V => { if (V.length) { poly(c, V); c.stroke(); } });
+      c.restore();
+      trace(c, P); c.strokeStyle = col.ink; c.lineWidth = 6 * u; c.stroke();
+      c.textAlign = "center"; c.textBaseline = "middle";
+      labels(c, g, Math.max(40, Math.round(46 * u))).forEach(l => {
+        c.fillStyle = col.ink; c.beginPath(); c.roundRect(l.x - l.w / 2, l.y - l.h / 2, l.w, l.h, l.h * 0.3); c.fill();
+        c.fillStyle = on(col.ink, col); c.font = "bold " + l.t.size + "px Arial"; c.fillText(l.t.text, l.x, l.y + 2);
+      });
+      const gap = 24, W = (p.w - 12 - gap) / 2, H = g.band - 28, sn = p.sideNames || [];
+      [0, 1].forEach(i => {
+        const k = ph(s, 2.4 + i * 0.1, 2.75 + i * 0.1); if (k <= 0) return;
+        const x = g.x0 + 6 + i * (W + gap), y = g.y0 + 4 + (1 - k) * 16, fg = on(tint[i], col);
+        c.globalAlpha = k;
+        c.fillStyle = tint[i]; c.beginPath(); c.roundRect(x, y, W, H, 28 * u); c.fill();
+        c.strokeStyle = col.ink; c.lineWidth = 4 * u; c.beginPath(); c.roundRect(x + 2 * u, y + 2 * u, W - 4 * u, H - 4 * u, 26 * u); c.stroke();
+        c.fillStyle = fg;
+        const num = fit(c, Math.round(tot[i] * ph(s, 2.5, 2.97)), Math.max(40, Math.round(H * 0.56)), W - 40);
+        c.fillText(num.text, x + W / 2, y + H * 0.38);
+        const nm = fit(c, sn[i] === undefined ? "" : sn[i], Math.max(40, Math.round(H * 0.19)), W - 40);
+        c.fillText(nm.text, x + W / 2, y + H * 0.8);
+      });
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p), P = coast(g.M, g.pts), xs = P.map(v => v[0]), ys = P.map(v => v[1]);
+      const b = [Math.min.apply(null, xs) - 3, Math.min.apply(null, ys) - 3, Math.max.apply(null, xs) + 3, Math.max.apply(null, ys) + 28];
+      if (g.s > 2.4) { b[0] = Math.min(b[0], g.x0 + 6); b[1] = g.y0 + 4; b[2] = Math.max(b[2], g.x0 + p.w - 6); }
+      return b;
+    },
+    report(p) { const g = geo(p), anchors = {}; g.pl.forEach((q, i) => { anchors[q[0]] = g.pts[i]; }); return { state: names[Math.round(g.s)], anchors }; }
+  };
+})();
+=== zoom
+KINDS["zoom"] = (function(){
+  const names = ["whole", "pin", "near", "distance"];
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const ph = (s, a, b) => { const t = clamp((s - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+  const rnd = n => { const v = Math.sin(n * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };
+  const rgb = h => { h = String(h).replace("#", ""); if (h.length === 3) h = h.split("").map(a => a + a).join(""); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16) || 0); };
+  const mix = (a, b, t) => { const A = rgb(a), B = rgb(b); return "#" + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, "0")).join(""); };
+  const lum = h => { const a = rgb(h); return 0.299 * a[0] + 0.587 * a[1] + 0.114 * a[2]; };
+  const on = (bg, col) => Math.abs(lum(bg) - lum(col.ink)) >= Math.abs(lum(bg) - lum(col.paper)) ? col.ink : col.paper;
+  const cool = h => { const a = rgb(h); return a[2] - a[0]; };
+  const over = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+  const geo = p => {
+    const M = { x: p.x - p.w / 2 + 8, y: p.y - p.h / 2 + 8, w: p.w - 16, h: p.h - 16 }, pl = p.places || [];
+    const u = Math.min(p.w / 960, p.h / 1100), mx = M.x + M.w / 2, my = M.y + M.h / 2;
+    const pts = pl.map(q => [M.x + M.w * (0.12 + 0.76 * q[1]), M.y + M.h * (0.12 + 0.76 * q[2])]);
+    const F = Math.max(0, pl.findIndex(q => q[0] === p.focus)), O = pl.findIndex((q, i) => q[0] === p.other && i !== F);
+    const f = pts[F] || [mx, my], o = pts[O], hw = M.w / 2 - 130 * u, hh = M.h / 2 - 190 * u;
+    let z2 = 2.4, z3 = 2.4, c3 = f;
+    if (o) {
+      const dx = o[0] - f[0], dy = o[1] - f[1], ax = Math.max(1, Math.abs(dx)), ay = Math.max(1, Math.abs(dy));
+      z2 = clamp(0.95 * Math.min(hw / ax, hh / ay), 1.9, 4);
+      z3 = Math.min(z2, 2 * hw / ax, 2 * hh / ay);
+      c3 = [f[0] + Math.sign(dx) * Math.max(0, ax * z3 - hw) / z3, f[1] + Math.sign(dy) * Math.max(0, ay * z3 - hh) / z3];
+    }
+    const cam = s => {
+      const a = ph(s, 1, 2), b = ph(s, 2, 2.5);
+      return { a, z: Math.exp(Math.log(z2) * a + (Math.log(z3) - Math.log(z2)) * b), x: mx + (f[0] - mx) * a + (c3[0] - f[0]) * b, y: my + (f[1] - my) * a + (c3[1] - f[1]) * b };
+    };
+    const scr = (q, v) => [mx + (q[0] - v.x) * v.z, my + (q[1] - v.y) * v.z];
+    return { M, u, pl, pts, F, O, cam, scr, mx, my };
+  };
+  const coast = (M, pts) => {
+    const N = 72, cx = M.x + M.w / 2, cy = M.y + M.h / 2, P = [], rad = [], m = 0.1 * Math.min(M.w, M.h);
+    for (let i = 0; i < N; i++) {
+      const a = i / N * Math.PI * 2, ca = Math.cos(a), sa = Math.sin(a);
+      const lim = Math.pow(Math.pow(Math.abs(ca / (M.w * 0.48)), 8) + Math.pow(Math.abs(sa / (M.h * 0.48)), 8), -1 / 8);
+      let r = 1 / Math.hypot(ca / (M.w * 0.39), sa / (M.h * 0.39)) * (1 + 0.07 * Math.sin(2 * a + 0.6) + 0.05 * Math.sin(5 * a + 0.9) + 0.03 * Math.sin(9 * a));
+      pts.forEach(q => {
+        const d = Math.hypot(q[0] - cx, q[1] - cy); let da = Math.abs(a - Math.atan2(q[1] - cy, q[0] - cx)) % (Math.PI * 2);
+        if (da > Math.PI) da = Math.PI * 2 - da;
+        r = Math.max(r, (d + m) * Math.exp(-Math.pow(da / 0.42, 2)));
+      });
+      r = Math.min(r * (1 + 0.015 * Math.sin(17 * a)), lim);
+      rad.push(r); P.push([cx + ca * r, cy + sa * r]);
+    }
+    return { P, rad, cx, cy };
+  };
+  const trace = (c, P) => {
+    const n = P.length; c.beginPath(); c.moveTo((P[n - 1][0] + P[0][0]) / 2, (P[n - 1][1] + P[0][1]) / 2);
+    for (let i = 0; i < n; i++) { const b = P[(i + 1) % n]; c.quadraticCurveTo(P[i][0], P[i][1], (P[i][0] + b[0]) / 2, (P[i][1] + b[1]) / 2); }
+    c.closePath();
+  };
+  const fit = (c, text, size, room) => {
+    text = String(text); const m = () => { c.font = "bold " + size + "px Arial"; return c.measureText(text).width; };
+    let w = m(); if (w > room) { size = Math.max(40, Math.floor(size * room / w)); w = m(); }
+    let cut = text; while (w > room && cut.length > 1) { cut = cut.slice(0, -1); text = cut + "…"; w = m(); }
+    return { text, size, w };
+  };
+  const dirs = [[0, 1], [1, 0], [-1, 0], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]];
+  // One fixed offset per name, chosen to work in every view, so that no name jumps while the camera moves.
+  const labels = (c, g, size, dist) => {
+    const M = g.M, u = g.u, B = [M.x + 14, M.y + 14, M.x + M.w - 14, M.y + M.h - 14], done = [];
+    const views = [0, 1, 1.3, 1.6, 2, 2.25, 2.5, 3].map(s => {
+      const v = g.cam(s), q = g.pts.map(a => g.scr(a, v)), f = q[g.F], k = 1 + 0.35 * v.a, obs = [];
+      q.forEach((a, i) => { const r = (i === g.F ? 22 + 12 * v.a : 24) * u; obs.push([a[0] - r, a[1] - r, a[0] + r, a[1] + r, 3]); });
+      obs.push([f[0] - 46 * u * k, f[1] - 128 * u * k, f[0] + 46 * u * k, f[1], 4]);
+      if (s >= 2.5 && g.O >= 0) {
+        const o = q[g.O], x = (f[0] + o[0]) / 2, y = (f[1] + o[1]) / 2;
+        for (let i = 0; i <= 20; i++) { const X = f[0] + (o[0] - f[0]) * i / 20, Y = f[1] + (o[1] - f[1]) * i / 20; obs.push([X - 12, Y - 12, X + 12, Y + 12, 1]); }
+        if (dist) obs.push([x - dist.w / 2 - 24, y - dist.size * 0.75, x + dist.w / 2 + 24, y + dist.size * 0.75, 50]);
+      }
+      return { s, a: v.a, q, obs };
+    });
+    const rect = (l, v) => { const k = 1 + (l.fs - 1) * v.a, q = v.q[l.i], x = q[0] + l.ox * k, y = q[1] + l.oy * k, w = l.w * k / 2 + 4, h = l.h * k / 2 + 4; return [x - w, y - h, x + w, y + h]; };
+    const order = g.pl.map((q, i) => i).sort((a, b) => (b === g.F) - (a === g.F) || (b === g.O) - (a === g.O) || a - b), out = [];
+    order.forEach(i => {
+      const t = fit(c, g.pl[i][0], size, (B[2] - B[0]) * 0.9 - 32), w = t.w + 32, h = t.size * 1.35, key = i === g.F || i === g.O;
+      const fs = i === g.F ? clamp((B[2] - B[0]) * 0.8 / w, 1, 1.5) : 1, q = g.pts[i]; let best = null;
+      [28, 46, 74, 112, 160, 220].forEach(d => dirs.forEach((e, n) => {
+        const x = clamp(q[0] + e[0] * (w / 2 + d * u), B[0] + w / 2, B[2] - w / 2), y = clamp(q[1] + e[1] * (h / 2 + d * u), B[1] + h / 2, B[3] - h / 2);
+        const l = { i, t, w, h, fs, ox: x - q[0], oy: y - q[1], sc: d * 4 + n * 3 };
+        views.forEach(v => {
+          const r = rect(l, v);
+          done.forEach(o => { l.sc += over(r, rect(o, v)) * 50; });
+          v.obs.forEach(o => { l.sc += over(r, o) * o[4]; });
+          if (v.s === 0 || (key && v.s >= 2.5) || (i === g.F && v.s >= 1)) l.sc += ((r[2] - r[0]) * (r[3] - r[1]) - over(r, B)) * 20;
+        });
+        if (!best || l.sc < best.sc) best = l;
+      }));
+      done.push(best); out[i] = best;
+    });
+    return out;
+  };
+  const pin = (c, x, y, k, col) => {
+    c.save(); c.translate(x, y); c.scale(k, k);
+    c.beginPath(); c.moveTo(0, 0); c.bezierCurveTo(-8, -28, -40, -48, -40, -82); c.arc(0, -82, 40, Math.PI, 0); c.bezierCurveTo(40, -48, 8, -28, 0, 0); c.closePath();
+    c.fillStyle = col.accent; c.fill(); c.strokeStyle = col.ink; c.lineWidth = 5; c.stroke();
+    c.strokeStyle = "rgba(255,255,255,0.45)"; c.lineWidth = 6; c.beginPath(); c.arc(0, -82, 29, Math.PI * 1.05, Math.PI * 1.45); c.stroke();
+    c.fillStyle = col.paper; c.beginPath(); c.arc(0, -82, 16, 0, 7); c.fill();
+    c.restore();
+  };
+  return {
+    draw(c, p) {
+      const g = geo(p), M = g.M, u = g.u, col = p.col, s = clamp(p.s, 0, 3), t = p.t || 0, v = g.cam(s), land = coast(M, g.pts);
+      const blue = cool(col.second) > cool(col.third) ? col.second : col.third, other = blue === col.second ? col.third : col.second;
+      const water = mix(blue, col.paper, 0.3), soil = mix(col.paper, col.ink, 0.06);
+      c.save();
+      c.beginPath(); c.roundRect(M.x, M.y, M.w, M.h, 40 * u); c.clip();
+      c.fillStyle = water; c.fillRect(M.x, M.y, M.w, M.h);
+      c.lineCap = "round"; c.lineJoin = "round";
+      c.save(); c.translate(g.mx, g.my); c.scale(v.z, v.z); c.translate(-v.x, -v.y);
+      c.strokeStyle = mix(water, col.paper, 0.45); c.lineWidth = 4 * u;
+      for (let i = 0; i < 60; i++) {
+        const x = M.x + (rnd(i) * 1.6 - 0.3) * M.w + Math.sin(t * 0.8 + i) * 5, y = M.y + (rnd(i + 70) * 1.6 - 0.3) * M.h, q = 14 * u;
+        c.beginPath(); c.moveTo(x - 2 * q, y); c.quadraticCurveTo(x - q, y - q, x, y); c.quadraticCurveTo(x + q, y - q, x + 2 * q, y); c.stroke();
+      }
+      trace(c, land.P);
+      c.strokeStyle = mix(water, col.paper, 0.3); c.lineWidth = 44 * u; c.stroke();
+      c.strokeStyle = mix(water, col.paper, 0.55); c.lineWidth = 22 * u; c.stroke();
+      c.fillStyle = soil; c.fill(); c.strokeStyle = mix(col.ink, col.paper, 0.25); c.lineWidth = 5 * u / Math.sqrt(v.z); c.stroke();
+      for (let i = 0; i < 70; i++) {
+        const k = Math.floor(rnd(i + 100) * 72), r = Math.sqrt(rnd(i + 200)) * 0.86 * land.rad[k], a = k / 72 * Math.PI * 2, x = land.cx + Math.cos(a) * r, y = land.cy + Math.sin(a) * r;
+        if (g.pts.some(q => Math.hypot(q[0] - x, q[1] - y) < 45 * u)) continue;
+        const h = (18 + 12 * rnd(i + 300)) * u;
+        c.fillStyle = mix(col.ink, soil, 0.5); c.fillRect(x - 2 * u, y - 1, 4 * u, 7 * u);
+        c.fillStyle = mix(other, soil, 0.45); c.beginPath(); c.moveTo(x, y - h); c.lineTo(x + h * 0.5, y); c.lineTo(x - h * 0.5, y); c.closePath(); c.fill();
+      }
+      c.restore();
+      if (g.pts.length) {
+        const q = g.pts.map(a => g.scr(a, v)), f = q[g.F], o = q[g.O];
+        const hasDist = o && p.distance !== undefined && String(p.distance) !== "";
+        const dist = hasDist ? fit(c, p.distance, Math.max(40, Math.round(60 * u)), M.w * 0.6) : null;
+        const lab = labels(c, g, Math.max(40, Math.round(48 * u)), dist);
+        const kl = ph(s, 2.25, 2.8);
+        if (o && kl > 0) {
+          const x = f[0] + (o[0] - f[0]) * kl, y = f[1] + (o[1] - f[1]) * kl, w = Math.min(1, kl * 10);
+          c.strokeStyle = col.ink; c.lineWidth = 14 * u * w; c.setLineDash([26 * u, 26 * u]);
+          c.beginPath(); c.moveTo(f[0], f[1]); c.lineTo(x, y); c.stroke();
+          c.strokeStyle = col.accent; c.lineWidth = 8 * u * w; c.stroke(); c.setLineDash([]);
+        }
+        q.forEach((a, i) => {
+          const r = (i === g.F ? 20 + 12 * v.a : 20 + 4 * v.a) * u;
+          c.fillStyle = col.ink; c.beginPath(); c.arc(a[0], a[1], r, 0, 7); c.fill();
+          c.fillStyle = col.paper; c.beginPath(); c.arc(a[0], a[1], r * 0.7, 0, 7); c.fill();
+          c.fillStyle = i === g.F ? col.accent : col.ink; c.beginPath(); c.arc(a[0], a[1], r * 0.4, 0, 7); c.fill();
+        });
+        const vis = lab.map(l => {
+          const k = 1 + (l.fs - 1) * v.a, a = q[l.i], x = a[0] + l.ox * k, y = a[1] + l.oy * k, w = l.w * k, h = l.h * k;
+          const room = Math.min(x - w / 2 - M.x, M.x + M.w - x - w / 2, y - h / 2 - M.y, M.y + M.h - y - h / 2);
+          return { x, y, w, h, k, a, t: l.t, al: clamp(room / 12, 0, 1) };
+        });
+        vis.forEach(l => {
+          if (l.al <= 0) return;
+          c.globalAlpha = l.al; c.strokeStyle = col.ink; c.lineWidth = 4 * u; c.beginPath(); c.moveTo(l.a[0], l.a[1]); c.lineTo(l.x, l.y); c.stroke();
+        });
+        c.globalAlpha = 1;
+        if (s > 0) {
+          const d = clamp(s / 0.75, 0, 1), fall = 1 - d * d, hop = s > 0.75 && s < 1 ? Math.sin((s - 0.75) / 0.25 * Math.PI) * 22 * u : 0;
+          const k = u * (1 + 0.35 * v.a), up = fall * (f[1] - M.y + 20 * u) + hop;
+          c.fillStyle = "rgba(0,0,0," + (0.3 * d).toFixed(3) + ")"; c.beginPath(); c.ellipse(f[0], f[1] + 3 * u, 30 * k * d, 10 * k * d, 0, 0, 7); c.fill();
+          pin(c, f[0], f[1] - up, k, col);
+        }
+        c.textAlign = "center"; c.textBaseline = "middle";
+        vis.forEach(l => {
+          if (l.al <= 0) return;
+          c.globalAlpha = l.al; c.fillStyle = col.ink; c.beginPath(); c.roundRect(l.x - l.w / 2, l.y - l.h / 2, l.w, l.h, l.h * 0.3); c.fill();
+          c.fillStyle = on(col.ink, col); c.font = "bold " + (l.t.size * l.k).toFixed(2) + "px Arial"; c.fillText(l.t.text, l.x, l.y + 2);
+        });
+        const kd = ph(s, 2.6, 2.95);
+        if (dist && kd > 0) {
+          const x = (f[0] + o[0]) / 2, y = (f[1] + o[1]) / 2, w = (dist.w + 44) * (0.6 + 0.4 * kd), h = dist.size * 1.4;
+          c.globalAlpha = kd; c.fillStyle = col.accent; c.beginPath(); c.roundRect(x - w / 2, y - h / 2, w, h, h / 2); c.fill();
+          c.strokeStyle = col.ink; c.lineWidth = 5 * u; c.stroke();
+          c.fillStyle = on(col.accent, col); c.font = "bold " + dist.size + "px Arial"; c.fillText(dist.text, x, y + 2);
+        }
+      }
+      c.restore();
+    },
+    box(p) { const M = geo(p).M; return [M.x, M.y, M.x + M.w, M.y + M.h]; },
+    report(p) {
+      const g = geo(p), s = clamp(p.s, 0, 3), v = g.cam(s), anchors = {};
+      g.pl.forEach((q, i) => { anchors[q[0]] = g.scr(g.pts[i], v); });
+      return { state: names[Math.round(s)], anchors };
+    }
+  };
+})();

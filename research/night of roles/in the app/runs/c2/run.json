@@ -1,0 +1,290 @@
+{
+ "video": "projects/cramming_sonnet_with_the_skill",
+ "state": "finished",
+ "credits": 165,
+ "seconds": 237.7,
+ "when": {
+  "cutter.0": {
+   "done": 0.0
+  },
+  "orchestrator.0": {
+   "done": 0.0
+  },
+  "sorter.0": {
+   "done": 0.0
+  },
+  "reader.0": {
+   "done": 0.0
+  },
+  "motion.0": {
+   "done": 0.0
+  },
+  "layout.0": {
+   "done": 0.0
+  },
+  "colour.0": {
+   "done": 0.0
+  },
+  "shapes.0": {
+   "done": 0.0
+  },
+  "timer.0": {
+   "done": 0.0
+  },
+  "dresser.0": {
+   "done": 0.0
+  },
+  "placer.0": {
+   "done": 0.0
+  },
+  "check_reader.0": {
+   "done": 0.0
+  },
+  "check_layout.0": {
+   "done": 0.0
+  },
+  "check_colour.0": {
+   "done": 0.0
+  },
+  "check_motion.0": {
+   "done": 0.0
+  },
+  "check_shapes.0": {
+   "done": 0.0
+  },
+  "check_picture.0": {
+   "done": 0.0
+  },
+  "code_check.0": {
+   "done": 0.0
+  },
+  "builder.0": {
+   "working": 0.0,
+   "done": 6.1
+  }
+ },
+ "steps": {
+  "cutter.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 0,
+   "said": "29 units, 128 words, 46.11 s",
+   "error": "",
+   "unused": null
+  },
+  "orchestrator.0": {
+   "state": "done",
+   "credits": 113,
+   "seconds": 39,
+   "said": null,
+   "error": "",
+   "unused": null
+  },
+  "sorter.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 0,
+   "said": "called: reader (21), layout (1), colour (4), motion (5), shapes (1), picture (17)",
+   "error": "",
+   "unused": null
+  },
+  "reader.0": {
+   "state": "done",
+   "credits": 12,
+   "seconds": 90,
+   "said": null,
+   "error": "",
+   "unused": null
+  },
+  "motion.0": {
+   "state": "done",
+   "credits": 4,
+   "seconds": 54,
+   "said": null,
+   "error": "",
+   "unused": null
+  },
+  "layout.0": {
+   "state": "done",
+   "credits": 1,
+   "seconds": 27,
+   "said": null,
+   "error": "",
+   "unused": null
+  },
+  "colour.0": {
+   "state": "done",
+   "credits": 2,
+   "seconds": 60,
+   "said": null,
+   "error": "",
+   "unused": null
+  },
+  "shapes.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 19,
+   "said": null,
+   "error": "",
+   "unused": null
+  },
+  "timer.0": {
+   "state": "done",
+   "credits": 8,
+   "seconds": 87,
+   "said": null,
+   "error": "",
+   "unused": null
+  },
+  "dresser.0": {
+   "state": "done",
+   "credits": 6,
+   "seconds": 50,
+   "said": null,
+   "error": "",
+   "unused": null
+  },
+  "placer.0": {
+   "state": "done",
+   "credits": 7,
+   "seconds": 76,
+   "said": null,
+   "error": "",
+   "unused": null
+  },
+  "check_reader.0": {
+   "state": "done",
+   "credits": 2,
+   "seconds": 15,
+   "said": "The reader's tables hold against the director's lines for all 21 phrases. Phrase 15 ('forty-seven') and phrase 17 ('promise') are each within the one-word tolerance of the director's key words, and the volumes match the lines that specify them. No piece needs to be done again.",
+   "error": "",
+   "unused": null
+  },
+  "check_layout.0": {
+   "state": "done",
+   "credits": 1,
+   "seconds": 13,
+   "said": "Phrase 19 now has the three lines the director asked for: 'Open the book early.', 'Close it.', and 'Come back tomorrow.' The layout table matches the director's line, so no change is needed.",
+   "error": "",
+   "unused": null
+  },
+  "check_colour.0": {
+   "state": "done",
+   "credits": 2,
+   "seconds": 18,
+   "said": "All four colour entries meet the director's lines: night for the dark opening, paper for the old-time shift, blue for the fresh turn to the fix, and wine for the deep evening ground at phrase 18. Wine is a slightly looser fit for 'evening' than night or blue would be, but it is still a deep ground, so I have not flagged it.",
+   "error": "",
+   "unused": null
+  },
+  "check_motion.0": {
+   "state": "done",
+   "credits": 2,
+   "seconds": 16,
+   "said": "All five phrases meet the director's lines. Phrase 2 rises on 'ceiling', phrase 4 cuts in and falls on 'leaks', phrase 10 splits on 'split', phrase 18 pushes in from the left toward 'coming', and phrase 21 holds still after the last word. For phrase 21, the rise on 'days.' is a lift rather than a clearly calm arrival, so the owner may want to check it by eye.",
+   "error": "",
+   "unused": null
+  },
+  "check_shapes.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 23,
+   "said": "The shapes table for phrase 9 matches the director's line: the filling bar runs from 0 to 0.33 and is timed to 'third', so it stops at one third and does not go further.",
+   "error": "",
+   "unused": null
+  },
+  "check_picture.0": {
+   "state": "done",
+   "credits": 6,
+   "seconds": 39,
+   "said": "The picture tables now match the director's lines for all phrases. Removing the stray timer entries under phrases 1 and 2 fixed phrase 10, and the removal of the extra book entry under phrase 1 fixed phrase 19. No other clear mismatch was found.",
+   "error": "",
+   "unused": null
+  },
+  "code_check.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 0,
+   "said": "1 faults in the tables",
+   "error": "",
+   "unused": null
+  },
+  "builder.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 5,
+   "said": "35 words twice or left over at first, 0 after repair; 0 other faults",
+   "error": "",
+   "unused": null
+  }
+ },
+ "says": [
+  [
+   "Reviewer of layout",
+   "The table splits the director's three lines into six entries: 'Open the book early.' is broken into three pieces and 'Come back tomorrow.' into two, so the grouping does not match the director's lines.\nI sent it back to Layout. Nothing for you to do."
+  ],
+  [
+   "Reviewer of reader",
+   "The director marks phrase 16 as talk, so its volume should be quiet, but the table gives loud.\nI sent it back to Reader: Moment 16. Nothing for you to do."
+  ],
+  [
+   "Reader",
+   "I cannot do this as Who works where gives it: The piece is the moment 16 volume entry, \"loud\" to \"quiet\". It is not in my table: my table holds only the word for phrase 16 (\"lists\"), and the text \"loud\" appears nowhere in it, so the change cannot be made here.\nI offer: the volume entry for moment 16 is changed in whichever table holds it. Send me that table, or the exact text of the volume line, and I will make the change."
+  ],
+  [
+   "Reviewer of picture",
+   "8 s: Phrase 8 asks for the ring arrow to be named 'one day later', but the dresser's label is only 'one day'.\nI sent it back to Picture dresser: Moment 8. Nothing for you to do."
+  ],
+  [
+   "Orchestrator",
+   "Not done for Reader: The plan already makes moment 16 (unit 22, key word \"lists\") \"talk, quiet\" and has no \"loud\" there, so keep it quiet. If another table shows \"loud\" for that moment, set it to \"quiet\" there and leave your word \"lists\" as it is."
+  ],
+  [
+   "Code checks the tables",
+   "I stopped: unhashable type: 'dict'."
+  ],
+  [
+   "Code checks the tables",
+   "phrase 1 \"One night. Every page.\": there is no colour set '{'ground': 'night', 'type': 'light', 'accent': 'orange'}'\nphrase 10 \"So split the stack.\": there is no colour set '{'set': 'blue', 'reason': 'Fresh and bright, the turn to the fix; blue suits the plan and method. Dark type and the warm accent sit on top of it.'}'\nI sent it back to Colour: moment 1, moment 10. Nothing for you to do."
+  ],
+  [
+   "Code checks the tables",
+   "phrase 1 \"One night. Every page.\": 'night_sky' is not a word of the phrase\nphrase 12 \"Researchers combined hundreds of comparisons:\": 'sheets' is not a word of the phrase\nI sent it back to Picture placer: moment 1, moment 12. Nothing for you to do."
+  ],
+  [
+   "Code checks the tables",
+   "phrase 2 \"Stacked to the ceiling.\": there is no entry for it\nphrase 21 \"Give it more days.\": there is no way of arriving '{'arrive': 'clear'}'\nI sent it back to Motion: moment 2, moment 21. Nothing for you to do."
+  ],
+  [
+   "Code checks the tables",
+   "phrase 10 \"So split the stack.\": there is no entry for it\nphrase 14 \"One block left about thirty-seven percent remembered.\": there is no entry for it\nphrase 19 \"Open the book early. Close it. Come back tomorrow.\": there is no entry for it\nI sent it back to Picture timer: moment 10, moment 14, moment 19. Nothing for you to do."
+  ],
+  [
+   "Code checks the tables",
+   "phrase 15 \"Spread out, about forty-seven percent. Those are averages.\": the key '47%' is not a word of the phrase that can carry it\nphrase 17 \"No promise for your exam.\": the key 'No' is not a word of the phrase that can carry it\nI sent it back to Reader: moment 15, moment 17. Nothing for you to do."
+  ],
+  [
+   "Code checks the tables",
+   "phrase 10 \"So split the stack.\": there is no colour set '{'set': 'blue', 'reason': 'Fresh and bright, the turn to the fix; blue suits the plan and method. Dark type and the warm accent sit on top of it.'}'\nI sent it back to Colour: moment 10. Nothing for you to do."
+  ],
+  [
+   "Code checks the tables",
+   "Still there after two corrections, so I do not send it back again:\n- phrase 10 \"So split the stack.\": there is no colour set '{'set': 'blue'}'\nIt stays like this unless you write a note on the work of Colour."
+  ],
+  [
+   "Reviewer of picture",
+   "The Table of timer for moment 10 holds stray entries keyed 1 and 2 (pages on 'So' and on 'split'), which do not belong to phrase 10 and duplicate the 'split' event already keyed to 10.\nThe Table of timer for moment 19 still holds a book entry keyed 1, which belongs to phrase 1 (night sky) and would open the book at the wrong place, alongside the correct entry keyed 19.\nI sent it back to Picture timer: Moment 10, Moment 19. Nothing for you to do."
+  ],
+  [
+   "Code checks the tables",
+   "Still there after two corrections, so I do not send it back again:\n- phrase 10 \"So split the stack.\": there is no colour set '{'set': 'blue'}'\nIt stays like this unless you write a note on the work of Colour."
+  ],
+  [
+   "Builds the screens",
+   "I stopped: unhashable type: 'dict'."
+  ],
+  [
+   "Builds the screens",
+   "The video is finished. To change something, click what it is about (a resource, an agent or a moment on the timeline) and write your note."
+  ]
+ ]
+}

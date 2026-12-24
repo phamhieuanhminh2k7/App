@@ -1,0 +1,313 @@
+{
+ "video": "map",
+ "frame": [
+  1080,
+  1920
+ ],
+ "length": 33.1,
+ "rows": [
+  {
+   "id": "i1",
+   "name": "the map of the world with its coloured countries",
+   "kind": "map",
+   "what": "",
+   "seat": "always (call 0)",
+   "things": [
+    "map"
+   ],
+   "born": 0,
+   "gone": 33.1,
+   "box": [
+    0,
+    0,
+    1080,
+    1920
+   ],
+   "colours": [
+    "#3e5476",
+    "#ffffff",
+    "#435a7d",
+    "#41587b",
+    "#42597c",
+    "#455d7f",
+    "#455c7f",
+    "#41587a"
+   ],
+   "colour": "teal",
+   "place": "middle, huge",
+   "texts": [],
+   "states": [],
+   "words": [
+    0,
+    80
+   ]
+  },
+  {
+   "id": "i2",
+   "name": "the words on screen (subtitles)",
+   "kind": "words",
+   "what": "",
+   "seat": "captions",
+   "things": [
+    "caption"
+   ],
+   "born": 0.15,
+   "gone": 33.1,
+   "box": [
+    346,
+    1211,
+    734,
+    1266
+   ],
+   "colours": [
+    "#ffffff",
+    "#0f1117"
+   ],
+   "colour": "white",
+   "place": "bottom, small",
+   "texts": [
+    "Most countries",
+    "have several",
+    "neighbours.",
+    "This one has",
+    "exactly one.",
+    "It sits here,"
+   ],
+   "states": [
+    {
+     "at": 1.0,
+     "word": "have",
+     "i": 2
+    },
+    {
+     "at": 1.7,
+     "word": "neighbours.",
+     "i": 4
+    },
+    {
+     "at": 2.7,
+     "word": "This",
+     "i": 5
+    },
+    {
+     "at": 3.5,
+     "word": "exactly",
+     "i": 8
+    },
+    {
+     "at": 4.6,
+     "word": "It",
+     "i": 10
+    },
+    {
+     "at": 5.6,
+     "word": "inside",
+     "i": 13
+    },
+    {
+     "at": 6.9,
+     "word": "with",
+     "i": 16
+    },
+    {
+     "at": 7.9,
+     "word": "on",
+     "i": 19
+    }
+   ],
+   "words": [
+    0,
+    80
+   ]
+  },
+  {
+   "id": "i3",
+   "name": "1 x dot 3 (mapdot)",
+   "kind": "shapes",
+   "what": "a pulsing dot that finds a place, or several dots that light and go out one by one; with o",
+   "seat": "Marker (call 3)",
+   "things": [
+    "dot_3_0"
+   ],
+   "born": 3.95,
+   "gone": 4.64,
+   "box": [
+    501,
+    845,
+    549,
+    893
+   ],
+   "colours": [
+    "#f74a3f"
+   ],
+   "colour": "red",
+   "place": "middle, small",
+   "texts": [],
+   "states": [],
+   "words": [
+    9,
+    9
+   ]
+  },
+  {
+   "id": "i4",
+   "name": "text 'LESOTHO' (name)",
+   "kind": "text",
+   "what": "the name of a place, water, road or area lies on it",
+   "seat": "Name (call 8)",
+   "things": [
+    "name_8"
+   ],
+   "born": 9.94,
+   "gone": 18.55,
+   "box": [
+    525,
+    872,
+    858,
+    922
+   ],
+   "colours": [
+    "#ffffff",
+    "#0f1117"
+   ],
+   "colour": "white",
+   "place": "middle right, small",
+   "texts": [
+    "LESOTHO"
+   ],
+   "states": [],
+   "words": [
+    25,
+    45
+   ]
+  },
+  {
+   "id": "i5",
+   "name": "text '22x / 34x / 39x / 40x' (value)",
+   "kind": "number",
+   "what": "a true size shown by laying one area on or into another: copies fill the big one and are c",
+   "seat": "Size against size (call 9)",
+   "things": [
+    "value_9"
+   ],
+   "born": 11.75,
+   "gone": 18.5,
+   "box": [
+    400,
+    265,
+    680,
+    369
+   ],
+   "colours": [
+    "#ffffff",
+    "#0f1117"
+   ],
+   "colour": "white",
+   "place": "top, small",
+   "texts": [
+    "22x",
+    "34x",
+    "39x",
+    "40x"
+   ],
+   "states": [],
+   "words": [
+    29,
+    45
+   ]
+  },
+  {
+   "id": "i6",
+   "name": "1 x dot 15 (mapdot)",
+   "kind": "shapes",
+   "what": "a pulsing dot that finds a place, or several dots that light and go out one by one; with o",
+   "seat": "Marker (call 15)",
+   "things": [
+    "dot_15_0"
+   ],
+   "born": 20.35,
+   "gone": 21.25,
+   "box": [
+    516,
+    744,
+    564,
+    792
+   ],
+   "colours": [
+    "#f74a3f"
+   ],
+   "colour": "red",
+   "place": "middle, small",
+   "texts": [],
+   "states": [],
+   "words": [
+    51,
+    52
+   ]
+  },
+  {
+   "id": "i7",
+   "name": "7 x dot 18 (mapdot)",
+   "kind": "shapes",
+   "what": "a pulsing dot that finds a place, or several dots that light and go out one by one; with o",
+   "seat": "Marker (call 18)",
+   "things": [
+    "dot_18_0",
+    "dot_18_1",
+    "dot_18_2",
+    "dot_18_3",
+    "dot_18_4",
+    "dot_18_5",
+    "dot_18_6"
+   ],
+   "born": 22.37,
+   "gone": 24.16,
+   "box": [
+    386,
+    532,
+    718,
+    933
+   ],
+   "colours": [
+    "#ffffff"
+   ],
+   "colour": "white",
+   "place": "middle, medium",
+   "texts": [],
+   "states": [],
+   "words": [
+    55,
+    59
+   ]
+  },
+  {
+   "id": "i8",
+   "name": "1 x dot 21 (mapdot)",
+   "kind": "shapes",
+   "what": "a pulsing dot that finds a place, or several dots that light and go out one by one; with o",
+   "seat": "Marker (call 21)",
+   "things": [
+    "dot_21_0"
+   ],
+   "born": 26.7,
+   "gone": 33.1,
+   "box": [
+    493,
+    480,
+    541,
+    528
+   ],
+   "colours": [
+    "#f74a3f"
+   ],
+   "colour": "red",
+   "place": "top, small",
+   "texts": [],
+   "states": [],
+   "words": [
+    69,
+    80
+   ]
+  }
+ ]
+}

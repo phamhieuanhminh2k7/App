@@ -1,0 +1,1 @@
+{"changes": [{"kind": "speed", "target": "everything", "name": null, "moments": [1, 2], "how": "faster", "amount": "normal", "word": null, "text": null, "old": null, "state": null}], "assumed": "The first two moments, the opening lines, should play faster."}

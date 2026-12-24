@@ -1,0 +1,1 @@
+{"19": ["Open the book early.", "Close it.", "Come back tomorrow."]}

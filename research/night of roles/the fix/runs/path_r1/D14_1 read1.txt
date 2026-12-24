@@ -1,0 +1,1 @@
+{"changes": [ {"kind": "idea", "target": "thing", "name": null, "moments": [13], "how": "another picture for this place, replacing the small red paper", "amount": "normal", "word": null, "text": null, "old": null, "state": null} ], "assumed": "The note gives no specific target, so it is read as a dislike of the moment at 18.0 s and a different picture is proposed."}

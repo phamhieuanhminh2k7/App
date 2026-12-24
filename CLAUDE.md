@@ -19,6 +19,12 @@ The owner's app for making videos with agents, on this PC (a Python server and p
   (approved scripts, effects, music) live inside the agent.
 - **An agent** has a name, what it reads, its works in order, what it gives. Kinds: one model (Opus 5.6 or Sonnet 5.6), a
   crew of subagents for simple repeated work, or a tool (code, no model).
+- **Only when named** (24 December): an agent whose skill says `named_in` (a resource it reads, the leader's plan) works only when
+  that plan names it, in a table `| moment | agent | lines |` (the form: `engine\flow.py`, `plan_rows`): once for each moment, side by
+  side, with only that moment's lines. Not named: not called, free, its things say "not needed", it and whoever only reads them show as
+  "not used". A note calls again only the moments it names, a changed plan only the moments whose lines changed. In the builder: the
+  agent's row "Works". A call per moment costs MORE than one call holding all moments when a moment is one line
+  (`research\night of roles\engine functions\REPORT.md`).
 - **A gate** on a resource: the agent's work stops there for the owner's approval; what reads it comes after.
 - **A note** of the owner goes to the agent that made the thing; it keeps its work and changes only what the note touches;
   the new version waits for approval; the agents after it adjust without redoing. A reviewer may send work back by itself.
@@ -165,7 +171,7 @@ The owner's app for making videos with agents, on this PC (a Python server and p
 | `engine\flow.py` | the rules of a run: steps, gates, notes, adjusting, sending back, breaking, going on |
 | `engine\flow_skill.py` | a skill in format 2 (`skills\<Name>.flow`, signed; branches hold only what differs; history) |
 | `engine\programs.py`, `safe.py` | the ONE way a tool starts a program (`programs.run`: Stop ends it with all it started); `safe.heavy`, the lock for one heavy job: held while its owner lives, in the order of asking (`python engine\safe.py` says who works and who waits) |
-| `engine\flow_work.py` | what an agent is told and how its answer is read; one model, a crew; the free stand-ins |
+| `engine\flow_work.py` | what an agent is told and how its answer is read; one model, a crew; the free stand-ins. A crew's shared texts stand in the system part. A one-answer call without tools may be the STRIPPED one (no thinking and effort low on Haiku, nothing cached unless three or more of a crew share a long system part, then one goes first): a crew member on Haiku by itself, else `answers_once` in the skill |
 | `engine\flow_tools.py`, `voice.py`, `voice_pace.py` | the code tools: the analysis, the voice maker (character line, pace step), the cut, captions, music, the fit check |
 | `engine\flow_app.py`, `app.py` | the server: the routes `/flow/...`, the events, the chats |
 | `engine\places.py` | where the videos, skills, logs and the app's state lie; a test copy (`APP_NOTE` set) gets its own beside its note. Nobody builds these paths by hand |
@@ -185,9 +191,9 @@ The owner's app for making videos with agents, on this PC (a Python server and p
 **`python tools\check_all.py`** runs all of them one after the other (about half an hour), one line each: passed, failed, skipped with the reason. A new `tools\test_*` is taken in by itself. The last line is ALL GREEN or NOT GREEN. It also says whether anything in the real
 `projects\`, `skills\`, `logs\`, `trash\` or `cache\` changed. With a part of a name it runs only those: `python tools\check_all.py desk lead`.
 Every check works in a folder of its own (Windows' temp folder) and deletes nothing outside it, so checks may run side by side. On 2026-12-23:
-`test_flow.py` 263 (engine), `test_runs.py` 61 (which pieces of a crew a remark is for; a run broken off: Stop ends the programs, half-done edits are told and never laid twice, what was used is counted, finished crew pieces are kept; the lock for heavy work; one app for one folder of videos), `test_lead.py` 70 (assistant), `test_phone.py` 106 (phone door), `test_one_truth.py` 37 (one run through every state, all places agree), `test_words.py` 13 (one word for one thing on screen), `test_desk.py` 85 (the bar's routes, trash, report),
+`test_flow.py` 290 (engine), `test_runs.py` 61 (which pieces of a crew a remark is for; a run broken off: Stop ends the programs, half-done edits are told and never laid twice, what was used is counted, finished crew pieces are kept; the lock for heavy work; one app for one folder of videos), `test_lead.py` 70 (assistant), `test_phone.py` 106 (phone door), `test_one_truth.py` 37 (one run through every state, all places agree), `test_words.py` 13 (one word for one thing on screen), `test_desk.py` 85 (the bar's routes, trash, report),
 `test_relay.py` 60, `test_security.py` 65 (hostile requests; what is closed and what not: `BACKEND HANDOVER.md` 4.1), `test_money.py` 20 (dollars in his material stay, the app's costs are credits), `test_tools.py` 15 (three code tools really at work; what is left: `research\code read\TOOLS WITHOUT A CHECK.md`), `test_check_all.py` 19, `test_sound.py` 124, `crew_check.py`, `test_skills.py` 66, `test_flowpages.mjs` 340 (pages on a stand-in), `test_flowpages.mjs 8799 --count` 100
-(build 2's pages on the real engine), `test_phone_page.mjs` 61, `test_away_page.mjs` 37 (through the relay), `test_settings_page.mjs` 30,
+(build 2's pages on the real engine; its ceiling part depends on timing and has failed with nothing wrong: "nothing to click: Go without", run it again), `test_phone_page.mjs` 61, `test_away_page.mjs` 37 (through the relay), `test_settings_page.mjs` 30,
 `test_place_activity.mjs` 32, `test_place_notifications.mjs` 37, `test_place_profile.mjs` 33, `test_place_projects.mjs` 50, `test_place_saving.mjs` 22 (the builder while the app does not answer), `test_place_first_video.mjs` 19 (a new PC, first screen to finished run).
 - A project from a file does not run until the owner presses Trust. A new file of tools that runs what an agent wrote says `RUNS_CODE = True`, so the question tells him.
 - Skipped on the second PC: `test_flowpages.mjs 8798 --engine` and parts of `test_flow` and `test_skills` (they need real voice takes and `example\i_solved_it`).

@@ -1,0 +1,1 @@
+{"changes": [{"kind": "size", "target": "thing", "name": "jar", "moments": [9, 10, 16, 17, 18], "how": "bigger", "amount": "normal", "word": null, "text": null, "old": null, "state": null}], "assumed": "The note refers to the jar picture in all of its moments, 9, 10, 16, 17 and 18."}

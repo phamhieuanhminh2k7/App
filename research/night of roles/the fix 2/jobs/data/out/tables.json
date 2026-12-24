@@ -1,0 +1,159 @@
+{
+ "settings": {
+  "1": {
+   "value": "e_bot",
+   "under": "people",
+   "note": ""
+  },
+  "2": {
+   "value": "w_bot",
+   "hidden": "w_bot",
+   "move_word": 16,
+   "mark": "at once",
+   "note": ""
+  },
+  "3": {
+   "start_word": 18,
+   "way": "walk",
+   "note": "Call is 5 words, under six, so way is stand. The leader's walk setting is overridden by the rule."
+  },
+  "4": {
+   "start_word": 23,
+   "full_word": 24,
+   "people": "return to the row",
+   "note": ""
+  },
+  "5": {
+   "ids": [
+    "i_top",
+    "i_mid",
+    "i_bot"
+   ],
+   "wake": {
+    "i_top": 33,
+    "i_mid": 38,
+    "i_bot": 43
+   },
+   "value_word": {
+    "i_top": 36,
+    "i_mid": 41,
+    "i_bot": 46
+   },
+   "last": "remainder",
+   "note": "Leader set last = remainder, but the facts do not show that the state taken over is one full pile, so the plain setting 'dealt' is used."
+  },
+  "6": {
+   "old_ids": [
+    "e_top",
+    "e_mid",
+    "e_bot"
+   ],
+   "sink_word": 52,
+   "turn": "big heading",
+   "note": ""
+  },
+  "7": {
+   "ids": [
+    "w_top",
+    "w_mid"
+   ],
+   "value_word": {
+    "w_top": 57,
+    "w_mid": 62
+   },
+   "note": "The idea 'top breaks its old outline' conflicts with Pile raiser, which keeps new piles inside old outlines. Plain setting used; leader's 'over = pass the line' not applied."
+  },
+  "8": {
+   "ids": [
+    "w_bot"
+   ],
+   "value_word": {
+    "w_bot": 67
+   },
+   "note": "Pause after \"Two\" (0.4 s) is shorter than the 1 to 1.5 s of nothing this call needs."
+  },
+  "9": {
+   "group": "w_bot",
+   "ask_word": 66,
+   "note": "-"
+  },
+  "10": {
+   "ids": [
+    "w_bot",
+    "w_top"
+   ],
+   "start_word": 68,
+   "note": ""
+  },
+  "11": {
+   "first": "w_bot",
+   "second": "w_top",
+   "wake": {
+    "on": 72,
+    "two": 73,
+    "coins": 74
+   },
+   "note": ""
+  }
+ },
+ "rows": {
+  "1": {
+   "call": 1,
+   "heading": "Coins for the poorest fifty, shared evenly",
+   "small": ""
+  },
+  "2": {
+   "call": 2,
+   "heading": "If shared evenly",
+   "small": ""
+  },
+  "3": {
+   "call": 3,
+   "heading": "Income by group",
+   "small": ""
+  },
+  "4": {
+   "call": 4,
+   "heading": "Income by group",
+   "small": ""
+  },
+  "5": {
+   "call": 5,
+   "heading": "Income by group",
+   "small": ""
+  },
+  "6": {
+   "call": 6,
+   "heading": "Income by group",
+   "small": ""
+  },
+  "7": {
+   "call": 7,
+   "heading": "Wealth by group",
+   "small": ""
+  },
+  "8": {
+   "call": 8,
+   "heading": "Wealth by group",
+   "small": ""
+  },
+  "9": {
+   "call": 9,
+   "heading": "Wealth by group",
+   "small": ""
+  },
+  "10": {
+   "call": 10,
+   "heading": "Wealth by group",
+   "small": ""
+  },
+  "11": {
+   "call": 11,
+   "heading": "Wealth by group",
+   "small": "Poorest fifty hold these coins"
+  }
+ },
+ "mended": [
+  "call 2: 1 fields set plain by code"
+ ]
+}

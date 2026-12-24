@@ -1,0 +1,20 @@
+{
+ "wrong": [
+  "screen 4: 'TOMORROW,' and 'TOP' lie on each other at its end"
+ ],
+ "found": {
+  "blank": [],
+  "lone_open": [],
+  "twice": [],
+  "word_on_word": [],
+  "thing_jump": [
+   901,
+   902,
+   903
+  ],
+  "word_on_thing": [],
+  "no_word": []
+ },
+ "max_change": 18.983518600463867,
+ "frames": 963
+}

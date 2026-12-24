@@ -1,0 +1,7 @@
+  retry sides: ok  $0.0601  30.97 s
+  retry ring: ok  $0.0605  32.1 s
+  retry line: ok  $0.0680  39.38 s
+  retry bars: ok  $0.0733  42.11 s
+  retry cook: ok  $0.1040  58.77 s
+{}
+passed code: 12 of 12

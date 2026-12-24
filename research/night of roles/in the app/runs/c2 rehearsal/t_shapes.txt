@@ -1,0 +1,31 @@
+## moment 5
+{
+ "5": {
+  "kind": "count",
+  "from": 0,
+  "to": 1885,
+  "at": "eighty-five"
+ },
+ "9": {
+  "kind": "bar",
+  "from": 0,
+  "to": 0.3333,
+  "at": "third"
+ }
+}
+
+## moment 9
+{
+ "5": {
+  "kind": "count",
+  "from": 0,
+  "to": 1885,
+  "at": "eighty-five"
+ },
+ "9": {
+  "kind": "bar",
+  "from": 0,
+  "to": 0.3333,
+  "at": "third"
+ }
+}

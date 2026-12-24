@@ -1,0 +1,1 @@
+{"changes": [{"kind": "colour", "target": "background", "name": null, "moments": [11, 12, 13, 14], "how": "blue", "amount": "normal", "word": null, "text": null, "old": null, "state": null}], "assumed": "The background should turn blue only for the globe moments, 11 to 14."}

@@ -1,0 +1,1 @@
+{"changes": [{"kind": "size", "target": "words", "name": null, "moments": [12, 13], "how": "smaller", "amount": "little", "word": null, "text": null, "old": null, "state": null}], "assumed": "Took 'middle of the earth part, around 16 seconds' as moments 12 and 13, and 'a little' smaller."}

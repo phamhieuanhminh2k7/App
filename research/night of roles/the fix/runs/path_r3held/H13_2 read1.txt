@@ -1,0 +1,1 @@
+{"changes": [ {"kind": "energy", "target": "everything", "name": null, "moments": [1, 2, 3, 4, 5, 6, 7, 8], "how": "calmer", "amount": "normal", "word": null, "text": null, "old": null, "state": null} ], "assumed": "The beginning means the spoon section, moments 1 to 8, and 'hyper' means the energy should be calmer."}

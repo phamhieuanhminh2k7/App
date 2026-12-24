@@ -1,0 +1,1 @@
+[{"kind": "size", "target": "thing", "name": "seed", "screens": [1], "direction": "smaller", "word": "", "text": "", "assumed": "The note refers to the seed on screen 1 at 1.5 s, the 0.8 cm teardrop seed, and asks for it to be smaller."}]

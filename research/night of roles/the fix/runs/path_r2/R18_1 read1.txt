@@ -1,0 +1,1 @@
+{"changes": [{"kind": "size", "target": "words", "name": null, "moments": [12, 13], "how": "smaller", "amount": "little", "word": null, "text": null, "old": null, "state": null}], "assumed": "The note means the words around 16 seconds in the middle of the globe part should be made a little smaller."}

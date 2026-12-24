@@ -1,0 +1,1 @@
+{"changes": [{"kind": "size", "target": "thing", "name": "comb", "moments": [19, 20], "how": "bigger", "amount": "normal", "word": null, "text": null, "old": null, "state": null}], "assumed": "I took 'honeycomb' to mean the comb picture and 'too small' to mean it should be bigger in the final moments."}

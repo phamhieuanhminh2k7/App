@@ -1,0 +1,1 @@
+[{"kind": "time", "target": "house", "name": "house", "screens": [9], "direction": "later", "word": "", "text": "", "assumed": "At 17.5 s the house is on screen 9, so the note means bring the house in a bit later in that screen."}]

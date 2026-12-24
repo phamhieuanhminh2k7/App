@@ -1,0 +1,1 @@
+{"changes": [{"kind": "colour", "target": "background", "name": null, "moments": [16, 17, 18, 19, 20, 21, 22], "how": "black", "amount": "normal", "word": null, "text": null, "old": null, "state": null}], "assumed": "I took the space part to be moments 16 to 22 and the sky to be their background, and set it to black."}

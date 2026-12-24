@@ -1,0 +1,1 @@
+{"changes": [ {"kind": "simpler", "target": "thing", "name": "labels", "moments": [4], "how": "show fewer labels on screen during the invoice part", "amount": "normal", "word": null, "text": null, "old": null, "state": null} ], "assumed": ""}

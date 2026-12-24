@@ -1,0 +1,21 @@
+{
+ "candle": [],
+ "bridge": [],
+ "piggy": [],
+ "bars": [
+  {
+   "kind": "SQUEEZED",
+   "where": "s=0.00",
+   "what": "'Grandparents' is squeezed to 50% of its width by the maxWidth argument: make it smaller or wrap it, never squeeze",
+   "inputs": "B"
+  }
+ ],
+ "ring": [],
+ "line": [],
+ "courier": [],
+ "cook": [],
+ "student": [],
+ "route": [],
+ "sides": [],
+ "zoom": []
+}

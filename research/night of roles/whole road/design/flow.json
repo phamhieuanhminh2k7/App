@@ -1,0 +1,378 @@
+{
+ "name": "Parts that act",
+ "resources": [
+  {
+   "id": "script",
+   "name": "Script",
+   "type": "variable",
+   "kind": "text",
+   "gate": false
+  },
+  {
+   "id": "words",
+   "name": "Word seconds",
+   "type": "made",
+   "kind": "text",
+   "gate": false
+  },
+  {
+   "id": "voice",
+   "name": "Voice",
+   "type": "made",
+   "kind": "sound",
+   "gate": false
+  },
+  {
+   "id": "plan",
+   "name": "Plan",
+   "type": "made",
+   "kind": "text",
+   "gate": false
+  },
+  {
+   "id": "orders",
+   "name": "Orders",
+   "type": "made",
+   "kind": "text",
+   "gate": false
+  },
+  {
+   "id": "drawings",
+   "name": "Drawings",
+   "type": "made",
+   "kind": "text",
+   "gate": false
+  },
+  {
+   "id": "moves",
+   "name": "Set lines",
+   "type": "made",
+   "kind": "text",
+   "gate": false
+  },
+  {
+   "id": "letters",
+   "name": "Letters on things",
+   "type": "made",
+   "kind": "text",
+   "gate": false
+  },
+  {
+   "id": "remarks",
+   "name": "Remarks",
+   "type": "made",
+   "kind": "text",
+   "gate": false
+  },
+  {
+   "id": "page",
+   "name": "Built film page",
+   "type": "made",
+   "kind": "text",
+   "gate": false
+  },
+  {
+   "id": "report",
+   "name": "Frame report",
+   "type": "made",
+   "kind": "text",
+   "gate": false
+  },
+  {
+   "id": "film",
+   "name": "Film",
+   "type": "made",
+   "kind": "video",
+   "gate": false
+  }
+ ],
+ "agents": [
+  {
+   "id": "voice_maker",
+   "name": "Voice maker",
+   "kind": "tool",
+   "tool": "make_voice",
+   "model": null,
+   "reads": [
+    "script"
+   ],
+   "steps": [
+    {
+     "works": [
+      "speak the script through the app's voice service, measure each word's seconds, number the words"
+     ],
+     "gives": [
+      "voice",
+      "words"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "leader",
+   "name": "Leader",
+   "kind": "one",
+   "model": "opus",
+   "reads": [
+    "script",
+    "words"
+   ],
+   "fixed": [
+    "CATALOGUE.txt",
+    "SHEET.txt",
+    "LOOK.md"
+   ],
+   "steps": [
+    {
+     "works": [
+      "name hero, trouble, sign and ending",
+      "write the facts",
+      "write the lines"
+     ],
+     "gives": [
+      "plan"
+     ]
+    }
+   ],
+   "instructions": "You plan ONE cartoon video in which the things the narrator names have faces and act. You read the script with its numbered words, the look, the catalogue of abilities and the rules. First read the script to its last word and find: the hero, the trouble, the sign, the ending, and how the thing really works. Then write the plan in the exact form at the end of the rules: head lines, fact: lines, call lines, missing: last. Call only names of the catalogue, use only their closed settings, put every word number in exactly one line that is not laid on top. Ideas have a verb and at most 6 words. Write no size, second, place on the screen or colour value: code does those. Mark every claim about how the thing works that neither the script nor the user gives as unsure in its fact. Before you give the plan, check it against every rule, the mistakes list last. When the plan check sends faults back, change only the lines it names."
+  },
+  {
+   "id": "splitter",
+   "name": "Order splitter",
+   "kind": "tool",
+   "tool": "split_plan",
+   "model": null,
+   "reads": [
+    "plan",
+    "words"
+   ],
+   "steps": [
+    {
+     "works": [
+      "check names, settings, ids, every word once, states; send faults back to the leader once",
+      "carry each thing's form from line to line",
+      "write one order per line"
+     ],
+     "gives": [
+      "orders"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "drawer",
+   "name": "Drawer",
+   "kind": "one",
+   "model": "opus",
+   "reads": [
+    "plan"
+   ],
+   "fixed": [
+    "LOOK.md"
+   ],
+   "steps": [
+    {
+     "works": [
+      "draw the hero with its forms",
+      "draw the other beings, places and objects"
+     ],
+     "gives": [
+      "drawings"
+     ]
+    }
+   ],
+   "instructions": "You draw the beings, places and objects of ONE video as flat outlined shapes, one drawing file per fact id, in the form given to you with your order. Read the look, the facts and the plan lines in which each id is used. Draw every form the fact names as the same body with changed parts, never as another being. Leave the face out and give its slot; give the slots for hands, top, foot and the hollow outline. A place is drawn in 2 or 3 layers without outline, with the parts where the fact says they stand, wider than the frame. The thing must be recognisable without its label at the size of a thumb. No letters, no logo, no real person's likeness, nothing copied from any film. Before you give a drawing, look at a still of it and check it against each of these rules."
+  },
+  {
+   "id": "scene_setter",
+   "name": "Scene setter",
+   "kind": "crew",
+   "model": "haiku",
+   "reads": [
+    "orders"
+   ],
+   "steps": [
+    {
+     "works": [
+      "set word, moods and sides of every line"
+     ],
+     "gives": [
+      "moves"
+     ]
+    }
+   ],
+   "crew": {
+    "rule": "one subagent per line",
+    "jobs": [
+     {
+      "name": "every other ability",
+      "text": "You set ONE line of a cartoon in which things have faces. You get the line's words with their numbers, the ability called, its settings, its targets and the idea. Code does all places, sizes, seconds and drawing. Give exactly the fields asked, closed words as they are written, word numbers only from this line, ids only from the order. Change nothing the order fixes. A line laid on top of another gets the same fields for its own thing. Before you answer, check each field against each rule once more. act_word is the word on which the thing HAPPENS: the verb, or the noun that names what arrives; never an article, never 'and', 'so', 'but'. mood is the face of the first target before act_word, mood_after its face from that word on. other_mood is the face of the second target; without one repeat mood. side is where the first target stands.Fields: act_word (word), mood (calm / happy / proud / sly / worried / afraid / in pain / angry / surprised / tired / asleep), mood_after (calm / happy / proud / sly / worried / afraid / in pain / angry / surprised / tired / asleep), other_mood (calm / happy / proud / sly / worried / afraid / in pain / angry / surprised / tired / asleep), side (left / middle / right)."
+     },
+     {
+      "name": "World turn",
+      "text": "You set ONE line of a cartoon in which things have faces. You get the line's words with their numbers, the ability called, its settings, its targets and the idea. Code does all places, sizes, seconds and drawing. Give exactly the fields asked, closed words as they are written, word numbers only from this line, ids only from the order. Change nothing the order fixes. A line laid on top of another gets the same fields for its own thing. Before you answer, check each field against each rule once more. act_word is the word on which the thing HAPPENS: the verb, or the noun that names what arrives; never an article, never 'and', 'so', 'but'. mood is the face of the first target before act_word, mood_after its face from that word on. other_mood is the face of the second target; without one repeat mood. act_word is the word that names the change. side is where the change comes from. mood is before the change.Fields: act_word (word), mood (calm / happy / proud / sly / worried / afraid / in pain / angry / surprised / tired / asleep), mood_after (calm / happy / proud / sly / worried / afraid / in pain / angry / surprised / tired / asleep), other_mood (calm / happy / proud / sly / worried / afraid / in pain / angry / surprised / tired / asleep), side (left / middle / right)."
+     },
+     {
+      "name": "Beside others",
+      "text": "You set ONE line of a cartoon in which things have faces. You get the line's words with their numbers, the ability called, its settings, its targets and the idea. Code does all places, sizes, seconds and drawing. Give exactly the fields asked, closed words as they are written, word numbers only from this line, ids only from the order. Change nothing the order fixes. A line laid on top of another gets the same fields for its own thing. Before you answer, check each field against each rule once more. act_word is the word on which the thing HAPPENS: the verb, or the noun that names what arrives; never an article, never 'and', 'so', 'but'. mood is the face of the first target before act_word, mood_after its face from that word on. other_mood is the face of the second target; without one repeat mood. side is where the first target stands; the others take the rest. joiner_word is the word on which the others are noticed, never later than act_word.Fields: act_word (word), mood (calm / happy / proud / sly / worried / afraid / in pain / angry / surprised / tired / asleep), mood_after (calm / happy / proud / sly / worried / afraid / in pain / angry / surprised / tired / asleep), other_mood (calm / happy / proud / sly / worried / afraid / in pain / angry / surprised / tired / asleep), side (left / middle / right), joiner_word (word)."
+     },
+     {
+      "name": "Pull back",
+      "text": "You set ONE line of a cartoon in which things have faces. You get the line's words with their numbers, the ability called, its settings, its targets and the idea. Code does all places, sizes, seconds and drawing. Give exactly the fields asked, closed words as they are written, word numbers only from this line, ids only from the order. Change nothing the order fixes. A line laid on top of another gets the same fields for its own thing. Before you answer, check each field against each rule once more. act_word is the word on which the thing HAPPENS: the verb, or the noun that names what arrives; never an article, never 'and', 'so', 'but'. mood is the face of the first target before act_word, mood_after its face from that word on. other_mood is the face of the second target; without one repeat mood. act_word is where the view starts to draw away: the word for how many or how small. side is always middle.Fields: act_word (word), mood (calm / happy / proud / sly / worried / afraid / in pain / angry / surprised / tired / asleep), mood_after (calm / happy / proud / sly / worried / afraid / in pain / angry / surprised / tired / asleep), other_mood (calm / happy / proud / sly / worried / afraid / in pain / angry / surprised / tired / asleep), side (left / middle / right)."
+     },
+     {
+      "name": "Chain",
+      "text": "You set ONE line of a cartoon in which things have faces. You get the line's words with their numbers, the ability called, its settings, its targets and the idea. Code does all places, sizes, seconds and drawing. Give exactly the fields asked, closed words as they are written, word numbers only from this line, ids only from the order. Change nothing the order fixes. A line laid on top of another gets the same fields for its own thing. Before you answer, check each field against each rule once more. act_word is the word on which the thing HAPPENS: the verb, or the noun that names what arrives; never an article, never 'and', 'so', 'but'. mood is the face of the first target before act_word, mood_after its face from that word on. other_mood is the face of the second target; without one repeat mood. cause is the id of the target that makes the chain change; if nothing does, repeat the first target. act_word is the word for the change, not for the chain.Fields: act_word (word), mood (calm / happy / proud / sly / worried / afraid / in pain / angry / surprised / tired / asleep), mood_after (calm / happy / proud / sly / worried / afraid / in pain / angry / surprised / tired / asleep), other_mood (calm / happy / proud / sly / worried / afraid / in pain / angry / surprised / tired / asleep), side (left / middle / right), cause (id)."
+     },
+     {
+      "name": "Route",
+      "text": "You set ONE line of a cartoon in which things have faces. You get the line's words with their numbers, the ability called, its settings, its targets and the idea. Code does all places, sizes, seconds and drawing. Give exactly the fields asked, closed words as they are written, word numbers only from this line, ids only from the order. Change nothing the order fixes. A line laid on top of another gets the same fields for its own thing. Before you answer, check each field against each rule once more. act_word is the word on which the thing HAPPENS: the verb, or the noun that names what arrives; never an article, never 'and', 'so', 'but'. mood is the face of the first target before act_word, mood_after its face from that word on. other_mood is the face of the second target; without one repeat mood. from_part and to_part are fact ids of the two ends. Way and end stand in the order: do not turn them round.Fields: act_word (word), mood (calm / happy / proud / sly / worried / afraid / in pain / angry / surprised / tired / asleep), mood_after (calm / happy / proud / sly / worried / afraid / in pain / angry / surprised / tired / asleep), other_mood (calm / happy / proud / sly / worried / afraid / in pain / angry / surprised / tired / asleep), side (left / middle / right), from_part (id), to_part (id)."
+     },
+     {
+      "name": "Surround",
+      "text": "You set ONE line of a cartoon in which things have faces. You get the line's words with their numbers, the ability called, its settings, its targets and the idea. Code does all places, sizes, seconds and drawing. Give exactly the fields asked, closed words as they are written, word numbers only from this line, ids only from the order. Change nothing the order fixes. A line laid on top of another gets the same fields for its own thing. Before you answer, check each field against each rule once more. act_word is the word on which the thing HAPPENS: the verb, or the noun that names what arrives; never an article, never 'and', 'so', 'but'. mood is the face of the first target before act_word, mood_after its face from that word on. other_mood is the face of the second target; without one repeat mood. start_word is where the small ones come near, act_word where the one in the middle changes; start_word is not later than act_word. side is always middle.Fields: act_word (word), mood (calm / happy / proud / sly / worried / afraid / in pain / angry / surprised / tired / asleep), mood_after (calm / happy / proud / sly / worried / afraid / in pain / angry / surprised / tired / asleep), other_mood (calm / happy / proud / sly / worried / afraid / in pain / angry / surprised / tired / asleep), side (left / middle / right), start_word (word)."
+     },
+     {
+      "name": "Split view",
+      "text": "You set ONE line of a cartoon in which things have faces. You get the line's words with their numbers, the ability called, its settings, its targets and the idea. Code does all places, sizes, seconds and drawing. Give exactly the fields asked, closed words as they are written, word numbers only from this line, ids only from the order. Change nothing the order fixes. A line laid on top of another gets the same fields for its own thing. Before you answer, check each field against each rule once more. act_word is the word on which the thing HAPPENS: the verb, or the noun that names what arrives; never an article, never 'and', 'so', 'but'. mood is the face of the first target before act_word, mood_after its face from that word on. other_mood is the face of the second target; without one repeat mood. act_word is where the difference becomes plain. judged says whether a tick goes on the better half.Fields: act_word (word), mood (calm / happy / proud / sly / worried / afraid / in pain / angry / surprised / tired / asleep), mood_after (calm / happy / proud / sly / worried / afraid / in pain / angry / surprised / tired / asleep), other_mood (calm / happy / proud / sly / worried / afraid / in pain / angry / surprised / tired / asleep), side (left / middle / right), judged (yes / no)."
+     },
+     {
+      "name": "Trial",
+      "text": "You set ONE line of a cartoon in which things have faces. You get the line's words with their numbers, the ability called, its settings, its targets and the idea. Code does all places, sizes, seconds and drawing. Give exactly the fields asked, closed words as they are written, word numbers only from this line, ids only from the order. Change nothing the order fixes. A line laid on top of another gets the same fields for its own thing. Before you answer, check each field against each rule once more. act_word is the word on which the thing HAPPENS: the verb, or the noun that names what arrives; never an article, never 'and', 'so', 'but'. mood is the face of the first target before act_word, mood_after its face from that word on. other_mood is the face of the second target; without one repeat mood. left_thing and right_thing are the two holders, in the order of the targets. act_word is where one of them changes, not where they are named.Fields: act_word (word), mood (calm / happy / proud / sly / worried / afraid / in pain / angry / surprised / tired / asleep), mood_after (calm / happy / proud / sly / worried / afraid / in pain / angry / surprised / tired / asleep), other_mood (calm / happy / proud / sly / worried / afraid / in pain / angry / surprised / tired / asleep), side (left / middle / right), left_thing (id), right_thing (id)."
+     },
+     {
+      "name": "Sheet",
+      "text": "You set ONE line of a cartoon in which things have faces. You get the line's words with their numbers, the ability called, its settings, its targets and the idea. Code does all places, sizes, seconds and drawing. Give exactly the fields asked, closed words as they are written, word numbers only from this line, ids only from the order. Change nothing the order fixes. A line laid on top of another gets the same fields for its own thing. Before you answer, check each field against each rule once more. act_word is the word on which the thing HAPPENS: the verb, or the noun that names what arrives; never an article, never 'and', 'so', 'but'. mood is the face of the first target before act_word, mood_after its face from that word on. other_mood is the face of the second target; without one repeat mood. left_thing and right_thing are the two ways, in the order of the targets. act_word is where the judgement falls: near the end of the line.Fields: act_word (word), mood (calm / happy / proud / sly / worried / afraid / in pain / angry / surprised / tired / asleep), mood_after (calm / happy / proud / sly / worried / afraid / in pain / angry / surprised / tired / asleep), other_mood (calm / happy / proud / sly / worried / afraid / in pain / angry / surprised / tired / asleep), side (left / middle / right), left_thing (id), right_thing (id)."
+     },
+     {
+      "name": "Board",
+      "text": "You set ONE line of a cartoon in which things have faces. You get the line's words with their numbers, the ability called, its settings, its targets and the idea. Code does all places, sizes, seconds and drawing. Give exactly the fields asked, closed words as they are written, word numbers only from this line, ids only from the order. Change nothing the order fixes. A line laid on top of another gets the same fields for its own thing. Before you answer, check each field against each rule once more. act_word is the word on which the thing HAPPENS: the verb, or the noun that names what arrives; never an article, never 'and', 'so', 'but'. mood is the face of the first target before act_word, mood_after its face from that word on. other_mood is the face of the second target; without one repeat mood. items are the ids of the small pictures in the order they are told later in the plan, two to four, only ids named in the order. act_word is the word that announces the list.Fields: act_word (word), mood (calm / happy / proud / sly / worried / afraid / in pain / angry / surprised / tired / asleep), mood_after (calm / happy / proud / sly / worried / afraid / in pain / angry / surprised / tired / asleep), other_mood (calm / happy / proud / sly / worried / afraid / in pain / angry / surprised / tired / asleep), side (left / middle / right), items (ids)."
+     },
+     {
+      "name": "Cover",
+      "text": "You set ONE line of a cartoon in which things have faces. You get the line's words with their numbers, the ability called, its settings, its targets and the idea. Code does all places, sizes, seconds and drawing. Give exactly the fields asked, closed words as they are written, word numbers only from this line, ids only from the order. Change nothing the order fixes. A line laid on top of another gets the same fields for its own thing. Before you answer, check each field against each rule once more. act_word is the word on which the thing HAPPENS: the verb, or the noun that names what arrives; never an article, never 'and', 'so', 'but'. mood is the face of the first target before act_word, mood_after its face from that word on. other_mood is the face of the second target; without one repeat mood. start_word is where the layer moves, act_word where something bumps against it; start_word is not later than act_word.Fields: act_word (word), mood (calm / happy / proud / sly / worried / afraid / in pain / angry / surprised / tired / asleep), mood_after (calm / happy / proud / sly / worried / afraid / in pain / angry / surprised / tired / asleep), other_mood (calm / happy / proud / sly / worried / afraid / in pain / angry / surprised / tired / asleep), side (left / middle / right), start_word (word)."
+     }
+    ]
+   }
+  },
+  {
+   "id": "letterer",
+   "name": "Letterer",
+   "kind": "crew",
+   "model": "haiku",
+   "reads": [
+    "orders"
+   ],
+   "steps": [
+    {
+     "works": [
+      "write the few letters on things"
+     ],
+     "gives": [
+      "letters"
+     ]
+    }
+   ],
+   "crew": {
+    "rule": "one subagent for the video",
+    "jobs": [
+     {
+      "name": "letters",
+      "text": "You write the few letters that stand ON things: for every Label, Sign, Board, Trial, Sheet and Stand in of the plan one text of at most 3 words, or empty when the picture says it alone. Never the words the caption shows in that line, never a number that is not in the facts, no jokes about real people or firms. One entry for each such line, in the plan's order: first word number of the line, the thing's id, the text. Check your answer against every rule before you give it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "order_reader",
+   "name": "Order reader",
+   "kind": "one",
+   "model": "haiku",
+   "reads": [
+    "orders",
+    "moves",
+    "letters"
+   ],
+   "steps": [
+    {
+     "works": [
+      "read every set line against its order"
+     ],
+     "gives": [
+      "remarks"
+     ]
+    }
+   ],
+   "instructions": "For each line: is act_word the word on which the thing happens, and not an article or a joining word? Does the mood fit what happens to that being (nobody harmed smiles, except the trouble)? Is every id a fact? Does a label repeat the caption? Name the line number, the field and the right value. Judge no taste, place, size or second."
+  },
+  {
+   "id": "builder",
+   "name": "Film builder",
+   "kind": "tool",
+   "tool": "build_page",
+   "model": null,
+   "reads": [
+    "orders",
+    "words",
+    "drawings",
+    "moves",
+    "letters",
+    "remarks"
+   ],
+   "steps": [
+    {
+     "works": [
+      "take over the remarks whose field and value are allowed",
+      "schedule every ability on the kit's table"
+     ],
+     "gives": [
+      "page"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "frame_check",
+   "name": "Frame check",
+   "kind": "tool",
+   "tool": "check_frames",
+   "model": null,
+   "reads": [
+    "page",
+    "orders"
+   ],
+   "steps": [
+    {
+     "works": [
+      "run the checks of design.json on every frame, repair at most once"
+     ],
+     "gives": [
+      "report"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "film_maker",
+   "name": "Film maker",
+   "kind": "tool",
+   "tool": "make_film",
+   "model": null,
+   "reads": [
+    "page",
+    "voice",
+    "report"
+   ],
+   "steps": [
+    {
+     "works": [
+      "save the frames, join them with the voice"
+     ],
+     "gives": [
+      "film"
+     ]
+    }
+   ]
+  }
+ ]
+}

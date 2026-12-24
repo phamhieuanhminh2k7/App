@@ -1,0 +1,159 @@
+You draw 1 pieces for a short vertical video. Each is written once and then used by many videos with other inputs.
+
+THE FIXED FORM OF A PIECE. Plain browser JavaScript; no imports, no network, no timers, no Math.random, no Date.
+KINDS["<id>"] = (function(){ ...helpers... return { draw(c, p, kit){...}, box(p){...}, report(p){...} }; })();
+- c is a canvas 2d context on a frame 1080 x 1920 px. Leave it as you found it (save / restore).
+- p are the props. p.x, p.y = the MIDDLE of your slot, p.w, p.h = its size (usually 960 x 1100, may differ: compute everything from them).
+  p.s = where the piece is in its states: 0 = first, 1 = second ... any number between = on the way. p.t = seconds, only for small idle movement.
+  p.col = {ground, ink, paper, accent, second, third}, hex colours. The piece's inputs are props too.
+- Code glides p.s from one state to the next, so every number between must give a sensible in-between picture (things move, grow, slide, fade; nothing pops in).
+  It is the same object in every state.
+- draw paints inside the slot only. The ground colour is already painted behind it.
+- box(p) returns [x0, y0, x1, y1] in frame px: the outline of what draw paints for these props.
+- report(p) returns {state: "<name of the state nearest to p.s>", anchors: {...}}.
+- All text goes through c.fillText, at least 40 px high, wholly inside the slot, never over other text.
+- Nothing from the example inputs is typed into the code: every name and number comes from p.
+
+A FILLED EXAMPLE of one piece in this form (another kind of thing; take the FORM from it, not its shapes or its looks):
+=== thermometer
+KINDS["thermometer"] = (function(){
+  const names = ["cold", "warm", "hot"];
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const lerp3 = (s, v) => { s = clamp(s, 0, v.length - 1); const i = Math.floor(s), j = Math.min(i + 1, v.length - 1); return v[i] + (v[j] - v[i]) * (s - i); };
+  const geo = p => { const H = p.h * 0.82, W = Math.min(p.w * 0.16, 150), top = p.y - p.h * 0.45, bot = top + H; return { H, W, top, bot, bulb: W * 0.9 }; };
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col, level = lerp3(p.s, [0.18, 0.55, 0.95]);
+      c.save();
+      c.fillStyle = "rgba(0,0,0,0.25)"; c.beginPath(); c.ellipse(p.x, g.bot + g.bulb, g.bulb * 1.2, 18, 0, 0, 7); c.fill();   // contact shadow
+      c.fillStyle = col.paper; c.beginPath(); c.roundRect(p.x - g.W / 2, g.top, g.W, g.H, g.W / 2); c.fill();                    // glass
+      c.beginPath(); c.arc(p.x, g.bot, g.bulb, 0, 7); c.fill();
+      const inner = g.W * 0.5, h = (g.H - g.W) * level;
+      c.fillStyle = col.second; c.beginPath(); c.roundRect(p.x - inner / 2, g.bot - h, inner, h, inner / 2); c.fill();
+      c.beginPath(); c.arc(p.x, g.bot, g.bulb * 0.72, 0, 7); c.fill();
+      c.fillStyle = "rgba(255,255,255,0.5)"; c.fillRect(p.x - g.W * 0.36, g.top + g.W * 0.5, g.W * 0.1, g.H * 0.6);          // shine on one side
+      c.strokeStyle = col.ink; c.lineWidth = 6;
+      for (let i = 1; i <= 8; i++) { const y = g.bot - (g.H - g.W) * i / 9 - g.bulb; c.beginPath(); c.moveTo(p.x + g.W / 2, y); c.lineTo(p.x + g.W / 2 + 40, y); c.stroke(); }
+      c.fillStyle = col.paper; c.font = "bold 80px Arial"; c.textAlign = "left"; c.textBaseline = "middle";
+      const text = String(p.label || ""), room = p.x + p.w / 2 - (p.x + g.W / 2 + 70), w = c.measureText(text).width;
+      if (w > room) c.font = "bold " + Math.max(40, Math.floor(80 * room / w)) + "px Arial";
+      c.fillText(text, p.x + g.W / 2 + 70, g.bot - h);
+      c.restore();
+    },
+    box(p) { const g = geo(p); return [p.x - g.bulb * 1.2, g.top, p.x + p.w / 2, g.bot + g.bulb + 18]; },
+    report(p) { const g = geo(p); return { state: names[Math.round(clamp(p.s, 0, 2))], anchors: { top: [p.x, g.top] } }; }
+  };
+})();
+
+NOW THE PIECES TO WRITE:
+
+PIECE "bars": an upright bar chart of the given items
+states in order (s = 0, 1, 2 ...), each line must be true in the picture:
+  s=0 axis: the floor line and the names of the items, no bars yet
+  s=1 grown: one bar per item, heights in true proportion, its value above it
+  s=2 biggest: the biggest bar in the accent colour
+  s=3 alone: the other bars fade back and the biggest one's value is written large
+what moves: bars grow up, values count up, the others dim
+inputs: p.items = [[name, value], ...] (2 to 7 of them, any sizes), p.unit = a prefix for values
+example inputs of one video: {"items": [["Rent", 1200], ["Food", 450], ["Car", 300], ["Fun", 150]], "unit": "$"}
+
+Answer with the code only. Before each piece write a line `=== <id>` and nothing else between pieces.
+
+YOUR CODE BEFORE:
+KINDS["bars"] = (function(){
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const ease = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const rgb = h => { h = String(h).replace("#", ""); if (h.length === 3) h = h.split("").map(x => x + x).join(""); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
+  const mix = (a, b, t) => { const A = rgb(a), B = rgb(b); return "rgb(" + A.map((v, i) => Math.round(lerp(v, B[i], t))).join(",") + ")"; };
+  const dec = v => Number.isInteger(v) ? 0 : (Math.abs(v * 10 - Math.round(v * 10)) < 1e-6 ? 1 : 2);
+  const full = (u, v, d) => (v < 0 ? "-" : "") + u + Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+  const short = (u, v, d) => {
+    const a = Math.abs(v), units = [[1e12, "T"], [1e9, "B"], [1e6, "M"], [1e3, "K"]];
+    for (const [n, k] of units) if (a >= n) { const q = a / n; return (v < 0 ? "-" : "") + u + (q < 10 ? Math.round(q * 10) / 10 : Math.round(q)) + k; }
+    return full(u, v, d);
+  };
+  const geo = p => {
+    const items = (p.items || []).map(a => [String(a[0]), Number(a[1]) || 0]);
+    const left = p.x - p.w / 2, top = p.y - p.h / 2, floor = top + p.h - 115, plotTop = top + 240;
+    const n = Math.max(1, items.length), step = (p.w - 20) / n, bw = Math.min(step * 0.68, 210);
+    let max = 0, big = 0;
+    items.forEach((it, i) => { if (it[1] > items[big][1]) big = i; max = Math.max(max, it[1]); });
+    const H = Math.max(10, floor - plotTop), g = ease(p.s);
+    const bars = items.map((it, i) => ({ name: it[0], v: it[1], x: left + 10 + step * (i + 0.5), h: max > 0 ? Math.max(0, it[1]) / max * H * g : 0 }));
+    return { left, top, floor, step, bw, big, bars, g };
+  };
+  const nameLines = (c, s, room) => {
+    const words = s.split(/\s+/);
+    if (c.measureText(s).width <= room || words.length < 2) return [s];
+    let best = null, bw = Infinity;
+    for (let i = 1; i < words.length; i++) {
+      const a = words.slice(0, i).join(" "), b = words.slice(i).join(" ");
+      const w = Math.max(c.measureText(a).width, c.measureText(b).width);
+      if (w < bw) { bw = w; best = [a, b]; }
+    }
+    return best;
+  };
+  return {
+    draw(c, p) {
+      const G = geo(p), col = p.col, unit = String(p.unit || "");
+      const t2 = ease(p.s - 1), t3 = clamp(p.s - 2, 0, 1), room = G.step - 10;
+      c.save();
+      c.textAlign = "center";
+      G.bars.forEach((b, i) => {
+        const isBig = i === G.big;
+        c.globalAlpha = isBig ? 1 : 1 - 0.75 * ease(t3);
+        if (b.h > 0.5) {
+          c.fillStyle = isBig ? mix(col.second, col.accent, t2) : col.second;
+          const r = Math.min(16, b.h / 2, G.bw / 2);
+          c.beginPath(); c.roundRect(b.x - G.bw / 2, G.floor - b.h, G.bw, b.h, [r, r, 0, 0]); c.fill();
+        }
+        c.fillStyle = col.paper;
+        c.font = "bold 42px Arial"; c.textBaseline = "top";
+        nameLines(c, b.name, room).forEach((ln, k) => c.fillText(ln, b.x, G.floor + 20 + k * 46, room));
+      });
+      c.fillStyle = col.paper; c.fillRect(G.left + 8, G.floor - 3, p.w - 16, 7);
+      c.textBaseline = "alphabetic";
+      G.bars.forEach((b, i) => {
+        const isBig = i === G.big, a = clamp(G.g * 4, 0, 1);
+        if (a <= 0) return;
+        const d = dec(b.v), shown = G.g >= 1 ? b.v : Number((b.v * G.g).toFixed(d));
+        c.font = "bold 40px Arial";
+        const compact = c.measureText(full(unit, b.v, d)).width > room;
+        const text = compact ? short(unit, shown, d) : full(unit, shown, d);
+        c.globalAlpha = a * (isBig ? 1 : 1 - 0.75 * ease(t3));
+        const y0 = G.floor - b.h - 16;
+        if (!isBig || t3 <= 0) { c.fillStyle = col.paper; c.fillText(text, b.x, y0, room); return; }
+        const up = ease(t3 * 2), grow = ease(t3 * 2 - 1);
+        const whole = full(unit, b.v, d);
+        c.font = "bold 100px Arial";
+        const large = Math.min(140, 100 * (p.w - 40) / Math.max(1, c.measureText(whole).width));
+        const size = lerp(40, large, grow);
+        c.font = "bold " + size + "px Arial";
+        const out = grow > 0 ? whole : text;
+        const tw = c.measureText(out).width, max = lerp(room, p.w - 40, grow), w = Math.min(tw, max);
+        const x = clamp(b.x, G.left + 10 + w / 2, G.left + p.w - 10 - w / 2);
+        c.fillStyle = mix(col.paper, col.accent, ease(t3));
+        c.fillText(out, lerp(b.x, x, grow), lerp(y0, G.top + 140, up), max);
+      });
+      c.restore();
+    },
+    box(p) {
+      const G = geo(p);
+      let y0 = G.floor - 3;
+      if (G.g > 0) G.bars.forEach(b => { y0 = Math.min(y0, G.floor - b.h - 46); });
+      const t3 = clamp(p.s - 2, 0, 1);
+      if (t3 > 0 && G.bars.length) y0 = Math.min(y0, lerp(G.floor - G.bars[G.big].h - 46, G.top + 40, ease(t3 * 2)));
+      return [G.left + 8, y0, G.left + p.w - 8, G.floor + 112];
+    },
+    report(p) {
+      const G = geo(p), b = G.bars[G.big];
+      return { state: ["axis", "grown", "biggest", "alone"][Math.round(clamp(p.s, 0, 3))], anchors: b ? { biggest: [b.x, G.floor - b.h] } : {} };
+    }
+  };
+})();
+
+
+Code ran it on every frame, with the example inputs (A, slot 960 x 1100, ground #1E37D8) and with inputs you had not seen (B: {"items": [["Grandparents", 3], ["Dogs", 41000], ["Fish", 12], ["Parrots", 9000], ["Cats", 26000], ["Mice", 800]], "unit": ""}; slot 900 x 900, ground #17171B). It found:
+- [inputs B] SQUEEZED s=0.00: 'Grandparents' is squeezed to 50% of its width by the maxWidth argument: make it smaller or wrap it, never squeeze
+Mend these, keep the rest. Answer with the whole corrected piece in the same form.

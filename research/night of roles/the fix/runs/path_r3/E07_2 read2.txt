@@ -1,0 +1,1 @@
+{"changes": [{"kind": "energy", "target": "thing", "name": "giant word", "moments": [6], "how": "calmer", "amount": "normal", "word": null, "text": null, "old": null, "state": null}], "assumed": "The note's 'bottleneck line' means the giant word 'bottleneck' in moment 6, so the note asks for it to move more calmly."}

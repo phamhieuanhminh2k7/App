@@ -1,0 +1,1 @@
+{"changes": [ {"kind": "remove", "target": "thing", "name": "pile-of-paper", "moments": [13], "how": "", "amount": "normal", "word": null, "text": null, "old": null, "state": null} ], "assumed": ""}

@@ -1,0 +1,1 @@
+{"changes": [ {"kind": "nothing", "target": "thing", "name": null, "moments": [], "how": "The note names a bird, which is not in this video.", "amount": "normal", "word": null, "text": null, "old": null, "state": null} ], "assumed": "The video has no bird, so the note 'the bird looks weird' cannot be applied."}

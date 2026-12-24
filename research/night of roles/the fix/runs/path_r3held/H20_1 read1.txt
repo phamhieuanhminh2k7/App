@@ -1,0 +1,1 @@
+{"changes": [ {"kind": "idea", "target": "thing", "name": "phone-blank-screen", "moments": [14], "how": "a stronger picture than the blank phone screen", "amount": "normal", "word": null, "text": null, "old": null, "state": null} ], "assumed": "The phone thing is the phone-blank-screen picture at moment 14."}

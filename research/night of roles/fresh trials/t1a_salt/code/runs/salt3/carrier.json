@@ -1,0 +1,193 @@
+{
+ "1": {
+  "label": "SEA",
+  "steps": [
+   {
+    "on": "salty",
+    "knobs": {},
+    "speed": "snap"
+   }
+  ]
+ },
+ "2": {
+  "label": "",
+  "steps": [
+   {
+    "on": "rivers",
+    "knobs": {
+     "stream": 7,
+     "water": 8
+    }
+   }
+  ]
+ },
+ "3": {
+  "label": "FRESH",
+  "steps": [
+   {
+    "on": "water",
+    "knobs": {
+     "water": 8.5
+    }
+   },
+   {
+    "on": "fresh",
+    "knobs": {
+     "stream": 10
+    }
+   }
+  ]
+ },
+ "4": {
+  "label": "?",
+  "steps": [
+   {
+    "on": "So",
+    "knobs": {
+     "stream": 0,
+     "water": 7
+    }
+   }
+  ]
+ },
+ "5": {
+  "label": "",
+  "steps": [
+   {
+    "on": "rock",
+    "knobs": {
+     "rock": 10
+    }
+   },
+   {
+    "on": "wears",
+    "knobs": {
+     "rock": 8.5
+    },
+    "speed": "snap"
+   }
+  ]
+ },
+ "6": {
+  "label": "",
+  "steps": [
+   {
+    "on": "little",
+    "knobs": {
+     "rock": 6.5,
+     "salt": 0.3
+    }
+   }
+  ]
+ },
+ "7": {
+  "label": "",
+  "steps": [
+   {
+    "on": "river",
+    "knobs": {
+     "stream": 6,
+     "water": 8.5
+    }
+   },
+   {
+    "on": "pinch",
+    "knobs": {
+     "salt": 1
+    }
+   }
+  ]
+ },
+ "8": {
+  "label": "",
+  "steps": [
+   {
+    "on": "sun",
+    "knobs": {
+     "stream": 0,
+     "rock": 0,
+     "vapour": 5
+    }
+   },
+   {
+    "on": "lifts",
+    "knobs": {
+     "water": 6.5
+    }
+   }
+  ]
+ },
+ "9": {
+  "label": "",
+  "steps": [
+   {
+    "on": "water",
+    "knobs": {
+     "vapour": 10
+    }
+   },
+   {
+    "on": "leaves",
+    "knobs": {
+     "water": 0,
+     "salt": 1.3
+    }
+   }
+  ]
+ },
+ "10": {
+  "label": "SALT",
+  "steps": [
+   {
+    "on": "The",
+    "knobs": {
+     "vapour": 0
+    }
+   },
+   {
+    "on": "stays",
+    "knobs": {
+     "salt": 2
+    }
+   }
+  ]
+ },
+ "11": {
+  "label": "",
+  "steps": [
+   {
+    "on": "millions",
+    "knobs": {
+     "water": 7,
+     "vapour": 4,
+     "salt": 4
+    }
+   },
+   {
+    "on": "of",
+    "knobs": {
+     "water": 0,
+     "salt": 6
+    }
+   },
+   {
+    "on": "years",
+    "knobs": {
+     "salt": 10
+    }
+   }
+  ]
+ },
+ "12": {
+  "label": "SEA",
+  "steps": [
+   {
+    "on": "ocean",
+    "knobs": {
+     "water": 8.5,
+     "vapour": 0
+    }
+   }
+  ]
+ }
+}

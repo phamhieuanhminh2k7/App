@@ -1,0 +1,1 @@
+{"changes": [{"kind": "simpler", "target": "beside", "name": "finger", "moments": [9, 25], "how": "simplify the finger picture so less is going on", "amount": "normal", "word": null, "text": null, "old": null, "state": null}], "assumed": "Read 'too much going on' as a wish to simplify the finger picture in moments 9 and 25."}

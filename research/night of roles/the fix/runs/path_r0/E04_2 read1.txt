@@ -1,0 +1,1 @@
+{"changes": [{"kind": "move", "target": "thing", "name": "office-tower", "moments": [17], "how": "right", "amount": "normal", "word": null, "text": null, "old": null, "state": null}], "assumed": ""}

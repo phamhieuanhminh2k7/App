@@ -1,0 +1,5 @@
+  retry bars: ok  $0.0647  30.75 s
+  retry zoom: ok  $0.0689  31.79 s
+  retry cook: ok  $0.0936  49.93 s
+{}
+passed code: 12 of 12

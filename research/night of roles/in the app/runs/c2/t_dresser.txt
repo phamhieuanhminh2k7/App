@@ -1,0 +1,50 @@
+## moment 1
+{"1":{"piece":"night_sky","labels":["One night"],"where":"top"}}
+
+## moment 2
+{"2":{"piece":"pages","labels":["Stacked","ceiling"],"where":"top"}}
+
+## moment 3
+{"3":{"piece":"book","labels":["finished"],"where":"bottom","blur":true,"close":true}}
+
+## moment 4
+{"4":{"piece":"leak","labels":["memory"],"where":"top"}}
+
+## moment 6
+{"6":{"piece":"paper","labels":["Ebbinghaus"],"where":"top","mark":"?"}}
+
+## moment 7
+{"7":{"piece":"cards","labels":["DAX","BOK","YAT"],"where":"top"}}
+
+## moment 8
+{"8": {"piece":"again","labels":["one day later"],"where":"top"}}
+
+## moment 10
+{"10":{"piece":"pages","labels":["split","stack"],"where":"top","piles":3}}
+
+## moment 11
+{"11":{"piece":"days","labels":["today","another day"],"where":"bottom","n":3,"fill":2}}
+
+## moment 12
+{"12":{"piece":"many","labels":["hundreds"],"where":"top"}}
+
+## moment 13
+{"13":{"piece":"split_up","labels":["one block","spread out"],"where":"top"}}
+
+## moment 14
+{"14":{"piece":"blocks","labels":["one block"],"where":"bottom","values":[37],"percent":true}}
+
+## moment 15
+{"15":{"piece":"blocks","labels":["one block","spread out","averages"],"where":"bottom","values":[37,47],"percent":true}}
+
+## moment 17
+{"17":{"piece":"paper","labels":["your exam"],"where":"bottom","mark":"?"}}
+
+## moment 19
+{"19":{"piece":"book","labels":["Open early","Close","Come back"],"where":"top","close":true,"reopen":true}}
+
+## moment 20
+{"20":{"piece":"night_sky","labels":["Not one","night"],"where":"top"}}
+
+## moment 21
+{"21":{"piece":"days","labels":["more","days"],"where":"top","n":3,"fill":3}}

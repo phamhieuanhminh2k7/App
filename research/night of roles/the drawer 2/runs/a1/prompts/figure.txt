@@ -1,0 +1,50 @@
+You draw 3 pieces for a short vertical video. Each is written once and then used by many videos with other inputs.
+
+THE FIXED FORM OF A PIECE. Plain browser JavaScript; no imports, no network, no timers, no Math.random, no Date.
+KINDS["<id>"] = (function(){ ...helpers... return { draw(c, p, kit){...}, box(p){...}, report(p){...} }; })();
+- c is a canvas 2d context on a frame 1080 x 1920 px. Leave it as you found it (save / restore).
+- p are the props. p.x, p.y = the MIDDLE of your slot, p.w, p.h = its size (usually 960 x 1100, may differ: compute everything from them).
+  p.s = where the piece is in its states: 0 = first, 1 = second ... any number between = on the way. p.t = seconds, only for small idle movement.
+  p.col = {ground, ink, paper, accent, second, third}, hex colours. The piece's inputs are props too.
+- Code glides p.s from one state to the next, so every number between must give a sensible in-between picture (things move, grow, slide, fade; nothing pops in).
+  It is the same object in every state.
+- draw paints inside the slot only. The ground colour is already painted behind it.
+- box(p) returns [x0, y0, x1, y1] in frame px: the outline of what draw paints for these props.
+- report(p) returns {state: "<name of the state nearest to p.s>", anchors: {...}}.
+- All text goes through c.fillText, at least 40 px high, wholly inside the slot, never over other text.
+- Nothing from the example inputs is typed into the code: every name and number comes from p.
+
+PIECE "courier": one courier (cap, shirt, trousers) who brings a parcel to a door
+states in order (s = 0, 1, 2 ...), each line must be true in the picture:
+  s=0 walking: walks in from the left carrying a parcel, mid step
+  s=1 door: stands at the door at the right, parcel in both arms
+  s=2 down: bends and the parcel is on the ground by the door
+  s=3 knock: stands upright, one fist on the door, small knock marks
+  s=4 leaving: walks away to the left without the parcel, the parcel still at the door
+what moves: legs step, arms carry, the body bends, the fist knocks
+inputs: p.name = the person's name, written on a small tag over the head; report().anchors.feet = [x, y] of the point between the feet
+example inputs of one video: {"name": "Sam"}
+
+PIECE "cook": one cook (tall hat, apron) who fetches an ingredient from a shelf and adds it to a pot on a stove
+states in order (s = 0, 1, 2 ...), each line must be true in the picture:
+  s=0 stirring: stands at the pot at the left, stirring with a spoon
+  s=1 going: walks right toward a shelf with jars
+  s=2 taking: reaches up and takes the jar with the label off the shelf
+  s=3 back: walks back to the pot holding the jar
+  s=4 adding: tips the jar over the pot, grains fall, steam rises
+what moves: legs step, arm stirs, arm reaches, jar tips, steam rises
+inputs: p.name = the person's name, written on a small tag over the head; report().anchors.feet = [x, y] of the point between the feet; p.label = what is in the jar, written on the jar
+example inputs of one video: {"name": "Ana", "label": "salt"}
+
+PIECE "student": one student who comes to a desk with a book, reads, dozes and has an idea
+states in order (s = 0, 1, 2 ...), each line must be true in the picture:
+  s=0 coming: walks in from the left holding a book
+  s=1 sitting: sits on a chair at a desk with a lamp
+  s=2 reading: sits bent over the open book
+  s=3 asleep: head down on the desk on folded arms, small z letters
+  s=4 idea: sits up straight, eyes open, a lit bulb over the head
+what moves: legs step, the body sits, the head drops and lifts, the bulb pops
+inputs: p.name = the person's name, written on a small tag over the head; report().anchors.feet = [x, y] of the point between the feet
+example inputs of one video: {"name": "Mira"}
+
+Answer with the code only. Before each piece write a line `=== <id>` and nothing else between pieces.

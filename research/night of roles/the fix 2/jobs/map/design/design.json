@@ -1,0 +1,103 @@
+{
+ "name": "Map story",
+ "frame": [
+  1080,
+  1920
+ ],
+ "font": "'Arial Black', 'Segoe UI Black', sans-serif",
+ "colours": {
+  "ground": "#000409",
+  "space": "#000409",
+  "asleep": "#3E5476",
+  "asleep_near": "#2C4264",
+  "awake": "#5F7EA5",
+  "water": "#0A1B30",
+  "one": "#F9C036",
+  "one_dim": "#968351",
+  "two": "#2FCB86",
+  "two_dim": "#2C8476",
+  "point": "#F74A3F",
+  "guest": "#B07AFA",
+  "neutral": "#FFFFFF",
+  "neutral_dim": "#AEBBD0",
+  "outline": "#0F1117",
+  "watername": "#6FA3DC"
+ },
+ "leader": "opus",
+ "assets": {
+  "world": "research/kinds by skill/map story/tool/world.json"
+ },
+ "assets_note": "{\"world\": {\"countries\": {\"FR\": {\"name\": \"France\", \"at\": [lon,lat], \"capital\": [name,lon,lat], \"polys\": [ [ [[lon,lat],...]  /* outer ring */, ... /* holes */ ], ... ]}, ... every country by its two-letter code}, ... }}",
+ "plan_head": [
+  "thing: <name, two-letter country code> = point",
+  "sides: one = <code>, two = <code>",
+  "opens: <view + paint>",
+  "closes: <view + paint>",
+  "biggest: <word number>",
+  "fact: <place, course, outline or value> | <said, table, unsure> | <what it needs>"
+ ],
+ "lead_rules": "Scenes and tops as in the catalogue; a TOP line starts with `+ ` and must lie inside one scene's words. target names countries by two-letter code and courses or points by their fact id.",
+ "crew": [
+  {
+   "name": "act setter",
+   "model": "haiku",
+   "each": "line",
+   "common": "Code does all places, sizes and seconds; you never write one. Check your answer against every rule before you give it.",
+   "jobs": {
+    "*": {
+     "text": "You set how ONE line of the plan acts. landing_word: the word on which the act happens: first the word the idea names in quotes; else the verb of change; else the number; else the name; never an article, never 'is'. in: Marker pop; Sign drop; Course draw; Owners spread; Number and Year count or pop; Vehicle ride; Handing over slide; Change of shape morph; a scene that moves the camera: travel. pace: whole sentence for a course or a vehicle.",
+     "give": {
+      "landing_word": "word",
+      "in": [
+       "pop",
+       "drop",
+       "draw",
+       "spread",
+       "count",
+       "fade",
+       "travel",
+       "slide",
+       "ride",
+       "morph",
+       "none"
+      ],
+      "out": [
+       "fade",
+       "lift away",
+       "undraw",
+       "drain",
+       "stays"
+      ],
+      "pace": [
+       "quick",
+       "normal",
+       "whole sentence"
+      ],
+      "view": [
+       "globe",
+       "region",
+       "close",
+       "ground",
+       "same"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "letterer",
+   "model": "haiku",
+   "each": "video",
+   "text": "You write the letters of a map video, one row for each call. captions: the call's words cut into captions, a list of [first word number, last word number] pairs, 1 to 3 words each, at most 18 letters with spaces, never over a sentence end, a name stays together, a word that turns the meaning begins a caption; every word of the call lies in exactly one caption, in order (a call that starts with `+` lies on another: give an empty list for it). letters: the short letters this call puts on the map (a name as spoken, a number with its unit in short form, a speech tag of 1 to 3 words the side would say); empty text if the call shows none (only Name, Number, Year, Speech tag, Owners with names on show letters). Check your answer against every rule before you give it.",
+   "give": {
+    "captions": "list",
+    "letters": "text"
+   }
+  }
+ ],
+ "reviewer": {
+  "model": "haiku",
+  "text": "You check the act settings against the orders. Wrong is: an act on a word before the word that names the thing, or on a word after which nothing is different; a view that does not fit the call's idea. Do not judge taste."
+ },
+ "draw_note": "The map is YOUR kind: KINDS.map, one thing \"map\" for the whole video (z lowest), drawn as a globe (orthographic) with props lon, lat (where the camera looks), wide (kilometres across the frame: 14000 = whole globe with space round it, 3000 = region, 700 = close), and one colour prop per country that ever changes (so colours glide), with a `project(p,[lon,lat])` so letters and marks pin to places. The thing's centre stands near 40% of the frame's height. Only the leader's head says which country is the thing and which are sides. Countries are found by their two-letter code in kit.assets.world.countries. Captions come from call.row.captions (word number pairs)."
+}

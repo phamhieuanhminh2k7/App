@@ -1,0 +1,1 @@
+The picture tables now match the director's lines for all phrases. Removing the stray timer entries under phrases 1 and 2 fixed phrase 10, and the removal of the extra book entry under phrase 1 fixed phrase 19. No other clear mismatch was found.

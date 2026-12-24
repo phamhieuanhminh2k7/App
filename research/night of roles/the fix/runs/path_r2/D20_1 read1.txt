@@ -1,0 +1,1 @@
+{"changes": [ {"kind": "time", "target": "label", "name": "paper", "moments": [9], "how": "later", "amount": "normal", "word": "hands", "text": null, "old": null, "state": null} ], "assumed": "The note's opening '128...' is unclear and was ignored; the '7' label is taken to appear too early at moment 9 and should wait for the word 'hands' in moment 10."}

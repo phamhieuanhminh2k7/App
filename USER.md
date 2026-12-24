@@ -322,3 +322,8 @@ such an agent is a hole in the design.
 ## What a night of tests is for (24 December 2026, 21:10)
 - His words: "today's goal is not the best video or so, but for the general skills (for orchestrator, for the designer as you give it the reference video). And the second goal is the overall designs."
 - So when he sets tests going, the videos are evidence. What he wants at the end is the general skill and the design. Do not drift into polishing one video.
+
+## His rule on price while a workflow is being built (24 December 2026, late evening)
+- His words: "as they are building the consistent workflow, they have to accept the higher price as agents constantly tried and failed, and have to do more thinking. Only when the final result is consistent, then it is a sign to make it cheaper."
+- So: from a new reference to a consistent workflow, do NOT economise: the strong model, the retries, the repairs of drawn pieces are the price of building. Making it cheap (a cheaper leader, short orders, notes that change a setting directly) starts only after the results have become consistent. Do not report the first video of a new kind as "too dear".
+- When a question to him was too specific for him to place, he answers with the principle. Take the principle and apply it; do not ask the same detail again unless the principle leaves it open.

@@ -1,0 +1,1 @@
+{"changes": [{"kind": "time", "target": "thing", "name": "spoon", "moments": [1, 2, 3, 4, 5, 6, 7, 8], "how": "earlier", "amount": "normal", "word": "spoonful", "text": null, "old": null, "state": "one"}], "assumed": "The bees on the spoon are the 'one' state, which should move earlier to the second 'spoonful'."}

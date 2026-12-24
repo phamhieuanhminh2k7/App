@@ -1,0 +1,8 @@
+Measured by code (times in seconds):
+- JUMP at 12.9 s: many units move too far within 0.1 s (they must fly or fall visibly, over at least 0.4 s).
+- TINY: the heading of the first call and the source line are under 1.6% of the height in places; keep every text at least 34 px high.
+Seen in stills:
+- At 9.6 s a falling pile runs out of the top of the frame and under the heading: a pile's final and passing height must stay under the heading band.
+- At 5.8 s the empty dashed place beside the first value is not there: the value must move aside and the dashed place with a question mark must be seen.
+- At 28.9 s the two groups stand on NO piles: each group's share must be drawn as a pile under its people, with its value, whatever the settings lack (take the ids from call.target when call.settings does not give them).
+- A very large value may never cover the heading.

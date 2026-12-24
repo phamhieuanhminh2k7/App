@@ -1,0 +1,34 @@
+{
+ "candle": [],
+ "bridge": [],
+ "piggy": [],
+ "bars": [],
+ "ring": [],
+ "line": [],
+ "courier": [
+  {
+   "kind": "BOXLIE",
+   "where": "state 2 'down'",
+   "what": "box(p) says [147, 588, 933, 1422] but the painted outline is [504, 592, 928, 1416]",
+   "inputs": "B"
+  }
+ ],
+ "cook": [
+  {
+   "kind": "BROKENWORD",
+   "where": "",
+   "what": "'cardamom' from the inputs is never written whole: do not cut a word, shorten it or end it with dots; make the letters smaller or wrap between words",
+   "inputs": "B"
+  },
+  {
+   "kind": "DATA",
+   "where": "",
+   "what": "'cardamom' from the inputs is never written",
+   "inputs": "B"
+  }
+ ],
+ "student": [],
+ "route": [],
+ "sides": [],
+ "zoom": []
+}

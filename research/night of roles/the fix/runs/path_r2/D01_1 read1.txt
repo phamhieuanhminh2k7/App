@@ -1,0 +1,1 @@
+{"changes": [{"kind": "text", "target": "label", "name": "paper", "moments": [3], "how": "replace the label text with 0,1 millimetre", "amount": "normal", "word": null, "text": "0,1 millimetre", "old": "0.1 mm", "state": null}], "assumed": "The note's \"0.1 mm\" is the picture label in moment 3, not the spoken words."}

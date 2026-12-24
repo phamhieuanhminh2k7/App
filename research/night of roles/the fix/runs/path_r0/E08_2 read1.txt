@@ -1,0 +1,3 @@
+```json
+{"changes": [{"kind": "simpler", "target": "label", "name": "labels", "moments": [4], "how": "simplify the invoice label so it is less cluttered", "amount": "normal", "word": null, "text": null, "old": null, "state": "label invoice"}], "assumed": "The note means the invoice label in moment 4 is too busy, so it should be simplified."}
+```

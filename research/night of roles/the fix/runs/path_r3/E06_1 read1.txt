@@ -1,0 +1,1 @@
+{"changes": [{"kind": "speed", "target": "thing", "name": "counting card", "moments": [15], "how": "slower", "amount": "normal", "word": null, "text": null, "old": null, "state": null}], "assumed": ""}

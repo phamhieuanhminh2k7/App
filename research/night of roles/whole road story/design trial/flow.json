@@ -1,0 +1,428 @@
+{
+ "name": "Secret on the map",
+ "resources": [
+  {
+   "id": "brief",
+   "name": "Brief",
+   "type": "variable",
+   "kind": "text",
+   "gate": false
+  },
+  {
+   "id": "story",
+   "name": "Story",
+   "type": "made",
+   "kind": "text",
+   "gate": false
+  },
+  {
+   "id": "story_checked",
+   "name": "Story, replayed",
+   "type": "made",
+   "kind": "text",
+   "gate": false
+  },
+  {
+   "id": "words",
+   "name": "Caption words with seconds",
+   "type": "made",
+   "kind": "text",
+   "gate": false
+  },
+  {
+   "id": "plan",
+   "name": "Plan",
+   "type": "made",
+   "kind": "text",
+   "gate": false
+  },
+  {
+   "id": "plan_checked",
+   "name": "Plan, checked",
+   "type": "made",
+   "kind": "text",
+   "gate": false
+  },
+  {
+   "id": "orders",
+   "name": "Orders",
+   "type": "made",
+   "kind": "text",
+   "gate": false
+  },
+  {
+   "id": "table",
+   "name": "Table of acts",
+   "type": "made",
+   "kind": "text",
+   "gate": false
+  },
+  {
+   "id": "lettering",
+   "name": "Words in the picture",
+   "type": "made",
+   "kind": "text",
+   "gate": false
+  },
+  {
+   "id": "remarks",
+   "name": "Remarks",
+   "type": "made",
+   "kind": "text",
+   "gate": false
+  },
+  {
+   "id": "pages",
+   "name": "Pages",
+   "type": "made",
+   "kind": "text",
+   "gate": false
+  },
+  {
+   "id": "checked",
+   "name": "Frame report",
+   "type": "made",
+   "kind": "text",
+   "gate": false
+  },
+  {
+   "id": "film",
+   "name": "Film",
+   "type": "made",
+   "kind": "text",
+   "gate": false
+  }
+ ],
+ "agents": [
+  {
+   "id": "story_leader",
+   "name": "Leader, story",
+   "kind": "one",
+   "model": "opus",
+   "reads": [
+    "brief"
+   ],
+   "fixed": [
+    "STORY FORM.md",
+    "STORY CHECKS.md",
+    "story example.json",
+    "map.json"
+   ],
+   "steps": [
+    {
+     "works": [
+      "the whole story as one table"
+     ],
+     "gives": [
+      "story"
+     ]
+    }
+   ],
+   "instructions": "You are the leader of one silent video of 45 to 60 seconds on a drawn map: 4 to 6 people, one with a secret. This is your FIRST call: the story, as one JSON in the form of STORY FORM.md. Nothing is drawn or planned until it passes. You get the user's brief (one line, or only the word 'new').\nThink in the order STORY FORM.md gives: secret and deed, clues, false trail, who sees what, votes, ending; then the walks; the captions last.\n1. Every clue is a picture of a listed kind, shown on the map. A sentence is no clue.\n2. Whoever votes wrongly reasons rightly from too few clues. The viewer has seen the missing one.\n3. Every event has a cause, the light too.\n4. The secret need not be a killing, the culprit need not win, and the viewer may learn it at the start, in the middle or at the end. Do not repeat the example or the stories named in the brief: other secret, other order, other ending.\n5. Captions are short plain sentences in the present: a name, a verb, a thing, at most 24 letters a line and two lines. No thoughts, no weather. The last one changes how the first one looks.\n6. At most 3 of 10 captions are claims or votes.\nBefore you give it, go through S1 to S20 of STORY CHECKS.md one by one, following every person from beat to beat. If a list of faults comes back, mend the table itself, not only the line named. What the map cannot show: write it in a field \"missing\". Give the JSON only."
+  },
+  {
+   "id": "replayer",
+   "name": "Story check",
+   "kind": "tool",
+   "tool": "check_story",
+   "model": null,
+   "reads": [
+    "story"
+   ],
+   "steps": [
+    {
+     "works": [
+      "runs S1 to S20 of STORY CHECKS.md on the table (check_story.py); refuses with the list of faults, two repairs by the story leader; then hands on the table, everybody's place at every beat, and the same as fact rows"
+     ],
+     "gives": [
+      "story_checked"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "clock",
+   "name": "Caption clock",
+   "kind": "tool",
+   "tool": "time_captions",
+   "model": null,
+   "reads": [
+    "story_checked"
+   ],
+   "steps": [
+    {
+     "works": [
+      "gives every caption the longest of reading, walking and acting time, silent seconds for walks between captions, numbers the words and shares each line's seconds over them; refuses under 45 or over 60 seconds"
+     ],
+     "gives": [
+      "words"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "leader",
+   "name": "Leader",
+   "kind": "one",
+   "model": "opus",
+   "reads": [
+    "words",
+    "story_checked"
+   ],
+   "fixed": [
+    "CATALOGUE.txt",
+    "SHEET.txt",
+    "LOOK.md"
+   ],
+   "steps": [
+    {
+     "works": [
+      "the plan"
+     ],
+     "gives": [
+      "plan"
+     ]
+    }
+   ],
+   "instructions": "You are the leader of one video of this kind. You get numbered caption words with their seconds and the fact table. Your sheets are CATALOGUE.txt (what can be called), SHEET.txt (how to plan) and LOOK.md (how it looks). You decide which ability each caption line becomes, on whom, with which setting, what is laid on top, and which one person or thing carries the story. You decide no size, place, second or count.\nGive only the plan in the form at the top of SHEET.txt: the three head lines 'secret:', 'one thing:', 'last picture:', then one line for each call, then 'missing:'. Settings are copied letter by letter from the catalogue. Targets are ids of the fact table.\nCheck your answer against every rule of SHEET.txt before you give it: every word in exactly one line without a plus, every state joins the next, nobody acts who is gone, nothing gives the secret away before its time."
+  },
+  {
+   "id": "plan_check",
+   "name": "Plan check",
+   "kind": "tool",
+   "tool": "check_plan",
+   "model": null,
+   "reads": [
+    "plan",
+    "words",
+    "story_checked"
+   ],
+   "steps": [
+    {
+     "works": [
+      "every ability known, every word once, states join, targets are facts, nobody acts who is gone, no doer shown before the secret is told; one repair by the leader; every clue in one Show clue line before it is spoken of"
+     ],
+     "gives": [
+      "plan_checked"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "splitter",
+   "name": "Order splitter",
+   "kind": "tool",
+   "tool": "split_plan",
+   "model": null,
+   "reads": [
+    "plan_checked",
+    "story_checked"
+   ],
+   "steps": [
+    {
+     "works": [
+      "one order a call: the line, its words, its fact rows, the rule of its ability"
+     ],
+     "gives": [
+      "orders"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "setter",
+   "name": "Act setter",
+   "kind": "crew",
+   "model": "haiku",
+   "reads": [
+    "orders"
+   ],
+   "steps": [
+    {
+     "works": [
+      "the word and the manner of each act"
+     ],
+     "gives": [
+      "table"
+     ]
+    }
+   ],
+   "crew": {
+    "rule": "one subagent per call, at most 6 at once",
+    "jobs": [
+     {
+      "name": "Cast reveal",
+      "text": "You set ONE call of a silent drawn story. You get the call, its caption words with their numbers, and the fact rows it names. You choose only on which word a thing happens and one way of doing it from a closed list. Code does all places, sizes, seconds, paths and counts. A word number must lie inside this call's words. Check your answer against every rule before you give it. single_word is the word that names the one the view closes in on; with 'stays on all' or 'one spot left empty' it is the last word of the call. Give one JSON with these fields: {\"single_word\": \"word\"}"
+     },
+     {
+      "name": "Walk",
+      "text": "You set ONE call of a silent drawn story. You get the call, its caption words with their numbers, and the fact rows it names. You choose only on which word a thing happens and one way of doing it from a closed list. Code does all places, sizes, seconds, paths and counts. A word number must lie inside this call's words. Check your answer against every rule before you give it. leave_word is the first word of the call unless the caption has a verb of going, then that verb. manner fits the setting: 'slips away unseen' and 'trailed' are never 'hurried'. Give one JSON with these fields: {\"leave_word\": \"word\", \"manner\": [\"calm\", \"hurried\", \"careful\"]}"
+     },
+     {
+      "name": "Task",
+      "text": "You set ONE call of a silent drawn story. You get the call, its caption words with their numbers, and the fact rows it names. You choose only on which word a thing happens and one way of doing it from a closed list. Code does all places, sizes, seconds, paths and counts. A word number must lie inside this call's words. Check your answer against every rule before you give it. begin_word is the verb of the work. done_word is the last word of the call, or begin_word when the setting is 'broken off'. gesture is the one a hand would make at this thing. Give one JSON with these fields: {\"begin_word\": \"word\", \"done_word\": \"word\", \"gesture\": [\"press\", \"turn\", \"wave over\", \"lift\", \"wipe\"]}"
+     },
+     {
+      "name": "Attack",
+      "text": "You set ONE call of a silent drawn story. You get the call, its caption words with their numbers, and the fact rows it names. You choose only on which word a thing happens and one way of doing it from a closed list. Code does all places, sizes, seconds, paths and counts. A word number must lie inside this call's words. Check your answer against every rule before you give it. hit_word is the name of the one who is attacked; if the name is not in the words, the verb of the attack. Never an article. Give one JSON with these fields: {\"hit_word\": \"word\"}"
+     },
+     {
+      "name": "Hand over",
+      "text": "You set ONE call of a silent drawn story. You get the call, its caption words with their numbers, and the fact rows it names. You choose only on which word a thing happens and one way of doing it from a closed list. Code does all places, sizes, seconds, paths and counts. A word number must lie inside this call's words. Check your answer against every rule before you give it. move_word is the verb of taking, giving or hiding, also when the thing is named later. Give one JSON with these fields: {\"move_word\": \"word\"}"
+     },
+     {
+      "name": "Find",
+      "text": "You set ONE call of a silent drawn story. You get the call, its caption words with their numbers, and the fact rows it names. You choose only on which word a thing happens and one way of doing it from a closed list. Code does all places, sizes, seconds, paths and counts. A word number must lie inside this call's words. Check your answer against every rule before you give it. see_word is the word that names what is seen or missing. reaction fits the setting: 'nothing at all' is always 'looks round'. Give one JSON with these fields: {\"see_word\": \"word\", \"reaction\": [\"steps back\", \"freezes\", \"looks round\", \"bends down\"]}"
+     },
+     {
+      "name": "Alarm",
+      "text": "You set ONE call of a silent drawn story. You get the call, its caption words with their numbers, and the fact rows it names. You choose only on which word a thing happens and one way of doing it from a closed list. Code does all places, sizes, seconds, paths and counts. A word number must lie inside this call's words. Check your answer against every rule before you give it. stripe_word is the verb of telling or calling; without one, the first word of the call. Give one JSON with these fields: {\"stripe_word\": \"word\"}"
+     },
+     {
+      "name": "Testimony",
+      "text": "You set ONE call of a silent drawn story. You get the call, its caption words with their numbers, and the fact rows it names. You choose only on which word a thing happens and one way of doing it from a closed list. Code does all places, sizes, seconds, paths and counts. A word number must lie inside this call's words. Check your answer against every rule before you give it. about_word is the name of the person the claim is about, not of the one who speaks. claim_word is the word that carries the claim (a place, a company, a not). Give one JSON with these fields: {\"about_word\": \"word\", \"claim_word\": \"word\"}"
+     },
+     {
+      "name": "Look back",
+      "text": "You set ONE call of a silent drawn story. You get the call, its caption words with their numbers, and the fact rows it names. You choose only on which word a thing happens and one way of doing it from a closed list. Code does all places, sizes, seconds, paths and counts. A word number must lie inside this call's words. Check your answer against every rule before you give it. play_word is the word on which the small window opens: the first word after the name of the person the claim is about. If there is none, the first word of the call. Give one JSON with these fields: {\"play_word\": \"word\"}"
+     },
+     {
+      "name": "Vote",
+      "text": "You set ONE call of a silent drawn story. You get the call, its caption words with their numbers, and the fact rows it names. You choose only on which word a thing happens and one way of doing it from a closed list. Code does all places, sizes, seconds, paths and counts. A word number must lie inside this call's words. Check your answer against every rule before you give it. token_word is the name of the person voted against. With 'for nobody' it is the last word of the call. Give one JSON with these fields: {\"token_word\": \"word\"}"
+     },
+     {
+      "name": "Thrown out",
+      "text": "You set ONE call of a silent drawn story. You get the call, its caption words with their numbers, and the fact rows it names. You choose only on which word a thing happens and one way of doing it from a closed list. Code does all places, sizes, seconds, paths and counts. A word number must lie inside this call's words. Check your answer against every rule before you give it. leave_word is the verb of being sent off. The typed line comes after it by code. Give one JSON with these fields: {\"leave_word\": \"word\"}"
+     },
+     {
+      "name": "Regroup",
+      "text": "You set ONE call of a silent drawn story. You get the call, its caption words with their numbers, and the fact rows it names. You choose only on which word a thing happens and one way of doing it from a closed list. Code does all places, sizes, seconds, paths and counts. A word number must lie inside this call's words. Check your answer against every rule before you give it. part_word is the word on which they begin to walk apart: the last word of the call when the setting is 'all together', else the verb. Give one JSON with these fields: {\"part_word\": \"word\"}"
+     },
+     {
+      "name": "End card",
+      "text": "You set ONE call of a silent drawn story. You get the call, its caption words with their numbers, and the fact rows it names. You choose only on which word a thing happens and one way of doing it from a closed list. Code does all places, sizes, seconds, paths and counts. A word number must lie inside this call's words. Check your answer against every rule before you give it. turn_word is the first word of the call. pose fits the setting: 'culprit wins' is 'true face', 'group wins' is 'arms up', 'nobody knows' is 'back turned'. Give one JSON with these fields: {\"turn_word\": \"word\", \"pose\": [\"true face\", \"arms up\", \"back turned\"]}"
+     },
+     {
+      "name": "Show clue",
+      "text": "You set ONE call of a silent drawn story. You get the call, its caption words with their numbers, and the fact rows it names. You choose only on which word a thing happens and one way of doing it from a closed list. Code does all places, sizes, seconds, paths and counts. A word number must lie inside this call's words. Check your answer against every rule before you give it. ring_word is the word on which the ring closes round the clue: the word that names the person, thing or piece; if none does, the last word of the call. Give one JSON with these fields: {\"ring_word\": \"word\"}"
+     },
+     {
+      "name": "*",
+      "text": "You set ONE call of a silent drawn story. You get the call, its caption words with their numbers, and the fact rows it names. You choose only on which word a thing happens and one way of doing it from a closed list. Code does all places, sizes, seconds, paths and counts. A word number must lie inside this call's words. Check your answer against every rule before you give it. act_word is the verb of the caption that names this act, never an article or a name. Give one JSON with these fields: {\"act_word\": \"word\"}"
+     }
+    ]
+   }
+  },
+  {
+   "id": "letterer",
+   "name": "Letterer",
+   "kind": "one",
+   "model": "haiku",
+   "reads": [
+    "plan_checked",
+    "story_checked"
+   ],
+   "steps": [
+    {
+     "works": [
+      "the few words that stand in the picture"
+     ],
+     "gives": [
+      "lettering"
+     ]
+    }
+   ],
+   "instructions": "You write the few words that stand IN the picture, not the captions. stripe: for each Alarm in order, two or three words that say what is found or called. board: two titles, one while people talk, one while they vote, at most 3 words each. truths: for each Thrown out and End card in order, one full sentence of at most 6 words that says what the person was, copied from the truth column of the facts; with the setting 'not said' or 'nobody knows' the sentence says only that it is not known. verdict: two words for the End card, who wins, or that nobody knows. Never a name that is not in the facts. Never give away the culprit before the call where the plan's secret is told. Check your answer against every rule before you give it. Give one JSON with these fields: {\"stripe\": \"list\", \"board\": \"list\", \"truths\": \"list\", \"verdict\": \"text\"}"
+  },
+  {
+   "id": "reviewer",
+   "name": "Reviewer",
+   "kind": "one",
+   "model": "haiku",
+   "reads": [
+    "orders",
+    "table",
+    "lettering",
+    "story_checked"
+   ],
+   "steps": [
+    {
+     "works": [
+      "yes or no for each answer, with the rule it breaks"
+     ],
+     "gives": [
+      "remarks"
+     ]
+    }
+   ],
+   "instructions": "You get the calls, the workers' answers and the facts. Say for each answer yes or no: is each word number the word its rule asks for? Does each written sentence agree with the truth column? Does a stripe, title or truth name the culprit before the call where the secret is told? Does each caption say the same as its event in the facts? Judge no taste, no place and no time. Check your answer against every rule before you give it."
+  },
+  {
+   "id": "builder",
+   "name": "Page builder",
+   "kind": "tool",
+   "tool": "build_pages",
+   "model": null,
+   "reads": [
+    "plan_checked",
+    "table",
+    "lettering",
+    "remarks",
+    "words",
+    "story_checked"
+   ],
+   "steps": [
+    {
+     "works": [
+      "puts calls, words and seconds on one table and draws them with the pieces of the kind and map.json; an answer the reviewer refused is replaced by the ability's plain default"
+     ],
+     "gives": [
+      "pages"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "checker",
+   "name": "Frame check",
+   "kind": "tool",
+   "tool": "check_frames",
+   "model": null,
+   "reads": [
+    "pages",
+    "story_checked"
+   ],
+   "steps": [
+    {
+     "works": [
+      "runs the checks of design.json and F1 to F8 of STORY CHECKS.md, frames against the story table, one repair, and saves one still for each clue and six more"
+     ],
+     "gives": [
+      "checked"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "filmer",
+   "name": "Film",
+   "kind": "tool",
+   "tool": "film_pages",
+   "model": null,
+   "reads": [
+    "pages",
+    "checked"
+   ],
+   "steps": [
+    {
+     "works": [
+      "films the pages, silent"
+     ],
+     "gives": [
+      "film"
+     ]
+    }
+   ]
+  }
+ ]
+}

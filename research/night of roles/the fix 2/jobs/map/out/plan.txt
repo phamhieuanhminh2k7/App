@@ -1,0 +1,37 @@
+thing: Lesotho, LS = point
+sides: one = LS, two = ZA
+opens: globe awake
+closes: region owned
+biggest: 46
+fact: lesotho, country LS, area 30355 km2 | table | outline
+fact: south_africa, country ZA, area 1219090 km2 | table | outline
+fact: ratio, South Africa is about 40 times Lesotho | table | computed by code from the two areas
+fact: tunnel, the water's way north from Katse dam to Johannesburg | unsure | rough points, needs the real course
+fact: dam, Katse dam 28.49,-29.34 | unsure | rough point, needs checking
+fact: city, Johannesburg 28.05,-26.20 | table | nothing
+fact: roads out of Lesotho | unsure | no course given, needs one
+Globe 0 4 | LS | wake all but the one | countries light up, one stays dark
+Stay 5 9 | LS | tops work | globe rests on the dark one
++ Marker 5 9 | LS | dot, comes, one | dot finds the dark one
+Travel 10 12 | LS | in, lands on region | dive to where it lies
+Owners 13 21 | ZA | spread, names on, bright | neighbour's colour closes around it
++ Outline 19 21 | LS | comes, point | border lights on every side
+Stay 22 27 | LS | tops work | view waits for the name
++ Name 25 27 | LS | land, comes | name lands on it, stays
+Size against size 28 31 | LS, ZA | fill with copies, times shown | forty copies fill the neighbour
+Stay 32 38 | LS | tops work | it lies far from sea
++ Outline 35 38 | ZA | comes, two | coast belongs to the neighbour only
+Stay 39 45 | LS | tops work | ways out cross the neighbour
++ Vehicle 40 45 | LS, ZA | truck, goes, a line, trail on, carries goods | trucks leave through neighbour's land
+Travel 46 52 | LS | in, lands on close | small country suddenly fills view
++ Marker 49 52 | LS | dot with question, comes, one | something hidden, gone before "Water"
+Stay 53 53 | LS | still | everything quiet, the word lands
+Stay 54 59 | LS | tops work | rain reaches the high land
++ Marker 54 59 | LS | dot, comes, several | drops land one by one
+Travel 60 62 | LS, city | out, lands on region | opens the way north
+Course 63 70 | tunnel | draw, point | water line runs north, stays
++ Marker 69 70 | city | dot, comes, one | city lights as water arrives, stays
+Stay 71 74 | LS | tops work | small country inside the big one
++ Outline 72 74 | LS | comes, point | ring closes on "surrounded"
+Moving away 75 80 | dam, city | bit by bit, water | water flows out to the neighbour
+missing: no road course is given for the trucks; falling rain and mountain height cannot be drawn (Under and over is not drawn), so dots stand for the rain; tunnels show only as a line on the surface; the sale itself shows only as water moving, no payment

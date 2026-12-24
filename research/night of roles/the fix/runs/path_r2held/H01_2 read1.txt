@@ -1,0 +1,1 @@
+{"changes": [{"kind": "size", "target": "beside", "name": "finger", "moments": [9, 25], "how": "bigger", "amount": "much", "word": null, "text": null, "old": null, "state": null}], "assumed": "Read 'the whole paper bit where the finger is' as the finger's moments 9 and 25, and 'microscopic' as a request for a much bigger finger."}

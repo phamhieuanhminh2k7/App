@@ -1,0 +1,15 @@
+{
+ "shopping": [],
+ "bowl": [],
+ "steps": [
+  {
+   "kind": "BOXLIE",
+   "where": "state 3 'done'",
+   "what": "box(p) says [70, 476, 1010, 1369] but the painted outline is [88, 472, 368, 1328]",
+   "inputs": "A"
+  }
+ ],
+ "oven": [],
+ "loaf": [],
+ "card": []
+}

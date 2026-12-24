@@ -1,3 +1,18 @@
+# State at 22:25 on 24 December 2026 (written at 89% of the 5-hour limit; it resets at 00:40)
+Read first: `research/night of roles/OVERALL DESIGN.md` (the design in one page) and `research/night of roles/BRIEF.md` (the owner's words of the night; tonight's goal: the general skills and the overall design, a video is evidence).
+The owner's rules of tonight are in `USER.md` (sections of 24 December): a few stills are fine, overall speed and quality count; a new or inconsistent kind goes to Opus every time and the higher price of building is accepted; cheaper only once results are consistent; the PC is his brother's (never full load; he complained about disk space and graphics memory: 22.8 GB were deleted at 22:00).
+
+Helpers that were working when the limit came (each writes its `REPORT.md` early; resume each with "go on from your report file", or start it again from its folder):
+- `research/night of roles/whole road/`: the road from a reference to a consistent kind (explainer). v1 done ($1.12, a fresh designer's design passed the check and ran); v2, v3, the consistency question and the cheap v4 are owed.
+- `research/night of roles/whole road story/`: the same road for a story kind (the story decided before anyone moves; Opus as judge). Just started.
+- `research/night of roles/fresh trials/`: the rewritten skills handed to fresh agents. Just started.
+- `research/night of roles/the fix 2/`: the fix path with a drawn check, on the floor's real rows, 80 new notes. Just started.
+- `research/night of roles/the drawer 2/`: the drawer skill (`.claude/skills/drawer/SKILL.md`), seven ways to get a piece right at the first try.
+- `research/night of roles/engine functions/`: TWO ENGINE FUNCTIONS BEING BUILT (an agent called only when the leader names it; a small worker's stripped call). Its changes in `engine/` (and it touched `preview/flow.css`, `phone/h/*`, `engine/phone_app.py`: find out why) are NOT committed: read its report, run `python tools/check_all.py flow`, only then commit and push. One page check was red before it ("only the two models are offered").
+
+Open with the owner: which video he meant by "the first one looks way better" (assumed: the layer cut); the fine cut-out model's training data is marked non-commercial by its author (for a lawyer before shipping); Blender's licence line on the pictures it makes was not quoted from source; his clip of himself talking for the kind of his example; two stray files in OneDrive's twin folder (`trace_words.py`, `pixels.py`) are his to delete.
+Not started tonight by his word (skills only): the second half of the Minecraft video (voice, music, sounds, subtitles).
+
 # State at 18:25 on 24 December 2026 (written before the 5-hour limit ran out)
 - Read `research/workers by role/RESULTS 24 December.md` first: the afternoon's tests of cheap workers, what they found, the open questions for the owner.
 - Still running when this was written: `sonnet makes haiku fixes` (stills done, the eight fixes not yet), the helper bringing music and sounds into `resources/`.

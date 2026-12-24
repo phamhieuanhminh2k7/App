@@ -1,0 +1,1 @@
+{"changes": [{"kind": "move", "target": "thing", "name": "globe", "moments": [11, 12, 13, 14], "how": "left", "amount": "normal", "word": null, "text": null, "old": null, "state": null}], "assumed": "The globe picture should move to the left on the screen in the moments where it appears."}

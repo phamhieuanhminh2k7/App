@@ -1,0 +1,1 @@
+{"changes": [{"kind": "energy", "target": "thing", "name": "giant word", "moments": [6], "how": "calmer", "amount": "normal", "word": null, "text": null, "old": null, "state": null}], "assumed": "I took 'jumpy' to mean the motion of the bottleneck giant word in moment 6, and asked for calmer energy there."}

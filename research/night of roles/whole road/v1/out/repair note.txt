@@ -1,0 +1,6 @@
+1. At 20 s (Grow of the dough, 'and the dough rises') the frame holds only the background: no dough. At 26.5 to 28 s (the bread is torn, then holes) there is no dough or bread either. The line's FIRST TARGET must always be on screen, large (at least a third of the frame wide), in every ability; a second target does not replace it. A Meet of a small thing against a big one draws both.
+2. When a being was shown and then a line targets it again after an inside view, draw it again (do not assume it is still there).
+3. A place keeps its sort (night, hot) only while the script stays there: a new line with a `place:` or a new scene without World turn returns to the usual sort when the previous turn was 'rest'. Here the whole middle of the video is night because one line turned to rest.
+4. Route (yeast to gas, way out) shows a dotted thread with one bubble: it must show the sender beings and what comes out of them travelling.
+5. Captions: text size at least 58 px (they are 42), one line, centred; a group is 2 to 4 words and never one word alone when its neighbour can take it; all captions of one group are removed before the next group appears.
+6. Every line's main things fill the middle of the frame: at least 30% of the frame's height between y 250 and y 1300; things in the inside views are larger (crowd beings at least 130 px).

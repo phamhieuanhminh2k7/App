@@ -1,0 +1,1 @@
+{"role": "retry steps", "model": "sonnet", "model_ids": ["claude-sonnet-5-6"], "in": 5853, "out": 4745, "cache_written": 0, "cache_read": 0, "dollars": 0.059156, "seconds": 32.36, "start": 1798125906.92, "try": 1, "ok": true, "error": "", "think": false, "effort": null, "plain": false}

@@ -1,0 +1,266 @@
+{
+ "candle": [
+  {
+   "kind": "STATE",
+   "where": "state 0 'new'",
+   "what": "report(p).state is 'cold'",
+   "inputs": "A"
+  },
+  {
+   "kind": "STATE",
+   "where": "state 1 'lit'",
+   "what": "report(p).state is 'warm'",
+   "inputs": "A"
+  },
+  {
+   "kind": "STATE",
+   "where": "state 2 'half'",
+   "what": "report(p).state is 'hot'",
+   "inputs": "A"
+  },
+  {
+   "kind": "STATE",
+   "where": "state 3 'stub'",
+   "what": "report(p).state is 'hot'",
+   "inputs": "A"
+  },
+  {
+   "kind": "STATE",
+   "where": "state 4 'out'",
+   "what": "report(p).state is 'hot'",
+   "inputs": "A"
+  },
+  {
+   "kind": "SAME",
+   "where": "between state 2 and 3",
+   "what": "'half' and 'stub' look almost the same",
+   "inputs": "A"
+  },
+  {
+   "kind": "SAME",
+   "where": "between state 3 and 4",
+   "what": "'stub' and 'out' look almost the same",
+   "inputs": "A"
+  },
+  {
+   "kind": "STATE",
+   "where": "state 0 'new'",
+   "what": "report(p).state is 'cold'",
+   "inputs": "B"
+  },
+  {
+   "kind": "STATE",
+   "where": "state 1 'lit'",
+   "what": "report(p).state is 'warm'",
+   "inputs": "B"
+  },
+  {
+   "kind": "STATE",
+   "where": "state 2 'half'",
+   "what": "report(p).state is 'hot'",
+   "inputs": "B"
+  },
+  {
+   "kind": "STATE",
+   "where": "state 3 'stub'",
+   "what": "report(p).state is 'hot'",
+   "inputs": "B"
+  },
+  {
+   "kind": "STATE",
+   "where": "state 4 'out'",
+   "what": "report(p).state is 'hot'",
+   "inputs": "B"
+  },
+  {
+   "kind": "SAME",
+   "where": "between state 2 and 3",
+   "what": "'half' and 'stub' look almost the same",
+   "inputs": "B"
+  },
+  {
+   "kind": "SAME",
+   "where": "between state 3 and 4",
+   "what": "'stub' and 'out' look almost the same",
+   "inputs": "B"
+  },
+  {
+   "kind": "STAGE EMPTY",
+   "where": "0.5-6.3 s",
+   "what": "used 10%",
+   "inputs": "B"
+  }
+ ],
+ "bridge": [
+  {
+   "kind": "OUTSIDE",
+   "where": "s=0.00",
+   "what": "paints outside its slot",
+   "inputs": "A"
+  },
+  {
+   "kind": "SMALL",
+   "where": "state 0 'gap'",
+   "what": "only 1.0% of the slot is painted: draw it much bigger",
+   "inputs": "A"
+  },
+  {
+   "kind": "SMALL",
+   "where": "state 1 'pillar'",
+   "what": "only 1.0% of the slot is painted: draw it much bigger",
+   "inputs": "A"
+  },
+  {
+   "kind": "SMALL",
+   "where": "state 2 'pillars'",
+   "what": "only 1.0% of the slot is painted: draw it much bigger",
+   "inputs": "A"
+  },
+  {
+   "kind": "SMALL",
+   "where": "state 3 'deck'",
+   "what": "only 1.0% of the slot is painted: draw it much bigger",
+   "inputs": "A"
+  },
+  {
+   "kind": "SMALL",
+   "where": "state 4 'truck'",
+   "what": "only 1.0% of the slot is painted: draw it much bigger",
+   "inputs": "A"
+  },
+  {
+   "kind": "SAME",
+   "where": "between state 0 and 1",
+   "what": "'gap' and 'pillar' look almost the same",
+   "inputs": "A"
+  },
+  {
+   "kind": "SAME",
+   "where": "between state 1 and 2",
+   "what": "'pillar' and 'pillars' look almost the same",
+   "inputs": "A"
+  },
+  {
+   "kind": "SAME",
+   "where": "between state 2 and 3",
+   "what": "'pillars' and 'deck' look almost the same",
+   "inputs": "A"
+  },
+  {
+   "kind": "SAME",
+   "where": "between state 3 and 4",
+   "what": "'deck' and 'truck' look almost the same",
+   "inputs": "A"
+  },
+  {
+   "kind": "TINYTEXT",
+   "where": "s=0.00",
+   "what": "'x' is 20 px; at least 40",
+   "inputs": "A"
+  },
+  {
+   "kind": "DATA",
+   "where": "",
+   "what": "'1932' from the inputs is never written",
+   "inputs": "A"
+  },
+  {
+   "kind": "STAGE EMPTY",
+   "where": "0.5-6.3 s",
+   "what": "used 1%",
+   "inputs": "A"
+  },
+  {
+   "kind": "OUTSIDE",
+   "where": "s=0.00",
+   "what": "paints outside its slot",
+   "inputs": "B"
+  },
+  {
+   "kind": "SMALL",
+   "where": "state 0 'gap'",
+   "what": "only 1.3% of the slot is painted: draw it much bigger",
+   "inputs": "B"
+  },
+  {
+   "kind": "SMALL",
+   "where": "state 1 'pillar'",
+   "what": "only 1.3% of the slot is painted: draw it much bigger",
+   "inputs": "B"
+  },
+  {
+   "kind": "SMALL",
+   "where": "state 2 'pillars'",
+   "what": "only 1.3% of the slot is painted: draw it much bigger",
+   "inputs": "B"
+  },
+  {
+   "kind": "SMALL",
+   "where": "state 3 'deck'",
+   "what": "only 1.3% of the slot is painted: draw it much bigger",
+   "inputs": "B"
+  },
+  {
+   "kind": "SMALL",
+   "where": "state 4 'truck'",
+   "what": "only 1.3% of the slot is painted: draw it much bigger",
+   "inputs": "B"
+  },
+  {
+   "kind": "SAME",
+   "where": "between state 0 and 1",
+   "what": "'gap' and 'pillar' look almost the same",
+   "inputs": "B"
+  },
+  {
+   "kind": "SAME",
+   "where": "between state 1 and 2",
+   "what": "'pillar' and 'pillars' look almost the same",
+   "inputs": "B"
+  },
+  {
+   "kind": "SAME",
+   "where": "between state 2 and 3",
+   "what": "'pillars' and 'deck' look almost the same",
+   "inputs": "B"
+  },
+  {
+   "kind": "SAME",
+   "where": "between state 3 and 4",
+   "what": "'deck' and 'truck' look almost the same",
+   "inputs": "B"
+  },
+  {
+   "kind": "TINYTEXT",
+   "where": "s=0.00",
+   "what": "'x' is 20 px; at least 40",
+   "inputs": "B"
+  },
+  {
+   "kind": "DATA",
+   "where": "",
+   "what": "'two years late' from the inputs is never written",
+   "inputs": "B"
+  },
+  {
+   "kind": "STAGE EMPTY",
+   "where": "0.5-6.3 s",
+   "what": "used 1%",
+   "inputs": "B"
+  }
+ ],
+ "piggy": [
+  {
+   "kind": "LOAD",
+   "where": "",
+   "what": "did not load: Uncaught SyntaxError: Unexpected token '{' (line 78)",
+   "inputs": "A"
+  },
+  {
+   "kind": "LOAD",
+   "where": "",
+   "what": "did not load: Uncaught SyntaxError: Unexpected token '{' (line 78)",
+   "inputs": "B"
+  }
+ ]
+}

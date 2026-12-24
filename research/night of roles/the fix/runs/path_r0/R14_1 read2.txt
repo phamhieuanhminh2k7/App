@@ -1,0 +1,1 @@
+{"changes": [{"kind": "idea", "target": "thing", "name": "spoon", "moments": [1, 2, 3, 4, 5, 6, 7, 8], "how": "replace the spoon picture with another picture for this part", "amount": "normal", "word": null, "text": null, "old": null, "state": null}], "assumed": "The user likely means the spoon picture in moments 1 to 8, since the note does not say which part."}

@@ -1,0 +1,1 @@
+{"changes": [ {"kind": "idea", "target": "beside", "name": null, "moments": [20], "how": "something else in place of the empty space beside the 42 paper", "amount": "normal", "word": null, "text": null, "old": null, "state": null} ], "assumed": "The note means moment 20, where the paper shows 42 with nothing beside it, and wants a different picture there."}

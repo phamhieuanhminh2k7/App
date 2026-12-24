@@ -1,0 +1,1 @@
+{"changes": [{"kind": "add", "target": "beside", "name": "clock", "moments": [12], "how": "small clock placed somewhere in the frame", "amount": "little", "word": "numbers", "text": null, "old": null, "state": null}], "assumed": "The clock's exact position was not given, so it is placed beside the paper during the 'numbers never get tired' moment."}

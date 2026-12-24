@@ -1,0 +1,40 @@
+hero: soup
+trouble: cold
+sign: snowsign
+ends: changed
+fact: soup | plump round drop of orange soup, carrot slice as hat | hero | hot (full orange, rosy), cooled (greyed, shivering, hat drooping) | script: the opening claim is about it
+fact: cold | pale blue puff of cool air, greedy grin, open arms | trouble | grinning | heat leaves warm things for cooler air
+fact: snowsign | wooden signpost with a painted snowflake | sign | standing | invented marker for soup gone cold
+fact: heat | small round red runners with tiny legs | crowd | lively | heat flows from warm to cool
+fact: thermos | tall green steel flask, calm face, strong arms | other | upright | script: blocks heat, makes none
+fact: burner | small camping stove with a flame for hair | other | burning | a burner does make heat
+fact: innerwall | thin mirror-bright steel wall, stands left, next to the soup | part | shiny | a vacuum flask has an inner wall
+fact: outerwall | thin mirror-bright steel wall, stands right, next to the outside | part | shiny | a vacuum flask has an outer wall
+fact: air | tiny pale beads with hands, the carriers of heat | crowd | crowded, few | air carries heat; the gap is almost empty
+fact: glow | wavy pink ray with a face | other | bright | warm things radiate; shiny metal reflects it
+fact: lid | round grey cap with a stubborn face, belongs on top of the thermos | part | firm | a closed lid keeps steam in
+fact: steam | white curly wisp with a sly face, rises from the soup | other | rising | escaping steam carries heat away
+fact: kitchen | a worktop by a window | place | day | invented setting
+fact: gap | narrow space between innerwall on the left and outerwall on the right | place | dim | script: between the two walls
+fact: chamber | the hollow inside the thermos, shiny walls around the soup | place | dim | the soup sits inside the inner wall
+fact: bench | a park bench with a lunch box | place | noon | script: at lunch
+World turn 0 5 | soup | place: kitchen; to: harm; harm is: cold; how: sweep | chill sweeps in, soup shivers
++ Sign 2 5 | snowsign | act: rises | snowflake sign rises beside soup
+Chain 6 8 | heat | act: runs | heat runners sprint with tiny suitcases
+Route 9 12 | heat, soup, cold | way: out; end: arrives | heat leaves soup, cold catches it
+Beside others 13 19 | thermos, burner | they: do | burner flexes flames, thermos shrugs
+Cut open 20 25 | thermos, soup, heat | level: holds | thermos shuts exits, heat bumps back
+Step inside 26 29 | thermos, innerwall, outerwall | place: gap; act: calm | two walls turn and greet us
+Chain 30 35 | air | act: thins out | air beads vanish, few remain
+Surround 36 40 | heat, air | they: go away; one: holds; form: few | last carriers drift off, heat waits
+Route 41 44 | heat, thermos, soup | place: kitchen; way: out; end: stops halfway | heat stops halfway, stamps its feet
++ Watcher 41 44 | cold | act: stares | cold stares, gets nothing
+Surround 45 52 | soup, innerwall, outerwall, glow | place: chamber; they: give; one: recovers | walls bounce glow back to soup
++ Label 45 47 | innerwall | act: pops up | tag calls it a mirror
+Cut open 53 57 | thermos, lid, steam | place: kitchen; level: stops at the mark | steam rises, lid sits on it
+World turn 58 60 | soup, thermos | place: bench; to: well; how: fade | noon light warms the bench
+Surround 61 65 | soup, heat | they: guard; one: holds; form: hot | heat still hugs the smiling soup
++ Sign 63 65 | snowsign | act: falls over | snowflake sign topples over
+Route 66 71 | steam, soup, cold, thermos | way: up; end: arrives; form: cooled | steam escapes to cold, soup greys
++ Hand 67 71 | lid | act: takes | hand carries the lid away
+missing: no ability for a ray bouncing off a wall (Surround used); Cover not drawn, so the thermos closing around the soup is shown by Cut open

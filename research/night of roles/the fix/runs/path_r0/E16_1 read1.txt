@@ -1,0 +1,1 @@
+{"changes": [{"kind": "nothing", "target": "thing", "name": null, "moments": [], "how": "dog at the end", "amount": "normal", "word": null, "text": null, "old": null, "state": null}], "assumed": "There is no dog in this video, so nothing was changed."}

@@ -1,0 +1,277 @@
+=== candle
+// 1 STATES: s0 tall unlit candle on a dish; s1 flame and glow; s2 half height with drips; s3 short stub, wide wax pool, small flame; s4 no flame, curl of smoke.
+// 2 MOVES: height, flame size, glow, drip length, pool width and smoke height all interpolate; halfway the flame or smoke is half size and the candle is at a middle height.
+// 3 BOX: width 680/960 = 71% in every state; height about 70%, 72%, 58%, 36%, 51% of the slot. box = dish shadow sides, highest of wick, glow and smoke, and plaque bottom.
+// 4 ANCHORS: wick tip, candle top, dish centre, label centre, taken from the same geometry as draw.
+// 5 INPUTS: only the label varies; it shrinks, then wraps, then is cut with an ellipsis inside a fixed plaque; numbers behave like any text.
+// 6 LEAST SIZES: text 40 px; wick 24 units, drips 34, smoke 26 (at a 960 x 1100 slot).
+// 7 DEPTH: candle lit/shaded sides, rim ellipse; dish two tones, rim line, contact shadow; plaque has a lower edge.
+// 8 EDGES: glow radius 170 and smoke sway 70 are far inside the slot; the pool stays narrower than the dish.
+KINDS["candle"] = (function(){
+  const cl=v=>Math.max(0,Math.min(1,v));
+  const at=(a,s)=>{s=Math.max(0,Math.min(a.length-1,s));const i=Math.min(a.length-2,Math.floor(s));return a[i]+(a[i+1]-a[i])*(s-i);};
+  const mix=(a,b,t)=>{const h=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16));const A=h(a),B=h(b);return "#"+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,"0")).join("");};
+  function geo(p){
+    const s=p.s,u=Math.min(p.w/960,p.h/1100),H=at([520,520,260,90,90],s);
+    const top=330-H,wick=top-30,lit=cl(s)*(1-cl(s-3)),f=at([0,1,.85,.55,0],s),sm=cl(s-3);
+    const R=170*lit,fy=wick-70*f;
+    let y0=wick-12;
+    if(lit>0)y0=Math.min(y0,fy-R);
+    if(sm>0)y0=Math.min(y0,wick-240*sm-13);
+    return {u,s,top,wick,lit,f,sm,R,fy,y0,pool:at([0,95,130,270,270],s),drip:cl(s-1)};
+  }
+  function label(c,p,text,cx,cy,w,h,u){
+    const X=p.x+u*cx,Y=p.y+u*cy,W=u*w;
+    c.save();c.fillStyle=p.col.ink;c.textAlign="center";c.textBaseline="middle";
+    let f=Math.max(40,Math.round(64*u));
+    const set=()=>c.font="bold "+f+"px sans-serif";
+    set();while(f>40&&c.measureText(text).width>W){f-=2;set();}
+    const cut=t=>{if(c.measureText(t).width<=W)return t;let a=Array.from(t);while(a.length&&c.measureText(a.join("")+"…").width>W)a.pop();return a.join("")+"…";};
+    let lines=[text];
+    if(c.measureText(text).width>W&&u*h>=92){
+      const words=text.split(" ");let first=words.shift();
+      while(words.length&&c.measureText(first+" "+words[0]).width<=W)first+=" "+words.shift();
+      if(words.length)lines=[first,words.join(" ")];
+    }
+    lines.forEach((t,i)=>c.fillText(cut(t),X,Y+(i-(lines.length-1)/2)*f*1.08));
+    c.restore();
+  }
+  function draw(c,p,kit){
+    const g=geo(p),C=p.col,t=p.t||0;
+    const E=(x,y,rx,ry,col)=>{c.fillStyle=col;c.beginPath();c.ellipse(x,y,rx,ry,0,0,Math.PI*2);c.fill();};
+    c.save();c.translate(p.x,p.y);c.scale(g.u,g.u);
+    c.save();c.globalAlpha*=.25;E(0,390,340,28,"#000000");c.restore();
+    E(0,355,330,55,mix(C.second,"#000000",.3));
+    E(0,335,330,55,C.second);
+    c.strokeStyle=mix(C.second,"#ffffff",.45);c.lineWidth=8;c.beginPath();c.ellipse(0,335,305,45,0,0,Math.PI*2);c.stroke();
+    if(g.R>0){
+      const gr=c.createRadialGradient(0,g.fy,0,0,g.fy,g.R);
+      gr.addColorStop(0,C.accent+"aa");gr.addColorStop(1,C.accent+"00");
+      E(0,g.fy,g.R,g.R,gr);
+    }
+    const wax=C.paper,dark=mix(C.paper,"#000000",.22);
+    if(g.pool>0)E(0,332,g.pool,Math.min(40,g.pool*.22),dark);
+    c.save();c.globalAlpha*=.25;E(16,330,105,24,"#000000");c.restore();
+    E(0,330,85,22,dark);
+    c.fillStyle=wax;c.fillRect(-85,g.top,170,330-g.top);
+    c.fillStyle=dark;c.fillRect(30,g.top,55,330-g.top);
+    E(0,g.top,85,22,mix(C.paper,"#ffffff",.4));
+    if(g.drip>0){
+      c.strokeStyle=mix(C.paper,"#ffffff",.25);c.lineCap="round";c.lineWidth=34*g.drip;
+      [[-66,.7],[-18,.4],[58,.9]].forEach(d=>{c.beginPath();c.moveTo(d[0],g.top+10);c.lineTo(d[0],g.top+10+(300-g.top)*d[1]*g.drip);c.stroke();});
+    }
+    c.strokeStyle=C.ink;c.lineCap="round";c.lineWidth=24;
+    c.beginPath();c.moveTo(0,g.top);c.lineTo(0,g.wick);c.stroke();
+    if(g.f>0){
+      const k=1+.04*Math.sin(t*11),lean=8*Math.sin(t*7)*g.f;
+      const flame=(sc,col)=>{const h=150*g.f*k*sc,w=60*g.f*sc,b=g.wick+8*g.f;c.fillStyle=col;c.beginPath();c.moveTo(lean,b-h);c.bezierCurveTo(w*.4,b-h*.6,w,b-h*.4,w*.7,b-h*.15);c.quadraticCurveTo(0,b+h*.08,-w*.7,b-h*.15);c.bezierCurveTo(-w,b-h*.4,-w*.4,b-h*.6,lean,b-h);c.fill();};
+      flame(1,C.accent);flame(.55,mix(C.accent,"#ffffff",.65));
+    }
+    if(g.sm>0){
+      c.globalAlpha*=cl(g.sm*2);c.strokeStyle=mix(C.ink,C.ground,.4);c.lineWidth=26;c.beginPath();
+      for(let i=0;i<=30;i++){const q=i/30,x=Math.sin(q*8-t*2)*60*q*g.sm,y=g.wick-240*g.sm*q;i?c.lineTo(x,y):c.moveTo(x,y);}
+      c.stroke();c.globalAlpha=1;
+    }
+    c.restore();
+    c.save();c.translate(p.x,p.y);c.scale(g.u,g.u);
+    c.fillStyle=mix(C.paper,"#000000",.3);c.fillRect(-320,430,640,110);
+    c.fillStyle=C.paper;c.fillRect(-320,430,640,100);
+    c.restore();
+    label(c,p,String(p.label),0,480,600,100,g.u);
+  }
+  function box(p){const g=geo(p);return [p.x-340*g.u,p.y+g.y0*g.u,p.x+340*g.u,p.y+540*g.u];}
+  function report(p){
+    const g=geo(p),P=(x,y)=>[p.x+x*g.u,p.y+y*g.u];
+    return {state:["new","lit","half","stub","out"][Math.round(Math.max(0,Math.min(4,p.s)))],anchors:{wick:P(0,g.wick),top:P(0,g.top),dish:P(0,335),label:P(0,480)}};
+  }
+  return {draw,box,report};
+})();
+=== bridge
+// 1 STATES: s0 two banks and water; s1 one stone pillar; s2 two more pillars; s3 a road deck across; s4 a truck near the middle.
+// 2 MOVES: pillar heights rise from the water, deck length grows from the left bank, truck x and opacity glide; halfway shows half-risen pillars, a half deck, a truck partway.
+// 3 BOX: width 920/960 = 96% always; height from the bank tops (or truck top) to the plaque bottom, about 47% to 62%.
+// 4 ANCHORS: gap centre, middle pillar top, deck end, truck centre, label centre, from the same geometry.
+// 5 INPUTS: only the label varies; it shrinks, wraps, then is cut inside a fixed plaque.
+// 6 LEAST SIZES: text 40 px; pillars 80 units wide, deck 40 thick, wheels radius 30.
+// 7 DEPTH: banks, pillars, deck and truck have light and dark tones; shadows under banks, pillars and truck; grass edge, mortar lines, lane dashes, window.
+// 8 EDGES: the truck starts with its rear at the left bank edge and the deck ends on the right bank, so nothing leaves the slot.
+KINDS["bridge"] = (function(){
+  const cl=v=>Math.max(0,Math.min(1,v));
+  const mix=(a,b,t)=>{const h=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16));const A=h(a),B=h(b);return "#"+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,"0")).join("");};
+  function geo(p){
+    const s=p.s,u=Math.min(p.w/960,p.h/1100),a=cl(s),b=cl(s-1),d=cl(s-2),k=cl(s-3);
+    const tx=-350+350*k;
+    return {u,a,b,d,k,tx,end:-380+760*d,y0:k>0?-260:-100};
+  }
+  function label(c,p,text,cx,cy,w,h,u){
+    const X=p.x+u*cx,Y=p.y+u*cy,W=u*w;
+    c.save();c.fillStyle=p.col.ink;c.textAlign="center";c.textBaseline="middle";
+    let f=Math.max(40,Math.round(64*u));
+    const set=()=>c.font="bold "+f+"px sans-serif";
+    set();while(f>40&&c.measureText(text).width>W){f-=2;set();}
+    const cut=t=>{if(c.measureText(t).width<=W)return t;let a=Array.from(t);while(a.length&&c.measureText(a.join("")+"…").width>W)a.pop();return a.join("")+"…";};
+    let lines=[text];
+    if(c.measureText(text).width>W&&u*h>=92){
+      const words=text.split(" ");let first=words.shift();
+      while(words.length&&c.measureText(first+" "+words[0]).width<=W)first+=" "+words.shift();
+      if(words.length)lines=[first,words.join(" ")];
+    }
+    lines.forEach((t,i)=>c.fillText(cut(t),X,Y+(i-(lines.length-1)/2)*f*1.08));
+    c.restore();
+  }
+  function draw(c,p,kit){
+    const g=geo(p),C=p.col,t=p.t||0;
+    const R=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(x,y,w,h);};
+    const E=(x,y,rx,ry,col)=>{c.fillStyle=col;c.beginPath();c.ellipse(x,y,rx,ry,0,0,Math.PI*2);c.fill();};
+    c.save();c.translate(p.x,p.y);c.scale(g.u,g.u);
+    const water=C.second;
+    R(-300,90,600,160,water);R(-300,200,600,50,mix(water,"#000000",.25));
+    [[-1,g.b],[0,g.a],[1,g.b]].forEach(q=>{
+      const x=q[0]*180,k=q[1];
+      if(k<=0)return;
+      const top=170-230*k;
+      c.save();c.globalAlpha*=.3*k;E(x+10,170,64,16,"#000000");c.restore();
+      const stone=mix(C.paper,C.ink,.3);
+      R(x-40,top,80,170-top,stone);R(x+10,top,30,170-top,mix(stone,"#000000",.25));
+      for(let y=top+40;y<165;y+=40)R(x-40,y,80,5,mix(stone,"#000000",.4));
+      R(x-40,top,80,Math.min(12,170-top),mix(stone,"#ffffff",.35));
+    });
+    c.strokeStyle=mix(water,"#ffffff",.45);c.lineWidth=8;c.lineCap="round";
+    for(let i=0;i<8;i++){const x=-250+i*70+8*Math.sin(t*2+i),y=185+(i%3)*22;c.beginPath();c.moveTo(x-18,y);c.lineTo(x+18,y);c.stroke();}
+    [-1,1].forEach(m=>{
+      const x=m<0?-460:300,land=C.third;
+      R(x,-60,160,310,mix(land,"#000000",.25));
+      R(m<0?x:x+40,-60,120,310,land);
+      R(x,-60,160,18,mix(land,"#ffffff",.35));
+      R(x,-100,160,40,mix(land,"#000000",.1));
+      R(x,238,160,22,mix(land,"#000000",.55));
+    });
+    if(g.d>0){
+      const w=g.end+380;
+      c.save();c.globalAlpha*=.25;R(-300,-60,Math.max(0,Math.min(600,g.end+300)),16,"#000000");c.restore();
+      R(-380,-100,w,40,mix(C.ink,C.paper,.25));R(-380,-72,w,12,C.ink);
+      for(let x=-360;x+36<g.end;x+=80)R(x,-90,36,8,C.paper);
+    }
+    if(g.k>0){
+      c.save();c.globalAlpha*=cl(g.k*4);
+      const x=g.tx,y=-100;
+      c.save();c.globalAlpha*=.3;E(x,y,115,10,"#000000");c.restore();
+      R(x-110,y-160,140,125,C.accent);R(x-110,y-65,140,30,mix(C.accent,"#000000",.25));
+      R(x+35,y-125,75,90,mix(C.accent,"#000000",.15));
+      R(x+55,y-112,42,36,C.paper);R(x-110,y-45,220,14,C.ink);
+      [-62,66].forEach(dx=>{
+        E(x+dx,y-30,30,30,C.ink);E(x+dx,y-30,12,12,C.paper);
+        const a=(x+350)/30;
+        c.strokeStyle=C.paper;c.lineWidth=6;c.beginPath();c.moveTo(x+dx,y-30);c.lineTo(x+dx+22*Math.cos(a),y-30+22*Math.sin(a));c.stroke();
+      });
+      c.restore();
+    }
+    R(-320,310,640,110,mix(C.paper,"#000000",.3));R(-320,310,640,100,C.paper);
+    c.restore();
+    label(c,p,String(p.label),0,360,600,100,g.u);
+  }
+  function box(p){const g=geo(p);return [p.x-460*g.u,p.y+g.y0*g.u,p.x+460*g.u,p.y+420*g.u];}
+  function report(p){
+    const g=geo(p),P=(x,y)=>[p.x+x*g.u,p.y+y*g.u];
+    return {state:["gap","pillar","pillars","deck","truck"][Math.round(Math.max(0,Math.min(4,p.s)))],anchors:{gap:P(0,90),pillar:P(0,170-230*g.a),deckEnd:P(g.end,-100),truck:P(g.tx,-180),label:P(0,360)}};
+  }
+  return {draw,box,report};
+})();
+=== piggy
+// 1 STATES: s0 pig with slot and empty window; s1 falling coins and a few inside; s2 window half full; s3 full window and bulging body; s4 cracked apart, coins on the floor.
+// 2 MOVES: coin level, body size, falling coin size, crack gap and spilled coin positions glide; halfway shows a partial level, a slight bulge, a narrow crack with coins rolling out.
+// 3 BOX: width about 74% (s0) to 90% (s4), height about 76%; box is the union of tail, snout, ears, falling and spilled coins and plaque.
+// 4 ANCHORS: slot, window, body centre, label centre, from the same geometry.
+// 5 INPUTS: only the label varies; it shrinks, wraps, then is cut inside a fixed plaque; "millions" are just longer text.
+// 6 LEAST SIZES: text 40 px; coins radius 26 or more; slot 24 units thick; tail 24.
+// 7 DEPTH: body and legs have light and dark tones; floor shadow; coins have rim and face; window ring and glint.
+// 8 EDGES: the widest broken pig spans -440 to 455 and spilled coins stay within 460; falling coins start below -500.
+KINDS["piggy"] = (function(){
+  const cl=v=>Math.max(0,Math.min(1,v));
+  const at=(a,s)=>{s=Math.max(0,Math.min(a.length-1,s));const i=Math.min(a.length-2,Math.floor(s));return a[i]+(a[i+1]-a[i])*(s-i);};
+  const mix=(a,b,t)=>{const h=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16));const A=h(a),B=h(b);return "#"+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,"0")).join("");};
+  function geo(p){
+    const s=p.s,u=Math.min(p.w/960,p.h/1100),rx=at([300,300,305,345,345],s),ry=at([230,230,233,265,265],s);
+    const cy=270-ry,k=cl(s-3),gap=35*k,level=at([0,.2,.5,1,.12],s),slot=cy-ry+22;
+    const drop=cl(s*2)*cl((3-s)*2),falling=[],spill=[];
+    if(drop>0)for(let i=0;i<3;i++){
+      const q=((s*2+(p.t||0)*.7+i/3+.15)%1+1)%1,sc=drop*cl(q*5)*cl((1-q)*5);
+      if(sc>0)falling.push({x:-30,y:-450+(slot+450)*q,r:40*sc});
+    }
+    if(k>0)[[-420,310],[-300,338],[-190,315],[-80,342],[30,320],[140,340],[250,314],[345,340],[420,308]].forEach(q=>{
+      const sc=cl(k*4);
+      spill.push({x:q[0]*k,y:cy+100+(q[1]-cy-100)*k*k,rx:40*sc,ry:(40-16*k)*sc});
+    });
+    let x0=-rx-57-gap,x1=rx+75+gap,y0=cy-ry-40,y1=480;
+    falling.forEach(o=>y0=Math.min(y0,o.y-o.r));
+    spill.forEach(o=>{x0=Math.min(x0,o.x-o.rx);x1=Math.max(x1,o.x+o.rx);});
+    return {u,rx,ry,cy,k,gap,level,slot,falling,spill,x0,x1,y0,y1};
+  }
+  function label(c,p,text,cx,cy,w,h,u){
+    const X=p.x+u*cx,Y=p.y+u*cy,W=u*w;
+    c.save();c.fillStyle=p.col.ink;c.textAlign="center";c.textBaseline="middle";
+    let f=Math.max(40,Math.round(64*u));
+    const set=()=>c.font="bold "+f+"px sans-serif";
+    set();while(f>40&&c.measureText(text).width>W){f-=2;set();}
+    const cut=t=>{if(c.measureText(t).width<=W)return t;let a=Array.from(t);while(a.length&&c.measureText(a.join("")+"…").width>W)a.pop();return a.join("")+"…";};
+    let lines=[text];
+    if(c.measureText(text).width>W&&u*h>=92){
+      const words=text.split(" ");let first=words.shift();
+      while(words.length&&c.measureText(first+" "+words[0]).width<=W)first+=" "+words.shift();
+      if(words.length)lines=[first,words.join(" ")];
+    }
+    lines.forEach((t,i)=>c.fillText(cut(t),X,Y+(i-(lines.length-1)/2)*f*1.08));
+    c.restore();
+  }
+  function draw(c,p,kit){
+    const g=geo(p),C=p.col,{rx,ry,cy}=g;
+    const E=(x,y,a,b,col)=>{c.fillStyle=col;c.beginPath();c.ellipse(x,y,a,b,0,0,Math.PI*2);c.fill();};
+    const skin=C.accent,dark=mix(C.accent,"#000000",.25),light=mix(C.accent,"#ffffff",.3);
+    const gold=C.third,rim=mix(C.third,"#000000",.35);
+    const coin=(x,y,a,b)=>{E(x,y,a,b,rim);E(x,y,a*.76,b*.76,gold);E(x,y,a*.25,b*.45,mix(C.third,"#ffffff",.4));};
+    const pig=()=>{
+      c.strokeStyle=dark;c.lineWidth=24;c.lineCap="round";c.beginPath();c.moveTo(-rx+8,cy-20);c.bezierCurveTo(-rx-60,cy-80,-rx-60,cy+30,-rx-10,cy-20);c.stroke();
+      [-190,-80,60,170].forEach((x,i)=>{c.fillStyle=i%2?skin:dark;c.fillRect(x,200,80,110);c.fillStyle=mix(C.accent,"#000000",.5);c.fillRect(x,286,80,24);});
+      E(0,cy,rx,ry,dark);E(-12,cy-14,rx-18,ry-18,skin);
+      E(-rx*.45,cy-ry*.55,rx*.2,ry*.12,light);
+      c.fillStyle=dark;c.beginPath();c.moveTo(90,cy-ry*.85);c.lineTo(150,cy-ry-40);c.lineTo(215,cy-ry*.65);c.fill();
+      E(rx+15,cy+10,60,70,light);E(rx,cy+10,11,18,dark);E(rx+38,cy+10,11,18,dark);
+      E(rx*.66,cy-ry*.34,18,22,C.ink);
+      c.fillStyle=C.ink;c.fillRect(-90,g.slot-12,120,24);
+      const wx=-30,wy=cy+25,r=130;
+      E(wx,wy,r+18,r+18,dark);E(wx,wy,r,r,mix(C.paper,C.ink,.12));
+      c.save();c.beginPath();c.arc(wx,wy,r,0,Math.PI*2);c.clip();
+      for(let row=0;row<6;row++)for(let j=0;j<6;j++){
+        const h=row*48+26,sc=cl((g.level*290-h+26)/45);
+        if(sc>0)coin(wx-145+j*56+(row%2)*28,wy+r-h,32*sc,30*sc);
+      }
+      c.restore();
+      c.strokeStyle=C.paper;c.lineWidth=10;c.beginPath();c.arc(wx,wy,r-18,3.5,4.4);c.stroke();
+    };
+    const jag=[[50,-700],[50,cy-ry],[95,cy-ry*.5],[10,cy-ry*.1],[80,cy+ry*.35],[20,cy+ry*.7],[50,700]];
+    c.save();c.translate(p.x,p.y);c.scale(g.u,g.u);
+    c.save();c.globalAlpha*=.25;E(0,310,rx*.95,28,"#000000");c.restore();
+    if(g.k<=0)pig();
+    else [-1,1].forEach(m=>{
+      c.save();c.translate(m*g.gap,0);
+      c.beginPath();jag.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));
+      c.lineTo(m*700,700);c.lineTo(m*700,-700);c.closePath();c.clip();
+      pig();
+      c.globalAlpha*=cl(g.k*4);c.strokeStyle=C.ink;c.lineWidth=14;c.beginPath();
+      jag.slice(1,6).forEach((q,i)=>{const y=Math.max(cy-ry,Math.min(cy+ry,q[1]));i?c.lineTo(q[0],y):c.moveTo(q[0],y);});
+      c.stroke();c.restore();
+    });
+    g.falling.forEach(o=>coin(o.x,o.y,o.r,o.r));
+    g.spill.forEach(o=>coin(o.x,o.y,o.rx,o.ry));
+    c.fillStyle=mix(C.paper,"#000000",.3);c.fillRect(-280,370,560,110);
+    c.fillStyle=C.paper;c.fillRect(-280,370,560,100);
+    c.restore();
+    label(c,p,String(p.label),0,420,520,100,g.u);
+  }
+  function box(p){const g=geo(p);return [p.x+g.x0*g.u,p.y+g.y0*g.u,p.x+g.x1*g.u,p.y+g.y1*g.u];}
+  function report(p){
+    const g=geo(p),P=(x,y)=>[p.x+x*g.u,p.y+y*g.u];
+    return {state:["empty","coins","half","full","broken"][Math.round(Math.max(0,Math.min(4,p.s)))],anchors:{slot:P(-30,g.slot),window:P(-30,g.cy+25),body:P(0,g.cy),label:P(0,420)}};
+  }
+  return {draw,box,report};
+})();

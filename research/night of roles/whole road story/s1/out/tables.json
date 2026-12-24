@@ -1,0 +1,415 @@
+{
+ "settings": {
+  "1": {
+   "single_word": 6
+  },
+  "2": {
+   "leave_word": 0,
+   "manner": "calm"
+  },
+  "3": {
+   "leave_word": 0,
+   "manner": "careful"
+  },
+  "4": {
+   "leave_word": 0,
+   "manner": "calm"
+  },
+  "5": {
+   "begin_word": 8,
+   "done_word": 10,
+   "gesture": "wipe"
+  },
+  "6": {
+   "leave_word": 7,
+   "manner": "calm"
+  },
+  "7": {
+   "leave_word": 7,
+   "manner": "calm"
+  },
+  "8": {
+   "begin_word": 12,
+   "done_word": 15,
+   "gesture": "turn"
+  },
+  "9": {
+   "begin_word": 17,
+   "done_word": 19,
+   "gesture": "turn"
+  },
+  "10": {
+   "begin_word": 17,
+   "done_word": 19,
+   "gesture": "turn"
+  },
+  "11": {
+   "leave_word": 16,
+   "manner": "calm"
+  },
+  "12": {
+   "see_word": 25,
+   "reaction": "bends down"
+  },
+  "13": {
+   "stripe_word": 26
+  },
+  "14": {
+   "about_word": 32,
+   "claim_word": 35
+  },
+  "15": {
+   "about_word": 37,
+   "claim_word": 41
+  },
+  "16": {
+   "token_word": 43
+  },
+  "17": {
+   "token_word": 45
+  },
+  "18": {
+   "token_word": 47
+  },
+  "19": {
+   "token_word": 49
+  },
+  "20": {
+   "leave_word": 53
+  },
+  "21": {
+   "leave_word": 53,
+   "manner": "calm"
+  },
+  "22": {
+   "leave_word": 54,
+   "manner": "careful"
+  },
+  "23": {
+   "begin_word": 59,
+   "done_word": 60,
+   "gesture": "turn"
+  },
+  "24": {
+   "act_word": 62
+  },
+  "25": {
+   "move_word": 62
+  },
+  "26": {
+   "leave_word": 61,
+   "manner": "careful"
+  },
+  "27": {
+   "leave_word": 61,
+   "manner": "careful"
+  },
+  "28": {
+   "move_word": 66
+  },
+  "29": {
+   "turn_word": 69,
+   "pose": "true face"
+  }
+ },
+ "rows": {
+  "1": {
+   "call": 1,
+   "stripe": [],
+   "board": [
+    "People talk",
+    "They vote"
+   ],
+   "truths": [],
+   "verdict": ""
+  },
+  "2": {
+   "call": 2,
+   "stripe": [],
+   "board": [
+    "People talk",
+    "They vote"
+   ],
+   "truths": [],
+   "verdict": ""
+  },
+  "3": {
+   "call": 3,
+   "stripe": [],
+   "board": [
+    "People talk",
+    "They vote"
+   ],
+   "truths": [],
+   "verdict": ""
+  },
+  "4": {
+   "call": 4,
+   "stripe": [],
+   "board": [
+    "People talk",
+    "They vote"
+   ],
+   "truths": [],
+   "verdict": ""
+  },
+  "5": {
+   "call": 5,
+   "stripe": [],
+   "board": [
+    "People talk",
+    "They vote"
+   ],
+   "truths": [],
+   "verdict": ""
+  },
+  "6": {
+   "call": 6,
+   "stripe": [],
+   "board": [
+    "People talk",
+    "They vote"
+   ],
+   "truths": [],
+   "verdict": ""
+  },
+  "7": {
+   "call": 7,
+   "stripe": [],
+   "board": [
+    "People talk",
+    "They vote"
+   ],
+   "truths": [],
+   "verdict": ""
+  },
+  "8": {
+   "call": 8,
+   "stripe": [],
+   "board": [
+    "People talk",
+    "They vote"
+   ],
+   "truths": [],
+   "verdict": ""
+  },
+  "9": {
+   "call": 9,
+   "stripe": [],
+   "board": [
+    "People talk",
+    "They vote"
+   ],
+   "truths": [],
+   "verdict": ""
+  },
+  "10": {
+   "call": 10,
+   "stripe": [],
+   "board": [
+    "People talk",
+    "They vote"
+   ],
+   "truths": [],
+   "verdict": ""
+  },
+  "11": {
+   "call": 11,
+   "stripe": [],
+   "board": [
+    "People talk",
+    "They vote"
+   ],
+   "truths": [],
+   "verdict": ""
+  },
+  "12": {
+   "call": 12,
+   "stripe": [],
+   "board": [
+    "People talk",
+    "They vote"
+   ],
+   "truths": [],
+   "verdict": ""
+  },
+  "13": {
+   "call": 13,
+   "stripe": [
+    "Key is gone"
+   ],
+   "board": [
+    "People talk",
+    "They vote"
+   ],
+   "truths": [],
+   "verdict": ""
+  },
+  "14": {
+   "call": 14,
+   "stripe": [],
+   "board": [
+    "People talk",
+    "They vote"
+   ],
+   "truths": [],
+   "verdict": ""
+  },
+  "15": {
+   "call": 15,
+   "stripe": [],
+   "board": [
+    "People talk",
+    "They vote"
+   ],
+   "truths": [],
+   "verdict": ""
+  },
+  "16": {
+   "call": 16,
+   "stripe": [],
+   "board": [
+    "People talk",
+    "They vote"
+   ],
+   "truths": [],
+   "verdict": ""
+  },
+  "17": {
+   "call": 17,
+   "stripe": [],
+   "board": [
+    "People talk",
+    "They vote"
+   ],
+   "truths": [],
+   "verdict": ""
+  },
+  "18": {
+   "call": 18,
+   "stripe": [],
+   "board": [
+    "People talk",
+    "They vote"
+   ],
+   "truths": [],
+   "verdict": ""
+  },
+  "19": {
+   "call": 19,
+   "stripe": [],
+   "board": [
+    "People talk",
+    "They vote"
+   ],
+   "truths": [],
+   "verdict": ""
+  },
+  "20": {
+   "call": 20,
+   "stripe": [],
+   "board": [
+    "People talk",
+    "They vote"
+   ],
+   "truths": [
+    "Wants the ship ready to fly."
+   ],
+   "verdict": ""
+  },
+  "21": {
+   "call": 21,
+   "stripe": [],
+   "board": [
+    "People talk",
+    "They vote"
+   ],
+   "truths": [],
+   "verdict": ""
+  },
+  "22": {
+   "call": 22,
+   "stripe": [],
+   "board": [
+    "People talk",
+    "They vote"
+   ],
+   "truths": [],
+   "verdict": ""
+  },
+  "23": {
+   "call": 23,
+   "stripe": [],
+   "board": [
+    "People talk",
+    "They vote"
+   ],
+   "truths": [],
+   "verdict": ""
+  },
+  "24": {
+   "call": 24,
+   "stripe": [],
+   "board": [
+    "People talk",
+    "They vote"
+   ],
+   "truths": [],
+   "verdict": ""
+  },
+  "25": {
+   "call": 25,
+   "stripe": [],
+   "board": [
+    "People talk",
+    "They vote"
+   ],
+   "truths": [],
+   "verdict": ""
+  },
+  "26": {
+   "call": 26,
+   "stripe": [],
+   "board": [
+    "People talk",
+    "They vote"
+   ],
+   "truths": [],
+   "verdict": ""
+  },
+  "27": {
+   "call": 27,
+   "stripe": [],
+   "board": [
+    "People talk",
+    "They vote"
+   ],
+   "truths": [],
+   "verdict": ""
+  },
+  "28": {
+   "call": 28,
+   "stripe": [],
+   "board": [
+    "People talk",
+    "They vote"
+   ],
+   "truths": [],
+   "verdict": ""
+  },
+  "29": {
+   "call": 29,
+   "stripe": [],
+   "board": [
+    "People talk",
+    "They vote"
+   ],
+   "truths": [
+    "Wants everybody safely home.",
+    "Wants to rest before the flight."
+   ],
+   "verdict": "LEA wins"
+  }
+ },
+ "mended": []
+}

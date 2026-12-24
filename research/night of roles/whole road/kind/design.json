@@ -1,0 +1,751 @@
+{
+ "name": "Parts that act",
+ "frame": [
+  1080,
+  1920
+ ],
+ "font": "'Open Sans', 'Segoe UI Black', sans-serif",
+ "colours": {
+  "ink": "#1e2c45",
+  "paper": "#fbf6e9",
+  "voice": "#ffd83d",
+  "wrong": "#e54336",
+  "right": "#3f9f57",
+  "well_sky": "#bbdae2",
+  "well_ground": "#41a058",
+  "harm_sky": "#689fd2",
+  "harm_ground": "#e9f3fc",
+  "rest_sky": "#333e6f",
+  "outline_top": "#2e4483",
+  "outline_low": "#19275d",
+  "inner_ground": "#236469",
+  "card_ground": "#fbecc9",
+  "desk": "#9e6646"
+ },
+ "least_letter": 0.029,
+ "captions": "whole line",
+ "leader": "opus",
+ "plan_head": [
+  "hero: <fact id of the being the script is about>",
+  "trouble: <fact id of what harms it, or none>",
+  "sign: <fact id of the marker that comes back changed, or none>",
+  "ends: <like the start, or changed>"
+ ],
+ "lead_rules": "Targets are ids of the facts, the acting being first, at most 4. Every place used is a fact with the role place. Name the forms of a being in its fact; code carries the last form on until a line says form: <name>. Every line has a verb in its idea. There are no facts from the user in this kind: YOU write one `fact: id | what it is | role | forms | true because` line for every id you use, before the call lines.",
+ "states": [
+  "wide",
+  "close",
+  "cut open",
+  "inside",
+  "many",
+  "side by side",
+  "sheet",
+  "board",
+  "card"
+ ],
+ "facts": [
+  "id",
+  "what it is",
+  "role",
+  "forms",
+  "true because"
+ ],
+ "assets": {
+  "drawings": "video/drawings.json"
+ },
+ "assets_note": "{\"drawings\": {\"<fact id>\": {\"size\": [w, h], \"forms\": {\"<form name>\": [ {\"d\": \"<SVG path data, used with new Path2D(d)>\", \"fill\": \"#rrggbb\" or null, \"line\": true or false (draw the dark outline round it), \"lw\": outline width in the drawing's own units (optional)} , ... back to front ]}, \"face\": [x, y, width] or null (where code puts eyes, brows and mouth), \"hands\": [[x, y], [x, y]] or null (where code starts the two arms), \"foot\": [x, y], \"top\": [x, y], \"hollow\": \"<SVG path of the body outline>\" or null}}}. All coordinates are in the drawing's own box, origin top left, x to the right, y down. A thing with role place has size [1080, 1920], no face, and is a background of 3 to 4 flat layers without outline, whose ground line is at y 1420 and whose lowest quarter is the ground cut open. Code reads it at kit.assets.drawings[id]; a drawing is painted by your own KINDS entry (translate, scale to the wanted height, fill and stroke each Path2D).",
+ "crew": [
+  {
+   "name": "scene setter",
+   "model": "haiku",
+   "each": "line",
+   "common": "You set ONE line of a cartoon in which things have faces. You get the line's words with their numbers, the ability called, its settings, its targets and the idea. Code does all places, sizes, seconds and drawing. Give exactly the fields asked, closed words as they are written, word numbers only from this line, ids only from the order. Change nothing the order fixes. A line laid on top of another gets the same fields for its own thing. Before you answer, check each field against each rule once more.",
+   "jobs": {
+    "*": {
+     "text": "act_word is the word on which the thing HAPPENS: the verb, or the noun that names what arrives; never an article, never 'and', 'so', 'but'. mood is the face of the first target before act_word, mood_after its face from that word on. other_mood is the face of the second target; without one repeat mood. side is where the first target stands.",
+     "give": {
+      "act_word": "word",
+      "mood": [
+       "calm",
+       "happy",
+       "proud",
+       "sly",
+       "worried",
+       "afraid",
+       "in pain",
+       "angry",
+       "surprised",
+       "tired",
+       "asleep"
+      ],
+      "mood_after": [
+       "calm",
+       "happy",
+       "proud",
+       "sly",
+       "worried",
+       "afraid",
+       "in pain",
+       "angry",
+       "surprised",
+       "tired",
+       "asleep"
+      ],
+      "other_mood": [
+       "calm",
+       "happy",
+       "proud",
+       "sly",
+       "worried",
+       "afraid",
+       "in pain",
+       "angry",
+       "surprised",
+       "tired",
+       "asleep"
+      ],
+      "side": [
+       "left",
+       "middle",
+       "right"
+      ]
+     }
+    },
+    "World turn": {
+     "text": "act_word is the word on which the thing HAPPENS: the verb, or the noun that names what arrives; never an article, never 'and', 'so', 'but'. mood is the face of the first target before act_word, mood_after its face from that word on. other_mood is the face of the second target; without one repeat mood. act_word is the word that names the change. side is where the change comes from. mood is before the change.",
+     "give": {
+      "act_word": "word",
+      "mood": [
+       "calm",
+       "happy",
+       "proud",
+       "sly",
+       "worried",
+       "afraid",
+       "in pain",
+       "angry",
+       "surprised",
+       "tired",
+       "asleep"
+      ],
+      "mood_after": [
+       "calm",
+       "happy",
+       "proud",
+       "sly",
+       "worried",
+       "afraid",
+       "in pain",
+       "angry",
+       "surprised",
+       "tired",
+       "asleep"
+      ],
+      "other_mood": [
+       "calm",
+       "happy",
+       "proud",
+       "sly",
+       "worried",
+       "afraid",
+       "in pain",
+       "angry",
+       "surprised",
+       "tired",
+       "asleep"
+      ],
+      "side": [
+       "left",
+       "middle",
+       "right"
+      ]
+     }
+    },
+    "Beside others": {
+     "text": "act_word is the word on which the thing HAPPENS: the verb, or the noun that names what arrives; never an article, never 'and', 'so', 'but'. mood is the face of the first target before act_word, mood_after its face from that word on. other_mood is the face of the second target; without one repeat mood. side is where the first target stands; the others take the rest. joiner_word is the word on which the others are noticed, never later than act_word.",
+     "give": {
+      "act_word": "word",
+      "mood": [
+       "calm",
+       "happy",
+       "proud",
+       "sly",
+       "worried",
+       "afraid",
+       "in pain",
+       "angry",
+       "surprised",
+       "tired",
+       "asleep"
+      ],
+      "mood_after": [
+       "calm",
+       "happy",
+       "proud",
+       "sly",
+       "worried",
+       "afraid",
+       "in pain",
+       "angry",
+       "surprised",
+       "tired",
+       "asleep"
+      ],
+      "other_mood": [
+       "calm",
+       "happy",
+       "proud",
+       "sly",
+       "worried",
+       "afraid",
+       "in pain",
+       "angry",
+       "surprised",
+       "tired",
+       "asleep"
+      ],
+      "side": [
+       "left",
+       "middle",
+       "right"
+      ],
+      "joiner_word": "word"
+     }
+    },
+    "Pull back": {
+     "text": "act_word is the word on which the thing HAPPENS: the verb, or the noun that names what arrives; never an article, never 'and', 'so', 'but'. mood is the face of the first target before act_word, mood_after its face from that word on. other_mood is the face of the second target; without one repeat mood. act_word is where the view starts to draw away: the word for how many or how small. side is always middle.",
+     "give": {
+      "act_word": "word",
+      "mood": [
+       "calm",
+       "happy",
+       "proud",
+       "sly",
+       "worried",
+       "afraid",
+       "in pain",
+       "angry",
+       "surprised",
+       "tired",
+       "asleep"
+      ],
+      "mood_after": [
+       "calm",
+       "happy",
+       "proud",
+       "sly",
+       "worried",
+       "afraid",
+       "in pain",
+       "angry",
+       "surprised",
+       "tired",
+       "asleep"
+      ],
+      "other_mood": [
+       "calm",
+       "happy",
+       "proud",
+       "sly",
+       "worried",
+       "afraid",
+       "in pain",
+       "angry",
+       "surprised",
+       "tired",
+       "asleep"
+      ],
+      "side": [
+       "left",
+       "middle",
+       "right"
+      ]
+     }
+    },
+    "Chain": {
+     "text": "act_word is the word on which the thing HAPPENS: the verb, or the noun that names what arrives; never an article, never 'and', 'so', 'but'. mood is the face of the first target before act_word, mood_after its face from that word on. other_mood is the face of the second target; without one repeat mood. cause is the id of the target that makes the chain change; if nothing does, repeat the first target. act_word is the word for the change, not for the chain.",
+     "give": {
+      "act_word": "word",
+      "mood": [
+       "calm",
+       "happy",
+       "proud",
+       "sly",
+       "worried",
+       "afraid",
+       "in pain",
+       "angry",
+       "surprised",
+       "tired",
+       "asleep"
+      ],
+      "mood_after": [
+       "calm",
+       "happy",
+       "proud",
+       "sly",
+       "worried",
+       "afraid",
+       "in pain",
+       "angry",
+       "surprised",
+       "tired",
+       "asleep"
+      ],
+      "other_mood": [
+       "calm",
+       "happy",
+       "proud",
+       "sly",
+       "worried",
+       "afraid",
+       "in pain",
+       "angry",
+       "surprised",
+       "tired",
+       "asleep"
+      ],
+      "side": [
+       "left",
+       "middle",
+       "right"
+      ],
+      "cause": "id"
+     }
+    },
+    "Route": {
+     "text": "act_word is the word on which the thing HAPPENS: the verb, or the noun that names what arrives; never an article, never 'and', 'so', 'but'. mood is the face of the first target before act_word, mood_after its face from that word on. other_mood is the face of the second target; without one repeat mood. from_part and to_part are fact ids of the two ends. Way and end stand in the order: do not turn them round.",
+     "give": {
+      "act_word": "word",
+      "mood": [
+       "calm",
+       "happy",
+       "proud",
+       "sly",
+       "worried",
+       "afraid",
+       "in pain",
+       "angry",
+       "surprised",
+       "tired",
+       "asleep"
+      ],
+      "mood_after": [
+       "calm",
+       "happy",
+       "proud",
+       "sly",
+       "worried",
+       "afraid",
+       "in pain",
+       "angry",
+       "surprised",
+       "tired",
+       "asleep"
+      ],
+      "other_mood": [
+       "calm",
+       "happy",
+       "proud",
+       "sly",
+       "worried",
+       "afraid",
+       "in pain",
+       "angry",
+       "surprised",
+       "tired",
+       "asleep"
+      ],
+      "side": [
+       "left",
+       "middle",
+       "right"
+      ],
+      "from_part": "id",
+      "to_part": "id"
+     }
+    },
+    "Surround": {
+     "text": "act_word is the word on which the thing HAPPENS: the verb, or the noun that names what arrives; never an article, never 'and', 'so', 'but'. mood is the face of the first target before act_word, mood_after its face from that word on. other_mood is the face of the second target; without one repeat mood. start_word is where the small ones come near, act_word where the one in the middle changes; start_word is not later than act_word. side is always middle.",
+     "give": {
+      "act_word": "word",
+      "mood": [
+       "calm",
+       "happy",
+       "proud",
+       "sly",
+       "worried",
+       "afraid",
+       "in pain",
+       "angry",
+       "surprised",
+       "tired",
+       "asleep"
+      ],
+      "mood_after": [
+       "calm",
+       "happy",
+       "proud",
+       "sly",
+       "worried",
+       "afraid",
+       "in pain",
+       "angry",
+       "surprised",
+       "tired",
+       "asleep"
+      ],
+      "other_mood": [
+       "calm",
+       "happy",
+       "proud",
+       "sly",
+       "worried",
+       "afraid",
+       "in pain",
+       "angry",
+       "surprised",
+       "tired",
+       "asleep"
+      ],
+      "side": [
+       "left",
+       "middle",
+       "right"
+      ],
+      "start_word": "word"
+     }
+    },
+    "Split view": {
+     "text": "act_word is the word on which the thing HAPPENS: the verb, or the noun that names what arrives; never an article, never 'and', 'so', 'but'. mood is the face of the first target before act_word, mood_after its face from that word on. other_mood is the face of the second target; without one repeat mood. act_word is where the difference becomes plain. judged says whether a tick goes on the better half.",
+     "give": {
+      "act_word": "word",
+      "mood": [
+       "calm",
+       "happy",
+       "proud",
+       "sly",
+       "worried",
+       "afraid",
+       "in pain",
+       "angry",
+       "surprised",
+       "tired",
+       "asleep"
+      ],
+      "mood_after": [
+       "calm",
+       "happy",
+       "proud",
+       "sly",
+       "worried",
+       "afraid",
+       "in pain",
+       "angry",
+       "surprised",
+       "tired",
+       "asleep"
+      ],
+      "other_mood": [
+       "calm",
+       "happy",
+       "proud",
+       "sly",
+       "worried",
+       "afraid",
+       "in pain",
+       "angry",
+       "surprised",
+       "tired",
+       "asleep"
+      ],
+      "side": [
+       "left",
+       "middle",
+       "right"
+      ],
+      "judged": [
+       "yes",
+       "no"
+      ]
+     }
+    },
+    "Trial": {
+     "text": "act_word is the word on which the thing HAPPENS: the verb, or the noun that names what arrives; never an article, never 'and', 'so', 'but'. mood is the face of the first target before act_word, mood_after its face from that word on. other_mood is the face of the second target; without one repeat mood. left_thing and right_thing are the two holders, in the order of the targets. act_word is where one of them changes, not where they are named.",
+     "give": {
+      "act_word": "word",
+      "mood": [
+       "calm",
+       "happy",
+       "proud",
+       "sly",
+       "worried",
+       "afraid",
+       "in pain",
+       "angry",
+       "surprised",
+       "tired",
+       "asleep"
+      ],
+      "mood_after": [
+       "calm",
+       "happy",
+       "proud",
+       "sly",
+       "worried",
+       "afraid",
+       "in pain",
+       "angry",
+       "surprised",
+       "tired",
+       "asleep"
+      ],
+      "other_mood": [
+       "calm",
+       "happy",
+       "proud",
+       "sly",
+       "worried",
+       "afraid",
+       "in pain",
+       "angry",
+       "surprised",
+       "tired",
+       "asleep"
+      ],
+      "side": [
+       "left",
+       "middle",
+       "right"
+      ],
+      "left_thing": "id",
+      "right_thing": "id"
+     }
+    },
+    "Sheet": {
+     "text": "act_word is the word on which the thing HAPPENS: the verb, or the noun that names what arrives; never an article, never 'and', 'so', 'but'. mood is the face of the first target before act_word, mood_after its face from that word on. other_mood is the face of the second target; without one repeat mood. left_thing and right_thing are the two ways, in the order of the targets. act_word is where the judgement falls: near the end of the line.",
+     "give": {
+      "act_word": "word",
+      "mood": [
+       "calm",
+       "happy",
+       "proud",
+       "sly",
+       "worried",
+       "afraid",
+       "in pain",
+       "angry",
+       "surprised",
+       "tired",
+       "asleep"
+      ],
+      "mood_after": [
+       "calm",
+       "happy",
+       "proud",
+       "sly",
+       "worried",
+       "afraid",
+       "in pain",
+       "angry",
+       "surprised",
+       "tired",
+       "asleep"
+      ],
+      "other_mood": [
+       "calm",
+       "happy",
+       "proud",
+       "sly",
+       "worried",
+       "afraid",
+       "in pain",
+       "angry",
+       "surprised",
+       "tired",
+       "asleep"
+      ],
+      "side": [
+       "left",
+       "middle",
+       "right"
+      ],
+      "left_thing": "id",
+      "right_thing": "id"
+     }
+    },
+    "Board": {
+     "text": "act_word is the word on which the thing HAPPENS: the verb, or the noun that names what arrives; never an article, never 'and', 'so', 'but'. mood is the face of the first target before act_word, mood_after its face from that word on. other_mood is the face of the second target; without one repeat mood. items are the ids of the small pictures in the order they are told later in the plan, two to four, only ids named in the order. act_word is the word that announces the list.",
+     "give": {
+      "act_word": "word",
+      "mood": [
+       "calm",
+       "happy",
+       "proud",
+       "sly",
+       "worried",
+       "afraid",
+       "in pain",
+       "angry",
+       "surprised",
+       "tired",
+       "asleep"
+      ],
+      "mood_after": [
+       "calm",
+       "happy",
+       "proud",
+       "sly",
+       "worried",
+       "afraid",
+       "in pain",
+       "angry",
+       "surprised",
+       "tired",
+       "asleep"
+      ],
+      "other_mood": [
+       "calm",
+       "happy",
+       "proud",
+       "sly",
+       "worried",
+       "afraid",
+       "in pain",
+       "angry",
+       "surprised",
+       "tired",
+       "asleep"
+      ],
+      "side": [
+       "left",
+       "middle",
+       "right"
+      ],
+      "items": "ids"
+     }
+    },
+    "Cover": {
+     "text": "act_word is the word on which the thing HAPPENS: the verb, or the noun that names what arrives; never an article, never 'and', 'so', 'but'. mood is the face of the first target before act_word, mood_after its face from that word on. other_mood is the face of the second target; without one repeat mood. start_word is where the layer moves, act_word where something bumps against it; start_word is not later than act_word.",
+     "give": {
+      "act_word": "word",
+      "mood": [
+       "calm",
+       "happy",
+       "proud",
+       "sly",
+       "worried",
+       "afraid",
+       "in pain",
+       "angry",
+       "surprised",
+       "tired",
+       "asleep"
+      ],
+      "mood_after": [
+       "calm",
+       "happy",
+       "proud",
+       "sly",
+       "worried",
+       "afraid",
+       "in pain",
+       "angry",
+       "surprised",
+       "tired",
+       "asleep"
+      ],
+      "other_mood": [
+       "calm",
+       "happy",
+       "proud",
+       "sly",
+       "worried",
+       "afraid",
+       "in pain",
+       "angry",
+       "surprised",
+       "tired",
+       "asleep"
+      ],
+      "side": [
+       "left",
+       "middle",
+       "right"
+      ],
+      "start_word": "word"
+     }
+    }
+   }
+  },
+  {
+   "name": "letterer",
+   "model": "haiku",
+   "each": "video",
+   "text": "You write the few letters that stand ON things: for every Label, Sign, Board, Trial, Sheet and Stand in of the plan one text of at most 3 words, or empty when the picture says it alone. Never the words the caption shows in that line, never a number that is not in the facts, no jokes about real people or firms. One entry for each such line, in the plan's order: first word number of the line, the thing's id, the text. Check your answer against every rule before you give it.",
+   "give": {
+    "labels": "list"
+   }
+  }
+ ],
+ "reviewer": {
+  "model": "haiku",
+  "text": "For each line: is act_word the word on which the thing happens, and not an article or a joining word? Does the mood fit what happens to that being (nobody harmed smiles, except the trouble)? Is every id a fact? Does a label repeat the caption? Name the line number, the field and the right value. Judge no taste, place, size or second."
+ },
+ "checks": [
+  {
+   "present": "caption",
+   "when": "always"
+  },
+  {
+   "present": "hero",
+   "when": "call:Split view",
+   "why": "the comparison is of the hero with itself or its kind"
+  },
+  {
+   "present": "face",
+   "when": "always",
+   "except": [
+    "Pull back",
+    "Stand in"
+   ],
+   "why": "somebody always feels what happens; past counting and on the object card there is no face"
+  },
+  {
+   "no_text_over": "face",
+   "except": [
+    "Chain",
+    "Step inside",
+    "Pull back",
+    "Surround"
+   ],
+   "why": "a row or crowd of small beings may run behind the caption"
+  },
+  {
+   "colour_of": "cross",
+   "is": "wrong"
+  },
+  {
+   "colour_of": "tick",
+   "is": "right"
+  },
+  {
+   "colour_of": "spoken_word",
+   "is": "voice"
+  },
+  {
+   "change_every": 2,
+   "why": "longest quiet stretch in the reference was under half a second at 2.5 stills a second"
+  },
+  {
+   "at_least": "target",
+   "of_frame": 0.1,
+   "except": [
+    "Split view",
+    "Sheet",
+    "Board"
+   ],
+   "why": "the acting being is large"
+  }
+ ]
+}

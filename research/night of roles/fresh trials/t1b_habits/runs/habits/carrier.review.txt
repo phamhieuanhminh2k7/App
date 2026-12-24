@@ -1,0 +1,1 @@
+{"faults":[{"phrase":8,"what":"The circle knob stays at 1 from step 7, so the crossed-out circle remains around the giant (G). The director shows the giant with no circle and does not remove it."}]}

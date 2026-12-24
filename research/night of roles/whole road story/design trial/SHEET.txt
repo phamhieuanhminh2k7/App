@@ -1,0 +1,63 @@
+# Rules for planning one video of this kind. You get numbered caption words, the fact table made by code from the checked story (people, things, events, clues, votes; the story is finished: change nothing in it), LOOK and CATALOGUE.
+# (kind) holds always; (maybe) seen in one video only: leave it when the story asks for something else.
+
+THE PLAN'S FORM
+head lines `key: value`, then one line a call: Ability first last | target ids | setting | idea (at most 6 words)
+`+ ` before a line laid on top (it owns no word). `missing:` last. All bars stay, also when a part is empty.
+Example (another subject: a lost kite on a beach):
+secret: told at the start
+one thing: k1
+last picture: p3
+Hand over 1 6 | p2 k1 r4 | taken | string slips from the hook
++ Look back 9 12 | a3 | only claimed | window with broken edge
+missing: a tide that rises
+
+CUTTING
+1. (kind) Every word stands in exactly one scene line, in order. One caption line = one scene line; two only if it holds two acts joined by "and".
+2. (kind) One line, one act. Its target names who does it, then to whom or what, then the room.
+3. (kind) What must happen between two captions (a walk, a light coming back) is a `+` line over the caption BEFORE it; code gives it silent seconds.
+4. (kind) No act without a row in the fact table. Never invent one; write it under missing.
+
+WHICH ABILITY (sort of sentence -> ability)
+5. who they are, or one is singled out -> Cast reveal | somebody does work -> Task | goes, follows, sneaks -> Walk
+6. a thing changes hands or place -> Hand over | harm to a person -> Attack | comes upon something, or finds it gone -> Find
+7. "somebody saw", "was with", "was not there" -> Testimony, with Look back on top | a voter's name and a colon -> Vote
+8. sent off -> Thrown out | no result, a tie -> Nobody goes | who remains, the calm afterwards -> Regroup
+9. not, never, nobody, nothing -> show the ABSENCE: Find with "an empty place", Quiet place "empty", Vote "for nobody". Do not stay on the speaker.
+10. light, power, a warning that changes the whole world -> Power cut, Power back, Alarm | the verdict on the story -> End card, once, last.
+11. a sentence of none of these sorts (weather, time passing, a thought, a price): Quiet place on the room it touches, and say so under missing.
+
+THE SECRET
+12. (kind) Head line `secret:` told at the start / told in the middle / told at the end. It decides what every picture may give away.
+13. Told at the start: the first line closes in on the culprit, and from then on the culprit is in sight whenever the others are wrong about them.
+14. Told later: no culprit red, no true face, no Attack that shows the doer before that line. Use "doer not seen". A hidden event gets no line and no word anywhere.
+15. (kind) Every clue of the table gets its own Show clue (a scene line, or + over its event's caption), with its kind as setting and its id as target, BEFORE anyone speaks of it. A claim gets a Look back at that same picture: "seen by all" if the group saw it, else "only claimed"; a lie: "shown to be false".
+16. The true face (Unmask, or inside Attack) comes at most twice before the end card.
+
+THE ONE THING
+17. (kind) `one thing:` is the person or object whose place in the world the whole story turns on. Several candidates: take the one present in most lines; still equal: the one the last line speaks of.
+18. It is in the first line, in the middle and in the last picture, changed the last time.
+19. (maybe) The same act twice (a second attack, a second theft) must go further: other room, trailed walk before it, light instead of dark.
+
+COLOUR
+20. harm red belongs to the hit, the stripe and a culprit's ending. If two things claim it in one line, the hit has it. Yellow belongs to the leading row only: at a tie, no row is yellow. A third case (neither harm nor good, a doubt) stays white.
+
+RHYTHM AND FULLNESS
+21. (kind) Nothing stands longer than 3 s. Two board lines in a row without a vote each need their own Look back. At most 3 parts of 10 of the words on the board.
+22. After a hit or a find, one more small thing happens: somebody walks in, the light returns, the doer leaves.
+23. What fills the frame: on the map two rooms and at least two people; on the board the list above and the Look back window below; in the void the turning figure; on the end card the figure, half the frame high.
+24. Not the same ability with the same setting three times running, votes excepted; from the second vote on, the count is the news: put the vote that decides last but one or last.
+25. The stressed word is the name that is hit, voted on or cleared, not the verb. In a line with a number or "not", it is the number or the "not".
+
+JOINS
+26. (kind) A line must take over the state the line before left. From the map to the list: an Alarm first, or Testimony straight from a map lit. From the list to the map: Thrown out, Nobody goes or Regroup.
+27. (kind) People walk. Somebody needed two rooms away gets a `+ Walk` over the line before, or stands there from the start.
+
+MISTAKES OF A WEAK PLANNER
+28. Staying on the list because people are talking: show what they talk ABOUT.
+29. Forgetting that the lost are gone: they never work, walk, speak or vote again, unless Comes back.
+30. Showing the doer in a story whose secret is told later.
+31. The last line decided by habit: read the fact table's ending; the group may win, or nobody may know.
+32. Counting in the plan. Code counts votes, people left and work; you name only who votes for whom.
+
+NOT COVERED, report under missing: two maps, outdoors, a crowd of more than 7, a chase in a vehicle, writing to be read, sound as a clue.

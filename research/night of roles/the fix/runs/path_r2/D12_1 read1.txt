@@ -1,0 +1,1 @@
+{"changes": [{"kind": "look", "target": "everything", "name": null, "moments": "all", "how": "warmer", "amount": "normal", "word": null, "text": null, "old": null, "state": null}], "assumed": ""}

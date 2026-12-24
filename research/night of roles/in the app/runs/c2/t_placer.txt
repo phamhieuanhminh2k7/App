@@ -1,0 +1,50 @@
+## moment 1
+{"1": "night"}
+
+## moment 2
+{"2": "ceiling"}
+
+## moment 3
+{"3": "words"}
+
+## moment 4
+{"4": "memory"}
+
+## moment 6
+{"6": "Ebbinghaus"}
+
+## moment 7
+{"7": "syllables"}
+
+## moment 8
+{"8": "again"}
+
+## moment 10
+{"10": "stack"}
+
+## moment 11
+{"11": "today"}
+
+## moment 12
+{"12": "hundreds"}
+
+## moment 13
+{"13": "block"}
+
+## moment 14
+{"14": "block"}
+
+## moment 15
+{"15": "averages"}
+
+## moment 17
+{"17": "exam"}
+
+## moment 19
+{"19": "book"}
+
+## moment 20
+{"20": "night"}
+
+## moment 21
+{"21": "days"}

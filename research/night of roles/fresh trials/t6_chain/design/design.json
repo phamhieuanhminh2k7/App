@@ -1,0 +1,20 @@
+{"name": "One object grows", "frame": [1080, 1920], "font": "'Anton', sans-serif",
+ "colours": {"paper": "#F3EEE2", "black": "#0A0A0A", "green": "#0E3B2E", "sky": "#8FC7FF", "rust": "#B93A0B", "night": "#12131A", "ink": "#16141A", "red": "#D9301A", "gold": "#E8B230"},
+ "least_letter": 0.03, "captions": "word by word", "leader": "opus",
+ "plan_head": ["whole: <the one object, 1 to 3 words>", "carrier: <its fact id>"],
+ "lead_rules": "target holds fact ids. Every word in exactly one line without +. Names and word numbers only.",
+ "states": ["bare", "object resting", "object changed", "object open", "object compared"],
+ "facts": ["id", "thing", "size", "unit", "said by"],
+ "crew": [
+  {"name": "stager", "model": "haiku", "each": "line", "common": "You set ONE call of a picture that acts spoken words. Code does all places, sizes and seconds. A word number must lie inside the line. Check your answer against every rule before you give it.",
+   "jobs": {
+    "Known thing beside": {"text": "beside_word is the word that names the size or the familiar thing. name_it is yes only if that word is not in this line.", "give": {"beside_word": "word", "name_it": ["yes", "no"]}},
+    "Word act": {"text": "act_word is the one word that does the act: a verb or the loud word, never an article.", "give": {"act_word": "word", "on": ["itself", "object"]}},
+    "*": {"text": "move_word is the word on which the change is seen: the word that names it, or a later one, never earlier.", "give": {"move_word": "word"}}}},
+  {"name": "letterer", "model": "haiku", "each": "video", "text": "For each moment give its lines, each as its first and last word number, and the one stressed word. Every word once, in order. Never leave and, at, the, it, is, so, a alone on a line. A moment with a number or not, never, nobody, nothing: stress that word. Check your answer against every rule before you give it.", "give": {"lines": "list", "stressed": "ids"}}],
+ "reviewer": {"model": "haiku", "text": "Does each word number lie in its line and fit the rule it was asked for, and is each id a fact? Judge no taste, place or time."},
+ "checks": [
+  {"present": "object", "when": "call:Object arrives"},
+  {"change_every": 1.5, "except": ["Object waits"], "why": "quick rhythm; the last thought is held"},
+  {"at_least": "object", "of_frame": 0.03, "except": ["Object waits"]},
+  {"no_text_over": "object"}]}

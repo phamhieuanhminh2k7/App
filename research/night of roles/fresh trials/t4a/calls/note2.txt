@@ -1,0 +1,1 @@
+[{"kind": "colour", "target": "background", "name": "sky", "screens": [7, 8, 9], "direction": "warmer", "word": "", "text": "", "assumed": "The note refers to the sky background shown at 14.5 s, which also continues through screens 8 and 9."}]

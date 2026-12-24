@@ -1,0 +1,27 @@
+whole: one seed
+carrier: seed
+Object arrives 1 7 | seed | from above | falls onto the floor line
+Known thing beside 8 13 | nail | push in | tiny beside a fingernail
++ Word act 10 10 | seed | shrink |
+Object waits 14 15 | seed | small | huge word, tiny object
+Object waits 16 20 | seed | large | nothing still
++ Word act 20 20 | seed | press | word lands on it
+Under the line 21 23 | seed | under | view dives below
++ Backdrop turn 21 21 |  | black |
+Object changes 24 27 | seed | forward | cracks, root goes down
+Object changes 28 35 | seed | forward | shoot, two leaves
++ Backdrop turn 28 28 |  | green |
++ Word act 31 31 |  | split | word breaks in two
+Known thing beside 36 42 | person | pull out | reaches the knee
++ Backdrop turn 36 36 |  | sky |
+Object changes 43 50 | seed | forward | tree passes the person
+Known thing beside 51 56 | house | pull out | tree passes the house
+Object waits 57 61 | seed | large | big crown, person near
++ Backdrop turn 57 57 |  | rust |
+Object changes 62 64 | seed | back | crown folds back
++ Backdrop turn 62 62 |  | night |
+Object opens 65 68 | seed | cut | tree inside the seed
+Object closes 69 73 | seed | fade | whole seed on floor
++ Backdrop turn 69 69 |  | paper |
+Object waits 74 77 | seed | small | hold, words still
+missing: nobody sits in the shade; no ability shows an act by someone beside

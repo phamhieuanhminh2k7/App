@@ -1,0 +1,1 @@
+The shapes table for phrase 9 matches the director's line: the filling bar runs from 0 to 0.33 and is timed to 'third', so it stops at one third and does not go further.

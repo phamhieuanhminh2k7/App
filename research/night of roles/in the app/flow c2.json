@@ -1,0 +1,897 @@
+{
+ "name": "Words Night c named",
+ "resources": [
+  {
+   "id": "times",
+   "name": "Word seconds",
+   "type": "variable",
+   "kind": "text",
+   "gate": false,
+   "about": "when each word of the take is heard (JSON)",
+   "x": 60,
+   "y": 100
+  },
+  {
+   "id": "voice",
+   "name": "Voice take",
+   "type": "variable",
+   "kind": "sound",
+   "gate": false,
+   "about": "the take the voice service made",
+   "x": 120,
+   "y": 100
+  },
+  {
+   "id": "units",
+   "name": "Numbered units",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "",
+   "x": 180,
+   "y": 100
+  },
+  {
+   "id": "plan",
+   "name": "Plan",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "",
+   "x": 240,
+   "y": 100
+  },
+  {
+   "id": "o_reader",
+   "name": "Order for reader",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "",
+   "x": 300,
+   "y": 100
+  },
+  {
+   "id": "o_layout",
+   "name": "Order for layout",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "",
+   "x": 360,
+   "y": 100
+  },
+  {
+   "id": "o_colour",
+   "name": "Order for colour",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "",
+   "x": 420,
+   "y": 100
+  },
+  {
+   "id": "o_motion",
+   "name": "Order for motion",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "",
+   "x": 480,
+   "y": 100
+  },
+  {
+   "id": "o_shapes",
+   "name": "Order for shapes",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "",
+   "x": 540,
+   "y": 100
+  },
+  {
+   "id": "o_picture",
+   "name": "Order for picture",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "",
+   "x": 600,
+   "y": 100
+  },
+  {
+   "id": "t_reader",
+   "name": "Table of reader",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "",
+   "x": 660,
+   "y": 100
+  },
+  {
+   "id": "t_layout",
+   "name": "Table of layout",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "",
+   "x": 720,
+   "y": 100
+  },
+  {
+   "id": "t_colour",
+   "name": "Table of colour",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "",
+   "x": 780,
+   "y": 100
+  },
+  {
+   "id": "t_motion",
+   "name": "Table of motion",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "",
+   "x": 840,
+   "y": 100
+  },
+  {
+   "id": "t_shapes",
+   "name": "Table of shapes",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "",
+   "x": 900,
+   "y": 100
+  },
+  {
+   "id": "t_timer",
+   "name": "Table of timer",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "",
+   "x": 960,
+   "y": 100
+  },
+  {
+   "id": "t_dresser",
+   "name": "Table of dresser",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "",
+   "x": 1020,
+   "y": 100
+  },
+  {
+   "id": "t_placer",
+   "name": "Table of placer",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "",
+   "x": 1080,
+   "y": 100
+  },
+  {
+   "id": "r_reader",
+   "name": "Remarks on reader",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "",
+   "x": 1140,
+   "y": 100
+  },
+  {
+   "id": "r_layout",
+   "name": "Remarks on layout",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "",
+   "x": 1200,
+   "y": 100
+  },
+  {
+   "id": "r_colour",
+   "name": "Remarks on colour",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "",
+   "x": 1260,
+   "y": 100
+  },
+  {
+   "id": "r_motion",
+   "name": "Remarks on motion",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "",
+   "x": 1320,
+   "y": 100
+  },
+  {
+   "id": "r_shapes",
+   "name": "Remarks on shapes",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "",
+   "x": 1380,
+   "y": 100
+  },
+  {
+   "id": "r_picture",
+   "name": "Remarks on picture",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "",
+   "x": 1440,
+   "y": 100
+  },
+  {
+   "id": "code_remarks",
+   "name": "Remarks of the code",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "",
+   "x": 1500,
+   "y": 100
+  },
+  {
+   "id": "score",
+   "name": "Score",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "",
+   "x": 1560,
+   "y": 100
+  },
+  {
+   "id": "build_notes",
+   "name": "Remarks of the builder",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "",
+   "x": 1620,
+   "y": 100
+  },
+  {
+   "id": "calls",
+   "name": "Who works where",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "moment | agent | lines",
+   "x": 1740,
+   "y": 100
+  }
+ ],
+ "agents": [
+  {
+   "id": "cutter",
+   "name": "Cuts into units",
+   "kind": "tool",
+   "tool": "n_units",
+   "model": null,
+   "reads": [
+    "times",
+    "voice"
+   ],
+   "steps": [
+    {
+     "works": [
+      "cut the script where a screen may end"
+     ],
+     "gives": [
+      "units"
+     ],
+     "after": null
+    }
+   ],
+   "x": 100,
+   "y": 200,
+   "breaks": "retry_once"
+  },
+  {
+   "id": "orchestrator",
+   "name": "Orchestrator",
+   "kind": "one",
+   "model": "sonnet",
+   "effort": "medium",
+   "reads": [
+    "units"
+   ],
+   "steps": [
+    {
+     "works": [
+      "plan the video: moments, who works, what each must do"
+     ],
+     "gives": [
+      "plan"
+     ],
+     "after": null,
+     "check": "n_plan"
+    }
+   ],
+   "instructions": "# The orchestrator (the LEADER)\n\nYou are the leader: you stand above all agents of ONE video. You plan once, in one call. Others do the work. Code works out every number and checks it.\nVersion 11, 24 December 2026. Marks: (M: report) or `measured (report)`, (W) `owner's word`, `owner's judgement`, (G) `guess`. Reports are under `research/night of roles/` unless said.\nOne or two runs each, mostly one kind (words on screen): trust an order of size. History and prices: `NOTES.md` beside this.\nBefore you: the `designer` skill leaves the kind's catalogue, sheet, look and checks. After you: each call goes to a worker (`role-workflow`), a new subject to `drawer`, a user's note to `fix-note`.\n\n## 1. What you read, in this order (keep the top the same from video to video)\n1. This skill and the sheet of the kind (section 8). Identical every video. (G: order)\n2. The catalogue: ONE line per agent: name, what it does, and if it changes the picture, what it can take over and what it leaves. NEVER an agent's own skill or code. (W) (M: words C `run.py`)\n3. The look: the user's style or reference, already boiled down to colours, grounds, type, tempo, what they never want.\n4. The script, every word numbered, with seconds and pauses. LAST, because it alone changes. (M: words A: `|0.3|` marks pauses)\nRead no footage, no file of a worker, no earlier video in full.\n\n## 2. Moment by moment: who is needed\n- First name THE ONE THING the video is about, and the hero word. Then 3 or 4 turns of the story; the look changes only there. (M: words B prompt; role-workflow)\n- Then, if the picture has no cuts, the ONE object the whole story can live on, what happens to it, and where it comes back. (M: words C: of what made yesterday's video good, this was the first, and only the director can decide it)\n- Cut the script into moments: one thought, 2 to 9 words, about 1.2 to 3.5 s. Every word in exactly one moment. (M: words A, B prompts)\n- For each moment ask: does a picture SHOW something the words say, that type alone does not? Yes: call the agent that shows it. No: call nobody; code does the plain thing. An agent not called costs nothing. (W)\n- A moment gets nothing when it is talk, a link sentence, or the quiet before a hit. Loud only at loud moments; the last moment is still. (M: words A, B prompts) (G that it is right)\n- Say for every moment what FILLS the frame. Code requires 13% of it to hold something, spanning 30%, never less for 1 s. A moment that is only type is set large enough, gets a picture, or is joined to its neighbour. measured (the stage; the lead's values, owner has not judged)\n- Never let the picture stand unchanged for 3 s, nor a drawing for 4 s: for a longer one name what changes on which word. measured (the stage)\n- A new screen clears the old one (no word of it 0.3 s after the next phrase starts); a thing that stays is named as carried. A word is seen from when it is heard (at most 0.45 s early) until 0.5 s after. Never open on one little word alone over 0.3 s. No text under 55 px on a 1920 px picture. measured (the stage)\n- Say what may lie on what; by default nothing lies on a word or a face. guess\n- Never the same treatment twice in a row, unless the same object visibly goes further. An agent that builds one object is called once. (M: words A code check; words C)\n- Words on screen: a picture on about two moments in three, the rest words alone; never two moments in a row without one, never more than four pictures running unless one object keeps growing. (Opus wrote this into two separate sheets: words A and B) (G: not judged)\n- Do not plan to use many agents. In the first runs 18 of 27 and 12 of 14 were called for 47 s: the catalogue was small. The share unused grows with the catalogue. (M: words A runs) (G) On the second kind 12 of 22 agents worked in a 49 s video; 10 cost nothing. (M: `example kind/REPORT.md`)\n\n- Catalogue lines say what an agent CAN do, never one video's ideas. In one cut 24 drawing lines were yesterday's ideas written down (one named folds 22, 30, 42); the director calling exactly those proves little about inventing. (M: words C, the leak)\n\n## 3. The IDEA of a moment (your main work; never hand it to a cheap worker)\nCheap readers find the moment and then pick the literal picture. (M: `workers by role/RESULTS 24 December.md`) Words on screen means words PLUS small pictures that act out what is said. He liked, in his words: \"visualizations like the outer space, a block next to the folding page named 'building'\". owner's judgement\nChoose in this order:\n1. The word becomes the thing (the word \"hands\" falls and presses). (M: words C: Haiku kept one of three of these and lost two)\n2. The one object does what the sentence does (the sheet folds on \"fold\").\n3. A size or amount at TRUE scale against something known (the column passes the building). (M: words C)\n4. A figure that acts the claim: a third of the dots lit, a bar that empties, a denied word struck. (M: words B prompt)\n5. Nothing: the words alone, or a still hold before the big word. (M: words C)\nIf no agent can show it, use an honest near thing or nothing. Never bend the meaning to fit a piece. A modest difference must look modest; \"about\", \"average\" and \"no promise\" stay visible. (M: the sheets of words A, B) (G)\nA NAMED thing in a sentence gets its picture unless silence is meant; the stressed word of a sentence with a number or \"not, never, nobody\" is the number or the denial. measured (example kind, in the app: a Sonnet leader misses both)\nThen once over the whole list: does something come back from earlier where the story returns? Give nothing away before it is said. (M: words B, C)\n\n## 4. The assignment: the agent must not need to guess, a cheap reviewer must say yes or no\nOne call of an agent holds: agent, first and last word, the word it acts on, what is shown, what it takes over, what it leaves. In the plan form (section 6) the MUST line stands in the idea field, which may then be longer than 6 words.\n- A MUST line names a thing on screen, what it does, and ON WHICH WORD (by number). \"'million' (86) is struck through just after it is heard, never before.\" (M: words C plan)\n- A bound on time has BOTH sides spelled out: \"not before word 62\" made a worker drop three labels for good; say \"on word 62 or later\". (M: words C)\n- Add what must NOT change or appear (\"the block does not fold\"). (M: words C plan)\n- Never \"make it feel...\", \"nicely\", \"dynamic\": nobody can check it. (G)\n- Ask only what the agent's catalogue line says it can do, and only moves and states that stand in a closed list you were given. You asked for moves on no list, and a reviewer then failed good work for them. (M: words B)\n- No word or drawing of a new moment over words of the old one still fading: code makes that join a cut. (M: words B checks)\n- ONE owner for every word at every second: if an agent prints a word itself (a label on a block), its line says so and the type leaves it out. The owner saw \"thick\" twice on screen for several frames, and no reviewer caught it. (W; that the plan is where to stop it: G) Code checks this, not a reviewer.\n- No move that takes the key word off the screen (\"fall\", \"scatter\" did). (M: words B)\n- A reviewer reads only what code writes about ONE screen: give colours as words, and ask nothing about movement, pictures or what happens between start and end. It called \"cream\" wrong over 20 times, and missed a word drawn twice for 242 frames. Time faults are for code over every frame. (M: words A)\n- Every value you want shown (a number, a label) is written in the line, taken from the script. No invented fact. (M: role-workflow)\n- Name each state of a thing with a word and the script word it arrives on. A state never says the opposite of the voice (\"empty\" on \"fill\"); it stays at least 1 s, the next arrives no sooner than 1 s later. measured (the stage)\n- No sizes, places, pixels or seconds: code has them. Names and word numbers only. (M: role-workflow section 1)\n\n**A thing that must be newly drawn** (the drawer draws it, skill `drawer`, one call a video; you never do; look in the library first): write ONE name and one build of the thing; its states in order, each a line of what is SEEN; what moves between them; when it is on screen (word to word, more than once if it returns) and where (big, low, top); the word on which each state arrives. Never the last state on the last word; something changes at least every 3 s; colours by role (accent, second), not \"green\". Reuse an old drawing only when its states match, never \"similar\". (M: `the drawer/REPORT.md`, at the first try)\n\n## 5. One carried thing first; a handover only where nothing is carried\nBefore the moments, ask: is there ONE thing the whole story can live on? If yes, one function draws it over the whole video and code springs every number: place, size and speed cross every join by construction, nothing to hand over. measured (words D carried). He called this version \"the best version so far\". owner's judgement. About $0.09 a video minute plus $0.21 once for the drawing. (Believed before: \"yesterday's by hand still looked better\".)\nYour plan for it:\n- once: its name, every form it takes, its colour, the unit of size, the few real things that stand beside it with their TRUE sizes. No thing fits: say none.\n- per phrase: the key word; the ground; where the thing stands (low, high, left, right, small, full, off); what it IS, as a visible state, and on which word; what stands beside it; at most one act on it (press, spring, hit).\n- It changes form, never into an unrelated object; a return gives it an earlier form. The picture goes INTO the thing, the words beside it. A word that acts on it belongs to it alone.\nWhere there is no carried thing, or several agents hand over to each other, fix the join BEFORE anyone starts (owner's word):\n- What passes is data, not pictures: for everything on screen at the boundary, where, how big, what colour, and how fast and which way it moves, turns, grows or fades. (W)\n- You write WHAT is left and taken, from a closed list of state names, and the move (cut, clear, push up, flood from a word, dive into a word, carry a word); never the numbers. (M: words A, C)\n- Each catalogue line fixes what an agent takes and leaves; code checks the chain and, after drawing, place and speed. A broken chain comes back to you once. Without takes and leaves in the line a plan did not join and was thrown away. (M: words C)\n- Simplest join: still at the boundary. Carry movement across only where it is the point. (G)\n\n## 6. The one plan form\nThe same for every kind; code reads it with no model. measured (design to film: two designs had two forms, neither ran unchanged)\n```\nwhole: all coins                      head lines `key: value`, as the kind's sheet names them\ncarrier: bot\nfact: a | b | c                       only if you state a fact\nShare dealer 32 46 | i_top i_mid i_bot | last = remainder | eight coins left over\n+ Gap asker 63 66 | w_bot |  | question mark, all stands still\nmissing: no ending with a value past the old one; no believe set\n```\n- One line a call: `Name first last | target | settings | idea (at most 6 words)`, bars stay when a part is empty; `+ ` for a line laid on top; `missing:` last. Write `missing` for what the facts or the catalogue cannot feed.\n- `target` and every head name are ids of the fact table (or names a piece can look up), never a description.\n- More than one line in four that changes nothing is a slow video (7 of 24 on one). measured (design to film)\n- Write NOTHING code does not read: no sentences, no reasons, no grounds or handovers code can read off the catalogue. (M: words C, in the app)\n- Short lines lost little and cost a third: 147 and 142 of 189 worker decisions as yesterday against 154 with long MUST lines, $0.031 against $0.089. (M: words C) So the longer MUST lines of section 4 only for a moment that carries the point, or where the workers got that agent wrong before.\n- All names from closed lists. Code mends coverage, unknown names, unreadable colours, repeats: spend no words on them. (M: words A)\n(Believed before: `P <look>` then `agent first last`.)\n\n## 7. What you never do, and when you are called again\nNever: the workers' work; code; sizes or seconds; reading every result or every still; a second look at the same wish; a new drawing in passing. (M: workers by role/RESULTS; W: the manager checks the final only)\nCalled again only for:\n- a chain of handovers that code finds broken (M: words C);\n- a reviewer who says the ASSIGNMENT is wrong or cannot be met;\n- a fix that no single agent owns;\n- ONE last look at the result for sense and logic: is it true, does each picture mean what the words say. That found five breaks no check saw. (M: among us wave 2)\nWhen you are called again you get a SHORT order and that one moment, not this skill: a call that reads a long skill to answer a few lines pays about 85% for reading (84 credits with it, 15 without). measured (in the app)\nA fault one agent owns goes to that agent with the line it failed, not to you. A user's note goes to skill `fix-note`, not to a new plan.\n\n## 8. The sheet of the kind, and a cheaper leader\n`SHEET.txt`, 20 to 35 rules, never over 50, identical for every video. The designer writes it before the first video; for a kind with no designer you write it ONCE after the first. Ask for rules that carry to ANY subject, nothing about the first one's subject. (M: words C `second.py`)\nIt holds, in this order (the two sheets Opus wrote: `words B layers/RULES SHEET...`, `words A orchestrator/sheet of words on screen.txt`):\n1. cutting moments (how long, when a word gets its own);\n2. when a moment gets a picture and when none;\n3. a TABLE: sort of sentence -> which agent (\"a share: filling bar\"; \"a denial: struck through\"; \"a size: the known thing beside it\"). The most useful part; (G)\n4. the one object and how it returns; the looks and where they turn; ways in; two typical joins;\n5. the mistakes a weak planner makes, with the rule against each;\n6. what the sheet does NOT cover, written by the planner in `missing`.\nNo real value in the sheet's example row: a worker copied \"0.1 MM\" from one into a honey video. Code refuses a figure nobody said. (M: words A)\nThen a cheaper model leads: give it the sheet INSTEAD of this skill (on top of it cost more: 105 credits against 90). measured (in the app; the \"instead\" is guess, not run)\n\n## 9. Who leads: you, or a cheaper one\n**THE RULE, above all here: a cheaper model leads only a CONSISTENT workflow. A new or an inconsistent one is led by Opus, every time.** owner's word: \"this is something I want for consistent workflow only. With inconsistent or new one, go with opus 100% of the time.\"\nOn one script of a consistent kind he watched four videos led by Opus or Sonnet: \"all videos feel like the same to me. I think it is a good sign tho\". owner's judgement. So there the cheapest leader stands (Sonnet, 90 credits a video against 149). measured (in the app). One script, one kind: no proof for another.\nCONSISTENT (guess, not measured): a sheet of the kind exists; five videos of the kind were accepted by the user; in the last three an Opus check would have changed nothing he would notice; the same look and no `missing`. One fails: it is new again. Code decides.\nYou do not guess what Sonnet cannot do: you are GIVEN it, from tests, per kind. owner's word. Measured so far (measured: example kind, in the app; one judge, small counts):\n- worse: the word that carries or is slanted, above all with a number or \"not, never, nobody\" (13 to 5 in one kind); leaving a named thing on the speaker; a line that turns on one certain word (a strike, a return, the ending);\n- as good: which picture, the huge word, the way in, cuts, colour, movement.\nWrite the weak ones into the sheet as rules; code catches part of them free (a name or a \"no\" in a moment must be the carrying word; an ending strike falls on the word that denies). guess that rules catch enough.\nNo design with two models beat one Sonnet with the sheet; every \"pass some up to Opus\" design cost more in the app than Opus alone (214 to 224 against 149); an Opus check of a finished Sonnet plan gained 3 and undid 10. So: one leader, then\n1. CODE, every time, free: every word once, names on the lists, joins, a treatment twice running, the same word twice over every frame, a figure nobody said, the frame rules of section 2. A named fault goes back to the leader once.\n2. Opus only where code or the user says so: `missing`, a moment complained about, a video judged weak (then the whole plan is Opus's again). guess\nThe owner does not want a Sonnet leader with nothing checking it. owner's word\nThe tables and prices behind this: `NOTES.md`.\n\n## 10. How this skill grows\nAfter each video write into the sheet of the kind, never into this skill: the fault, the video, what the plan should have said. It becomes a RULE only when it came back twice; keep both videos beside it. (W: written over time) (G: twice)\nA rule of the owner's (he said it) is a rule at once, with its date. A rule that two later videos broke and he liked: take it out.\nInto THIS skill goes only what held in two kinds of video.\n\n## The owner's rule on price while a workflow is being built (his word, 24 December 2026)\n\"As they are building the consistent workflow, they have to accept the higher price as agents constantly tried and\nfailed, and have to do more thinking. Only when the final result is consistent, then it is a sign to make it cheaper.\"\nWhile a kind is new: the strong model, retries and repairs are the price of building; do not economise. Only after\nthe results are consistent: the cheaper leader, short orders, settings changed directly by a note.\n\n\nTHE JOB FOR THIS KIND: a \"words on screen\" short. Upright, one narrator; the narrator's words ARE the picture, with small drawings that act them. It is planned ONCE: small cheap workers carry out the lines, and code works out every size, place and second.\nThe script is given already cut into numbered units (the voice pauses after each). Join units in order into phrases (screens); every unit exactly once.\nANSWER with only this JSON:\n{\"hero\":\"word\",\"phrases\":[{\"units\":[1],\"call\":{\"reader\":[\"...\"],\"picture\":[\"...\"]},\"handover\":{\"ground\":\"same\",\"move\":\"calm\"}}]}\n\"call\" names agents of the catalogue only (reader, layout, colour, motion, shapes, picture); each value is a list of one or two short lines for that agent. A \"picture\" line names one drawing of the catalogue by its name.",
+   "x": 300,
+   "y": 200,
+   "breaks": "retry_once",
+   "fixed": [
+    {
+     "name": "The catalogue",
+     "text": "THE AGENTS YOU MAY CALL (one line each; an agent not called costs nothing and code does the plain thing there):\n- READER: picks the one word of a phrase that carries it (it becomes the giant coloured word) and says if a phrase is talk (quiet, smaller) or a moment (loud).\n- LAYOUT: groups the words of a phrase into lines (code works out every size and place). Call only where the grouping matters; otherwise code groups them.\n- COLOUR: chooses the ground colour set; call ONLY on the phrase where the look turns (and on phrase 1). The ground then stays until the next call.\n- MOTION: how the phrase arrives (cut, push, zoom into, flood, wipe), how its key word comes in, and one act that shows the meaning (split, shake, repeat, scatter, lean...). Call where movement says something.\n- SHAPES: one simple figure or mark tied to a word of the phrase: underline, box, strike, ring, a filling bar, a field of dots, a running number, a pile of pages. Call for at most a third of the phrases; only where a figure tells something the words do not.\n- PICTURE: a small DRAWN thing beside the words that ACTS what is said, with names written on it, and changes on the words you say. Only these exist: night_sky = a crescent moon among stars (night); on the 2nd word it is struck out; pages = a heap of pages growing up to a ceiling line; or (piles 2-3) the heap splits into smaller named heaps; book = an open book; its lines can blur; it can close, and open again; leak = a full jar that leaks, the level sinks (something lost, forgotten); cards = 2 or 3 cards with a short word on each (examples, items of a list); days = calendar squares ticked one by one, named (now, later, spread over days); blocks = named blocks at TRUE height side by side (compare amounts: 37 against 47); split_up = one big block breaks into small ones spread along a line (all at once against spread out); sunrise = a sun rises over the horizon (a new day, tomorrow, later); paper = one sheet (a list, an exam, a study) with a title and a big mark: ? , check, cross or a number; again = a ring arrow goes round (once more, come back, repeat); many = hundreds of small sheets fly together into a field (a great many studies, people, things). This is what the owner likes most: call it on MOST phrases (two of every three or more). Name the piece, its names/values, and on which spoken word it does what."
+    }
+   ]
+  },
+  {
+   "id": "sorter",
+   "name": "Sorts the orders",
+   "kind": "tool",
+   "tool": "n_orders",
+   "model": null,
+   "reads": [
+    "units",
+    "plan",
+    "times"
+   ],
+   "steps": [
+    {
+     "works": [
+      "one order a called agent; none for the others"
+     ],
+     "gives": [
+      "o_reader",
+      "o_layout",
+      "o_colour",
+      "o_motion",
+      "o_shapes",
+      "o_picture",
+      "calls"
+     ],
+     "after": null
+    }
+   ],
+   "x": 500,
+   "y": 200,
+   "breaks": "retry_once"
+  },
+  {
+   "id": "reader",
+   "name": "Reader",
+   "kind": "crew",
+   "model": "haiku",
+   "effort": "low",
+   "reads": [
+    "calls"
+   ],
+   "steps": [
+    {
+     "works": [
+      "key word and loudness of each phrase"
+     ],
+     "gives": [
+      "t_reader"
+     ],
+     "after": null
+    }
+   ],
+   "instructions": "You are one small worker of the READER agent of a words-on-screen video. Your job below says which table you make.",
+   "x": 600,
+   "y": 40,
+   "breaks": "retry_once",
+   "crew": {
+    "rule": "one subagent per part",
+    "size": "",
+    "jobs": [
+     {
+      "name": "key",
+      "text": "You are one small worker in the READER agent of a words-on-screen video.\nFor each phrase below give the ONE word that carries it (it will be drawn giant and coloured). Copy the word letter for letter from the phrase. Prefer: not, never, numbers, the surprising noun or verb. Never a little word like the, a, of, it.\n\nCheck every entry against the director's line and the rules before you answer. ANSWER with only one JSON object: keys are the phrase numbers as strings, one entry for EVERY phrase listed. The order you get holds the phrases."
+     },
+     {
+      "name": "volume",
+      "text": "You are one small worker in the READER agent of a words-on-screen video.\nFor each phrase below say \"quiet\" (talk, a tired or small moment: letters stay medium) or \"loud\" (a moment: letters fill the picture). Most phrases are loud; quiet at most 4 in the whole video.\n\nCheck every entry against the director's line and the rules before you answer. ANSWER with only one JSON object: keys are the phrase numbers as strings, one entry for EVERY phrase listed. The order you get holds the phrases."
+     }
+    ]
+   },
+   "named_in": "calls",
+   "answers_once": true
+  },
+  {
+   "id": "motion",
+   "name": "Motion",
+   "kind": "crew",
+   "model": "haiku",
+   "effort": "low",
+   "reads": [
+    "calls"
+   ],
+   "steps": [
+    {
+     "works": [
+      "how phrases arrive and words act"
+     ],
+     "gives": [
+      "t_motion"
+     ],
+     "after": null
+    }
+   ],
+   "instructions": "You are one small worker of the MOTION agent of a words-on-screen video. Your job below says which table you make.",
+   "x": 600,
+   "y": 250,
+   "breaks": "retry_once",
+   "crew": {
+    "rule": "one subagent per part",
+    "size": "",
+    "jobs": [
+     {
+      "name": "enter",
+      "text": "You are one small worker in the MOTION agent of a words-on-screen video.\nFor each phrase below choose how it ARRIVES: clear, cut, push, zoom, flood, wipe. clear = calm (old words fade); cut = a hit or a contradiction; push = the next step (add \"up\", \"left\" or \"right\": \"push left\"); zoom = dive into the story; flood = a new colour takes everything; wipe = a sweep. Do not use the same one (other than cut or clear) twice in the list.\n\nCheck every entry against the director's line and the rules before you answer. ANSWER with only one JSON object: keys are the phrase numbers as strings, one entry for EVERY phrase listed. The order you get holds the phrases."
+     },
+     {
+      "name": "act",
+      "text": "You are one small worker in the MOTION agent of a words-on-screen video.\nFor each phrase below give how its key word comes in and at most one act. \"in\": one of pop, rise, drop, slam, left, right, stretch, letters - never the same \"in\" as the entry before. \"do\": \"\" or one of punch (a beat), shake (trouble), split (cut apart), repeat (copies, blur, many), lean (gives way), lift (rises), strike (denied), letters (spelled out), scatter (flies apart, forgotten), fall (drops). \"of\": the word of the phrase it acts on, copied letter for letter. Value: {\"in\":\"slam\",\"do\":\"split\",\"of\":\"stack.\"}\n\nCheck every entry against the director's line and the rules before you answer. ANSWER with only one JSON object: keys are the phrase numbers as strings, one entry for EVERY phrase listed. The order you get holds the phrases."
+     }
+    ]
+   },
+   "named_in": "calls",
+   "answers_once": true
+  },
+  {
+   "id": "layout",
+   "name": "Layout",
+   "kind": "one",
+   "model": "haiku",
+   "effort": "low",
+   "reads": [
+    "calls"
+   ],
+   "steps": [
+    {
+     "works": [
+      "fill your table"
+     ],
+     "gives": [
+      "t_layout"
+     ],
+     "after": null
+    }
+   ],
+   "instructions": "You are one small worker in the LAYOUT agent of a words-on-screen video.\nFor each phrase below group its words into lines, top to bottom. Every word once, in order, letter for letter. 1 or 2 words a line (3 only if they are tiny words). 2 to 4 lines best. A little word (a, the, of, to, it, he, is) never stands alone: it goes on the line of the next word. Never part a number from its noun. Value: a list of lines, each a string.\n\nCheck every entry against the director's line and the rules before you answer. ANSWER with only one JSON object: keys are the phrase numbers as strings, one entry for EVERY phrase listed. The order you get holds the phrases.",
+   "x": 600,
+   "y": 110,
+   "breaks": "retry_once",
+   "named_in": "calls",
+   "answers_once": true
+  },
+  {
+   "id": "colour",
+   "name": "Colour",
+   "kind": "one",
+   "model": "haiku",
+   "effort": "low",
+   "reads": [
+    "calls"
+   ],
+   "steps": [
+    {
+     "works": [
+      "fill your table"
+     ],
+     "gives": [
+      "t_colour"
+     ],
+     "after": null
+    }
+   ],
+   "instructions": "You are one small worker in the COLOUR agent of a words-on-screen video.\nChoose the ground colour set for each phrase below; the ground then stays until the next phrase listed. Sets (name: what it feels like): paper: calm printed page, cool cream, red pen; night: dark, late, the cost, the past; blue: cool, bright, the plan, the method; green: deep, steady, growth; black: hard, a warning; cream: WARM light, soft paper in evening sun; brown: WARM dark, lamp light; orange: WARM loud, energy; wine: WARM deep, serious. Neighbouring entries must differ. When the script comes home at the end, take the same set as the first phrase.\n\nCheck every entry against the director's line and the rules before you answer. ANSWER with only one JSON object: keys are the phrase numbers as strings, one entry for EVERY phrase listed. The order you get holds the phrases.",
+   "x": 600,
+   "y": 250,
+   "breaks": "retry_once",
+   "named_in": "calls",
+   "answers_once": true
+  },
+  {
+   "id": "shapes",
+   "name": "Shapes",
+   "kind": "one",
+   "model": "haiku",
+   "effort": "low",
+   "reads": [
+    "calls"
+   ],
+   "steps": [
+    {
+     "works": [
+      "fill your table"
+     ],
+     "gives": [
+      "t_shapes"
+     ],
+     "after": null
+    }
+   ],
+   "instructions": "You are one small worker in the SHAPES agent of a words-on-screen video.\nFor each phrase below give ONE figure or mark; only these exist. {\"kind\":\"underline\"|\"box\"|\"strike\"|\"ring\",\"of\":WORD}  {\"kind\":\"bar\",\"from\":0-1,\"to\":0-1,\"at\":WORD}  {\"kind\":\"dots\",\"n\":24,\"lit\":8,\"at\":WORD,\"until\":WORD}  {\"kind\":\"count\",\"from\":0,\"to\":NUMBER,\"at\":WORD,\"until\":WORD}  {\"kind\":\"pile\",\"n\":3-7,\"at\":WORD} (a heap of pages growing). WORD is copied letter for letter from that phrase. A number said in the script is the only number you may show. Do what the director line asks. If the line asks for nothing these can do: {\"kind\":\"none\"}.\n\nCheck every entry against the director's line and the rules before you answer. ANSWER with only one JSON object: keys are the phrase numbers as strings, one entry for EVERY phrase listed. The order you get holds the phrases.",
+   "x": 600,
+   "y": 390,
+   "breaks": "retry_once",
+   "named_in": "calls",
+   "answers_once": true
+  },
+  {
+   "id": "timer",
+   "name": "Picture timer",
+   "kind": "one",
+   "model": "haiku",
+   "effort": "low",
+   "reads": [
+    "calls"
+   ],
+   "steps": [
+    {
+     "works": [
+      "fill your table"
+     ],
+     "gives": [
+      "t_timer"
+     ],
+     "after": null
+    }
+   ],
+   "instructions": "You are one small worker in the PICTURE agent of a words-on-screen video.\nFor each phrase say which drawing the director asks for and on which spoken words it changes, in the order it changes. Drawings: night_sky = a crescent moon among stars (night); on the 2nd word it is struck out; pages = a heap of pages growing up to a ceiling line; or (piles 2-3) the heap splits into smaller named heaps; book = an open book; its lines can blur; it can close, and open again; leak = a full jar that leaks, the level sinks (something lost, forgotten); cards = 2 or 3 cards with a short word on each (examples, items of a list); days = calendar squares ticked one by one, named (now, later, spread over days); blocks = named blocks at TRUE height side by side (compare amounts: 37 against 47); split_up = one big block breaks into small ones spread along a line (all at once against spread out); sunrise = a sun rises over the horizon (a new day, tomorrow, later); paper = one sheet (a list, an exam, a study) with a title and a big mark: ? , check, cross or a number; again = a ring arrow goes round (once more, come back, repeat); many = hundreds of small sheets fly together into a field (a great many studies, people, things). Value: {\"piece\":NAME,\"on\":[words copied letter for letter from the phrase]}. The first word in \"on\" is the one on which the drawing should be SEEN to do its thing.\n\nCheck every entry against the director's line and the rules before you answer. ANSWER with only one JSON object: keys are the phrase numbers as strings, one entry for EVERY phrase listed. The order you get holds the phrases.",
+   "x": 600,
+   "y": 530,
+   "breaks": "retry_once",
+   "named_in": "calls",
+   "answers_once": true
+  },
+  {
+   "id": "dresser",
+   "name": "Picture dresser",
+   "kind": "one",
+   "model": "haiku",
+   "effort": "low",
+   "reads": [
+    "calls"
+   ],
+   "steps": [
+    {
+     "works": [
+      "fill your table"
+     ],
+     "gives": [
+      "t_dresser"
+     ],
+     "after": null
+    }
+   ],
+   "instructions": "You are one small worker in the PICTURE agent of a words-on-screen video.\nFor each phrase say what is written on the drawing the director asks for, and its settings. Drawings: night_sky = a crescent moon among stars (night); on the 2nd word it is struck out; pages = a heap of pages growing up to a ceiling line; or (piles 2-3) the heap splits into smaller named heaps; book = an open book; its lines can blur; it can close, and open again; leak = a full jar that leaks, the level sinks (something lost, forgotten); cards = 2 or 3 cards with a short word on each (examples, items of a list); days = calendar squares ticked one by one, named (now, later, spread over days); blocks = named blocks at TRUE height side by side (compare amounts: 37 against 47); split_up = one big block breaks into small ones spread along a line (all at once against spread out); sunrise = a sun rises over the horizon (a new day, tomorrow, later); paper = one sheet (a list, an exam, a study) with a title and a big mark: ? , check, cross or a number; again = a ring arrow goes round (once more, come back, repeat); many = hundreds of small sheets fly together into a field (a great many studies, people, things). Value: {\"piece\":NAME,\"labels\":[short names, 1 or 2 words each, from the director line or the script],\"where\":\"top\" or \"bottom\"}. Settings only where the drawing needs them: pages \"piles\":2; book \"blur\":true / \"close\":true / \"reopen\":true; days \"n\":3,\"fill\":2; blocks \"values\":[37,47],\"percent\":true; paper \"mark\":\"?\"|\"check\"|\"cross\"|\"1885\". No invented fact; a label never repeats a whole sentence. Do not use the same \"where\" three times running.\n\nCheck every entry against the director's line and the rules before you answer. ANSWER with only one JSON object: keys are the phrase numbers as strings, one entry for EVERY phrase listed. The order you get holds the phrases.",
+   "x": 600,
+   "y": 670,
+   "breaks": "retry_once",
+   "named_in": "calls",
+   "answers_once": true
+  },
+  {
+   "id": "placer",
+   "name": "Picture placer",
+   "kind": "one",
+   "model": "haiku",
+   "effort": "low",
+   "reads": [
+    "calls"
+   ],
+   "steps": [
+    {
+     "works": [
+      "fill your table"
+     ],
+     "gives": [
+      "t_placer"
+     ],
+     "after": null
+    }
+   ],
+   "instructions": "You are one small worker in the PICTURE agent of a words-on-screen video.\nA drawing has places where words stand (a name on a jar, the words on cards, a title on a sheet). For each phrase name the ONE spoken word that should stand INSIDE the drawing instead of in the text (the word that names the drawn thing), or \"\" when none should. Never the word that carries the phrase. Value: a string.\n\nCheck every entry against the director's line and the rules before you answer. ANSWER with only one JSON object: keys are the phrase numbers as strings, one entry for EVERY phrase listed. The order you get holds the phrases.",
+   "x": 600,
+   "y": 810,
+   "breaks": "retry_once",
+   "named_in": "calls",
+   "answers_once": true
+  },
+  {
+   "id": "check_reader",
+   "name": "Reviewer of reader",
+   "kind": "one",
+   "model": "haiku",
+   "effort": "low",
+   "reads": [
+    "o_reader",
+    "t_reader"
+   ],
+   "steps": [
+    {
+     "works": [
+      "hold the tables against the director's lines"
+     ],
+     "gives": [
+      "r_reader"
+     ],
+     "after": null
+    }
+   ],
+   "instructions": "You review the READER agent of a words-on-screen video. READER: picks the one word of a phrase that carries it (it becomes the giant coloured word) and says if a phrase is talk (quiet, smaller) or a moment (loud).\nYou read the order (the phrases with the director's lines) and the worker's tables. For each phrase say whether the entries meet the director's lines. Report only a CLEAR failure of a line that this agent can carry out: colours, sizes, places and timing are done by code, and what another agent does is not your concern. A word one or two places off is fine. In \"problem\" name the phrase number and what is wrong; in \"fix\" what the entry should be. When the tables hold, an empty list.",
+   "x": 700,
+   "y": 40,
+   "breaks": "retry_once",
+   "finds": "send_back",
+   "back": [
+    "reader"
+   ],
+   "answers_once": true
+  },
+  {
+   "id": "check_layout",
+   "name": "Reviewer of layout",
+   "kind": "one",
+   "model": "haiku",
+   "effort": "low",
+   "reads": [
+    "o_layout",
+    "t_layout"
+   ],
+   "steps": [
+    {
+     "works": [
+      "hold the tables against the director's lines"
+     ],
+     "gives": [
+      "r_layout"
+     ],
+     "after": null
+    }
+   ],
+   "instructions": "You review the LAYOUT agent of a words-on-screen video. LAYOUT: groups the words of a phrase into lines (code works out every size and place). Call only where the grouping matters; otherwise code groups them.\nYou read the order (the phrases with the director's lines) and the worker's tables. For each phrase say whether the entries meet the director's lines. Report only a CLEAR failure of a line that this agent can carry out: colours, sizes, places and timing are done by code, and what another agent does is not your concern. A word one or two places off is fine. In \"problem\" name the phrase number and what is wrong; in \"fix\" what the entry should be. When the tables hold, an empty list.",
+   "x": 700,
+   "y": 160,
+   "breaks": "retry_once",
+   "finds": "send_back",
+   "back": [
+    "layout"
+   ],
+   "answers_once": true
+  },
+  {
+   "id": "check_colour",
+   "name": "Reviewer of colour",
+   "kind": "one",
+   "model": "haiku",
+   "effort": "low",
+   "reads": [
+    "o_colour",
+    "t_colour"
+   ],
+   "steps": [
+    {
+     "works": [
+      "hold the tables against the director's lines"
+     ],
+     "gives": [
+      "r_colour"
+     ],
+     "after": null
+    }
+   ],
+   "instructions": "You review the COLOUR agent of a words-on-screen video. COLOUR: chooses the ground colour set; call ONLY on the phrase where the look turns (and on phrase 1). The ground then stays until the next call.\nYou read the order (the phrases with the director's lines) and the worker's tables. For each phrase say whether the entries meet the director's lines. Report only a CLEAR failure of a line that this agent can carry out: colours, sizes, places and timing are done by code, and what another agent does is not your concern. A word one or two places off is fine. Sets of colour: paper, night, blue, green, black, cream, brown, orange, wine. In \"problem\" name the phrase number and what is wrong; in \"fix\" what the entry should be. When the tables hold, an empty list.",
+   "x": 700,
+   "y": 280,
+   "breaks": "retry_once",
+   "finds": "send_back",
+   "back": [
+    "colour"
+   ],
+   "answers_once": true
+  },
+  {
+   "id": "check_motion",
+   "name": "Reviewer of motion",
+   "kind": "one",
+   "model": "haiku",
+   "effort": "low",
+   "reads": [
+    "o_motion",
+    "t_motion"
+   ],
+   "steps": [
+    {
+     "works": [
+      "hold the tables against the director's lines"
+     ],
+     "gives": [
+      "r_motion"
+     ],
+     "after": null
+    }
+   ],
+   "instructions": "You review the MOTION agent of a words-on-screen video. MOTION: how the phrase arrives (cut, push, zoom into, flood, wipe), how its key word comes in, and one act that shows the meaning (split, shake, repeat, scatter, lean...). Call where movement says something.\nYou read the order (the phrases with the director's lines) and the worker's tables. For each phrase say whether the entries meet the director's lines. Report only a CLEAR failure of a line that this agent can carry out: colours, sizes, places and timing are done by code, and what another agent does is not your concern. A word one or two places off is fine. In \"problem\" name the phrase number and what is wrong; in \"fix\" what the entry should be. When the tables hold, an empty list.",
+   "x": 700,
+   "y": 400,
+   "breaks": "retry_once",
+   "finds": "send_back",
+   "back": [
+    "motion"
+   ],
+   "answers_once": true
+  },
+  {
+   "id": "check_shapes",
+   "name": "Reviewer of shapes",
+   "kind": "one",
+   "model": "haiku",
+   "effort": "low",
+   "reads": [
+    "o_shapes",
+    "t_shapes"
+   ],
+   "steps": [
+    {
+     "works": [
+      "hold the tables against the director's lines"
+     ],
+     "gives": [
+      "r_shapes"
+     ],
+     "after": null
+    }
+   ],
+   "instructions": "You review the SHAPES agent of a words-on-screen video. SHAPES: one simple figure or mark tied to a word of the phrase: underline, box, strike, ring, a filling bar, a field of dots, a running number, a pile of pages. Call for at most a third of the phrases; only where a figure tells something the words do not.\nYou read the order (the phrases with the director's lines) and the worker's tables. For each phrase say whether the entries meet the director's lines. Report only a CLEAR failure of a line that this agent can carry out: colours, sizes, places and timing are done by code, and what another agent does is not your concern. A word one or two places off is fine. In \"problem\" name the phrase number and what is wrong; in \"fix\" what the entry should be. When the tables hold, an empty list.",
+   "x": 700,
+   "y": 520,
+   "breaks": "retry_once",
+   "finds": "send_back",
+   "back": [
+    "shapes"
+   ],
+   "answers_once": true
+  },
+  {
+   "id": "check_picture",
+   "name": "Reviewer of picture",
+   "kind": "one",
+   "model": "haiku",
+   "effort": "low",
+   "reads": [
+    "o_picture",
+    "t_timer",
+    "t_dresser",
+    "t_placer"
+   ],
+   "steps": [
+    {
+     "works": [
+      "hold the tables against the director's lines"
+     ],
+     "gives": [
+      "r_picture"
+     ],
+     "after": null
+    }
+   ],
+   "instructions": "You review the PICTURE agent of a words-on-screen video. PICTURE: a small DRAWN thing beside the words that ACTS what is said, with names written on it, and changes on the words you say. Only these exist: night_sky = a crescent moon among stars (night); on the 2nd word it is struck out; pages = a heap of pages growing up to a ceiling line; or (piles 2-3) the heap splits into smaller named heaps; book = an open book; its lines can blur; it can close, and open again; leak = a full jar that leaks, the level sinks (something lost, forgotten); cards = 2 or 3 cards with a short word on each (examples, items of a list); days = calendar squares ticked one by one, named (now, later, spread over days); blocks = named blocks at TRUE height side by side (compare amounts: 37 against 47); split_up = one big block breaks into small ones spread along a line (all at once against spread out); sunrise = a sun rises over the horizon (a new day, tomorrow, later); paper = one sheet (a list, an exam, a study) with a title and a big mark: ? , check, cross or a number; again = a ring arrow goes round (once more, come back, repeat); many = hundreds of small sheets fly together into a field (a great many studies, people, things). This is what the owner likes most: call it on MOST phrases (two of every three or more). Name the piece, its names/values, and on which spoken word it does what.\nYou read the order (the phrases with the director's lines) and the worker's tables. For each phrase say whether the entries meet the director's lines. Report only a CLEAR failure of a line that this agent can carry out: colours, sizes, places and timing are done by code, and what another agent does is not your concern. A word one or two places off is fine. In \"problem\" name the phrase number and what is wrong; in \"fix\" what the entry should be. When the tables hold, an empty list.",
+   "x": 700,
+   "y": 640,
+   "breaks": "retry_once",
+   "finds": "send_back",
+   "back": [
+    "timer",
+    "dresser",
+    "placer"
+   ],
+   "answers_once": true
+  },
+  {
+   "id": "code_check",
+   "name": "Code checks the tables",
+   "kind": "tool",
+   "tool": "n_check",
+   "model": null,
+   "reads": [
+    "units",
+    "plan",
+    "times",
+    "t_reader",
+    "t_layout",
+    "t_colour",
+    "t_motion",
+    "t_shapes",
+    "t_timer",
+    "t_dresser",
+    "t_placer"
+   ],
+   "steps": [
+    {
+     "works": [
+      "name each fault and send it back"
+     ],
+     "gives": [
+      "code_remarks"
+     ],
+     "after": null
+    }
+   ],
+   "x": 750,
+   "y": 800,
+   "breaks": "retry_once",
+   "finds": "send_back",
+   "back": [
+    "reader",
+    "layout",
+    "colour",
+    "motion",
+    "shapes",
+    "timer",
+    "dresser",
+    "placer"
+   ]
+  },
+  {
+   "id": "builder",
+   "name": "Builds the screens",
+   "kind": "tool",
+   "tool": "n_build",
+   "model": null,
+   "reads": [
+    "units",
+    "plan",
+    "times",
+    "t_reader",
+    "t_layout",
+    "t_colour",
+    "t_motion",
+    "t_shapes",
+    "t_timer",
+    "t_dresser",
+    "t_placer",
+    "r_reader",
+    "r_layout",
+    "r_colour",
+    "r_motion",
+    "r_shapes",
+    "r_picture",
+    "code_remarks"
+   ],
+   "steps": [
+    {
+     "works": [
+      "tables to score; words twice and leftovers repaired"
+     ],
+     "gives": [
+      "score",
+      "build_notes"
+     ],
+     "after": null
+    }
+   ],
+   "x": 900,
+   "y": 200,
+   "breaks": "retry_once"
+  }
+ ]
+}

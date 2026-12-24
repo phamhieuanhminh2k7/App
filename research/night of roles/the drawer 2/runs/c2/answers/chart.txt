@@ -1,0 +1,360 @@
+=== bars
+// 1 STATES: s0 floor and names; s1 bars with values; s2 biggest turns accent; s3 others dim and biggest value is large on top.
+// 2 MOVES: bar height and counted value glide 0-1; colour blends 1-2; other bars and values fade, then the big value rises and grows 2-3.
+// 3 BOX: width 100% always; height runs from the highest painted thing (floor, value or big value) down to the last name line.
+// 4 ANCHORS: floor middle and the top of the biggest bar, from the same layout as draw.
+// 5 INPUTS: columns are w/n; names wrap to 3 lines with an ellipsis; wide values turn compact (K, M, B), then squeeze.
+// 6 LEAST SIZES: text 40 px; floor 24 px; bar width at least 70 px (a tiny value keeps its true height, with a 6 px nub).
+// 7 DEPTH: bar face and darker side, shadow on the floor, light top edge; floor has a top and a darker front.
+// 8 EDGES: the big value is fitted to w-40; header space is reserved above the bars; names stay inside their columns.
+KINDS["bars"] = (function(){
+  function cl(v){ return Math.max(0, Math.min(1, v)); }
+  function sm(v){ v = cl(v); return v*v*(3-2*v); }
+  function lp(a,b,t){ return a+(b-a)*t; }
+  function mix(a,b,t){
+    var x = parseInt(a.slice(1),16), y = parseInt(b.slice(1),16);
+    return "rgb(" + [16,8,0].map(function(k){ return Math.round(lp((x>>k)&255, (y>>k)&255, t)); }).join(",") + ")";
+  }
+  function font(px){ return "bold " + px + "px sans-serif"; }
+  function est(t,px){ return String(t).length*px*0.6; }
+  function wid(c,t,px){ if(!c) return est(t,px); c.font = font(px); return c.measureText(t).width; }
+  function short(v){
+    var a = Math.abs(v), u = ["","K","M","B","T"], i = 0;
+    while(a >= 999.5 && i < 4){ a /= 1000; i++; }
+    return (v<0?"-":"") + (a >= 100 ? Math.round(a) : Math.round(a*10)/10) + u[i];
+  }
+  function fmt(v,final,unit,comp){
+    var t;
+    if(comp) t = short(Math.abs(v));
+    else {
+      var d = Number.isInteger(final) ? 0 : 2, q = Math.abs(v).toFixed(d).split(".");
+      t = q[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",") + (q[1] ? "." + q[1] : "");
+    }
+    return (v<0 && Number(Math.abs(v).toFixed(2))>0 ? "-" : "") + (unit||"") + t;
+  }
+  function wrap(c,text,max,n){
+    var words = String(text).split(/\s+/), lines = [], cur = "";
+    words.forEach(function(word){
+      var t = cur ? cur + " " + word : word;
+      if(wid(c,t,40) <= max){ cur = t; return; }
+      if(cur) lines.push(cur);
+      cur = "";
+      Array.from(word).forEach(function(ch){
+        if(cur && wid(c,cur+ch,40) > max){ lines.push(cur); cur = ch; } else cur += ch;
+      });
+    });
+    if(cur) lines.push(cur);
+    if(lines.length > n){
+      lines.length = n;
+      var last = lines[n-1];
+      while(last.length > 1 && wid(c,last+"…",40) > max) last = last.slice(0,-1);
+      lines[n-1] = last + "…";
+    }
+    return lines;
+  }
+  function layout(c,p){
+    var items = p.items || [], n = Math.max(1, items.length);
+    var L = p.x - p.w/2, T = p.y - p.h/2, col = p.w/n;
+    var names = items.map(function(it){ return wrap(c, it[0], col-14, 3); });
+    var rows = Math.max.apply(null, [1].concat(names.map(function(a){ return a.length; })));
+    var base = T + p.h - (rows*46 + 48);
+    var big = 0;
+    items.forEach(function(it,i){ if(it[1] > items[big][1]) big = i; });
+    var max = Math.max.apply(null, [0].concat(items.map(function(it){ return it[1]; }))) || 1;
+    var full = base - (T + 270);
+    var comp = items.some(function(it){ return wid(c, fmt(it[1],it[1],p.unit,false), 40) > col-10; });
+    var g = sm(p.s), a = sm(p.s-1), d = cl(p.s-2), e = sm((d-0.4)/0.6);
+    var bw = Math.min(190, Math.max(70, col*0.66));
+    var bars = items.map(function(it,i){
+      var h = Math.max(0, it[1])/max*full*g;
+      if(g > 0) h = Math.max(h, 6*g);
+      return { x: L + col*(i+0.5), h: h, text: fmt(it[1]*g, it[1], p.unit, comp) };
+    });
+    var hero = null;
+    if(items.length){
+      var it = items[big], end = fmt(it[1],it[1],p.unit,false);
+      var px = Math.min(170, Math.floor(170*(p.w-60)/Math.max(1, wid(c,end,170))));
+      px = Math.max(64, px);
+      var text = e > 0.5 ? end : bars[big].text;
+      hero = { x: lp(bars[big].x, p.x, e), y: lp(base - bars[big].h - 36, T + 110, e), px: lp(40, px, e), max: lp(col-8, p.w-40, e), text: text };
+    }
+    return { L:L, T:T, col:col, base:base, names:names, rows:rows, big:big, bars:bars, hero:hero, bw:bw, g:g, a:a, d:d };
+  }
+  return {
+    draw: function(c,p){
+      var q = layout(c,p), k = p.col, dim = sm(q.d/0.6), gone = 1 - cl(q.d/0.4), show = cl(q.g*3);
+      c.save();
+      c.textAlign = "center"; c.textBaseline = "middle";
+      c.fillStyle = k.paper; c.fillRect(q.L, q.base, p.w, 14);
+      c.fillStyle = mix(k.paper, k.ink, 0.3); c.fillRect(q.L, q.base+14, p.w, 10);
+      q.bars.forEach(function(b,i){
+        var hero = i === q.big, al = hero ? 1 : lp(1, 0.25, dim), x = b.x - q.bw/2;
+        if(b.h > 0){
+          c.globalAlpha = al*0.22*show; c.fillStyle = "#000000";
+          c.beginPath(); c.ellipse(b.x+6, q.base+5, q.bw*0.55, 8, 0, 0, Math.PI*2); c.fill();
+          var face = hero ? mix(k.second, k.accent, q.a) : k.second;
+          c.globalAlpha = al; c.fillStyle = face; c.fillRect(x, q.base-b.h, q.bw, b.h);
+          c.fillStyle = "rgba(0,0,0,0.22)"; c.fillRect(x+q.bw*0.76, q.base-b.h, q.bw*0.24, b.h);
+          c.fillStyle = "rgba(255,255,255,0.35)"; c.fillRect(x, q.base-b.h, q.bw, Math.min(8, b.h));
+        }
+        var va = show*(hero ? 0 : gone);
+        if(va > 0){
+          c.globalAlpha = va; c.fillStyle = k.ink; c.font = font(40);
+          c.fillText(b.text, b.x, q.base-b.h-36, q.col-8);
+        }
+        c.globalAlpha = al; c.fillStyle = k.ink; c.font = font(40);
+        q.names[i].forEach(function(line,j){ c.fillText(line, b.x, q.base+54+j*46, q.col-8); });
+      });
+      if(q.hero && show > 0){
+        c.globalAlpha = show; c.fillStyle = k.ink; c.font = font(q.hero.px);
+        c.fillText(q.hero.text, q.hero.x, q.hero.y, q.hero.max);
+      }
+      c.restore();
+    },
+    box: function(p){
+      var q = layout(null,p), y0 = q.base;
+      if(q.g > 0){
+        q.bars.forEach(function(b,i){
+          y0 = Math.min(y0, q.base-b.h);
+          if(i !== q.big && q.d < 0.4) y0 = Math.min(y0, q.base-b.h-60);
+        });
+        if(q.hero) y0 = Math.min(y0, q.hero.y - q.hero.px*0.55);
+      }
+      return [q.L, y0, q.L+p.w, q.base+54+(q.rows-1)*46+24];
+    },
+    report: function(p){
+      var q = layout(null,p), b = q.bars[q.big];
+      return { state: ["axis","grown","biggest","alone"][Math.round(Math.max(0,Math.min(3,p.s)))],
+        anchors: { floor: [p.x, q.base], biggest: b ? [b.x, q.base-b.h] : [p.x, q.base] } };
+    }
+  };
+})();
+=== ring
+// 1 STATES: s0 pale ring and label; s1 filled arc and percent; s2 slice pulled out; s3 ring small at left, huge percent at right.
+// 2 MOVES: sweep and count glide 0-1; slice offset glides 1-2; ring size and place, text size and place glide 2-3.
+// 3 BOX: union of ring, slice, shadow and text; about 80% of the width in s0-s2 and over 90% in s3.
+// 4 ANCHORS: ring centre, middle of the slice and percent centre, from the layout.
+// 5 INPUTS: the label wraps (up to 4 lines, font 60 down to 40); percent is 0-100, a tiny one keeps one decimal.
+// 6 LEAST SIZES: text 40 px or more; ring thickness over 50 px.
+// 7 DEPTH: top face and darker side under it, soft contact shadow, light rim line.
+// 8 EDGES: radius leaves room for the pull and the label; text is fitted to its column.
+KINDS["ring"] = (function(){
+  var TAU = Math.PI*2;
+  function cl(v){ return Math.max(0, Math.min(1, v)); }
+  function sm(v){ v = cl(v); return v*v*(3-2*v); }
+  function lp(a,b,t){ return a+(b-a)*t; }
+  function mix(a,b,t){
+    var x = parseInt(a.slice(1),16), y = parseInt(b.slice(1),16);
+    return "rgb(" + [16,8,0].map(function(k){ return Math.round(lp((x>>k)&255, (y>>k)&255, t)); }).join(",") + ")";
+  }
+  function font(px){ return "bold " + px + "px sans-serif"; }
+  function wid(c,t,px){ if(!c) return String(t).length*px*0.58; c.font = font(px); return c.measureText(t).width; }
+  function wrap(c,text,px,max){
+    var lines = [], cur = "";
+    String(text).split(/\s+/).forEach(function(word){
+      var t = cur ? cur + " " + word : word;
+      if(wid(c,t,px) <= max){ cur = t; return; }
+      if(cur) lines.push(cur);
+      cur = "";
+      Array.from(word).forEach(function(ch){
+        if(cur && wid(c,cur+ch,px) > max){ lines.push(cur); cur = ch; } else cur += ch;
+      });
+    });
+    if(cur) lines.push(cur);
+    return lines;
+  }
+  function layout(c,p){
+    var L = p.x-p.w/2, T = p.y-p.h/2, colW = p.w*0.52;
+    var px = 60, lines = wrap(c,p.label,px,colW);
+    while(px > 40 && lines.length > 3){ px -= 4; lines = wrap(c,p.label,px,colW); }
+    if(lines.length > 4){ lines.length = 4; lines[3] = lines[3].slice(0,-1) + "…"; }
+    var lh = px*1.2, labH = lines.length*lh;
+    var pc = Math.max(0, Math.min(100, Number(p.percent)||0));
+    var f = sm(p.s), a = sm(p.s-1), e = sm(p.s-2);
+    var R = Math.min(p.w*0.38, (p.h-labH-90)/2.3);
+    var cy0 = p.y - (labH+50)/2;
+    var r1 = Math.min(p.w*0.175, p.h*0.3);
+    var r = lp(R,r1,e), cx = lp(p.x, L+r1*1.13+10, e), cy = lp(cy0, p.y, e);
+    var dec = Number.isInteger(pc) ? 0 : 1;
+    var endText = pc.toFixed(dec) + "%", text = (pc*f).toFixed(dec) + "%";
+    var colX = L + p.w - colW/2 - 10;
+    var small = Math.min(150, R*0.4);
+    var huge = Math.min(260, Math.floor(200*colW/Math.max(1, wid(c,endText,200))));
+    var numPx = lp(small, huge, e);
+    var numX = lp(p.x, colX, e), numY = lp(cy0, p.y - (labH+20)/2, e);
+    var labX = lp(p.x, colX, e);
+    var labY = lp(cy0 + R*1.14 + 40, p.y - (labH+20)/2 + huge*0.55 + 24, e);
+    var sweep = TAU*pc*f/100, mid = -Math.PI/2 + sweep/2, pull = r*0.12*a;
+    return { L:L, r:r, ri:r*0.66, cx:cx, cy:cy, sx:cx+Math.cos(mid)*pull, sy:cy+Math.sin(mid)*pull, sweep:sweep, mid:mid, f:f, text:text, numPx:numPx, numX:numX, numY:numY, lines:lines, px:px, lh:lh, labX:labX, labY:labY, colW:colW };
+  }
+  function arc(c,x,y,r,ri,sw){
+    var a0 = -Math.PI/2;
+    c.beginPath();
+    if(sw >= TAU-0.001){
+      c.arc(x,y,r,0,TAU); c.moveTo(x+ri,y); c.arc(x,y,ri,0,TAU,true);
+    } else {
+      c.arc(x,y,r,a0,a0+sw); c.arc(x,y,ri,a0+sw,a0,true); c.closePath();
+    }
+    c.fill();
+  }
+  return {
+    draw: function(c,p){
+      var q = layout(c,p), k = p.col, depth = q.r*0.05;
+      c.save();
+      c.fillStyle = "rgba(0,0,0,0.16)";
+      c.beginPath(); c.ellipse(q.cx, q.cy+q.r+depth, q.r*0.7, depth*0.8, 0, 0, TAU); c.fill();
+      c.fillStyle = mix(k.paper,k.ink,0.25); arc(c,q.cx,q.cy+depth,q.r,q.ri,TAU);
+      c.fillStyle = k.paper; arc(c,q.cx,q.cy,q.r,q.ri,TAU);
+      if(q.sweep > 0){
+        c.fillStyle = mix(k.accent,"#000000",0.3); arc(c,q.sx,q.sy+depth,q.r,q.ri,q.sweep);
+        c.fillStyle = k.accent; arc(c,q.sx,q.sy,q.r,q.ri,q.sweep);
+        c.strokeStyle = "rgba(255,255,255,0.4)"; c.lineWidth = 6;
+        c.beginPath(); c.arc(q.sx,q.sy,q.r-8,-Math.PI/2,-Math.PI/2+q.sweep); c.stroke();
+      }
+      c.textAlign = "center"; c.textBaseline = "middle"; c.lineJoin = "round";
+      var al = cl(q.f*4);
+      if(al > 0){
+        c.globalAlpha = al; c.font = font(q.numPx);
+        c.strokeStyle = k.ground; c.lineWidth = 10; c.strokeText(q.text, q.numX, q.numY);
+        c.fillStyle = k.ink; c.fillText(q.text, q.numX, q.numY);
+      }
+      c.globalAlpha = 1; c.fillStyle = k.ink; c.font = font(q.px);
+      q.lines.forEach(function(line,i){ c.fillText(line, q.labX, q.labY+i*q.lh, q.colW); });
+      c.restore();
+    },
+    box: function(p){
+      var q = layout(null,p), depth = q.r*0.05;
+      var x0 = q.cx-q.r, x1 = q.cx+q.r, y0 = q.cy-q.r, y1 = q.cy+q.r+depth*1.8;
+      function add(a,b,c,d){ x0 = Math.min(x0,a); y0 = Math.min(y0,b); x1 = Math.max(x1,c); y1 = Math.max(y1,d); }
+      if(q.sweep > 0) for(var i=0;i<=40;i++){
+        var t = -Math.PI/2 + q.sweep*i/40, x = q.sx+Math.cos(t)*q.r, y = q.sy+Math.sin(t)*q.r;
+        add(x,y,x,y+depth);
+      }
+      var w = 0;
+      q.lines.forEach(function(l){ w = Math.max(w, Math.min(q.colW, String(l).length*q.px*0.58)); });
+      if(q.lines.length) add(q.labX-w/2, q.labY-q.px*0.6, q.labX+w/2, q.labY+(q.lines.length-1)*q.lh+q.px*0.6);
+      if(q.f > 0){
+        var n = q.text.length*q.numPx*0.29;
+        add(q.numX-n, q.numY-q.numPx*0.55, q.numX+n, q.numY+q.numPx*0.55);
+      }
+      return [x0,y0,x1,y1];
+    },
+    report: function(p){
+      var q = layout(null,p), m = (q.r+q.ri)/2;
+      return { state: ["empty","filled","apart","beside"][Math.round(Math.max(0,Math.min(3,p.s)))],
+        anchors: { ring: [q.cx,q.cy], slice: [q.sx+Math.cos(q.mid)*m, q.sy+Math.sin(q.mid)*m], percent: [q.numX,q.numY] } };
+    }
+  };
+})();
+=== line
+// 1 STATES: s0 axes and two years; s1 line to the middle year; s2 line to the last year; s3 big dot and its value.
+// 2 MOVES: the line's right end glides 0-2; the dot drops and grows 2-3, then the value fades in.
+// 3 BOX: about the full width and over 75% of the height in every state: axes and years, plus the falling dot.
+// 4 ANCHORS: the line's tip and the last point, from the same scale as draw.
+// 5 INPUTS: any count of points fits the width; large values turn compact; only two years are written.
+// 6 LEAST SIZES: text 44 px or more; line 24 px thick; final dot radius 30 px.
+// 7 DEPTH: line with a darker under-edge and light top stripe; dot with two tones, shadow and highlight.
+// 8 EDGES: a right gutter holds the value; headroom above the plot holds the falling dot.
+KINDS["line"] = (function(){
+  function cl(v){ return Math.max(0, Math.min(1, v)); }
+  function sm(v){ v = cl(v); return v*v*(3-2*v); }
+  function lp(a,b,t){ return a+(b-a)*t; }
+  function mix(a,b,t){
+    var x = parseInt(a.slice(1),16), y = parseInt(b.slice(1),16);
+    return "rgb(" + [16,8,0].map(function(k){ return Math.round(lp((x>>k)&255, (y>>k)&255, t)); }).join(",") + ")";
+  }
+  function font(px){ return "bold " + px + "px sans-serif"; }
+  function fmt(v,unit){
+    var a = Math.abs(v), u = ["","K","M","B","T"], i = 0, t;
+    if(a >= 10000){
+      while(a >= 999.5 && i < 4){ a /= 1000; i++; }
+      t = (a >= 100 ? Math.round(a) : Math.round(a*10)/10) + u[i];
+    } else t = String(Math.round(a*100)/100);
+    return (v<0?"-":"") + (unit||"") + t;
+  }
+  function layout(c,p){
+    var pts = (p.points||[]).slice().sort(function(a,b){ return a[0]-b[0]; });
+    var L = p.x-p.w/2, T = p.y-p.h/2, last = pts[pts.length-1] || [0,0], first = pts[0] || [0,0];
+    var label = fmt(last[1], p.unit), px = 60;
+    var tw = label.length*px*0.6;
+    if(c){ c.font = font(px); tw = c.measureText(label).width; }
+    var lw = Math.min(p.w*0.3, tw);
+    var left = L+40, right = L+p.w-lw-60, top = T+190, base = T+p.h-110;
+    var vals = pts.map(function(q){ return q[1]; });
+    var lo = Math.min.apply(null,[0].concat(vals)), hi = Math.max.apply(null,[0].concat(vals));
+    if(hi === lo) hi = lo+1;
+    var span = (last[0]-first[0]) || 1;
+    var P = pts.map(function(q){ return [ lp(left+30, right, (q[0]-first[0])/span), lp(base-30, top, (q[1]-lo)/(hi-lo)) ]; });
+    var s = p.s, prog = s <= 1 ? 0.5*sm(s) : 0.5+0.5*sm(s-1);
+    var end = P[P.length-1] || [right,base];
+    var rx = lp(left+30, right, prog), shown = [], tip = P[0] || [left,base];
+    for(var i=0;i<P.length;i++){
+      if(P[i][0] <= rx+0.001){ shown.push(P[i]); tip = P[i]; }
+      else {
+        if(i > 0){
+          var A = P[i-1], B = P[i];
+          tip = [rx, lp(A[1],B[1],(rx-A[0])/((B[0]-A[0])||1))];
+          shown.push(tip);
+        }
+        break;
+      }
+    }
+    var d = cl(s-2), drop = sm(d/0.7);
+    return { L:L, left:left, right:right, top:top, base:base, end:end, shown:shown, tip:tip, prog:prog, d:d, drop:drop,
+      dotY: end[1]-(1-drop)*120, dotR: 30*cl(d*3), label:label, lw:lw, first:first[0], last:last[0] };
+  }
+  function path(c,a,dy){
+    c.beginPath();
+    a.forEach(function(q,i){ if(i) c.lineTo(q[0],q[1]+dy); else c.moveTo(q[0],q[1]+dy); });
+  }
+  return {
+    draw: function(c,p){
+      var q = layout(c,p), k = p.col;
+      c.save();
+      c.lineCap = "round"; c.lineJoin = "round";
+      c.fillStyle = k.ink;
+      c.fillRect(q.left-12, q.top-50, 12, q.base-q.top+62);
+      c.fillRect(q.left-12, q.base, q.L+p.w-10-q.left+12, 12);
+      c.fillStyle = "rgba(0,0,0,0.16)";
+      c.fillRect(q.left, q.base+12, q.L+p.w-10-q.left, 8);
+      c.fillStyle = k.ink; c.font = font(44); c.textBaseline = "middle";
+      c.textAlign = "left"; c.fillText(String(q.first), q.left, q.base+60, 200);
+      c.textAlign = "center"; c.fillText(String(q.last), Math.min(q.right, q.L+p.w-100), q.base+60, 200);
+      if(q.prog > 0 && q.shown.length > 1){
+        var a = q.shown;
+        c.globalAlpha = 0.16; c.fillStyle = k.accent;
+        path(c,a,0); c.lineTo(q.tip[0],q.base); c.lineTo(a[0][0],q.base); c.closePath(); c.fill();
+        c.globalAlpha = 1;
+        c.lineWidth = 24; c.strokeStyle = mix(k.accent,"#000000",0.3); path(c,a,7); c.stroke();
+        c.strokeStyle = k.accent; path(c,a,0); c.stroke();
+        c.lineWidth = 6; c.strokeStyle = "rgba(255,255,255,0.35)"; path(c,a,-6); c.stroke();
+      }
+      if(q.d > 0){
+        c.fillStyle = "rgba(0,0,0," + (0.22*q.drop) + ")";
+        c.beginPath(); c.ellipse(q.end[0]+6, q.end[1]+16, 30, 20, 0, 0, Math.PI*2); c.fill();
+        c.fillStyle = mix(k.accent,"#000000",0.3);
+        c.beginPath(); c.arc(q.end[0], q.dotY, q.dotR, 0, Math.PI*2); c.fill();
+        c.fillStyle = k.accent;
+        c.beginPath(); c.arc(q.end[0]-2, q.dotY-3, q.dotR*0.82, 0, Math.PI*2); c.fill();
+        c.fillStyle = "rgba(255,255,255,0.6)";
+        c.beginPath(); c.arc(q.end[0]-9, q.dotY-11, q.dotR*0.22, 0, Math.PI*2); c.fill();
+        var al = cl((q.d-0.5)*2);
+        if(al > 0){
+          c.globalAlpha = al; c.fillStyle = k.ink; c.font = font(60); c.textAlign = "left";
+          c.fillText(q.label, q.end[0]+44, q.end[1], q.lw);
+        }
+      }
+      c.restore();
+    },
+    box: function(p){
+      var q = layout(null,p), y0 = q.top-50;
+      if(q.d > 0) y0 = Math.min(y0, q.dotY-q.dotR);
+      return [q.left-12, y0, q.L+p.w-10, q.base+86];
+    },
+    report: function(p){
+      var q = layout(null,p);
+      return { state: ["axes","half","full","marked"][Math.round(Math.max(0,Math.min(3,p.s)))],
+        anchors: { tip: [q.tip[0],q.tip[1]], last: [q.end[0],q.end[1]] } };
+    }
+  };
+})();

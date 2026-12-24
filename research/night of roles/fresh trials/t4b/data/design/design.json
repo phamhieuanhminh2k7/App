@@ -1,0 +1,219 @@
+{
+ "name": "Shares by the hundred",
+ "frame": [
+  1080,
+  1920
+ ],
+ "font": "'Bahnschrift SemiBold Condensed', 'Bahnschrift', 'Arial Narrow', sans-serif",
+ "colours": {
+  "ground": "#f3e7d3",
+  "ground_neutral": "#f3e7d3",
+  "ground_believe": "#2e3b60",
+  "ground_record": "#09090b",
+  "ground_later": "#dbe6ed",
+  "ink_dark": "#161314",
+  "ink_light": "#f6f2e5",
+  "band": "#191a23",
+  "asleep": "#50586b",
+  "awake": "#f3e7d3",
+  "carrier": "#f75a1a",
+  "carrier_line": "#da5017",
+  "outline": "#a4a9b7",
+  "caption_dim": "#a5abb9",
+  "source": "#acb2c2"
+ },
+ "leader": "opus",
+ "plan_head": [
+  "whole: <what is shared, 1 to 3 words> | unit: <one word for a unit>",
+  "people: <who the 100 people stand for, 1 to 4 words>",
+  "set: <set name> | role: neutral, believe, record or later   (one line for each set)",
+  "carrier: <group>",
+  "opens: <fact id> | hidden: <fact id>",
+  "ends: <lower fact id> | <higher fact id>"
+ ],
+ "lead_rules": "target holds fact ids or set names. The sheet's `a | b` call numbers are not used: write the form above.",
+ "crew": [
+  {
+   "name": "stage setters",
+   "model": "haiku",
+   "each": "line",
+   "common": "You set ONE call of the stage. You get your call, its words with their numbers, and the facts. Code does all places, sizes, colours and seconds; you never write one. Use only ids of the facts and only word numbers of your call. If something is missing, write it in \"note\" and choose the plain setting. Check your answer against every rule before you give it.",
+   "jobs": {
+    "Big opener": {
+     "text": "Big opener: one value is the largest thing in the frame from the first frame. under: people if the value belongs to a group of at most 40 people, else nothing.",
+     "give": {
+      "value": "id",
+      "under": [
+       "people",
+       "nothing"
+      ],
+      "note": "text"
+     }
+    },
+    "Answer holder": {
+     "text": "Answer holder: the value moves aside and an empty place stands beside it. move_word is the word that asks (who, how, what) or else the first noun. mark is 'after the pause' if the words end with a pause, else 'at once'. The hidden value is never shown.",
+     "give": {
+      "value": "id",
+      "hidden": "id",
+      "move_word": "word",
+      "mark": [
+       "after the pause",
+       "at once"
+      ],
+      "note": "text"
+     }
+    },
+    "Value striker": {
+     "text": "Value striker: a value is greyed and struck through. strike_word is the word that denies.",
+     "give": {
+      "value": "id",
+      "strike_word": "word",
+      "note": "text"
+     }
+    },
+    "Crowd opener": {
+     "text": "Crowd opener: every person of the count comes to the stage. start_word is the first word of the call. way is 'stand' if the call is shorter than six words, else 'walk'.",
+     "give": {
+      "start_word": "word",
+      "way": [
+       "walk",
+       "stand"
+      ],
+      "note": "text"
+     }
+    },
+    "Pile maker": {
+     "text": "Pile maker: the whole falls in with a counter. start_word is the word that gives or deals; full_word the last word that names the full number.",
+     "give": {
+      "start_word": "word",
+      "full_word": "word",
+      "people": [
+       "return to the row",
+       "stay away"
+      ],
+      "note": "text"
+     }
+    },
+    "Share dealer": {
+     "text": "Share dealer: units move until every group holds its share of one set. ids: the ids of that set in the order their groups are spoken in the call (a group not spoken goes just before the last). wake: an object with each id -> the number of the first word that names its group. value_word: an object with each id -> the number of the word that says its value. last is 'remainder' only if the state taken over is one full pile.",
+     "give": {
+      "ids": "ids",
+      "wake": "words_by_name",
+      "value_word": "words_by_name",
+      "last": [
+       "remainder",
+       "dealt"
+      ],
+      "note": "text"
+     }
+    },
+    "Level marker": {
+     "text": "Level marker: the piles of the old set sink and their heights stay as outlines. old_ids: the ids of the old set. sink_word: the word that turns, or the first word.",
+     "give": {
+      "old_ids": "ids",
+      "sink_word": "word",
+      "turn": [
+       "big heading",
+       "plain"
+      ],
+      "note": "text"
+     }
+    },
+    "Pile raiser": {
+     "text": "Pile raiser: new piles rise inside the old outlines. ids: the ids of the new set as spoken. value_word: an object with each id -> the word number that says its value.",
+     "give": {
+      "ids": "ids",
+      "value_word": "words_by_name",
+      "note": "text"
+     }
+    },
+    "Gap asker": {
+     "text": "Gap asker: a question mark stands where the next value belongs. group is the id of that value. ask_word is the first word that names the group.",
+     "give": {
+      "group": "id",
+      "ask_word": "word",
+      "note": "text"
+     }
+    },
+    "Unit close-up": {
+     "text": "Unit close-up: one unit fills the stage.",
+     "give": {
+      "value": "id",
+      "enter_word": "word",
+      "fill_word": "word",
+      "shape": [
+       "round",
+       "square"
+      ],
+      "note": "text"
+     }
+    },
+    "Set recall": {
+     "text": "Set recall: a set shown before returns.",
+     "give": {
+      "ids": "ids",
+      "year_word": "word",
+      "note": "text"
+     }
+    },
+    "Year mover": {
+     "text": "Year mover: a year runs to a later one.",
+     "give": {
+      "from_year": "text",
+      "to_year": "text",
+      "land_word": "word",
+      "note": "text"
+     }
+    },
+    "People regrouper": {
+     "text": "People regrouper: the people form new groups.",
+     "give": {
+      "ids": "ids",
+      "start_word": "word",
+      "note": "text"
+     }
+    },
+    "Pile lifter": {
+     "text": "Pile lifter: two groups are lifted by what each holds. first is the group spoken first.",
+     "give": {
+      "first": "id",
+      "second": "id",
+      "wake": "words_by_name",
+      "note": "text"
+     }
+    },
+    "Frame breaker": {
+     "text": "Frame breaker: a pile fills a frame at a lower value, hides it, then goes through the frame. fill_word, hide_word, break_word are three word numbers in rising order.",
+     "give": {
+      "lower": "id",
+      "higher": "id",
+      "fill_word": "word",
+      "hide_word": "word",
+      "break_word": "word",
+      "hidden": [
+       "question mark",
+       "nothing"
+      ],
+      "note": "text"
+     }
+    }
+   }
+  },
+  {
+   "name": "heading writer",
+   "model": "haiku",
+   "each": "video",
+   "text": "You write all the small letters of the stage for the whole video, because they must agree. heading: 1 to 4 words that name what is on the stage (whose answer it is, or what is counted); calls of the same set have the same heading, letter for letter; the first heading may have up to 9 words. small: at most 6 words, or empty; at most five calls have one; the last call's small line says who holds it, in the words of the first heading. No value in a heading before it is spoken, except the opening value. No percent sign, no exclamation mark. Do not repeat a spoken sentence. Check your answer against every rule before you give it.",
+   "give": {
+    "heading": "text",
+    "small": "text"
+   }
+  }
+ ],
+ "reviewer": {
+  "model": "haiku",
+  "text": "You check the settings of all calls against their orders. For each row ask: is every id one of the facts and of the right set? Is each word number the word its rule asks for (read the word itself)? Do groups stand in the order they are spoken? Do not judge taste, places or time."
+ },
+ "captions": "whole line",
+ "least_letter": 0.016
+}

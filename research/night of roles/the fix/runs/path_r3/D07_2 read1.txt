@@ -1,0 +1,1 @@
+{"changes": [{"kind": "energy", "target": "thing", "name": "paper", "moments": [11], "how": "calmer", "amount": "normal", "word": null, "text": null, "old": null, "state": null}], "assumed": ""}
