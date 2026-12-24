@@ -1,0 +1,2 @@
+# Notes of the judge, film by film (list: HOW IT IS JUDGED.md)
+**product, way 1** A2 B1 C2 D1 E1 = 7 usable. A solid drawn 3D holder; the desk grows to 5 cm, the knob turns, the ring swings under the desk. The lowest quarter is empty all film long; the line for "9 cm" runs beside the ring; the label "silicone lining = quiet" is so small that nobody reads it; quiet is not shown. First film: the name lay over a white keyboard, the ring was cut off; both repaired.
