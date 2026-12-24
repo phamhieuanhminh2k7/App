@@ -1,0 +1,245 @@
+{
+ "who": "opus",
+ "thing": "A price is a promise: one fixed price for everyone, instead of a discount for whoever asks.",
+ "rows": [
+  {
+   "m": 1,
+   "a": "talk",
+   "slant": 5,
+   "big": null,
+   "obj": null,
+   "at": "top",
+   "in": "cut",
+   "must": []
+  },
+  {
+   "m": 2,
+   "a": "shape_of_many",
+   "idea": "many tiny grey figures gather into one question mark",
+   "obj": "standing-man",
+   "big": 9,
+   "slant": null,
+   "at": "left",
+   "in": "cut",
+   "must": [
+    "tiny figures are on screen on word 7",
+    "the figures stand as a finished question mark on word 9"
+   ]
+  },
+  {
+   "m": 3,
+   "a": "punch_in",
+   "slant": 12,
+   "big": null,
+   "obj": null,
+   "at": "top",
+   "in": "cut",
+   "must": []
+  },
+  {
+   "m": 4,
+   "a": "words_beside",
+   "idea": "the sentence stacks up beside his head, line on line",
+   "obj": null,
+   "big": null,
+   "slant": 17,
+   "at": "right",
+   "in": "cut",
+   "must": [
+    "each word 13 to 18 appears when it is said, and all six stand stacked on word 18"
+   ]
+  },
+  {
+   "m": 5,
+   "a": "talk",
+   "slant": 23,
+   "big": null,
+   "obj": null,
+   "at": "top",
+   "in": "cut",
+   "must": []
+  },
+  {
+   "m": 6,
+   "a": "one_object",
+   "idea": "stacks of coins stand under the huge word rent, then sink away",
+   "obj": "coin-stacks",
+   "big": 28,
+   "slant": null,
+   "at": "top",
+   "in": "flash",
+   "must": [
+    "the coin stacks stand whole on word 25",
+    "the coin stacks sink away on word 28, while 'rent' stays readable"
+   ]
+  },
+  {
+   "m": 7,
+   "a": "word_behind",
+   "idea": "the giant word price stands on the wall behind him",
+   "obj": null,
+   "big": 33,
+   "slant": null,
+   "at": "top",
+   "in": "cut",
+   "must": [
+    "the giant word 'price' appears behind the speaker on word 33 and stays still through word 36"
+   ]
+  },
+  {
+   "m": 8,
+   "a": "name_badges",
+   "idea": "two equal badges hang side by side, cousin first, then stranger",
+   "obj": "name-badge",
+   "big": null,
+   "slant": 37,
+   "at": "top",
+   "in": "whip",
+   "must": [
+    "a badge reading 'cousin' flips in on word 40",
+    "a second badge of the same size reading 'stranger' flips in on word 44, and the first stays"
+   ]
+  },
+  {
+   "m": 9,
+   "a": "same",
+   "slant": null,
+   "big": null,
+   "obj": null,
+   "at": "top",
+   "in": "cut",
+   "must": []
+  },
+  {
+   "m": 10,
+   "a": "counting_card",
+   "idea": "a card beside his face counts up the weeks of arguing",
+   "obj": null,
+   "big": null,
+   "slant": 46,
+   "at": "left",
+   "in": "cut",
+   "must": [
+    "the card counts from 0 to 2 and reaches 2 on word 49",
+    "the card reads 'about 2 weeks' on word 50"
+   ]
+  },
+  {
+   "m": 11,
+   "a": "punch_in",
+   "slant": 53,
+   "big": null,
+   "obj": null,
+   "at": "top",
+   "in": "cut",
+   "must": []
+  },
+  {
+   "m": 12,
+   "a": "one_object",
+   "idea": "one man stands beside the huge word cheap, then slides off the page",
+   "obj": "standing-man",
+   "big": 60,
+   "slant": null,
+   "at": "left",
+   "in": "blur",
+   "must": [
+    "the man stands still from word 55 through word 60",
+    "the man slides out of the picture on word 61, while 'cheap' stays"
+   ]
+  },
+  {
+   "m": 13,
+   "a": "object_row",
+   "idea": "three equal women stand calmly in a row with a huge 3",
+   "obj": "standing-woman",
+   "big": 62,
+   "slant": 65,
+   "at": "top",
+   "in": "cut",
+   "must": [
+    "exactly three figures and the number '3' are on screen on word 62",
+    "the three figures stay in place through word 69"
+   ]
+  },
+  {
+   "m": 14,
+   "a": "talk",
+   "slant": 70,
+   "big": null,
+   "obj": null,
+   "at": "top",
+   "in": "cut",
+   "must": []
+  },
+  {
+   "m": 15,
+   "a": "still_place",
+   "idea": "a dim room of empty desks, the work already done",
+   "obj": "desk-with-computer",
+   "big": null,
+   "slant": 76,
+   "at": "left",
+   "in": "blur",
+   "must": [
+    "the dim desks fill the screen on word 73, with no person in them",
+    "the words 'one minute' are readable on top on word 76"
+   ]
+  },
+  {
+   "m": 16,
+   "a": "punch_in",
+   "slant": 80,
+   "big": null,
+   "obj": null,
+   "at": "top",
+   "in": "cut",
+   "must": []
+  },
+  {
+   "m": 17,
+   "a": "tangle_arrow",
+   "idea": "a tangled scribble pulls out into one straight blue arrow to promise",
+   "obj": null,
+   "big": null,
+   "slant": 84,
+   "at": "top",
+   "in": "flash",
+   "must": [
+    "the scribble is fully tangled on word 86, with no arrow and no word 'promise' yet",
+    "the scribble becomes one straight blue arrow pointing to the word 'promise' on word 90"
+   ]
+  },
+  {
+   "m": 18,
+   "a": "same",
+   "slant": null,
+   "big": null,
+   "obj": null,
+   "at": "top",
+   "in": "cut",
+   "must": []
+  },
+  {
+   "m": 19,
+   "a": "talk",
+   "slant": 93,
+   "big": null,
+   "obj": null,
+   "at": "top",
+   "in": "cut",
+   "must": []
+  },
+  {
+   "m": 20,
+   "a": "punch_in",
+   "slant": 99,
+   "big": null,
+   "obj": null,
+   "at": "top",
+   "in": "cut",
+   "must": []
+  }
+ ],
+ "mended": []
+}

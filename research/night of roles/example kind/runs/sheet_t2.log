@@ -1,0 +1,245 @@
+{
+ "who": "sonnet_sheet",
+ "thing": "He stopped haggling over discounts and set one fixed price, because a price is a promise.",
+ "rows": [
+  {
+   "m": 1,
+   "a": "talk",
+   "slant": 5,
+   "big": null,
+   "obj": null,
+   "at": "top",
+   "in": "cut",
+   "must": []
+  },
+  {
+   "m": 2,
+   "a": "shape_of_many",
+   "idea": "Many tiny grey figures gather into one question mark: anyone could ask.",
+   "obj": null,
+   "big": 7,
+   "slant": null,
+   "at": "top",
+   "in": "cut",
+   "must": [
+    "Grey figures form a question mark, complete by word 9.",
+    "Huge word 'anyone' appears on word 7."
+   ]
+  },
+  {
+   "m": 3,
+   "a": "talk",
+   "slant": 12,
+   "big": null,
+   "obj": null,
+   "at": "top",
+   "in": "cut",
+   "must": []
+  },
+  {
+   "m": 4,
+   "a": "punch_in",
+   "slant": 16,
+   "big": null,
+   "obj": null,
+   "at": "top",
+   "in": "cut",
+   "must": []
+  },
+  {
+   "m": 5,
+   "a": "talk",
+   "slant": null,
+   "big": null,
+   "obj": null,
+   "at": "top",
+   "in": "cut",
+   "must": []
+  },
+  {
+   "m": 6,
+   "a": "one_object",
+   "idea": "Coin stacks shrink away under the huge word 'month'.",
+   "obj": "coin-stacks",
+   "big": 26,
+   "slant": 28,
+   "at": "top",
+   "in": "flash",
+   "must": [
+    "Huge word 'month' appears on word 26, not before.",
+    "Coin stacks shrink down on word 26 or later, finishing on word 28."
+   ]
+  },
+  {
+   "m": 7,
+   "a": "big_word",
+   "idea": "One huge serif 'price' stands alone and firm on the light page.",
+   "obj": null,
+   "big": 33,
+   "slant": 32,
+   "at": "top",
+   "in": "whip",
+   "must": [
+    "Huge word 'price' appears on word 33 and then holds still."
+   ]
+  },
+  {
+   "m": 8,
+   "a": "pop_tags",
+   "idea": "Two matching tags by his head, cousin and stranger, treated the same.",
+   "obj": null,
+   "big": null,
+   "slant": 37,
+   "at": "bottom",
+   "in": "cut",
+   "must": [
+    "Tag 'my cousin' pops on word 40.",
+    "Tag 'a stranger', same size as the first, pops on word 44."
+   ]
+  },
+  {
+   "m": 9,
+   "a": "same",
+   "slant": null,
+   "big": null,
+   "obj": null,
+   "at": "top",
+   "in": "cut",
+   "must": []
+  },
+  {
+   "m": 10,
+   "a": "tangle_arrow",
+   "idea": "A tangled scribble of arguing pulls into one straight arrow when it stops.",
+   "obj": null,
+   "big": null,
+   "slant": null,
+   "at": "top",
+   "in": "flash",
+   "must": [
+    "Scribble draws from word 46; 'about two weeks' stays readable on words 48 to 50.",
+    "Scribble pulls into a straight blue arrow to the word 'stopped' on word 53."
+   ]
+  },
+  {
+   "m": 11,
+   "a": "same",
+   "slant": null,
+   "big": null,
+   "obj": null,
+   "at": "top",
+   "in": "cut",
+   "must": []
+  },
+  {
+   "m": 12,
+   "a": "one_object",
+   "idea": "A grey crowd walks off the page under the huge word 'cheap'.",
+   "obj": "crowd",
+   "big": 60,
+   "slant": null,
+   "at": "top",
+   "in": "whip",
+   "must": [
+    "Huge word 'cheap' appears on word 60.",
+    "The crowd leaves the page on word 61, not before."
+   ]
+  },
+  {
+   "m": 13,
+   "a": "object_row",
+   "idea": "Three grey clients stand in a row with a huge 3.",
+   "obj": "standing-man",
+   "big": 62,
+   "slant": null,
+   "at": "top",
+   "in": "cut",
+   "must": [
+    "Huge number '3' appears on word 62.",
+    "Three figures stand in a row by word 66."
+   ]
+  },
+  {
+   "m": 14,
+   "a": "punch_in",
+   "slant": 70,
+   "big": null,
+   "obj": null,
+   "at": "top",
+   "in": "cut",
+   "must": []
+  },
+  {
+   "m": 15,
+   "a": "giant_tiny",
+   "idea": "A tiny single figure marked one minute beside a towering paper pile marked afternoon.",
+   "obj": "pile-of-paper",
+   "big": 75,
+   "slant": null,
+   "at": "top",
+   "in": "flash",
+   "must": [
+    "Number '1' with label 'minute' appears on word 75 beside something tiny.",
+    "A giant paper pile labelled 'an afternoon' stands beside it on word 80, not before."
+   ]
+  },
+  {
+   "m": 16,
+   "a": "same",
+   "slant": null,
+   "big": null,
+   "obj": null,
+   "at": "top",
+   "in": "cut",
+   "must": []
+  },
+  {
+   "m": 17,
+   "a": "words_beside",
+   "idea": "The denial stacked beside his head, 'not' clearly readable.",
+   "obj": null,
+   "big": null,
+   "slant": 84,
+   "at": "right",
+   "in": "cut",
+   "must": [
+    "'not' (84) is on screen before and together with 'negotiation' (86)."
+   ]
+  },
+  {
+   "m": 18,
+   "a": "big_word",
+   "idea": "Huge serif 'promise', set exactly as 'price' was earlier.",
+   "obj": null,
+   "big": 90,
+   "slant": null,
+   "at": "top",
+   "in": "flash",
+   "must": [
+    "Huge word 'promise' appears on word 90, in the same place and style as 'price' on word 33."
+   ]
+  },
+  {
+   "m": 19,
+   "a": "talk",
+   "slant": 93,
+   "big": null,
+   "obj": null,
+   "at": "top",
+   "in": "cut",
+   "must": []
+  },
+  {
+   "m": 20,
+   "a": "punch_in",
+   "slant": 99,
+   "big": null,
+   "obj": null,
+   "at": "top",
+   "in": "cut",
+   "must": []
+  }
+ ],
+ "mended": []
+}
+mended: []

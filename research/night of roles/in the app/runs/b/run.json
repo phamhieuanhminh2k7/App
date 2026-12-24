@@ -1,0 +1,255 @@
+{
+ "video": "projects/cramming_opus_short_order_no_skill",
+ "state": "finished",
+ "credits": 120,
+ "seconds": 91.5,
+ "when": {
+  "cutter.0": {
+   "done": 0.0
+  },
+  "orchestrator.0": {
+   "done": 0.0
+  },
+  "sorter.0": {
+   "done": 0.0
+  },
+  "reader.0": {
+   "done": 0.0
+  },
+  "motion.0": {
+   "done": 0.0
+  },
+  "layout.0": {
+   "done": 0.0
+  },
+  "colour.0": {
+   "done": 0.0
+  },
+  "shapes.0": {
+   "done": 0.0
+  },
+  "timer.0": {
+   "done": 0.0
+  },
+  "dresser.0": {
+   "done": 0.0
+  },
+  "placer.0": {
+   "done": 0.0
+  },
+  "check_reader.0": {
+   "done": 0.0
+  },
+  "check_layout.0": {
+   "done": 0.0
+  },
+  "check_colour.0": {
+   "done": 0.0
+  },
+  "check_motion.0": {
+   "done": 0.0
+  },
+  "check_shapes.0": {
+   "done": 0.0
+  },
+  "check_picture.0": {
+   "done": 0.0
+  },
+  "code_check.0": {
+   "done": 0.0
+  },
+  "builder.0": {
+   "working": 0.0,
+   "done": 4.6
+  },
+  "film.0": {
+   "check": 0.0,
+   "working": 4.6,
+   "done": 91.5
+  }
+ },
+ "steps": {
+  "cutter.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 0,
+   "said": "29 units, 128 words, 46.11 s",
+   "error": ""
+  },
+  "orchestrator.0": {
+   "state": "done",
+   "credits": 92,
+   "seconds": 28,
+   "said": null,
+   "error": ""
+  },
+  "sorter.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 0,
+   "said": "called: reader (22), layout (3), colour (5), motion (5), shapes (3), picture (18)",
+   "error": ""
+  },
+  "reader.0": {
+   "state": "done",
+   "credits": 3,
+   "seconds": 22,
+   "said": null,
+   "error": ""
+  },
+  "motion.0": {
+   "state": "done",
+   "credits": 8,
+   "seconds": 37,
+   "said": null,
+   "error": ""
+  },
+  "layout.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 2,
+   "said": null,
+   "error": ""
+  },
+  "colour.0": {
+   "state": "done",
+   "credits": 1,
+   "seconds": 9,
+   "said": null,
+   "error": ""
+  },
+  "shapes.0": {
+   "state": "done",
+   "credits": 1,
+   "seconds": 4,
+   "said": null,
+   "error": ""
+  },
+  "timer.0": {
+   "state": "done",
+   "credits": 2,
+   "seconds": 21,
+   "said": null,
+   "error": ""
+  },
+  "dresser.0": {
+   "state": "done",
+   "credits": 2,
+   "seconds": 11,
+   "said": null,
+   "error": ""
+  },
+  "placer.0": {
+   "state": "done",
+   "credits": 2,
+   "seconds": 11,
+   "said": null,
+   "error": ""
+  },
+  "check_reader.0": {
+   "state": "done",
+   "credits": 2,
+   "seconds": 10,
+   "said": "Every phrase's key word and volume in the reader tables matches the director's lines, including phrase 6, which is now quiet as the Talk line requires. Open guess: the video allows at most four quiet phrases, but the tables now have five (4, 6, 11, 16, 17). I kept phrase 6 quiet, following the director's line. The owner should decide whether to raise the limit to five or change one of the quiet ph",
+   "error": ""
+  },
+  "check_layout.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 3,
+   "said": "All three phrases (11, 13, 19) are grouped into the two lines the director asked for, with the split words and line breaks matching the order. No layout changes are needed.",
+   "error": ""
+  },
+  "check_colour.0": {
+   "state": "done",
+   "credits": 1,
+   "seconds": 12,
+   "said": "The colour tables now meet every director's line. Phrase 18 is changed from night to orange, which gives the warm, awake early-morning ground the ending asks for. The other phrases were already accepted and are unchanged.",
+   "error": ""
+  },
+  "check_motion.0": {
+   "state": "done",
+   "credits": 4,
+   "seconds": 24,
+   "said": "Phrases 2, 5, 10 and 21 match the director's lines. Phrase 18 needs its 'grow' act put back, since the table currently has none. Open guess, not a fault of motion: phrase 6 is kept quiet, which makes five quiet phrases (4, 6, 11, 16, 17) against a limit of four. The owner still needs to decide which one changes.",
+   "error": ""
+  },
+  "check_shapes.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 8,
+   "said": "The shape tables match the director's lines for all three phrases. Phrase 4 has an underline under 'finished', phrase 9 has a bar filling from 0 to 0.33 on 'third' (the one-third fill is close enough), and phrase 14 has a count from 0 to 37 on 'thirty-seven'. No changes are needed.",
+   "error": ""
+  },
+  "check_picture.0": {
+   "state": "done",
+   "credits": 2,
+   "seconds": 10,
+   "said": "The timer, dresser and placer tables match the director's lines for all the phrases I checked. Each piece's timing words, labels, values, marks and counts line up with the order, so no changes are needed.",
+   "error": ""
+  },
+  "code_check.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 0,
+   "said": "0 faults in the tables",
+   "error": ""
+  },
+  "builder.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 10,
+   "said": "27 words twice or left over at first, 1 after repair; 2 other faults",
+   "error": ""
+  },
+  "film.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 157,
+   "said": "the film is made; waited 7 s for the lock, 80 s to make",
+   "error": ""
+  }
+ },
+ "says": [
+  [
+   "Reviewer of colour",
+   "The director asks for a warm early-morning ground, clear and awake, but the table gives night, which is dark and the opposite of that.\nI sent it back to Colour. Nothing for you to do."
+  ],
+  [
+   "Reviewer of reader",
+   "The director marks phrase 6 as Talk (the story begins), but the table gives it volume \"loud\".\nI sent it back to Reader. Nothing for you to do."
+  ],
+  [
+   "Reviewer of motion",
+   "The director asks for one short shake as the night is struck out, but the act's move is 'strike', not a shake.\nThe director asks for 'coming' to grow toward the viewer, but the act has an empty \"do\", so no movement on the word itself is set.\nI sent it back to Motion. Nothing for you to do."
+  ],
+  [
+   "Reader",
+   "Phrase 6 is now quiet, as the director marks it (Talk), which makes five quiet phrases (4, 6, 11, 16, 17). The video allows at most four. Which should it be?\nI go on with my guess: Keep phrase 6 quiet and allow five quiet phrases"
+  ],
+  [
+   "Code checks the tables",
+   "phrase 18 \"But your next one is coming.\": the act entry {\"in\": \"stretch\", \"do\": \"grow\", \"of\": \"coming.\"} is not on the lists\nI sent it back to Motion. Nothing for you to do."
+  ],
+  [
+   "Reviewer of motion",
+   "The director asks for 'coming' to grow toward the viewer, but the act for this phrase is now empty, so no movement on the word shows that growth; the earlier 'grow' value was removed.\nI sent it back to Motion. Nothing for you to do."
+  ],
+  [
+   "Code checks the tables",
+   "phrase 18 \"But your next one is coming.\": there is no way of arriving '{'in': 'stretch', 'do': 'grow', 'of': 'coming.'}'\nI sent it back to Motion. Nothing for you to do."
+  ],
+  [
+   "Reviewer of motion",
+   "Still there after two corrections, so I do not send it back again:\n- The act for 'coming' has an empty 'do' field, so the word does not grow toward the viewer as the director asks; the earlier note says 'grow' was restored, but the table no longer shows it.\nIt stays like this unless you write a note on the work of Motion."
+  ],
+  [
+   "Makes the film",
+   "The video is finished. To change something, click what it is about (a resource, an agent or a moment on the timeline) and write your note."
+  ],
+  [
+   "Makes the film",
+   "The video is finished. To change something, click what it is about (a resource, an agent or a moment on the timeline) and write your note."
+  ]
+ ]
+}

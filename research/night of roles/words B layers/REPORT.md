@@ -48,9 +48,9 @@ roughly 4,000 tokens of Sonnet, about $0.04; my whole work as lead was many time
 ## Planning without Opus (second script, same workers)
 | planner | plan $ | plan s | billed out tokens | visible | phrases / drawings | what the stills show |
 |---|---|---|---|---|---|---|
-| Opus, no sheet | 0.086 | 30 | 3,795 | ~1,560 | 14 / 11 | STILLS_OPUS |
-| Sonnet + sheet | 0.055 | 32 | 4,561 | ~1,310 | 14 / 11 | STILLS_SONNET |
-| Haiku + sheet | 0.008 | 63 | 14,747 | ~1,370 | 15 / 10 | STILLS_HAIKU |
+| Opus, no sheet | 0.086 | 30 | 3,795 | ~1,560 | 14 / 11 | best: each drawing says something (days ticking while the loaf waits, sunrise for tomorrow); two odd labels ("water", piles named crystals) |
+| Sonnet + sheet | 0.055 | 32 | 4,561 | ~1,310 | 14 / 11 | weaker: literal, the sentence's own words put on cards and sheets ("fridge / worse", "the reason") |
+| Haiku + sheet | 0.008 | 63 | 14,747 | ~1,370 | 15 / 10 | weakest: the same, more so; three screens of words only; grounds black, cream, blue |
 Code found no fault in any of the three; that says nothing about which is best.
 
 ## Opus's bill (v2 plan) and a tighter form
@@ -59,7 +59,7 @@ Code found no fault in any of the three; that says nothing about which is best.
 | JSON with sentences | 2,728 ($0.011) | ~2,200 | ~2,660 | $0.109 |
 | lines and codes (first script again) | 2,859 ($0.011) | ~610 | ~2,180 | $0.067 |
 Reading is 10% of the bill, writing 90%, and more than half of what is written is thinking nobody sees. (Visible = characters / 4.)
-The short form is 38% cheaper for the same decisions: COMPACT_NOTE
+The short form is 38% cheaper for the same decisions: by stills of the first script it looks like v2 (same drawings, a few small differences). Hidden thinking stays; only the seen part shrinks. Next: fewer choices to think about, or the sheet.
 
 ## Where layers collided, and how it was solved
 - Shapes against words: shapes are rows of the stack or marks tied to a word; code checks marks against other words.
@@ -76,3 +76,23 @@ The short form is 38% cheaper for the same decisions: COMPACT_NOTE
 - Better: fuller screens, more drawings with names (37% and 47% blocks, night moon struck out, the leaking jar), more colour turns.
 - Worse or missing: no one object that lives through the film, no big moment held still and then exploding, no true-scale journey;
   some screens still open with one little word alone ("A", "THE"); drawings are simple flat shapes and repeat (calendar, paper).
+
+The sheet cost $0.072 once. One run each, stills only. Sonnet as planner: not yet, by these stills; it saves only 3 cents and picks literally. Haiku saves 8 cents and is more literal still. A better sheet (more sentence-to-drawing examples) is the thing to try.
+
+## What makes this look (keep it)
+- LAYOUT rule in code: every screen is a "poster" (lines share the whole height), one or two words a line, the key word alone and giant.
+- PICTURE layer: the orchestrator picks the drawing (not Haiku), with names on it, changing on the spoken word; code keeps its box free.
+- MOTION: one act at a time, on the key word, the way in never twice running. COLOUR: a new ground only at a turn, and it must be seen.
+
+## Code checks added after the owner's and the lead's look
+- the same word twice at one moment (and copies made by `repeat`, now turned into `punch`);
+- words or a drawing of the new phrase over words of the phrase before that are still fading (the change becomes a cut).
+- A block that had no word of its own appeared late, so 47% showed before 37%; fixed in `pictures.py`.
+
+## Clock
+Start 19:45; v1 at 19:49; the three fixes by 19:58; second script (first form) 19:57; v2 first render 20:09, final about 20:19.
+Most of the wait was the PC's one lock. `runs/*/ledger.jsonl` holds every call.
+
+## Run it again
+`python "research/night of roles/words B layers/layers.py" make NAME TIMES.json [opus|sonnet|haiku] ["RULES SHEET ....md"] [compact]`
+`python ".../layers.py" fix v2 NEWNAME "note"` , `python ".../draw.py" make NAME out.mp4` (waits for the lock).

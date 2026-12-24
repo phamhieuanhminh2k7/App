@@ -318,3 +318,7 @@ such an agent is a hole in the design.
 - So for him "words on screen" means words PLUS small pictures that act out what is said (a moon, a column, a block). A version with only type, however well set, misses what he liked. When he says a video was good, ask or find WHICH part made it good before rebuilding it.
 - On price he looks at the SHARE, not only the amount: "It is not about 9 cent, it is about nearly 90% of the price" (the Opus plan). He expects the planning to get cheap once a workflow is consistent.
 - He wants a "general orchestration agent skill", written over time.
+
+## What a night of tests is for (24 December 2026, 21:10)
+- His words: "today's goal is not the best video or so, but for the general skills (for orchestrator, for the designer as you give it the reference video). And the second goal is the overall designs."
+- So when he sets tests going, the videos are evidence. What he wants at the end is the general skill and the design. Do not drift into polishing one video.

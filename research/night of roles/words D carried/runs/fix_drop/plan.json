@@ -1,0 +1,307 @@
+{
+ "phrases": [
+  {
+   "units": [
+    1
+   ],
+   "key": "paper",
+   "ground": "paper",
+   "place": "low",
+   "line": "one flat uncreased sheet, face-on, slides in and lies still by \"paper\"",
+   "beside": [],
+   "act": "-"
+  },
+  {
+   "units": [
+    2
+   ],
+   "key": "nothing",
+   "ground": "paper",
+   "place": "small",
+   "line": "the same sheet turns edge-on at \"nothing\" until only a hairline is left",
+   "beside": [],
+   "act": "lean nothing"
+  },
+  {
+   "units": [
+    3
+   ],
+   "key": "tenth",
+   "ground": "paper",
+   "place": "low",
+   "line": "the hairline, seen very close from the side, one single layer; \"0.1 mm\" printed beside its edge on \"millimetre\"",
+   "beside": [],
+   "act": "-"
+  },
+  {
+   "units": [
+    4
+   ],
+   "key": "fold",
+   "ground": "paper",
+   "place": "off",
+   "line": "the sheet tilts to show its face; on \"fold\" its right half lifts and closes over the left half",
+   "beside": [],
+   "act": "lift fold"
+  },
+  {
+   "units": [
+    5
+   ],
+   "key": "Two",
+   "ground": "paper",
+   "place": "off",
+   "line": "side view: exactly 2 layers joined by one rounded fold at the left; \"2\" printed on it on \"Two\"",
+   "beside": [],
+   "act": "punch Two"
+  },
+  {
+   "units": [
+    6
+   ],
+   "key": "again",
+   "ground": "paper",
+   "place": "off",
+   "line": "on \"again\" the 2-layer strip folds in half once more and is still closing, half as wide",
+   "beside": [],
+   "act": "-"
+  },
+  {
+   "units": [
+    7
+   ],
+   "key": "Four",
+   "ground": "paper",
+   "place": "off",
+   "line": "closed at exactly 4 layers with \"4\" printed on it on \"Four\"; on \"Again\" it starts to fold once more",
+   "beside": [],
+   "act": "punch Four"
+  },
+  {
+   "units": [
+    8
+   ],
+   "key": "doubles",
+   "ground": "paper",
+   "place": "off",
+   "line": "8 layers with \"8\" printed on it on \"Eight\"; on \"doubles\" an equal copy of the whole stack swings over and lands on top, making it twice as thick",
+   "beside": [],
+   "act": "punch doubles"
+  },
+  {
+   "units": [
+    9,
+    10
+   ],
+   "key": "finger",
+   "ground": "paper",
+   "place": "off",
+   "line": "on \"Seven\" it is a squat block of 128 thin layers with \"7\" printed on it; on \"finger\" a finger lies down beside it, the same thickness",
+   "beside": [],
+   "act": "-"
+  },
+  {
+   "units": [
+    11
+   ],
+   "key": "give up",
+   "ground": "paper",
+   "place": "off",
+   "line": "the seven-fold block bends slightly under the falling words, bulges at the fold and will not close",
+   "beside": [],
+   "act": "-"
+  },
+  {
+   "units": [
+    12
+   ],
+   "key": "fights",
+   "ground": "paper",
+   "place": "off",
+   "line": "the bent block snaps straight on \"fights\", jumps and throws the words off, then lands as the same squat block",
+   "beside": [],
+   "act": "-"
+  },
+  {
+   "units": [
+    13
+   ],
+   "key": "numbers",
+   "ground": "blue",
+   "place": "off",
+   "line": "the seven-fold block sits calm and upright; its printed \"7\" begins to glow on \"numbers\"",
+   "beside": [],
+   "act": "-"
+  },
+  {
+   "units": [
+    14,
+    15
+   ],
+   "key": "head",
+   "ground": "blue",
+   "place": "off",
+   "line": "on \"folding\" the block folds by itself with no hands and gets thicker; on \"head\" it floats up a little, its edges glowing",
+   "beside": [],
+   "act": "lift head"
+  },
+  {
+   "units": [
+    16
+   ],
+   "key": "hand",
+   "ground": "blue",
+   "place": "off",
+   "line": "on \"Ten\" it is a block of paper layers with \"10\" printed on it; on \"hand\" an open hand stands beside it, as wide as the block is high",
+   "beside": [],
+   "act": "-"
+  },
+  {
+   "units": [
+    17,
+    18
+   ],
+   "key": "tallest",
+   "ground": "blue",
+   "place": "off",
+   "line": "on \"Twenty-three\" the block shoots up into a layered paper tower with \"23\" printed on it; on \"tallest\" its top passes the tip of the Burj Khalifa by a little",
+   "beside": [],
+   "act": "lift taller"
+  },
+  {
+   "units": [
+    19
+   ],
+   "key": "space",
+   "ground": "night",
+   "place": "off",
+   "line": "on \"Thirty\" the tower stretches into a thin layered column with \"30\" printed on it; on \"space\" its top crosses the edge of space, stars around it and the curve of the Earth at its foot",
+   "beside": [],
+   "act": "-"
+  },
+  {
+   "units": [
+    20,
+    21
+   ],
+   "key": "Moon",
+   "ground": "night",
+   "place": "off",
+   "line": "on \"Forty-two\" the column runs upward from a small Earth with \"42\" printed on it; on \"passed\" its top goes by the Moon and stops a little beyond it",
+   "beside": [],
+   "act": "punch passed"
+  },
+  {
+   "units": [
+    22,
+    23
+   ],
+   "key": "million",
+   "ground": "night",
+   "place": "off",
+   "line": "the column stands still past the Moon, \"42\" printed large on it on \"Forty-two\"",
+   "beside": [],
+   "act": "strike million"
+  },
+  {
+   "units": [
+    24
+   ],
+   "key": "thousand",
+   "ground": "night",
+   "place": "off",
+   "line": "the same column, unmoved, \"42\" still on it",
+   "beside": [],
+   "act": "strike thousand"
+  },
+  {
+   "units": [
+    25
+   ],
+   "key": "doubling",
+   "ground": "night",
+   "place": "off",
+   "line": "on \"doubling\" the lower half of the column lights up, then the equal upper half, showing that the last fold made half of the height",
+   "beside": [],
+   "act": "split doubling"
+  },
+  {
+   "units": [
+    26,
+    27
+   ],
+   "key": "nothing",
+   "ground": "night",
+   "place": "off",
+   "line": "on \"looks\" the column drops back down to the first edge-on hairline, one layer; it stays a hairline on the second \"nothing\"",
+   "beside": [],
+   "act": "lean nothing"
+  },
+  {
+   "units": [
+    28
+   ],
+   "key": "everything",
+   "ground": "night",
+   "place": "off",
+   "line": "still a hairline on \"nothing\"; on \"everything\" it bursts upward in doubling steps until its red layers fill the whole picture",
+   "beside": [],
+   "act": "punch everything"
+  },
+  {
+   "units": [
+    29
+   ],
+   "key": "small",
+   "ground": "paper",
+   "place": "off",
+   "line": "on \"small\" it is again the squat seven-fold block, tiny and alone, with nothing printed on it",
+   "beside": [],
+   "act": "-"
+  },
+  {
+   "units": [
+    30
+   ],
+   "key": "failing",
+   "ground": "paper",
+   "place": "off",
+   "line": "the squat block sits firm and square, closer now, and does not bend",
+   "beside": [],
+   "act": "strike failing"
+  },
+  {
+   "units": [
+    31
+   ],
+   "key": "seven",
+   "ground": "paper",
+   "place": "off",
+   "line": "the same squat 128-layer block as before; \"7\" appears printed on it on \"seven\"",
+   "beside": [],
+   "act": "punch seven"
+  },
+  {
+   "units": [
+    32
+   ],
+   "key": "Keep",
+   "ground": "paper",
+   "place": "off",
+   "line": "on \"folding\" the block's top half lifts slightly, closes over softly into one more fold, and it rests, still and whole",
+   "beside": [],
+   "act": "-"
+  }
+ ],
+ "beside": {
+  "finger": "0.013",
+  "hand": "0.1",
+  "burj_khalifa": "828",
+  "edge_of_space": "100000",
+  "moon": "384400000"
+ },
+ "thing": "folded sheet",
+ "what": "one sheet of red paper that begins flat and face-on, turns edge-on into a hairline, folds in half into a stack of 2, 4, 8 and then 128 layers (a squat block with a rounded fold on one side and loose edges on the other), then grows straight up from the same base into a hand-high block, a tower, a column into space and a column past the Moon, and at the end is the small seven-fold block again",
+ "colour": "red",
+ "unit": "metre"
+}

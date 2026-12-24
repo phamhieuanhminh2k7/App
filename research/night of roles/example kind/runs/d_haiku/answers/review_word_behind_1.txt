@@ -1,0 +1,1 @@
+{"ok": false, "why": "Settings omit the small words under his face (words 37-41, not 42)."}

@@ -1,0 +1,451 @@
+{
+ "look": {
+  "colours": {
+   "paper": "#FBF3E4",
+   "ink": "#1C1008",
+   "red": "#D8321A",
+   "night": "#1F0F0A",
+   "sun": "#FFB82E",
+   "wine": "#8E0F1C",
+   "accent": "#EE5224",
+   "hot": "#FF7A3A",
+   "blue": "#4A2FC0",
+   "white": "#FFFBF3"
+  },
+  "grounds": {
+   "paper": {
+    "text": "ink",
+    "key": "red"
+   },
+   "night": {
+    "text": "paper",
+    "key": "sun"
+   },
+   "sun": {
+    "text": "ink",
+    "key": "wine"
+   }
+  }
+ },
+ "moments": [
+  {
+   "first": 0,
+   "last": 4,
+   "hero": 2,
+   "agent": "build_poster",
+   "ground": "paper",
+   "enter": "clear",
+   "pic": "sheet",
+   "says": "sheet stands with PAPER on it",
+   "to": null,
+   "show": [
+    "'sheet' is the biggest word",
+    "the drawing shows: sheet stands with PAPER on it"
+   ],
+   "carry": null,
+   "drift": 0
+  },
+  {
+   "first": 5,
+   "last": 7,
+   "hero": 7,
+   "agent": "sink_small",
+   "ground": "paper",
+   "enter": "cut",
+   "pic": null,
+   "says": "",
+   "to": null,
+   "show": [
+    "'nothing' is the biggest word"
+   ],
+   "carry": null,
+   "drift": 0
+  },
+  {
+   "first": 8,
+   "last": 12,
+   "hero": 12,
+   "agent": "circle_point",
+   "ground": "paper",
+   "enter": "push_up",
+   "pic": "hairline",
+   "says": "arrows pinch a 0.1 mm thin line",
+   "to": null,
+   "show": [
+    "'millimetre' is the biggest word",
+    "the drawing shows: arrows pinch a 0.1 mm thin line"
+   ],
+   "carry": null,
+   "drift": 0
+  },
+  {
+   "first": 13,
+   "last": 17,
+   "hero": 16,
+   "agent": "build_poster",
+   "ground": "paper",
+   "enter": "push_left",
+   "pic": "folding",
+   "says": "sheet folds once, 1 to 2 layers",
+   "to": 2,
+   "show": [
+    "'two' is the biggest word",
+    "the drawing shows: sheet folds once, 1 to 2 layers"
+   ],
+   "carry": null,
+   "drift": 0
+  },
+  {
+   "first": 18,
+   "last": 22,
+   "hero": 22,
+   "agent": "number_hero",
+   "ground": "paper",
+   "enter": "cut",
+   "pic": "grid",
+   "says": "creases double layers 2 to 4 to 8",
+   "to": 8,
+   "show": [
+    "'eight' is the biggest word",
+    "the drawing shows: creases double layers 2 to 4 to 8"
+   ],
+   "carry": null,
+   "drift": 0
+  },
+  {
+   "first": 23,
+   "last": 28,
+   "hero": 25,
+   "agent": "stretch_word",
+   "ground": "paper",
+   "enter": "push_up",
+   "pic": "column",
+   "says": "column doubles 8 to 16 layers",
+   "to": 16,
+   "show": [
+    "'doubles' is the biggest word",
+    "the drawing shows: column doubles 8 to 16 layers"
+   ],
+   "carry": null,
+   "drift": 0
+  },
+  {
+   "first": 29,
+   "last": 34,
+   "hero": 29,
+   "agent": "number_hero",
+   "ground": "paper",
+   "enter": "cut",
+   "pic": "block",
+   "says": "paper block grows 16 to 128 layers",
+   "to": 128,
+   "show": [
+    "'seven' is the biggest word",
+    "the drawing shows: paper block grows 16 to 128 layers"
+   ],
+   "carry": null,
+   "drift": 0
+  },
+  {
+   "first": 35,
+   "last": 40,
+   "hero": 40,
+   "agent": "fall_away",
+   "ground": "paper",
+   "enter": "push_left",
+   "pic": null,
+   "says": "",
+   "to": null,
+   "show": [
+    "'up' is the biggest word"
+   ],
+   "carry": null,
+   "drift": 0
+  },
+  {
+   "first": 41,
+   "last": 44,
+   "hero": 43,
+   "agent": "shake_word",
+   "ground": "paper",
+   "enter": "cut",
+   "pic": "push",
+   "says": "hands press paper block, shake, fly off",
+   "to": null,
+   "show": [
+    "'fights' is the biggest word",
+    "the drawing shows: hands press paper block, shake, fly off"
+   ],
+   "carry": null,
+   "drift": 0
+  },
+  {
+   "first": 45,
+   "last": 49,
+   "hero": 47,
+   "agent": "build_poster",
+   "ground": "paper",
+   "enter": "push_left",
+   "pic": "parade",
+   "says": "row of x2 signs marches on and on",
+   "to": null,
+   "show": [
+    "'never' is the biggest word",
+    "the drawing shows: row of x2 signs marches on and on"
+   ],
+   "carry": null,
+   "drift": 0
+  },
+  {
+   "first": 50,
+   "last": 55,
+   "hero": 55,
+   "agent": "quiet_line",
+   "ground": "paper",
+   "enter": "clear",
+   "pic": null,
+   "says": "",
+   "to": null,
+   "show": [
+    "'head' is the biggest word"
+   ],
+   "carry": null,
+   "drift": 0
+  },
+  {
+   "first": 56,
+   "last": 61,
+   "hero": 56,
+   "agent": "number_hero",
+   "ground": "paper",
+   "enter": "push_up",
+   "pic": "beside",
+   "says": "column 7 to 10 beside hand",
+   "to": 10,
+   "show": [
+    "'ten' is the biggest word",
+    "the drawing shows: column 7 to 10 beside hand"
+   ],
+   "carry": null,
+   "drift": 0
+  },
+  {
+   "first": 62,
+   "last": 69,
+   "hero": 63,
+   "agent": "stretch_word",
+   "ground": "paper",
+   "enter": "push_up",
+   "pic": "beside",
+   "says": "column 10 to 23 beside building",
+   "to": 23,
+   "show": [
+    "'taller' is the biggest word",
+    "the drawing shows: column 10 to 23 beside building"
+   ],
+   "carry": null,
+   "drift": 0
+  },
+  {
+   "first": 70,
+   "last": 74,
+   "hero": 70,
+   "agent": "number_hero",
+   "ground": "night",
+   "enter": "wipe_up",
+   "pic": "space",
+   "says": "column 23 to 30 rises into space",
+   "to": 30,
+   "show": [
+    "'thirty' is the biggest word",
+    "the drawing shows: column 23 to 30 rises into space"
+   ],
+   "carry": null,
+   "drift": 0
+  },
+  {
+   "first": 75,
+   "last": 82,
+   "hero": 82,
+   "agent": "build_poster",
+   "ground": "night",
+   "enter": "zoom",
+   "pic": "moon",
+   "says": "column 30 to 42 passes the Moon",
+   "to": 42,
+   "show": [
+    "'moon' is the biggest word",
+    "the drawing shows: column 30 to 42 passes the Moon"
+   ],
+   "carry": null,
+   "drift": 0
+  },
+  {
+   "first": 83,
+   "last": 83,
+   "hero": 83,
+   "agent": "slam_huge",
+   "ground": "night",
+   "enter": "cut",
+   "pic": "figure",
+   "says": "giant 42 beats once",
+   "to": 42,
+   "show": [
+    "'fortytwo' is the biggest word",
+    "the drawing shows: giant 42 beats once"
+   ],
+   "carry": null,
+   "drift": 0
+  },
+  {
+   "first": 84,
+   "last": 89,
+   "hero": 86,
+   "agent": "strike_out",
+   "ground": "night",
+   "enter": "push_left",
+   "pic": null,
+   "says": "",
+   "to": null,
+   "show": [
+    "'million' is the biggest word"
+   ],
+   "carry": null,
+   "drift": 0
+  },
+  {
+   "first": 90,
+   "last": 94,
+   "hero": 93,
+   "agent": "circle_point",
+   "ground": "night",
+   "enter": "push_up",
+   "pic": "grid",
+   "says": "creases double 1 to 64 parts",
+   "to": 64,
+   "show": [
+    "'doubling' is the biggest word",
+    "the drawing shows: creases double 1 to 64 parts"
+   ],
+   "carry": null,
+   "drift": 0
+  },
+  {
+   "first": 95,
+   "last": 100,
+   "hero": 100,
+   "agent": "sink_small",
+   "ground": "night",
+   "enter": "clear",
+   "pic": "hairline",
+   "says": "arrows pinch one hair-thin paper line",
+   "to": null,
+   "show": [
+    "'nothing' is the biggest word",
+    "the drawing shows: arrows pinch one hair-thin paper line"
+   ],
+   "carry": null,
+   "drift": 0
+  },
+  {
+   "first": 101,
+   "last": 104,
+   "hero": 103,
+   "agent": "quiet_line",
+   "ground": "night",
+   "enter": "clear",
+   "pic": null,
+   "says": "",
+   "to": null,
+   "show": [
+    "'it' is the biggest word"
+   ],
+   "carry": null,
+   "drift": 0
+  },
+  {
+   "first": 105,
+   "last": 105,
+   "hero": 105,
+   "agent": "flood_hit",
+   "ground": "sun",
+   "enter": "flood",
+   "pic": "line_burst",
+   "says": "one thin line doubles, floods the screen",
+   "to": null,
+   "show": [
+    "'everything' is the biggest word",
+    "the drawing shows: one thin line doubles, floods the screen"
+   ],
+   "carry": null,
+   "drift": 0
+  },
+  {
+   "first": 106,
+   "last": 113,
+   "hero": 109,
+   "agent": "circle_point",
+   "ground": "paper",
+   "enter": "wipe_up",
+   "pic": "tiny",
+   "says": "tiny paper block alone in empty space",
+   "to": null,
+   "show": [
+    "'small' is the biggest word",
+    "the drawing shows: tiny paper block alone in empty space"
+   ],
+   "carry": null,
+   "drift": 0
+  },
+  {
+   "first": 114,
+   "last": 118,
+   "hero": 118,
+   "agent": "tip_over",
+   "ground": "paper",
+   "enter": "push_left",
+   "pic": null,
+   "says": "",
+   "to": null,
+   "show": [
+    "'failing' is the biggest word"
+   ],
+   "carry": null,
+   "drift": 0
+  },
+  {
+   "first": 119,
+   "last": 125,
+   "hero": 125,
+   "agent": "number_hero",
+   "ground": "paper",
+   "enter": "push_up",
+   "pic": "folding",
+   "says": "sheet folds again, 1 to 7 folds",
+   "to": 7,
+   "show": [
+    "'seven' is the biggest word",
+    "the drawing shows: sheet folds again, 1 to 7 folds"
+   ],
+   "carry": null,
+   "drift": 0
+  },
+  {
+   "first": 126,
+   "last": 127,
+   "hero": 126,
+   "agent": "final_hold",
+   "ground": "paper",
+   "enter": "clear",
+   "pic": null,
+   "says": "",
+   "to": null,
+   "show": [
+    "'keep' is the biggest word"
+   ],
+   "carry": null,
+   "drift": 0
+  }
+ ],
+ "code_mended": []
+}

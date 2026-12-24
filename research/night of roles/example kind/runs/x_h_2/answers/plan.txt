@@ -1,0 +1,22 @@
+{"thing": "He was the bottleneck every question went through, until he wrote each answer down once.", "rows": [
+{"m": 1, "a": "talk", "slant": null},
+{"m": 2, "a": "punch_in", "slant": null, "up": ["slant"]},
+{"m": 3, "a": "talk", "slant": null},
+{"m": 4, "a": "head_labels", "idea": "Question labels join one by one to his head by drawn curves", "obj": null, "big": null, "slant": null, "at": "bottom", "in": "cut", "must": ["Label 'Where is the invoice?' joins his head on word 22; 'What do we charge?' on word 25", "Label 'Who calls?' joins his head on word 27, with all three curves ending on him"]},
+{"m": 5, "a": "same"},
+{"m": 6, "a": "same"},
+{"m": 7, "a": "word_behind", "idea": "The giant word IMPORTANT stands behind the speaker", "obj": null, "big": 36, "slant": null, "at": "bottom", "in": "cut", "must": ["'IMPORTANT' appears behind him on word 36, not earlier"]},
+{"m": 8, "a": "punch_in", "slant": null},
+{"m": 9, "a": "big_word", "idea": "Light page with one huge serif word, BOTTLENECK, small words around it", "obj": null, "big": 42, "slant": null, "at": "top", "in": "flash", "must": ["Huge 'bottleneck' appears on word 42"]},
+{"m": 10, "a": "talk", "slant": null, "up": ["picture", "slant"]},
+{"m": 11, "a": "same"},
+{"m": 12, "a": "punch_in", "slant": 56},
+{"m": 13, "a": "one_object", "idea": "A single written sheet lands as the start of a paper pile", "obj": "pile-of-paper", "big": 69, "slant": null, "at": "top", "in": "blur", "must": ["One sheet, a very low pile, settles on the page on word 66", "Huge 'once' appears on word 69"]},
+{"m": 14, "a": "talk", "slant": null},
+{"m": 15, "a": "punch_in", "slant": 75},
+{"m": 16, "a": "talk", "slant": null},
+{"m": 17, "a": "one_object", "idea": "The same paper pile, now grown very tall, under a huge 200", "obj": "pile-of-paper", "big": 81, "slant": null, "at": "top", "in": "flash", "must": ["The paper pile from moment 13 shoots up tall on word 81", "Huge '200' appears on word 81 with 'pages' readable on word 83"], "up": ["slant"]},
+{"m": 18, "a": "talk", "slant": null, "up": ["picture"]},
+{"m": 19, "a": "same"},
+{"m": 20, "a": "words_beside", "idea": "Words stack beside his head, keeping three weeks readable, then 'Now she needs'", "obj": null, "big": null, "slant": null, "at": "right", "in": "cut", "must": ["'three weeks' is readable beside his head on words 95 and 96", "No end number is shown; 'Now she needs' appears on words 97 to 99"], "up": ["slant"]}
+]}

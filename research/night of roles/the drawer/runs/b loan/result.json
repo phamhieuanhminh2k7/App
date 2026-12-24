@@ -1,0 +1,44 @@
+{
+ "rows": [
+  {
+   "name": "stack",
+   "path": "runs\\b loan\\stack again.py",
+   "faults": [],
+   "first_faults": [
+    "states 0 and 1 look the same"
+   ]
+  },
+  {
+   "name": "bracket",
+   "path": "runs\\b loan\\bracket.py",
+   "faults": [],
+   "first_faults": []
+  },
+  {
+   "name": "plant",
+   "path": "runs\\b loan\\plant again.py",
+   "faults": [],
+   "first_faults": [
+    "nothing moves between states 0 and 1: it jumps (use s as a continuous number, e.g. state(s,[v0,v1,v2]))"
+   ]
+  },
+  {
+   "name": "snowball",
+   "path": "runs\\b loan\\snowball.py",
+   "faults": [],
+   "first_faults": []
+  }
+ ],
+ "cost": {
+  "dollars": 0.102178,
+  "model_seconds": 64.60000000000001,
+  "calls": 3,
+  "out_tokens": 8748
+ },
+ "per": {
+  "stack": 0.02564,
+  "bracket": 0,
+  "plant": 0.01909,
+  "snowball": 0
+ }
+}

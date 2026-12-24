@@ -1,0 +1,47 @@
+**Object card:** ice block | start: 100% of a fridge-sized block | step: 1 hour keeps 9/10 of what is left | steps: 0, 1, 7, 24, 48 h (code computes values) | ground blue throughout
+
+| # | Agent | First | Last | Note (stress in capitals) |
+|---|---|---|---|---|
+| 1 | Object starter | 1 | 4 | turn_up, label ICE, stress ICE |
+| 2 | Neighbour stager | 5 | 9 | true-size FRIDGE block, unstressed |
+| 3 | Word setter | 10 | 15 | stress LAST, block still |
+| 4 | Returner | 16 | 17 | full block alone, HOUR |
+| 5 | Object changer | 18 | 22 | split_stack, one TENTH leaves |
+| 6 | Word setter | 23 | 25 | stress LEFT |
+| 7 | Word setter | 26 | 28 | stress ONE |
+| 8 | Object changer | 29 | 32 | label 1 h, GONE |
+| 9 | Object changer | 33 | 36 | shrink ×4, label HALF |
+| 10 | Word actor | 37 | 41 | HAND presses on block |
+| 11 | Word setter | 42 | 43 | stress COLD |
+| 12 | Object answerer | 44 | 45 | squash_rebound on STILL |
+| 13 | Word setter | 46 | 48 | stress DAY |
+| 14 | Object changer | 49 | 54 | shrink ×4, under TENTH |
+| 15 | Neighbour stager | 55 | 59 | true-size SHOEBOX, size unsure |
+| 16 | Returner | 60 | 61 | block alone, TWO DAYS |
+| 17 | Holder | 62 | 63 | nothing moves |
+| 18 | Object changer | 64 | 64 | shrink, giant CUBE, unsure |
+| 19 | Word setter | 65 | 69 | stress NOBODY |
+| 20 | Returner | 70 | 71 | full fridge-sized block returns |
+| 21 | Object changer | 72 | 74 | one slice leaves, NOTHING |
+| 22 | Object changer | 75 | 81 | split_stack, label SAVINGS |
+| 23 | Runner | 82 | 83 | slow mark, stress MONTH |
+| 24 | Object answerer | 84 | 88 | rock on NOT |
+| 25 | Word setter | 89 | 91 | stress NOTICE |
+| 26 | Object changer | 92 | 96 | shrink ×4 to CUBE |
+
+MISSING:
+- Melting (drips, puddle, softened corners) is not a listed movement. `shrink` and `split_stack` stand in.
+- A block turning into a small cube (18, 26) is a change of shape, which is not listed.
+- The camera can only `pull_back` or stay `still`. It cannot move in on the shrunken ice, so the last cubes will be very small.
+- Scale rider only covers growth. Nothing covers a long ride down in size.
+- A hand cannot be drawn, so the word HAND stands in for it (10).
+
+STUCK:
+- **Shoebox size:** if the fridge holds about 700 L, a day leaves about 8%, or 56 L. That is several shoeboxes. The shoebox is drawn at true size and the text's claim is marked unsure.
+- **Cube size:** two days leaves about 0.6%, or 4.5 L. That is far bigger than an ice cube. Please check words 55–64 with the writer.
+- **Length:** 96 words at 2.8 words a second is about 34 s, under the 40–50 s set for the look.
+- **Removing a neighbour:** Object changer cannot take over `object_and_neighbour`. I used Returner (4, 16) to clear it, which stretches its purpose.
+- **Largest change:** I put it on word 64, right at the start of the last third. Rule 24 pairs the hold with Flooder, but filling the frame would contradict "small", so I used `shrink`.
+- **Savings:** the sheet does not say whether the object may be relabelled to stand for a second subject. I relabelled it SAVINGS (22).
+- **Seven and 24 hours:** `times` stops at 4, so the label has to pass through the other steps (9, 14).
+- **Ending:** rule 27 assumes a place the viewer was told he is at, and there is none. For rule 39, the opening has no verb done to the block, so the ending repeats the shrinking instead.

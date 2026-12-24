@@ -1,0 +1,1 @@
+All three phrases (11, 13, 19) are grouped into the two lines the director asked for, with the split words and line breaks matching the order. No layout changes are needed.

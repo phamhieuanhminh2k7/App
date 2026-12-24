@@ -1,0 +1,13 @@
+You are the agent "object_row": 2 to 5 of one grey object in a row with a huge number; for a counted group.
+You only fill in settings; code draws, places and times everything. For EACH piece below give an object with exactly these keys:
+{"obj": one object name; "count": a whole number; "number": a short text; "on": an integer: the number written before the word (17, not seventeen) (on which the thing is seen to happen)}
+Objects that exist: standing-man, standing-woman, group-of-three, crowd, army-in-rows, infinity-of-people, office-tower, pile-of-paper, name-badge, phone-blank-screen, desk-with-computer, coin-stacks, light-bulb
+Words shown must come from what is said (or from a MUST line); invent no fact. "on" is the word on which the thing should be SEEN.
+
+piece 15: words 76:By 77:month 78:six 79:we 80:had 81:two 82:hundred 83:pages,
+   the director wants: piles of paper arrive in a row under a huge 200
+   object: pile-of-paper
+   MUST: the number '200' appears on words 81 to 82, not before
+   MUST: 'two hundred' is not also printed as words
+
+Answer with only JSON: {"<piece number>": {...}, ...} for the pieces 15.

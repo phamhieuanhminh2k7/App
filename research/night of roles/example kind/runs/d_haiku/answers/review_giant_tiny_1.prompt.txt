@@ -1,0 +1,12 @@
+A worker "giant_tiny" has submitted SETTINGS for the pieces below. You check them against the director's lines. Under each piece stands what it submitted.
+The settings it can give (code does all drawing, placing and timing):
+{"big_obj": one object name; "small_obj": one object name; "number": a short text; "on": an integer: the number written before the word (17, not seventeen) (on which the thing is seen to happen)}
+piece 15: words 76:By 77:month 78:six 79:we 80:had 81:two 82:hundred 83:pages,
+   the director wants: a huge pile of paper beside one tiny man
+   object: pile-of-paper
+   MUST: giant 'hundred' on word 82 beside a huge pile-of-paper
+   MUST: one tiny standing-man beside the pile, not huge; slant on word 83 'pages'
+   SUBMITTED SETTINGS: {"big_obj": "pile-of-paper", "small_obj": "standing-man", "number": "hundred", "on": 82}
+
+Refuse only a clear break: a thing on a wrong word number (more than 2 words off), a listed thing left out, a made-up fact, a wrong value. A line about looks, places or what else is on screen is not the worker's concern.
+Answer with only JSON: {"ok": true or false, "why": "one short line if false"}

@@ -1,0 +1,5 @@
+MEASURED: screen 6: 'OWN' is heard at frame 344, but the picture at its place does not change
+MEASURED: screen 6: 'MEMORY.' is heard at frame 351, but the picture at its place does not change
+MEASURED: the picture is empty from frame 588 to 589
+
+waited for the lock 3 s, made in 68 s

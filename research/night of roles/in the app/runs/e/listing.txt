@@ -1,0 +1,23 @@
+1. units [1, 2] "One night. Every page." | reader: Key word 'night'; a moment.; colour: Phrase 1: deep night ground, pale type.; picture: night_sky: crescent moon among stars, there on 'night'; nothing struck out.
+2. units [3] "Stacked to the ceiling." | reader: Key word 'ceiling'; loud.; motion: Push up; 'ceiling' rises into place.; picture: pages: one heap of pages grows from 'Stacked' and reaches the ceiling line on 'ceiling'.
+3. units [4] "You read until the words blur." | reader: Key word 'blur'.; picture: book: open book; its lines blur on 'blur', not before.
+4. units [5] "It feels finished." | reader: Key word 'finished'; quiet talk, smaller.
+5. units [6] "But memory leaks." | reader: Key word 'leaks'; loud.; colour: The look turns: a new cold, alarming ground set.; motion: Flood in; 'leaks' sinks downward on 'leaks' and stays readable.; picture: leak: full jar named 'memory'; it leaks and the level sinks on 'leaks'.
+6. units [7] "Around eighteen eighty-five," | reader: Key words 'eighteen eighty-five'; quiet.; shapes: Running number that settles on 1885.
+7. units [8] "Hermann Ebbinghaus tested his own memory." | reader: Key word 'own'.; picture: paper: one sheet titled 'Ebbinghaus'; a big ? mark appears on 'memory'.
+8. units [9] "He learned lists of nonsense syllables." | reader: Key word 'nonsense'.; picture: cards: 3 cards 'DAX', 'BOK', 'YAT', arriving one by one from 'lists' through 'syllables'.
+9. units [10, 11] "One day later, he learned a list again." | reader: Key word 'again'.; picture: sunrise: sun rises over the horizon on 'later', named 'one day later'; the type leaves those words to the type, so write no label if it repeats them.
+10. units [12, 13] "This time, he saved only about a third of the work." | reader: Key word 'third'; loud.; shapes: Filling bar tied to 'third': fills to one third on 'third' and stops; no other number.
+11. units [14] "So split the stack." | reader: Key word 'split'; loud.; colour: The look turns: a warm, hopeful ground set.; motion: 'split' splits apart on 'split', then stays readable.; picture: pages (piles 3): the same tall heap splits into three smaller heaps on 'split'.
+12. units [15, 16] "A little today. A little another day." | reader: Key word 'little'.; layout: Two lines: 'A little today' / 'A little another day'.; picture: days: calendar squares; one ticked on 'today', a later one ticked on the second 'day'; no names on them.
+13. units [17] "Researchers combined hundreds of comparisons:" | reader: Key word 'hundreds'.; picture: many: hundreds of small sheets fly together into a field, on 'hundreds'.
+14. units [18] "learning in one block, or spread out in time." | reader: Key word 'spread'.; layout: 'learning in one block' tight together / 'or spread out in time' widely set.; motion: 'spread out' scatters a little apart on 'spread', staying readable.
+15. units [19] "One block left about thirty-seven percent remembered." | reader: Key words 'thirty-seven percent'; loud.; picture: blocks: only one block, named 'one block', true height 37, label '37%', rising on 'thirty-seven'; nothing about 47 yet.
+16. units [20, 21] "Spread out, about forty-seven percent. Those are averages." | reader: Key words 'forty-seven percent'; loud. 'about' and 'averages' stay visible.; picture: blocks: 'one block' 37% stays; beside it 'spread out' rises to true height 47, label '47%', on 'forty-seven', not before.
+17. units [22] "They come from word lists and similar." | reader: Key word 'lists'; quiet talk, smaller.
+18. units [23] "No promise for your exam." | reader: Key word 'promise'.; picture: paper: one sheet titled 'exam'; a big ? mark appears on 'exam'.
+19. units [24] "But your next one is coming." | reader: Key word 'next'; a moment.; colour: The look turns: a fresh morning ground set.
+20. units [25, 26] "Open the book early. Close it." | reader: Key word 'early'.; layout: Two lines: 'Open the book early' / 'Close it'.; picture: book: starts closed, opens on 'Open', closes on 'Close'.
+21. units [27] "Come back tomorrow." | reader: Key word 'tomorrow'.; picture: again: a ring arrow goes round on 'back'.
+22. units [28] "Not one night." | reader: Key word 'Not'; loud.; picture: night_sky: the moon from the start returns; it is struck out on 'one', the 2nd word.
+23. units [29] "Give it more days." | reader: Key word 'days'; a moment.; picture: days: several calendar squares ticked one by one from 'more' to 'days', no names; then all hold still.

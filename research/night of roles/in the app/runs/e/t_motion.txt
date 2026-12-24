@@ -1,0 +1,5 @@
+## part 1: enter
+{"2": "push up", "5": "flood", "11": "wipe"}
+
+## part 1: act
+{"2": {"in": "rise", "do": "lift", "of": "ceiling."}, "5": {"in": "drop", "do": "fall", "of": "leaks."}, "11": {"in": "pop", "do": "split", "of": "split"}}

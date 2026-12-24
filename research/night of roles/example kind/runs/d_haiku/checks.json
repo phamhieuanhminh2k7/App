@@ -1,0 +1,12 @@
+{
+ "changes_a_minute": 29,
+ "pictures": 12,
+ "longest_s": 5.16,
+ "faults": [
+  "32.7 s giant_tiny: 'hundred' leaves the picture",
+  "39.5 s one_object: words on words 'four' / 'days.'",
+  "39.5 s one_object: 'days.' over the standing-woman",
+  "41.3 s big_word: words on words 'memory' / 'grow'",
+  "43.9 s big_word: words on words 'page' / 'does.'"
+ ]
+}

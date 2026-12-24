@@ -1,0 +1,3 @@
+Phrase 23's act now matches the director's calm entry, but its enter entry still says "clear" instead of a cut-in on "Not". Phrase 20's act still uses "punch" where the director asks for growth toward us. Both are small changes for the motion agent. The other phrases meet their lines.
+- motion: The director asks for "coming" to grow toward us, but the act's do is still "punch", which does not show growth. -> In the part 1 act for "20", change do from "punch" to "grow" and keep in "rise" and of "coming.".
+- motion: The director asks for a cut-in on "Not", but the part 1 enter entry for "23" is still "clear" rather than "cut". -> In part 1 enter, change the entry for "23" from "clear" to "cut".

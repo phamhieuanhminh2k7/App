@@ -1,0 +1,175 @@
+{
+ "palette": "blue",
+ "drawings": [
+  {
+   "name": "castle",
+   "what": "sandcastle with three towers on a beach, sea at the right",
+   "reuse": false,
+   "states": [
+    {
+     "name": "sand",
+     "seen": "whole smooth gold sandcastle, three tall towers and one flag, sea far off at the right edge"
+    },
+    {
+     "name": "washed",
+     "seen": "towers gone, only one low rounded gold lump left in shallow water, flag lying flat beside it"
+    },
+    {
+     "name": "stone",
+     "seen": "same three-tower castle, now a third larger, in thick pale stone blocks, flag up, dry ground around it"
+    },
+    {
+     "name": "holding",
+     "seen": "same stone castle with a tall wave breaking against its right side, only one small block missing, flag still up"
+    }
+   ],
+   "moves": "a wave slides in from the right and flattens the sand, then the castle rises again from the lump in stone",
+   "label": "",
+   "at": [
+    [
+     0,
+     17,
+     "big"
+    ],
+    [
+     30,
+     45,
+     "big"
+    ],
+    [
+     70,
+     77,
+     "big"
+    ]
+   ],
+   "goes": [
+    [
+     1,
+     17
+    ],
+    [
+     2,
+     40
+    ],
+    [
+     3,
+     43
+    ],
+    [
+     1,
+     70
+    ],
+    [
+     2,
+     77
+    ]
+   ]
+  },
+  {
+   "name": "brain",
+   "what": "large whole brain seen from the side, small round beads inside it",
+   "reuse": false,
+   "states": [
+    {
+     "name": "crowded",
+     "seen": "smooth uncracked brain outline packed edge to edge with about thirty dull grey beads and three large gold beads"
+    },
+    {
+     "name": "sweeping",
+     "seen": "a broom stands inside the brain, left half empty, grey beads tumbling out at the lower right, three gold beads still in place"
+    },
+    {
+     "name": "clear",
+     "seen": "no broom and no grey beads, only the three large gold beads glowing in an otherwise empty brain"
+    }
+   ],
+   "moves": "the broom sweeps left to right and pushes the grey beads out while the gold beads stay still",
+   "label": "",
+   "at": [
+    [
+     18,
+     29,
+     "big"
+    ]
+   ],
+   "goes": [
+    [
+     1,
+     24
+    ],
+    [
+     2,
+     29
+    ]
+   ]
+  },
+  {
+   "name": "book",
+   "what": "one thick book, front view, with empty space above it",
+   "reuse": false,
+   "states": [
+    {
+     "name": "open",
+     "seen": "book lies wide open, both pages covered in plain grey text lines, nothing above it"
+    },
+    {
+     "name": "shut",
+     "seen": "same book fully closed, solid bright cover facing us, no pages readable, nothing above it"
+    },
+    {
+     "name": "recalled",
+     "seen": "same closed book with one large glowing gold light bulb floating above it, short rays around the bulb"
+    }
+   ],
+   "moves": "the two pages swing together and shut, then the bulb rises out of the closed cover and lights up",
+   "label": "",
+   "at": [
+    [
+     46,
+     59,
+     "big"
+    ]
+   ],
+   "goes": [
+    [
+     1,
+     55
+    ],
+    [
+     2,
+     59
+    ]
+   ]
+  },
+  {
+   "name": "calendar",
+   "what": "wall calendar page with two rings on top and big day squares",
+   "reuse": false,
+   "states": [
+    {
+     "name": "day",
+     "seen": "page shows one single huge square, filled gold, with a thick check mark in it"
+    },
+    {
+     "name": "week",
+     "seen": "page shows seven squares in two rows, six pale and empty, only the last one filled gold with a check mark"
+    }
+   ],
+   "moves": "the one big square shrinks into first place and pales as six more squares pop in one by one, the last turning gold",
+   "label": "",
+   "at": [
+    [
+     60,
+     69,
+     "big"
+    ]
+   ],
+   "goes": [
+    [
+     1,
+     69
+    ]
+   ]
+  }
+ ]
+}

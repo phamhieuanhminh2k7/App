@@ -1,0 +1,38 @@
+{
+ "front": {
+  "file": "grey-woman-standing.png",
+  "picture": [
+   722,
+   1024
+  ],
+  "stands": [
+   317.2,
+   917.9
+  ],
+  "object": [
+   122,
+   24,
+   500,
+   965
+  ],
+  "faces": "almost straight at the viewer, a little to the left"
+ },
+ "turned": {
+  "file": "grey-woman-standing-turned.png",
+  "picture": [
+   688,
+   1024
+  ],
+  "stands": [
+   333.3,
+   876.2
+  ],
+  "object": [
+   124,
+   24,
+   545,
+   950
+  ],
+  "faces": "three quarters, turned to the right"
+ }
+}

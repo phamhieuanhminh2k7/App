@@ -1,0 +1,1 @@
+{"ok": false, "why": "Piece 16 should stand still, but 'shrink' makes the phone move; the act should be 'none'."}

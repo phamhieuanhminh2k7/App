@@ -1,0 +1,409 @@
+{
+ "name": "Map story",
+ "resources": [
+  {
+   "id": "script",
+   "name": "Script",
+   "type": "variable",
+   "kind": "text",
+   "gate": false
+  },
+  {
+   "id": "facts",
+   "name": "Facts: places, years, sizes, old outlines (may be empty)",
+   "type": "variable",
+   "kind": "text",
+   "gate": false
+  },
+  {
+   "id": "seconds",
+   "name": "Voice and the second of every word",
+   "type": "made",
+   "kind": "text",
+   "gate": false
+  },
+  {
+   "id": "units",
+   "name": "Numbered words and sentences",
+   "type": "made",
+   "kind": "text",
+   "gate": false
+  },
+  {
+   "id": "plan",
+   "name": "Plan",
+   "type": "made",
+   "kind": "text",
+   "gate": false
+  },
+  {
+   "id": "orders",
+   "name": "One order per worker",
+   "type": "made",
+   "kind": "text",
+   "gate": false
+  },
+  {
+   "id": "ground",
+   "name": "Ground table: places, courses, outlines",
+   "type": "made",
+   "kind": "text",
+   "gate": false
+  },
+  {
+   "id": "shapes",
+   "name": "Real shapes on one map",
+   "type": "made",
+   "kind": "text",
+   "gate": false
+  },
+  {
+   "id": "letters",
+   "name": "Letters table: names, tags, captions, numbers",
+   "type": "made",
+   "kind": "text",
+   "gate": false
+  },
+  {
+   "id": "acts",
+   "name": "Acts table: way in, way out, word it lands on",
+   "type": "made",
+   "kind": "text",
+   "gate": false
+  },
+  {
+   "id": "remarks",
+   "name": "Remarks on letters and acts",
+   "type": "made",
+   "kind": "text",
+   "gate": false
+  },
+  {
+   "id": "checked",
+   "name": "Checked tables",
+   "type": "made",
+   "kind": "text",
+   "gate": false
+  },
+  {
+   "id": "scenes",
+   "name": "Scene file, every place and second",
+   "type": "made",
+   "kind": "text",
+   "gate": false
+  },
+  {
+   "id": "film",
+   "name": "Film",
+   "type": "made",
+   "kind": "video",
+   "gate": false
+  }
+ ],
+ "agents": [
+  {
+   "id": "voicer",
+   "name": "Voice maker",
+   "kind": "tool",
+   "tool": "voice_words",
+   "model": null,
+   "reads": [
+    "script"
+   ],
+   "steps": [
+    {
+     "works": [
+      "take the user's recording, or make the voice with the app's voice service",
+      "write the start and end second of every word; refuse a file in which seconds are missing or all alike"
+     ],
+     "gives": [
+      "seconds"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cutter",
+   "name": "Script cutter",
+   "kind": "tool",
+   "tool": "cut_script",
+   "model": null,
+   "reads": [
+    "script",
+    "seconds"
+   ],
+   "steps": [
+    {
+     "works": [
+      "number every word, mark sentence ends and pauses over 0.3 s"
+     ],
+     "gives": [
+      "units"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "leader",
+   "name": "Leader",
+   "kind": "one",
+   "model": "opus",
+   "reads": [
+    "units",
+    "facts"
+   ],
+   "fixed": [
+    "CATALOGUE.txt",
+    "SHEET.txt",
+    "LOOK.md"
+   ],
+   "steps": [
+    {
+     "works": [
+      "plan"
+     ],
+     "gives": [
+      "plan"
+     ]
+    }
+   ],
+   "instructions": "You plan one short video that is told on one map. You read the numbered words, the facts the user gave, and three sheets: CATALOGUE (what can be called), SHEET (how to plan), LOOK (what the picture is). First read the text to its last word. Then decide what the one thing is and whose colours are on the map. Then write the plan in THE FORM of the sheet: the head, one line a call in the order of the first word. Call only names that stand in the catalogue without `not drawn`. Never give a size, a second or a place on the screen: code does that. Never write a year, a course or a size that is neither spoken nor in the facts; write it as a fact line marked unsure. Check your answer against every rule before you give it. Answer only with the plan, then MISSING: and STUCK:."
+  },
+  {
+   "id": "splitter",
+   "name": "Order splitter",
+   "kind": "tool",
+   "tool": "split_plan",
+   "model": null,
+   "reads": [
+    "plan",
+    "units"
+   ],
+   "steps": [
+    {
+     "works": [
+      "read the plan's lines; refuse an unknown ability, a word in no scene or in two, a scene that does not take over the view before it",
+      "write one order per worker: its lines, its words, the head lines, nothing else"
+     ],
+     "gives": [
+      "orders"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "surveyor",
+   "name": "Ground surveyor",
+   "kind": "one",
+   "model": "sonnet",
+   "reads": [
+    "orders",
+    "facts"
+   ],
+   "steps": [
+    {
+     "works": [
+      "ground table"
+     ],
+     "gives": [
+      "ground"
+     ]
+    }
+   ],
+   "instructions": "You write what the map must hold, so that code can fetch it. You never draw and never give a coordinate. Read the orders and the facts. Give one line for every place, area, water, course and vehicle route named in the orders: `id | name as on a present-day map | sort: country, province, town, water, river, road, area between two courses, route, old outline, town plan | from: world shelf, facts, built from other ids | sure or unsure | what to search if the shelf lacks it`. An area that lies between two courses is `built from` those two ids. A thing that no present-day map has (an old border, an old shore, streets) is `unsure` unless the facts give it. Use one id for one thing, however often it is named. Never leave out a thing because it is hard to find. Check your answer against every rule before you give it. Answer only with the lines asked for, no heading, no remark."
+  },
+  {
+   "id": "mapper",
+   "name": "Shape fetcher",
+   "kind": "tool",
+   "tool": "fetch_shapes",
+   "model": null,
+   "reads": [
+    "ground"
+   ],
+   "steps": [
+    {
+     "works": [
+      "take countries, coasts, waters and towns from the free world shelf, old outlines from the facts",
+      "cut areas between two courses, measure true sizes, choose the flat map that keeps size true for this region",
+      "list what was not found; put a hand-drawn stand-in marked unsure only where the facts describe it"
+     ],
+     "gives": [
+      "shapes"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "letterer",
+   "name": "Letterer",
+   "kind": "crew",
+   "model": "haiku",
+   "reads": [
+    "orders",
+    "units"
+   ],
+   "steps": [
+    {
+     "works": [
+      "letters table"
+     ],
+     "gives": [
+      "letters"
+     ]
+    }
+   ],
+   "crew": {
+    "rule": "one subagent per part",
+    "jobs": [
+     {
+      "name": "captions",
+      "text": "You cut a spoken text into captions. You get numbered words. Give one line per caption: `first last`. Rules: 1 to 3 words each; at most 18 letters with spaces; never over a sentence end; a name, or a number with its unit, stays together if it fits; a word that turns the meaning (but, not, still, nobody) begins a caption; every word lies in exactly one caption, in order. Check your answer against every rule before you give it. Answer only with the lines asked for, no heading, no remark."
+     },
+     {
+      "name": "names and tags",
+      "text": "You write the short letters that stand on a map. You get the plan's lines that show letters: Name, Year, Number, Speech tag, Owners with names on, Versions with name on. Give one line for each: `first last | letters | sort`, sort is one of: land, water, way, point, year, number, version, tag. Rules: a name is written as spoken, without `the`; a year is its digits; a number has its unit in the short form and only the value that is given to you; a version is the side's name with 's MAP, or BEFORE and AFTER when the two are times; a tag is 1 to 3 words the side would say, not words that are spoken at that moment; no letters for a line that needs none: write `none`. Check your answer against every rule before you give it. Answer only with the lines asked for, no heading, no remark."
+     }
+    ]
+   }
+  },
+  {
+   "id": "setter",
+   "name": "Act setter",
+   "kind": "crew",
+   "model": "haiku",
+   "reads": [
+    "orders",
+    "units"
+   ],
+   "steps": [
+    {
+     "works": [
+      "acts table"
+     ],
+     "gives": [
+      "acts"
+     ]
+    }
+   ],
+   "crew": {
+    "rule": "one subagent per part",
+    "jobs": [
+     {
+      "name": "landing words",
+      "text": "You choose the word on which each act happens. You get the plan's lines and the numbered words. Give one line per plan line: `first last | word number`. Rules: the word lies between first and last; first choice is the word the idea names in quotes; else the verb of change; else the number; else the name; never an article, never `is`. If a better word stands after `last`, still choose inside, and add ` | also later: N`. Check your answer against every rule before you give it. Answer only with the lines asked for, no heading, no remark."
+     },
+     {
+      "name": "ways",
+      "text": "You choose how each act comes and goes. You get the plan's lines. Give one line per plan line: `first last | in | out | pace`. in is one of: pop, drop, draw, spread, count, fade, travel in, travel out, slide, ride, morph, none. out is one of: fade, lift away, undraw, drain, cut with the view, stays. pace is one of: quick, normal, whole sentence. Rules: Marker pop; Sign drop; Course draw, whole sentence; Owners spread; Number and Year count or pop; Vehicle ride, whole sentence; Handing over slide; Change of shape morph; if the idea says `stays`, out is stays; the same `in` at most three times running. Check your answer against every rule before you give it. Answer only with the lines asked for, no heading, no remark."
+     }
+    ]
+   }
+  },
+  {
+   "id": "reader",
+   "name": "Table reader",
+   "kind": "crew",
+   "model": "haiku",
+   "reads": [
+    "orders",
+    "letters",
+    "acts"
+   ],
+   "steps": [
+    {
+     "works": [
+      "remarks"
+     ],
+     "gives": [
+      "remarks"
+     ]
+    }
+   ],
+   "crew": {
+    "rule": "one subagent per part",
+    "jobs": [
+     {
+      "name": "letters",
+      "text": "You check short letters on a map against the plan. For each line say `first last | ok` or `first last | wrong | what it should be`. Wrong is: a tag that repeats the words spoken at that moment, a name spelled in two ways, a number that differs from the one given, a tag over 3 words, a tag that says the opposite of what the side means. Do not judge taste. Check your answer against every rule before you give it. Answer only with the lines asked for, no heading, no remark."
+     },
+     {
+      "name": "acts",
+      "text": "You check on which word an act happens. For each line say `first last | ok` or `first last | wrong | better word number`. Wrong is: the act comes before the word that names the thing, or on a word after which nothing is different. Do not judge taste. Check your answer against every rule before you give it. Answer only with the lines asked for, no heading, no remark."
+     }
+    ]
+   }
+  },
+  {
+   "id": "checker",
+   "name": "Checker",
+   "kind": "tool",
+   "tool": "check_tables",
+   "model": null,
+   "reads": [
+    "plan",
+    "shapes",
+    "letters",
+    "acts",
+    "remarks",
+    "units"
+   ],
+   "steps": [
+    {
+     "works": [
+      "run the checks of the kind on all tables together",
+      "send each fault once to the worker who made it; what is wrong a second time falls back to the plain way"
+     ],
+     "gives": [
+      "checked"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "builder",
+   "name": "Scene builder",
+   "kind": "tool",
+   "tool": "build_map_scenes",
+   "model": null,
+   "reads": [
+    "checked",
+    "shapes",
+    "seconds"
+   ],
+   "steps": [
+    {
+     "works": [
+      "work out every place, size, colour, view and second",
+      "carry one table of what stands where from line to line, so that the view and the one thing never jump"
+     ],
+     "gives": [
+      "scenes"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "filmer",
+   "name": "Filmer",
+   "kind": "tool",
+   "tool": "film_scenes",
+   "model": null,
+   "reads": [
+    "scenes",
+    "seconds"
+   ],
+   "steps": [
+    {
+     "works": [
+      "film the scenes, run the frame checks, save six stills",
+      "join the voice"
+     ],
+     "gives": [
+      "film"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+THE SCRIPT, numbered units
+1. One night.
+2. Every page.
+3. Stacked to the ceiling.
+4. You read until the words blur.
+5. It feels finished.
+6. But memory leaks.
+7. Around eighteen eighty-five,
+8. Hermann Ebbinghaus tested his own memory.
+9. He learned lists of nonsense syllables.
+10. One day later,
+11. he learned a list again.
+12. This time,
+13. he saved only about a third of the work.
+14. So split the stack.
+15. A little today.
+16. A little another day.
+17. Researchers combined hundreds of comparisons:
+18. learning in one block, or spread out in time.
+19. One block left about thirty-seven percent remembered.
+20. Spread out,
+21. about forty-seven percent. Those are averages.
+22. They come from word lists and similar.
+23. No promise for your exam.
+24. But your next one is coming.
+25. Open the book early.
+26. Close it.
+27. Come back tomorrow.
+28. Not one night.
+29. Give it more days.
+
+THE CHEAPER PLANNER'S DRAFT, a line a moment
+1. units [1] "One night." | reader: 'night' is the key word; a moment; colour: opening look: a night set, dark ground; picture: night_sky: moon and stars come on 'night'; nothing is struck out
+2. units [2, 3] "Every page. Stacked to the ceiling." | reader: 'ceiling' is the key word; loud; picture: pages: the heap grows from 'page' and reaches the ceiling line on 'ceiling'
+3. units [4] "You read until the words blur." | reader: 'blur' is the key word; picture: book: open book; its lines blur on 'blur', not before
+4. units [5] "It feels finished." | reader: 'finished' is the key word; quiet; picture: book: the same book closes on 'finished'
+5. units [6] "But memory leaks." | reader: 'leaks' is the key word; loud, the turn; colour: the look turns here: a colder warning set; picture: leak: a full jar; the level starts to sink on 'leaks'
+6. units [7] "Around eighteen eighty-five," | reader: 'eighty-five' is the key word; talk, quiet
+7. units [8] "Hermann Ebbinghaus tested his own memory." | reader: 'Ebbinghaus' is the key word; a moment; picture: paper: one sheet titled 'MEMORY', a '?' mark comes on 'tested'
+8. units [9] "He learned lists of nonsense syllables." | reader: 'nonsense' is the key word; picture: cards: 3 cards with no real words, only '? ? ?', dealt on 'lists'
+9. units [10] "One day later," | reader: 'later' is the key word; quiet; picture: sunrise: the sun rises on 'later'
+10. units [11] "he learned a list again." | reader: 'again' is the key word; picture: again: the ring arrow goes round on 'again'
+11. units [12, 13] "This time, he saved only about a third of the work." | reader: 'third' is the key word; loud; 'about' stays visible; shapes: a filling bar tied to 'third': fills to about one third on 'third', the rest stays empty
+12. units [14] "So split the stack." | reader: 'split' is the key word; loud, the turn to the fix; colour: the look turns here: a fresh, brighter set; picture: pages: one tall heap splits into 3 smaller heaps on 'split'; motion: the key word 'split' splits in two
+13. units [15, 16] "A little today. A little another day." | reader: 'little' is the key word; picture: days: calendar squares; one is ticked on 'today', a second on 'another'
+14. units [17] "Researchers combined hundreds of comparisons:" | reader: 'hundreds' is the key word; picture: many: small sheets fly together into a field on 'hundreds'
+15. units [18] "learning in one block, or spread out in time." | reader: 'spread' is the key word; picture: split_up: one big block stands on 'block' and breaks into small ones along a line on 'spread'
+16. units [19] "One block left about thirty-seven percent remembered." | reader: 'thirty-seven' is the key word; 'about' stays visible; picture: blocks: one block named '37%' at true height, rises on 'thirty-seven'
+17. units [20, 21] "Spread out, about forty-seven percent. Those are averages." | reader: 'forty-seven' is the key word; loud; 'about' and 'averages' stay visible; picture: blocks: '37%' and '47%' side by side at true height; '47%' rises on 'forty-seven', a modest difference
+18. units [22] "They come from word lists and similar." | reader: 'lists' is the key word; talk, quiet and smaller
+19. units [23] "No promise for your exam." | reader: 'No' is the key word; a clear denial; picture: paper: one sheet titled 'EXAM' with a '?' mark on 'exam', no check
+20. units [24] "But your next one is coming." | reader: 'coming' is the key word; picture: sunrise: the sun rises on 'coming'
+21. units [25, 26] "Open the book early. Close it." | reader: 'early' is the key word; picture: book: the book opens on 'Open' and closes on 'Close'
+22. units [27] "Come back tomorrow." | reader: 'tomorrow' is the key word; picture: again: the ring arrow goes round on 'back'
+23. units [28] "Not one night." | reader: 'Not' is the key word; loud; colour: the opening night set comes back; picture: night_sky: the same moon and stars; struck out on 'night', not before
+24. units [29] "Give it more days." | reader: 'days' is the key word; the end, still; picture: days: several calendar squares ticked one by one from 'more' to 'days', then still
+
+DECISIONS PASSED UP TO YOU
+- units [8], agent reader: Key word: 'Ebbinghaus' or 'own' (he tested his own memory)?
+- units [23], agent reader: Key word of 'No promise for your exam': 'No', 'promise' or 'exam'?
+- units [28], agent picture: night_sky normally strikes on the 2nd word ('one'); write the line so the returning moon is struck on 'night', and name the key word.
+- units [29], agent picture: Best ending line and drawing for 'Give it more days', and its key word?

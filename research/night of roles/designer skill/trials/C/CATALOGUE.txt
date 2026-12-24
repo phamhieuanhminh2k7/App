@@ -1,0 +1,19 @@
+STATES: empty | one value | value and empty place | crowd | full pile | group piles | outlines | piles with outlines | open question | one unit | year | people groups | lifted pair | framed pile
+"any" = the stage may hold anything, because this call may begin with a new ground.
+Always there, not to be called: the caption, the source line, the label row, the people row, the grounds, the headings.
+
+Big opener - puts one value as the largest thing in the frame, with the group it belongs to lined up under it | takes over: empty | leaves: one value | settings: under = people, nothing
+Answer holder - moves the value aside and sets an empty dashed place of the same size next to it for a value not yet given, with a question mark after a wait | takes over: one value | leaves: value and empty place | settings: mark = after the pause, at once
+Value striker - greys a value and draws one thick stroke through it | takes over: one value, value and empty place | leaves: value and empty place | settings: none
+Crowd opener - brings every person of the count from the people row onto the stage, in rows from small to large | takes over: any | leaves: crowd | settings: way = walk, stand
+Pile maker - lets the whole fall in unit by unit as one pile while a counter runs to the full number | takes over: crowd, empty | leaves: full pile | settings: people = return to the row, stay away
+Share dealer - sends units flying from one pile, or between the groups' piles, until each group holds its share; each value lands huge and shrinks into its pile | takes over: full pile, group piles | leaves: group piles | settings: last = remainder, dealt
+Level marker - sinks the piles of one set and keeps their heights as dashed outlines with the old values | takes over: group piles | leaves: outlines | settings: turn = big heading, plain
+Pile raiser - raises new piles inside the old outlines, through them or far below them, each with its counter | takes over: outlines, piles with outlines | leaves: piles with outlines | settings: over = pass the line, stay under
+Gap asker - puts a question mark where the next value belongs and lets everything stand still | takes over: group piles, piles with outlines | leaves: open question | settings: none
+Unit close-up - fills the stage with ONE unit and fills only a part of it, with the people who share that part standing under it | takes over: open question, group piles, piles with outlines | leaves: one unit | settings: shape = round, square
+Set recall - brings back all piles and values of a set that was shown before, with its year huge beside them | takes over: one unit, any | leaves: group piles | settings: none
+Year mover - runs a huge year from an earlier one to a later one, with one dot on a line for each year | takes over: any | leaves: year | settings: none
+People regrouper - lets the people leave their blocks and stand in new groups, each with its size under it | takes over: any | leaves: people groups | settings: none
+Pile lifter - stands two groups on what each holds, so that a growing pile lifts them; the other groups go back to the row | takes over: people groups, group piles | leaves: lifted pair | settings: first = the smaller pile, the larger pile
+Frame breaker - builds a pile that just fills a frame at a lower value, hides the value, then drives the pile out through the frame to the higher one | takes over: any | leaves: framed pile | settings: hidden = question mark, nothing

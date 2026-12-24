@@ -1,0 +1,10 @@
+A worker "speaker_page" has submitted SETTINGS for the pieces below. You check them against the director's lines. Under each piece stands what it submitted.
+The settings it can give (code does all drawing, placing and timing):
+{"word": a short text}
+piece 7: words 31:I 32:thought 33:that 34:made 35:me 36:important.
+   the director wants: speaker cut out on the light page, giant blue 'important' behind his head
+   MUST: blue 'important' appears behind his head on word 36, not before
+   SUBMITTED SETTINGS: {"word": "important"}
+
+Refuse only a clear break: a thing on a wrong word number (more than 2 words off), a listed thing left out, a made-up fact, a wrong value. A line about looks, places or what else is on screen is not the worker's concern.
+Answer with only JSON: {"ok": true or false, "why": "one short line if false"}

@@ -1,0 +1,295 @@
+{
+ "who": "opus",
+ "thing": "A business stops depending on one man's head when each answer is written down once.",
+ "rows": [
+  {
+   "m": 1,
+   "a": "face_brackets",
+   "idea": "Four corner brackets snap round his face, singling him out as the only one",
+   "obj": null,
+   "big": null,
+   "slant": 6,
+   "at": "left",
+   "in": "cut",
+   "must": [
+    "The four brackets close round his face on word 6",
+    "The label reads 'the only one' and is complete on word 7"
+   ]
+  },
+  {
+   "m": 2,
+   "a": "talk",
+   "slant": 11,
+   "big": null,
+   "obj": null,
+   "at": "top",
+   "in": "cut",
+   "must": []
+  },
+  {
+   "m": 3,
+   "a": "punch_in",
+   "slant": 13,
+   "big": null,
+   "obj": null,
+   "at": "top",
+   "in": "cut",
+   "must": []
+  },
+  {
+   "m": 4,
+   "a": "head_labels",
+   "idea": "Each question becomes a label tied by a curve to his head, one more each time",
+   "obj": null,
+   "big": null,
+   "slant": 21,
+   "at": "bottom",
+   "in": "cut",
+   "must": [
+    "Exactly three labels join his head: 'invoice' on word 21, 'charge' on word 25, 'angry customer' on word 30",
+    "No label is visible before its own word; earlier labels stay until word 30 has been heard"
+   ]
+  },
+  {
+   "m": 5,
+   "a": "same",
+   "slant": null,
+   "big": null,
+   "obj": null,
+   "at": "top",
+   "in": "cut",
+   "must": []
+  },
+  {
+   "m": 6,
+   "a": "same",
+   "slant": null,
+   "big": null,
+   "obj": null,
+   "at": "top",
+   "in": "cut",
+   "must": []
+  },
+  {
+   "m": 7,
+   "a": "speaker_page",
+   "idea": "He is cut out in black and white, proud, the giant blue word behind his head",
+   "obj": null,
+   "big": 36,
+   "slant": null,
+   "at": "left",
+   "in": "flash",
+   "must": [
+    "The giant blue word 'important' appears behind his head on word 36"
+   ]
+  },
+  {
+   "m": 8,
+   "a": "word_behind",
+   "idea": "Back in the dark room, the giant word stands behind him and he blocks its middle",
+   "obj": null,
+   "big": 42,
+   "slant": null,
+   "at": "bottom",
+   "in": "cut",
+   "must": [
+    "The giant word 'bottleneck' appears behind him on word 42, not earlier",
+    "The word stays readable although he stands in front of it"
+   ]
+  },
+  {
+   "m": 9,
+   "a": "words_beside",
+   "idea": "The words stack beside his head, holiday slanted",
+   "obj": null,
+   "big": null,
+   "slant": 47,
+   "at": "right",
+   "in": "cut",
+   "must": [
+    "'holiday' appears slanted on word 47"
+   ]
+  },
+  {
+   "m": 10,
+   "a": "punch_in",
+   "slant": 50,
+   "big": null,
+   "obj": null,
+   "at": "top",
+   "in": "cut",
+   "must": []
+  },
+  {
+   "m": 11,
+   "a": "big_word",
+   "idea": "An almost empty light page with one huge plain word",
+   "obj": null,
+   "big": 56,
+   "slant": null,
+   "at": "top",
+   "in": "blur",
+   "must": [
+    "The huge serif word 'boring' appears on word 56",
+    "No object stands on the page"
+   ]
+  },
+  {
+   "m": 12,
+   "a": "pop_tags",
+   "idea": "The same three questions return as small tags popping up round his head",
+   "obj": null,
+   "big": null,
+   "slant": 63,
+   "at": "bottom",
+   "in": "cut",
+   "must": [
+    "Three tags pop up one by one from word 59 to word 63: 'invoice?', 'charge?', 'angry customer?'"
+   ]
+  },
+  {
+   "m": 13,
+   "a": "tangle_arrow",
+   "idea": "The tangle of questions pulls out into one straight blue arrow to the answer",
+   "obj": null,
+   "big": null,
+   "slant": 69,
+   "at": "bottom",
+   "in": "whip",
+   "must": [
+    "The tangle starts drawing on word 65 and pulls straight on word 67",
+    "The blue arrow points to the word 'answer'"
+   ]
+  },
+  {
+   "m": 14,
+   "a": "talk",
+   "slant": 75,
+   "big": null,
+   "obj": null,
+   "at": "top",
+   "in": "cut",
+   "must": []
+  },
+  {
+   "m": 15,
+   "a": "counting_card",
+   "idea": "A card beside his face counts the written pages up",
+   "obj": null,
+   "big": null,
+   "slant": 83,
+   "at": "bottom",
+   "in": "cut",
+   "must": [
+    "The number counts up from 0 and stops at 200 on word 82",
+    "The card is labelled 'pages'; no red bar appears"
+   ]
+  },
+  {
+   "m": 16,
+   "a": "one_object",
+   "idea": "One grey phone stands on the page, then goes completely still under the huge word",
+   "obj": "phone-blank-screen",
+   "big": 88,
+   "slant": null,
+   "at": "top",
+   "in": "blur",
+   "must": [
+    "The phone is on screen by word 86 and motionless from word 88",
+    "The huge word 'quiet' appears on word 88"
+   ]
+  },
+  {
+   "m": 17,
+   "a": "name_badges",
+   "idea": "One hanging name badge flips in for the new hire",
+   "obj": "name-badge",
+   "big": null,
+   "slant": 95,
+   "at": "bottom",
+   "in": "whip",
+   "must": [
+    "Exactly one badge flips in on word 91, reading 'new hire'"
+   ]
+  },
+  {
+   "m": 18,
+   "a": "counting_card",
+   "idea": "The training time on the card drops from three weeks to four days",
+   "obj": null,
+   "big": null,
+   "slant": 100,
+   "at": "bottom",
+   "in": "cut",
+   "must": [
+    "The card shows '3 weeks' first and '4 days' on word 100",
+    "The red bar falls and stops on word 101"
+   ]
+  },
+  {
+   "m": 19,
+   "a": "punch_in",
+   "slant": 105,
+   "big": null,
+   "obj": null,
+   "at": "top",
+   "in": "cut",
+   "must": []
+  },
+  {
+   "m": 20,
+   "a": "one_object",
+   "idea": "A grey office tower rises beside the huge word",
+   "obj": "office-tower",
+   "big": 109,
+   "slant": null,
+   "at": "left",
+   "in": "flash",
+   "must": [
+    "The tower rises and stands at full height on word 109",
+    "The huge word 'company' appears on word 109"
+   ]
+  },
+  {
+   "m": 21,
+   "a": "word_behind",
+   "idea": "The giant word page stands behind him, where bottleneck stood before",
+   "obj": null,
+   "big": 111,
+   "slant": null,
+   "at": "bottom",
+   "in": "cut",
+   "must": [
+    "The giant word 'page' appears behind him on word 111"
+   ]
+  },
+  {
+   "m": 22,
+   "a": "words_beside",
+   "idea": "The instruction stacks beside his head, once slanted",
+   "obj": null,
+   "big": null,
+   "slant": 117,
+   "at": "right",
+   "in": "cut",
+   "must": [
+    "'once' appears slanted on word 117, last in the stack"
+   ]
+  },
+  {
+   "m": 23,
+   "a": "still_place",
+   "idea": "A dim office of desks with nobody there, still, while the words land on top",
+   "obj": "desk-with-computer",
+   "big": 124,
+   "slant": null,
+   "at": "top",
+   "in": "blur",
+   "must": [
+    "Dim desks with computers fill the screen from word 118 and no person is visible",
+    "'sleep' appears on word 124 and the picture then holds still to the end"
+   ]
+  }
+ ],
+ "mended": []
+}

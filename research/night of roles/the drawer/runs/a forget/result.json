@@ -1,0 +1,42 @@
+{
+ "rows": [
+  {
+   "name": "ice",
+   "path": "runs\\a forget\\ice.py",
+   "faults": [],
+   "first_faults": []
+  },
+  {
+   "name": "brain",
+   "path": "runs\\a forget\\brain.py",
+   "faults": [],
+   "first_faults": []
+  },
+  {
+   "name": "book",
+   "path": "runs\\a forget\\book again.py",
+   "faults": [],
+   "first_faults": [
+    "state 1 is tiny in the box; use most of -500..500"
+   ]
+  },
+  {
+   "name": "days",
+   "path": "runs\\a forget\\days.py",
+   "faults": [],
+   "first_faults": []
+  }
+ ],
+ "cost": {
+  "dollars": 0.126814,
+  "model_seconds": 82.69,
+  "calls": 5,
+  "out_tokens": 10673
+ },
+ "per": {
+  "ice": 0.0225,
+  "brain": 0.02884,
+  "book": 0.05805,
+  "days": 0.01742
+ }
+}

@@ -1,0 +1,24 @@
+A worker "one_object" has submitted SETTINGS for the pieces below. You check them against the director's lines. Under each piece stands what it submitted.
+The settings it can give (code does all drawing, placing and timing):
+{"obj": one object name; "act": one of none|fall|rise|grow|shake|shrink; "on": an integer: the number written before the word (17, not seventeen) (on which the thing is seen to happen)}
+piece 13: words 64:I 65:wrote 66:the 67:answer 68:down, 69:once.
+   the director wants: A single first sheet lands on the bare page under a huge 'once'
+   object: pile-of-paper
+   MUST: One thin sheet, not a high pile, lands on word 68.
+   MUST: The huge word 'once' appears on word 69.
+   SUBMITTED SETTINGS: {"obj": "pile-of-paper", "act": "fall", "on": 68}
+piece 15: words 76:By 77:month 78:six 79:we 80:had 81:two 82:hundred 83:pages,
+   the director wants: The same paper, now grown into a high pile under a giant 200
+   object: pile-of-paper
+   MUST: The pile rises high from word 79.
+   MUST: The giant number '200' appears on word 82, with 'pages' on word 83.
+   SUBMITTED SETTINGS: {"obj": "pile-of-paper", "act": "rise", "on": 79}
+piece 21: words 110:A 111:page 112:does.
+   the director wants: The paper pile grows taller under one huge word, page
+   object: pile-of-paper
+   MUST: The huge word 'page' appears on word 111.
+   MUST: The pile grows taller on word 112.
+   SUBMITTED SETTINGS: {"obj": "pile-of-paper", "act": "grow", "on": 112}
+
+Refuse only a clear break: a thing on a wrong word number (more than 2 words off), a listed thing left out, a made-up fact, a wrong value. A line about looks, places or what else is on screen is not the worker's concern.
+Answer with only JSON: {"ok": true or false, "why": "one short line if false"}

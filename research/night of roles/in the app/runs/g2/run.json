@@ -1,0 +1,295 @@
+{
+ "video": "projects/cramming_router_own_judgement",
+ "state": "finished",
+ "credits": 197,
+ "seconds": 77.4,
+ "when": {
+  "cutter.0": {
+   "done": 0.0
+  },
+  "router.0": {
+   "working": 0.0,
+   "done": 4.6
+  },
+  "ups.0": {
+   "todo": 0.0,
+   "done": 4.6
+  },
+  "verifier.0": {
+   "todo": 0.0,
+   "working": 4.6,
+   "done": 10.6
+  },
+  "orchestrator.0": {
+   "todo": 0.0,
+   "working": 4.6,
+   "done": 36.4
+  },
+  "merge.0": {
+   "todo": 0.0,
+   "done": 36.4
+  },
+  "sorter.0": {
+   "todo": 0.0,
+   "done": 36.4
+  },
+  "reader.0": {
+   "todo": 0.0,
+   "working": 36.4,
+   "done": 48.5
+  },
+  "motion.0": {
+   "todo": 0.0,
+   "working": 36.4,
+   "done": 44.0
+  },
+  "layout.0": {
+   "todo": 0.0,
+   "working": 36.4,
+   "done": 42.5
+  },
+  "colour.0": {
+   "todo": 0.0,
+   "working": 36.4,
+   "done": 39.4
+  },
+  "shapes.0": {
+   "todo": 0.0,
+   "working": 36.4,
+   "done": 40.9
+  },
+  "timer.0": {
+   "todo": 0.0,
+   "working": 36.4,
+   "done": 45.5
+  },
+  "dresser.0": {
+   "todo": 0.0,
+   "working": 36.4,
+   "done": 50.0
+  },
+  "placer.0": {
+   "todo": 0.0,
+   "working": 36.4,
+   "done": 54.6
+  },
+  "check_reader.0": {
+   "todo": 0.0,
+   "working": 48.5,
+   "done": 53.0
+  },
+  "check_layout.0": {
+   "todo": 0.0,
+   "working": 42.5,
+   "done": 50.0
+  },
+  "check_colour.0": {
+   "todo": 0.0,
+   "working": 39.4,
+   "done": 47.0
+  },
+  "check_motion.0": {
+   "todo": 0.0,
+   "working": 44.0,
+   "done": 53.0
+  },
+  "check_shapes.0": {
+   "todo": 0.0,
+   "working": 40.9,
+   "done": 45.5
+  },
+  "check_picture.0": {
+   "todo": 0.0,
+   "working": 54.6,
+   "check": 63.7,
+   "done": 72.8
+  },
+  "code_check.0": {
+   "todo": 0.0,
+   "check": 54.6,
+   "done": 57.6
+  },
+  "builder.0": {
+   "todo": 0.0,
+   "working": 72.8,
+   "done": 77.4
+  }
+ },
+ "steps": {
+  "cutter.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 0,
+   "said": "29 units, 128 words, 46.11 s",
+   "error": ""
+  },
+  "router.0": {
+   "state": "done",
+   "credits": 15,
+   "seconds": 4,
+   "said": null,
+   "error": ""
+  },
+  "ups.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 0,
+   "said": "1 passed up",
+   "error": ""
+  },
+  "verifier.0": {
+   "state": "done",
+   "credits": 80,
+   "seconds": 6,
+   "said": null,
+   "error": ""
+  },
+  "orchestrator.0": {
+   "state": "done",
+   "credits": 87,
+   "seconds": 31,
+   "said": null,
+   "error": ""
+  },
+  "merge.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 0,
+   "said": "1 decisions from the stronger planner",
+   "error": ""
+  },
+  "sorter.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 0,
+   "said": "called: reader (23), layout (1), colour (3), motion (2), shapes (2), picture (17)",
+   "error": ""
+  },
+  "reader.0": {
+   "state": "done",
+   "credits": 1,
+   "seconds": 13,
+   "said": null,
+   "error": ""
+  },
+  "motion.0": {
+   "state": "done",
+   "credits": 1,
+   "seconds": 8,
+   "said": null,
+   "error": ""
+  },
+  "layout.0": {
+   "state": "done",
+   "credits": 1,
+   "seconds": 6,
+   "said": null,
+   "error": ""
+  },
+  "colour.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 4,
+   "said": null,
+   "error": ""
+  },
+  "shapes.0": {
+   "state": "done",
+   "credits": 1,
+   "seconds": 5,
+   "said": null,
+   "error": ""
+  },
+  "timer.0": {
+   "state": "done",
+   "credits": 2,
+   "seconds": 13,
+   "said": null,
+   "error": ""
+  },
+  "dresser.0": {
+   "state": "done",
+   "credits": 2,
+   "seconds": 17,
+   "said": null,
+   "error": ""
+  },
+  "placer.0": {
+   "state": "done",
+   "credits": 1,
+   "seconds": 18,
+   "said": null,
+   "error": ""
+  },
+  "check_reader.0": {
+   "state": "done",
+   "credits": 1,
+   "seconds": 4,
+   "said": "Every phrase's key word in the reader table matches the director's line, and the volumes match where the director set them: quiet for phrases 1, 4, 6 and 17, and loud for 5, 10, 11, 16 and 22. The reader tables hold against the order, so no changes are needed.",
+   "error": ""
+  },
+  "check_layout.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 8,
+   "said": "Phrase 10 meets the director's line. 'only about a third' is one group, so it stays on one line, and the other groups follow the phrase's word order.",
+   "error": ""
+  },
+  "check_colour.0": {
+   "state": "done",
+   "credits": 1,
+   "seconds": 7,
+   "said": "Phrase 1 is night, which matches the director's dark night ground. Phrases 5 and 11 name the 'warning' and 'answer' sets, but the set list doesn't say which colour each name maps to, so I can't confirm black for 'warning' or blue for 'answer' as a clear failure. If those names have fixed meanings, the order should state them.",
+   "error": ""
+  },
+  "check_motion.0": {
+   "state": "done",
+   "credits": 1,
+   "seconds": 8,
+   "said": "Both phrases match the director's lines. Phrase 19 zooms in on entry and 'coming.' stretches as it lands, so it grows toward us. Phrase 23 arrives clear and calm, its key word rises in, and nothing moves after that, so it holds still to the end.",
+   "error": ""
+  },
+  "check_shapes.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 5,
+   "said": "Both shapes match the director's lines. Phrase 4 has a box on 'finished', and phrase 13 has a field of dots that fills at 'hundreds' and holds until 'comparisons'. No changes are needed.",
+   "error": ""
+  },
+  "check_picture.0": {
+   "state": "done",
+   "credits": 3,
+   "seconds": 15,
+   "said": "The picture tables now match the director's lines in every phrase. Phrase 7's question mark is timed to 'tested', as the director asks, and the 'Ebbinghaus' title stays on the paper. The blocks in phrases 10, 15 and 16 keep the right names, heights and values, and the book, pages, leak, cards, days, split and sunrise pieces are placed on their named words.",
+   "error": ""
+  },
+  "code_check.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 0,
+   "said": "0 faults in the tables",
+   "error": ""
+  },
+  "builder.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 4,
+   "said": "31 words twice or left over at first, 0 after repair; 0 other faults",
+   "error": ""
+  }
+ },
+ "says": [
+  [
+   "Code checks the tables",
+   "phrase 10 \"This time, he saved only about a third of the work.\": blocks needs \"values\" as numbers\nI sent it back to Picture dresser. Nothing for you to do."
+  ],
+  [
+   "Reviewer of picture",
+   "The timer puts the paper's cue on 'Ebbinghaus' and never on 'tested', so the '?' mark does not come on the word the director names.\nI sent it back to Picture timer. Nothing for you to do."
+  ],
+  [
+   "Builds the screens",
+   "The video is finished. To change something, click what it is about (a resource, an agent or a moment on the timeline) and write your note."
+  ]
+ ]
+}

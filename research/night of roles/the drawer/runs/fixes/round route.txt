@@ -1,0 +1,1 @@
+{"kind": "style", "round": 0.8, "thick": 1}

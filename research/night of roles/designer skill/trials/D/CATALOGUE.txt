@@ -1,0 +1,22 @@
+WHAT YOU CAN CALL. One line per ability. A line has no idea in it: the idea is yours.
+States of the window (closed list): clear = nothing open, nothing boxed | open = a menu, dialog or panel lies over it | boxed = one thing is boxed, the rest dimmed.
+Code carries the view (at its start / moved away), the ground (NO / YES), every place, second, size and colour. You never write them.
+
+hand-press - the pointer goes to one named target and presses it; the window answers as the screen sheet says | takes over: clear, open, or boxed if the box was told to stay | leaves: clear, open, or boxed if a box was told to stay | settings: press once, press twice, other button, press and hold, only point; answer: opens, closes, goes to another page, chosen, unchosen, switched on, switched off, nothing happens; the answer may be told to come on a later word (`answer on N`)
+hand-move - the pointer moves the view or carries a thing; the view can also move by itself, no pointer | takes over: clear | leaves: clear | settings: view down, up, right, left, back to start; carry a thing to a target, carry it back; short, far; by hand, by itself
+hand-write - words or keys go into the window | takes over: clear, open | leaves: clear or open | settings: type a text, wipe a text, press a key or a pair of keys (the keys are drawn as caps)
+window-change - a thing in the window arrives, leaves, or becomes another, by itself or as the answer to the hand | takes over: clear, open | leaves: clear or open | settings: arrive, leave, change value, change place, grow, shrink, lock, unlock, message in, message out; one thing, several, all
+window-wouldbe - shows faintly what an act WOULD do, then takes it back: nothing has really happened | takes over: clear, open, boxed | leaves: the same | settings: as window-change; taken back at the end of the call, or held faint to the end of the sentence
+mark-ask - boxes one thing and hangs a short open question on it; it must be answered later | takes over: clear | leaves: boxed | settings: one thing, a line of things, a block; or "nothing where a thing should be"
+mark-answer - boxes the SAME place or thing as an earlier mark-ask and hangs the answer on it | takes over: clear | leaves: boxed | settings: as mark-ask
+mark-show - boxes something so the eye finds it; it may slide on to a second thing | takes over: clear, open, boxed | leaves: boxed | settings: with a tag, without a tag; one target, slides to a second, two targets one after the other; dimmed, not dimmed; stays through the next press
+mark-off - takes the box and the dimming away | takes over: boxed | leaves: clear (or open, if something lay open) | settings: none. Code adds it by itself before any hand or window call that finds "boxed"; call it only to let the window be seen bare
+jump - the window stands at once in another state, on a new sentence only | takes over: any | leaves: clear | settings: to the start state, to the end state, to a named state or page of the screen sheet
+rest - nothing moves but the caption, so that a result is seen | takes over: any | leaves: the same | settings: none; at most 2 s
+
+agent -> abilities
+hand: hand-press, hand-move, hand-write, window-change, window-wouldbe, jump
+marker: mark-ask, mark-answer, mark-show, mark-off
+code alone: rest
+
+never call (always there, or made by itself): title, captions and their name plates, step bar, ground, click ring, dimmer, colours, the look of the window (the screen maker draws every target you name)

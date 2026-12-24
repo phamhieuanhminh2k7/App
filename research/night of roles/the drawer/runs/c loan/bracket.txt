@@ -1,0 +1,27 @@
+```python
+import math
+
+def draw(k, s, t, c):
+    g = clamp(s)
+    b = 4 * math.sin(2 * t)
+    k.line(-420, 384, 420, 384, 24, "paper")
+    k.rect(100, 160, 560, 400, "ink", round=24)
+    k.rect(100, 160, 532, 372, "second", round=14)
+    k.rect(100, 160, 532, 372, "accent", round=14, alpha=g)
+    for y in (40, 280):
+        k.line(-145, y, 345, y, 16, "ink", alpha=0.35)
+    k.rect(100, 160, 150, 372, "paper")
+    k.circle(100, 160, 48, "ink")
+    k.rect(100, -80, 560, 80, "ink", round=16)
+    k.rect(100, -80, 532, 52, "third", round=8)
+    k.rect(100, -80, 532, 52, "accent", round=8, alpha=g)
+    top = state(s, [-40, -120])
+    th = state(s, [28, 48])
+    k.line(-320, top, -320, 360, th, "paper")
+    k.line(-320, top, -220, top, th, "paper")
+    k.line(-320, 360, -220, 360, th, "paper")
+    k.line(-320, top, -320, 360, th, "accent", alpha=g)
+    k.line(-320, top, -220, top, th, "accent", alpha=g)
+    k.line(-320, 360, -220, 360, th, "accent", alpha=g)
+    k.text(c["label"], 100, -270 + b, 170, "accent", alpha=g)
+```

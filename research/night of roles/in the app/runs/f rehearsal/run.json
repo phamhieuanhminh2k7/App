@@ -1,0 +1,284 @@
+{
+ "video": "projects/cramming_opus_first_by_the_abilities_she",
+ "state": "finished",
+ "credits": 260,
+ "seconds": 6.1,
+ "when": {
+  "cutter.0": {
+   "working": 0.0,
+   "done": 1.5
+  },
+  "verifier.0": {
+   "todo": 0.0,
+   "done": 1.5
+  },
+  "orchestrator.0": {
+   "todo": 0.0,
+   "done": 1.5
+  },
+  "merge.0": {
+   "todo": 0.0,
+   "done": 1.5
+  },
+  "sorter.0": {
+   "todo": 0.0,
+   "done": 1.5
+  },
+  "reader.0": {
+   "todo": 0.0,
+   "done": 1.5
+  },
+  "motion.0": {
+   "todo": 0.0,
+   "done": 1.5
+  },
+  "layout.0": {
+   "todo": 0.0,
+   "done": 1.5
+  },
+  "colour.0": {
+   "todo": 0.0,
+   "done": 1.5
+  },
+  "shapes.0": {
+   "todo": 0.0,
+   "done": 1.5
+  },
+  "timer.0": {
+   "todo": 0.0,
+   "done": 1.5
+  },
+  "dresser.0": {
+   "todo": 0.0,
+   "done": 1.5
+  },
+  "placer.0": {
+   "todo": 0.0,
+   "done": 1.5
+  },
+  "check_reader.0": {
+   "todo": 0.0,
+   "done": 1.5
+  },
+  "check_layout.0": {
+   "todo": 0.0,
+   "done": 1.5
+  },
+  "check_colour.0": {
+   "todo": 0.0,
+   "done": 1.5
+  },
+  "check_motion.0": {
+   "todo": 0.0,
+   "done": 1.5
+  },
+  "check_shapes.0": {
+   "todo": 0.0,
+   "done": 1.5
+  },
+  "check_picture.0": {
+   "todo": 0.0,
+   "done": 1.5
+  },
+  "code_check.0": {
+   "todo": 0.0,
+   "done": 1.5
+  },
+  "builder.0": {
+   "todo": 0.0,
+   "working": 1.5,
+   "done": 6.1
+  }
+ },
+ "steps": {
+  "cutter.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 0,
+   "said": "29 units, 128 words, 46.11 s",
+   "error": ""
+  },
+  "verifier.0": {
+   "state": "done",
+   "credits": 10,
+   "seconds": 0,
+   "said": null,
+   "error": ""
+  },
+  "orchestrator.0": {
+   "state": "done",
+   "credits": 10,
+   "seconds": 0,
+   "said": null,
+   "error": ""
+  },
+  "merge.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 0,
+   "said": "1 decisions from the stronger planner",
+   "error": ""
+  },
+  "sorter.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 0,
+   "said": "called: reader (21), layout (7), colour (4), motion (11), shapes (2), picture (18)",
+   "error": ""
+  },
+  "reader.0": {
+   "state": "done",
+   "credits": 60,
+   "seconds": 0,
+   "said": null,
+   "error": ""
+  },
+  "motion.0": {
+   "state": "done",
+   "credits": 60,
+   "seconds": 0,
+   "said": null,
+   "error": ""
+  },
+  "layout.0": {
+   "state": "done",
+   "credits": 10,
+   "seconds": 0,
+   "said": null,
+   "error": ""
+  },
+  "colour.0": {
+   "state": "done",
+   "credits": 10,
+   "seconds": 0,
+   "said": null,
+   "error": ""
+  },
+  "shapes.0": {
+   "state": "done",
+   "credits": 10,
+   "seconds": 0,
+   "said": null,
+   "error": ""
+  },
+  "timer.0": {
+   "state": "done",
+   "credits": 10,
+   "seconds": 0,
+   "said": null,
+   "error": ""
+  },
+  "dresser.0": {
+   "state": "done",
+   "credits": 10,
+   "seconds": 0,
+   "said": null,
+   "error": ""
+  },
+  "placer.0": {
+   "state": "done",
+   "credits": 10,
+   "seconds": 0,
+   "said": null,
+   "error": ""
+  },
+  "check_reader.0": {
+   "state": "done",
+   "credits": 10,
+   "seconds": 0,
+   "said": "stand-in",
+   "error": ""
+  },
+  "check_layout.0": {
+   "state": "done",
+   "credits": 10,
+   "seconds": 0,
+   "said": "stand-in",
+   "error": ""
+  },
+  "check_colour.0": {
+   "state": "done",
+   "credits": 10,
+   "seconds": 0,
+   "said": "stand-in",
+   "error": ""
+  },
+  "check_motion.0": {
+   "state": "done",
+   "credits": 10,
+   "seconds": 0,
+   "said": "stand-in",
+   "error": ""
+  },
+  "check_shapes.0": {
+   "state": "done",
+   "credits": 10,
+   "seconds": 0,
+   "said": "stand-in",
+   "error": ""
+  },
+  "check_picture.0": {
+   "state": "done",
+   "credits": 10,
+   "seconds": 0,
+   "said": "stand-in",
+   "error": ""
+  },
+  "code_check.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 0,
+   "said": "32 faults in the tables",
+   "error": ""
+  },
+  "builder.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 5,
+   "said": "22 words twice or left over at first, 0 after repair; 0 other faults",
+   "error": ""
+  }
+ },
+ "says": [
+  [
+   "Code checks the tables",
+   "phrase 1 \"One night. Every page.\": volume 'night'\nphrase 2 \"Stacked to the ceiling.\": volume 'ceiling'\nphrase 3 \"You read until the words blur. It feels finished.\": volume 'blur'\nphrase 4 \"But memory leaks.\": volume 'leaks'\nphrase 5 \"Around eighteen eighty-five,\": volume 'eighteen eighty-five'\nphrase 6 \"Hermann Ebbinghaus tested his own memory.\": volume 'Ebbinghaus'\nI sent it back to Reader. Nothing for you to do."
+  ],
+  [
+   "Code checks the tables",
+   "phrase 2 \"Stacked to the ceiling.\": the act entry \"push up\" is not on the lists\nphrase 4 \"But memory leaks.\": the act entry \"cut\" is not on the lists\nphrase 7 \"He learned lists of nonsense syllables.\": the act entry \"cut\" is not on the lists\nphrase 10 \"So split the stack.\": the act entry \"wipe\" is not on the lists\nphrase 12 \"Researchers combined hundreds of comparisons:\": the act entry \"zoom\" is not on the lists\nphrase 13 \"learning in one block, or spread out in time.\": the act entry \"clear\" is not on the lists\nI sent it back to Motion. Nothing for you to do."
+  ],
+  [
+   "Reader",
+   "I was sent this back and left my work as it is:\n- phrase 1 \"One night. Every page.\": volume 'night'\n- phrase 2 \"Stacked to the ceiling.\": volume 'ceiling'\n- phrase 3 \"You read until the words blur. It feels finished.\": volume 'blur'\n- phrase 4 \"But memory leaks.\": volume 'leaks'\n- phrase 5 \"Around eighteen eighty-five,\": volume 'eighteen eighty-five'\n- phrase 6 \"Hermann Ebbinghaus tested his own memory.\": volume 'Ebbinghaus'\n- phrase 7 \"He learned lists of nonsense syllables.\": volume 'nonsense'\n- phrase 8 \"One day later, he learned a list again.\": volume 'again'\n- phrase 9 \"This time, he saved only about a third of the work.\": volume 'third'\n- phrase 10 \"So split the stack.\": volume 'split'\n- phrase 11 \"A little today. A little another day.\": volume 'day'\n- phrase 12 \"Researchers combined hundreds of comparisons:\": volume 'hundreds'\nCode checks the tables looks at it once more."
+  ],
+  [
+   "Motion",
+   "I was sent this back and left my work as it is:\n- phrase 2 \"Stacked to the ceiling.\": the act entry \"push up\" is not on the lists\n- phrase 4 \"But memory leaks.\": the act entry \"cut\" is not on the lists\n- phrase 7 \"He learned lists of nonsense syllables.\": the act entry \"cut\" is not on the lists\n- phrase 10 \"So split the stack.\": the act entry \"wipe\" is not on the lists\n- phrase 12 \"Researchers combined hundreds of comparisons:\": the act entry \"zoom\" is not on the lists\n- phrase 13 \"learning in one block, or spread out in time.\": the act entry \"clear\" is not on the lists\n- phrase 15 \"Spread out, about forty-seven percent. Those are averages.\": the act entry \"push left\" is not on the lists\n- phrase 17 \"No promise for your exam.\": the act entry \"cut\" is not on the lists\n- phrase 18 \"But your next one is coming.\": the act entry \"clear\" is not on the lists\n- phrase 20 \"Not one night.\": the act entry \"flood\" is not on the lists\n- phrase 21 \"Give it more days.\": the act entry \"clear\" is not on the lists\nCode checks the tables looks at it once more."
+  ],
+  [
+   "Code checks the tables",
+   "phrase 1 \"One night. Every page.\": volume 'night'\nphrase 2 \"Stacked to the ceiling.\": volume 'ceiling'\nphrase 3 \"You read until the words blur. It feels finished.\": volume 'blur'\nphrase 4 \"But memory leaks.\": volume 'leaks'\nphrase 5 \"Around eighteen eighty-five,\": volume 'eighteen eighty-five'\nphrase 6 \"Hermann Ebbinghaus tested his own memory.\": volume 'Ebbinghaus'\nI sent it back to Reader. Nothing for you to do."
+  ],
+  [
+   "Code checks the tables",
+   "phrase 2 \"Stacked to the ceiling.\": the act entry \"push up\" is not on the lists\nphrase 4 \"But memory leaks.\": the act entry \"cut\" is not on the lists\nphrase 7 \"He learned lists of nonsense syllables.\": the act entry \"cut\" is not on the lists\nphrase 10 \"So split the stack.\": the act entry \"wipe\" is not on the lists\nphrase 12 \"Researchers combined hundreds of comparisons:\": the act entry \"zoom\" is not on the lists\nphrase 13 \"learning in one block, or spread out in time.\": the act entry \"clear\" is not on the lists\nI sent it back to Motion. Nothing for you to do."
+  ],
+  [
+   "Reader",
+   "I was sent this back and left my work as it is:\n- phrase 1 \"One night. Every page.\": volume 'night'\n- phrase 2 \"Stacked to the ceiling.\": volume 'ceiling'\n- phrase 3 \"You read until the words blur. It feels finished.\": volume 'blur'\n- phrase 4 \"But memory leaks.\": volume 'leaks'\n- phrase 5 \"Around eighteen eighty-five,\": volume 'eighteen eighty-five'\n- phrase 6 \"Hermann Ebbinghaus tested his own memory.\": volume 'Ebbinghaus'\n- phrase 7 \"He learned lists of nonsense syllables.\": volume 'nonsense'\n- phrase 8 \"One day later, he learned a list again.\": volume 'again'\n- phrase 9 \"This time, he saved only about a third of the work.\": volume 'third'\n- phrase 10 \"So split the stack.\": volume 'split'\n- phrase 11 \"A little today. A little another day.\": volume 'day'\n- phrase 12 \"Researchers combined hundreds of comparisons:\": volume 'hundreds'\nCode checks the tables looks at it once more."
+  ],
+  [
+   "Motion",
+   "I was sent this back and left my work as it is:\n- phrase 2 \"Stacked to the ceiling.\": the act entry \"push up\" is not on the lists\n- phrase 4 \"But memory leaks.\": the act entry \"cut\" is not on the lists\n- phrase 7 \"He learned lists of nonsense syllables.\": the act entry \"cut\" is not on the lists\n- phrase 10 \"So split the stack.\": the act entry \"wipe\" is not on the lists\n- phrase 12 \"Researchers combined hundreds of comparisons:\": the act entry \"zoom\" is not on the lists\n- phrase 13 \"learning in one block, or spread out in time.\": the act entry \"clear\" is not on the lists\n- phrase 15 \"Spread out, about forty-seven percent. Those are averages.\": the act entry \"push left\" is not on the lists\n- phrase 17 \"No promise for your exam.\": the act entry \"cut\" is not on the lists\n- phrase 18 \"But your next one is coming.\": the act entry \"clear\" is not on the lists\n- phrase 20 \"Not one night.\": the act entry \"flood\" is not on the lists\n- phrase 21 \"Give it more days.\": the act entry \"clear\" is not on the lists\nCode checks the tables looks at it once more."
+  ],
+  [
+   "Code checks the tables",
+   "Still there after two corrections, so I do not send it back again:\n- phrase 1 \"One night. Every page.\": volume 'night'\n- phrase 2 \"Stacked to the ceiling.\": volume 'ceiling'\n- phrase 2 \"Stacked to the ceiling.\": the act entry \"push up\" is not on the lists\n- phrase 3 \"You read until the words blur. It feels finished.\": volume 'blur'\n- phrase 4 \"But memory leaks.\": volume 'leaks'\n- phrase 4 \"But memory leaks.\": the act entry \"cut\" is not on the lists\n- phrase 5 \"Around eighteen eighty-five,\": volume 'eighteen eighty-five'\n- phrase 6 \"Hermann Ebbinghaus tested his own memory.\": volume 'Ebbinghaus'\n- phrase 7 \"He learned lists of nonsense syllables.\": volume 'nonsense'\n- phrase 7 \"He learned lists of nonsense syllables.\": the act entry \"cut\" is not on the lists\n- phrase 8 \"One day later, he learned a list again.\": volume 'again'\n- phrase 9 \"This time, he saved only about a third of the work.\": volume 'third'\nIt stays like this unless you write a note on the work of Reader, Motion."
+  ],
+  [
+   "Builds the screens",
+   "The video is finished. To change something, click what it is about (a resource, an agent or a moment on the timeline) and write your note."
+  ]
+ ]
+}

@@ -1,0 +1,388 @@
+{
+ "name": "One thing on a screen",
+ "resources": [
+  {
+   "id": "brief",
+   "name": "The text: what to teach, step by step",
+   "type": "variable",
+   "kind": "text",
+   "gate": false
+  },
+  {
+   "id": "screen_source",
+   "name": "The screen: address, pictures or a list of its buttons",
+   "type": "variable",
+   "kind": "text",
+   "gate": false
+  },
+  {
+   "id": "own_recording",
+   "name": "Your own reading of the text (may be empty)",
+   "type": "variable",
+   "kind": "text",
+   "gate": false
+  },
+  {
+   "id": "units",
+   "name": "Numbered words with seconds",
+   "type": "made",
+   "kind": "text",
+   "gate": false
+  },
+  {
+   "id": "plan",
+   "name": "Plan",
+   "type": "made",
+   "kind": "text",
+   "gate": false
+  },
+  {
+   "id": "orders",
+   "name": "Orders",
+   "type": "made",
+   "kind": "text",
+   "gate": false
+  },
+  {
+   "id": "screen_sheet",
+   "name": "Screen sheet",
+   "type": "made",
+   "kind": "text",
+   "gate": false
+  },
+  {
+   "id": "act_table",
+   "name": "Acts",
+   "type": "made",
+   "kind": "text",
+   "gate": false
+  },
+  {
+   "id": "mark_table",
+   "name": "Marks",
+   "type": "made",
+   "kind": "text",
+   "gate": false
+  },
+  {
+   "id": "caption_table",
+   "name": "Captions",
+   "type": "made",
+   "kind": "text",
+   "gate": false
+  },
+  {
+   "id": "remarks",
+   "name": "Remarks",
+   "type": "made",
+   "kind": "text",
+   "gate": false
+  },
+  {
+   "id": "checked",
+   "name": "Checked tables",
+   "type": "made",
+   "kind": "text",
+   "gate": false
+  },
+  {
+   "id": "picture",
+   "name": "Built picture",
+   "type": "made",
+   "kind": "text",
+   "gate": false
+  },
+  {
+   "id": "film",
+   "name": "The video",
+   "type": "made",
+   "kind": "text",
+   "gate": false
+  }
+ ],
+ "agents": [
+  {
+   "id": "clock",
+   "name": "Word clock",
+   "kind": "tool",
+   "tool": "word_clock",
+   "model": null,
+   "reads": [
+    "brief",
+    "own_recording"
+   ],
+   "steps": [
+    {
+     "works": [
+      "number the words and sentences of the text; give each word a second: from the user's own recording if there is one, else by a reading clock of 0.3 s a word plus 0.3 s at a full stop. Build later lengthens a moment to the longest of reading, pointer travel and acting time"
+     ],
+     "gives": [
+      "units"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "leader",
+   "name": "Leader",
+   "kind": "one",
+   "model": "opus",
+   "reads": [
+    "brief",
+    "screen_source",
+    "units"
+   ],
+   "fixed": [
+    "CATALOGUE.txt",
+    "SHEET.txt",
+    "LOOK.md"
+   ],
+   "steps": [
+    {
+     "works": [
+      "plan"
+     ],
+     "gives": [
+      "plan"
+     ]
+    }
+   ],
+   "instructions": "You plan one short video that teaches one thing on a screen. Read the text, what is known of the screen, and the numbered words. Follow the sheet; call only abilities of the catalogue. First decide TRUTH, CARRIED and PAIR: what question the ground answers, which one thing in the window carries the point, and where its question and its answer stand. Then write the head lines and one line a call, exactly in the sheet's form. Every word number lies in exactly one call. A step you do not know for certain is marked unsure. Write no seconds, places, sizes or colours. Check your plan against every rule before you give it. Answer only with the plan, then MISSING: with what no ability can show, or none."
+  },
+  {
+   "id": "splitter",
+   "name": "Order splitter",
+   "kind": "tool",
+   "tool": "split_plan",
+   "model": null,
+   "reads": [
+    "plan",
+    "units"
+   ],
+   "steps": [
+    {
+     "works": [
+      "cut the plan into one order per worker, with the words of each call and, for an answer, the number of its ask; refuse a plan whose words are not each in exactly one call or whose states do not join"
+     ],
+     "gives": [
+      "orders"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "screen_maker",
+   "name": "Screen maker",
+   "kind": "one",
+   "model": "sonnet",
+   "reads": [
+    "orders",
+    "screen_source"
+   ],
+   "fixed": [
+    "LOOK.md"
+   ],
+   "steps": [
+    {
+     "works": [
+      "screen sheet"
+     ],
+     "gives": [
+      "screen_sheet"
+     ]
+    }
+   ],
+   "instructions": "You describe the ONE window of a short how-to video as data; code draws it. You get the leader's SCREEN lines, all calls, and what is known of the real program. Give one JSON: {\"window\": sort, \"title\": plain name, \"menus\": [..], \"parts\": [{\"name\",\"sort\",\"entries\",\"stays\"}], \"targets\": {\"name\": {\"in\": part or menu, \"shown\": \"from the start\" or \"after moving down/right\" or \"when X is open\", \"press\": what it does}}, \"states\": {\"start\": {..}, \"end\": {..}}}. sort of window: table, list, form, text page, card grid, settings list, chat list. Rules: 1 every target a call names is there, letter for letter, once. 2 what the leader says is off screen at first really lies further than one view: at least 2.5 views of entries. 3 the carried thing has a value or name that can be read and is unlike its neighbours. 4 names and values are invented, harmless, of no real person or company; no brand name. 5 button and menu names are the real program's if given; an unsure one stays marked unsure. 6 at most 9 entries in view, at most 5 menus, at most 6 entries a menu. 7 whatever leaves, arrives or changes is written in both states. No places, sizes or colours. Check your answer against every rule before you give it. Answer only with the JSON."
+  },
+  {
+   "id": "hand",
+   "name": "Hand",
+   "kind": "crew",
+   "model": "haiku",
+   "reads": [
+    "orders",
+    "screen_sheet"
+   ],
+   "steps": [
+    {
+     "works": [
+      "acts of the pointer and the window's answers"
+     ],
+     "gives": [
+      "act_table"
+     ]
+    }
+   ],
+   "crew": {
+    "rule": "one subagent for the whole video: its acts share one window",
+    "jobs": [
+     {
+      "name": "acts",
+      "text": "You set the pointer and the window's answers for one short how-to video. You get numbered orders (what the leader calls, on which words, on which target) and the screen sheet (every target by name, what each does). Give one line per order, same numbers, none left out, none added: number | ability | act | target | answer | how far | anchor word number | answer word number.\nact is one of: press once, press twice, other button, press and hold, only point, scroll down, scroll up, scroll right, scroll left, back to start, carry, type, wipe, key, arrive, leave, change value, change place, grow, shrink, lock, unlock, message in, message out, jump. Before an act that only WOULD happen write `wouldbe`. answer is one of: opens, closes, goes to another page, chosen, unchosen, switched on, switched off, nothing happens, none. how far is one of: short, far, by itself, none.\nRules: 1 target is copied letter for letter from the screen sheet. 2 anchor is the number of the word that NAMES the act or its target, inside the order's words; if the target is named later than your moment, still give that later number and write `late` after it, never drop the act. 3 a menu entry can only be pressed while its menu is open. 4 an order that warns gets only point. 5 a typed text, a new value or a key stands after the target in quotes, copied from the order or the screen sheet, never invented. 6 jump gives the state's name as target. 7 the answer word is the one the order gives with `answer on`, else the anchor again. 8 a wouldbe act changes nothing for the lines after it. 9 no seconds, sizes, places or colours. Check your answer against every rule before you give it. Answer only with the lines."
+     }
+    ]
+   }
+  },
+  {
+   "id": "marker",
+   "name": "Marker",
+   "kind": "crew",
+   "model": "haiku",
+   "reads": [
+    "orders",
+    "screen_sheet"
+   ],
+   "steps": [
+    {
+     "works": [
+      "boxes and tags"
+     ],
+     "gives": [
+      "mark_table"
+     ]
+    }
+   ],
+   "crew": {
+    "rule": "one subagent for the whole video: an answer must meet its ask",
+    "jobs": [
+     {
+      "name": "marks",
+      "text": "You set the boxes and tags of one short how-to video. You get numbered orders and the screen sheet. Give one line per order, same numbers: number | sort | target | second target or none | tag or none | side | dimmed or bare | goes or stays | anchor word number.\nsort is one of: ask, answer, show, off. side is one of: above, right, below, left.\nRules: 1 targets are copied letter for letter from the screen sheet. 2 an answer uses the same target as its ask; the order names the ask's number. 3 a tag has 1 to 3 words. An ask ends with a question mark. An answer says the value, name or word that settles the question, copied from the screen sheet. A show has a tag only when the order asks for one. 4 a tag never repeats what the words of its own order already say in full, except when a value or a name is the answer. 5 side is where the least important thing lies, and never over the target's own name. 6 anchor is the word that names the thing; if that word comes later than your moment, still give its number and write `late`, never drop the mark. 7 a second target only when the order says it slides or compares. 8 bare and stays only when the order says not dimmed, or stays through the next press; else dimmed and goes. 9 no seconds, sizes, places or colours. Check your answer against every rule before you give it. Answer only with the lines."
+     }
+    ]
+   }
+  },
+  {
+   "id": "captioner",
+   "name": "Caption cutter",
+   "kind": "crew",
+   "model": "haiku",
+   "reads": [
+    "units",
+    "screen_sheet"
+   ],
+   "steps": [
+    {
+     "works": [
+      "captions"
+     ],
+     "gives": [
+      "caption_table"
+     ]
+    }
+   ],
+   "crew": {
+    "rule": "one subagent for the whole text",
+    "jobs": [
+     {
+      "name": "captions",
+      "text": "You cut the words of one short how-to video into captions. You get the numbered words and the names that stand on the screen's buttons. Give one line per caption: first word number | last word number | line break after word number, or none | plate first-last word number, or none.\nRules: 1 every word is in exactly one caption, in order. 2 a caption has 2 to 9 words and at most two lines of at most 22 letters. 3 cut at a full stop, question mark or colon first, then at a comma, then before and, or, but, so. A caption never runs over a full stop. 4 never cut inside a button's name. 5 plate marks a button's, menu's or key's name exactly as it stands on the screen, at most one a caption, none if the word is used in its plain sense. 6 change no word. Check your answer against every rule before you give it. Answer only with the lines."
+     }
+    ]
+   }
+  },
+  {
+   "id": "reviewers",
+   "name": "Reviewers",
+   "kind": "crew",
+   "model": "haiku",
+   "reads": [
+    "orders",
+    "screen_sheet",
+    "mark_table",
+    "caption_table"
+   ],
+   "steps": [
+    {
+     "works": [
+      "remarks on the marks and the captions"
+     ],
+     "gives": [
+      "remarks"
+     ]
+    }
+   ],
+   "crew": {
+    "rule": "one subagent per table",
+    "jobs": [
+     {
+      "name": "marks",
+      "text": "You review the boxes and tags of one short how-to video, with words only. For each line that breaks a rule give: number | rule number | what is wrong in at most 10 words | the line as it should be. If nothing is wrong give the one word: clean.\nRules: 1 an answer stands on the same target as its ask and settles that question. 2 a tag has 1 to 3 words and says more than the caption. 3 the boxed thing is the one the words speak of. 4 an ask is a question a viewer would really have at that moment. Do not improve taste, do not touch a line that breaks no rule. Check your answer against every rule before you give it. Answer only with those lines or: clean."
+     },
+     {
+      "name": "captions",
+      "text": "You review the captions of one short how-to video, with words only. For each line that breaks a rule give: number | rule number | what is wrong in at most 10 words | the line as it should be. If nothing is wrong give the one word: clean.\nRules: 1 no caption runs over a full stop. 2 no cut inside a name or between a word and its article. 3 a plate stands only round a real button, menu or key name. 4 a caption read alone still makes sense. Do not improve taste, do not touch a line that breaks no rule. Check your answer against every rule before you give it. Answer only with those lines or: clean."
+     }
+    ]
+   }
+  },
+  {
+   "id": "replay",
+   "name": "Screen replay and check",
+   "kind": "tool",
+   "tool": "replay_screen",
+   "model": null,
+   "reads": [
+    "plan",
+    "units",
+    "screen_sheet",
+    "act_table",
+    "mark_table",
+    "caption_table",
+    "remarks"
+   ],
+   "steps": [
+    {
+     "works": [
+      "play every act in order in the window as data: what is open, in view, chosen, there; refuse a press on something not there, a mark on something out of view, a FLIP without a change; lay the remarks in; send only the faulty lines back once"
+     ],
+     "gives": [
+      "checked"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "builder",
+   "name": "Builder",
+   "kind": "tool",
+   "tool": "build_screen",
+   "model": null,
+   "reads": [
+    "checked",
+    "screen_sheet",
+    "units"
+   ],
+   "steps": [
+    {
+     "works": [
+      "every place, size, second and colour; ground from TRUTH and FLIP; steps of the bar from the sentences; pointer paths; one repair round at most"
+     ],
+     "gives": [
+      "picture"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "filmer",
+   "name": "Filmer",
+   "kind": "tool",
+   "tool": "film_screen",
+   "model": null,
+   "reads": [
+    "picture"
+   ],
+   "steps": [
+    {
+     "works": [
+      "film the picture, run the frame checks, save the video and one sheet of six stills"
+     ],
+     "gives": [
+      "film"
+     ]
+    }
+   ]
+  }
+ ]
+}

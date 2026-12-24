@@ -1,0 +1,5 @@
+## part 1: enter
+{"2": "push up", "5": "wipe", "10": "cut", "22": "clear"}
+
+## part 1: act
+{"2":{"in":"rise","do":"lift","of":"Stacked"},"5":{"in":"left","do":"","of":"Around"},"10":{"in":"slam","do":"split","of":"split"},"22":{"in":"left","do":"","of":"days."}}

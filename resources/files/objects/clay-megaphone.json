@@ -1,0 +1,38 @@
+{
+ "front": {
+  "file": "clay-megaphone.png",
+  "picture": [
+   1024,
+   890
+  ],
+  "stands": [
+   459.2,
+   693.7
+  ],
+  "object": [
+   179,
+   63,
+   782,
+   812
+  ],
+  "faces": "almost straight at the viewer"
+ },
+ "turned": {
+  "file": "clay-megaphone-turned.png",
+  "picture": [
+   1024,
+   734
+  ],
+  "stands": [
+   431.4,
+   547.9
+  ],
+  "object": [
+   103,
+   63,
+   767,
+   639
+  ],
+  "faces": "three quarters, turned to the right"
+ }
+}

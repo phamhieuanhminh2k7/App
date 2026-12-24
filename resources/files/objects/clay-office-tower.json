@@ -1,0 +1,38 @@
+{
+ "front": {
+  "file": "clay-office-tower.png",
+  "picture": [
+   460,
+   1024
+  ],
+  "stands": [
+   196.0,
+   925.4
+  ],
+  "object": [
+   63,
+   63,
+   323,
+   961
+  ],
+  "faces": "almost straight at the viewer"
+ },
+ "turned": {
+  "file": "clay-office-tower-turned.png",
+  "picture": [
+   506,
+   1024
+  ],
+  "stands": [
+   214.9,
+   913.0
+  ],
+  "object": [
+   63,
+   63,
+   368,
+   961
+  ],
+  "faces": "three quarters, turned to the right"
+ }
+}

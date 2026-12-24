@@ -1,0 +1,290 @@
+{
+ "video": "projects/cramming_sonnet_skill_and_sheet",
+ "state": "finished",
+ "credits": 105,
+ "seconds": 141.2,
+ "when": {
+  "cutter.0": {
+   "done": 0.0
+  },
+  "orchestrator.0": {
+   "working": 0.0,
+   "done": 22.9
+  },
+  "sorter.0": {
+   "todo": 0.0,
+   "done": 22.9
+  },
+  "reader.0": {
+   "todo": 0.0,
+   "working": 22.9,
+   "done": 39.7
+  },
+  "motion.0": {
+   "todo": 0.0,
+   "working": 22.9,
+   "done": 41.2
+  },
+  "layout.0": {
+   "todo": 0.0,
+   "done": 22.9
+  },
+  "colour.0": {
+   "todo": 0.0,
+   "working": 22.9,
+   "done": 29.1
+  },
+  "shapes.0": {
+   "todo": 0.0,
+   "working": 22.9,
+   "done": 26.0
+  },
+  "timer.0": {
+   "todo": 0.0,
+   "working": 22.9,
+   "done": 38.2
+  },
+  "dresser.0": {
+   "todo": 0.0,
+   "working": 22.9,
+   "done": 35.1
+  },
+  "placer.0": {
+   "todo": 0.0,
+   "working": 22.9,
+   "done": 36.6
+  },
+  "check_reader.0": {
+   "todo": 0.0,
+   "working": 39.7,
+   "check": 45.8,
+   "done": 57.9
+  },
+  "check_layout.0": {
+   "todo": 0.0,
+   "done": 22.9
+  },
+  "check_colour.0": {
+   "todo": 0.0,
+   "working": 29.1,
+   "done": 36.6
+  },
+  "check_motion.0": {
+   "todo": 0.0,
+   "working": 41.2,
+   "check": 45.8,
+   "done": 59.4
+  },
+  "check_shapes.0": {
+   "todo": 0.0,
+   "working": 26.0,
+   "done": 36.6,
+   "check": 41.2
+  },
+  "check_picture.0": {
+   "todo": 0.0,
+   "working": 38.2,
+   "check": 48.8,
+   "done": 57.9
+  },
+  "code_check.0": {
+   "todo": 0.0,
+   "check": 41.2,
+   "done": 57.9
+  },
+  "builder.0": {
+   "todo": 0.0,
+   "working": 59.4,
+   "done": 64.0
+  },
+  "film.0": {
+   "todo": 0.0,
+   "working": 64.0,
+   "done": 141.2
+  }
+ },
+ "steps": {
+  "cutter.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 0,
+   "said": "29 units, 128 words, 46.11 s",
+   "error": ""
+  },
+  "orchestrator.0": {
+   "state": "done",
+   "credits": 83,
+   "seconds": 23,
+   "said": null,
+   "error": ""
+  },
+  "sorter.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 0,
+   "said": "called: reader (22), colour (4), motion (2), shapes (1), picture (20)",
+   "error": ""
+  },
+  "reader.0": {
+   "state": "done",
+   "credits": 4,
+   "seconds": 25,
+   "said": null,
+   "error": ""
+  },
+  "motion.0": {
+   "state": "done",
+   "credits": 3,
+   "seconds": 27,
+   "said": null,
+   "error": ""
+  },
+  "layout.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 0,
+   "said": null,
+   "error": ""
+  },
+  "colour.0": {
+   "state": "done",
+   "credits": 1,
+   "seconds": 5,
+   "said": null,
+   "error": ""
+  },
+  "shapes.0": {
+   "state": "done",
+   "credits": 1,
+   "seconds": 11,
+   "said": null,
+   "error": ""
+  },
+  "timer.0": {
+   "state": "done",
+   "credits": 2,
+   "seconds": 14,
+   "said": null,
+   "error": ""
+  },
+  "dresser.0": {
+   "state": "done",
+   "credits": 2,
+   "seconds": 14,
+   "said": null,
+   "error": ""
+  },
+  "placer.0": {
+   "state": "done",
+   "credits": 2,
+   "seconds": 13,
+   "said": null,
+   "error": ""
+  },
+  "check_reader.0": {
+   "state": "done",
+   "credits": 2,
+   "seconds": 9,
+   "said": "All 22 key words match the director's lines, and every volume now matches its talk or moment mark: the four phrases fixed earlier (6, 7, 12, 18) are quiet, and the rest hold. The open guess stands: the director marks nine phrases as talk, which is more than the four-quiet limit in the rule. Reader follows the director's marks for now, so eight or nine phrases are quiet. The owner should confirm th",
+   "error": ""
+  },
+  "check_layout.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 0,
+   "said": null,
+   "error": ""
+  },
+  "check_colour.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 8,
+   "said": "All four phrases match the director's lines: phrase 1 is night (dark ground for the trapped line), phrase 6 is paper (calm paper-like ground for the past evidence), phrase 10 is blue (bright ground at the biggest change), and phrase 18 is green (fresh, hopeful ground for what to do now). The colour table holds against the order.",
+   "error": ""
+  },
+  "check_motion.0": {
+   "state": "done",
+   "credits": 1,
+   "seconds": 9,
+   "said": "Both motion entries now match the director's lines. Phrase 10 floods in, and the split act lands on the word 'split'. Phrase 18 pushes in, as the director asks, and its lean is on 'next'. The earlier note that phrase 18 was 'push right' is already fixed in the table. The open guess about quiet phrases belongs to the Reader, not to motion, so I have not judged it here.",
+   "error": ""
+  },
+  "check_shapes.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 10,
+   "said": "The shapes table for phrase 9 meets the director's line. The filling bar runs from 0 to 0.33, which is one third within rounding, and it is tied to the word 'third'. No changes are needed.",
+   "error": ""
+  },
+  "check_picture.0": {
+   "state": "done",
+   "credits": 3,
+   "seconds": 19,
+   "said": "The timer, dresser and placer tables match the director's lines for every phrase. Phrase 16 now reads 'word lists' and 'similar', as the earlier fix intended. The sunrise, book open and close, day-tick and blocks entries all agree with their lines, so no changes are needed.",
+   "error": ""
+  },
+  "code_check.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 0,
+   "said": "1 faults in the tables",
+   "error": ""
+  },
+  "builder.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 5,
+   "said": "28 words twice or left over at first, 0 after repair; 1 other faults",
+   "error": ""
+  },
+  "film.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 77,
+   "said": "the film is made; waited 14 s for the lock, 63 s to make",
+   "error": ""
+  }
+ },
+ "says": [
+  [
+   "Code checks the tables",
+   "phrase 9 \"This time, he saved only about a third of the work.\": the figure [{\"kind\": \"bar\", \"from\": 0, \"to\": 0.33, \"at\": \"third\"}] is not on the list\nI sent it back to Shapes. Nothing for you to do."
+  ],
+  [
+   "Reviewer of reader",
+   "The director marks this phrase as talk, but the table gives it loud.\nThe director marks this phrase as talk, but the table gives it loud.\nThe director marks this phrase as talk, but the table gives it loud.\nThe director marks this phrase as talk, but the table gives it loud.\nI sent it back to Reader. Nothing for you to do."
+  ],
+  [
+   "Reviewer of motion",
+   "The director's line says Push in, but the enter entry is \"push right\", which moves the phrase in the wrong direction.\nI sent it back to Motion. Nothing for you to do."
+  ],
+  [
+   "Shapes",
+   "I was sent this back and left my work as it is:\n- phrase 9 \"This time, he saved only about a third of the work.\": the figure [{\"kind\": \"bar\", \"from\": 0, \"to\": 0.33, \"at\": \"third\"}] is not on the list\nCode checks the tables looks at it once more."
+  ],
+  [
+   "Reviewer of picture",
+   "The director gives the first card as 'word lists' on 'lists', but the dresser table labels it only 'lists'.\nI sent it back to Picture dresser. Nothing for you to do."
+  ],
+  [
+   "Reader",
+   "The director marks 9 phrases as talk (3, 4, 6, 7, 8, 12, 13, 16, 18), but the rule allows at most 4 quiet phrases in the whole video. With the reviewer's four changes applied, 8 phrases are quiet.\nI go on with my guess: allow all talk phrases to be quiet, since the director's marks are the more specific guidance. I have applied that guess above."
+  ],
+  [
+   "Code checks the tables",
+   "phrase 9 \"This time, he saved only about a third of the work.\": the figure [{\"kind\": \"bar\", \"from\": 0, \"to\": 0.33, \"at\": \"third\"}] is not on the list\nI sent it back to Shapes. Nothing for you to do."
+  ],
+  [
+   "Shapes",
+   "I was sent this back and left my work as it is:\n- phrase 9 \"This time, he saved only about a third of the work.\": the figure [{\"kind\": \"bar\", \"from\": 0, \"to\": 0.33, \"at\": \"third\"}] is not on the list\nCode checks the tables looks at it once more."
+  ],
+  [
+   "Code checks the tables",
+   "Still there after two corrections, so I do not send it back again:\n- phrase 9 \"This time, he saved only about a third of the work.\": the figure [{\"kind\": \"bar\", \"from\": 0, \"to\": 0.33, \"at\": \"third\"}] is not on the list\nIt stays like this unless you write a note on the work of Shapes."
+  ],
+  [
+   "Makes the film",
+   "The video is finished. To change something, click what it is about (a resource, an agent or a moment on the timeline) and write your note."
+  ]
+ ]
+}

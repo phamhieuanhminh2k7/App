@@ -1,0 +1,38 @@
+{
+ "front": {
+  "file": "clay-ladder.png",
+  "picture": [
+   982,
+   1024
+  ],
+  "stands": [
+   421.0,
+   858.0
+  ],
+  "object": [
+   92,
+   63,
+   743,
+   946
+  ],
+  "faces": "almost straight at the viewer"
+ },
+ "turned": {
+  "file": "clay-ladder-turned.png",
+  "picture": [
+   1024,
+   940
+  ],
+  "stands": [
+   425.6,
+   757.7
+  ],
+  "object": [
+   215,
+   63,
+   613,
+   845
+  ],
+  "faces": "three quarters, turned to the right"
+ }
+}

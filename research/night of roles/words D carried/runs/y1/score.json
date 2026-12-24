@@ -1,0 +1,1054 @@
+{
+ "title": "carried",
+ "times": "../../times yesterday.json",
+ "code": "../../stage.py",
+ "look": {
+  "font": "impact",
+  "colours": {
+   "accent": "#FFD84A",
+   "ink": "#16161A",
+   "paper": "#F3EEE2"
+  },
+  "ground": "#F3EEE2",
+  "text": "ink"
+ },
+ "screens": [
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "#F3EEE2",
+   "text": "#16161A",
+   "gap": 34,
+   "zone": [
+    90,
+    300,
+    950,
+    750
+   ],
+   "lines": [
+    {
+     "say": "Take a",
+     "colour": "#16161A",
+     "in": "pop"
+    },
+    {
+     "say": "sheet of",
+     "colour": "#16161A",
+     "in": "pop"
+    },
+    {
+     "say": "*paper.*",
+     "colour": "#D9301A",
+     "in": "rise"
+    }
+   ],
+   "paint": "carried",
+   "note": {
+    "track": "runs/y1/track.json"
+   }
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "#F3EEE2",
+   "text": "#16161A",
+   "gap": 34,
+   "zone": [
+    90,
+    300,
+    950,
+    1070
+   ],
+   "lines": [
+    {
+     "say": "It is",
+     "colour": "#16161A",
+     "in": "pop"
+    },
+    {
+     "say": "*nothing.*",
+     "colour": "#D9301A",
+     "in": "stretch"
+    }
+   ],
+   "paint": "carried",
+   "note": {
+    "track": "runs/y1/track.json"
+   },
+   "acts": [
+    {
+     "do": "lean",
+     "of": "nothing.",
+     "at": "nothing.+6",
+     "turn": -6
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "#F3EEE2",
+   "text": "#16161A",
+   "gap": 34,
+   "zone": [
+    90,
+    300,
+    950,
+    750
+   ],
+   "lines": [
+    {
+     "say": "A",
+     "colour": "#16161A",
+     "in": "pop"
+    },
+    {
+     "say": "*tenth*",
+     "colour": "#D9301A",
+     "in": "pop"
+    },
+    {
+     "say": "of a",
+     "colour": "#16161A",
+     "in": "pop"
+    },
+    {
+     "say": "millimetre.",
+     "colour": "#16161A",
+     "in": "pop"
+    }
+   ],
+   "paint": "carried",
+   "note": {
+    "track": "runs/y1/track.json"
+   }
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "#F3EEE2",
+   "text": "#16161A",
+   "gap": 34,
+   "zone": [
+    90,
+    300,
+    950,
+    750
+   ],
+   "lines": [
+    {
+     "say": "Now",
+     "colour": "#16161A",
+     "in": "pop"
+    },
+    {
+     "say": "*fold*",
+     "colour": "#D9301A",
+     "in": "rise"
+    },
+    {
+     "say": "it.",
+     "colour": "#16161A",
+     "in": "pop"
+    }
+   ],
+   "paint": "carried",
+   "note": {
+    "track": "runs/y1/track.json"
+   },
+   "acts": [
+    {
+     "do": "lift",
+     "of": "fold",
+     "at": "fold+6",
+     "dy": -40
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "#F3EEE2",
+   "text": "#16161A",
+   "gap": 34,
+   "zone": [
+    90,
+    300,
+    950,
+    750
+   ],
+   "lines": [
+    {
+     "say": "*Two*",
+     "colour": "#D9301A",
+     "in": "stretch"
+    },
+    {
+     "say": "layers.",
+     "colour": "#16161A",
+     "in": "pop"
+    }
+   ],
+   "paint": "carried",
+   "note": {
+    "track": "runs/y1/track.json"
+   },
+   "acts": [
+    {
+     "do": "punch",
+     "of": "Two",
+     "at": "Two+6"
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "#F3EEE2",
+   "text": "#16161A",
+   "gap": 34,
+   "zone": [
+    90,
+    300,
+    950,
+    750
+   ],
+   "lines": [
+    {
+     "say": "Fold",
+     "colour": "#16161A",
+     "in": "pop"
+    },
+    {
+     "say": "*again.*",
+     "colour": "#D9301A",
+     "in": "pop"
+    }
+   ],
+   "paint": "carried",
+   "note": {
+    "track": "runs/y1/track.json"
+   }
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "#F3EEE2",
+   "text": "#16161A",
+   "gap": 34,
+   "zone": [
+    90,
+    300,
+    950,
+    750
+   ],
+   "lines": [
+    {
+     "say": "*Four.*",
+     "colour": "#D9301A",
+     "in": "pop"
+    },
+    {
+     "say": "Again.",
+     "colour": "#16161A",
+     "in": "pop"
+    }
+   ],
+   "paint": "carried",
+   "note": {
+    "track": "runs/y1/track.json"
+   },
+   "acts": [
+    {
+     "do": "punch",
+     "of": "Four.",
+     "at": "Four.+6"
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "#F3EEE2",
+   "text": "#16161A",
+   "gap": 34,
+   "zone": [
+    90,
+    300,
+    950,
+    750
+   ],
+   "lines": [
+    {
+     "say": "Eight. Every fold",
+     "colour": "#16161A",
+     "in": "pop"
+    },
+    {
+     "say": "*doubles*",
+     "colour": "#D9301A",
+     "in": "rise"
+    },
+    {
+     "say": "everything",
+     "colour": "#16161A",
+     "in": "pop"
+    },
+    {
+     "say": "before it.",
+     "colour": "#16161A",
+     "in": "pop"
+    }
+   ],
+   "paint": "carried",
+   "note": {
+    "track": "runs/y1/track.json"
+   },
+   "acts": [
+    {
+     "do": "punch",
+     "of": "doubles",
+     "at": "doubles+6"
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "#F3EEE2",
+   "text": "#16161A",
+   "gap": 34,
+   "zone": [
+    90,
+    300,
+    950,
+    750
+   ],
+   "lines": [
+    {
+     "say": "Seven folds:",
+     "colour": "#16161A",
+     "in": "pop"
+    },
+    {
+     "say": "thick as a",
+     "colour": "#16161A",
+     "in": "pop"
+    },
+    {
+     "say": "*finger.*",
+     "colour": "#D9301A",
+     "in": "stretch"
+    }
+   ],
+   "paint": "carried",
+   "note": {
+    "track": "runs/y1/track.json"
+   }
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "#F3EEE2",
+   "text": "#16161A",
+   "gap": 34,
+   "zone": [
+    90,
+    300,
+    950,
+    560
+   ],
+   "lines": [
+    {
+     "say": "And here your",
+     "colour": "#16161A",
+     "in": "pop"
+    },
+    {
+     "say": "*hands*",
+     "colour": "#D9301A",
+     "in": "pop"
+    },
+    {
+     "say": "give",
+     "painted": true,
+     "xy": [
+      540,
+      700
+     ],
+     "size": 100
+    },
+    {
+     "say": "up.",
+     "colour": "#16161A",
+     "in": "pop"
+    }
+   ],
+   "paint": "carried",
+   "note": {
+    "track": "runs/y1/track.json"
+   }
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "#F3EEE2",
+   "text": "#16161A",
+   "gap": 34,
+   "zone": [
+    90,
+    300,
+    950,
+    750
+   ],
+   "lines": [
+    {
+     "say": "The paper",
+     "colour": "#16161A",
+     "in": "pop"
+    },
+    {
+     "say": "*fights*",
+     "colour": "#D9301A",
+     "in": "rise"
+    },
+    {
+     "say": "back.",
+     "colour": "#16161A",
+     "in": "pop"
+    }
+   ],
+   "paint": "carried",
+   "note": {
+    "track": "runs/y1/track.json"
+   }
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "#1E37D8",
+   "text": "#FFFFFF",
+   "gap": 34,
+   "zone": [
+    90,
+    300,
+    950,
+    750
+   ],
+   "lines": [
+    {
+     "say": "But",
+     "colour": "#FFFFFF",
+     "in": "pop"
+    },
+    {
+     "say": "*numbers*",
+     "colour": "#FFD84A",
+     "in": "stretch"
+    },
+    {
+     "say": "never get",
+     "colour": "#FFFFFF",
+     "in": "pop"
+    },
+    {
+     "say": "tired.",
+     "colour": "#FFFFFF",
+     "in": "pop"
+    }
+   ],
+   "paint": "carried",
+   "note": {
+    "track": "runs/y1/track.json"
+   }
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "#1E37D8",
+   "text": "#FFFFFF",
+   "gap": 34,
+   "zone": [
+    90,
+    300,
+    950,
+    1070
+   ],
+   "lines": [
+    {
+     "say": "So keep",
+     "colour": "#FFFFFF",
+     "in": "pop"
+    },
+    {
+     "say": "folding, in your",
+     "colour": "#FFFFFF",
+     "in": "pop"
+    },
+    {
+     "say": "*head.*",
+     "colour": "#FFD84A",
+     "in": "pop"
+    }
+   ],
+   "paint": "carried",
+   "note": {
+    "track": "runs/y1/track.json"
+   },
+   "acts": [
+    {
+     "do": "lift",
+     "of": "head.",
+     "at": "head.+6",
+     "dy": -40
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "#1E37D8",
+   "text": "#FFFFFF",
+   "gap": 34,
+   "zone": [
+    90,
+    300,
+    950,
+    750
+   ],
+   "lines": [
+    {
+     "say": "Ten:",
+     "colour": "#FFFFFF",
+     "in": "pop"
+    },
+    {
+     "say": "as wide",
+     "colour": "#FFFFFF",
+     "in": "pop"
+    },
+    {
+     "say": "as your",
+     "colour": "#FFFFFF",
+     "in": "pop"
+    },
+    {
+     "say": "*hand.*",
+     "colour": "#FFD84A",
+     "in": "pop"
+    }
+   ],
+   "paint": "carried",
+   "note": {
+    "track": "runs/y1/track.json"
+   }
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "#1E37D8",
+   "text": "#FFFFFF",
+   "gap": 34,
+   "zone": [
+    90,
+    300,
+    950,
+    750
+   ],
+   "lines": [
+    {
+     "say": "Twenty-three:",
+     "colour": "#FFFFFF",
+     "in": "pop"
+    },
+    {
+     "say": "taller than the",
+     "colour": "#FFFFFF",
+     "in": "pop"
+    },
+    {
+     "say": "*tallest*",
+     "colour": "#FFD84A",
+     "in": "rise"
+    },
+    {
+     "say": "building on Earth.",
+     "colour": "#FFFFFF",
+     "in": "pop"
+    }
+   ],
+   "paint": "carried",
+   "note": {
+    "track": "runs/y1/track.json"
+   }
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "#12131A",
+   "text": "#F2EEE6",
+   "gap": 34,
+   "zone": [
+    90,
+    300,
+    950,
+    750
+   ],
+   "lines": [
+    {
+     "say": "Thirty:",
+     "colour": "#F2EEE6",
+     "in": "pop"
+    },
+    {
+     "say": "you are in",
+     "colour": "#F2EEE6",
+     "in": "pop"
+    },
+    {
+     "say": "*space.*",
+     "colour": "#FF6A45",
+     "in": "stretch"
+    }
+   ],
+   "paint": "carried",
+   "note": {
+    "track": "runs/y1/track.json"
+   }
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "#12131A",
+   "text": "#F2EEE6",
+   "gap": 34,
+   "zone": [
+    90,
+    300,
+    950,
+    750
+   ],
+   "lines": [
+    {
+     "say": "Forty-two folds,",
+     "colour": "#F2EEE6",
+     "in": "pop"
+    },
+    {
+     "say": "and you have",
+     "colour": "#F2EEE6",
+     "in": "pop"
+    },
+    {
+     "say": "passed the",
+     "colour": "#F2EEE6",
+     "in": "pop"
+    },
+    {
+     "say": "*Moon.*",
+     "colour": "#FF6A45",
+     "in": "pop"
+    }
+   ],
+   "paint": "carried",
+   "note": {
+    "track": "runs/y1/track.json"
+   },
+   "acts": [
+    {
+     "do": "punch",
+     "of": "passed",
+     "at": "passed+6"
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "#12131A",
+   "text": "#F2EEE6",
+   "gap": 34,
+   "zone": [
+    90,
+    300,
+    950,
+    750
+   ],
+   "lines": [
+    {
+     "say": "Forty-two.",
+     "colour": "#F2EEE6",
+     "in": "pop"
+    },
+    {
+     "say": "Not a",
+     "colour": "#F2EEE6",
+     "in": "pop"
+    },
+    {
+     "say": "*million.*",
+     "colour": "#FF6A45",
+     "in": "rise"
+    }
+   ],
+   "paint": "carried",
+   "note": {
+    "track": "runs/y1/track.json"
+   },
+   "acts": [
+    {
+     "do": "strike",
+     "of": "million.",
+     "at": "million.+6",
+     "colour": "#F2EEE6"
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "#12131A",
+   "text": "#F2EEE6",
+   "gap": 34,
+   "zone": [
+    90,
+    300,
+    950,
+    750
+   ],
+   "lines": [
+    {
+     "say": "Not a",
+     "colour": "#F2EEE6",
+     "in": "pop"
+    },
+    {
+     "say": "*thousand.*",
+     "colour": "#FF6A45",
+     "in": "stretch"
+    }
+   ],
+   "paint": "carried",
+   "note": {
+    "track": "runs/y1/track.json"
+   },
+   "acts": [
+    {
+     "do": "strike",
+     "of": "thousand.",
+     "at": "thousand.+6",
+     "colour": "#F2EEE6"
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "#12131A",
+   "text": "#F2EEE6",
+   "gap": 34,
+   "zone": [
+    500,
+    340,
+    955,
+    1400
+   ],
+   "lines": [
+    {
+     "say": "That is",
+     "colour": "#F2EEE6",
+     "in": "pop"
+    },
+    {
+     "say": "what",
+     "colour": "#F2EEE6",
+     "in": "pop"
+    },
+    {
+     "say": "*doubling*",
+     "colour": "#FF6A45",
+     "in": "pop"
+    },
+    {
+     "say": "does.",
+     "colour": "#F2EEE6",
+     "in": "pop"
+    }
+   ],
+   "paint": "carried",
+   "note": {
+    "track": "runs/y1/track.json"
+   },
+   "acts": [
+    {
+     "do": "split",
+     "of": "doubling",
+     "at": "doubling+6"
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "#12131A",
+   "text": "#F2EEE6",
+   "gap": 34,
+   "zone": [
+    90,
+    300,
+    950,
+    1070
+   ],
+   "lines": [
+    {
+     "say": "It looks",
+     "colour": "#F2EEE6",
+     "in": "pop"
+    },
+    {
+     "say": "like",
+     "colour": "#F2EEE6",
+     "in": "pop"
+    },
+    {
+     "say": "*nothing,*",
+     "colour": "#FF6A45",
+     "in": "pop"
+    },
+    {
+     "say": "nothing,",
+     "colour": "#F2EEE6",
+     "in": "pop"
+    }
+   ],
+   "paint": "carried",
+   "note": {
+    "track": "runs/y1/track.json"
+   },
+   "acts": [
+    {
+     "do": "lean",
+     "of": "nothing,",
+     "at": "nothing,+6",
+     "turn": -6
+    },
+    {
+     "do": "fade",
+     "of": "nothing,#1",
+     "at": "nothing,#2-5",
+     "over": 4
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "#12131A",
+   "text": "#FFFFFF",
+   "gap": 34,
+   "zone": [
+    170,
+    560,
+    910,
+    1260
+   ],
+   "lines": [
+    {
+     "say": "nothing.",
+     "colour": "#FFFFFF",
+     "in": "pop"
+    },
+    {
+     "say": "And then",
+     "colour": "#FFFFFF",
+     "in": "pop"
+    },
+    {
+     "say": "it is",
+     "colour": "#FFFFFF",
+     "in": "pop"
+    },
+    {
+     "say": "*everything.*",
+     "colour": "#FFD84A",
+     "in": "rise"
+    }
+   ],
+   "paint": "carried",
+   "note": {
+    "track": "runs/y1/track.json"
+   },
+   "acts": [
+    {
+     "do": "punch",
+     "of": "everything.",
+     "at": "everything.+6"
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "#F3EEE2",
+   "text": "#16161A",
+   "gap": 34,
+   "zone": [
+    90,
+    300,
+    950,
+    1070
+   ],
+   "lines": [
+    {
+     "say": "So if your",
+     "colour": "#16161A",
+     "in": "pop"
+    },
+    {
+     "say": "*small*",
+     "colour": "#D9301A",
+     "in": "stretch"
+    },
+    {
+     "say": "thing still",
+     "colour": "#16161A",
+     "in": "pop"
+    },
+    {
+     "say": "looks small,",
+     "colour": "#16161A",
+     "in": "pop"
+    }
+   ],
+   "paint": "carried",
+   "note": {
+    "track": "runs/y1/track.json"
+   },
+   "acts": [
+    {
+     "do": "fade",
+     "of": "small#1",
+     "at": "small,#2-5",
+     "over": 4
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "#F3EEE2",
+   "text": "#16161A",
+   "gap": 34,
+   "zone": [
+    90,
+    300,
+    950,
+    750
+   ],
+   "lines": [
+    {
+     "say": "maybe it",
+     "colour": "#16161A",
+     "in": "pop"
+    },
+    {
+     "say": "is not",
+     "colour": "#16161A",
+     "in": "pop"
+    },
+    {
+     "say": "*failing.*",
+     "colour": "#D9301A",
+     "in": "pop"
+    }
+   ],
+   "paint": "carried",
+   "note": {
+    "track": "runs/y1/track.json"
+   },
+   "acts": [
+    {
+     "do": "strike",
+     "of": "failing.",
+     "at": "failing.+6",
+     "colour": "#16161A"
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "#F3EEE2",
+   "text": "#16161A",
+   "gap": 34,
+   "zone": [
+    90,
+    300,
+    950,
+    750
+   ],
+   "lines": [
+    {
+     "say": "Maybe you",
+     "colour": "#16161A",
+     "in": "pop"
+    },
+    {
+     "say": "are only",
+     "colour": "#16161A",
+     "in": "pop"
+    },
+    {
+     "say": "on fold",
+     "colour": "#16161A",
+     "in": "pop"
+    },
+    {
+     "say": "*seven.*",
+     "colour": "#D9301A",
+     "in": "rise"
+    }
+   ],
+   "paint": "carried",
+   "note": {
+    "track": "runs/y1/track.json"
+   },
+   "acts": [
+    {
+     "do": "punch",
+     "of": "seven.",
+     "at": "seven.+6"
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "#F3EEE2",
+   "text": "#16161A",
+   "gap": 34,
+   "zone": [
+    90,
+    300,
+    950,
+    750
+   ],
+   "lines": [
+    {
+     "say": "*Keep*",
+     "colour": "#D9301A",
+     "in": "stretch"
+    },
+    {
+     "say": "folding.",
+     "colour": "#16161A",
+     "in": "pop"
+    }
+   ],
+   "paint": "carried",
+   "note": {
+    "track": "runs/y1/track.json"
+   }
+  }
+ ]
+}

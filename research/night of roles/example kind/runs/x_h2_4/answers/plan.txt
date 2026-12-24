@@ -1,0 +1,18 @@
+{"thing": "Being the only one with the answers made him a bottleneck, until he wrote each answer down once.", "rows": [
+{"m": 1, "a": "talk", "slant": 6},
+{"m": 2, "a": "punch_in", "slant": null},
+{"m": 3, "a": "head_labels", "idea": "Question labels join one by one to his head by drawn curves, piling onto him", "obj": null, "big": null, "slant": 17, "at": "bottom", "in": "cut", "must": ["Label 'Where is the invoice?' joins his head on word 18; 'What do we charge?' on word 22.", "Label 'Who calls the angry customer?' joins on word 26; all labels stay through word 32."]},
+{"m": 4, "a": "same"},
+{"m": 5, "a": "same"},
+{"m": 6, "a": "words_beside", "idea": "'that made me important' stacked beside his head, 'important' slanted", "obj": null, "big": null, "slant": 36, "at": "right", "in": "cut", "must": ["'important' appears slanted on word 36, beside his head, not over his face."]},
+{"m": 7, "a": "speaker_page", "idea": "He is cut out in black and white on the page; giant blue BOTTLENECK lands behind his head", "obj": null, "big": 42, "slant": null, "at": "bottom", "in": "flash", "must": ["Giant blue word 'BOTTLENECK' appears behind his head on word 42, not before."]},
+{"m": 8, "a": "talk", "slant": null},
+{"m": 9, "a": "words_beside", "idea": "'holiday, not even one day' stacked beside his head, 'holiday' slanted", "obj": null, "big": null, "slant": 47, "at": "left", "in": "cut", "must": ["'not even one day' is readable in full, with 'not' on word 48."]},
+{"m": 10, "a": "punch_in", "slant": null},
+{"m": 11, "a": "talk", "slant": 56},
+{"m": 12, "a": "one_object", "idea": "A very low pile of paper on the page; a single sheet lands on it", "obj": "pile-of-paper", "big": null, "slant": null, "at": "top", "in": "blur", "must": ["A very low pile of paper stands on the page; one sheet lands on it on word 65 ('wrote')."]},
+{"m": 13, "a": "talk", "slant": 69},
+{"m": 14, "a": "punch_in", "slant": 75},
+{"m": 15, "a": "one_object", "idea": "The same paper pile, now towering, with a huge 200 above it", "obj": "pile-of-paper", "big": 82, "slant": null, "at": "top", "in": "flash", "must": ["The same pile as moment 12, now very tall, with huge '200' on word 82 ('hundred').", "'pages' appears beside the number on word 83."]},
+{"m": 16, "a": "talk", "slant": 88}
+]}

@@ -16,6 +16,14 @@
 | `File:March band playing military march parading by.ogg` (PDsounds) | Wikimedia Commons | The recorder gave the recording; the players of the march are others, no release from them, the tune is not named |
 | `File:Shopping mall less crowded.ogg` (PDsounds) | Wikimedia Commons | A saxophone player's music is heard in it; no release from him |
 
+## Downloaded for the grey objects and left out again (24 December 2026)
+| Thing | Why it stays out |
+|---|---|
+| `classic_laptop` (Poly Haven, CC0) | a maker's name plate is part of its picture |
+| MakeHuman clothes `male_casualsuit02`, `male_casualsuit04`, `male_casualsuit06`, `female_casualsuit01`, `female_casualsuit02` (CC0) | the shirt carries the MakeHuman logo |
+| MakeHuman `shoes06`, `shoes05` (CC0) | `shoes06` shows a sports brand's sign; `shoes05` has stripes that look like one |
+| blender.org web pages, extensions.blender.org, kenney.nl | refuse reading by a program; left (the Blender file itself came from download.blender.org, which serves it) |
+
 ## Drawings of our own that did not pass the look
 The rights are clear, the drawing is not good enough. Mend it in its kit (or the call in `research/directions/resources/tool/items_*.py`), draw the still again, let somebody look.
 

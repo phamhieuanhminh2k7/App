@@ -1,0 +1,14 @@
+B: 'memory should be big, not leaks' (screen 5)
+   changed 40 things; not named by the note 35 on screens [2, 8, 14, 18, 19] (colour, drawing, place, size)
+B: 'third moment calmer' (screen 3)
+   changed 6 things; not named by the note 0
+B: 'warmer colours'
+   changed 118 things; not named by the note 0
+A: 'BUILDING big, not TALLER' (screen 13)
+   changed 10 things; not named by the note 0
+A: 'third moment calmer' (screen 3)
+   changed 8 things; not named by the note 1 on screens [4] (drawing)
+A: 'warmer colours'
+   changed 48 things; not named by the note 0
+drawer: 'flowers stay two phrases longer'
+   changed 36 things; not named by the note 36 on screens [8, 10, 15, 16, 17, 18, 19, 20, 21, 22] (appeared, drawing, gone, size, time); drawings on other seconds (lost, gained): jar -3.8/+0.0 s, flowers -0.0/+6.0 s, comb -2.2/+0.0 s; NOT ASKED: jar, comb

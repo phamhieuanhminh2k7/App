@@ -1,0 +1,403 @@
+{
+ "title": "forget",
+ "times": "../../plans/forget times.json",
+ "code": "stage.py",
+ "look": {
+  "font": "impact",
+  "accent": "accent",
+  "ground": "ground",
+  "text": "paper",
+  "gap": 24,
+  "colours": {
+   "ground": "#1E37D8",
+   "ink": "#12131A",
+   "paper": "#F4F1E8",
+   "accent": "#FFD23F",
+   "second": "#FF6B4A",
+   "third": "#8FB4FF"
+  }
+ },
+ "screens": [
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "ground",
+   "text": "paper",
+   "zone": [
+    90,
+    1205,
+    950,
+    1440
+   ],
+   "paint": "stage",
+   "lines": [
+    {
+     "say": "You *study*"
+    },
+    {
+     "say": "something"
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "ground",
+   "text": "paper",
+   "zone": [
+    90,
+    1205,
+    950,
+    1440
+   ],
+   "paint": "stage",
+   "lines": [
+    {
+     "say": "tonight and"
+    },
+    {
+     "say": "it feels *solid.*"
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "ground",
+   "text": "paper",
+   "zone": [
+    90,
+    1205,
+    950,
+    1440
+   ],
+   "paint": "stage",
+   "lines": [
+    {
+     "say": "By *tomorrow,*"
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "ground",
+   "text": "paper",
+   "zone": [
+    90,
+    1205,
+    950,
+    1440
+   ],
+   "paint": "stage",
+   "lines": [
+    {
+     "say": "a big *part*"
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "ground",
+   "text": "paper",
+   "zone": [
+    90,
+    1205,
+    950,
+    1440
+   ],
+   "paint": "stage",
+   "lines": [
+    {
+     "say": "of it may be"
+    },
+    {
+     "say": "*gone.*"
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "ground",
+   "text": "paper",
+   "zone": [
+    90,
+    1205,
+    950,
+    1440
+   ],
+   "paint": "stage",
+   "lines": [
+    {
+     "say": "Your brain"
+    },
+    {
+     "say": "is *not* broken."
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "ground",
+   "text": "paper",
+   "zone": [
+    90,
+    1205,
+    950,
+    1440
+   ],
+   "paint": "stage",
+   "lines": [
+    {
+     "say": "It *clears*"
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "ground",
+   "text": "paper",
+   "zone": [
+    90,
+    1205,
+    950,
+    1440
+   ],
+   "paint": "stage",
+   "lines": [
+    {
+     "say": "out what you"
+    },
+    {
+     "say": "*never* use."
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "ground",
+   "text": "paper",
+   "zone": [
+    90,
+    1205,
+    950,
+    1440
+   ],
+   "paint": "stage",
+   "lines": [
+    {
+     "say": "But every *time*"
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "ground",
+   "text": "paper",
+   "zone": [
+    90,
+    1205,
+    950,
+    1440
+   ],
+   "paint": "stage",
+   "lines": [
+    {
+     "say": "you *pull*"
+    },
+    {
+     "say": "a memory back,"
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "ground",
+   "text": "paper",
+   "zone": [
+    90,
+    1205,
+    950,
+    1440
+   ],
+   "paint": "stage",
+   "lines": [
+    {
+     "say": "it returns"
+    },
+    {
+     "say": "*stronger,*"
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "ground",
+   "text": "paper",
+   "zone": [
+    90,
+    1205,
+    950,
+    1440
+   ],
+   "paint": "stage",
+   "lines": [
+    {
+     "say": "and it *fades*"
+    },
+    {
+     "say": "more slowly."
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "ground",
+   "text": "paper",
+   "zone": [
+    90,
+    290,
+    950,
+    780
+   ],
+   "paint": "stage",
+   "lines": [
+    {
+     "say": "So do *not*"
+    },
+    {
+     "say": "just read it again."
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "ground",
+   "text": "paper",
+   "zone": [
+    90,
+    290,
+    950,
+    780
+   ],
+   "paint": "stage",
+   "lines": [
+    {
+     "say": "Close the book"
+    },
+    {
+     "say": "and try to *remember.*"
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "ground",
+   "text": "paper",
+   "zone": [
+    90,
+    1205,
+    950,
+    1440
+   ],
+   "paint": "stage",
+   "lines": [
+    {
+     "say": "Then *wait*"
+    },
+    {
+     "say": "a day"
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "ground",
+   "text": "paper",
+   "zone": [
+    90,
+    1205,
+    950,
+    1440
+   ],
+   "paint": "stage",
+   "lines": [
+    {
+     "say": "and *try* again."
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "ground",
+   "text": "paper",
+   "zone": [
+    90,
+    1205,
+    950,
+    1440
+   ],
+   "paint": "stage",
+   "lines": [
+    {
+     "say": "Then a *week.*"
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "ground",
+   "text": "paper",
+   "zone": [
+    90,
+    1205,
+    950,
+    1440
+   ],
+   "paint": "stage",
+   "lines": [
+    {
+     "say": "*Forgetting* is"
+    },
+    {
+     "say": "how your memory"
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "ground",
+   "text": "paper",
+   "zone": [
+    90,
+    1205,
+    950,
+    1440
+   ],
+   "paint": "stage",
+   "lines": [
+    {
+     "say": "*learns*"
+    },
+    {
+     "say": "what matters."
+    }
+   ]
+  }
+ ]
+}

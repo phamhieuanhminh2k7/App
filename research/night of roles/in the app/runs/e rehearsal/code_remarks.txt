@@ -1,0 +1,32 @@
+- reader: phrase 1 "One night. Every page.": volume 'night'
+- reader: phrase 2 "Stacked to the ceiling.": volume 'ceiling'
+- motion: phrase 2 "Stacked to the ceiling.": the act entry "push up" is not on the lists
+- reader: phrase 3 "You read until the words blur. It feels finished.": volume 'blur'
+- reader: phrase 4 "But memory leaks.": volume 'leaks'
+- motion: phrase 4 "But memory leaks.": the act entry "cut" is not on the lists
+- reader: phrase 5 "Around eighteen eighty-five,": volume 'eighteen eighty-five'
+- reader: phrase 6 "Hermann Ebbinghaus tested his own memory.": volume 'Ebbinghaus'
+- reader: phrase 7 "He learned lists of nonsense syllables.": volume 'nonsense'
+- motion: phrase 7 "He learned lists of nonsense syllables.": the act entry "cut" is not on the lists
+- reader: phrase 8 "One day later, he learned a list again.": volume 'again'
+- reader: phrase 9 "This time, he saved only about a third of the work.": volume 'third'
+- reader: phrase 10 "So split the stack.": volume 'split'
+- motion: phrase 10 "So split the stack.": the act entry "wipe" is not on the lists
+- reader: phrase 11 "A little today. A little another day.": volume 'day'
+- reader: phrase 12 "Researchers combined hundreds of comparisons:": volume 'hundreds'
+- motion: phrase 12 "Researchers combined hundreds of comparisons:": the act entry "zoom" is not on the lists
+- reader: phrase 13 "learning in one block, or spread out in time.": volume 'spread'
+- motion: phrase 13 "learning in one block, or spread out in time.": the act entry "clear" is not on the lists
+- reader: phrase 14 "One block left about thirty-seven percent remembered.": volume 'thirty-seven'
+- reader: phrase 15 "Spread out, about forty-seven percent. Those are averages.": volume 'forty-seven'
+- motion: phrase 15 "Spread out, about forty-seven percent. Those are averages.": the act entry "push left" is not on the lists
+- reader: phrase 16 "They come from word lists and similar.": volume 'lists'
+- reader: phrase 17 "No promise for your exam.": volume 'promise'
+- motion: phrase 17 "No promise for your exam.": the act entry "cut" is not on the lists
+- reader: phrase 18 "But your next one is coming.": volume 'coming'
+- motion: phrase 18 "But your next one is coming.": the act entry "clear" is not on the lists
+- reader: phrase 19 "Open the book early. Close it. Come back tomorrow.": volume 'tomorrow'
+- reader: phrase 20 "Not one night.": volume 'night'
+- motion: phrase 20 "Not one night.": the act entry "flood" is not on the lists
+- reader: phrase 21 "Give it more days.": volume 'days'
+- motion: phrase 21 "Give it more days.": the act entry "clear" is not on the lists

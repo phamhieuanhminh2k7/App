@@ -1,0 +1,112 @@
+{
+ "palette": "blue",
+ "style": null,
+ "shots": [
+  {
+   "from": 0,
+   "to": 207,
+   "place": "big",
+   "name": "ice"
+  },
+  {
+   "from": 207,
+   "to": 351,
+   "place": "big",
+   "name": "brain"
+  },
+  {
+   "from": 351,
+   "to": 539,
+   "place": "big",
+   "name": "ice"
+  },
+  {
+   "from": 539,
+   "to": 694,
+   "place": "low",
+   "name": "book"
+  },
+  {
+   "from": 694,
+   "to": 810,
+   "place": "big",
+   "name": "days"
+  },
+  {
+   "from": 810,
+   "to": 952,
+   "place": "big",
+   "name": "ice"
+  }
+ ],
+ "drawings": {
+  "ice": {
+   "path": "runs/b forget/ice.py",
+   "label": "",
+   "goes": [
+    [
+     146,
+     1
+    ],
+    [
+     450,
+     2
+    ],
+    [
+     488,
+     3
+    ],
+    [
+     810,
+     1
+    ],
+    [
+     864,
+     2
+    ]
+   ]
+  },
+  "brain": {
+   "path": "runs/b forget/brain.py",
+   "label": "",
+   "goes": [
+    [
+     278,
+     1
+    ],
+    [
+     321,
+     2
+    ]
+   ]
+  },
+  "book": {
+   "path": "runs/b forget/book.py",
+   "label": "",
+   "goes": [
+    [
+     611,
+     1
+    ],
+    [
+     660,
+     2
+    ]
+   ]
+  },
+  "days": {
+   "path": "runs/b forget/days.py",
+   "label": "",
+   "goes": [
+    [
+     717,
+     1
+    ],
+    [
+     780,
+     2
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,73 @@
+=== ice
+Same in all states: x middle 0, floor y=372, cube outer bottom y=360.
+Define: w=state(s,[360,170,540,540]); h=state(s,[360,100,540,540]); o=state(s,[22,22,44,44]); rd=state(s,[0,48,0,0]); cy=360-o-h/2; T=360-2*o-h; R=state(s,[0,0,0,160])
+1. Floor: k.line(-440,372,440,372,24,"ink")
+2. Puddle edge: pw=state(s,[0,760,0,0]); ph=state(s,[0,100,0,0]); pa=state(s,[0,1,0,0]); k.rect(0,345,pw+36,ph+36,"ink",alpha=pa,round=(ph+36)/2)
+3. Puddle: k.rect(0,345,pw,ph,"second",alpha=pa,round=ph/2)
+4. Cube outline: k.rect(0,cy,w+2*o,h+2*o,"ink",round=rd*1.3)
+5. Cube body: k.rect(0,cy,w,h,"third",round=rd)
+6. Shine, long: k.line(-w*0.34,cy-h*0.30,-w*0.34,cy+h*0.08,26,"paper")
+7. Shine, short: k.line(-w*0.34,cy-h*0.30,-w*0.14,cy-h*0.30,26,"paper")
+Lines 8-10 only when R>1. Corner centre: ax=w/2+o-R, ay=T+R
+8. Cut the top right corner: k.poly([(ax,T-3),(w/2+o+3,T-3),(w/2+o+3,ay),(ax,ay)],"ground")
+9. Outline quarter disc: k.poly([(ax,ay)] + 13 points (ax+R*cos a, ay+R*sin a), a from -90 to 0 degrees,"ink")
+10. Body quarter disc: the same with radius max(R-o,0), colour "third"
+11. Drop, only one, right of the cube: dy=state(s,[-180,-180,-180,-40])+4*math.sin(2*t); da=state(s,[0,0,0,1]); k.poly([(405,dy-95),(369,dy-12),(441,dy-12)],"ink",alpha=da); k.circle(405,dy,46,"ink",alpha=da)
+12. Drop fill: k.poly([(405,dy-62),(383,dy-10),(427,dy-10)],"second",alpha=da); k.circle(405,dy,27,"second",alpha=da)
+
+=== brain
+Same in all states: brain outline and folds. b=3*math.sin(1.5*t) is added to the star y only.
+Circle list C (x,y,r): (-230,-60,130), (-140,-190,140), (20,-230,145), (180,-190,135), (260,-60,125), (170,40,120), (0,20,170), (-150,30,125)
+1. Stem outline: k.rect(100,185,120,150,"ink",turn=-18,round=40)
+2. Stem fill: k.rect(100,185,76,106,"paper",turn=-18,round=25)
+3. Cerebellum outline: k.circle(220,100,112,"ink")
+4. Outline: for each in C: k.circle(x,y,r+24,"ink")
+5. Cerebellum fill: k.circle(220,100,88,"paper")
+6. Fill: for each in C: k.circle(x,y,r,"paper")
+7. Middle fill: k.rect(0,-90,400,260,"paper")
+8. Cerebellum crease: k.ring(220,100,88,88,20,"ink",part=0.5,start=-20)
+9. Fold: k.ring(-150,-230,70,55,20,"ink",part=0.45,start=-160)
+10. Fold: k.ring(40,-295,70,45,20,"ink",part=0.45,start=20)
+11. Fold: k.ring(215,-235,60,50,20,"ink",part=0.45,start=-60)
+12. Fold: k.ring(-285,-40,45,60,20,"ink",part=0.45,start=180)
+Grey shapes: colour "ink" with base alpha 0.45. Shape i is a circle r=34 if i%3==0; a square 60x60 (turn=20*i, round=8) if i%3==1; a triangle of radius 40 if i%3==2.
+13. Shapes i=0..4, (x,y0): (-230,-90), (-170,-190), (-50,-220), (90,-215), (200,-160). y=state(s,[y0,y0,420]); alpha=state(s,[0.45,0.45,0])
+14. Shapes i=5..9, (x0,y0,x1,y1): (250,-50,270,320), (170,50,150,410), (50,90,40,330), (-80,80,-100,420), (-210,20,-240,320). x=state(s,[x0,x1,x1]); y=state(s,[y0,y1,465]); alpha=state(s,[0.45,0.45,0])
+15. Star centre (0,-70+b); R=state(s,[80,80,175]). Ten points, angle -90+36*j degrees, radius alternating outer and 0.47*outer.
+16. Star edge: k.poly(star with outer R+24,"ink")
+17. Star: k.poly(star with outer R,"accent")
+
+=== book
+Define: X=state(s,[0,180,180]) (spine); q=state(s,[1,-1,-1]) (right half: 1 open, -1 shut over left); lift=70*(1-q*q); E=X+360*q; E2=X+384*q
+Same in all states: left half, top -100, bottom 330.
+1. Left cover edge: k.rect(X-192,115,408,492,"ink",round=20)
+2. Left cover: k.rect(X-192,115,372,456,"second",round=10)
+3. Left page: k.rect(X-180,115,336,420,"paper")
+4. Left lines: for i=0..5: y=-30+58*i; k.line(X-300,y,X-60,y,20,"ink",alpha=0.35)
+5. Right half edge: k.poly([(X,-131),(E2,-131-lift),(E2,361+lift),(X,361)],"ink")
+6. Right half cover: k.poly([(X,-113),(E2,-113-lift),(E2,343+lift),(X,343)],"second")
+7. Right page, only when q>0: k.poly([(X,-95),(E,-95-lift),(E,325+lift),(X,325)],"paper")
+8. Right lines, only when q>0: for i=0..5: y=-30+58*i; k.line(X+60*q,y,X+300*q,y,20,"ink",alpha=0.35*clamp(q))
+9. Spine: k.line(X,-112,X,342,24,"ink")
+Bulb: g=state(s,[0,0,1]); bx=X-180; by=state(s,[110,110,-300])+6*math.sin(2*t)*g. Draw only when g>0.01.
+10. Glow: k.circle(bx,by,175*g,"third",alpha=0.45*g)
+11. Rays: for i in 0,1,2,3,5,6,7: a=-90+45*i degrees; k.line(bx+135*g*cos a, by+135*g*sin a, bx+180*g*cos a, by+180*g*sin a, 24,"accent",alpha=g)
+12. Base: k.rect(bx,by+118*g,96*g,90*g,"ink",alpha=g,round=18*g)
+13. Glass edge: k.circle(bx,by,112*g,"ink",alpha=g)
+14. Glass: k.circle(bx,by,90*g,"accent",alpha=g)
+15. Shine: k.circle(bx-32*g,by-32*g,22*g,"paper",alpha=g)
+16. Base stripe: k.line(bx-32*g,by+125*g,bx+32*g,by+125*g,20*g,"paper",alpha=g)
+
+=== days
+Same in all states: the tile build. Seven tiles; tile 0 is the original square.
+Final places (xi,yi), i=0..6: (-280,-280), (0,-280), (280,-280), (-280,0), (0,0), (280,0), (-280,280)
+S=state(s,[560,560,244]); B=state(s,[34,34,22])
+For tile i: x=state(s,[0,0,xi]); y=state(s,[0,0,yi]); A=1 for i=0, else A=state(s,[0,0,1])
+Draw order: i=6 down to 0, each tile complete (lines 1-6) before the next.
+1. Outline: k.rect(x,y,S,S,"ink",alpha=A,round=0.08*S)
+2. Empty hole: k.rect(x,y,S-2*B,S-2*B,"ground",alpha=A,round=0.05*S)
+3. Filling: k.rect(x,y,S-2*B,S-2*B,"paper",alpha=A*state(s,[0,1,1]),round=0.05*S)
+Sun: sy=y+state(s,[180,0,0]); sa=A*state(s,[0,1,1]); pulse p=1+0.03*math.sin(2*t)
+4. Rays: for j=0..7: a=45*j degrees; k.line(x+0.27*S*p*cos a, sy+0.27*S*p*sin a, x+0.35*S*p*cos a, sy+0.35*S*p*sin a, state(s,[36,36,20]),"accent",alpha=sa)
+5. Sun edge: k.circle(x,sy,0.21*S,"ink",alpha=sa)
+6. Sun disc: k.circle(x,sy,0.21*S-state(s,[18,18,10]),"accent",alpha=sa)

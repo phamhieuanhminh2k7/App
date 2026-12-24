@@ -66,5 +66,9 @@
  "music": {
   "what": "music under a video",
   "who": "sound agents"
+ },
+ "objects": {
+  "what": "grey clay-like 3D objects on a see-through ground, for a light page",
+  "who": "animators, effects agents"
  }
 }

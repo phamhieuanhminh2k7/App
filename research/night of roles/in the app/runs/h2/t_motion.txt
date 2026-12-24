@@ -1,0 +1,5 @@
+## part 1: enter
+{"11": "cut", "19": "zoom"}
+
+## part 1: act
+{"11":{"in":"pop","do":"split","of":"split"},"19":{"in":"stretch","do":"","of":"coming."}}

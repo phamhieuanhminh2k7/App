@@ -1,0 +1,79 @@
+{
+ "agents_seconds": 25.6,
+ "called": [
+  "build_poster",
+  "circle_point",
+  "final_hold",
+  "flood_hit",
+  "number_hero",
+  "quiet_line",
+  "shake_word",
+  "sink_small"
+ ],
+ "unused": [
+  "bar_grow",
+  "burst_wall",
+  "count_up",
+  "dot_share",
+  "double_fill",
+  "echo_repeat",
+  "fall_away",
+  "level_rise",
+  "lift_rise",
+  "list_stack",
+  "pile_up",
+  "sheet_fold",
+  "slam_huge",
+  "split_word",
+  "stretch_word",
+  "strike_out",
+  "thick_word",
+  "tip_over",
+  "versus"
+ ],
+ "faults_whole_film": [],
+ "join_faults": [],
+ "shapes_on_words": [],
+ "code_mended_at_join": [
+  "screen 11: no creep, the next comes without travelling",
+  "screen 4: comes by a cut, so the last word before it is seen long enough",
+  "screen 9: comes by a cut, so the last word before it is seen long enough",
+  "screen 14: comes by a cut, so the last word before it is seen long enough",
+  "screen 8: no creep, the next comes without travelling",
+  "screen 2: words came across each other: they pop, and the screen before is cut away"
+ ],
+ "every_frame_faults": [],
+ "tries": 19,
+ "fallbacks": [
+  4
+ ],
+ "code_caught": [
+  [
+   4,
+   "number_hero",
+   [
+    "the hero word 'MILLION' is much smaller than another word; give it its own line and stress it",
+    "the hero word 'MILLION' is much smaller than another word; give it its own line and stress it",
+    "the hero word 'MILLION' is much smaller than another word; give it its own line and stress it"
+   ]
+  ],
+  [
+   9,
+   "build_poster",
+   [
+    "word 0 is a little word alone on a line"
+   ]
+  ]
+ ],
+ "reviewer_caught": [
+  [
+   3,
+   "build_poster",
+   [
+    "order line 1: TEASPOON is 427 pt, smaller than 'IN HER' (494) and 'WHOLE LIFE.' (444); enlarge it past 494 pt.",
+    "order line 1: make TEASPOON taller than 494 pt; IN HER is currently the largest",
+    "order line 1: make TEASPOON largest; IN HER (494pt) is bigger than TEASPOON (427pt)"
+   ]
+  ]
+ ]
+}

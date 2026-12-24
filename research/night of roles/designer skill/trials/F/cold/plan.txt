@@ -1,0 +1,81 @@
+thing: the town (old streets, houses, church, new square: one town) = point
+sides: one = the town before (colours only the year 2004), two = the town after (colours only the year 2025), guest = none; mine, ore, cracks, crowd = neutral
+opens: globe + bare   closes: close, wide + new town point, old outline traced, mine outlined   biggest: 1   returns: 25 49 56 69 94 104 121
+held: town paint before 9; mine before 18; cracked ground before 39; new site before 50; truck before 63; hole before 97; fence before 100; question before 124; 1 s hold after 124
+fact: Sweden outline | unsure | needs an outline
+fact: town position and outline (not named in the script) | unsure | needs a place and an outline
+fact: iron mine position and outline, beside the town | unsure | needs an outline
+fact: ore body running under the houses | unsure | needs an outline
+fact: cracked ground, its growth and direction | unsure | needs outlines
+fact: 2004, decision to move | said | none
+fact: 3 km east | said | none
+fact: new town site and outline | unsure | needs an outline
+fact: route of the houses on trucks | unsure | needs a course
+fact: church, old and new position | unsure | needs two places
+fact: 2025, church moved | said | none
+fact: 600 tonnes | said | check before release, may be rounded
+fact: 5 km and 2 days, church's ride | said | none
+fact: church's route | unsure | needs a course
+fact: old centre, hole and fence line | unsure | needs an outline
+fact: new square position | unsure | needs a place
+Travel 1 6 | globe to town | in, lands close | far north opens up
+Marker 1 6 | the town | dot, comes, goes | finds it from space
+Name 6 6 | Sweden | land, comes | Sweden is named
+Owners 7 11 | the town | spread, point, names off | red spreads on word 9
+Travel 12 18 | town to mine | along, close | slides to mine beside town
+Outline 18 26 | the mine | comes, neutral | ringed on "mine", stays
+Sign 18 26 | the mine | machine, planted, neutral | machine planted, stays
+Change of shape 19 26 | ore body | grow, neutral, no trace | "runs" 22: ore creeps under houses
+Travel 27 34 | the mine, town in frame | in, close | closer on the diggers
+Figures 30 42 | at the mine | few, comes, helmet, neutral | miners come on 30, stay
+Change of shape 35 42 | cracked ground | grow, neutral, trace | from 39; splits on "cracks"
+Stay 43 47 | mine and town | still | all waits for the year
+Year 45 47 | the town | comes, one | 2004 stamps the decision
+Travel 48 53 | town toward the east | out, lands close and wide | view opens east on "goes"
+Marker 50 66 | town to new site | dot, comes, moves on | dot leads east, stays
+Number 51 53 | gap, old to new | count up, 3 km | measures the move on "three"
+Stay 54 58 | old town | tops work | one house falls
+Sign 55 58 | old town | house, planted, falls, point | house stands, falls on "torn"
+Moving away 59 66 | houses, old to new | bit by bit, buildings, point | houses shift east, gaps stay
+Vehicle 63 66 | route to new site | truck, goes, trail on | truck rides east on "trucks"
+Travel 67 69 | old town | in, close | back to the old streets
+Change of shape 70 73 | old town | shrink, step by step, trace | "empty": red leaves street by street
+Stay 74 79 | old town | tops work | now the church's turn
+Year 75 79 | the church | comes, two | 2025 stamps the church
+Sign 77 79 | the church | tower, planted, pulled out, point | church lifts out on "went"
+Travel 80 86 | along church route | out, along, lands close | follow the church's ride
+Vehicle 80 90 | church route | truck, goes, trail on, point | carries church, stays for crowd
+Number 80 82 | the church | count up, 600 t | weight above the church
+Number 83 84 | church route | count up, 5 km | length of its ride
+Number 85 86 | the trip | count up, 2 days | how long it took
+Stay 87 90 | roadside | tops work | ride goes on, crowd comes
+Figures 87 90 | along the route | many, comes, no badge, neutral | crowd lines the road
+Travel 91 94 | old centre | along, close | return to the old centre
+Change of shape 95 100 | old centre | vanish, trace stays | "hole" 97: centre drops out
+Sign 100 100 | old centre edge | fence, planted, neutral | fence shuts it, stays
+Travel 101 107 | old centre, mine, new site | out, along east | pulls wide, east comes in
+Marker 104 116 | new square | dot with name, comes | new square lights, stays
+Stay 108 111 | the mine | tops work | turn to the mine
+Outline 110 116 | the mine | comes, neutral | mine ringed again, stays
+Change of shape 112 116 | cracked ground | grow, neutral, trace | creeps on "not", again "digging"
+Travel 117 120 | old, new and mine | out, lands close and wide | step back to weigh it
+Stay 121 124 | old and new town | tops work | the question hangs
+Number 121 124 | gap, old to new | stands, 3 km | same distance returns, now doubted
+Verdict 124 124 | new town | question, leaves thing | question lands on "enough"
+
+MISSING:
+- Under and over is not drawn, so the ore's depth, the deeper digging and any sinking are not shown. The ore is a flat area seen from above.
+- There is no crack object. The cracking is only a growing neutral area.
+- There is no hole or pit paint. The old centre can only vanish to bare ground inside its trace.
+- A vehicle cannot carry a load, so a house "in one piece" and the church riding on a truck cannot be seen as such.
+- Sign has no church. A tower stands in for it.
+- No table of facts was given, so every position, outline and course is unsure.
+
+STUCK:
+- Rule 4 (end on the opening view): from the globe, 3 km cannot be seen, so the video ends close and wide.
+- Rule 5 (biggest change at the turn): the move from globe to town at word 1 is unavoidably the biggest.
+- Rule 7 against rule 11: the joining Travel 67-69 has only 3 words.
+- Rule 10 against the LOOK's 1 to 2 s drawing time: "cracks" is the last word of its sentence, so the growth starts on "ground" (39). "Fence" and "enough" leave their tops only one word.
+- Rule 8 (a top ends with its scene): the fence has to stay standing after its one-word call.
+- Rule 2: the text has no sides, and before and after are the point-coloured town itself. It is unclear what colour the years take. I used `one` and `two`.
+- LOOK (close view at most 6 s, 6 to 10 view changes): it is unclear whether a wide close view counts as close. I counted it as close, which shaped where the travels fall.

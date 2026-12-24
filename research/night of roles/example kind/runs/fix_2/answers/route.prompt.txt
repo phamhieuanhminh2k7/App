@@ -1,0 +1,28 @@
+A user of a video app left a note on a video. The video's lines:
+line 1: 0:For 1:two 2:years 3:I 4:was 5:the 6:only 7:one
+line 2: 8:who 9:knew 10:how 11:anything 12:worked.
+line 3: 13:Every 14:question 15:came 16:to 17:me.
+line 4: 18:Where 19:is 20:the 21:invoice,
+line 5: 22:what 23:do 24:we 25:charge,
+line 6: 26:who 27:calls 28:the 29:angry 30:customer.
+line 7: 31:I 32:thought 33:that 34:made 35:me 36:important.
+line 8: 37:It 38:actually 39:made 40:me 41:a 42:bottleneck.
+line 9: 43:I 44:couldn't 45:take 46:a 47:holiday,
+line 10: 48:not 49:even 50:one 51:day.
+line 11: 52:So 53:I 54:did 55:something 56:boring.
+line 12: 57:Every 58:time 59:somebody 60:asked 61:me 62:a 63:question,
+line 13: 64:I 65:wrote 66:the 67:answer 68:down, 69:once.
+line 14: 70:The 71:first 72:month 73:it 74:felt 75:slow.
+line 15: 76:By 77:month 78:six 79:we 80:had 81:two 82:hundred 83:pages,
+line 16: 84:and 85:my 86:phone 87:went 88:quiet.
+line 17: 89:A 90:new 91:hire 92:used 93:to 94:need 95:three 96:weeks.
+line 18: 97:Now 98:she 99:needs 100:four 101:days.
+line 19: 102:Your 103:memory 104:does 105:not 106:grow
+line 20: 107:with 108:your 109:company.
+line 21: 110:A 111:page 112:does.
+line 22: 113:So 114:write 115:it 116:down 117:once,
+line 23: 118:and 119:let 120:it 121:work 122:while 123:you 124:sleep.
+
+THE NOTE: Less pictures, it is too busy.
+
+Answer with only JSON: {"kind": "new_idea" (another picture for one place) | "less_pictures" | "slanted_word", "line": line number or null, "word": the number of the wished word or null}

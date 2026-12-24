@@ -1,0 +1,18 @@
+The video is too busy. Its picture moments:
+line 1: "For two years I was the only one" -> giant word 'only' stands behind the speaker, alone
+line 3: "Every question came to me." -> four brackets snap round his face, label 'me'
+line 4: "Where is the invoice," -> three questions join to his head by curves, one after another
+line 7: "I thought that made me important." -> speaker cut out on the light page, giant blue 'important' behind his head
+line 8: "It actually made me a bottleneck." -> back in the dark room, giant 'bottleneck' behind him
+line 9: "I couldn't take a holiday," -> a dim office full of desks he cannot leave
+line 11: "So I did something boring." -> the words stacked beside his head, 'boring' slanted
+line 12: "Every time somebody asked me a question," -> many tiny grey figures gather into one question mark
+line 13: "I wrote the answer down, once." -> giant 'once' lands behind the speaker
+line 15: "By month six we had two hundred pages," -> piles of paper arrive in a row under a huge 200
+line 16: "and my phone went quiet." -> one phone stands still, its screen goes dark
+line 17: "A new hire used to need three weeks." -> card beside his face: 3 weeks falls to 4 days, red bar shrinks
+line 20: "with your company." -> one office tower rises beside the huge word 'company'
+line 21: "A page does." -> giant 'page' stands behind the speaker
+line 23: "and let it work while you sleep." -> the dim office from the holiday line returns, desks empty, nobody there
+
+Pick 5 of them to go back to the speaker alone: the ones that add least (keep the strongest claims, the first and the last). Answer with only JSON: {"drop": [line numbers]}

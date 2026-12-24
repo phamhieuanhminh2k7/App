@@ -70,7 +70,7 @@ def sheet(c):
     k = c.k; g = grow(c); tip = soft((c.u - .35) / .5) if c.n["flat"] == "yes" else 0; w, h = 520 * g, max(8, 700 * g * (1 - tip)); y = 1180
     k.rect(CX + 14, y + 18, w, h, "#000000", alpha=.25); k.rect(CX, y, w + 10 + 200 * tip, h + 10, DARK); k.rect(CX, y, w + 200 * tip, h, PAPER)
     if h > 120: k.text(c.n["label"].upper(), CX, y, min(200, w * 1.7 / max(3, len(c.n["label"]))), DARK, sy=1 - tip)
-@piece("hairline", "two arrows pinch a hair-thin line: something very thin or very small, a tiny measure", {"label": "short text"}, '"label": the measure shown under the line (like 0.1 MM), at most 10 letters.')
+@piece("hairline", "two arrows pinch a hair-thin line: something very thin or very small, a tiny measure", {"label": "short text"}, '"label": the measure the words name, shown under the line, at most 10 characters. Only a measure the words say.')
 def hairline(c):
     k = c.k; y = 1140; g = grow(c); k.line(CX - 420 * g, y, CX + 420 * g, y, 7, c.ink, round=False); q = out((c.t - 6) / 10); k.arrow(CX, y - 300 + 70 * q, CX, y - 22, 24, c.key, q); k.arrow(CX, y + 300 - 70 * q, CX, y + 26, 24, c.key, q)
     k.text(c.n["label"].upper(), CX, y + 380, 150, c.key, alpha=clamp((c.t - 12) / 6))

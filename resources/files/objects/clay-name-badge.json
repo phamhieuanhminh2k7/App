@@ -1,0 +1,78 @@
+{
+ "front": {
+  "file": "clay-name-badge.png",
+  "picture": [
+   698,
+   1024
+  ],
+  "stands": [
+   286.6,
+   945.6
+  ],
+  "object": [
+   63,
+   63,
+   511,
+   922
+  ],
+  "faces": "almost straight at the viewer",
+  "corners": {
+   "words": [
+    [
+     99.6,
+     742.6
+    ],
+    [
+     471.5,
+     753.5
+    ],
+    [
+     469.9,
+     896.0
+    ],
+    [
+     101.2,
+     883.7
+    ]
+   ]
+  }
+ },
+ "turned": {
+  "file": "clay-name-badge-turned.png",
+  "picture": [
+   618,
+   1024
+  ],
+  "stands": [
+   252.7,
+   914.4
+  ],
+  "object": [
+   64,
+   63,
+   434,
+   923
+  ],
+  "faces": "three quarters, turned to the right",
+  "corners": {
+   "words": [
+    [
+     110.6,
+     752.7
+    ],
+    [
+     407.3,
+     697.1
+    ],
+    [
+     406.0,
+     829.3
+    ],
+    [
+     111.9,
+     892.4
+    ]
+   ]
+  }
+ }
+}

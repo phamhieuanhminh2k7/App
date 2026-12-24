@@ -1,0 +1,50 @@
+{
+ "called": [
+  "face_brackets",
+  "giant_tiny",
+  "one_object",
+  "shape_of_many",
+  "tick_list",
+  "word_behind"
+ ],
+ "not_called": [
+  "counting_card",
+  "flow_drawing",
+  "head_labels",
+  "name_badges",
+  "object_row",
+  "phone_playing",
+  "pop_tags",
+  "speaker_army",
+  "speaker_crowd",
+  "speaker_page",
+  "still_place",
+  "tangle_arrow"
+ ],
+ "code_agents_used": [
+  "big_word",
+  "punch_in",
+  "talk",
+  "words_beside"
+ ],
+ "faults_and_retries": {
+  "face_brackets": [],
+  "tick_list": [],
+  "word_behind": [
+   [
+    "review",
+    "the reviewer: Settings omit the small words under his face (words 37-41, not 42)."
+   ],
+   [
+    "code",
+    "piece 8: \"word\" must be a text of at most 22 letters"
+   ]
+  ],
+  "shape_of_many": [],
+  "giant_tiny": [],
+  "one_object": []
+ },
+ "failed": [],
+ "join": [],
+ "seconds_agents": 16.1
+}

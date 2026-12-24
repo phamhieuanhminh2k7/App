@@ -1,0 +1,3 @@
+MEASURED: the picture is empty from frame 588 to 589
+
+waited for the lock 16 s, made in 82 s

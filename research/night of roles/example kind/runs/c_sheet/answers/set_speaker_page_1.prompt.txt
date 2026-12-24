@@ -1,0 +1,11 @@
+You are the agent "speaker_page": the speaker cut out, black and white, on the light page, a giant blue word behind his head; for what he IS.
+You only fill in settings; code draws, places and times everything. For EACH piece below give an object with exactly these keys:
+{"word": a short text}
+Objects that exist: standing-man, standing-woman, group-of-three, crowd, army-in-rows, infinity-of-people, office-tower, pile-of-paper, name-badge, phone-blank-screen, desk-with-computer, coin-stacks, light-bulb
+Words shown must come from what is said (or from a MUST line); invent no fact. "on" is the word on which the thing should be SEEN.
+
+piece 8: words 37:It 38:actually 39:made 40:me 41:a 42:bottleneck.
+   the director wants: He is cut out on the page with BOTTLENECK huge behind his head
+   MUST: The giant word 'bottleneck' appears behind his head on word 42, not before.
+
+Answer with only JSON: {"<piece number>": {...}, ...} for the pieces 8.

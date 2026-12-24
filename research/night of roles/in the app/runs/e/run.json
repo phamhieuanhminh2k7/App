@@ -1,0 +1,289 @@
+{
+ "video": "projects/cramming_sonnet_plans_opus_checks",
+ "state": "finished",
+ "credits": 217,
+ "seconds": 97.3,
+ "when": {
+  "cutter.0": {
+   "working": 0.0,
+   "done": 1.5
+  },
+  "orchestrator.0": {
+   "todo": 0.0,
+   "working": 1.5,
+   "done": 28.8
+  },
+  "lister.0": {
+   "todo": 0.0,
+   "done": 28.8
+  },
+  "verifier.0": {
+   "todo": 0.0,
+   "working": 28.8,
+   "done": 44.2
+  },
+  "merge.0": {
+   "todo": 0.0,
+   "done": 44.2
+  },
+  "sorter.0": {
+   "todo": 0.0,
+   "done": 44.2
+  },
+  "reader.0": {
+   "todo": 0.0,
+   "working": 44.2,
+   "done": 56.4
+  },
+  "motion.0": {
+   "todo": 0.0,
+   "working": 44.2,
+   "done": 56.4
+  },
+  "layout.0": {
+   "todo": 0.0,
+   "working": 44.2,
+   "done": 53.4
+  },
+  "colour.0": {
+   "todo": 0.0,
+   "working": 44.2,
+   "done": 50.3
+  },
+  "shapes.0": {
+   "todo": 0.0,
+   "working": 44.2,
+   "done": 48.8
+  },
+  "timer.0": {
+   "todo": 0.0,
+   "working": 44.2,
+   "done": 54.9
+  },
+  "dresser.0": {
+   "todo": 0.0,
+   "working": 44.2,
+   "done": 56.4
+  },
+  "placer.0": {
+   "todo": 0.0,
+   "working": 44.2,
+   "done": 68.5
+  },
+  "check_reader.0": {
+   "todo": 0.0,
+   "working": 56.4,
+   "done": 60.9
+  },
+  "check_layout.0": {
+   "todo": 0.0,
+   "working": 53.4,
+   "done": 57.9
+  },
+  "check_colour.0": {
+   "todo": 0.0,
+   "working": 50.3,
+   "done": 57.9
+  },
+  "check_motion.0": {
+   "todo": 0.0,
+   "working": 56.4,
+   "done": 60.9
+  },
+  "check_shapes.0": {
+   "todo": 0.0,
+   "working": 48.8,
+   "done": 54.9
+  },
+  "check_picture.0": {
+   "todo": 0.0,
+   "working": 57.9,
+   "check": 71.5,
+   "done": 94.2
+  },
+  "code_check.0": {
+   "todo": 0.0,
+   "check": 57.9,
+   "done": 68.5
+  },
+  "builder.0": {
+   "todo": 0.0,
+   "working": 94.2,
+   "done": 97.3
+  }
+ },
+ "steps": {
+  "cutter.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 0,
+   "said": "29 units, 128 words, 46.11 s",
+   "error": ""
+  },
+  "orchestrator.0": {
+   "state": "done",
+   "credits": 79,
+   "seconds": 28,
+   "said": null,
+   "error": ""
+  },
+  "lister.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 0,
+   "said": "23 moments",
+   "error": ""
+  },
+  "verifier.0": {
+   "state": "done",
+   "credits": 118,
+   "seconds": 15,
+   "said": null,
+   "error": ""
+  },
+  "merge.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 0,
+   "said": "8 decisions from the stronger planner",
+   "error": ""
+  },
+  "sorter.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 0,
+   "said": "called: reader (23), layout (3), colour (4), motion (3), shapes (2), picture (18)",
+   "error": ""
+  },
+  "reader.0": {
+   "state": "done",
+   "credits": 1,
+   "seconds": 14,
+   "said": null,
+   "error": ""
+  },
+  "motion.0": {
+   "state": "done",
+   "credits": 1,
+   "seconds": 14,
+   "said": null,
+   "error": ""
+  },
+  "layout.0": {
+   "state": "done",
+   "credits": 1,
+   "seconds": 10,
+   "said": null,
+   "error": ""
+  },
+  "colour.0": {
+   "state": "done",
+   "credits": 1,
+   "seconds": 6,
+   "said": null,
+   "error": ""
+  },
+  "shapes.0": {
+   "state": "done",
+   "credits": 1,
+   "seconds": 6,
+   "said": null,
+   "error": ""
+  },
+  "timer.0": {
+   "state": "done",
+   "credits": 2,
+   "seconds": 12,
+   "said": null,
+   "error": ""
+  },
+  "dresser.0": {
+   "state": "done",
+   "credits": 3,
+   "seconds": 19,
+   "said": null,
+   "error": ""
+  },
+  "placer.0": {
+   "state": "done",
+   "credits": 2,
+   "seconds": 24,
+   "said": null,
+   "error": ""
+  },
+  "check_reader.0": {
+   "state": "done",
+   "credits": 1,
+   "seconds": 4,
+   "said": "All 23 phrases match the director's key words and volumes. Phrase 6 uses 'eighty-five' where the director names 'eighteen eighty-five', but that is one of the named words, so it stands. The tables hold.",
+   "error": ""
+  },
+  "check_layout.0": {
+   "state": "done",
+   "credits": 1,
+   "seconds": 4,
+   "said": "All three phrases match the director's line breaks. Phrase 12 splits into 'A little today.' and 'A little another day.', phrase 14 into 'learning in one block,' and 'or spread out in time.', and phrase 20 into 'Open the book early.' and 'Close it.'. The tight and wide spacing the director asks for in phrase 14 is handled by code, so it is not checked here.",
+   "error": ""
+  },
+  "check_colour.0": {
+   "state": "done",
+   "credits": 1,
+   "seconds": 9,
+   "said": "All four phrases hold against the director's lines. Phrase 1 is night, as ordered. Phrases 5, 11 and 19 use black, cream and blue, which are arguable fits for cold/alarming, warm/hopeful and fresh morning, and none is a clear mismatch. No change is needed.",
+   "error": ""
+  },
+  "check_motion.0": {
+   "state": "done",
+   "credits": 1,
+   "seconds": 4,
+   "said": "All three phrases match the director's lines. Phrase 2 pushes up and 'ceiling' rises into place, phrase 5 floods in and 'leaks' falls on its own word, and phrase 11 splits on 'split'. The director gave no entry for phrase 11, so its wipe entry is left as is.",
+   "error": ""
+  },
+  "check_shapes.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 6,
+   "said": "Both shape entries match the director's lines. Phrase 6 counts from 0 to 1885, starting at 'Around' and ending at 'eighty-five', so the number settles on 1885. Phrase 10 fills a bar to 0.333 at 'third' and stops there, with no other number shown.",
+   "error": ""
+  },
+  "check_picture.0": {
+   "state": "done",
+   "credits": 5,
+   "seconds": 29,
+   "said": "The timer, dresser and placer tables now match the director's lines for all phrases. The three earlier fixes are in place: phrase 7 carries only the title 'test', phrase 14 has no name, and phrase 18 carries only the title 'grade'. The 37% and 47% blocks, the book opening and closing, and the day and sunrise pieces also match their lines.",
+   "error": ""
+  },
+  "code_check.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 0,
+   "said": "0 faults in the tables",
+   "error": ""
+  },
+  "builder.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 4,
+   "said": "11 words twice or left over at first, 0 after repair; 0 other faults",
+   "error": ""
+  }
+ },
+ "says": [
+  [
+   "Code checks the tables",
+   "phrase 2 \"Stacked to the ceiling.\": 'pages' is not a word of the phrase\nphrase 3 \"You read until the words blur.\": 'book' is not a word of the phrase\nphrase 5 \"But memory leaks.\": 'leak' is not a word of the phrase\nphrase 8 \"He learned lists of nonsense syllables.\": 'cards' is not a word of the phrase\nphrase 9 \"One day later, he learned a list again.\": 'sunrise' is not a word of the phrase\nphrase 11 \"So split the stack.\": 'pages' is not a word of the phrase\nI sent it back to Picture placer. Nothing for you to do."
+  ],
+  [
+   "Reviewer of picture",
+   "The dresser sets piles to 2, which is the split option, but the director asks for one heap growing to the ceiling with no split.\nThe dresser writes the label 'leaks' on the jar, but the director says the jar has no name on it.\nThe dresser writes the labels 'today' and 'day' on the calendar squares, but the director says no names on them.\nThe dresser writes the name 'One block' on the block, but the director says it has no name on it.\nThe dresser drops the '37%' label, but the director says the 37% block stays and is now named 'one block'.\nThe dresser writes the labels 'more' and 'days' on the calendar squares, but the director says no names on them.\nI sent it back to Picture dresser. Nothing for you to do."
+  ],
+  [
+   "Reviewer of picture",
+   "The director gives the sheet only the title 'test', but the dresser also writes the word 'memory' on it.\nThe director puts no name on these blocks, but the dresser writes the label 'spread' on them.\nThe director gives the sheet only the title 'grade', but the dresser also writes the word 'promise' on it.\nI sent it back to Picture dresser. Nothing for you to do."
+  ],
+  [
+   "Builds the screens",
+   "The video is finished. To change something, click what it is about (a resource, an agent or a moment on the timeline) and write your note."
+  ]
+ ]
+}

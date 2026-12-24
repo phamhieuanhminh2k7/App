@@ -1,0 +1,46 @@
+{
+ "rows": [
+  {
+   "name": "stack",
+   "path": "runs\\d loan\\stack.json",
+   "faults": [
+    "states 0 and 1 look the same",
+    "states 1 and 2 look the same"
+   ],
+   "first_faults": [
+    "states 0 and 1 look the same",
+    "states 1 and 2 look the same"
+   ]
+  },
+  {
+   "name": "bracket",
+   "path": "runs\\d loan\\bracket.json",
+   "faults": [],
+   "first_faults": []
+  },
+  {
+   "name": "plant",
+   "path": "runs\\d loan\\plant.json",
+   "faults": [],
+   "first_faults": []
+  },
+  {
+   "name": "snowball",
+   "path": "runs\\d loan\\snowball.json",
+   "faults": [],
+   "first_faults": []
+  }
+ ],
+ "cost": {
+  "dollars": 0.0092141,
+  "model_seconds": 83.61,
+  "calls": 5,
+  "out_tokens": 16712
+ },
+ "per": {
+  "stack": 0.00301,
+  "bracket": 0.00184,
+  "plant": 0.00251,
+  "snowball": 0.00184
+ }
+}

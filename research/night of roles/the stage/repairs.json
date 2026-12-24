@@ -1,0 +1,298 @@
+{
+ "A v2": {
+  "before": {
+   "EMPTY": 2,
+   "LONE": 0,
+   "STILL": 0,
+   "TIMING": 3,
+   "DOUBLE": 9,
+   "LEFTOVER": 1,
+   "BLANK": 0,
+   "STATE": 0,
+   "TINY": 2,
+   "OVER": 0,
+   "CUT": 1
+  },
+  "after": {
+   "EMPTY": 2,
+   "LONE": 0,
+   "STILL": 0,
+   "TIMING": 0,
+   "DOUBLE": 0,
+   "LEFTOVER": 0,
+   "BLANK": 0,
+   "STATE": 0,
+   "TINY": 0,
+   "OVER": 0,
+   "CUT": 1
+  },
+  "repairs": {
+   "cut": [
+    14
+   ],
+   "drop": {
+    "1|paper": "all",
+    "9|paper": "all",
+    "5|8": "all",
+    "6|fold": "all",
+    "13|fold": [
+     20,
+     21,
+     31
+    ],
+    "12|hand": "all",
+    "13|building": "all",
+    "13|23": [
+     20,
+     21,
+     31
+    ],
+    "14|30": "all"
+   },
+   "grow": {
+    "fold": 1.1764705882352942,
+    "thing": 1.2,
+    "still": 1.2,
+    "looks": 1.2
+   },
+   "hold": [],
+   "join": []
+  },
+  "left": {
+   "EMPTY": [
+    [
+     17.3,
+     19.2,
+     "used 0%"
+    ],
+    [
+     36.2,
+     38.2,
+     "used 1%"
+    ]
+   ],
+   "LONE": [],
+   "STILL": [],
+   "TIMING": [],
+   "DOUBLE": [],
+   "LEFTOVER": [],
+   "BLANK": [],
+   "STATE": [],
+   "TINY": [],
+   "OVER": [],
+   "CUT": [
+    [
+     15.6,
+     16.7,
+     "'x2' 75% outside"
+    ]
+   ]
+  }
+ },
+ "A second (Sonnet)": {
+  "before": {
+   "EMPTY": 5,
+   "LONE": 4,
+   "STILL": 0,
+   "TIMING": 2,
+   "DOUBLE": 0,
+   "LEFTOVER": 2,
+   "BLANK": 0,
+   "STATE": 0,
+   "TINY": 1,
+   "OVER": 0,
+   "CUT": 0
+  },
+  "after": {
+   "EMPTY": 5,
+   "LONE": 1,
+   "STILL": 0,
+   "TIMING": 2,
+   "DOUBLE": 0,
+   "LEFTOVER": 0,
+   "BLANK": 0,
+   "STATE": 0,
+   "TINY": 0,
+   "OVER": 0,
+   "CUT": 0
+  },
+  "repairs": {
+   "cut": [
+    7,
+    9
+   ],
+   "drop": {},
+   "grow": {
+    "million": 1.2,
+    "flowers": 1.2
+   },
+   "hold": [
+    [
+     8.7,
+     9.0
+    ],
+    [
+     22.3,
+     22.6
+    ]
+   ],
+   "join": [
+    3.0,
+    9.1,
+    10.5,
+    20.4
+   ]
+  },
+  "left": {
+   "EMPTY": [
+    [
+     3.0,
+     4.1,
+     "used 10%"
+    ],
+    [
+     9.2,
+     11.3,
+     "used 3%"
+    ],
+    [
+     13.0,
+     15.4,
+     "used 3%"
+    ],
+    [
+     20.1,
+     21.4,
+     "used 10%"
+    ],
+    [
+     31.5,
+     32.5,
+     "used 7%"
+    ]
+   ],
+   "LONE": [
+    [
+     13.0,
+     13.5,
+     "'SHE' alone"
+    ]
+   ],
+   "STILL": [],
+   "TIMING": [
+    [
+     10.5,
+     11.0,
+     "'jar' 0.5 s before it is heard"
+    ],
+    [
+     20.1,
+     20.7,
+     "'the' 0.6 s before it is heard"
+    ]
+   ],
+   "DOUBLE": [],
+   "LEFTOVER": [],
+   "BLANK": [],
+   "STATE": [],
+   "TINY": [],
+   "OVER": [],
+   "CUT": []
+  }
+ },
+ "drawer loan": {
+  "before": {
+   "EMPTY": 3,
+   "LONE": 0,
+   "STILL": 2,
+   "TIMING": 3,
+   "DOUBLE": 0,
+   "LEFTOVER": 0,
+   "BLANK": 0,
+   "STATE": 3,
+   "TINY": 1,
+   "OVER": 0,
+   "CUT": 0
+  },
+  "after": {
+   "EMPTY": 3,
+   "LONE": 0,
+   "STILL": 0,
+   "TIMING": 0,
+   "DOUBLE": 0,
+   "LEFTOVER": 0,
+   "BLANK": 0,
+   "STATE": 3,
+   "TINY": 0,
+   "OVER": 0,
+   "CUT": 0
+  },
+  "repairs": {
+   "cut": [],
+   "drop": {},
+   "grow": {
+    "20%": 1.1111111111111112
+   },
+   "hold": [
+    [
+     4.2,
+     4.5
+    ],
+    [
+     20.2,
+     20.5
+    ],
+    [
+     20.9,
+     21.2
+    ]
+   ],
+   "join": []
+  },
+  "left": {
+   "EMPTY": [
+    [
+     0.5,
+     4.9,
+     "used 23%"
+    ],
+    [
+     5.3,
+     6.3,
+     "used 24%"
+    ],
+    [
+     25.9,
+     27.1,
+     "used 19%"
+    ]
+   ],
+   "LONE": [],
+   "STILL": [],
+   "TIMING": [],
+   "DOUBLE": [],
+   "LEFTOVER": [],
+   "BLANK": [],
+   "STATE": [
+    [
+     24.6,
+     25.4,
+     "snowball state 2 ('giant') seen only 0.8 s"
+    ],
+    [
+     28.0,
+     28.1,
+     "snowball state 2 ('giant') seen only 0.1 s"
+    ],
+    [
+     28.3,
+     28.4,
+     "snowball state 1 ('medium') seen only 0.1 s"
+    ]
+   ],
+   "TINY": [],
+   "OVER": [],
+   "CUT": []
+  }
+ }
+}

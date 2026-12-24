@@ -35,6 +35,12 @@ got = {e: list(cutout.stretch(v, 0.0, 0.4, e, cutter=cutter, turn_frames=4)) for
 is_("every picture comes out, with any --every", [n for n, _, _ in got[1]] == list(range(10)) == [n for n, _, _ in got[3]])
 is_("a mask fits its picture and lies in 0..1", all(m.shape == f.shape[:2] and 0 <= m.min() and m.max() <= 1 for _, f, m in got[3]))
 is_("see-through pictures have four channels", cutout.see_through(got[1][0][1], got[1][0][2]).shape == (180, 320, 4))
+# the finer path with a stand-in for its model: the arithmetic of the in-between pictures, not the 224 MB
+class Stand:
+    def mask(self, f): return (cv2.cvtColor(f, cv2.COLOR_BGR2GRAY) > 128).astype(np.float32)
+fine = list(cutout.fine_stretch(v, 0.0, 0.4, 4, fine=Stand()))
+is_("fine: every picture comes out in order, with in-between ones", [n for n, _, _ in fine] == list(range(10)))
+is_("fine: a carried mask lies close to the picture's own", float(np.mean([np.abs(m - Stand().mask(f)).mean() for _, f, m in fine])) < 0.12)
 cutter.close(); shutil.rmtree(d, ignore_errors=True)
 print(f"test_cutout: {ok} passed, {bad} failed")
 raise SystemExit(bool(bad))

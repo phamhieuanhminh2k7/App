@@ -1,0 +1,11 @@
+A worker "phone_playing" has submitted SETTINGS for the pieces below. You check them against the director's lines. Under each piece stands what it submitted.
+The settings it can give (code does all drawing, placing and timing):
+{"left_word": a short text; "right_word": a short text; "on": an integer: the number written before the word (17, not seventeen) (on which the thing is seen to happen)}
+piece 9: words 43:I 44:couldn't 45:take 46:a 47:holiday,
+   the director wants: he is stuck inside the phone, still on call; the same phone goes quiet in line 16
+   MUST: the phone with the speaker playing in it is on the light page from word 43 to word 47
+   MUST: 'couldn't' appears left of the phone on word 44, 'holiday' appears right of it on word 47, not earlier; each is on screen only once
+   SUBMITTED SETTINGS: {"left_word": "couldn't", "right_word": "holiday", "on": 44}
+
+Refuse only a clear break: a thing on a wrong word number (more than 2 words off), a listed thing left out, a made-up fact, a wrong value. A line about looks, places or what else is on screen is not the worker's concern.
+Answer with only JSON: {"ok": true or false, "why": "one short line if false"}

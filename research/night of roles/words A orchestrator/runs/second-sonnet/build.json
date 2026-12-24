@@ -1,0 +1,87 @@
+{
+ "agents_seconds": 31.2,
+ "called": [
+  "build_poster",
+  "circle_point",
+  "final_hold",
+  "flood_hit",
+  "number_hero",
+  "quiet_line",
+  "shake_word",
+  "sink_small",
+  "slam_huge",
+  "stretch_word"
+ ],
+ "unused": [
+  "bar_grow",
+  "burst_wall",
+  "count_up",
+  "dot_share",
+  "double_fill",
+  "echo_repeat",
+  "fall_away",
+  "level_rise",
+  "lift_rise",
+  "list_stack",
+  "pile_up",
+  "sheet_fold",
+  "split_word",
+  "strike_out",
+  "thick_word",
+  "tip_over",
+  "versus"
+ ],
+ "faults_whole_film": [],
+ "join_faults": [],
+ "shapes_on_words": [],
+ "code_mended_at_join": [
+  "screen 5: no creep, the next comes without travelling",
+  "screen 5: comes by a cut, so the last word before it is seen long enough",
+  "screen 15: comes by a cut, so the last word before it is seen long enough",
+  "screen 2: words came across each other: they pop, and the screen before is cut away",
+  "screen 12: words came across each other: they pop, and the screen before is cut away"
+ ],
+ "every_frame_faults": [],
+ "tries": 22,
+ "fallbacks": [
+  11
+ ],
+ "code_caught": [
+  [
+   10,
+   "slam_huge",
+   [
+    "word 0 is a little word alone on a line"
+   ]
+  ],
+  [
+   11,
+   "stretch_word",
+   [
+    "'YEARS.' ends outside the picture or at its edge (x 13 to 1027, y 497 to 720; inside x 90-950, y 288-1440 is safe)",
+    "'YEARS.' ends outside the picture or at its edge (x 13 to 1027, y 527 to 720; inside x 90-950, y 288-1440 is safe)",
+    "'YEARS.' ends outside the picture or at its edge (x 13 to 1027, y 497 to 720; inside x 90-950, y 288-1440 is safe)"
+   ]
+  ]
+ ],
+ "reviewer_caught": [
+  [
+   3,
+   "circle_point",
+   [
+    "order line 2: Draw a spoon full of honey, not a hair-thin line; label it 1/12 TSP.",
+    "order line 2: Show a spoon filled with honey, not an abstract hair-thin line",
+    "order line 2: Drawing shows a hair-thin line with a 1/12 TSP label, not a spoon of honey filled to one twelfth."
+   ]
+  ],
+  [
+   7,
+   "number_hero",
+   [
+    "order line 1: The largest word is '200', not 'hundred'; spell out 'HUNDRED' as the biggest word",
+    "order line 1: 'hundred' isn't on screen; the biggest word is '200' (277 pt), so write 'hundred' as the large word or show it as the largest",
+    "order line 1: biggest word is '200' (a numeral); show the word 'hundred' as the biggest"
+   ]
+  ]
+ ]
+}

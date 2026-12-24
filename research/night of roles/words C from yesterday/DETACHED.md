@@ -1,6 +1,6 @@
 # Yesterday's words-on-screen video, taken apart ("Forty-two folds", research/kinds by skill/words on screen/remake/hero)
 
-341 decisions in all: 189 that a worker or the director makes (held against yesterday, column "t2"), 152 that code settles. Plus 4 that only eyes can settle.
+341 decisions in all: 189 that a worker or the director makes (held against yesterday, column "v2"), 152 that code settles. Plus 4 that only eyes can settle.
 Not counted: what is inside the drawing code itself (shapes, eases, physics of the falling letters): drawn once, paid once.
 Written by `compare.py` from `yesterday/decisions.json` (read out of yesterday's score and page of code by code, the anchors by the lead by hand).
 
@@ -19,7 +19,7 @@ Written by `compare.py` from `yesterday/decisions.json` (read out of yesterday's
 | code (count the folds) | 1 |
 
 
-## The group he means: PICTURES THAT ACT OUT WHAT IS SAID (115 of the 189 decisions: 105 same, 8 different but sensible, 2 worse in t2)
+## The group he means: PICTURES THAT ACT OUT WHAT IS SAID (115 of the 189 decisions: 109 same, 6 different but sensible, 0 worse in v2)
 These are not details: they are why the video is liked. A miss here costs far more than a line break.
 | agent | decides | decisions | seat it truly needs | as counted |
 |---|---|---|---|---|
@@ -42,7 +42,7 @@ These are not details: they are why the video is liked. A miss here costs far mo
 ## The few that made the video good (where a cheap worker goes wrong)
 1. ONE object lives through everything (sheet, hairline, block, column, ground, hairline, block). Director only.
 2. The paper keeps its size and the world shrinks at true scale; the building is still taller at 22 and ONE fold beats it. Director + a fact table. In yesterday's pieces this sits in the drawing.
-3. Words become things: HANDS presses and is thrown out, TALLEST BUILDING is the building, MOON stands beside the moon. Haiku kept the first, lost the other two.
+3. Words become things: HANDS presses and is thrown out, TALLEST BUILDING is the building, MOON stands beside the moon. In v1 Haiku kept the first and lost the other two; v2 has all three (better field wording; a place the piece offers).
 4. The still hold before "everything". Director asked for it; the drawing does it.
 5. Calling back: the hairline returns on "nothing, nothing, nothing", the fold-seven block returns at the end. Director.
 
@@ -55,7 +55,7 @@ These are not details: they are why the video is liked. A miss here costs far mo
 | is the lead over the building visible | true scale vs readability |
 
 ## Director (48 decisions)
-| decided | from what | who could decide | depends on | yesterday | t2 | result |
+| decided | from what | who could decide | depends on | yesterday | v2 | result |
 |---|---|---|---|---|---|---|
 | which colour set | taste | Haiku with choices | nothing | blue | blue | same |
 | a moment for the piece 'sheet' | the script's meaning | stronger model | the object chosen; the piece before | used | used | same |
@@ -107,7 +107,7 @@ These are not details: they are why the video is liked. A miss here costs far mo
 | 'lastfold' comes after 'near' (the handover) | the script's order; what each piece leaves | stronger model (code checks the join) | both pieces | in order | in order | same |
 
 ## Stager (63 decisions)
-| decided | from what | who could decide | depends on | yesterday | t2 | result |
+| decided | from what | who could decide | depends on | yesterday | v2 | result |
 |---|---|---|---|---|---|---|
 | the word the sheet beats on | word meaning + word seconds | Haiku with a rule | the director's span for this piece | 'paper.' (word 4, 0.7 s) | 'paper.' (word 4, 0.7 s) | same |
 | the word printed on the sheet | word meaning + word seconds | code (the word that names it) | the director's span for this piece | 'paper.' (word 4, 0.7 s) | 'paper.' (word 4, 0.7 s) | same |
@@ -121,48 +121,48 @@ These are not details: they are why the video is liked. A miss here costs far mo
 | when it leaves | word meaning + word seconds | Haiku with a rule | the director's span for this piece | 'And' (word 35, 12.3 s) | 'And' (word 35, 12.3 s) | same |
 | when the word falls on the block | word meaning + word seconds | Haiku with a rule | the director's span for this piece | 'hands' (word 38, 13.3 s) | 'hands' (word 38, 13.3 s) | same |
 | when it goes limp | word meaning + word seconds | Haiku with a rule | the director's span for this piece | 'up.' (word 40, 13.7 s) | 'up.' (word 40, 13.7 s) | same |
-| when the block crouches | word meaning + word seconds | Haiku with a rule | the director's span for this piece | 'fights' (word 43, 14.5 s) | 'up.' (word 40, 13.7 s) | worse |
-| when it throws | word meaning + word seconds | Haiku with a rule | the director's span for this piece | 'back.' (word 44, 14.8 s) | 'fights' (word 43, 14.5 s) | same |
+| when the block crouches | word meaning + word seconds | Haiku with a rule | the director's span for this piece | 'fights' (word 43, 14.5 s) | 'paper' (word 42, 14.3 s) | same |
+| when it throws | word meaning + word seconds | Haiku with a rule | the director's span for this piece | 'back.' (word 44, 14.8 s) | 'back.' (word 44, 14.8 s) | same |
 | when the row runs | word meaning + word seconds | Haiku with a rule | the director's span for this piece | 'numbers' (word 46, 15.5 s) | 'numbers' (word 46, 15.5 s) | same |
-| first swing | word meaning + word seconds | Haiku with a rule | the director's span for this piece | 'keep' (word 51, 17.5 s) | 'folding,' (word 52, 17.7 s) | same |
-| second swing | word meaning + word seconds | Haiku with a rule | the director's span for this piece | 'in' (word 53, 18.3 s) | 'Ten:' (word 56, 19.2 s) | sensible |
-| third swing | word meaning + word seconds | Haiku with a rule | the director's span for this piece | 'Ten:' (word 56, 19.2 s) | 'wide' (word 58, 19.8 s) | sensible |
+| first swing | word meaning + word seconds | Haiku with a rule | the director's span for this piece | 'keep' (word 51, 17.5 s) | 'keep' (word 51, 17.5 s) | same |
+| second swing | word meaning + word seconds | Haiku with a rule | the director's span for this piece | 'in' (word 53, 18.3 s) | 'folding,' (word 52, 17.7 s) | same |
+| third swing | word meaning + word seconds | Haiku with a rule | the director's span for this piece | 'Ten:' (word 56, 19.2 s) | 'head.' (word 55, 18.5 s) | same |
 | when the first thing stands beside the column | word meaning + word seconds | Haiku with a rule | the director's span for this piece | 'hand.' (word 61, 20.4 s) | 'hand.' (word 61, 20.4 s) | same |
 | growing starts (22) | word meaning + word seconds | Haiku with a rule | the director's span for this piece | 'Twenty-three:' (word 62, 21.1 s) | 'Twenty-three:' (word 62, 21.1 s) | same |
-| one fold beats the building | word meaning + word seconds | Haiku with a rule | the director's span for this piece | 'taller' (word 63, 21.9 s) | 'taller' (word 63, 21.9 s) | same |
+| one fold beats the building | word meaning + word seconds | Haiku with a rule | the director's span for this piece | 'taller' (word 63, 21.9 s) | 'tallest' (word 66, 22.7 s) | sensible |
 | space | word meaning + word seconds | Haiku with a rule | the director's span for this piece | 'Thirty:' (word 70, 24.4 s) | 'Thirty:' (word 70, 24.4 s) | same |
 | towards 42 | word meaning + word seconds | Haiku with a rule | the director's span for this piece | 'Forty-two' (word 75, 26.4 s) | 'Forty-two' (word 75, 26.4 s) | same |
 | passing the Moon | word meaning + word seconds | Haiku with a rule | the director's span for this piece | 'passed' (word 80, 28.2 s) | 'passed' (word 80, 28.2 s) | same |
 | the arrow line | word meaning + word seconds | Haiku with a rule | the director's span for this piece | 'Moon.' (word 82, 28.7 s) | 'passed' (word 80, 28.2 s) | sensible |
 | when the camera dives | word meaning + word seconds | Haiku with a rule | the director's span for this piece | 'Forty-two.' (word 83, 29.3 s) | 'Forty-two.' (word 83, 29.3 s) | same |
 | when the big number leaves | word meaning + word seconds | Haiku with a rule | the director's span for this piece | 'That' (word 90, 31.9 s) | 'That' (word 90, 31.9 s) | same |
-| first crease | word meaning + word seconds | Haiku with a rule | the director's span for this piece | 'what' (word 92, 32.3 s) | 'That' (word 90, 31.9 s) | sensible |
-| second | word meaning + word seconds | Haiku with a rule | the director's span for this piece | 'doubling' (word 93, 32.6 s) | 'doubling' (word 93, 32.6 s) | same |
-| third | word meaning + word seconds | Haiku with a rule | the director's span for this piece | 'does.' (word 94, 32.8 s) | 'does.' (word 94, 32.8 s) | same |
-| when the paper falls flat | word meaning + word seconds | Haiku with a rule | the director's span for this piece | 'It' (word 95, 33.7 s) | 'nothing,' (word 98, 34.4 s) | sensible |
+| first crease | word meaning + word seconds | Haiku with a rule | the director's span for this piece | 'what' (word 92, 32.3 s) | 'thousand.' (word 89, 31.3 s) | sensible |
+| second | word meaning + word seconds | Haiku with a rule | the director's span for this piece | 'doubling' (word 93, 32.6 s) | 'is' (word 91, 32.1 s) | sensible |
+| third | word meaning + word seconds | Haiku with a rule | the director's span for this piece | 'does.' (word 94, 32.8 s) | 'doubling' (word 93, 32.6 s) | same |
+| when the paper falls flat | word meaning + word seconds | Haiku with a rule | the director's span for this piece | 'It' (word 95, 33.7 s) | 'looks' (word 96, 33.9 s) | same |
 | first doubling | word meaning + word seconds | Haiku with a rule | the director's span for this piece | 'nothing,' (word 98, 34.4 s) | 'nothing,' (word 98, 34.4 s) | same |
 | second | word meaning + word seconds | Haiku with a rule | the director's span for this piece | 'nothing,' (word 99, 35.2 s) | 'nothing,' (word 99, 35.2 s) | same |
 | third | word meaning + word seconds | Haiku with a rule | the director's span for this piece | 'nothing.' (word 100, 35.8 s) | 'nothing.' (word 100, 35.8 s) | same |
 | the word of the biggest moment | word meaning + word seconds | code (the word that names it) | the director's span for this piece | 'everything.' (word 105, 38.4 s) | 'everything.' (word 105, 38.4 s) | same |
-| when it shrinks | word meaning + word seconds | Haiku with a rule | the director's span for this piece | 'So' (word 106, 39.4 s) | 'small,' (word 113, 41.2 s) | sensible |
-| when it tips | word meaning + word seconds | Haiku with a rule | the director's span for this piece | 'maybe' (word 114, 41.9 s) | 'it' (word 115, 42.0 s) | same |
+| when it shrinks | word meaning + word seconds | Haiku with a rule | the director's span for this piece | 'So' (word 106, 39.4 s) | 'small' (word 109, 39.9 s) | sensible |
+| when it tips | word meaning + word seconds | Haiku with a rule | the director's span for this piece | 'maybe' (word 114, 41.9 s) | 'looks' (word 112, 41.0 s) | sensible |
 | when it stands | word meaning + word seconds | Haiku with a rule | the director's span for this piece | 'not' (word 117, 42.3 s) | 'not' (word 117, 42.3 s) | same |
-| camera starts in | word meaning + word seconds | Haiku with a rule | the director's span for this piece | 'Maybe' (word 119, 43.0 s) | 'fold' (word 124, 44.0 s) | sensible |
-| camera is near | word meaning + word seconds | Haiku with a rule | the director's span for this piece | 'fold' (word 124, 44.0 s) | 'seven.' (word 125, 44.5 s) | same |
-| the last fold | word meaning + word seconds | Haiku with a rule | the director's span for this piece | 'folding.' (word 127, 45.4 s) | 'seven.' (word 125, 44.5 s) | sensible |
+| camera starts in | word meaning + word seconds | Haiku with a rule | the director's span for this piece | 'Maybe' (word 119, 43.0 s) | 'you' (word 120, 43.2 s) | same |
+| camera is near | word meaning + word seconds | Haiku with a rule | the director's span for this piece | 'fold' (word 124, 44.0 s) | 'on' (word 123, 43.8 s) | same |
+| the last fold | word meaning + word seconds | Haiku with a rule | the director's span for this piece | 'folding.' (word 127, 45.4 s) | 'folding.' (word 127, 45.4 s) | same |
 | fold 1 happens on | word meaning + word seconds | Haiku with a rule | the other folds | 'Two' (word 16, 4.5 s) | 'Two' (word 16, 4.5 s) | same |
 | fold 2 happens on | word meaning + word seconds | Haiku with a rule | the other folds | 'Four.' (word 20, 6.2 s) | 'Four.' (word 20, 6.2 s) | same |
 | fold 3 happens on | word meaning + word seconds | Haiku with a rule | the other folds | 'Eight.' (word 22, 7.3 s) | 'Eight.' (word 22, 7.3 s) | same |
 | fold 4 happens on | word meaning + word seconds | Haiku with a rule | the other folds | 'doubles' (word 25, 8.7 s) | 'doubles' (word 25, 8.7 s) | same |
 | fold 5 happens on | word meaning + word seconds | Haiku with a rule | the other folds | 'everything' (word 26, 9.2 s) | 'doubles' (word 25, 8.7 s) | same |
-| fold 6 happens on | word meaning + word seconds | Haiku with a rule | the other folds | 'before' (word 27, 9.8 s) | 'before' (word 27, 9.8 s) | same |
-| fold 7 happens on | word meaning + word seconds | Haiku with a rule | the other folds | 'Seven' (word 29, 10.5 s) | 'Seven' (word 29, 10.5 s) | same |
+| fold 6 happens on | word meaning + word seconds | Haiku with a rule | the other folds | 'before' (word 27, 9.8 s) | 'everything' (word 26, 9.2 s) | same |
+| fold 7 happens on | word meaning + word seconds | Haiku with a rule | the other folds | 'Seven' (word 29, 10.5 s) | 'it.' (word 28, 10.1 s) | same |
 | what is printed on the sheet | script | code (the printed word) | which piece | PAPER | PAPER | same |
 | label on the block's side | script | Haiku with a rule | which piece | THICK | THICK | same |
 | name on the object beside | script | Haiku with a rule | which piece | FINGER | FINGER | same |
 | label on the block | script | code (count the folds) | which piece | FOLD 7 | FOLD 7 | same |
 | the word that presses | script | Haiku with a rule | which piece | HANDS | HANDS | same |
-| the sign of the endless row | script | Haiku with a rule | which piece | ×2 | 123 | worse |
+| the sign of the endless row | script | Haiku with a rule | which piece | ×2 | ×2 | same |
 | number dived into | script | code | which piece | 42 | 42 | same |
 | the two halves of the giant word | script | code | which piece | ['EVERY', 'THING'] | ['EVERY', 'THING'] | same |
 | word over the column number | script | code | which piece | FOLD | FOLD | same |
@@ -174,42 +174,42 @@ These are not details: they are why the video is liked. A miss here costs far mo
 | 'building' (word 67, 23.0 s) is drawn ON the building, not set as text | taste | stronger model or a rule of the piece | the building being shown | on it | on it | same |
 
 ## Word actor (2 decisions)
-| decided | from what | who could decide | depends on | yesterday | t2 | result |
+| decided | from what | who could decide | depends on | yesterday | v2 | result |
 |---|---|---|---|---|---|---|
 | 'million.' (word 86, 30.4 s) is struck out | the word 'Not' | Haiku with a rule | the line it stands on | struck | struck | same |
 | 'thousand.' (word 89, 31.3 s) is struck out | the word 'Not' | Haiku with a rule | the line it stands on | struck | struck | same |
 
 ## Picture placer (2 decisions)
-| decided | from what | who could decide | depends on | yesterday | t2 | result |
+| decided | from what | who could decide | depends on | yesterday | v2 | result |
 |---|---|---|---|---|---|---|
 | 'Moon.' (word 82, 28.7 s) stands big INSIDE the drawing (beside the moon / in the sky), not in the text block | the word names what is drawn | Haiku with a rule (the piece offers the place) | the piece being on | in the drawing | in the drawing | same |
 | 'space.' (word 74, 25.4 s) stands big INSIDE the drawing (beside the moon / in the sky), not in the text block | the word names what is drawn | Haiku with a rule (the piece offers the place) | the piece being on | in the drawing | in the drawing | same |
 
 ## Typesetter (50 decisions)
-| decided | from what | who could decide | depends on | yesterday | t2 | result |
+| decided | from what | who could decide | depends on | yesterday | v2 | result |
 |---|---|---|---|---|---|---|
-| lines of the screen at word 0 | script + taste | Haiku with a rule | the screen cuts | Take a / sheet of | Take a sheet of | sensible |
-| stressed word of the screen at word 0 | script + taste | Haiku with a rule | the lines | none | none | same |
-| lines of the screen at word 5 | script + taste | Haiku with a rule | the screen cuts | It is / nothing. | It is nothing. | sensible |
+| lines of the screen at word 0 | script + taste | Haiku with a rule | the screen cuts | Take a / sheet of | Take / a sheet of | sensible |
+| stressed word of the screen at word 0 | script + taste | Haiku with a rule | the lines | none | ['Take'] | sensible |
+| lines of the screen at word 5 | script + taste | Haiku with a rule | the screen cuts | It is / nothing. | It is / nothing. | same |
 | stressed word of the screen at word 5 | script + taste | Haiku with a rule | the lines | ['nothing.'] | ['nothing.'] | same |
 | lines of the screen at word 8 | script + taste | Haiku with a rule | the screen cuts | A tenth of a / millimetre. | A tenth / of a millimetre. | sensible |
 | stressed word of the screen at word 8 | script + taste | Haiku with a rule | the lines | ['millimetre.'] | ['tenth'] | sensible |
 | lines of the screen at word 13 | script + taste | Haiku with a rule | the screen cuts | Now fold it. | Now fold it. | same |
-| stressed word of the screen at word 13 | script + taste | Haiku with a rule | the lines | ['fold'] | none | worse |
+| stressed word of the screen at word 13 | script + taste | Haiku with a rule | the lines | ['fold'] | none | sensible |
 | lines of the screen at word 17 | script + taste | Haiku with a rule | the screen cuts | layers. | layers. | same |
 | stressed word of the screen at word 17 | script + taste | Haiku with a rule | the lines | none | ['layers.'] | sensible |
 | lines of the screen at word 18 | script + taste | Haiku with a rule | the screen cuts | Fold again. | Fold again. | same |
-| stressed word of the screen at word 18 | script + taste | Haiku with a rule | the lines | none | none | same |
+| stressed word of the screen at word 18 | script + taste | Haiku with a rule | the lines | none | ['Fold'] | sensible |
 | lines of the screen at word 21 | script + taste | Haiku with a rule | the screen cuts | Again. | Again. | same |
-| stressed word of the screen at word 21 | script + taste | Haiku with a rule | the lines | none | ['Again.'] | sensible |
-| lines of the screen at word 23 | script + taste | Haiku with a rule | the screen cuts | Every fold doubles / everything before it. | Every fold doubles / everything before it. | same |
+| stressed word of the screen at word 21 | script + taste | Haiku with a rule | the lines | none | none | same |
+| lines of the screen at word 23 | script + taste | Haiku with a rule | the screen cuts | Every fold doubles / everything before it. | Every fold / doubles everything / before it. | sensible |
 | stressed word of the screen at word 23 | script + taste | Haiku with a rule | the lines | ['doubles'] | ['doubles'] | same |
-| lines of the screen at word 29 | script + taste | Haiku with a rule | the screen cuts | Seven folds: | Seven / folds: | sensible |
+| lines of the screen at word 29 | script + taste | Haiku with a rule | the screen cuts | Seven folds: | Seven folds: | same |
 | stressed word of the screen at word 29 | script + taste | Haiku with a rule | the lines | none | ['Seven'] | sensible |
-| lines of the screen at word 31 | script + taste | Haiku with a rule | the screen cuts |  / as a | as a | sensible |
+| lines of the screen at word 31 | script + taste | Haiku with a rule | the screen cuts |  / as a |  / as a | same |
 | stressed word of the screen at word 31 | script + taste | Haiku with a rule | the lines | none | none | same |
 | lines of the screen at word 35 | script + taste | Haiku with a rule | the screen cuts | And here your / give up. | And here your / give up. | same |
-| stressed word of the screen at word 35 | script + taste | Haiku with a rule | the lines | none | ['give'] | worse |
+| stressed word of the screen at word 35 | script + taste | Haiku with a rule | the lines | none | ['give'] | sensible |
 | lines of the screen at word 41 | script + taste | Haiku with a rule | the screen cuts | The paper / fights back. | The paper / fights back. | same |
 | stressed word of the screen at word 41 | script + taste | Haiku with a rule | the lines | ['fights'] | ['fights'] | same |
 | lines of the screen at word 45 | script + taste | Haiku with a rule | the screen cuts | But numbers / never get / tired. | But numbers / never get tired. | sensible |
@@ -225,22 +225,22 @@ These are not details: they are why the video is liked. A miss here costs far mo
 | lines of the screen at word 75 | script + taste | Haiku with a rule | the screen cuts | Forty-two folds, / and you have / passed the / Moon. | Forty-two folds, / and you have passed / the Moon. | sensible |
 | stressed word of the screen at word 75 | script + taste | Haiku with a rule | the lines | ['Forty-two', 'folds,', 'Moon.'] | ['Forty-two'] | sensible |
 | lines of the screen at word 83 | script + taste | Haiku with a rule | the screen cuts | Forty-two. / Not a million. / Not a thousand. | Forty-two. / Not a million. / Not a thousand. | same |
-| stressed word of the screen at word 83 | script + taste | Haiku with a rule | the lines | none | ['Not', 'Not'] | sensible |
+| stressed word of the screen at word 83 | script + taste | Haiku with a rule | the lines | none | ['Not'] | sensible |
 | lines of the screen at word 90 | script + taste | Haiku with a rule | the screen cuts | That is what / doubling / does. | That is what / doubling does. | sensible |
 | stressed word of the screen at word 90 | script + taste | Haiku with a rule | the lines | none | ['doubling'] | sensible |
 | lines of the screen at word 95 | script + taste | Haiku with a rule | the screen cuts | It looks like / nothing, / nothing, / nothing. | It looks like / nothing, nothing, nothing. | sensible |
-| stressed word of the screen at word 95 | script + taste | Haiku with a rule | the lines | none | ['nothing.'] | sensible |
+| stressed word of the screen at word 95 | script + taste | Haiku with a rule | the lines | none | ['nothing,'] | sensible |
 | lines of the screen at word 101 | script + taste | Haiku with a rule | the screen cuts | And then it is | And then it is | same |
 | stressed word of the screen at word 101 | script + taste | Haiku with a rule | the lines | none | none | same |
-| lines of the screen at word 106 | script + taste | Haiku with a rule | the screen cuts | So if your / small thing / still looks small, / maybe it is / not failing. | So if your / small thing / still looks small, / maybe / it is / not failing. | sensible |
-| stressed word of the screen at word 106 | script + taste | Haiku with a rule | the lines | ['small', 'not'] | ['small,', 'not'] | sensible |
+| lines of the screen at word 106 | script + taste | Haiku with a rule | the screen cuts | So if your / small thing / still looks small, / maybe it is / not failing. | So if your / small thing / still looks small, / maybe it is not / failing. | worse |
+| stressed word of the screen at word 106 | script + taste | Haiku with a rule | the lines | ['small', 'not'] | ['not'] | sensible |
 | lines of the screen at word 119 | script + taste | Haiku with a rule | the screen cuts | Maybe you are / only on / fold seven. | Maybe you are / only on / fold seven. | same |
-| stressed word of the screen at word 119 | script + taste | Haiku with a rule | the lines | ['seven.'] | none | sensible |
+| stressed word of the screen at word 119 | script + taste | Haiku with a rule | the lines | ['seven.'] | ['fold'] | sensible |
 | lines of the screen at word 126 | script + taste | Haiku with a rule | the screen cuts | Keep / folding. | Keep folding. | sensible |
 | stressed word of the screen at word 126 | script + taste | Haiku with a rule | the lines | ['folding.'] | ['folding.'] | same |
 
 ## Screen cutter (24 decisions)
-| decided | from what | who could decide | depends on | yesterday | t2 | result |
+| decided | from what | who could decide | depends on | yesterday | v2 | result |
 |---|---|---|---|---|---|---|
 | a new screen starts at 'It' (word 5, 1.3 s) | punctuation and pauses | Haiku with a rule | the screens around it | cut | cut | same |
 | a new screen starts at 'A' (word 8, 2.1 s) | punctuation and pauses | Haiku with a rule | the screens around it | cut | cut | same |
@@ -248,7 +248,7 @@ These are not details: they are why the video is liked. A miss here costs far mo
 | a new screen starts at 'layers.' (word 17, 4.7 s) | punctuation and pauses | Haiku with a rule | the screens around it | cut | no cut | sensible |
 | a new screen starts at 'Fold' (word 18, 5.4 s) | punctuation and pauses | Haiku with a rule | the screens around it | cut | cut | same |
 | a new screen starts at 'Again.' (word 21, 6.8 s) | punctuation and pauses | Haiku with a rule | the screens around it | cut | no cut | sensible |
-| a new screen starts at 'Every' (word 23, 7.8 s) | punctuation and pauses | Haiku with a rule | the screens around it | cut | no cut | sensible |
+| a new screen starts at 'Every' (word 23, 7.8 s) | punctuation and pauses | Haiku with a rule | the screens around it | cut | cut | same |
 | a new screen starts at 'Seven' (word 29, 10.5 s) | punctuation and pauses | Haiku with a rule | the screens around it | cut | cut | same |
 | a new screen starts at 'thick' (word 31, 11.5 s) | punctuation and pauses | Haiku with a rule | the screens around it | cut | no cut | sensible |
 | a new screen starts at 'And' (word 35, 12.3 s) | punctuation and pauses | Haiku with a rule | the screens around it | cut | cut | same |
@@ -265,7 +265,7 @@ These are not details: they are why the video is liked. A miss here costs far mo
 | a new screen starts at 'And' (word 101, 36.2 s) | punctuation and pauses | Haiku with a rule | the screens around it | cut | cut | same |
 | a new screen starts at 'So' (word 106, 39.4 s) | punctuation and pauses | Haiku with a rule | the screens around it | cut | cut | same |
 | a new screen starts at 'Maybe' (word 119, 43.0 s) | punctuation and pauses | Haiku with a rule | the screens around it | cut | cut | same |
-| a new screen starts at 'Keep' (word 126, 45.3 s) | punctuation and pauses | Haiku with a rule | the screens around it | cut | no cut | sensible |
+| a new screen starts at 'Keep' (word 126, 45.3 s) | punctuation and pauses | Haiku with a rule | the screens around it | cut | cut | same |
 
 ## Layout (code) (111 decisions)
 | decided | from what | who could decide | depends on |

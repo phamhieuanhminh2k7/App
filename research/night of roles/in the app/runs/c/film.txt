@@ -1,0 +1,3 @@
+measured: every word is seen when it is heard
+
+waited for the lock 25 s, made in 62 s

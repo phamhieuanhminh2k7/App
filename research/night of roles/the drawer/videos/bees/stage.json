@@ -1,0 +1,118 @@
+{
+ "palette": "warm",
+ "style": null,
+ "shots": [
+  {
+   "from": 0,
+   "to": 322,
+   "place": "big",
+   "name": "spoon"
+  },
+  {
+   "from": 322,
+   "to": 409,
+   "place": "big",
+   "name": "jar"
+  },
+  {
+   "from": 409,
+   "to": 567,
+   "place": "big",
+   "name": "globe"
+  },
+  {
+   "from": 567,
+   "to": 639,
+   "place": "big",
+   "name": "flowers"
+  },
+  {
+   "from": 639,
+   "to": 751,
+   "place": "big",
+   "name": "jar"
+  },
+  {
+   "from": 751,
+   "to": 941,
+   "place": "low",
+   "name": "comb"
+  }
+ ],
+ "drawings": {
+  "spoon": {
+   "path": "runs/b bees/spoon.py",
+   "label": "",
+   "goes": [
+    [
+     129,
+     1
+    ],
+    [
+     208,
+     2
+    ],
+    [
+     295,
+     3
+    ]
+   ]
+  },
+  "jar": {
+   "path": "runs/b bees/jar.py",
+   "label": "",
+   "goes": [
+    [
+     347,
+     1
+    ],
+    [
+     386,
+     0
+    ],
+    [
+     639,
+     2
+    ],
+    [
+     725,
+     1
+    ]
+   ]
+  },
+  "globe": {
+   "path": "runs/b bees/globe.py",
+   "label": "",
+   "goes": [
+    [
+     435,
+     1
+    ],
+    [
+     510,
+     2
+    ]
+   ]
+  },
+  "flowers": {
+   "path": "runs/b bees/flowers.py",
+   "label": "",
+   "goes": [
+    [
+     594,
+     1
+    ]
+   ]
+  },
+  "comb": {
+   "path": "runs/b bees/comb.py",
+   "label": "",
+   "goes": [
+    [
+     874,
+     1
+    ]
+   ]
+  }
+ }
+}

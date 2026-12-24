@@ -64,6 +64,7 @@ def score_of(screens, stage, out):
     screens = sorted(screens, key=lambda s: s["start"]); ends = [s["start"] for s in screens[1:]] + [N]; S = []
     for sc, end in zip(screens, ends):
         a = sc["start"]; boxes, ground, text = state_of(F[(a + end - 1) // 2], an); stress = set() if sc.get("calm") else set(sc.get("stress", []))
+        if a <= an.get("near_end", -1) < end: boxes, ground, text = [(90, 290, 950, 730), (90, 1215, 950, 1470)], "blue", "paper"     # the block comes near in this screen: the lower box starts under it
         if a <= an.get("explode", -1) < end: boxes, ground, text = [(90, 300, 950, 470)], "blue", "paper"
         # lines: the typesetter's breaks, and every painted word on its own
         cut = {ln[0] for ln in sc.get("lines", []) if ln}; groups = []

@@ -1,0 +1,402 @@
+{
+ "frames": 1423,
+ "drawing": "../../drawings/folded_sheet.py",
+ "colour": "red",
+ "states": [
+  {
+   "at": 0,
+   "place": "low",
+   "ground": "paper",
+   "beside": [],
+   "speed": "normal"
+  },
+  {
+   "at": 18,
+   "knobs": {}
+  },
+  {
+   "at": 38,
+   "place": "small",
+   "ground": "paper",
+   "beside": [],
+   "speed": "normal"
+  },
+  {
+   "at": 44,
+   "knobs": {
+    "face": 0
+   }
+  },
+  {
+   "at": 62,
+   "place": "low",
+   "ground": "paper",
+   "beside": [],
+   "speed": "normal",
+   "label": "0.1 MM"
+  },
+  {
+   "at": 88,
+   "knobs": {}
+  },
+  {
+   "at": 107,
+   "place": "low",
+   "ground": "paper",
+   "beside": [],
+   "speed": "normal",
+   "label": ""
+  },
+  {
+   "at": 107,
+   "knobs": {
+    "face": 0.5
+   }
+  },
+  {
+   "at": 110,
+   "knobs": {
+    "folds": 1
+   }
+  },
+  {
+   "at": 134,
+   "place": "low",
+   "ground": "paper",
+   "beside": [],
+   "speed": "normal",
+   "label": "2"
+  },
+  {
+   "at": 134,
+   "knobs": {
+    "face": 0
+   }
+  },
+  {
+   "at": 160,
+   "place": "low",
+   "ground": "paper",
+   "beside": [],
+   "speed": "normal",
+   "label": ""
+  },
+  {
+   "at": 165,
+   "knobs": {
+    "folds": 1.5
+   }
+  },
+  {
+   "at": 183,
+   "place": "low",
+   "ground": "paper",
+   "beside": [],
+   "speed": "normal",
+   "label": "4"
+  },
+  {
+   "at": 183,
+   "knobs": {
+    "folds": 2
+   }
+  },
+  {
+   "at": 198,
+   "knobs": {
+    "folds": 2.2
+   }
+  },
+  {
+   "at": 216,
+   "place": "low",
+   "ground": "paper",
+   "beside": [],
+   "speed": "normal",
+   "label": "8"
+  },
+  {
+   "at": 216,
+   "knobs": {
+    "folds": 3
+   }
+  },
+  {
+   "at": 257,
+   "knobs": {
+    "folds": 4
+   }
+  },
+  {
+   "at": 313,
+   "place": "low",
+   "ground": "paper",
+   "beside": [
+    "finger"
+   ],
+   "speed": "normal",
+   "label": "7"
+  },
+  {
+   "at": 313,
+   "knobs": {
+    "folds": 7
+   }
+  },
+  {
+   "at": 368,
+   "place": "low",
+   "ground": "paper",
+   "beside": [],
+   "speed": "normal"
+  },
+  {
+   "at": 370,
+   "knobs": {
+    "bend": 1
+   }
+  },
+  {
+   "at": 422,
+   "place": "low",
+   "ground": "paper",
+   "beside": [],
+   "speed": "normal"
+  },
+  {
+   "at": 432,
+   "knobs": {
+    "bend": 0
+   },
+   "speed": "snap"
+  },
+  {
+   "at": 458,
+   "place": "low",
+   "ground": "blue",
+   "beside": [],
+   "speed": "normal"
+  },
+  {
+   "at": 460,
+   "knobs": {
+    "light": 1
+   }
+  },
+  {
+   "at": 518,
+   "place": "small",
+   "ground": "blue",
+   "beside": [],
+   "speed": "normal"
+  },
+  {
+   "at": 527,
+   "knobs": {
+    "folds": 8
+   }
+  },
+  {
+   "at": 552,
+   "knobs": {
+    "bend": -1,
+    "light": 1
+   }
+  },
+  {
+   "at": 574,
+   "place": "low",
+   "ground": "blue",
+   "beside": [
+    "hand"
+   ],
+   "speed": "normal",
+   "label": "10"
+  },
+  {
+   "at": 574,
+   "knobs": {
+    "folds": 10,
+    "bend": 0,
+    "light": 0
+   }
+  },
+  {
+   "at": 631,
+   "place": "low",
+   "ground": "blue",
+   "beside": [
+    "burj_khalifa"
+   ],
+   "speed": "normal",
+   "label": "23"
+  },
+  {
+   "at": 631,
+   "knobs": {
+    "folds": 23
+   }
+  },
+  {
+   "at": 729,
+   "place": "low",
+   "ground": "night",
+   "beside": [
+    "edge_of_space"
+   ],
+   "speed": "normal",
+   "label": "30"
+  },
+  {
+   "at": 729,
+   "knobs": {
+    "folds": 30
+   }
+  },
+  {
+   "at": 789,
+   "place": "low",
+   "ground": "night",
+   "beside": [
+    "moon"
+   ],
+   "speed": "normal",
+   "label": "42"
+  },
+  {
+   "at": 789,
+   "knobs": {
+    "folds": 42
+   },
+   "speed": "slow"
+  },
+  {
+   "at": 876,
+   "place": "low",
+   "ground": "night",
+   "beside": [
+    "moon"
+   ],
+   "speed": "normal"
+  },
+  {
+   "at": 924,
+   "place": "low",
+   "ground": "night",
+   "beside": [
+    "moon"
+   ],
+   "speed": "normal"
+  },
+  {
+   "at": 954,
+   "place": "left",
+   "ground": "night",
+   "beside": [],
+   "speed": "normal"
+  },
+  {
+   "at": 973,
+   "knobs": {
+    "light": 0.5
+   }
+  },
+  {
+   "at": 981,
+   "knobs": {
+    "light": 1
+   }
+  },
+  {
+   "at": 1010,
+   "place": "small",
+   "ground": "night",
+   "beside": [],
+   "speed": "normal",
+   "label": ""
+  },
+  {
+   "at": 1012,
+   "knobs": {
+    "folds": 0,
+    "face": 0,
+    "light": 0
+   },
+   "speed": "slow"
+  },
+  {
+   "at": 1071,
+   "place": "full",
+   "ground": "night",
+   "beside": [],
+   "speed": "normal"
+  },
+  {
+   "at": 1146,
+   "knobs": {
+    "folds": 42,
+    "wide": 1
+   },
+   "speed": "snap"
+  },
+  {
+   "at": 1179,
+   "place": "small",
+   "ground": "paper",
+   "beside": [],
+   "speed": "normal"
+  },
+  {
+   "at": 1192,
+   "knobs": {
+    "folds": 7,
+    "wide": 0
+   }
+  },
+  {
+   "at": 1254,
+   "place": "low",
+   "ground": "paper",
+   "beside": [],
+   "speed": "normal"
+  },
+  {
+   "at": 1288,
+   "place": "low",
+   "ground": "paper",
+   "beside": [
+    "finger"
+   ],
+   "speed": "normal",
+   "label": "7"
+  },
+  {
+   "at": 1357,
+   "place": "low",
+   "ground": "paper",
+   "beside": [],
+   "speed": "normal"
+  },
+  {
+   "at": 1359,
+   "knobs": {
+    "folds": 8,
+    "bend": 0
+   }
+  }
+ ],
+ "acts": [
+  {
+   "do": "press",
+   "at": 407,
+   "until": 423,
+   "word": "GIVE",
+   "colour": "#D9301A"
+  },
+  {
+   "do": "spring",
+   "at": 437,
+   "until": 459
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "front": {
+  "file": "grey-pile-of-paper.png",
+  "picture": [
+   970,
+   1024
+  ],
+  "stands": [
+   489.3,
+   722.8
+  ],
+  "object": [
+   101,
+   24,
+   823,
+   942
+  ],
+  "faces": "almost straight at the viewer, a little to the left"
+ },
+ "turned": {
+  "file": "grey-pile-of-paper-turned.png",
+  "picture": [
+   1024,
+   1006
+  ],
+  "stands": [
+   494.2,
+   661.3
+  ],
+  "object": [
+   84,
+   24,
+   918,
+   902
+  ],
+  "faces": "three quarters, turned to the right"
+ }
+}

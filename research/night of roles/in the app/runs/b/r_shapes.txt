@@ -1,0 +1,1 @@
+The shape tables match the director's lines for all three phrases. Phrase 4 has an underline under 'finished', phrase 9 has a bar filling from 0 to 0.33 on 'third' (the one-third fill is close enough), and phrase 14 has a count from 0 to 37 on 'thirty-seven'. No changes are needed.

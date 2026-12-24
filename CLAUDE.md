@@ -94,8 +94,8 @@ The owner's app for making videos with agents, on this PC (a Python server and p
   It opens the flat world `film` by itself and hides the bars.
 - **A job** is a list of frames: each frame may run commands, set the camera (`[x, y, z, yaw, pitch]`), set the
   field of view, and save a picture. `tools\mc_film.py` puts jobs in a game's line (`run\film\jobs`), waits and
-  joins the pictures. About 4 pictures a second. Copies of the mod (`mod2` to `mod5`) are games of their own for
-  work side by side (`run(..., game="mod3")`); five fit in this PC's memory.
+  joins the pictures. About 4 pictures a second. The copies `mod2` to `mod5` (games of their own for work side by side) and the
+  filmed pictures of the old remakes were deleted on 2026-12-24 to free the disk; a copy of `mod` makes a new one.
 - **The skill is `.claude\skills\minecraft-film\SKILL.md`**: the way of working, the proven recipes, the traps.
   It was written from `research\minecraft film\`: three pages read online, five tests in the game (figure, items,
   camera, clock, sets), and five remakes of the picture of Half Slab's "Minecraft Recipes Are Broken" from his

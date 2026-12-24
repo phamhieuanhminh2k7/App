@@ -28,6 +28,7 @@ def half(o):
     if p == "cyl": return [o["r"], o["h"] / 2, o["r"]], at
     if p == "cone": R = max(o["r1"], o["r2"]) + o.get("round", 0); return [R, o["h"] / 2 + o.get("round", 0), R], at
     if p == "ring": return [o["r"] + o["tube"], o["tube"], o["r"] + o["tube"]], at
+    if p == "dome": return [o["r"], o["r"], o["d"] / 2], at      # half a disc that stands, flat below
     raise ValueError("unknown form " + p)
 
 def corners(o):
@@ -46,6 +47,7 @@ def dist(o):
     if p == "egg": return f"sdEgg({q},{v3(o['r'])})"
     if p == "cyl": r = min(o.get("round", .02), min(o["r"], o["h"] / 2) * .99); return f"sdCyl({q},{f(o['r'])},{f(o['h'] / 2)},{f(r)})"
     if p == "cone": return f"(sdCone({q},{f(o['h'] / 2)},{f(o['r1'])},{f(o['r2'])})-{f(o.get('round', 0))})"
+    if p == "dome": return f"sdDome({q},{f(o['r'])},{f(o['d'] / 2)})"
     if p == "ring": return f"sdRing({q},{f(o['r'])},{f(o['tube'])})"
 
 def tone(o):
@@ -73,6 +75,7 @@ uniform vec2 uAt; uniform int uN, uFour;
 float sdBox(vec3 p, vec3 h, float r){ vec3 q=abs(p)-h+r; return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.)-r; }
 float sdEgg(vec3 p, vec3 r){ float k0=length(p/r), k1=length(p/(r*r)); return k1>0.? k0*(k0-1.)/k1 : -min(r.x,min(r.y,r.z)); }
 float sdCyl(vec3 p, float R, float h, float r){ vec2 d=vec2(length(p.xz)-R+r, abs(p.y)-h+r); return min(max(d.x,d.y),0.)+length(max(d,0.))-r; }
+float sdDome(vec3 p, float R, float h){ float e=.012; vec2 d=vec2(max(length(p.xy)-R+e, -p.y+e), abs(p.z)-h+e); return min(max(d.x,d.y),0.)+length(max(d,0.))-e; }
 float sdRing(vec3 p, float R, float t){ return length(vec2(length(p.xz)-R,p.y))-t; }
 float sdCone(vec3 p, float h, float r1, float r2){ vec2 q=vec2(length(p.xz),p.y), k1=vec2(r2,h), k2=vec2(r2-r1,2.*h);
   vec2 ca=vec2(q.x-min(q.x,(q.y<0.)?r1:r2), abs(q.y)-h), cb=q-k1+k2*clamp(dot(k1-q,k2)/dot(k2,k2),0.,1.);

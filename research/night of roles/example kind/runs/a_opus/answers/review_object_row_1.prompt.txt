@@ -1,0 +1,12 @@
+A worker "object_row" has submitted SETTINGS for the pieces below. You check them against the director's lines. Under each piece stands what it submitted.
+The settings it can give (code does all drawing, placing and timing):
+{"obj": one object name; "count": a whole number; "number": a short text; "on": an integer: the number written before the word (17, not seventeen) (on which the thing is seen to happen)}
+piece 15: words 76:By 77:month 78:six 79:we 80:had 81:two 82:hundred 83:pages,
+   the director wants: piles of paper arrive in a row under a huge 200
+   object: pile-of-paper
+   MUST: the number '200' appears on words 81 to 82, not before
+   MUST: 'two hundred' is not also printed as words
+   SUBMITTED SETTINGS: {"obj": "pile-of-paper", "count": 2, "number": "200", "on": 81}
+
+Refuse only a clear break: a thing on a wrong word number (more than 2 words off), a listed thing left out, a made-up fact, a wrong value. A line about looks, places or what else is on screen is not the worker's concern.
+Answer with only JSON: {"ok": true or false, "why": "one short line if false"}

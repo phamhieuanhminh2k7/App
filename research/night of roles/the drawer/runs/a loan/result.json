@@ -1,0 +1,40 @@
+{
+ "rows": [
+  {
+   "name": "stack",
+   "path": "runs\\a loan\\stack.py",
+   "faults": [],
+   "first_faults": []
+  },
+  {
+   "name": "bracket",
+   "path": "runs\\a loan\\bracket.py",
+   "faults": [],
+   "first_faults": []
+  },
+  {
+   "name": "plant",
+   "path": "runs\\a loan\\plant.py",
+   "faults": [],
+   "first_faults": []
+  },
+  {
+   "name": "snowball",
+   "path": "runs\\a loan\\snowball.py",
+   "faults": [],
+   "first_faults": []
+  }
+ ],
+ "cost": {
+  "dollars": 0.080894,
+  "model_seconds": 50.9,
+  "calls": 4,
+  "out_tokens": 6703
+ },
+ "per": {
+  "stack": 0.01403,
+  "bracket": 0.01616,
+  "plant": 0.01963,
+  "snowball": 0.03108
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "score checks left": [
+  "screen 6: 'TESTED' ends outside the picture or at its edge (x 90 to 950, y 1617 to 1745; inside x 90-950, y 288-1440 is safe)",
+  "screen 6: 'HIS' ends outside the picture or at its edge (x 90 to 950, y 1801 to 2064; inside x 90-950, y 288-1440 is safe)"
+ ],
+ "twice or left over, as first built": [
+  "screen 3: 'words' is twice on screen at 13 sampled frames, from 4.13 s (drawn by screens [3])",
+  "screen 4: 'words' is twice on screen at 2 sampled frames, from 5.00 s (drawn by screens [3])",
+  "screen 5: 'memory' is twice on screen at 24 sampled frames, from 6.73 s (drawn by screens [5])",
+  "screen 8: 'day' is twice on screen at 28 sampled frames, from 14.67 s (drawn by screens [8])",
+  "screen 8: 'later' is twice on screen at 26 sampled frames, from 14.80 s (drawn by screens [8])",
+  "screen 9: 'day' is twice on screen at 1 sampled frames, from 16.53 s (drawn by screens [8])",
+  "screen 9: 'later' is twice on screen at 1 sampled frames, from 16.53 s (drawn by screens [8])",
+  "screen 11: 'today' is twice on screen at 26 sampled frames, from 21.67 s (drawn by screens [11])",
+  "screen 11: 'another' is twice on screen at 11 sampled frames, from 22.67 s (drawn by screens [11])",
+  "screen 11: 'day' is twice on screen at 7 sampled frames, from 22.93 s (drawn by screens [11])",
+  "screen 12: 'hundreds' is twice on screen at 16 sampled frames, from 24.87 s (drawn by screens [12])",
+  "screen 13: 'one' is twice on screen at 5 sampled frames, from 26.47 s (drawn by screens [13])",
+  "screen 13: 'block' is twice on screen at 1 sampled frames, from 26.73 s (drawn by screens [13])",
+  "screen 13: 'spread' is twice on screen at 16 sampled frames, from 27.40 s (drawn by screens [13])",
+  "screen 13: 'out' is twice on screen at 10 sampled frames, from 27.80 s (drawn by screens [13])",
+  "screen 14: 'spread' is twice on screen at 1 sampled frames, from 28.47 s (drawn by screens [13])",
+  "screen 14: 'out' is twice on screen at 1 sampled frames, from 28.47 s (drawn by screens [13])",
+  "screen 14: '37' is twice on screen at 15 sampled frames, from 30.53 s (drawn by screens [14])",
+  "screen 15: 'spread' is twice on screen at 45 sampled frames, from 31.60 s (drawn by screens [15])",
+  "screen 15: 'out' is twice on screen at 42 sampled frames, from 31.80 s (drawn by screens [15])",
+  "screen 16: 'word' is twice on screen at 20 sampled frames, from 35.33 s (drawn by screens [16])",
+  "screen 16: 'lists' is twice on screen at 17 sampled frames, from 35.53 s (drawn by screens [16])",
+  "screen 16: 'similar' is twice on screen at 9 sampled frames, from 36.07 s (drawn by screens [16])",
+  "screen 17: 'exam' is twice on screen at 10 sampled frames, from 37.60 s (drawn by screens [17])",
+  "screen 18: 'exam' is twice on screen at 3 sampled frames, from 38.27 s (drawn by screens [17])",
+  "screen 19: 'open' is twice on screen at 27 sampled frames, from 40.00 s (drawn by screens [19])",
+  "screen 20: 'tomorrow' is twice on screen at 11 sampled frames, from 41.93 s (drawn by screens [20])"
+ ],
+ "twice or left over, after code's repairs": [
+  "screen 14: '37' is twice on screen at 15 sampled frames, from 30.53 s (drawn by screens [14])"
+ ],
+ "placed": [
+  "phrase 2: the placer chose 'page'; not moved (these drawings have no place for a spoken word; taking it out of the text breaks the sentence)",
+  "phrase 5: the placer chose 'leaks'; not moved (these drawings have no place for a spoken word; taking it out of the text breaks the sentence)",
+  "phrase 6: the placer chose 'eighteen eighty-five'; not moved (these drawings have no place for a spoken word; taking it out of the text breaks the sentence)",
+  "phrase 7: the placer chose 'syllables'; not moved (these drawings have no place for a spoken word; taking it out of the text breaks the sentence)",
+  "phrase 8: the placer chose 'again'; not moved (these drawings have no place for a spoken word; taking it out of the text breaks the sentence)",
+  "phrase 10: the placer chose 'stack'; not moved (these drawings have no place for a spoken word; taking it out of the text breaks the sentence)",
+  "phrase 11: the placer chose 'today'; not moved (these drawings have no place for a spoken word; taking it out of the text breaks the sentence)",
+  "phrase 12: the placer chose 'hundreds'; not moved (these drawings have no place for a spoken word; taking it out of the text breaks the sentence)",
+  "phrase 13: the placer chose 'block'; not moved (these drawings have no place for a spoken word; taking it out of the text breaks the sentence)",
+  "phrase 15: the placer chose 'percent'; not moved (these drawings have no place for a spoken word; taking it out of the text breaks the sentence)",
+  "phrase 16: the placer chose 'lists'; not moved (these drawings have no place for a spoken word; taking it out of the text breaks the sentence)",
+  "phrase 17: the placer chose 'exam'; not moved (these drawings have no place for a spoken word; taking it out of the text breaks the sentence)",
+  "phrase 19: the placer chose 'Open'; not moved (these drawings have no place for a spoken word; taking it out of the text breaks the sentence)",
+  "phrase 20: the placer chose 'tomorrow'; not moved (these drawings have no place for a spoken word; taking it out of the text breaks the sentence)",
+  "phrase 21: the placer chose 'night'; not moved (these drawings have no place for a spoken word; taking it out of the text breaks the sentence)",
+  "phrase 22: the placer chose 'days'; not moved (these drawings have no place for a spoken word; taking it out of the text breaks the sentence)"
+ ],
+ "seconds": 3.8
+}

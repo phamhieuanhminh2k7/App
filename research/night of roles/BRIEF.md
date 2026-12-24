@@ -66,3 +66,9 @@ Report per video: dollars and seconds for making, per seat (orchestrator, each a
 - Other people's videos and pictures never go into the app's folder (`C:\Users\Quan\raw-work\` is for those).
 - Plain words. Say what is measured, what you saw in stills, what is a guess. Write your report file early and keep
   it current: the session's usage limit can stop you at any moment, and the file is what remains.
+
+## The owner's goal for tonight, said again at 21:10 (read this as the measure of your work)
+"today's goal is not the best video or so, but for the general skills (for orchestrator, for the designer as you give it
+the reference video). And the second goal is the overall designs." So a video is evidence, not the product. What must
+remain from every piece of work tonight: rules that hold for ANY kind of video, written so they can go into a skill
+(orders, each with the measurement or the owner's word behind it), and what the piece says about the overall design.

@@ -1,0 +1,292 @@
+{
+ "who": "opus",
+ "thing": "Knowledge kept in one head makes that person the bottleneck; written down once, it works without him.",
+ "rows": [
+  {
+   "m": 1,
+   "a": "word_behind",
+   "idea": "giant word 'only' stands behind the speaker, alone",
+   "obj": null,
+   "big": 6,
+   "slant": null,
+   "at": "bottom",
+   "in": "cut",
+   "must": [
+    "'only' appears behind his head on word 6, not before",
+    "his face stays uncovered"
+   ]
+  },
+  {
+   "m": 2,
+   "a": "talk",
+   "slant": 11,
+   "big": null,
+   "obj": null,
+   "at": "top",
+   "in": "cut",
+   "must": []
+  },
+  {
+   "m": 3,
+   "a": "face_brackets",
+   "idea": "four brackets snap round his face, label 'me'",
+   "obj": null,
+   "big": null,
+   "slant": 14,
+   "at": "left",
+   "in": "cut",
+   "must": [
+    "brackets close round his face with the label 'me' on word 17",
+    "'me' is printed only as the label"
+   ]
+  },
+  {
+   "m": 4,
+   "a": "head_labels",
+   "idea": "three questions join to his head by curves, one after another",
+   "obj": null,
+   "big": null,
+   "slant": null,
+   "at": "bottom",
+   "in": "blur",
+   "must": [
+    "labels join his head as heard: 'invoice' on word 21, 'charge' on 25, 'angry customer' on 29 to 30",
+    "earlier labels stay until word 30 ends; no other labels appear"
+   ]
+  },
+  {
+   "m": 5,
+   "a": "same",
+   "slant": null,
+   "big": null,
+   "obj": null,
+   "at": "top",
+   "in": "cut",
+   "must": []
+  },
+  {
+   "m": 6,
+   "a": "same",
+   "slant": null,
+   "big": null,
+   "obj": null,
+   "at": "top",
+   "in": "cut",
+   "must": []
+  },
+  {
+   "m": 7,
+   "a": "speaker_page",
+   "idea": "speaker cut out on the light page, giant blue 'important' behind his head",
+   "obj": null,
+   "big": 36,
+   "slant": 32,
+   "at": "left",
+   "in": "whip",
+   "must": [
+    "blue 'important' appears behind his head on word 36, not before"
+   ]
+  },
+  {
+   "m": 8,
+   "a": "word_behind",
+   "idea": "back in the dark room, giant 'bottleneck' behind him",
+   "obj": null,
+   "big": 42,
+   "slant": 38,
+   "at": "bottom",
+   "in": "flash",
+   "must": [
+    "'bottleneck' appears behind him on word 42, not before",
+    "the whole word can be read"
+   ]
+  },
+  {
+   "m": 9,
+   "a": "still_place",
+   "idea": "a dim office full of desks he cannot leave",
+   "obj": "desk-with-computer",
+   "big": null,
+   "slant": 47,
+   "at": "top",
+   "in": "cut",
+   "must": [
+    "desks with computers fill the dim screen from word 43",
+    "no beach, suitcase or other holiday picture appears"
+   ]
+  },
+  {
+   "m": 10,
+   "a": "punch_in",
+   "slant": 50,
+   "big": null,
+   "obj": null,
+   "at": "top",
+   "in": "cut",
+   "must": []
+  },
+  {
+   "m": 11,
+   "a": "words_beside",
+   "idea": "the words stacked beside his head, 'boring' slanted",
+   "obj": null,
+   "big": null,
+   "slant": 56,
+   "at": "right",
+   "in": "cut",
+   "must": [
+    "'boring' appears slanted on word 56, not before"
+   ]
+  },
+  {
+   "m": 12,
+   "a": "shape_of_many",
+   "idea": "many tiny grey figures gather into one question mark",
+   "obj": "standing-man",
+   "big": null,
+   "slant": 57,
+   "at": "left",
+   "in": "whip",
+   "must": [
+    "tiny figures start gathering on word 59",
+    "the question mark is complete on word 63"
+   ]
+  },
+  {
+   "m": 13,
+   "a": "word_behind",
+   "idea": "giant 'once' lands behind the speaker",
+   "obj": null,
+   "big": 69,
+   "slant": 67,
+   "at": "bottom",
+   "in": "cut",
+   "must": [
+    "'once' appears behind him on word 69, not before"
+   ]
+  },
+  {
+   "m": 14,
+   "a": "talk",
+   "slant": 75,
+   "big": null,
+   "obj": null,
+   "at": "top",
+   "in": "cut",
+   "must": []
+  },
+  {
+   "m": 15,
+   "a": "object_row",
+   "idea": "piles of paper arrive in a row under a huge 200",
+   "obj": "pile-of-paper",
+   "big": null,
+   "slant": 83,
+   "at": "bottom",
+   "in": "whip",
+   "must": [
+    "the number '200' appears on words 81 to 82, not before",
+    "'two hundred' is not also printed as words"
+   ]
+  },
+  {
+   "m": 16,
+   "a": "one_object",
+   "idea": "one phone stands still, its screen goes dark",
+   "obj": "phone-blank-screen",
+   "big": 88,
+   "slant": null,
+   "at": "top",
+   "in": "cut",
+   "must": [
+    "the phone is on the page by word 86",
+    "its screen goes dark on word 88 and nothing moves after"
+   ]
+  },
+  {
+   "m": 17,
+   "a": "counting_card",
+   "idea": "card beside his face: 3 weeks falls to 4 days, red bar shrinks",
+   "obj": null,
+   "big": null,
+   "slant": null,
+   "at": "left",
+   "in": "blur",
+   "must": [
+    "card reads '3 weeks' on words 95 to 96 and holds until word 99",
+    "card falls to '4 days' on words 100 to 101, bar shrinks to about a fifth"
+   ]
+  },
+  {
+   "m": 18,
+   "a": "same",
+   "slant": null,
+   "big": null,
+   "obj": null,
+   "at": "top",
+   "in": "cut",
+   "must": []
+  },
+  {
+   "m": 19,
+   "a": "punch_in",
+   "slant": 105,
+   "big": null,
+   "obj": null,
+   "at": "top",
+   "in": "cut",
+   "must": []
+  },
+  {
+   "m": 20,
+   "a": "one_object",
+   "idea": "one office tower rises beside the huge word 'company'",
+   "obj": "office-tower",
+   "big": 109,
+   "slant": null,
+   "at": "left",
+   "in": "whip",
+   "must": [
+    "the tower rises from word 107 and stands at full height on word 109"
+   ]
+  },
+  {
+   "m": 21,
+   "a": "word_behind",
+   "idea": "giant 'page' stands behind the speaker",
+   "obj": null,
+   "big": 111,
+   "slant": 112,
+   "at": "bottom",
+   "in": "flash",
+   "must": [
+    "'page' appears behind him on word 111, not before"
+   ]
+  },
+  {
+   "m": 22,
+   "a": "talk",
+   "slant": 117,
+   "big": null,
+   "obj": null,
+   "at": "top",
+   "in": "cut",
+   "must": []
+  },
+  {
+   "m": 23,
+   "a": "still_place",
+   "idea": "the dim office from the holiday line returns, desks empty, nobody there",
+   "obj": "desk-with-computer",
+   "big": 124,
+   "slant": 121,
+   "at": "top",
+   "in": "blur",
+   "must": [
+    "the same desks as in moment 9 fill the screen from word 118, with no person in it",
+    "'sleep' appears on word 124, then everything holds still to the end"
+   ]
+  }
+ ],
+ "mended": []
+}

@@ -1,0 +1,78 @@
+{
+ "front": {
+  "file": "clay-desk-with-computer.png",
+  "picture": [
+   1024,
+   738
+  ],
+  "stands": [
+   449.1,
+   590.7
+  ],
+  "object": [
+   63,
+   63,
+   811,
+   670
+  ],
+  "faces": "almost straight at the viewer",
+  "corners": {
+   "screen": [
+    [
+     301.5,
+     76.8
+    ],
+    [
+     605.3,
+     84.9
+    ],
+    [
+     602.7,
+     254.7
+    ],
+    [
+     304.0,
+     245.3
+    ]
+   ]
+  }
+ },
+ "turned": {
+  "file": "clay-desk-with-computer-turned.png",
+  "picture": [
+   1024,
+   792
+  ],
+  "stands": [
+   450.0,
+   590.2
+  ],
+  "object": [
+   63,
+   63,
+   818,
+   726
+  ],
+  "faces": "three quarters, turned to the right",
+  "corners": {
+   "screen": [
+    [
+     304.5,
+     118.6
+    ],
+    [
+     551.6,
+     76.4
+    ],
+    [
+     550.0,
+     237.3
+    ],
+    [
+     307.0,
+     286.4
+    ]
+   ]
+  }
+ }
+}

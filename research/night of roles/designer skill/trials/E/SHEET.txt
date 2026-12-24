@@ -1,0 +1,64 @@
+HOW TO PLAN ONE VIDEO OF THIS KIND: one finding from real numbers, told by charts that move on the narrator's words.
+You get the script with numbered words, the fact table (F = one value, S = a series over time, R = a list by size), the second each word is said, and the links (which word says which fact). You write head lines, then one line per call. Nothing else.
+
+HEAD
+FINDING F<id>            the one value the title would hold: most other sentences prepare, explain or doubt it. If the script
+                         follows one series, it is that series' most surprising value, not a side fact
+FOLLOWS S<id> or name    what is orange in every comparison
+OPEN shown | covered     how the first picture stands at second 0
+UNIT dot | person | square | coin | house   what one of the hundred is (true to what is counted, else dot)
+GROUNDS <role>=<ground>, ...   3 to 5 roles, e.g. now=night, then=cream, others=blue, doubt=pale
+STRIP S<id> | none
+
+CALL LINE
+ability first last | role | facts | way | mark: <one or two words of the heading> | up to 6 words of idea
+Example (another subject):
+OPEN covered
+line_run 41 52 | then | S2 to F6 | run, stay | mark: emptied | the long slide begins
+
+RULES
+1. [kind] Every word of the script is in exactly one call, in order. A call is one sentence or two that say one thing.
+2. [kind] The finding is the first picture whatever the first sentence is, if the script gives it in the first 8 seconds; OPEN shown when the shock is the value itself, covered when the first sentence asks or builds up to it. If the script gives it later, open on a question_card or the first value and keep the finding covered.
+3. [kind] The finding returns once near the end in the ability it had at first. This is the one object. If the last sentence changes it, use from-to or a changed setting, not a repeat.
+4. [kind] One role = one ground, kept to the end. A new role needs "wipe". The finding's role is for the finding and for what is said OF it (its parts, its list); nothing else.
+5. [maybe only this text] After the opening, show the opposite end (the oldest or smallest value) in the SAME ability, so the eye can compare.
+6. [kind] Values over time live on ONE chart that stays and goes further: a new sentence is "run, stay", never a new chart. Leave it only for another sort of thing, and come back with "all-at-once".
+7. [kind] A value stays hidden until its word. Never give a call a fact that is said later, except the finding under OPEN shown, or a fact already seen.
+8. [kind] The voice rounds, the picture is exact: give the fact, never the rounded word. If the word and the fact do not agree ("fewer than" but it is more), write it under MISSING.
+9. [kind] Whatever is compared with the followed thing is quiet. In a pair, the side that carries the point is orange and is opened LAST; if only "N times" is said, the small side stands open and the large one opens on that word. One orange at a time: the value this sentence is about, before the finding, before the followed thing.
+10. [kind] One honest moment before the end: what is counted and what is not, or how sure it is. Role "doubt" or the standing chart with line_span. If the doubt is about the finding itself, the finding may stand on the doubt ground. If the script has none, do not invent one: write it under MISSING.
+11. [kind] No ability twice running, unless the same thing goes further (stay) or the same measure is shown for another time or place.
+12. [kind] 6 to 8 wipes in 50 seconds, none closer than 3 seconds to the last (use the words' seconds). No picture stays unchanged over 3.5 seconds unless it is the first or the last: bring a stop, a mark, a new heading (hold). A line that starts stands with its first point; if its value is said late, open the call on a hold or a question.
+13. [kind] The last call keeps standing 2 seconds after the last word: give it the picture that alone tells the finding.
+14. [kind] The marked word: the word that TURNS the sentence ("fell", "stop", "now"), else the followed name, else the year. Never a filler, never the value already standing large below.
+15. [kind] A line that turns on one word (a "but", "then", "not") is its own call, and its movement starts on that word, not before.
+16. [kind] A picture must answer the words being said. If two values are said, both are shown; never keep one silent because the piece has one place.
+
+SORT OF SENTENCE -> ABILITY
+a share, "of every hundred", percent -> share_field
+the same share at another time, both seen as one -> share_field from-to
+an amount with no hundred (money, people, tonnes, degrees) -> big_number
+"by <year>", "then it rose / fell", "hardly moved" -> line_run
+"in the same year, X was at" while a line stands -> line_join
+"needed N years", "between A and B", "the oldest are the least sure" -> line_span
+"that year a law / a machine / a war came" -> line_event
+A against B, then against now, "N times as much" -> pair_bars
+a list by size, first, last, "overtook" -> rank_rows
+"a third of it goes to", "without X, only" -> whole_parts
+a question to the viewer; "nobody knows", "never counted" -> question_card (waiting; no answer)
+a denial ("it did not stop", "not because") -> hold on what stands, then the movement that proves it
+a named thing with no value -> hold, its name in the heading
+a sentence of feeling or a moral -> hold on the finding; plain_words only once, never last
+
+MISTAKES OF A WEAK PLANNER
+17. A new chart for every value. -> rule 6.
+18. The value shown while the question is still being asked. -> question_card, or covered.
+19. Small numbers without their scale: a tiny bar needs its tall neighbour in the same picture.
+20. A share_field for something that is not a share of one whole: use big_number.
+21. "stay" after a different state. The state left by the line above must be the state this ability takes over.
+22. A fact the table does not hold. Never work out a sum yourself: an unsaid row of a list or a part "the rest" may be shown quiet, because the scale needs it. Write "times yes" or "label length", the code computes; a value that needs any other sum goes under MISSING.
+23. The end fades into words: end on the finding.
+24. Two series far apart in size on one chart when only the last values matter: pair_bars.
+
+FIRST a call per sentence, THEN check the states line by line, THEN write.
+After the plan write MISSING: (a sort of sentence no ability serves, a fact that is not in the table, a word and a fact that disagree) or "MISSING: none".

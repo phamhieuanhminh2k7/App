@@ -33,6 +33,22 @@ def merge(found):
         if all(iou(box, k) < 0.4 for k, _ in keep): keep.append((box, s))
     return keep
 
+YUNET = os.path.join(os.environ.get("TOOLS_FINE") or os.path.expanduser(r"~\raw-work\tools-env\models"), "yunet", "face_detection_yunet_2023mar.onnx")
+
+class Yunet:
+    """YuNet (OpenCV's face model, MIT, 233 KB): reads small and side-on faces too. One look at the whole picture"""
+    def __init__(self, sure=0.8): self.d = cv2.FaceDetectorYN.create(YUNET, "", (320, 320), sure, 0.3, 50)
+    def find(self, f, every_square=True):
+        """-> [(x, y, w, h, score)] left to right"""
+        self.d.setInputSize((f.shape[1], f.shape[0])); got = self.d.detect(f)[1]
+        if got is None: return []
+        return sorted((max(0, int(x[0])), max(0, int(x[1])), int(x[2]), int(x[3]), round(float(x[14]), 2)) for x in got if x[2] > f.shape[0] * 0.025)
+    def close(self): pass
+
+def finder():
+    """YuNet when its model is there, else the MediaPipe way"""
+    return Yunet() if os.path.isfile(YUNET) else Finder()
+
 class Finder:
     def __init__(self, sure=0.6):
         import mediapipe as mp
@@ -89,7 +105,7 @@ def heads_of(mask, faces_wanted=4):
     n, lab, stat, _ = cv2.connectedComponentsWithStats(m, 8); out = []
     for k in sorted(range(1, n), key=lambda k: -stat[k, cv2.CC_STAT_AREA])[:faces_wanted]:
         x, y, bw, bh, area = stat[k]
-        if area < w * h * 0.003: continue
+        if area < w * h * 0.003 or bw > w * 0.4: continue       # wider than that is no person but a big word or a blur
         tall = max(8, int(bh * 0.3)); cols = np.where((lab[y:y + tall, x:x + bw] == k).any(axis=0))[0]
         out.append((int(x + cols.min()), int(y), int(cols.max() - cols.min() + 1), tall))
     return sorted(out)
@@ -112,11 +128,11 @@ def table(rows, w, h, fps):
         head.append(f"{r['t']:.1f} | {view} | " + ("; ".join(" ".join(map(str, f)) + mark for f in boxes) or "none") + " | " + free_side(boxes, w, h))
     return "\n".join(head) + "\n"
 
-def run(video, start=0.0, end=None, step=0.5, per_row=3, finder=None, turn_rows=20, heads=True):
-    v = c.Video(video); finder = finder or Finder(); cutter = None
+def run(video, start=0.0, end=None, step=0.5, per_row=3, look=None, turn_rows=20, heads=True):
+    v = c.Video(video); own = look is None; look = look or finder(); cutter = None
     if heads:
         import cutout
-        cutter = cutout.Cutter(finder)
+        cutter = cutout.Cutter(look)
     end = min(end if end is not None else v.count / v.fps, v.count / v.fps)
     rows, t, before = [], start, None
     while t < end - 1e-6:
@@ -130,9 +146,11 @@ def run(video, start=0.0, end=None, step=0.5, per_row=3, finder=None, turn_rows=
                 cut = c.new_view(before, th[0]) or any(c.new_view(p, q) for p, q in zip(th, th[1:]))
                 before = th[-1]
                 if cut: frames = [frames[-1]]               # the row belongs to the view that begins
-                row = {"t": round(t, 2), "cut": bool(cut), "faces": steady([finder.find(x) for x in frames])}
+                row = {"t": round(t, 2), "cut": bool(cut), "faces": steady([look.find(x) for x in frames])}
                 if cutter and not row["faces"]: row["heads"] = heads_of(cutter.model(frames[-1]).reshape(v.h, v.w))
                 rows.append(row); t += step
+    if cutter: cutter.s.close()
+    if own: look.close()
     return rows, v
 
 def main():

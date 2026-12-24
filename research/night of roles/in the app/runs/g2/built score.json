@@ -1,0 +1,888 @@
+{
+ "title": "words, layers",
+ "times": "../times.json",
+ "code": "../../../../../../../../research/night of roles/in the app/night_pictures.py",
+ "look": {
+  "font": "impact",
+  "colours": {
+   "paper": "#F3EEE2",
+   "ink": "#16161A",
+   "accent": "#D9301A"
+  },
+  "ground": "#F3EEE2",
+  "text": "ink"
+ },
+ "screens": [
+  {
+   "poster": true,
+   "ground": "#12131A",
+   "text": "#F2EEE6",
+   "lines": [
+    {
+     "row": "space",
+     "h": 540,
+     "at": "One",
+     "id": "pic"
+    },
+    {
+     "say": "One",
+     "colour": "#F2EEE6"
+    },
+    {
+     "say": "*night.*",
+     "colour": "#FF6A45"
+    },
+    {
+     "say": "Every page.",
+     "colour": "#F2EEE6"
+    }
+   ],
+   "gap": 40,
+   "paint": "picture",
+   "note": {
+    "piece": "night_sky",
+    "labels": [
+     "night"
+    ],
+    "where": "top",
+    "on": [
+     "night."
+    ],
+    "accent": "#FF6A45"
+   },
+   "enter": "cut"
+  },
+  {
+   "poster": true,
+   "ground": "#12131A",
+   "text": "#F2EEE6",
+   "lines": [
+    {
+     "say": "Stacked",
+     "colour": "#F2EEE6"
+    },
+    {
+     "say": "to the",
+     "colour": "#F2EEE6"
+    },
+    {
+     "say": "*ceiling.*",
+     "colour": "#FF6A45",
+     "in": "slam"
+    },
+    {
+     "row": "space",
+     "h": 540,
+     "at": "Stacked",
+     "id": "pic"
+    }
+   ],
+   "gap": 40,
+   "paint": "picture",
+   "note": {
+    "piece": "pages",
+    "labels": [
+     ""
+    ],
+    "where": "bottom",
+    "on": [
+     "Stacked",
+     "ceiling."
+    ],
+    "accent": "#FF6A45"
+   },
+   "enter": "cut"
+  },
+  {
+   "poster": true,
+   "ground": "#12131A",
+   "text": "#F2EEE6",
+   "lines": [
+    {
+     "row": "space",
+     "h": 540,
+     "at": "You",
+     "id": "pic"
+    },
+    {
+     "say": "You read until",
+     "colour": "#F2EEE6"
+    },
+    {
+     "say": "the words",
+     "colour": "#F2EEE6"
+    },
+    {
+     "say": "*blur.*",
+     "colour": "#FF6A45",
+     "in": "drop"
+    }
+   ],
+   "gap": 40,
+   "paint": "picture",
+   "note": {
+    "piece": "book",
+    "labels": [
+     "",
+     "blur"
+    ],
+    "where": "top",
+    "blur": true,
+    "on": [
+     "read",
+     "blur."
+    ],
+    "accent": "#FF6A45"
+   },
+   "enter": "cut"
+  },
+  {
+   "poster": true,
+   "ground": "#12131A",
+   "text": "#F2EEE6",
+   "lines": [
+    {
+     "say": "It feels",
+     "colour": "#F2EEE6"
+    },
+    {
+     "say": "*finished.*",
+     "colour": "#12131A"
+    }
+   ],
+   "gap": 40,
+   "zone": [
+    190,
+    520,
+    890,
+    1240
+   ],
+   "marks": [
+    {
+     "do": "box",
+     "of": "finished.",
+     "colour": "#FF6A45",
+     "pad": 14
+    }
+   ],
+   "enter": "cut"
+  },
+  {
+   "poster": true,
+   "ground": "#0E3B2E",
+   "text": "#F4EFD9",
+   "lines": [
+    {
+     "say": "But memory",
+     "colour": "#F4EFD9"
+    },
+    {
+     "say": "*leaks.*",
+     "colour": "#FFB52E",
+     "in": "left"
+    },
+    {
+     "row": "space",
+     "h": 540,
+     "at": "But",
+     "id": "pic"
+    }
+   ],
+   "gap": 40,
+   "paint": "picture",
+   "note": {
+    "piece": "leak",
+    "labels": [
+     "",
+     "leaks"
+    ],
+    "where": "bottom",
+    "on": [
+     "memory",
+     "leaks."
+    ],
+    "accent": "#FFB52E"
+   },
+   "enter": "cut"
+  },
+  {
+   "poster": true,
+   "ground": "#0E3B2E",
+   "text": "#F4EFD9",
+   "lines": [
+    {
+     "say": "Around",
+     "colour": "#F4EFD9"
+    },
+    {
+     "say": "eighteen",
+     "colour": "#F4EFD9"
+    },
+    {
+     "say": "*eighty-five,*",
+     "colour": "#FFB52E"
+    }
+   ],
+   "gap": 40,
+   "zone": [
+    190,
+    520,
+    890,
+    1240
+   ],
+   "enter": "cut"
+  },
+  {
+   "poster": true,
+   "ground": "#0E3B2E",
+   "text": "#F4EFD9",
+   "lines": [
+    {
+     "row": "space",
+     "h": 540,
+     "at": "Hermann",
+     "id": "pic"
+    },
+    {
+     "say": "Hermann Ebbinghaus",
+     "colour": "#F4EFD9"
+    },
+    {
+     "say": "tested his own",
+     "colour": "#F4EFD9"
+    },
+    {
+     "say": "*memory.*",
+     "colour": "#FFB52E",
+     "in": "pop"
+    }
+   ],
+   "gap": 40,
+   "paint": "picture",
+   "note": {
+    "piece": "paper",
+    "labels": [
+     ""
+    ],
+    "where": "top",
+    "mark": "?",
+    "on": [
+     "tested"
+    ],
+    "accent": "#FFB52E"
+   },
+   "enter": "cut"
+  },
+  {
+   "poster": true,
+   "ground": "#0E3B2E",
+   "text": "#F4EFD9",
+   "lines": [
+    {
+     "say": "He learned lists of",
+     "colour": "#F4EFD9"
+    },
+    {
+     "say": "*nonsense*",
+     "colour": "#FFB52E",
+     "in": "rise"
+    },
+    {
+     "say": "syllables.",
+     "colour": "#F4EFD9"
+    },
+    {
+     "row": "space",
+     "h": 540,
+     "at": "He",
+     "id": "pic"
+    }
+   ],
+   "gap": 40,
+   "paint": "picture",
+   "note": {
+    "piece": "cards",
+    "labels": [
+     "ZOF",
+     "KEB",
+     "WUX"
+    ],
+    "where": "bottom",
+    "on": [
+     "nonsense"
+    ],
+    "accent": "#FFB52E"
+   },
+   "enter": "cut"
+  },
+  {
+   "poster": true,
+   "ground": "#0E3B2E",
+   "text": "#F4EFD9",
+   "lines": [
+    {
+     "row": "space",
+     "h": 540,
+     "at": "One",
+     "id": "pic"
+    },
+    {
+     "say": "One day later,",
+     "colour": "#F4EFD9"
+    },
+    {
+     "say": "he learned a list",
+     "colour": "#F4EFD9"
+    },
+    {
+     "say": "*again.*",
+     "colour": "#FFB52E",
+     "in": "slam"
+    }
+   ],
+   "gap": 40,
+   "paint": "picture",
+   "note": {
+    "piece": "again",
+    "labels": [
+     "",
+     "again"
+    ],
+    "where": "top",
+    "on": [
+     "again."
+    ],
+    "accent": "#FFB52E"
+   },
+   "enter": "cut"
+  },
+  {
+   "poster": true,
+   "ground": "#0E3B2E",
+   "text": "#F4EFD9",
+   "lines": [
+    {
+     "say": "This time, he saved only about a",
+     "colour": "#F4EFD9"
+    },
+    {
+     "say": "*third*",
+     "colour": "#FFB52E",
+     "in": "drop"
+    },
+    {
+     "say": "of the work.",
+     "colour": "#F4EFD9"
+    },
+    {
+     "row": "space",
+     "h": 540,
+     "at": "This",
+     "id": "pic"
+    }
+   ],
+   "gap": 40,
+   "paint": "picture",
+   "note": {
+    "piece": "blocks",
+    "labels": [
+     "",
+     "again"
+    ],
+    "where": "bottom",
+    "values": [
+     3,
+     2
+    ],
+    "on": [
+     "he",
+     "third"
+    ],
+    "accent": "#FFB52E"
+   },
+   "enter": "cut"
+  },
+  {
+   "poster": true,
+   "ground": "#1E37D8",
+   "text": "#FFFFFF",
+   "lines": [
+    {
+     "row": "space",
+     "h": 540,
+     "at": "So",
+     "id": "pic"
+    },
+    {
+     "say": "So *split*",
+     "colour": "#FFD84A",
+     "in": "stretch"
+    },
+    {
+     "say": "the stack.",
+     "colour": "#FFFFFF"
+    }
+   ],
+   "gap": 40,
+   "paint": "picture",
+   "note": {
+    "piece": "pages",
+    "labels": [
+     ""
+    ],
+    "where": "top",
+    "piles": 2,
+    "on": [
+     "split"
+    ],
+    "accent": "#FFD84A"
+   },
+   "enter": "cut"
+  },
+  {
+   "poster": true,
+   "ground": "#1E37D8",
+   "text": "#FFFFFF",
+   "lines": [
+    {
+     "say": "A",
+     "colour": "#FFFFFF"
+    },
+    {
+     "say": "*little*",
+     "colour": "#FFD84A",
+     "in": "left"
+    },
+    {
+     "say": "today. A little another day.",
+     "colour": "#FFFFFF"
+    },
+    {
+     "row": "space",
+     "h": 540,
+     "at": "A",
+     "id": "pic"
+    }
+   ],
+   "gap": 40,
+   "paint": "picture",
+   "note": {
+    "piece": "days",
+    "labels": [
+     "",
+     ""
+    ],
+    "where": "bottom",
+    "n": 2,
+    "fill": 2,
+    "on": [
+     "today.",
+     "another"
+    ],
+    "accent": "#FFD84A"
+   },
+   "enter": "cut"
+  },
+  {
+   "poster": true,
+   "ground": "#1E37D8",
+   "text": "#FFFFFF",
+   "lines": [
+    {
+     "say": "Researchers",
+     "colour": "#FFFFFF"
+    },
+    {
+     "say": "combined",
+     "colour": "#FFFFFF"
+    },
+    {
+     "say": "*hundreds*",
+     "colour": "#FFD84A",
+     "in": "right"
+    },
+    {
+     "say": "of comparisons:",
+     "colour": "#FFFFFF"
+    },
+    {
+     "row": "dots",
+     "n": 24,
+     "lit": 24,
+     "cols": 8,
+     "h": 250,
+     "at": "hundreds",
+     "until": "comparisons:",
+     "colour": "#FFD84A"
+    }
+   ],
+   "gap": 40,
+   "enter": "cut"
+  },
+  {
+   "poster": true,
+   "ground": "#1E37D8",
+   "text": "#FFFFFF",
+   "lines": [
+    {
+     "row": "space",
+     "h": 540,
+     "at": "learning",
+     "id": "pic"
+    },
+    {
+     "say": "learning in one block, or",
+     "colour": "#FFFFFF"
+    },
+    {
+     "say": "*spread*",
+     "colour": "#FFD84A",
+     "in": "pop"
+    },
+    {
+     "say": "out in time.",
+     "colour": "#FFFFFF"
+    }
+   ],
+   "gap": 40,
+   "paint": "picture",
+   "note": {
+    "piece": "split_up",
+    "labels": [
+     "",
+     ""
+    ],
+    "where": "top",
+    "on": [
+     "spread"
+    ],
+    "accent": "#FFD84A"
+   },
+   "enter": "cut"
+  },
+  {
+   "poster": true,
+   "ground": "#1E37D8",
+   "text": "#FFFFFF",
+   "lines": [
+    {
+     "say": "One block left about",
+     "colour": "#FFFFFF"
+    },
+    {
+     "say": "*thirty-seven:=37*",
+     "colour": "#FFD84A",
+     "in": "rise"
+    },
+    {
+     "say": "percent remembered.",
+     "colour": "#FFFFFF"
+    },
+    {
+     "row": "space",
+     "h": 540,
+     "at": "One",
+     "id": "pic"
+    }
+   ],
+   "gap": 40,
+   "paint": "picture",
+   "note": {
+    "piece": "blocks",
+    "labels": [
+     ""
+    ],
+    "where": "bottom",
+    "values": [
+     37
+    ],
+    "percent": true,
+    "on": [
+     "thirty-seven"
+    ],
+    "accent": "#FFD84A"
+   },
+   "enter": "cut"
+  },
+  {
+   "poster": true,
+   "ground": "#1E37D8",
+   "text": "#FFFFFF",
+   "lines": [
+    {
+     "row": "space",
+     "h": 540,
+     "at": "Spread",
+     "id": "pic"
+    },
+    {
+     "say": "Spread out, about",
+     "colour": "#FFFFFF"
+    },
+    {
+     "say": "*forty-seven:=47*",
+     "colour": "#FFD84A",
+     "in": "slam"
+    },
+    {
+     "say": "percent. Those are averages.",
+     "colour": "#FFFFFF"
+    }
+   ],
+   "gap": 40,
+   "paint": "picture",
+   "note": {
+    "piece": "blocks",
+    "labels": [
+     "one block",
+     ""
+    ],
+    "where": "top",
+    "values": [
+     37,
+     47
+    ],
+    "percent": true,
+    "on": [
+     "forty-seven"
+    ],
+    "accent": "#FFD84A"
+   },
+   "enter": "cut"
+  },
+  {
+   "poster": true,
+   "ground": "#1E37D8",
+   "text": "#FFFFFF",
+   "lines": [
+    {
+     "say": "They come",
+     "colour": "#FFFFFF"
+    },
+    {
+     "say": "from word",
+     "colour": "#FFFFFF"
+    },
+    {
+     "say": "*lists*",
+     "colour": "#FFD84A"
+    },
+    {
+     "say": "and similar.",
+     "colour": "#FFFFFF"
+    }
+   ],
+   "gap": 40,
+   "zone": [
+    190,
+    520,
+    890,
+    1240
+   ],
+   "enter": "cut"
+  },
+  {
+   "poster": true,
+   "ground": "#1E37D8",
+   "text": "#FFFFFF",
+   "lines": [
+    {
+     "say": "No",
+     "colour": "#FFFFFF"
+    },
+    {
+     "say": "*promise*",
+     "colour": "#FFD84A",
+     "in": "stretch"
+    },
+    {
+     "say": "for your exam.",
+     "colour": "#FFFFFF"
+    },
+    {
+     "row": "space",
+     "h": 540,
+     "at": "No",
+     "id": "pic"
+    }
+   ],
+   "gap": 40,
+   "paint": "picture",
+   "note": {
+    "piece": "paper",
+    "labels": [
+     ""
+    ],
+    "where": "bottom",
+    "mark": "?",
+    "on": [
+     "exam."
+    ],
+    "accent": "#FFD84A"
+   },
+   "enter": "cut"
+  },
+  {
+   "poster": true,
+   "ground": "#1E37D8",
+   "text": "#FFFFFF",
+   "lines": [
+    {
+     "say": "But your next",
+     "colour": "#FFFFFF"
+    },
+    {
+     "say": "one is",
+     "colour": "#FFFFFF"
+    },
+    {
+     "say": "*coming.*",
+     "colour": "#FFD84A"
+    }
+   ],
+   "gap": 40,
+   "enter": "cut"
+  },
+  {
+   "poster": true,
+   "ground": "#1E37D8",
+   "text": "#FFFFFF",
+   "lines": [
+    {
+     "row": "space",
+     "h": 540,
+     "at": "Open",
+     "id": "pic"
+    },
+    {
+     "say": "Open the book",
+     "colour": "#FFFFFF"
+    },
+    {
+     "say": "*early.*",
+     "colour": "#FFD84A",
+     "in": "right"
+    },
+    {
+     "say": "Close it.",
+     "colour": "#FFFFFF"
+    }
+   ],
+   "gap": 40,
+   "paint": "picture",
+   "note": {
+    "piece": "book",
+    "labels": [
+     "",
+     "Close"
+    ],
+    "where": "top",
+    "close": true,
+    "on": [
+     "Open",
+     "Close"
+    ],
+    "accent": "#FFD84A"
+   },
+   "enter": "cut"
+  },
+  {
+   "poster": true,
+   "ground": "#1E37D8",
+   "text": "#FFFFFF",
+   "lines": [
+    {
+     "say": "Come back",
+     "colour": "#FFFFFF"
+    },
+    {
+     "say": "*tomorrow.*",
+     "colour": "#FFD84A",
+     "in": "pop"
+    },
+    {
+     "row": "space",
+     "h": 540,
+     "at": "Come",
+     "id": "pic"
+    }
+   ],
+   "gap": 40,
+   "paint": "picture",
+   "note": {
+    "piece": "sunrise",
+    "labels": [
+     ""
+    ],
+    "where": "bottom",
+    "on": [
+     "tomorrow."
+    ],
+    "accent": "#FFD84A"
+   },
+   "enter": "cut"
+  },
+  {
+   "poster": true,
+   "ground": "#1E37D8",
+   "text": "#FFFFFF",
+   "lines": [
+    {
+     "row": "space",
+     "h": 540,
+     "at": "Not",
+     "id": "pic"
+    },
+    {
+     "say": "*Not*",
+     "colour": "#FFD84A",
+     "in": "rise"
+    },
+    {
+     "say": "one",
+     "colour": "#FFFFFF"
+    },
+    {
+     "say": "night.",
+     "colour": "#FFFFFF"
+    }
+   ],
+   "gap": 40,
+   "paint": "picture",
+   "note": {
+    "piece": "night_sky",
+    "labels": [
+     "one"
+    ],
+    "where": "top",
+    "on": [
+     "one"
+    ],
+    "accent": "#FFD84A"
+   },
+   "enter": "cut"
+  },
+  {
+   "poster": true,
+   "ground": "#1E37D8",
+   "text": "#FFFFFF",
+   "lines": [
+    {
+     "say": "Give",
+     "colour": "#FFFFFF"
+    },
+    {
+     "say": "it more",
+     "colour": "#FFFFFF"
+    },
+    {
+     "say": "*days.*",
+     "colour": "#FFD84A",
+     "in": "left"
+    }
+   ],
+   "gap": 40,
+   "enter": "clear"
+  }
+ ]
+}

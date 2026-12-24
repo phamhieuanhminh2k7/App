@@ -1,0 +1,11 @@
+A worker "face_brackets" has submitted SETTINGS for the pieces below. You check them against the director's lines. Under each piece stands what it submitted.
+The settings it can give (code does all drawing, placing and timing):
+{"label": a short text; "on": an integer: the number written before the word (17, not seventeen) (on which the thing is seen to happen)}
+piece 3: words 13:Every 14:question 15:came 16:to 17:me.
+   the director wants: four brackets snap round his face, label 'me'
+   MUST: brackets close round his face with the label 'me' on word 17
+   MUST: 'me' is printed only as the label
+   SUBMITTED SETTINGS: {"label": "me", "on": 17}
+
+Refuse only a clear break: a thing on a wrong word number (more than 2 words off), a listed thing left out, a made-up fact, a wrong value. A line about looks, places or what else is on screen is not the worker's concern.
+Answer with only JSON: {"ok": true or false, "why": "one short line if false"}

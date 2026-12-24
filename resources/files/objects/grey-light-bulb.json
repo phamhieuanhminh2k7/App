@@ -1,0 +1,38 @@
+{
+ "front": {
+  "file": "grey-light-bulb.png",
+  "picture": [
+   922,
+   1024
+  ],
+  "stands": [
+   454.5,
+   909.5
+  ],
+  "object": [
+   53,
+   24,
+   827,
+   874
+  ],
+  "faces": "almost straight at the viewer, a little to the left"
+ },
+ "turned": {
+  "file": "grey-light-bulb-turned.png",
+  "picture": [
+   864,
+   1024
+  ],
+  "stands": [
+   432.1,
+   849.4
+  ],
+  "object": [
+   48,
+   24,
+   809,
+   878
+  ],
+  "faces": "three quarters, turned to the right"
+ }
+}

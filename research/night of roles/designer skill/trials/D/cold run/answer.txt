@@ -1,0 +1,49 @@
+```
+TITLE: Get a deleted photo back
+TRUTH: is the photo in the album?; starts YES
+CARRIED: the one photo (its thumbnail and its place in the album)
+PAIR: ask = 3, answer = 9
+SCREEN: photo program in a web page.
+  Delete button: top bar of the album.
+  The photo: middle of the album grid, already chosen.
+  Its place: the gap it leaves, which stays open.
+  Bin entry: left column.
+  Bin view (off screen until Bin is pressed): the photo among a few others;
+  tick box on the photo's corner; Restore and Empty buttons in the top bar.
+  All positions unsure.
+START: album open, the photo in it and chosen, nothing boxed; ground YES
+
+ 1 hand-press    1  5  | Delete button          | press *Delete; nothing happens yet      |
+ 2 window-change 6 10  | the photo              | *leaves; gap stays                      | FLIP
+ 3 mark-ask     11 15  | gap in the album       | tag "Where now?"; *not                  |
+ 4 mark-show    16 23  | Bin entry              | the *bin; tag "30 days"                 |
+ 5 hand-press   24 26  | Bin entry              | *bin; bin view opens                    |
+ 6 hand-press   27 29  | tick box on photo      | *tick; chosen                           |
+ 7 hand-press   30 32  | Restore button         | *Restore; photo leaves bin              | FLIP
+ 8 jump         33 35  | state: album, restored | photo *back in album                    |
+ 9 mark-answer  36 39  | same place as call 3   | *same; tag "As before"                  |
+10 jump         40 42  | state: bin, before Restore | rewind to show the danger           | FLIP
+11 mark-show    43 45  | Empty button           | *never; tag "No undo"                   |
+12 hand-press   46 47  | Empty button           | only point; no press                    |
+13 mark-show    48 52  | all photos in bin      | *everything; block; tag "Others too"    |
+14 mark-show    53 57  | the photo in bin       | *photo; tag "Yours too"                 |
+15 rest         58 62  | none                   | box stays on photo; *No                 |
+```
+
+**MISSING**
+- **What Empty does, words 46–57:** no ability shows a "this would happen" picture, such as the bin emptying as a ghost, without it really happening. I used mark-show.
+- **"No button brings it back", words 58–62:** no ability shows that something cannot be undone or that no such button exists. I used rest.
+
+**STUCK** (worst first)
+1. **The warning comes after the restore.** By word 40 the photo is back in the album, but words 53–57 need it in the bin. The sheet has no rule for a hypothetical. I jumped back to the earlier bin state, so the video ends on ground NO although nothing was lost. A viewer may think the restore was undone.
+2. **The warning row doesn't fit the text.** It asks for mark-show and then "only point". "Never press Empty" is three words, and two moments need at least two each. I moved the pointing onto "That takes".
+3. **Choosing TRUTH.** A photo in the bin is a third state: out of the album but recoverable. "Can I still get it?" would keep the ground YES all video, because Empty is never pressed. I chose "in the album?", which counts the bin as NO.
+4. **Delete and "it leaves" are split.** A press is answered by the window, but the result must not show before its words (6–10). I set call 1 to "nothing happens" and let call 2 remove the photo. This may look like a failed press.
+5. **No words cover going back to the album.** A jump is allowed only on a new sentence, so call 8 shows the photo restored at "It", before "back" is lit. That goes against rule 13.
+6. **"It is not gone" fits two rows.** The denial row says to go to the place and mark-show it. Rules 5 and the loss row say to mark-ask the empty place. I asked, so the question tag sits under a sentence that already denies the loss.
+7. **Three marks threatened at the end.** Rule 15 allows two, so words 58–62 got rest. The box then holds still, possibly longer than the 2 s limit.
+8. **Number tags conflict.** The table says to put the number of days in the tag, while rule 18 says not to repeat the caption. I followed the table.
+9. **Opening the bin has no matching answer.** The hand-press answers have no "the view changes". I used "opens", though nothing lies over the window.
+10. **The program is unnamed.** I guessed the layout, that the photo starts chosen, that no confirmation dialog appears, and that other photos are in the bin. Rule 9's `unsure` covers words, keys and numbers, but not these behaviours.
+11. **Call lines have no place for settings.** I put them in the "at most 6 words of idea" column along with the tag text and the * stress.
+12. **Length can't be checked.** No sheet gives seconds per word, so I could not confirm 35–50 s, the 1.5–3 s caption times or the stillness limit.

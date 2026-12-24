@@ -1,0 +1,1 @@
+{"12": ["A little", "today.", "A little", "another day."], "14": ["learning in", "one block,", "or spread", "out in time."], "20": ["Open", "the book", "early.", "Close it."]}

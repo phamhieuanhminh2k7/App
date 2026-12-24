@@ -1,0 +1,464 @@
+{
+ "name": "Shares by the hundred",
+ "resources": [
+  {
+   "id": "script",
+   "name": "Script",
+   "type": "variable",
+   "kind": "text",
+   "gate": false
+  },
+  {
+   "id": "facts",
+   "name": "Fact table",
+   "type": "variable",
+   "kind": "list",
+   "gate": false
+  },
+  {
+   "id": "fact_ids",
+   "name": "Checked facts",
+   "type": "made",
+   "kind": "list",
+   "gate": false
+  },
+  {
+   "id": "voice",
+   "name": "Voice",
+   "type": "made",
+   "kind": "sound",
+   "gate": false
+  },
+  {
+   "id": "words",
+   "name": "Words with seconds",
+   "type": "made",
+   "kind": "list",
+   "gate": false
+  },
+  {
+   "id": "plan",
+   "name": "Plan",
+   "type": "made",
+   "kind": "text",
+   "gate": false
+  },
+  {
+   "id": "orders",
+   "name": "Orders",
+   "type": "made",
+   "kind": "list",
+   "gate": false
+  },
+  {
+   "id": "order_faults",
+   "name": "Faults in the plan",
+   "type": "made",
+   "kind": "list",
+   "gate": false
+  },
+  {
+   "id": "settings",
+   "name": "Settings of the calls",
+   "type": "made",
+   "kind": "list",
+   "gate": false
+  },
+  {
+   "id": "headings",
+   "name": "Headings and small lines",
+   "type": "made",
+   "kind": "list",
+   "gate": false
+  },
+  {
+   "id": "settings_notes",
+   "name": "Remarks on the settings",
+   "type": "made",
+   "kind": "list",
+   "gate": false
+  },
+  {
+   "id": "heading_notes",
+   "name": "Remarks on the headings",
+   "type": "made",
+   "kind": "list",
+   "gate": false
+  },
+  {
+   "id": "stage",
+   "name": "Stage table",
+   "type": "made",
+   "kind": "list",
+   "gate": false
+  },
+  {
+   "id": "film_plan",
+   "name": "Film plan",
+   "type": "made",
+   "kind": "list",
+   "gate": false
+  },
+  {
+   "id": "video",
+   "name": "Video",
+   "type": "made",
+   "kind": "video",
+   "gate": false
+  }
+ ],
+ "agents": [
+  {
+   "id": "facts_check",
+   "name": "Fact checker",
+   "kind": "tool",
+   "model": null,
+   "tool": "facts_check",
+   "reads": [
+    "script",
+    "facts"
+   ],
+   "steps": [
+    {
+     "works": [
+      "Give every value an id; turn shares into units of 100; refuse a set that does not add up to 100 within 1; find every number of the script in the table"
+     ],
+     "gives": [
+      "fact_ids"
+     ]
+    }
+   ],
+   "instructions": "MISSING TOOL. Table in: set, role if known, group, people of 100, value, year, source. Out: the same rows with ids, who is spoken and who is not, sums. A number of the script that is not in the table stops the run with a plain sentence that names it.",
+   "crew": null
+  },
+  {
+   "id": "voice_maker",
+   "name": "Voice maker",
+   "kind": "tool",
+   "model": null,
+   "tool": "voice",
+   "reads": [
+    "script"
+   ],
+   "steps": [
+    {
+     "works": [
+      "Speak the script, or take the user's recording"
+     ],
+     "gives": [
+      "voice"
+     ]
+    }
+   ],
+   "instructions": "Assumed to be in the app; not looked at.",
+   "crew": null
+  },
+  {
+   "id": "word_timer",
+   "name": "Word timer",
+   "kind": "tool",
+   "model": null,
+   "tool": "word_seconds",
+   "reads": [
+    "script",
+    "voice",
+    "fact_ids"
+   ],
+   "steps": [
+    {
+     "works": [
+      "Give every word its number and seconds; join number words to a value id"
+     ],
+     "gives": [
+      "words"
+     ]
+    }
+   ],
+   "instructions": "Word seconds are assumed to be in the app. MISSING: the joining of spoken numbers (also fractions, halves, rounded words) to value ids and word numbers.",
+   "crew": null
+  },
+  {
+   "id": "leader",
+   "name": "Video planner",
+   "kind": "one",
+   "model": "opus",
+   "tool": null,
+   "reads": [
+    "script",
+    "fact_ids",
+    "words"
+   ],
+   "steps": [
+    {
+     "works": [
+      "Plan the calls"
+     ],
+     "gives": [
+      "plan"
+     ]
+    }
+   ],
+   "instructions": "You plan ONE video of this kind. You read the script, the checked facts and the words with their numbers and seconds. Below are the catalogue (what each agent can do) and the planning sheet (how this kind is planned). You decide what each stretch of words becomes on the stage. You never write a size, a place, a colour or a second.\nGive exactly these lines, nothing else:\nwhole: <what is shared, 1 to 3 words> | unit: <one word for a unit>\npeople: <who the 100 people stand for, 1 to 4 words>\nset: <set id> | role: wish, belief, record or later       (one line for each set used)\ncarrier: <group id>\nopens: <value id> | hidden: <value id>\nends: <lower value id> | <higher value id>\n<number of the call> <agent name> | <first word number>-<last word number> | <value or set ids, or -> | <at most 6 words: the idea, with the carrying word in quotes if there is one>       (one line for each call)\nmissing: <what the catalogue cannot do for this script, or: nothing>\nRules: only agent names of the catalogue. Only ids of the checked facts. Every word belongs to exactly one call, in order. What a call takes over must be what the call before leaves, or \"any\". Check your answer against every rule before you give it. Answer only with the lines.\n\nCATALOGUE\nSTATES: empty | one value | value and empty place | crowd | full pile | group piles | outlines | piles with outlines | open question | one unit | year | people groups | lifted pair | framed pile\n\"any\" = the stage may hold anything, because this call may begin with a new ground.\nAlways there, not to be called: the caption, the source line, the label row, the people row, the grounds, the headings.\n\nBig opener - puts one value as the largest thing in the frame, with the group it belongs to lined up under it | takes over: empty | leaves: one value | settings: under = people, nothing\nAnswer holder - moves the value aside and sets an empty dashed place of the same size next to it for a value not yet given, with a question mark after a wait | takes over: one value | leaves: value and empty place | settings: mark = after the pause, at once\nValue striker - greys a value and draws one thick stroke through it | takes over: one value, value and empty place | leaves: value and empty place | settings: none\nCrowd opener - brings every person of the count from the people row onto the stage, in rows from small to large | takes over: any | leaves: crowd | settings: way = walk, stand\nPile maker - lets the whole fall in unit by unit as one pile while a counter runs to the full number | takes over: crowd, empty | leaves: full pile | settings: people = return to the row, stay away\nShare dealer - sends units flying from one pile, or between the groups' piles, until each group holds its share; each value lands huge and shrinks into its pile | takes over: full pile, group piles | leaves: group piles | settings: last = remainder, dealt\nLevel marker - sinks the piles of one set and keeps their heights as dashed outlines with the old values | takes over: group piles | leaves: outlines | settings: turn = big heading, plain\nPile raiser - raises new piles inside the old outlines, through them or far below them, each with its counter | takes over: outlines, piles with outlines | leaves: piles with outlines | settings: over = pass the line, stay under\nGap asker - puts a question mark where the next value belongs and lets everything stand still | takes over: group piles, piles with outlines | leaves: open question | settings: none\nUnit close-up - fills the stage with ONE unit and fills only a part of it, with the people who share that part standing under it | takes over: open question, group piles, piles with outlines | leaves: one unit | settings: shape = round, square\nSet recall - brings back all piles and values of a set that was shown before, with its year huge beside them | takes over: one unit, any | leaves: group piles | settings: none\nYear mover - runs a huge year from an earlier one to a later one, with one dot on a line for each year | takes over: any | leaves: year | settings: none\nPeople regrouper - lets the people leave their blocks and stand in new groups, each with its size under it | takes over: any | leaves: people groups | settings: none\nPile lifter - stands two groups on what each holds, so that a growing pile lifts them; the other groups go back to the row | takes over: people groups, group piles | leaves: lifted pair | settings: first = the smaller pile, the larger pile\nFrame breaker - builds a pile that just fills a frame at a lower value, hides the value, then drives the pile out through the frame to the higher one | takes over: any | leaves: framed pile | settings: hidden = question mark, nothing\n\nPLANNING SHEET\nPLANNING SHEET - videos that tell shares by dealing out one counted whole among a fixed number of people\nTHE FRAME OF THE STORY\n1. Turn every share into a count: the whole is 100 units, the people are 100. Keep both for the whole video. Percent signs never appear.\n2. A SET is one full answer to the same question (a wish, a belief, a record, a later record). Give each set one role; code gives it its ground.\n3. Choose the CARRIER: the one group whose share the video is about. Only it wears the carrier colour, in every set.\n4. Open with the most surprising value of the WRONG set, already on screen in the first frame, and an empty place for the true one.\n5. Do not give the true value away before its sentence. Hide it: an empty place, then a question mark.\n6. Show the sets in this order: wish or neutral, belief, record, later record. Leave out what the facts do not hold.\n7. End on the carrier: the believed value first, then the recorded one going past it.\nCUTTING THE CALLS\n8. A call runs from the first to the last word of one or two sentences. Every word belongs to exactly one call.\n9. Start a new call where the kind of sentence changes, not at every value: three values of one set are ONE call of the dealer.\n10. 12 to 16 calls in a minute. No call shorter than 1.5 s.\n11. A pause of more than half a second belongs to the call before it. Let something small happen there, or hold.\nSORT OF SENTENCE -> AGENT\n12. first sentence, a value to doubt -> Big opener, then Answer holder\n13. a denial of a value (\"not\", \"wrong\") -> Value striker\n14. \"take so many people\" -> Crowd opener\n15. \"all of it\", the whole is named -> Pile maker\n16. who gets how much, first or second set -> Share dealer\n17. a turn to what is true -> Level marker, then Pile raiser\n18. a question about the last group -> Gap asker\n19. a value smaller than one unit -> Unit close-up\n20. \"these numbers are from ...\" -> Set recall\n21. a jump in time -> Year mover\n22. the people are divided in another way -> People regrouper\n23. two groups against each other, a few against many -> Pile lifter\n24. the last judgement about the lower and the higher value -> Frame breaker\n25. a sentence with neither value nor group -> no new call: stretch the call before it by at most 2.5 s, and report it if longer\nTHE ONE OBJECT\n26. The units are always the same units. A new set does not bring new piles: it moves the units of the last one.\n27. The people are always the same people. Whoever stands on the stage is missing from the row below.\n28. An old set stays as outlines while the true set rises: the viewer must see both heights at once.\n29. The carrier's pile returns at the end with the outline of the old value on it.\nTHE WORD THAT CARRIES\n30. The carrying word is the value's own word. If the sentence holds no value, it is the word that denies, asks or turns.\n31. If a sentence turns on ONE word (a word of time, of degree, of denial or of number), write that word in your line, in quotes.\n32. The largest change of the video is kept for the first word that says \"now the truth\": ground, piles and heading change together, once.\n33. Never put a second big thing on the same second as a landing value.\nNOTHING ON PURPOSE\n34. After the true value of the carrier lands: 1 to 1.5 s with nothing.\n35. After a question: at least 0.8 s with nothing until the answer.\nJOINS\n36. What a call takes over must be what the call before it leaves, or \"any\". Write no call that breaks this.\n37. A call that takes \"any\" begins with a wipe if its set differs from the last one; otherwise the old things sink first.\nMISTAKES OF A WEAK PLAN\n38. Every value gets the same treatment -> look again at rules 18, 19, 23: at least two values need a picture of their own.\n39. The true value is in the first heading -> hide it.\n40. The smallest value is drawn as a pile nobody can see -> Unit close-up.\n41. A new division of the people is shown with the old blocks -> People regrouper first.\n42. The carrier changes in the middle -> name the part of the same group, or say it in `missing`.\n43. A value comes from the head -> only ids of the fact table; a missing one goes under `missing`.\n44. The end only repeats the heading -> the last picture must do what the last sentence says.\n45. Calls named by what they look like -> name them only by catalogue names.\nNOT COVERED: REPORT UNDER `missing`\n46. values that are no shares of one whole; more than four groups; a set whose groups do not add up; more than two divisions of the people; a value above the whole; places, faces or things that must be shown.\nTWO JOINS (forms, not examples to copy)\n47. [Agent A] leaves \"one value\" -> [Agent B] takes over \"one value\": no wipe, the same value goes on.\n48. [Agent A] leaves \"group piles\" -> [Agent B] takes over \"any\", another set: a wipe, then B begins on an empty stage.\n",
+   "crew": null
+  },
+  {
+   "id": "plan_split",
+   "name": "Plan splitter",
+   "kind": "tool",
+   "model": null,
+   "tool": "plan_split",
+   "reads": [
+    "plan",
+    "fact_ids",
+    "words"
+   ],
+   "steps": [
+    {
+     "works": [
+      "Check the plan's form, words, ids and joins; write one order for each call"
+     ],
+     "gives": [
+      "orders",
+      "order_faults"
+     ]
+    }
+   ],
+   "instructions": "MISSING TOOL. Refuses: a word in no call or two; an unknown name or id; a state that does not join. The faults go back to the planner once; after that a call that does not join gets a wipe and an empty stage, and one that cannot start from empty becomes heading and value alone.",
+   "crew": null
+  },
+  {
+   "id": "stage_setters",
+   "name": "Stage setters",
+   "kind": "crew",
+   "model": "haiku",
+   "tool": null,
+   "reads": [
+    "orders"
+   ],
+   "steps": [
+    {
+     "works": [
+      "Set each call"
+     ],
+     "gives": [
+      "settings"
+     ]
+    }
+   ],
+   "instructions": "You set ONE call of the stage. You get one order: the agent's name, the words of the call with their numbers, the ids it may use with their groups and values, the state it takes over, and the leader's idea in a few words. Code does all places, sizes, colours and seconds; you never write one.\nGive one JSON object with exactly the fields named in your job. Where a list of words is given, use one of them, spelled the same. For a word number use only numbers of your order. If the wanted word lies later than your call, still give its text in \"note\": code will look for it. If something is missing from the order, write it in \"note\" and choose the plain setting; never leave the thing out. Check your answer against every rule before you give it. Answer only with the JSON object.",
+   "crew": {
+    "rule": "one subagent per part",
+    "jobs": [
+     {
+      "name": "Big opener",
+      "text": "Big opener: one value is the largest thing in the frame, already there in the first frame.\nGive: {\"call\":n,\"value\":\"id\",\"under\":\"people|nothing\",\"note\":\"\"}\nRules: people if the value belongs to a group of at most 40 people, else nothing."
+     },
+     {
+      "name": "Answer holder",
+      "text": "Answer holder: the value moves aside and an empty place stands beside it.\nGive: {\"call\":n,\"value\":\"id\",\"hidden\":\"id\",\"move_word\":n,\"mark\":\"after the pause|at once\",\"note\":\"\"}\nRules: move_word is the word that asks (who, how, what) or, if there is none, the first noun. mark is \"after the pause\" if the words end with a pause, else \"at once\". The hidden value itself is never shown."
+     },
+     {
+      "name": "Value striker",
+      "text": "Value striker: a value is greyed and struck through.\nGive: {\"call\":n,\"value\":\"id\",\"strike_word\":n,\"note\":\"\"}\nRules: strike_word is the word that denies (not, never, wrong). It is never the first word of the call if a later word denies more strongly."
+     },
+     {
+      "name": "Crowd opener",
+      "text": "Crowd opener: every person of the count comes to the stage.\nGive: {\"call\":n,\"start_word\":n,\"way\":\"walk|stand\",\"note\":\"\"}\nRules: start_word is the first word of the call. way is \"stand\" if the call is shorter than six words, else \"walk\"."
+     },
+     {
+      "name": "Pile maker",
+      "text": "Pile maker: the whole falls in, unit by unit, with a counter.\nGive: {\"call\":n,\"start_word\":n,\"full_word\":n,\"people\":\"return to the row|stay away\",\"note\":\"\"}\nRules: start_word is the word that gives or deals; full_word is the last word that names the full number. people is \"stay away\" only if the idea says that the people are not needed any more."
+     },
+     {
+      "name": "Share dealer",
+      "text": "Share dealer: units move until every group holds its share of one set.\nGive: {\"call\":n,\"set\":\"id\",\"order\":[\"group id\"],\"last\":\"remainder|dealt\",\"wake\":{\"group id\":n},\"note\":\"\"}\nRules: order: groups in the order they are spoken; a group that is not spoken goes just before the last. last is \"remainder\" only if the state taken over is \"full pile\". wake: for each spoken group the first word that names it."
+     },
+     {
+      "name": "Level marker",
+      "text": "Level marker: the piles of the old set sink and their heights stay as outlines.\nGive: {\"call\":n,\"old_set\":\"id\",\"sink_word\":n,\"turn\":\"big heading|plain\",\"note\":\"\"}\nRules: sink_word is the word that turns (now, but, really) or the first word. turn is \"big heading\" if the idea speaks of truth or a turn; it may be used once in a video."
+     },
+     {
+      "name": "Pile raiser",
+      "text": "Pile raiser: new piles rise in the old outlines.\nGive: {\"call\":n,\"set\":\"id\",\"order\":[\"group id\"],\"over\":{\"group id\":\"pass the line|stay under\"},\"wake\":{\"group id\":n},\"note\":\"\"}\nRules: order: as spoken. over: \"pass the line\" if the new value is larger than the old one of the same group, else \"stay under\"; the order shows which is larger. A group whose value the script hides is left out of order and named in note."
+     },
+     {
+      "name": "Gap asker",
+      "text": "Gap asker: a question mark stands where the next value belongs.\nGive: {\"call\":n,\"group\":\"id\",\"ask_word\":n,\"note\":\"\"}\nRules: ask_word is the first word that names the group."
+     },
+     {
+      "name": "Unit close-up",
+      "text": "Unit close-up: one unit fills the stage and only a part of it is filled.\nGive: {\"call\":n,\"value\":\"id\",\"group\":\"id\",\"enter_word\":n,\"fill_word\":n,\"shape\":\"round|square\",\"note\":\"\"}\nRules: enter_word is the first word of the call; fill_word is the first word of the part itself. shape is \"round\" if the unit is a round thing, else \"square\"."
+     },
+     {
+      "name": "Set recall",
+      "text": "Set recall: a set shown before returns with its year.\nGive: {\"call\":n,\"set\":\"id\",\"year_word\":n,\"note\":\"\"}\nRules: year_word is the first word of the year; if no year is spoken, the last word of the call."
+     },
+     {
+      "name": "Year mover",
+      "text": "Year mover: a year runs to a later one.\nGive: {\"call\":n,\"from_set\":\"id\",\"to_set\":\"id\",\"land_word\":n,\"note\":\"\"}\nRules: land_word is the word that names the later year or the time (this, today, now, latest). from_set must be the older one."
+     },
+     {
+      "name": "People regrouper",
+      "text": "People regrouper: the people form new groups.\nGive: {\"call\":n,\"old_set\":\"id\",\"new_set\":\"id\",\"start_word\":n,\"note\":\"\"}\nRules: start_word is the word that divides (splits, divides, sorts) or the first word."
+     },
+     {
+      "name": "Pile lifter",
+      "text": "Pile lifter: two groups are lifted by what each holds.\nGive: {\"call\":n,\"set\":\"id\",\"first\":\"group id\",\"second\":\"group id\",\"wake\":{\"group id\":n},\"note\":\"\"}\nRules: first is the group spoken first. Exactly two groups. wake: the first word that names each."
+     },
+     {
+      "name": "Frame breaker",
+      "text": "Frame breaker: a pile fills a frame at a lower value, hides it, then goes through the frame.\nGive: {\"call\":n,\"lower\":\"id\",\"higher\":\"id\",\"fill_word\":n,\"hide_word\":n,\"break_word\":n,\"hidden\":\"question mark|nothing\",\"note\":\"\"}\nRules: three different words in rising order. hide_word opens the sentence about the higher value. break_word is the word of going over (beyond, past, over, more); if there is none, the last word that carries a meaning."
+     }
+    ]
+   }
+  },
+  {
+   "id": "heading_writer",
+   "name": "Heading writer",
+   "kind": "one",
+   "model": "haiku",
+   "tool": null,
+   "reads": [
+    "orders",
+    "fact_ids",
+    "script"
+   ],
+   "steps": [
+    {
+     "works": [
+      "Write the headings and small lines"
+     ],
+     "gives": [
+      "headings"
+     ]
+    }
+   ],
+   "instructions": "You write all small letters of the stage, for the whole video in one table, because they must agree with each other. You read the orders, the checked facts and the script.\nGive one JSON list, one row for each call: {\"call\":n,\"heading\":\"\",\"small\":\"\",\"kind\":\"none|labels|question|fact|time passed|closing\"}.\nheading: 1 to 4 words that name what is on the stage: whose answer it is, or what is counted. Calls of the same set have the same heading, letter for letter. The first heading may have up to 9 words: it says whose value it is and of which group.\nsmall: at most 6 words, or empty. Kinds: labels = two names for a pair, parted by \" / \"; question = the question the set answers; fact = one more fact, only from the fact table (how many were asked); time passed = years between two sets; closing = who owned or held it, for the last call only.\nRules: no value in a heading that has not been spoken yet, except the value the plan opens with. No number that is not in the fact table. No percent sign. No exclamation mark. Do not repeat a spoken sentence word for word; the caption already shows it. At most five rows have a small line. The last call has kind closing, and its line names the group in the same words as the first heading. Check your answer against every rule before you give it. Answer only with the JSON list.",
+   "crew": null
+  },
+  {
+   "id": "settings_reviewer",
+   "name": "Settings reviewer",
+   "kind": "one",
+   "model": "haiku",
+   "tool": null,
+   "reads": [
+    "orders",
+    "settings"
+   ],
+   "steps": [
+    {
+     "works": [
+      "Check the settings"
+     ],
+     "gives": [
+      "settings_notes"
+     ]
+    }
+   ],
+   "instructions": "You check the settings of all calls against their orders. For each row ask: 1. Is every id one of the order? 2. Is each word number the word its rule asks for (read the word itself)? 3. Do groups stand in the order they are spoken? 4. Is every group and value of the order present, or named in \"note\"? 5. Does the setting carry the leader's idea, above all the word he put in quotes? Do not judge taste, places or time.\nGive one JSON list of faults: {\"call\":n,\"field\":\"\",\"wrong\":\"\",\"right\":\"\"}. \"right\" is an id, a word number or a word of the closed list. No faults: []. Check your answer against every rule before you give it. Answer only with the JSON list.",
+   "crew": null
+  },
+  {
+   "id": "heading_reviewer",
+   "name": "Heading reviewer",
+   "kind": "one",
+   "model": "haiku",
+   "tool": null,
+   "reads": [
+    "orders",
+    "headings",
+    "fact_ids",
+    "script"
+   ],
+   "steps": [
+    {
+     "works": [
+      "Check the headings"
+     ],
+     "gives": [
+      "heading_notes"
+     ]
+    }
+   ],
+   "instructions": "You check a table of headings against the facts and the script. For each row ask: 1. Does the heading name what this call shows? 2. Is it the same, letter for letter, in all calls of one set? 3. Does it give away a value that is spoken later (the opening value is allowed)? 4. Is every number in the fact table? 5. Is it a plain copy of the spoken sentence? 6. Does the closing line name the same group as the first heading?\nGive one JSON list of faults: {\"call\":n,\"field\":\"heading|small|kind\",\"wrong\":\"\",\"right\":\"\"}. \"right\" is the corrected text. No faults: []. Check your answer against every rule before you give it. Answer only with the JSON list.",
+   "crew": null
+  },
+  {
+   "id": "stage_check",
+   "name": "Stage checker",
+   "kind": "tool",
+   "model": null,
+   "tool": "stage_check",
+   "reads": [
+    "orders",
+    "order_faults",
+    "settings",
+    "headings",
+    "settings_notes",
+    "heading_notes",
+    "words",
+    "fact_ids"
+   ],
+   "steps": [
+    {
+     "works": [
+      "Lay in remarks that hold; check all tables together"
+     ],
+     "gives": [
+      "stage"
+     ]
+    }
+   ],
+   "instructions": "MISSING TOOL. Lays in a remark only if its 'right' is an allowed value. Then the checks of DESIGN.md that need no picture. A row that still fails goes back to its worker once, then gets the plain setting.",
+   "crew": null
+  },
+  {
+   "id": "stage_build",
+   "name": "Stage builder",
+   "kind": "tool",
+   "model": null,
+   "tool": "stage_build",
+   "reads": [
+    "stage",
+    "words",
+    "fact_ids"
+   ],
+   "steps": [
+    {
+     "works": [
+      "Compute every place, size, colour and second; run the checks on every frame"
+     ],
+     "gives": [
+      "film_plan"
+     ]
+    }
+   ],
+   "instructions": "MISSING TOOL. Units and people keep their numbers from the first to the last frame. Colours and sizes from LOOK.md. One repair round: a letter that collides takes the next free place of its list; a value that lands late starts earlier.",
+   "crew": null
+  },
+  {
+   "id": "film",
+   "name": "Filmer",
+   "kind": "tool",
+   "model": null,
+   "tool": "stage_film",
+   "reads": [
+    "film_plan",
+    "voice"
+   ],
+   "steps": [
+    {
+     "works": [
+      "Draw all frames and join the voice"
+     ],
+     "gives": [
+      "video"
+     ]
+    }
+   ],
+   "instructions": "MISSING TOOL. No music, no sounds: the reference was seen, not heard.",
+   "crew": null
+  }
+ ]
+}

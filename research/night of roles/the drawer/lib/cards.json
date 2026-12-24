@@ -1,0 +1,305 @@
+[
+ {
+  "name": "spoon",
+  "what": "one large spoon seen from the side, its bowl holding honey",
+  "states": [
+   {
+    "name": "full",
+    "seen": "spoon bowl heaped with shiny gold honey, one thick drip hanging, no bees"
+   },
+   {
+    "name": "twelve",
+    "seen": "honey gone, exactly twelve small striped bees sit in two rows along the spoon"
+   },
+   {
+    "name": "one",
+    "seen": "spoon bare except one large bee above the bowl and one tiny gold drop in it"
+   },
+   {
+    "name": "dead",
+    "seen": "the same bee lies on its back in the bowl, legs up, beside the tiny gold drop"
+   }
+  ],
+  "moves": "honey breaks into twelve bees, eleven fly off, the last drops one bead, then falls on its back",
+  "label": "",
+  "path": "lib/spoon.py",
+  "made_for": "bees",
+  "dollars": 0
+ },
+ {
+  "name": "jar",
+  "what": "one big round glass honey jar, lid off, front view",
+  "states": [
+   {
+    "name": "empty",
+    "seen": "clear glass outline with nothing inside"
+   },
+   {
+    "name": "full",
+    "seen": "jar filled to the brim with solid gold honey, no bees anywhere"
+   },
+   {
+    "name": "unfinished",
+    "seen": "gold only in the bottom third, three small bees lying legs up beside the jar's base"
+   }
+  ],
+  "moves": "the gold level rises or drops inside the same fixed glass, and the bees fade away before it fills",
+  "label": "",
+  "path": "lib/jar.py",
+  "made_for": "bees",
+  "dollars": 0
+ },
+ {
+  "name": "globe",
+  "what": "large round Earth with simple land shapes and one small bee",
+  "states": [
+   {
+    "name": "start",
+    "seen": "plain globe, bee resting at its left edge, no trail"
+   },
+   {
+    "name": "once",
+    "seen": "one thick dashed gold loop circles the globe's middle, bee at its end"
+   },
+   {
+    "name": "twice",
+    "seen": "two thick dashed gold loops cross in an X around the globe, bee at the end"
+   }
+  ],
+  "moves": "the bee flies around the globe, drawing a dashed loop behind it on each lap",
+  "label": "",
+  "path": "lib/globe.py",
+  "made_for": "bees",
+  "dollars": 0
+ },
+ {
+  "name": "flowers",
+  "what": "simple round-petalled flowers with one small bee visiting",
+  "states": [
+   {
+    "name": "single",
+    "seen": "one big flower in the centre with the bee on it, empty space all around"
+   },
+   {
+    "name": "field",
+    "seen": "dozens of small flowers fill the whole picture edge to edge, bee tiny among them"
+   }
+  ],
+  "moves": "the view pulls back fast from one flower as countless others pop up around it",
+  "label": "",
+  "path": "lib/flowers.py",
+  "made_for": "bees",
+  "dollars": 0
+ },
+ {
+  "name": "comb",
+  "what": "big honeycomb of about nineteen six-sided cells, one bee at its centre",
+  "states": [
+   {
+    "name": "lonely",
+    "seen": "all cells are empty outlines except one gold centre cell with the small bee on it"
+   },
+   {
+    "name": "golden",
+    "seen": "every cell is filled solid gold, the same bee still on the centre cell"
+   }
+  ],
+  "moves": "gold spreads outward from the bee's cell, ring by ring, until the whole comb is filled",
+  "label": "",
+  "path": "lib/comb.py",
+  "made_for": "bees",
+  "dollars": 0
+ },
+ {
+  "name": "stack",
+  "what": "one thick banknote bundle that grows upward from the ground",
+  "states": [
+   {
+    "name": "single",
+    "seen": "one thick flat banknote bundle alone on a ground line, lots of empty space above"
+   },
+   {
+    "name": "topped",
+    "seen": "same bundle with one thin bright slab, a fifth as thick, lying on top"
+   },
+   {
+    "name": "doubletopped",
+    "seen": "same bundle with two bright slabs on top, the upper slightly thicker, slightly overhanging"
+   },
+   {
+    "name": "tower",
+    "seen": "six thick bundles stacked in a tall leaning tower that fills the full picture height"
+   }
+  ],
+  "moves": "new slabs drop from above and land on the stack, then whole bundles pile up fast into the tower",
+  "label": "",
+  "path": "lib/stack.py",
+  "made_for": "loan",
+  "dollars": 0.02564
+ },
+ {
+  "name": "bracket",
+  "what": "tall side bracket measuring a banknote bundle with a thin slab on top",
+  "states": [
+   {
+    "name": "short",
+    "seen": "bracket at the left spans only the thick bottom bundle; the bright slab above is outside it"
+   },
+   {
+    "name": "full",
+    "seen": "bracket is taller and thicker, spanning bundle and slab together, both now lit in the bright color"
+   }
+  ],
+  "moves": "the top arm of the bracket slides up from the bundle's top edge to the slab's top edge",
+  "label": "20%",
+  "path": "lib/bracket.py",
+  "made_for": "loan",
+  "dollars": 0
+ },
+ {
+  "name": "plant",
+  "what": "potted plant that grows round gold coins instead of flowers",
+  "states": [
+   {
+    "name": "onecoin",
+    "seen": "pot with one straight stem and one large coin at its tip, no branches"
+   },
+   {
+    "name": "branch",
+    "seen": "a side stem grows out of the large coin and carries a second, medium coin"
+   },
+   {
+    "name": "crowded",
+    "seen": "the medium coin has sprouted stems too, with five small coins fanned around the plant"
+   }
+  ],
+  "moves": "stems grow out of the coins themselves and new coins pop open at their tips",
+  "label": "",
+  "path": "lib/plant.py",
+  "made_for": "loan",
+  "dollars": 0.01909
+ },
+ {
+  "name": "snowball",
+  "what": "snowball rolling down one steep snowy hill, high left to low right",
+  "states": [
+   {
+    "name": "small",
+    "seen": "tiny snowball at the very top left of the hill, long empty slope below it"
+   },
+   {
+    "name": "medium",
+    "seen": "snowball as tall as a third of the picture, halfway down, wide track behind it"
+   },
+   {
+    "name": "giant",
+    "seen": "huge snowball at the bottom right fills over half the picture, hill mostly hidden behind it"
+   },
+   {
+    "name": "gone",
+    "seen": "no snowball; bare green hill, sun above, one small puddle at the top left"
+   }
+  ],
+  "moves": "the ball rolls down the slope and swells as it goes; at the end the snow melts away",
+  "label": "",
+  "path": "lib/snowball.py",
+  "made_for": "loan",
+  "dollars": 0
+ },
+ {
+  "name": "ice",
+  "what": "one big ice cube standing on a flat floor line",
+  "states": [
+   {
+    "name": "whole",
+    "seen": "a large sharp-cornered cube fills the middle, floor completely dry"
+   },
+   {
+    "name": "melted",
+    "seen": "only a small rounded lump is left, sitting in a wide flat puddle"
+   },
+   {
+    "name": "stronger",
+    "seen": "a cube clearly bigger than the first, with a very thick outline, no puddle"
+   },
+   {
+    "name": "slow-drip",
+    "seen": "the same bigger cube, one top corner rounded, a single drop beside it"
+   }
+  ],
+  "moves": "the cube sinks into a puddle, the puddle pulls up into a bigger cube, then one corner softens",
+  "label": "",
+  "path": "lib/ice.py",
+  "made_for": "forget",
+  "dollars": 0
+ },
+ {
+  "name": "brain",
+  "what": "one large side-view brain with small simple shapes inside it",
+  "states": [
+   {
+    "name": "full",
+    "seen": "whole, uncracked brain packed with about ten small grey shapes and one bright star"
+   },
+   {
+    "name": "clearing",
+    "seen": "brain half empty, five grey shapes falling below it, star still inside"
+   },
+   {
+    "name": "clear",
+    "seen": "brain holds only the bright star, now larger, with no grey shapes anywhere"
+   }
+  ],
+  "moves": "grey shapes drop out of the bottom and vanish while the star stays and grows",
+  "label": "",
+  "path": "lib/brain.py",
+  "made_for": "forget",
+  "dollars": 0
+ },
+ {
+  "name": "book",
+  "what": "one thick book seen from the front, with a plain cover",
+  "states": [
+   {
+    "name": "open",
+    "seen": "book lies wide open, two pale pages with plain grey lines"
+   },
+   {
+    "name": "closed",
+    "seen": "book is shut, one solid coloured cover, no pages facing us"
+   },
+   {
+    "name": "recalled",
+    "seen": "book still shut, a large glowing light bulb floating above it"
+   }
+  ],
+  "moves": "the right half swings over and shuts, then a bulb rises from the cover and lights",
+  "label": "",
+  "path": "lib/book.py",
+  "made_for": "forget",
+  "dollars": 0
+ },
+ {
+  "name": "days",
+  "what": "square calendar tiles, each filled tile showing one plain sun",
+  "states": [
+   {
+    "name": "waiting",
+    "seen": "one large empty square outline alone in the middle, no sun"
+   },
+   {
+    "name": "one-day",
+    "seen": "the same single large square, now filled, with a big sun inside"
+   },
+   {
+    "name": "week",
+    "seen": "seven smaller filled squares, each with a sun, stacked in rows of three, three, one"
+   }
+  ],
+  "moves": "a sun rises into the empty square, then the square shrinks and multiplies into seven",
+  "label": "",
+  "path": "lib/days.py",
+  "made_for": "forget",
+  "dollars": 0
+ }
+]

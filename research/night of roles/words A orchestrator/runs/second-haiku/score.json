@@ -1,0 +1,596 @@
+{
+ "code": "C:\\Users\\Quan\\OneDrive\\Tài liệu\\Claude\\App\\research\\night of roles\\words A orchestrator\\pics.py",
+ "title": "words A",
+ "times": "times.json",
+ "look": {
+  "font": "impact",
+  "ground": "paper",
+  "text": "ink",
+  "accent": "accent",
+  "colours": {
+   "paper": "#F6F0E2",
+   "ink": "#14151F",
+   "red": "#C0201A",
+   "night": "#0E1636",
+   "sun": "#FFC91F",
+   "wine": "#A3001F",
+   "accent": "#E5391C",
+   "hot": "#FF5A36",
+   "blue": "#1E37D8",
+   "white": "#FFFFFF"
+  }
+ },
+ "screens": [
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "Look at one",
+     "in": "rise"
+    },
+    {
+     "say": "*spoon*",
+     "colour": "red",
+     "in": "rise"
+    },
+    {
+     "say": "of honey.",
+     "in": "rise"
+    }
+   ],
+   "enter": {
+    "how": "cut"
+   },
+   "ground": "paper",
+   "text": "ink",
+   "zone": [
+    90,
+    250,
+    950,
+    720
+   ],
+   "paint": "picture",
+   "note": {
+    "piece": "icon",
+    "set": {
+     "thing": "spoon",
+     "move": "pop"
+    },
+    "ink": "ink",
+    "key": "red",
+    "refs": [
+     "look",
+     "at",
+     "one",
+     "spoon",
+     "of",
+     "honey"
+    ],
+    "live": false,
+    "land": "honey"
+   }
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "It looks like"
+    },
+    {
+     "say": "*nothing*.",
+     "colour": "red"
+    }
+   ],
+   "acts": [
+    {
+     "do": "shrink",
+     "of": "nothing",
+     "at": "nothing+8",
+     "over": 12,
+     "scale": 0.4
+    }
+   ],
+   "enter": {
+    "how": "cut"
+   },
+   "ground": "paper",
+   "text": "ink",
+   "creep": 0.035
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "But one bee",
+     "in": "pop"
+    },
+    {
+     "say": "makes only a",
+     "in": "pop"
+    },
+    {
+     "say": "*twelfth* of",
+     "colour": "red",
+     "in": "pop"
+    }
+   ],
+   "marks": [
+    {
+     "do": "underline",
+     "of": "twelfth",
+     "at": "twelfth+4",
+     "colour": "ink"
+    }
+   ],
+   "enter": {
+    "how": "push",
+    "to": "left"
+   },
+   "ground": "paper",
+   "text": "ink",
+   "zone": [
+    90,
+    250,
+    950,
+    720
+   ],
+   "paint": "picture",
+   "note": {
+    "piece": "hairline",
+    "set": {
+     "label": "0.1 MM"
+    },
+    "ink": "ink",
+    "key": "red",
+    "refs": [
+     "but",
+     "one",
+     "bee",
+     "makes",
+     "only",
+     "a",
+     "twelfth",
+     "of"
+    ],
+    "live": false,
+    "land": "of"
+   }
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "a *teaspoon*",
+     "colour": "red",
+     "in": "letters"
+    },
+    {
+     "say": "in her",
+     "in": "letters"
+    },
+    {
+     "say": "whole life.",
+     "in": "letters"
+    }
+   ],
+   "enter": {
+    "how": "cut"
+   },
+   "ground": "paper",
+   "text": "ink"
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "One jar takes two",
+     "colour": "ink",
+     "in": "right"
+    },
+    {
+     "say": "*million*",
+     "colour": "red",
+     "in": "left"
+    },
+    {
+     "say": "flowers.",
+     "in": "right"
+    }
+   ],
+   "enter": {
+    "how": "cut"
+   },
+   "ground": "paper",
+   "text": "ink",
+   "zone": [
+    90,
+    250,
+    950,
+    720
+   ],
+   "paint": "picture",
+   "note": {
+    "piece": "container",
+    "set": {
+     "from": 0,
+     "to": 1,
+     "label": "two million"
+    },
+    "ink": "ink",
+    "key": "red",
+    "refs": [
+     "one",
+     "jar",
+     "takes",
+     "two",
+     "million",
+     "flowers"
+    ],
+    "live": false,
+    "land": "flowers"
+   },
+   "creep": 0.035
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "She flies, she dances,",
+     "colour": "ink",
+     "in": "stretch"
+    },
+    {
+     "say": "she points the",
+     "in": "stretch"
+    },
+    {
+     "say": "*way*.",
+     "colour": "red",
+     "in": "stretch"
+    }
+   ],
+   "enter": {
+    "how": "push",
+    "to": "left"
+   },
+   "ground": "paper",
+   "text": "ink",
+   "zone": [
+    90,
+    250,
+    950,
+    720
+   ],
+   "paint": "picture",
+   "note": {
+    "piece": "travel",
+    "set": {
+     "thing": "bee"
+    },
+    "ink": "ink",
+    "key": "red",
+    "refs": [
+     "she",
+     "flies",
+     "she#2",
+     "dances",
+     "she#3",
+     "points",
+     "the",
+     "way"
+    ],
+    "live": false,
+    "land": "way"
+   }
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "Her wings beat two",
+     "colour": "ink"
+    },
+    {
+     "say": "*hundred*",
+     "in": "slam",
+     "colour": "red"
+    },
+    {
+     "say": "times a second."
+    }
+   ],
+   "acts": [
+    {
+     "do": "shake",
+     "of": "hundred",
+     "at": "hundred+5",
+     "over": 16,
+     "by": 24
+    }
+   ],
+   "enter": {
+    "how": "cut"
+   },
+   "ground": "paper",
+   "text": "ink",
+   "zone": [
+    90,
+    250,
+    950,
+    720
+   ],
+   "paint": "picture",
+   "note": {
+    "piece": "beat",
+    "set": {
+     "thing": "bee",
+     "rate_text": "200/S"
+    },
+    "ink": "ink",
+    "key": "red",
+    "refs": [
+     "her",
+     "wings",
+     "beat",
+     "two",
+     "hundred",
+     "times",
+     "a",
+     "second"
+    ],
+    "live": false,
+    "land": "second"
+   }
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "Then the bees",
+     "in": "rise"
+    },
+    {
+     "say": "*fan*",
+     "colour": "red",
+     "in": "rise"
+    },
+    {
+     "say": "the nectar",
+     "in": "rise"
+    }
+   ],
+   "enter": {
+    "how": "push",
+    "to": "up"
+   },
+   "ground": "paper",
+   "text": "ink"
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "until the",
+     "in": "left"
+    },
+    {
+     "say": "water is",
+     "in": "right"
+    },
+    {
+     "say": "*gone*.",
+     "colour": "red",
+     "in": "left"
+    }
+   ],
+   "acts": [
+    {
+     "do": "shrink",
+     "of": "gone",
+     "at": "gone+8",
+     "over": 12,
+     "scale": 0.4
+    }
+   ],
+   "enter": {
+    "how": "cut"
+   },
+   "ground": "paper",
+   "text": "ink",
+   "zone": [
+    90,
+    250,
+    950,
+    720
+   ],
+   "paint": "picture",
+   "note": {
+    "piece": "container",
+    "set": {
+     "from": 1,
+     "to": 0,
+     "label": "drains empty"
+    },
+    "ink": "ink",
+    "key": "red",
+    "refs": [
+     "until",
+     "the",
+     "water",
+     "is",
+     "gone"
+    ],
+    "live": false,
+    "land": "gone"
+   }
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "They seal it",
+     "in": "pop"
+    },
+    {
+     "say": "*shut*.",
+     "colour": "red",
+     "in": "pop"
+    }
+   ],
+   "enter": {
+    "how": "cut"
+   },
+   "ground": "paper",
+   "text": "ink",
+   "zone": [
+    90,
+    250,
+    950,
+    720
+   ],
+   "paint": "picture",
+   "note": {
+    "piece": "icon",
+    "set": {
+     "thing": "jar",
+     "move": "pop"
+    },
+    "ink": "ink",
+    "key": "red",
+    "refs": [
+     "they",
+     "seal",
+     "it",
+     "shut"
+    ],
+    "live": false,
+    "land": "shut"
+   }
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "Sealed, it can",
+     "in": "letters"
+    },
+    {
+     "say": "last for",
+     "in": "letters"
+    },
+    {
+     "say": "*years*.",
+     "colour": "red",
+     "in": "letters"
+    }
+   ],
+   "marks": [
+    {
+     "do": "underline",
+     "of": "years",
+     "at": "years+4",
+     "colour": "ink"
+    }
+   ],
+   "gap": 80,
+   "enter": {
+    "how": "push",
+    "to": "up"
+   },
+   "ground": "paper",
+   "text": "ink"
+  },
+  {
+   "lines": [
+    {
+     "say": "So eat it",
+     "size": 115,
+     "in": "right"
+    },
+    {
+     "say": "*slowly*.",
+     "size": 170,
+     "colour": "red",
+     "in": "left"
+    }
+   ],
+   "enter": {
+    "how": "clear"
+   },
+   "ground": "paper",
+   "text": "ink"
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "Somebody gave a"
+    },
+    {
+     "say": "*life*",
+     "in": "slam",
+     "colour": "wine"
+    }
+   ],
+   "camera": [
+    {
+     "do": "punch",
+     "at": "life",
+     "power": 0.1
+    }
+   ],
+   "enter": {
+    "how": "flood"
+   },
+   "ground": "sun",
+   "text": "ink",
+   "zone": [
+    90,
+    250,
+    950,
+    720
+   ],
+   "paint": "picture",
+   "note": {
+    "piece": "line_burst",
+    "set": {
+     "at_words": [
+      1,
+      2,
+      3
+     ]
+    },
+    "ink": "ink",
+    "key": "wine",
+    "refs": [
+     "somebody",
+     "gave",
+     "a",
+     "life"
+    ],
+    "live": false,
+    "land": "life"
+   }
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "for that",
+     "in": "grow"
+    },
+    {
+     "say": "*spoon*.",
+     "colour": "red",
+     "in": "grow"
+    }
+   ],
+   "enter": {
+    "how": "cut"
+   },
+   "ground": "paper",
+   "text": "ink",
+   "creep": 0.035
+  }
+ ]
+}

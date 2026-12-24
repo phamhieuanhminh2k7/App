@@ -36,6 +36,12 @@ def key_fault(k, v, x, n):
         ok = isinstance(x, list) and 2 <= len(x) <= 4 and all(isinstance(q, list) and len(q) == 2 and len(str(q[0])) <= 6 and isinstance(q[1], int) and 0 <= q[1] < n for q in x) and [q[1] for q in x] == sorted({q[1] for q in x}) and len({str(q[0]).lower() for q in x}) == len(x)
         return None if ok else f'"{k}" must be 2 to 4 pairs [text of at most 6 letters, word number], numbers rising, every pair another number and another text'
     return None
+NUMBERS = dict(zip("one two three four five six seven eight nine ten eleven twelve".split(), "1 2 3 4 5 6 7 8 9 10 11 12".split()), half="2", third="3", quarter="4", tenth="10", twelfth="12", hundred="100", thousand="1000", million="1000000")
+def invented(st, m):
+    """a figure written on a picture that neither the words nor the director said"""
+    said = (" ".join(w["w"] for w in m["words"]) + " " + m["q"].get("says", "")).lower(); ok = set(re.findall(r"\d+", said)) | {v for k, v in NUMBERS.items() if k in said}
+    bad = [str(v) for k, v in st.items() if k in ("label", "text", "rate_text", "name") and any(d not in ok for d in re.findall(r"\d+", str(v).replace(",", "")))]
+    return [f"'{b}' holds a number nobody said" for b in bad]
 def picture_agent(run, m, note=None, old=None):
     """the small worker of one picture: fills the piece's settings from the assignment; code checks each"""
     q = m["q"]; A_ = PICS[q["pic"]]; faults = [note] if note else []; st = old
@@ -53,15 +59,18 @@ Use only facts that the words or the director give. Answer with ONLY JSON: {{{ke
         try: st = json_of(r["text"])
         except Exception: faults = ["the answer was not JSON"]; continue
         faults = [x for x in (key_fault(k_, v, st.get(k_), m["n"]) for k_, v in A_["KEYS"].items()) if x]
+        faults = faults or invented(st, m)
         if not faults: return st, k + 1
     return None, 3
 def with_picture(d, m, st):
     """the words move to the top, the picture takes the lower part"""
-    d = dict(d); d["poster"] = True; d["zone"] = [90, 250, 950, 720]
+    d = dict(d); d["poster"] = True; d["zone"] = [90, 250, 950, 750]
     for k in ("shapes", "place", "gap"): d.pop(k, None)
     L = [dict(x) for x in d["lines"]]
-    while len(L) > 3:                                                      # over a picture: three lines at most, or the words reach into it
-        k = min(range(len(L) - 1), key=lambda k: (("*" in L[k]["say"] + L[k + 1]["say"]), len(L[k]["say"] + L[k + 1]["say"])))
+    while len(L) > 3:                                                      # over a picture: three lines, if two short neighbours can be one
+        can = [k for k in range(len(L) - 1) if len((L[k]["say"] + " " + L[k + 1]["say"]).split()) <= 4 and "*" not in L[k]["say"] + L[k + 1]["say"]]
+        if not can: break
+        k = min(can, key=lambda k: len(L[k]["say"] + L[k + 1]["say"]))
         L[k]["say"] += " " + L[k + 1]["say"]; L[k].setdefault("colour", L[k + 1].get("colour", m["text"])); L.pop(k + 1)
     d["lines"] = L
     n = {"piece": m["q"]["pic"], "set": dict(st), "ink": m["text"], "key": m["key"], "refs": [_base.ref(m, i) for i in range(m["n"])], "live": m.get("live", False), "land": _base.ref(m, m["n"] - 1)}

@@ -1,0 +1,43 @@
+Cast: Ada, Ben, Cleo, Dot and Eli (the thief). Rooms: Mess (middle), Dock, Shed, Bunk, Food, Wood.
+
+Each line reads: agent | first word | last word | note.
+
+1. Opening mark | 2 | 16 | Mess: Eli, secret foe
+2. Work scene | 2 | 8 | Ada, Dock, net; Eli passes
+3. Work scene | 2 | 8 | Cleo stacks logs, Wood; done
+4. Walk scene | 17 | 22 | Eli, Food to Shed; Dot
+5. State change | 23 | 26 | Lantern out: dark, pull back
+6. Walk scene | 23 | 26 | Cleo passes Ben by Bunk
+7. Walk scene | 27 | 30 | Eli, Shed to Bunk, alone
+8. Find scene | 27 | 30 | Ben: bag emptied; calls others
+9. Sign band | 31 | 32 | BAG EMPTIED, all to Mess
+10. Vote board | 31 | 37 | Eli: "Cleo did it" false; votes
+11. Vote board | 33 | 37 | Ben: "Cleo passed" true; votes
+12. Vote board | 33 | 37 | Cleo: "Only walked" true; votes Eli
+13. Vote board | 33 | 37 | Dot follows: third on Cleo
+14. Vote board | 33 | 37 | Ada votes Eli: 3 to 2
+15. Removal scene | 38 | 43 | Cleo drifts; verdict: wrong one
+16. Return scene | 38 | 43 | Four in Mess; hold on Eli
+17. Walk scene | 44 | 46 | Next night: Eli to Food
+18. Work scene | 47 | 50 | Eli takes food; faked, alone
+19. End card | 47 | 50 | Eli large: GONE AGAIN, bad
+
+MISSING:
+- **Emptying a bag:** no agent does it. Line 7 only brings Eli there, and line 8 needs the Room dresser to show the emptied bag.
+- **Taking food:** no theft agent. Line 18 borrows a faked Work scene so the gauge does not rise, but it may look like an ordinary job.
+- **Food disappearing:** nothing shows a stock of food shrinking.
+- **Sent home:** Removal scene only drifts a figure through empty space, with no boat or road home.
+- **Lake and night:** places outside the map are not covered, so the lake is only a Dock room. There is no night look apart from the lantern-out dark.
+- **One lantern:** State change darkens the whole map, not one light.
+- **"The next night":** nothing shows time passing, so only the caption can say it.
+- **Arguing:** there is no close talk, only statements on the board.
+
+STUCK:
+- **Line form:** the sheet gives no exact layout. I used the one above and read "at most 6 words" as the note's limit.
+- **Invented moments:** the brief has too few words for 14 to 21 separate spans. Lines share spans, and added moments use the nearest one.
+- **Word 1:** I treated "Brief:" as a label, not story.
+- **Who empties the bag:** the text does not say. I chose Eli, unseen, in the dark.
+- **Work in the dark:** Work scene only takes a normal map, so line 18 cannot use a different light. Only the room and the empty setting set up the last turn.
+- **Ordinary life before the deed:** the text says Eli "has been taking" food, but Eli must do nothing wrong before the deed. I showed no earlier theft.
+- **Faked work:** the catalogue does not say whether "faked" leaves the gauge still. I assumed it does.
+- **Caption text:** the sheet does not say whether captions must use the brief's own words, especially on added lines such as the votes.

@@ -1,0 +1,1 @@
+Every phrase's key word in the table now matches the director's line, including phrase 18, which is now 'No'. The quiet settings for phrases 4 and 17 and the loud settings for the rest also match. The reader tables hold against the order, so no change is needed.

@@ -1,0 +1,1 @@
+- reader: phrase 18 "No promise for your exam.": the key 'No' is not a word of the phrase that can carry it

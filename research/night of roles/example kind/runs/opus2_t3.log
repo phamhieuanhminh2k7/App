@@ -1,0 +1,249 @@
+{
+ "who": "opus",
+ "thing": "A friendship and a shop were saved by one sheet of paper that says whose job is whose.",
+ "rows": [
+  {
+   "m": 1,
+   "a": "name_badges",
+   "idea": "Two hanging badges flip in: first hire, then friend, the same person",
+   "obj": "name-badge",
+   "big": null,
+   "slant": 5,
+   "at": "top",
+   "in": "cut",
+   "must": [
+    "A badge reading FIRST HIRE flips in on word 2",
+    "A second badge reading FRIEND flips in on word 5, not earlier"
+   ]
+  },
+  {
+   "m": 2,
+   "a": "counting_card",
+   "idea": "A card beside his face shows the opening hour, then counts on to the closing hour",
+   "obj": null,
+   "big": null,
+   "slant": 9,
+   "at": "left",
+   "in": "cut",
+   "must": [
+    "The card shows 7 on word 9",
+    "The number counts from 7 and lands on 9 on word 13; no red bar"
+   ]
+  },
+  {
+   "m": 3,
+   "a": "same",
+   "slant": null,
+   "big": null,
+   "obj": null,
+   "at": "top",
+   "in": "cut",
+   "must": []
+  },
+  {
+   "m": 4,
+   "a": "talk",
+   "slant": 16,
+   "big": null,
+   "obj": null,
+   "at": "top",
+   "in": "cut",
+   "must": []
+  },
+  {
+   "m": 5,
+   "a": "pop_tags",
+   "idea": "Two small white tags pop up round his head as open questions",
+   "obj": null,
+   "big": null,
+   "slant": 19,
+   "at": "bottom",
+   "in": "cut",
+   "must": [
+    "A tag reading WHO? pops up on word 19",
+    "A tag reading WHAT? pops up on word 21; no third tag"
+   ]
+  },
+  {
+   "m": 6,
+   "a": "punch_in",
+   "slant": 27,
+   "big": null,
+   "obj": null,
+   "at": "top",
+   "in": "cut",
+   "must": []
+  },
+  {
+   "m": 7,
+   "a": "one_object",
+   "idea": "A high pile of paper lands under the huge word taxes and stays untouched",
+   "obj": "pile-of-paper",
+   "big": 32,
+   "slant": null,
+   "at": "top",
+   "in": "flash",
+   "must": [
+    "The pile of paper lands on word 32 and then stands still",
+    "The word 'taxes' is the only huge word"
+   ]
+  },
+  {
+   "m": 8,
+   "a": "words_beside",
+   "idea": "The words stack beside his head, supplier slanted",
+   "obj": null,
+   "big": null,
+   "slant": 36,
+   "at": "right",
+   "in": "cut",
+   "must": [
+    "The word 'supplier' appears slanted on word 36"
+   ]
+  },
+  {
+   "m": 9,
+   "a": "counting_card",
+   "idea": "A card labelled shelves drops from full to half, its red bar shrinking",
+   "obj": null,
+   "big": null,
+   "slant": 42,
+   "at": "left",
+   "in": "cut",
+   "must": [
+    "The card labelled SHELVES appears at 100% on word 40",
+    "The number falls to 50% and the red bar stops at half on word 42, never lower"
+   ]
+  },
+  {
+   "m": 10,
+   "a": "punch_in",
+   "slant": 47,
+   "big": null,
+   "obj": null,
+   "at": "top",
+   "in": "cut",
+   "must": []
+  },
+  {
+   "m": 11,
+   "a": "word_behind",
+   "idea": "The giant word lost stands behind him",
+   "obj": null,
+   "big": 51,
+   "slant": null,
+   "at": "bottom",
+   "in": "cut",
+   "must": [
+    "The giant word 'lost' appears behind the speaker on word 51",
+    "His face stays uncovered"
+   ]
+  },
+  {
+   "m": 12,
+   "a": "one_object",
+   "idea": "The friend badge from the opening returns alone, swings hard, but does not fall",
+   "obj": "name-badge",
+   "big": 56,
+   "slant": null,
+   "at": "top",
+   "in": "blur",
+   "must": [
+    "One single name badge, with no text on it, swings on word 56",
+    "The badge stays on screen and does not fall"
+   ]
+  },
+  {
+   "m": 13,
+   "a": "big_word",
+   "idea": "The light page itself is the sheet, one huge word on it",
+   "obj": null,
+   "big": 64,
+   "slant": 61,
+   "at": "top",
+   "in": "flash",
+   "must": [
+    "The huge serif word 'paper' appears on word 64",
+    "No pile of paper is on screen"
+   ]
+  },
+  {
+   "m": 14,
+   "a": "talk",
+   "slant": 66,
+   "big": null,
+   "obj": null,
+   "at": "top",
+   "in": "cut",
+   "must": []
+  },
+  {
+   "m": 15,
+   "a": "name_badges",
+   "idea": "Two badges side by side like two column heads, his and mine",
+   "obj": "name-badge",
+   "big": null,
+   "slant": 70,
+   "at": "top",
+   "in": "whip",
+   "must": [
+    "The left badge reading HIS NAME flips in on word 69",
+    "The right badge reading MY NAME flips in on word 71"
+   ]
+  },
+  {
+   "m": 16,
+   "a": "tick_list",
+   "idea": "Six numbered boxes on the page tick one after another",
+   "obj": null,
+   "big": null,
+   "slant": 72,
+   "at": "left",
+   "in": "cut",
+   "must": [
+    "Exactly six rows, numbered 1 to 6, with no invented job names",
+    "Ticks start on word 72 and all six are ticked by the end of word 74"
+   ]
+  },
+  {
+   "m": 17,
+   "a": "punch_in",
+   "slant": 77,
+   "big": null,
+   "obj": null,
+   "at": "top",
+   "in": "cut",
+   "must": []
+  },
+  {
+   "m": 18,
+   "a": "word_behind",
+   "idea": "The giant word angry stands behind him",
+   "obj": null,
+   "big": 83,
+   "slant": null,
+   "at": "bottom",
+   "in": "cut",
+   "must": [
+    "The giant word 'angry' appears behind the speaker on word 83",
+    "His face stays uncovered"
+   ]
+  },
+  {
+   "m": 19,
+   "a": "words_beside",
+   "idea": "The closing words stack beside his head and hold still, theirs slanted",
+   "obj": null,
+   "big": null,
+   "slant": 92,
+   "at": "right",
+   "in": "cut",
+   "must": [
+    "The word 'theirs' appears slanted on word 92",
+    "After word 92 all words stay on screen and nothing moves"
+   ]
+  }
+ ],
+ "mended": []
+}
+mended: []

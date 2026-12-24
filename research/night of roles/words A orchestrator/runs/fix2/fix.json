@@ -1,0 +1,16 @@
+{
+ "note": "I don't like the third moment, make it calmer.",
+ "routed": {
+  "kind": "calmer",
+  "screen": 3,
+  "word": null
+ },
+ "seat": "Haiku on settings: treatment -> quiet_line, picture kept: False; code redraws",
+ "dollars": 0.00044,
+ "calls": 2,
+ "seconds": 11.7,
+ "screens_changed": [
+  3
+ ],
+ "faults": []
+}

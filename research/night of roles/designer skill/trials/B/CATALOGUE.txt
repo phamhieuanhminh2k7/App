@@ -1,0 +1,17 @@
+# STATES (closed): map normal | map dark | map alarm | board | empty space | end
+# One line of the plan = one moment = one caption = one agent. "same" = leaves what it took over.
+Opening mark - shows every figure together in one room and tells the viewer alone one thing about one of them | takes over: nothing | leaves: map normal | settings: secret: foe, liar, hero, none; camera: pull in, hold
+Walk scene - one figure goes from room to room through the corridors, camera with it, others seen in passing | takes over: map normal, map dark | leaves: same | settings: company: alone, followed, passes someone; pace: calm, hurried
+Work scene - one figure does a job at one thing in a room, a small bar fills over it and the common gauge rises | takes over: map normal | leaves: map normal | settings: result: done, broken off, faked
+State change - the whole map changes at once for everybody | takes over: map normal, map dark, map alarm | leaves: map normal, map dark or map alarm, as set | settings: to: dark, alarm, normal; camera: pull back, hold
+Attack scene - one figure turns on another in one hit; the other lies there and stays lying for the rest of the video | takes over: map normal, map dark | leaves: same | settings: seen by: nobody, someone; after: walks off, stays
+Find scene - a figure comes into a room and meets what an earlier moment left there | takes over: map normal, map dark | leaves: same | settings: then: calls the others, says nothing
+Sign band - a full-width band with one to three words over the tinted map; everybody is called to one room | takes over: map normal, map dark, map alarm | leaves: map normal | settings: tone: danger, good news
+Vote board - a board with every figure in a row; statements are made, then votes move into rows one by one and are counted | takes over: map normal, board | leaves: board | settings: part: statement, vote; the next line may stay on the board
+Removal scene - the figure with most votes drifts away through empty space while a sentence about it is typed out | takes over: board | leaves: empty space | settings: verdict: right one, wrong one, not told
+Return scene - those still in play are back together in one room and one of them is singled out | takes over: empty space, board | leaves: map normal | settings: camera: hold, pull in
+Chase scene - two figures in one picture through two to four rooms, the second behind the first, camera pulled back | takes over: map normal, map dark | leaves: same | settings: the first: knows, does not know
+End card - one figure large over rays with the result in two or three words | takes over: any | leaves: end | settings: tone: bad, good
+# NOT DRAWN YET, do not call:
+# Witness scene - a figure sees another without being seen | Passage scene - a figure takes a hidden short way between two rooms
+# WORK ON EVERY VIDEO, never call: Room dresser, Crowd mover, Caption writer, Camera picker; the gauge, seconds, paths and counts are code.

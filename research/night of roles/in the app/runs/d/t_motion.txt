@@ -1,0 +1,5 @@
+## part 1: enter
+{"10": "flood", "18": "push in"}
+
+## part 1: act
+{"10":{"in":"rise","do":"split","of":"split"},"18":{"in":"stretch","do":"lean","of":"next"}}

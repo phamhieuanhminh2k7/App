@@ -1,0 +1,1 @@
+All 22 phrases match the director's key words and loud/quiet settings. The one change, phrase 17 now using "promise" instead of "No", still falls within the director's "No promise" key, so it is not a failure. Phrases 4, 6 and 16 stay quiet and the rest stay loud, as asked. The keep-visible notes belong to other agents and were not checked here.

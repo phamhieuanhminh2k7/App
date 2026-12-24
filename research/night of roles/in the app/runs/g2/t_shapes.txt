@@ -1,0 +1,1 @@
+{"4":{"kind":"box","of":"finished"},"13":{"kind":"dots","n":24,"lit":24,"at":"hundreds","until":"comparisons"}}

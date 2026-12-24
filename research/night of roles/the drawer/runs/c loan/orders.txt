@@ -1,0 +1,89 @@
+=== stack
+Same in all states: ground line, bundle width 420, bundle height 130, bundle build. No background fill.
+1. k.line(-440,414, 440,414, 26, "paper")
+2. Define bundle(cx, cy, a), all with alpha=a, drawn in this order:
+3. k.rect(cx,cy, 436,130, "ink", round=18)
+4. k.rect(cx,cy, 412,108, "second", round=10)
+5. Sheet edges: k.line(cx-190,cy+j, cx+190,cy+j, 8, "third") for j = -28 and 28
+6. Paper band: k.rect(cx,cy, 110,108, "paper")
+7. k.circle(cx,cy, 30, "ink")
+8. Bundle 0, all states: cx = state(s,[0,0,0,-70]), cy = 335, a = 1
+9. Slab A (dropping): p = clamp(s); y = lerp(-420, 257, p*p); a = clamp(s*4) * clamp(1-(s-2)*5)
+10. k.rect(0,y, 436,30, "ink", round=8, alpha=a), then k.rect(0,y, 420,18, "accent", alpha=a)
+11. Slab B (dropping): q = clamp(s-1); y = lerp(-420, 224, q*q); a = clamp(q*4) * clamp(1-(s-2)*5)
+12. k.rect(18,y, 476,40, "ink", round=8, alpha=a), then k.rect(18,y, 458,26, "accent", alpha=a)
+13. Bundles i = 1..5, drawn in order of i, after the slabs:
+14. p = clamp((s-2 - 0.12*(i-1)) / 0.45)
+15. cx = [-55,-35,-8,28,70][i-1]
+16. cy = lerp(-430, 335-130*i, p*p), a = clamp(p*5)
+17. bundle(cx, cy, a)
+18. Idle: add 3*math.sin(2*t) to the y of the slabs only, multiplied by (1-p) or (1-q) so landed slabs stay still.
+Result at s=3: six bundles touching, from y=400 up to y=-380, leaning right.
+
+=== bracket
+Same in all states: bundle body x -180..380, y -40..360; slab x -180..380, y -120..-40; bracket spine x = -320.
+Let g = clamp(s). b = 4*math.sin(2*t) is added to the label y only.
+1. k.line(-420,384, 420,384, 24, "paper")
+2. k.rect(100,160, 560,400, "ink", round=24)
+3. k.rect(100,160, 532,372, "second", round=14)
+4. k.rect(100,160, 532,372, "accent", round=14, alpha=g)
+5. Sheet edges: k.line(-145,y, 345,y, 16, "ink", alpha=0.35) for y = 40, 280
+6. k.rect(100,160, 150,372, "paper")
+7. k.circle(100,160, 48, "ink")
+8. k.rect(100,-80, 560,80, "ink", round=16)
+9. k.rect(100,-80, 532,52, "third", round=8)
+10. k.rect(100,-80, 532,52, "accent", round=8, alpha=g)
+11. top = state(s,[-40,-120]); th = state(s,[28,48])
+12. Spine: k.line(-320,top, -320,360, th, "paper")
+13. Top arm: k.line(-320,top, -220,top, th, "paper")
+14. Bottom arm: k.line(-320,360, -220,360, th, "paper")
+15. Repeat lines 12 to 14 in "accent" with alpha=g
+16. Label: k.text(c["label"], 100, -270+b, 170, "accent", alpha=g)
+State 0: the top arm is level with the bundle's top edge, so the dull slab sits above the bracket. State 1: the top arm is level with the slab's top edge.
+
+=== plant
+Same in all states: pot, main stem, large coin at (0,-90) with r=120.
+Let w = 4*math.sin(1.5*t), added to the x of every coin and of the stem ends at those coins.
+coin(x,y,r), only if r>1: k.circle(x,y,r+14,"ink"); k.circle(x,y,r,"accent"); k.ring(x,y,r*0.7,r*0.7,max(4,r*0.12),"paper"); k.rect(x,y,r*0.22,r*0.8,"ink",round=6)
+1. Main stem: k.line(0,260, w,-90, 34, "second")
+2. p = clamp(s/0.6). Side stem from large coin to medium coin: k.line(w,-90, 220+w,-250, 28, "second", part=p, alpha=clamp(s*8))
+3. Small coin data (parent, child x, child y):
+4. A: (0,-90) to (-300,-80)
+5. B: (0,-90) to (-230,-310)
+6. C: (220,-250) to (20,-390)
+7. D: (220,-250) to (320,-410)
+8. E: (220,-250) to (370,-90)
+9. For item i = 0..4 (A..E): u = clamp((s-1 - 0.06*i) / 0.5)
+10. Stem: k.line(px+w,py, x+w,y, 22, "second", part=u, alpha=clamp(u*8))
+11. All stems (lines 1, 2, 10) are drawn before any coin.
+12. Large coin: coin(w,-90,120)
+13. Medium coin: r = 80*back(clamp((s-0.5)/0.5)); coin(220+w,-250,r)
+14. Small coins i = 0..4: v = clamp((s-1.4 - 0.06*i) / 0.34); coin(x+w, y, 52*back(v))
+15. Pot, drawn last over the stem foot: k.poly([(-160,240),(160,240),(110,440),(-110,440)], "ink")
+16. k.poly([(-140,250),(140,250),(96,424),(-96,424)], "third")
+17. k.rect(0,245, 350,64, "ink", round=16)
+18. k.rect(0,245, 322,38, "third", round=10)
+19. Leaves: none. Ground: k.line(-300,455, 300,455, 24, "paper")
+
+=== snowball
+Same in all states: hill surface is the line y = 90 + 0.62*x. Let m = clamp(s-2) (melting).
+1. Sun: k.circle(270,-300, 100+4*math.sin(2*t), "accent", alpha=m)
+2. Sun rays i = 0..7, a = i*math.pi/4: k.line(270+135*cos a, -300+135*sin a, 270+180*cos a, -300+180*sin a, 24, "accent", alpha=m)
+3. Snowy hill: k.poly([(-500,-220),(500,400),(500,500),(-500,500)], "paper")
+4. Green hill: the same polygon in "second" with alpha=m
+5. Track end: ex = state(s,[-390,-40,150,150]); th = state(s,[30,130,180,180])
+6. Track: k.line(-450, -189+th/2, ex, 90+0.62*ex+th/2, th, "third", alpha=1-m). Keep every point inside the box.
+7. Puddle: 24-point polygon, a = i*2*math.pi/24, u = 110*cos a, v = 34*sin a
+8. point = (-320 + 0.85*u - 0.527*v, -90 + 0.527*u + 0.85*v), colour "third", alpha=m
+9. Puddle glint: k.line(-355,-108, -310,-80, 12, "paper", alpha=m)
+10. Ball: r = state(s,[45,170,400,0])
+11. cx = state(s,[-376,30,95,95])
+12. cy = state(s,[-196,-92,95,420]) + 3*math.sin(3*t)
+13. a = state(s,[1,1,1,0]); skip the ball if r<2
+14. Outline: k.circle(cx,cy, r+14, "ink", alpha=a), with r+14 capped at 405
+15. Body: k.circle(cx,cy, r, "third", alpha=a)
+16. Highlight: k.circle(cx-0.08*r, cy-0.08*r, 0.88*r, "paper", alpha=a)
+17. Roll angle: q = state(s,[0,3.5,7,7])
+18. Lumps i = 0..2: b = q + i*2.1
+19. k.circle(cx+0.55*r*math.cos(b), cy+0.55*r*math.sin(b), 0.13*r, "third", alpha=a)
+At s=3 only the green hill, the sun and the puddle show.

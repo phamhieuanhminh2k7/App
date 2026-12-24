@@ -6,6 +6,9 @@
 #   2. the edge is drawn tighter along the real picture (guided filter);
 #   3. a part of the edge that did not move is kept as it was, so it does not shimmer.
 # --every 2 or 3: the model sees only every 2nd or 3rd picture; between, the mask is carried along with the movement.
+# --model fine: BiRefNet general lite (MIT, 224 MB, sees 1024x1024) instead: finer edges, keeps dark clothes, but seconds a
+#   picture. It runs on the graphics card when started with the venv's python (onnxruntime-directml), else on the processor.
+#   With --every N the in-between pictures are carried from the fine picture before AND the one after.
 import argparse, os, time
 import common as c
 import face
@@ -37,7 +40,7 @@ class Cutter:
         self.mp = mp
         with open(os.path.join(c.MODELS, "selfie_segmenter.tflite"), "rb") as h: model = h.read()
         self.s = vision.ImageSegmenter.create_from_options(vision.ImageSegmenterOptions(base_options=BaseOptions(model_asset_buffer=model), output_confidence_masks=True, output_category_mask=False))
-        self.faces = faces or face.Finder()
+        self.faces = faces or face.finder()
     def close(self): self.s.close(); self.faces.close()
     def model(self, bgr):
         im = self.mp.Image(image_format=self.mp.ImageFormat.SRGB, data=np.ascontiguousarray(bgr[:, :, ::-1]))
@@ -104,6 +107,62 @@ def stretch(video, start, end, every=1, width=None, cutter=None, turn_frames=25,
             clock["work"] = clock.get("work", 0) + time.perf_counter() - t0; clock["pictures"] = clock.get("pictures", 0) + len(out)
         yield from out                                    # writing the files stands outside the lock
 
+FINE = os.environ.get("TOOLS_FINE") or os.path.expanduser(r"~\raw-work\tools-env\models")
+BIREF = os.path.join(FINE, "birefnet", "BiRefNet-general-bb_swin_v1_tiny-epoch_232.onnx")
+
+class Fine:
+    """the finer model. card: use the graphics card if onnxruntime can"""
+    def __init__(self, card=True):
+        import onnxruntime as ort
+        if not os.path.isfile(BIREF): raise SystemExit(f"the finer model is not there: {BIREF}")
+        o = ort.SessionOptions(); o.intra_op_num_threads = c.THREADS; o.inter_op_num_threads = 1; o.log_severity_level = 3
+        dml = card and "DmlExecutionProvider" in ort.get_available_providers()
+        if dml: o.enable_mem_pattern = False
+        self.on = "graphics card" if dml else "processor"
+        self.s = ort.InferenceSession(BIREF, o, providers=(["DmlExecutionProvider"] if dml else []) + ["CPUExecutionProvider"])
+    def mask(self, f):
+        x = cv2.resize(f, (1024, 1024), interpolation=cv2.INTER_AREA)[:, :, ::-1].astype(np.float32) / 255
+        x = ((x - np.float32([0.485, 0.456, 0.406])) / np.float32([0.229, 0.224, 0.225])).transpose(2, 0, 1)[None]
+        y = self.s.run(None, {self.s.get_inputs()[0].name: x})[-1][0, 0]
+        m = 1 / (1 + np.exp(-np.clip(y, -30, 30)))
+        return np.clip(cv2.resize(m.astype(np.float32), (f.shape[1], f.shape[0]), interpolation=cv2.INTER_LINEAR), 0, 1)
+
+def between(j, k0, k1, m0, m1, g0, g1, g, dis):
+    """the mask of picture j from the fine pictures k0 before and k1 after it; a key from another view is not used"""
+    th = c.thumb(g[..., None].repeat(3, 2))
+    use = [(k, m, gk) for k, m, gk in ((k0, m0, g0), (k1, m1, g1)) if m is not None and not c.new_view(c.thumb(gk[..., None].repeat(3, 2)), th)]
+    if not use: use = [(k0, m0, g0)]
+    if len(use) == 1: return carry(use[0][1], use[0][2], g, dis)
+    w = (j - k0) / max(1, k1 - k0)
+    return (1 - w) * carry(m0, g0, g, dis) + w * carry(m1, g1, g, dis)
+
+def fine_stretch(video, start, end, every=1, width=None, fine=None, clock=None):
+    """as stretch(), with the finer model. One turn at the lock for each picture the model sees"""
+    v = c.Video(video); fine = fine or Fine(); dis = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_FAST)
+    first, last = int(round(start * v.fps)), min(int(round(end * v.fps)), v.count)
+    clock = clock if clock is not None else {}; waiting = []; k0 = None; prev = None
+    def get(k):
+        f = v.frame(k)
+        if f is not None and width and width != f.shape[1]: f = cv2.resize(f, (width, round(f.shape[0] * width / f.shape[1] / 2) * 2), interpolation=cv2.INTER_AREA)
+        return f
+    for n in range(first, last):
+        f = get(n)
+        if f is None: break
+        g = cv2.cvtColor(f, cv2.COLOR_BGR2GRAY)
+        if (n - first) % every and n != last - 1: waiting.append((n, f, g)); continue
+        out = []
+        with c.turn(f"fine cut-out of {os.path.basename(video)}"):
+            t0 = time.perf_counter(); m = fine.mask(f)
+            for j, fj, gj in waiting: out.append((j, fj, gj, between(j, k0[0], n, k0[1], m, k0[2], g, gj, dis)))
+            out.append((n, f, g, m))
+            done = []
+            for j, fj, gj, mj in out:
+                if prev is not None and not c.new_view(c.thumb(prev[0]), c.thumb(fj)): mj = calm(prev[1], mj, prev[2], gj)
+                prev = (fj, mj, gj); done.append((j, fj, mj))
+            clock["work"] = clock.get("work", 0) + time.perf_counter() - t0; clock["pictures"] = clock.get("pictures", 0) + len(done)
+        waiting = []; k0 = (n, m, g)
+        yield from done
+
 def see_through(f, mask): return np.dstack([f, (mask * 255).astype(np.uint8)])
 def on_green(f, mask): m = mask[..., None]; return (f * m + np.float32([60, 220, 60]) * (1 - m)).astype(np.uint8)
 
@@ -112,9 +171,13 @@ def main():
     p.add_argument("video"); p.add_argument("--from", dest="start", type=float, required=True); p.add_argument("--to", type=float, required=True)
     p.add_argument("-o", "--out", required=True); p.add_argument("--every", type=int, default=1); p.add_argument("--width", type=int)
     p.add_argument("--masks-only", action="store_true", help="grey mask pictures (small) instead of see-through pictures")
+    p.add_argument("--model", choices=["quick", "fine"], default="quick"); p.add_argument("--processor", action="store_true", help="fine model: not on the graphics card")
     a = p.parse_args(); os.makedirs(a.out, exist_ok=True); clock = {}; k = 0
-    for n, f, m in stretch(a.video, a.start, a.to, max(1, a.every), a.width, clock=clock):
+    if a.model == "fine": cutter = Fine(not a.processor); got = fine_stretch(a.video, a.start, a.to, max(1, a.every), a.width, cutter, clock)
+    else: cutter = Cutter(); got = stretch(a.video, a.start, a.to, max(1, a.every), a.width, cutter=cutter, clock=clock)
+    for n, f, m in got:
         ok, data = cv2.imencode(".png", (m * 255).astype(np.uint8) if a.masks_only else see_through(f, m), [cv2.IMWRITE_PNG_COMPRESSION, 1])
         data.tofile(os.path.join(a.out, f"f{n:06d}.png")); k += 1
+    if a.model == "quick": cutter.close()
     print(f"{k} pictures -> {a.out}; {clock.get('work', 0) / max(1, k):.3f} s a picture")
 if __name__ == "__main__": main()

@@ -1,0 +1,43 @@
+thing: the unclaimed area = point
+sides: one = Egypt, two = Sudan, guest = the American
+opens: globe bare   closes: globe awake   biggest: 124   returns: 53 84 98 113 118 132 143 151
+held: the thing's outline not shown before word 35
+fact: the course of 1899 | said | needs an outline
+fact: the course of 1902 | said | needs an outline
+fact: ten times bigger | said | code computes it from the two outlines
+fact: 2,060 square kilometres | unsure | the words say two thousand, the picture 2,060
+Globe 1 14 | the world | wake all but the one | one place stays unanswered
+Marker 1 14 | the thing | dot, dot with question, comes | question lands on "this"
+Travel 15 18 | the thing | in, lands on region | the dot leads
+Owners 19 22 | both neighbours | spread, names on | each on its own name
+Course 23 34 | the first course | draw, one | runs as long as "straight line across"
+Year 23 33 | the first course | comes | stamp in side one's colour
+Travel 35 37 | the thing | in, lands on close | sides drain, course stays
+Course 38 52 | the second course | second course, two | leaves the first course's track
+Year 38 42 | the second course | comes | stamp in side two's colour
+Figures 43 52 | the thing | few, comes | on the wrong side of it
+Course 53 66 | the second course | second course, two | the ground between is born
+Versions 67 79 | both areas between | both by turns, names on | the same two areas swap colour
+Stay 80 80 | both areas | still | everything goes quiet
+Stay 81 84 | the big area | tops work | "this" gets its outline
+Outline 81 88 | the big area | comes, neutral | runs round it
+Size against size 85 88 | the thing in the big area | fill with copies, times shown | ten copies fill it
+Stay 89 101 | the big area | tops work | what makes it worth having
+Vehicle 89 97 | the coast | ship, goes, trail on | the coast is used
+Name 95 97 | the water | water, comes | on its name
+Sign 98 101 | the big area | flag, planted, one then two | both plant at once
+Owners 102 113 | the big area | change hands, bright | one takes it, the thing stays
+Outline 111 113 | the thing | comes, neutral | the price of the claim
+Handing over 114 123 | the thing | push back, to and fro | each shoves it over
+Speech tag 114 118 | side one | one side | Yours!
+Speech tag 119 123 | side two | answer | No, yours!
+Globe 124 128 | the other side of the world | turn | far away, a new actor
+Vehicle 126 128 | from far to the thing | plane, goes, trail on | the trail bends down
+Travel 129 132 | the thing | in, lands on close | the plane leads
+Sign 129 142 | the thing | flag, planted, guest | falls in on "flag"
+Stay 133 146 | the thing | tops work | a small human story
+Figures 135 142 | the thing | one, comes, badge crown | crown drops on "princess"
+Verdict 140 142 | sign and figure | cross, removes the thing | wiped away
+Number 143 146 | the thing | count up | the bare thing and its size
+Travel 147 151 | the thing | out, lands on globe | back to the first picture
+Marker 148 151 | the thing | dot with question, comes | now it is the answer

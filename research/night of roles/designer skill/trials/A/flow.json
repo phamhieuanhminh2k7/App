@@ -1,0 +1,659 @@
+{
+ "name": "One object acts it out",
+ "resources": [
+  {
+   "id": "script",
+   "name": "The script",
+   "type": "variable",
+   "kind": "text",
+   "gate": false
+  },
+  {
+   "id": "voice",
+   "name": "The voice",
+   "type": "made",
+   "kind": "sound",
+   "gate": false
+  },
+  {
+   "id": "seconds",
+   "name": "Seconds of the words",
+   "type": "made",
+   "kind": "list",
+   "gate": false
+  },
+  {
+   "id": "units",
+   "name": "The text in numbered units",
+   "type": "made",
+   "kind": "list",
+   "gate": false
+  },
+  {
+   "id": "card",
+   "name": "The object's card",
+   "type": "made",
+   "kind": "text",
+   "gate": false
+  },
+  {
+   "id": "plan",
+   "name": "The plan",
+   "type": "made",
+   "kind": "list",
+   "gate": false
+  },
+  {
+   "id": "ladder",
+   "name": "Values and true sizes",
+   "type": "made",
+   "kind": "list",
+   "gate": false
+  },
+  {
+   "id": "order_words",
+   "name": "Order: words",
+   "type": "made",
+   "kind": "list",
+   "gate": false
+  },
+  {
+   "id": "table_words",
+   "name": "Table: words",
+   "type": "made",
+   "kind": "list",
+   "gate": false
+  },
+  {
+   "id": "found_words",
+   "name": "Remarks: words",
+   "type": "made",
+   "kind": "list",
+   "gate": false
+  },
+  {
+   "id": "order_object",
+   "name": "Order: the object",
+   "type": "made",
+   "kind": "list",
+   "gate": false
+  },
+  {
+   "id": "table_object",
+   "name": "Table: the object",
+   "type": "made",
+   "kind": "list",
+   "gate": false
+  },
+  {
+   "id": "found_object",
+   "name": "Remarks: the object",
+   "type": "made",
+   "kind": "list",
+   "gate": false
+  },
+  {
+   "id": "order_beside",
+   "name": "Order: neighbours",
+   "type": "made",
+   "kind": "list",
+   "gate": false
+  },
+  {
+   "id": "table_beside",
+   "name": "Table: neighbours",
+   "type": "made",
+   "kind": "list",
+   "gate": false
+  },
+  {
+   "id": "found_beside",
+   "name": "Remarks: neighbours",
+   "type": "made",
+   "kind": "list",
+   "gate": false
+  },
+  {
+   "id": "order_ride",
+   "name": "Order: rides and grounds",
+   "type": "made",
+   "kind": "list",
+   "gate": false
+  },
+  {
+   "id": "table_ride",
+   "name": "Table: rides and grounds",
+   "type": "made",
+   "kind": "list",
+   "gate": false
+  },
+  {
+   "id": "found_ride",
+   "name": "Remarks: rides and grounds",
+   "type": "made",
+   "kind": "list",
+   "gate": false
+  },
+  {
+   "id": "order_marks",
+   "name": "Order: marks",
+   "type": "made",
+   "kind": "list",
+   "gate": false
+  },
+  {
+   "id": "table_marks",
+   "name": "Table: marks",
+   "type": "made",
+   "kind": "list",
+   "gate": false
+  },
+  {
+   "id": "found_marks",
+   "name": "Remarks: marks",
+   "type": "made",
+   "kind": "list",
+   "gate": false
+  },
+  {
+   "id": "faults",
+   "name": "Faults found by code",
+   "type": "made",
+   "kind": "list",
+   "gate": false
+  },
+  {
+   "id": "scene",
+   "name": "The built film, frame by frame",
+   "type": "made",
+   "kind": "list",
+   "gate": false
+  },
+  {
+   "id": "film",
+   "name": "The film",
+   "type": "made",
+   "kind": "video",
+   "gate": false
+  }
+ ],
+ "agents": [
+  {
+   "id": "voice_maker",
+   "name": "Voice maker",
+   "kind": "tool",
+   "model": null,
+   "tool": "voice",
+   "exists": "unknown",
+   "does": "Has the script spoken by the voice service, or takes the user's recording; gives the second each word starts and ends.",
+   "reads": [
+    "script"
+   ],
+   "steps": [
+    {
+     "works": [
+      "Has the script spoken by the voice service, or takes the user's recording; gives the second each word starts and ends."
+     ],
+     "gives": [
+      "voice",
+      "seconds"
+     ]
+    }
+   ],
+   "instructions": "",
+   "crew": null
+  },
+  {
+   "id": "unit_cutter",
+   "name": "Unit cutter",
+   "kind": "tool",
+   "model": null,
+   "tool": "cut_units",
+   "exists": "unknown",
+   "does": "Numbers every word; cuts at full stops, colons and pauses over 0.2 s; one line a unit: number, first word, last word, text, pause after.",
+   "reads": [
+    "script",
+    "seconds"
+   ],
+   "steps": [
+    {
+     "works": [
+      "Numbers every word; cuts at full stops, colons and pauses over 0.2 s; one line a unit: number, first word, last word, text, pause after."
+     ],
+     "gives": [
+      "units"
+     ]
+    }
+   ],
+   "instructions": "",
+   "crew": null
+  },
+  {
+   "id": "leader",
+   "name": "Leader",
+   "kind": "one",
+   "model": "opus",
+   "tool": null,
+   "reads": [
+    "units"
+   ],
+   "steps": [
+    {
+     "works": [
+      "Read your order",
+      "Fill the table",
+      "Check it against every rule"
+     ],
+     "gives": [
+      "card",
+      "plan"
+     ]
+    }
+   ],
+   "instructions": "You plan ONE short film in which one drawn object acts out a spoken text. You have the look, the planning sheet and the catalogue of agents. You choose what each moment shows; others set sizes, places and seconds.\nFirst read the whole text. Decide in this order: the one object; the one word on which the largest change happens; what from the start returns at the end; which moments get nothing but words.\nGive the CARD, five lines: `object: <name on it, at most 2 words>` | `form: slab/vessel/crowd/strip/block` | `start: <value> <unit>` | `step: <times or plus> <value>` | `largest: <word number>`. Give `step: none` if nothing grows.\nThen the PLAN, one line a call: `<agent name> <first word number> <last word number> <at most 6 words: what>`. More than one agent may share the same words. Word setter needs no line; it always works.\nFor a known thing beside the object write its name and real size with unit, for instance `<name> <size><unit>`; add `unsure` if you do not know it for certain. Do no arithmetic: write step numbers, not values.\nRules: every state an agent leaves must be one the next takes over. One Holder in the film. One return at least. No agent twice running unless the object is one step further. Nothing shown before its sentence.\nIf something the text needs is not in the catalogue write `missing: <what>` and plan the words alone there.\nCheck your plan against every rule before you give it. Answer only with the card, an empty line, and the plan.",
+   "crew": null,
+   "fixed": [
+    "LOOK.md",
+    "CATALOGUE.txt",
+    "SHEET.txt"
+   ]
+  },
+  {
+   "id": "order_splitter",
+   "name": "Order splitter",
+   "kind": "tool",
+   "model": null,
+   "tool": "split_plan",
+   "exists": "unknown",
+   "does": "Checks the plan (names, word numbers, states join); computes each step's value from the card; puts object and neighbours in one unit; marks a false size claim; writes one order per worker with the words of each moment and the moment before and after.",
+   "reads": [
+    "units",
+    "card",
+    "plan"
+   ],
+   "steps": [
+    {
+     "works": [
+      "Checks the plan (names, word numbers, states join); computes each step's value from the card; puts object and neighbours in one unit; marks a false size claim; writes one order per worker with the words of each moment and the moment before and after."
+     ],
+     "gives": [
+      "ladder",
+      "order_words",
+      "order_object",
+      "order_beside",
+      "order_ride",
+      "order_marks"
+     ]
+    }
+   ],
+   "instructions": "",
+   "crew": null
+  },
+  {
+   "id": "word_setter",
+   "name": "Word setter",
+   "kind": "one",
+   "model": "haiku",
+   "tool": null,
+   "reads": [
+    "order_words"
+   ],
+   "steps": [
+    {
+     "works": [
+      "Read your order",
+      "Fill the table",
+      "Check it against every rule"
+     ],
+     "gives": [
+      "table_words"
+     ]
+    }
+   ],
+   "instructions": "You decide how the spoken words stand on screen. One row for each moment of your order: `moment | lines | stress | home | place`.\nlines: the words in order, `/` between lines, at most 4 words a line and 4 lines. Leave no word out, change none.\nstress: the number of ONE word, or `none`. The verb that acts, the value or the thing; in a line that turns on not, only or still, that word. Never a joining word. At least one moment in three is `none`.\nhome: for each word that names the thing in the picture `<word number>=object` or `<word number>=neighbour`, else `line`. Your order says which things are there. A word with a home on a thing is not in lines.\nplace: `above`, `below` or `both`. `both` only if the moment has two halves. Keep the place of the moment before when its words go on.\nA word may come onto its thing earlier than it is spoken only if your order says `early`. Check your answer against every rule before you give it. Answer only with the table, no other word.",
+   "crew": null
+  },
+  {
+   "id": "object_worker",
+   "name": "Object worker",
+   "kind": "one",
+   "model": "haiku",
+   "tool": null,
+   "reads": [
+    "order_object",
+    "ladder"
+   ],
+   "steps": [
+    {
+     "works": [
+      "Read your order",
+      "Fill the table",
+      "Check it against every rule"
+     ],
+     "gives": [
+      "table_object"
+     ]
+    }
+   ],
+   "instructions": "You lead the ONE object through the whole film. One row for each line of your order: `line | act | word | times | label | leaves`.\nact: fold_over, split_stack, stretch, shrink, grow, tilt_to_edge, turn_back, squash_rebound, rock, flood, turn_up, still.\nword: the number of the word ON which the act starts: the verb if there is one, else the value, else the first word. It may also be later than the line's first word.\ntimes: 1 to 4, how often the act happens inside this line.\nlabel: `name`, `value`, `step` or `none`. The label stays the same kind until the order changes it.\nleaves: words_only, object_centre, object_line, object_small, object_left, object_and_neighbour, number_alone or flooded. It must be the state the next line takes over.\nTwo rows running may have the same act only if the step is higher. A line marked `hold` is always `still`, and nothing starts until the word after it. Check your answer against every rule before you give it. Answer only with the table, no other word.",
+   "crew": null
+  },
+  {
+   "id": "neighbour_worker",
+   "name": "Neighbour worker",
+   "kind": "crew",
+   "model": "haiku",
+   "tool": null,
+   "reads": [
+    "order_beside",
+    "ladder"
+   ],
+   "steps": [
+    {
+     "works": [
+      "One helper for each part, side by side"
+     ],
+     "gives": [
+      "table_beside"
+     ]
+    }
+   ],
+   "instructions": "One helper for each known thing that stands beside the object.",
+   "crew": {
+    "rule": "one subagent per part",
+    "jobs": [
+     {
+      "name": "one neighbour",
+      "text": "You describe ONE known thing that will stand beside an object. One row: `line | shape | name | word | from | touching`.\nshape: `bar` for tall things, `block` for boxes, `disc` for round bodies, `capsule` for long rounded things.\nname: the thing's name exactly as spoken, at most 2 words.\nword: the number of the word that names it; if your order says `early`, the first word of the comparison.\nfrom: `side` or `below`. touching: `yes` if the words say as big as, else `no`.\nDo not write a size. If your order marks the size `unsure`, end the row with `unsure`. Check your answer against every rule before you give it. Answer only with the table, no other word."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ride_worker",
+   "name": "Ride worker",
+   "kind": "one",
+   "model": "haiku",
+   "tool": null,
+   "reads": [
+    "order_ride",
+    "ladder"
+   ],
+   "steps": [
+    {
+     "works": [
+      "Read your order",
+      "Fill the table",
+      "Check it against every rule"
+     ],
+     "gives": [
+      "table_ride"
+     ]
+    }
+   ],
+   "instructions": "You set the rides: the camera pulls back while the object grows. One row for each ride: `line | from step | to step | start word | arrive word | ground | border`.\nfrom step and to step: copy them from your order.\nstart word: the first word of the sentence that jumps. arrive word: the last word before the comparison or the place is named; it may be the same as the start word.\nground: `blue`, `deep` or `night`, never one that lies before the ground of the row above. border: `flat`, `curved` or `none`.\nIf the sentence names a place, add `opens on <word number of the place>`. Check your answer against every rule before you give it. Answer only with the table, no other word.",
+   "crew": null
+  },
+  {
+   "id": "mark_worker",
+   "name": "Mark worker",
+   "kind": "crew",
+   "model": "haiku",
+   "tool": null,
+   "reads": [
+    "order_marks"
+   ],
+   "steps": [
+    {
+     "works": [
+      "One helper for each part, side by side"
+     ],
+     "gives": [
+      "table_marks"
+     ]
+    }
+   ],
+   "instructions": "One helper for each kind of mark that the order holds.",
+   "crew": {
+    "rule": "one subagent per part",
+    "jobs": [
+     {
+      "name": "word that acts",
+      "text": "One spoken word becomes a body that touches the object. One row: `line | word | act | starts on | ends on`.\nword: the number of the word that names who or what acts. act: `press`, `bend`, `fly_off`, `lean` or `drop`. Two acts may follow each other as two rows; the second starts later than the first.\nstarts on, ends on: word numbers. It may end later than its own moment, at the word that says what happened to it. Check your answer against every rule before you give it. Answer only with the table, no other word."
+     },
+     {
+      "name": "running mark",
+      "text": "A short mark runs through the picture. One row: `line | mark | way | starts on | ends on`.\nmark: at most 3 signs, taken from what the object does at each step in your order. way: `left` or `right`. starts on: the word that names what never stops. ends on: the last word of the sentence. Check your answer against every rule before you give it. Answer only with the table, no other word."
+     },
+     {
+      "name": "strike",
+      "text": "Wrong answers are struck out. One row for each: `line | word | starts on`.\nword: the number of the refused word, never the word not. starts on: the first word AFTER the refused one. Check your answer against every rule before you give it. Answer only with the table, no other word."
+     },
+     {
+      "name": "divided ground",
+      "text": "Lines divide the ground behind the words. One row for each round: `line | round | starts on`.\nround: 1, 2, 3 ... at most 5. starts on: a word number, each later than the one before; the word for the principle has a round of its own. Check your answer against every rule before you give it. Answer only with the table, no other word."
+     }
+    ]
+   }
+  },
+  {
+   "id": "review_words",
+   "name": "Reviewer: word table",
+   "kind": "one",
+   "model": "haiku",
+   "tool": null,
+   "reads": [
+    "order_words",
+    "table_words"
+   ],
+   "steps": [
+    {
+     "works": [
+      "Read your order",
+      "Fill the table",
+      "Check it against every rule"
+     ],
+     "gives": [
+      "found_words"
+     ]
+    }
+   ],
+   "instructions": "You check the word table against its order. Rules: every word is there once in order; one stress a moment at most; no joining word stressed; a word that names a thing in the picture has its home on it. For each broken rule one row: `line | rule in 3 words | what it should be`. Judge only these rules, not taste, not seconds, not sizes. If nothing is broken answer `clean`. Check your answer against every rule before you give it. Answer only with the table, no other word.",
+   "crew": null
+  },
+  {
+   "id": "review_object",
+   "name": "Reviewer: object table",
+   "kind": "one",
+   "model": "haiku",
+   "tool": null,
+   "reads": [
+    "order_object",
+    "table_object"
+   ],
+   "steps": [
+    {
+     "works": [
+      "Read your order",
+      "Fill the table",
+      "Check it against every rule"
+     ],
+     "gives": [
+      "found_object"
+     ]
+    }
+   ],
+   "instructions": "You check the object table against its order. Rules: the act does what the sentence's verb says; it starts on that verb or value; the last act is one step further than the step named before it. For each broken rule one row: `line | rule in 3 words | what it should be`. Judge only these rules, not taste, not seconds, not sizes. If nothing is broken answer `clean`. Check your answer against every rule before you give it. Answer only with the table, no other word.",
+   "crew": null
+  },
+  {
+   "id": "review_beside",
+   "name": "Reviewer: neighbour table",
+   "kind": "one",
+   "model": "haiku",
+   "tool": null,
+   "reads": [
+    "order_beside",
+    "table_beside"
+   ],
+   "steps": [
+    {
+     "works": [
+      "Read your order",
+      "Fill the table",
+      "Check it against every rule"
+     ],
+     "gives": [
+      "found_beside"
+     ]
+    }
+   ],
+   "instructions": "You check the neighbour table against its order. Rules: the name is the spoken one; the shape fits the thing; the word number is the one that names it. For each broken rule one row: `line | rule in 3 words | what it should be`. Judge only these rules, not taste, not seconds, not sizes. If nothing is broken answer `clean`. Check your answer against every rule before you give it. Answer only with the table, no other word.",
+   "crew": null
+  },
+  {
+   "id": "review_ride",
+   "name": "Reviewer: ride table",
+   "kind": "one",
+   "model": "haiku",
+   "tool": null,
+   "reads": [
+    "order_ride",
+    "table_ride"
+   ],
+   "steps": [
+    {
+     "works": [
+      "Read your order",
+      "Fill the table",
+      "Check it against every rule"
+     ],
+     "gives": [
+      "found_ride"
+     ]
+    }
+   ],
+   "instructions": "You check the ride table against its order. Rules: the ride starts on the first word of its sentence; the ground never goes back; the place opens on its own word. For each broken rule one row: `line | rule in 3 words | what it should be`. Judge only these rules, not taste, not seconds, not sizes. If nothing is broken answer `clean`. Check your answer against every rule before you give it. Answer only with the table, no other word.",
+   "crew": null
+  },
+  {
+   "id": "review_marks",
+   "name": "Reviewer: mark table",
+   "kind": "one",
+   "model": "haiku",
+   "tool": null,
+   "reads": [
+    "order_marks",
+    "table_marks"
+   ],
+   "steps": [
+    {
+     "works": [
+      "Read your order",
+      "Fill the table",
+      "Check it against every rule"
+     ],
+     "gives": [
+      "found_marks"
+     ]
+    }
+   ],
+   "instructions": "You check the mark table against its order. Rules: the acting word is the one that acts in the sentence; the mark belongs to what the object does; only refused words are struck. For each broken rule one row: `line | rule in 3 words | what it should be`. Judge only these rules, not taste, not seconds, not sizes. If nothing is broken answer `clean`. Check your answer against every rule before you give it. Answer only with the table, no other word.",
+   "crew": null
+  },
+  {
+   "id": "table_checker",
+   "name": "Table checker",
+   "kind": "tool",
+   "model": null,
+   "tool": "check_tables",
+   "exists": "unknown",
+   "does": "The table checks of DESIGN.md over all tables together, the largest change and the hold included; adds the reviewers' rows; names the worker each fault belongs to.",
+   "reads": [
+    "units",
+    "card",
+    "plan",
+    "ladder",
+    "table_words",
+    "table_object",
+    "table_beside",
+    "table_ride",
+    "table_marks",
+    "found_words",
+    "found_object",
+    "found_beside",
+    "found_ride",
+    "found_marks"
+   ],
+   "steps": [
+    {
+     "works": [
+      "The table checks of DESIGN.md over all tables together, the largest change and the hold included; adds the reviewers' rows; names the worker each fault belongs to."
+     ],
+     "gives": [
+      "faults"
+     ]
+    }
+   ],
+   "instructions": "",
+   "crew": null
+  },
+  {
+   "id": "builder",
+   "name": "Builder",
+   "kind": "tool",
+   "model": null,
+   "tool": "build_scene",
+   "exists": "unknown",
+   "does": "Sends each fault once to its worker (one round), then computes every place, size, second, colour and handover and runs the frame checks. A row still wrong becomes the plain thing: the words alone, the object still.",
+   "reads": [
+    "seconds",
+    "card",
+    "ladder",
+    "faults",
+    "table_words",
+    "table_object",
+    "table_beside",
+    "table_ride",
+    "table_marks"
+   ],
+   "steps": [
+    {
+     "works": [
+      "Sends each fault once to its worker (one round), then computes every place, size, second, colour and handover and runs the frame checks. A row still wrong becomes the plain thing: the words alone, the object still."
+     ],
+     "gives": [
+      "scene"
+     ]
+    }
+   ],
+   "instructions": "",
+   "crew": null
+  },
+  {
+   "id": "filmer",
+   "name": "Filmer",
+   "kind": "tool",
+   "model": null,
+   "tool": "film",
+   "exists": "unknown",
+   "does": "Draws every frame with the pieces, joins the voice, gives a sheet of 6 stills.",
+   "reads": [
+    "scene",
+    "voice"
+   ],
+   "steps": [
+    {
+     "works": [
+      "Draws every frame with the pieces, joins the voice, gives a sheet of 6 stills."
+     ],
+     "gives": [
+      "film"
+     ]
+    }
+   ],
+   "instructions": "",
+   "crew": null
+  }
+ ]
+}

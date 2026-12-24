@@ -1,0 +1,1 @@
+The shapes table for phrase 11 matches the director's line: the filling bar runs from 0 to 0.33 and is anchored on the word "third", so it fills to about one third there and does not start early. The label and its timing are handled by other steps, so nothing needs changing here.

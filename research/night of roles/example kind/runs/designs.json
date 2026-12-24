@@ -1,0 +1,82 @@
+{
+ "a (Opus alone)": {
+  "got": 35,
+  "lost": 29,
+  "opus_n": 35,
+  "sonnet_n": 29,
+  "dollars": 0.40890950000000004,
+  "opus_dollars": 0.401692,
+  "seconds": 227.92,
+  "up": 0
+ },
+ "c (Sonnet alone)": {
+  "got": 0,
+  "lost": 0,
+  "opus_n": 35,
+  "sonnet_n": 29,
+  "dollars": 0.245336,
+  "opus_dollars": 0,
+  "seconds": 112.51,
+  "up": 0
+ },
+ "e": {
+  "got": 3,
+  "lost": 10,
+  "opus_n": 35,
+  "sonnet_n": 29,
+  "dollars": 0.42545200000000005,
+  "opus_dollars": 0.180116,
+  "seconds": 161.46000000000004,
+  "up": 312
+ },
+ "f": {
+  "got": 11,
+  "lost": 21,
+  "opus_n": 35,
+  "sonnet_n": 29,
+  "dollars": 0.32918400000000003,
+  "opus_dollars": 0.096224,
+  "seconds": 157.85,
+  "up": 42
+ },
+ "g": {
+  "got": 5,
+  "lost": 4,
+  "opus_n": 35,
+  "sonnet_n": 29,
+  "dollars": 0.46262400000000004,
+  "opus_dollars": 0.16632400000000003,
+  "seconds": 173.38,
+  "up": 59
+ },
+ "g2": {
+  "got": 0,
+  "lost": 0,
+  "opus_n": 35,
+  "sonnet_n": 29,
+  "dollars": 0.369472,
+  "opus_dollars": 0.09693199999999999,
+  "seconds": 138.45999999999998,
+  "up": 9
+ },
+ "h": {
+  "got": 2,
+  "lost": 19,
+  "opus_n": 35,
+  "sonnet_n": 29,
+  "dollars": 0.32651399999999997,
+  "opus_dollars": 0.137216,
+  "seconds": 125.64999999999999,
+  "up": 28
+ },
+ "h2": {
+  "got": 1,
+  "lost": 22,
+  "opus_n": 35,
+  "sonnet_n": 29,
+  "dollars": 0.219586,
+  "opus_dollars": 0.024032,
+  "seconds": 107.43,
+  "up": 1
+ }
+}

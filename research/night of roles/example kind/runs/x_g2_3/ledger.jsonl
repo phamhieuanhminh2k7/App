@@ -1,0 +1,2 @@
+{"role": "sonnet router", "model": "sonnet", "model_ids": ["claude-sonnet-5-6"], "in": 2774, "out": 188, "cache_written": 0, "cache_read": 0, "dollars": 0.007428, "seconds": 2.61, "start": 1798119117.65, "try": 1, "ok": true, "error": "", "think": false, "effort": null, "plain": false}
+{"role": "opus, asked decisions", "model": "opus", "model_ids": ["claude-opus-5-6"], "in": 5718, "out": 466, "cache_written": 0, "cache_read": 0, "dollars": 0.032192, "seconds": 6.26, "start": 1798119120.27, "try": 1, "ok": true, "error": "", "think": false, "effort": null, "plain": false}

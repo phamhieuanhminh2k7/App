@@ -1,0 +1,18 @@
+{"thing": "A two-hour meeting of twelve people cost twenty-four hours of work every week, until it became fifteen minutes standing up.", "rows": [
+ {"m": 1, "a": "words_beside", "idea": "The sentence stacks beside his head, 'two' slanted", "obj": null, "big": null, "slant": 8, "at": "right", "in": "cut", "must": ["'two' appears slanted on word 8, not earlier", "no object or number card is on screen"]},
+ {"m": 2, "a": "speaker_army", "idea": "Twelve grey figures stand in rows behind him with a giant 12", "obj": "standing-man", "big": 10, "slant": null, "at": "top", "in": "flash", "must": ["giant number '12' appears on word 10", "exactly 12 grey figures stand behind him on word 11"]},
+ {"m": 3, "a": "punch_in", "slant": 17},
+ {"m": 4, "a": "speaker_page", "idea": "He stands cut out on the page, giant blue 'leadership' behind his head", "obj": null, "big": 25, "slant": null, "at": "left", "in": "whip", "must": ["blue word 'leadership' appears behind his head on word 25, not earlier"]},
+ {"m": 5, "a": "name_badges", "idea": "One hanging badge flips in, reading 'designer'", "obj": "name-badge", "big": null, "slant": 32, "at": "bottom", "in": "cut", "must": ["one badge labelled 'designer' flips in on word 28", "no price or amount is shown"]},
+ {"m": 6, "a": "talk", "slant": 36},
+ {"m": 7, "a": "counting_card", "idea": "A card beside his face counts up from 0 to 24 hours", "obj": null, "big": null, "slant": 43, "at": "left", "in": "blur", "must": ["the number counts up from 0 and lands on '24' on word 40", "label 'hours' appears on word 41; no red bar"]},
+ {"m": 8, "a": "shape_of_many", "idea": "Many tiny grey figures form one closed circle, week after week", "obj": "standing-man", "big": null, "slant": 45, "at": "bottom", "in": "flash", "must": ["tiny grey figures form a closed circle by word 46"]},
+ {"m": 9, "a": "counting_card", "idea": "The card returns and drops from 120 to 15 minutes, red bar shrinking", "obj": null, "big": null, "slant": 48, "at": "left", "in": "cut", "must": ["the number starts falling from '120' on word 48 and lands on '15' on word 51", "label 'minutes' is shown and the red bar shrinks as the number falls"]},
+ {"m": 10, "a": "one_object", "idea": "One grey man rises upright beside the huge word 'standing'", "obj": "standing-man", "big": 53, "slant": null, "at": "left", "in": "whip", "must": ["one grey man rises on word 53 and is upright and still on word 54"]},
+ {"m": 11, "a": "pop_tags", "idea": "One single white tag, 'stuck', pops up by his head", "obj": null, "big": null, "slant": 58, "at": "bottom", "in": "cut", "must": ["exactly one tag, reading 'stuck', pops up on word 62", "the running words leave out 'stuck'"]},
+ {"m": 12, "a": "one_object", "idea": "One grey phone lands under the huge word 'message'", "obj": "phone-blank-screen", "big": 68, "slant": null, "at": "top", "in": "blur", "must": ["one grey phone is on the page on word 65", "huge word 'message' appears on word 68"]},
+ {"m": 13, "a": "punch_in", "slant": 73},
+ {"m": 14, "a": "still_place", "idea": "A dim, silent room with desks and nobody in it", "obj": "desk-with-computer", "big": 78, "slant": null, "at": "top", "in": "blur", "must": ["the dim room contains no people at any time", "huge word 'empty' appears on word 78 and '9:15' appears on word 80"]},
+ {"m": 15, "a": "talk", "slant": 85},
+ {"m": 16, "a": "words_beside", "idea": "The last words rest beside his head, 'cold' slanted, then all holds still", "obj": null, "big": null, "slant": 90, "at": "right", "in": "cut", "must": ["'cold' appears slanted on word 90", "nothing but the speaker moves after word 90"]}
+]}

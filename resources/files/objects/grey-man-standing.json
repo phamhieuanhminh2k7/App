@@ -1,0 +1,38 @@
+{
+ "front": {
+  "file": "grey-man-standing.png",
+  "picture": [
+   770,
+   1024
+  ],
+  "stands": [
+   337.7,
+   930.3
+  ],
+  "object": [
+   122,
+   24,
+   546,
+   965
+  ],
+  "faces": "almost straight at the viewer, a little to the left"
+ },
+ "turned": {
+  "file": "grey-man-standing-turned.png",
+  "picture": [
+   688,
+   1024
+  ],
+  "stands": [
+   337.4,
+   883.7
+  ],
+  "object": [
+   126,
+   24,
+   545,
+   949
+  ],
+  "faces": "three quarters, turned to the right"
+ }
+}

@@ -1,0 +1,63 @@
+RULES FOR PLANNING ONE SHORT "HOW TO DO ONE THING ON A SCREEN" [k] = the kind, [m] = maybe only one text
+
+THE WHOLE
+1 [k] One video teaches ONE thing with ONE window. No second program, unless the text goes there.
+2 [k] First find the yes/no question the ground answers ("is it safe?", "is it on?", "can I still get it?"). Write it as TRUTH. Every moment is YES or NO. Choose the question whose answer really changes in this text. A third state (on its way, half done) goes to the answer nearest for the viewer, and a mark says the difference. If no question changes its answer, the ground stays one colour.
+3 [k] The ground flips only when a press, a key or the window really changes that answer, or at a jump. Name each such call with FLIP. Never flip for mood, and never for something that only WOULD happen.
+4 [k] Find the one thing in the window that carries the point and stay with it: the same line, value or button from the first ask to the last answer. Write it as CARRIED.
+5 [k] If the text has a trouble, show it as a question on a thing (mark-ask) and later the answer on the SAME thing (mark-answer), after the same movement of the view. That pair is the best picture of the video. Write it as PAIR.
+6 [k] A text without a trouble gets no invented one: PAIR: none.
+7 [m] Opening: the end state, already working, before the trouble. If the text opens with an act or a warning, follow the text; order is always the text's.
+8 [m] End: a promise ("nothing is lost") is shown by going back to where the video began. A text that ends in a loss ends on the empty place.
+9 [k] Every step must be true in the named program. A menu word, key or number you are not sure of is written `unsure` after its target. Never invent one.
+
+MOMENTS
+10 [k] A moment is one act or one mark, with the words that say it: 2 to 9 words. A comma or a full stop is the natural seam.
+11 [k] Every word of the text lies in exactly one call. Calls follow the words.
+12 [k] One hand act per call. "Open X and pick Y" is two calls.
+13 [k] The act comes on or just after the word that names it. Never show a result before its word; exceptions: an opening end state, and window-wouldbe. When the press is named before its result, use one press with `answer on` the result's word; do not press and show nothing.
+14 [k] After every change of state, prove it: do again what failed before, or box what is new.
+15 [k] No more than two marks in a row; between them the hand or the window moves. Exception: one mark-show that slides. A box may stay up to the end of its sentence and through a rest.
+16 [k] Small joining words ("here's how", "so") get rest, or belong to the next call.
+
+WHICH SENTENCE GETS WHAT
+| the sentence ... | call |
+| gives an order (press, open, choose) | hand-press |
+| names a key or something to type | hand-write |
+| says move, look further, go back | hand-move |
+| says where ("the first one under ...") | mark-show on the landmark, then hand-press |
+| says what you cannot tell or cannot find | mark-ask |
+| says it is solved, still there | mark-answer |
+| says something appears, goes, grows, shrinks, locks | window-change |
+| denies ("it is not gone", "nothing changed") | go to the place and mark-show it; if the place comes only in the next sentence, mark-ask here and mark-answer there |
+| warns ("never press ...") | hand-press with "only point" (a very short warning) or mark-show on that thing; NEVER a press |
+| says what a wrong act would do, or "if you ..." | window-wouldbe: the real state stays, the ground stays |
+| says nothing can bring it back | hold the window-wouldbe faint, or mark-show the empty place |
+| shows a loss that did happen | window-change leave, then mark-ask on the empty place |
+| gives a size, a limit, a number of days | mark-show, the number as the tag (here the tag may repeat the caption) |
+| compares two ways or two buttons | mark-show, two targets one after the other |
+| is a list of three or more | one mark-show that slides, or one hand act each |
+| skips time ("a week later"), or "normally", "before" | jump, on the sentence's first word |
+| goes to a place without saying how | jump to that page on the first word; the news there still waits for its own word (window-change) |
+| is a feeling, a greeting | rest |
+
+MISTAKES A WEAK PLANNER MAKES
+17 It boxes everything. Most sentences are the hand's; marks are for asking, answering and finding.
+18 It writes the caption's words again in a tag. A tag says what the caption does NOT: the doubt, the name, the value, 1 to 3 words.
+19 It answers on another thing than it asked on.
+20 It presses what is not on the screen: a menu entry needs its menu open in the call before.
+21 It misses the word that turns a sentence ("but", "still", "not", "unless"). The call starts there, and the picture must turn too.
+22 It chooses a big noun as stress. The stressed word is the one without which the step goes wrong: which button, which place, "first", "still". Name it with * in the call.
+23 It leaves the undo out when the text has one, or adds one when the text has none.
+
+HOW TO WRITE IT
+Head lines, each once:
+TITLE: 2 to 5 words | TRUTH: the question; starts YES or NO | CARRIED: the thing | PAIR: ask = call number, answer = call number (at most two such pairs), or none | SCREEN: sort of window; every target by a plain name, each with where it lies; what must be off screen until moved to | START: the state at the first word
+Then one line a call, words by their numbers:
+number ability firstword lastword | target | settings, closed words of the catalogue; tag "..." | at most 6 words of idea, * before the stressed word | FLIP or nothing
+Example, about an alarm on a phone:
+TRUTH: will it ring?; starts NO
+4 hand-press 11 15 | switch beside the early alarm | press once, switched on, answer on 14 | the *early one | FLIP
+How the program answers (a page, a question before deleting) is marked `unsure` too if you were not told. Length: 70 to 110 words; you need not count seconds.
+Two joins. After a menu entry is pressed the menu is gone: the next call finds the window clear. A mark after a hand-move boxes what the move brought into view, so name a target that lies there.
+If a picture is needed that no ability gives: write MISSING: what, for which words, and use rest or mark-show there. This sheet does not cover: a person's hand on a glass phone, two people at one screen, films or sound playing in the window.

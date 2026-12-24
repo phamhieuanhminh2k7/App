@@ -136,7 +136,7 @@ Written by `compare.py` from `yesterday/decisions.json` (read out of yesterday's
 ## The few that made the video good (where a cheap worker goes wrong)
 1. ONE object lives through everything (sheet, hairline, block, column, ground, hairline, block). Director only.
 2. The paper keeps its size and the world shrinks at true scale; the building is still taller at 22 and ONE fold beats it. Director + a fact table. In yesterday's pieces this sits in the drawing.
-3. Words become things: HANDS presses and is thrown out, TALLEST BUILDING is the building, MOON stands beside the moon. Haiku kept the first, lost the other two.
+3. Words become things: HANDS presses and is thrown out, TALLEST BUILDING is the building, MOON stands beside the moon. In v1 Haiku kept the first and lost the other two; v2 has all three (better field wording; a place the piece offers).
 4. The still hold before "everything". Director asked for it; the drawing does it.
 5. Calling back: the hairline returns on "nothing, nothing, nothing", the fold-seven block returns at the end. Director.
 

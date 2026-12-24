@@ -1,0 +1,49 @@
+{
+ "called": [
+  "counting_card",
+  "head_labels",
+  "one_object",
+  "speaker_page",
+  "still_place"
+ ],
+ "not_called": [
+  "big_word",
+  "face_brackets",
+  "flow_drawing",
+  "giant_tiny",
+  "name_badges",
+  "object_row",
+  "phone_playing",
+  "pop_tags",
+  "shape_of_many",
+  "speaker_army",
+  "speaker_crowd",
+  "tangle_arrow",
+  "tick_list",
+  "word_behind"
+ ],
+ "code_agents_used": [
+  "punch_in",
+  "talk",
+  "words_beside"
+ ],
+ "faults_and_retries": {
+  "head_labels": [],
+  "speaker_page": [],
+  "one_object": [],
+  "counting_card": [
+   [
+    "review",
+    "the reviewer: unit is \"weeks\", so the 'to' value shows as '4 weeks' instead of '4 days'."
+   ],
+   [
+    "code",
+    "piece 17: \"label\" must be a text of at most 22 letters"
+   ]
+  ],
+  "still_place": []
+ },
+ "failed": [],
+ "join": [],
+ "seconds_agents": 21.8
+}

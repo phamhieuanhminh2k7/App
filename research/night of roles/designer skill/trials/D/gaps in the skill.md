@@ -1,0 +1,15 @@
+# Gaps in the skill (trial D: a screen tutorial, captions but no voice)
+Start 21:02:44, end 21:07:34. Worst first.
+
+1. **"Silent" is not one case.** The words file said "no spoken words", so section 1 rule 11 (moments, anchors, no words) applied; but captions light up word by word and carry everything. Rule: "Silent with captions: read the captions off the stills, number them, treat them as the script. Only a video without words uses moments."
+2. **`check_design.py` finds nothing on a silent reference.** `words.txt` has one line, which the script skips: every file would pass with zero hits. I had to write my own words file, in a format I read from the code. Rule: "for a silent one write `caption words.txt` (first line a heading, then number, tab, word), including names seen in the picture"; the script should refuse an empty list.
+3. **The cold test comes after the sheets, the reference as plan lines too, and both change the catalogue.** Mending then touches four files (catalogue, sheet, flow.json's texts, pieces). Rule: write CATALOGUE and SHEET, do the reference as plan lines, run the cold text, THEN write flow.json, PIECES and DESIGN.
+4. **No word on trying the mended sheets again.** "One such call" leaves the mends unproven. Say: allowed a second call on another text, or write "mended, not tried again".
+5. **What happens but is not real.** Warnings and "if you ..." need a picture that is taken back. Section 4 asks for the reverse and the absence of an ability; add a third: its WOULD-BE.
+6. **The plan line has no place for settings.** Section 5 says `agent first last` + at most 6 words, while the catalogue line has settings and tags. The cold planner stuffed all into the six words. Give the form: ability, words, target, settings, idea.
+7. **A picture that must be TRUE of something outside** (a program, a machine) is not covered; only numbers are. Section 9 lets one ask for script, footage or table, not "the screen". Add: "what the picture must be true to, who proves it, `unsure`".
+8. **A thing made per video by one middle worker** (here the window as data) has no home: section 7 says pieces are never made per video. Say plainly: the drawing is fixed, its data are per video, one worker, before the others.
+9. **`measure.py` writes a rounded colour** (#FFBA36 for #FDB736), and only eight big stills at even seconds, which missed the click and the menu. Print exact pixel colours; add big stills at the big changes.
+10. **40 to 80 rows** cost the most writing and few rows changed the design; the KEY block and the plan lines did. 25 rows by device would do.
+11. **One colour rule or two?** "A colour with a meaning" is named, but not what to do when a text has no before and after, or a third state. The cold text struck exactly there. Add: "a meaning needs a question with two answers; write what happens with a third".
+12. **Resource kinds and tool names in flow.json**: only "text" is shown; whether a film, a picture or a recording may have another kind is not said, so I called all text.

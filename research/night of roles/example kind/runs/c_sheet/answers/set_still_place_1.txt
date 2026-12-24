@@ -1,0 +1,1 @@
+{"23": {"obj": "pile-of-paper"}}

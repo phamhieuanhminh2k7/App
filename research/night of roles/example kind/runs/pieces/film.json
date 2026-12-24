@@ -1,0 +1,245 @@
+[
+ {
+  "agent": "big_word",
+  "s": 0.0,
+  "e": 4.0,
+  "from": 0,
+  "to": 7,
+  "slant": null,
+  "big": null,
+  "at": "top",
+  "in": "cut",
+  "obj": null,
+  "view": 0,
+  "ms": [
+   1
+  ],
+  "set": {}
+ },
+ {
+  "agent": "pop_tags",
+  "s": 4.0,
+  "e": 8.0,
+  "from": 0,
+  "to": 7,
+  "slant": null,
+  "big": null,
+  "at": "top",
+  "in": "cut",
+  "obj": null,
+  "view": 0,
+  "ms": [
+   2
+  ],
+  "set": {
+   "tags": [
+    {
+     "text": "yes",
+     "on": 0
+    },
+    {
+     "text": "no",
+     "on": 1
+    }
+   ]
+  }
+ },
+ {
+  "agent": "tick_list",
+  "s": 8.0,
+  "e": 12.0,
+  "from": 0,
+  "to": 7,
+  "slant": null,
+  "big": null,
+  "at": "top",
+  "in": "cut",
+  "obj": null,
+  "view": 0,
+  "ms": [
+   3
+  ],
+  "set": {
+   "items": [
+    {
+     "text": "Invoices",
+     "on": 0
+    },
+    {
+     "text": "Prices",
+     "on": 1
+    },
+    {
+     "text": "Calls",
+     "on": 9
+    }
+   ]
+  }
+ },
+ {
+  "agent": "name_badges",
+  "s": 12.0,
+  "e": 16.0,
+  "from": 0,
+  "to": 7,
+  "slant": null,
+  "big": null,
+  "at": "top",
+  "in": "cut",
+  "obj": null,
+  "view": 0,
+  "ms": [
+   4
+  ],
+  "set": {
+   "roles": [
+    {
+     "text": "Owner",
+     "on": 0
+    },
+    {
+     "text": "New hire",
+     "on": 1
+    }
+   ]
+  }
+ },
+ {
+  "agent": "flow_drawing",
+  "s": 16.0,
+  "e": 20.0,
+  "from": 0,
+  "to": 7,
+  "slant": null,
+  "big": null,
+  "at": "top",
+  "in": "cut",
+  "obj": null,
+  "view": 0,
+  "ms": [
+   5
+  ],
+  "set": {
+   "nodes": [
+    {
+     "label": "you",
+     "on": 0,
+     "obj": "standing-man"
+    },
+    {
+     "label": "a page",
+     "on": 1,
+     "obj": "pile-of-paper"
+    },
+    {
+     "label": "the team",
+     "on": 2,
+     "obj": "group-of-three"
+    }
+   ]
+  }
+ },
+ {
+  "agent": "speaker_crowd",
+  "s": 20.0,
+  "e": 24.0,
+  "from": 0,
+  "to": 7,
+  "slant": null,
+  "big": null,
+  "at": "top",
+  "in": "cut",
+  "obj": null,
+  "view": 0,
+  "ms": [
+   6
+  ],
+  "set": {
+   "count": 16
+  }
+ },
+ {
+  "agent": "speaker_army",
+  "s": 24.0,
+  "e": 28.0,
+  "from": 0,
+  "to": 7,
+  "slant": null,
+  "big": null,
+  "at": "top",
+  "in": "cut",
+  "obj": null,
+  "view": 0,
+  "ms": [
+   7
+  ],
+  "set": {
+   "obj": "standing-man",
+   "number": "200",
+   "on": 0
+  }
+ },
+ {
+  "agent": "giant_tiny",
+  "s": 28.0,
+  "e": 32.0,
+  "from": 0,
+  "to": 7,
+  "slant": null,
+  "big": null,
+  "at": "top",
+  "in": "cut",
+  "obj": null,
+  "view": 0,
+  "ms": [
+   8
+  ],
+  "set": {
+   "big_obj": "pile-of-paper",
+   "small_obj": "standing-man",
+   "number": "200",
+   "on": 0
+  }
+ },
+ {
+  "agent": "tangle_arrow",
+  "s": 32.0,
+  "e": 36.0,
+  "from": 0,
+  "to": 7,
+  "slant": null,
+  "big": null,
+  "at": "top",
+  "in": "cut",
+  "obj": null,
+  "view": 0,
+  "ms": [
+   9
+  ],
+  "set": {
+   "word": "answer",
+   "on": 4
+  }
+ },
+ {
+  "agent": "phone_playing",
+  "s": 36.0,
+  "e": 40.0,
+  "from": 0,
+  "to": 7,
+  "slant": null,
+  "big": null,
+  "at": "top",
+  "in": "cut",
+  "obj": null,
+  "view": 0,
+  "ms": [
+   10
+  ],
+  "set": {
+   "left_word": "you",
+   "right_word": "watching",
+   "on": 0
+  }
+ }
+]

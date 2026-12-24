@@ -1,0 +1,481 @@
+{
+ "hero": "night",
+ "phrases": [
+  {
+   "units": [
+    1,
+    2
+   ],
+   "why": "sets the cramming night",
+   "call": {
+    "reader": [
+     "Key word is 'night'; it is the giant coloured word.",
+     "The phrase is a moment, loud; 'Every page' stays smaller than 'night'."
+    ],
+    "colour": [
+     "Opening look: a dark night ground with light words and one warm accent for 'night'."
+    ],
+    "picture": [
+     "Piece night_sky: crescent moon among stars, appears on 'night'.",
+     "The moon is NOT struck out here; it stays whole to the end of the phrase."
+    ]
+   },
+   "handover": {
+    "ground": "changes",
+    "move": "calm"
+   }
+  },
+  {
+   "units": [
+    3
+   ],
+   "why": "the heap grows tall",
+   "call": {
+    "reader": [
+     "Key word is 'ceiling'; loud."
+    ],
+    "motion": [
+     "The phrase pushes upward from below, as if lifted by the heap.",
+     "'ceiling' lands last and stops hard at the top."
+    ],
+    "picture": [
+     "Piece pages: one single heap, starts growing on 'Stacked' and touches the ceiling line on 'ceiling'.",
+     "The heap is not split and carries no name."
+    ]
+   },
+   "handover": {
+    "ground": "same",
+    "move": "a next step"
+   }
+  },
+  {
+   "units": [
+    4,
+    5
+   ],
+   "why": "tired reading feels done",
+   "call": {
+    "reader": [
+     "Key word is 'blur'; 'It feels finished' is talk, quiet and smaller."
+    ],
+    "layout": [
+     "'You read until the words blur' and 'It feels finished' are separate groups; no line mixes the two."
+    ],
+    "picture": [
+     "Piece book: open from 'read', its lines blur on 'blur'.",
+     "The book closes on 'finished' and does not open again here."
+    ]
+   },
+   "handover": {
+    "ground": "same",
+    "move": "calm"
+   }
+  },
+  {
+   "units": [
+    6
+   ],
+   "why": "first turn, memory drains",
+   "call": {
+    "reader": [
+     "Key word is 'leaks'; a loud moment."
+    ],
+    "colour": [
+     "The look turns: a ground clearly different from the night ground, cold and uneasy, with 'leaks' in the accent colour."
+    ],
+    "motion": [
+     "The phrase arrives as a hard cut on 'But'.",
+     "'leaks' leans or sinks downward once, then holds still and readable."
+    ],
+    "picture": [
+     "Piece leak: a full jar named 'memory', full on 'memory'.",
+     "The jar starts leaking on 'leaks' and the level visibly sinks."
+    ]
+   },
+   "handover": {
+    "ground": "changes",
+    "move": "a hit"
+   }
+  },
+  {
+   "units": [
+    7
+   ],
+   "why": "places us in time",
+   "call": {
+    "reader": [
+     "Key word is 'eighteen eighty-five', kept together as one key; 'Around' is small."
+    ],
+    "shapes": [
+     "A running number that stops at 1885 on 'eighty-five'.",
+     "'Around' stays visible next to the number, so the date reads as approximate."
+    ]
+   },
+   "handover": {
+    "ground": "same",
+    "move": "calm"
+   }
+  },
+  {
+   "units": [
+    8
+   ],
+   "why": "meet the self-tester",
+   "call": {
+    "reader": [
+     "Key word is 'Ebbinghaus'; 'own memory' is the second strongest, but smaller."
+    ],
+    "layout": [
+     "'Hermann Ebbinghaus' stays together as a name, not mixed with other words on its lines.",
+     "'his own memory' stays together."
+    ],
+    "picture": [
+     "Piece paper: one sheet titled 'memory', appears on 'tested'.",
+     "A big '?' lands on the sheet on 'memory'."
+    ]
+   },
+   "handover": {
+    "ground": "same",
+    "move": "a next step"
+   }
+  },
+  {
+   "units": [
+    9
+   ],
+   "why": "shows the odd material",
+   "call": {
+    "reader": [
+     "Key word is 'nonsense'."
+    ],
+    "motion": [
+     "'nonsense' comes in with one short shake, then stands still."
+    ],
+    "picture": [
+     "Piece cards: 3 cards reading 'ZOF', 'KEB', 'WUX'.",
+     "The cards appear one after another from 'lists', the last one by 'syllables'."
+    ]
+   },
+   "handover": {
+    "ground": "same",
+    "move": "a next step"
+   }
+  },
+  {
+   "units": [
+    10,
+    11
+   ],
+   "why": "same task, next day",
+   "call": {
+    "reader": [
+     "Key word is 'again'; 'One day later' is quiet and smaller."
+    ],
+    "picture": [
+     "Piece again: the ring arrow appears on 'learned' and completes its turn on 'again'.",
+     "The name written with it is 'list'."
+    ]
+   },
+   "handover": {
+    "ground": "same",
+    "move": "calm"
+   }
+  },
+  {
+   "units": [
+    12,
+    13
+   ],
+   "why": "little work was saved",
+   "call": {
+    "reader": [
+     "Key word is 'third'; 'This time' is quiet and smaller."
+    ],
+    "layout": [
+     "'only about a third' stays together so 'about' is read with 'third'."
+    ],
+    "shapes": [
+     "A filling bar tied to 'third': it stops at one third full on 'third'.",
+     "The other two thirds stay visibly empty until the phrase ends."
+    ]
+   },
+   "handover": {
+    "ground": "same",
+    "move": "a hit"
+   }
+  },
+  {
+   "units": [
+    14
+   ],
+   "why": "the answer, stack breaks",
+   "call": {
+    "reader": [
+     "Key word is 'split'; the loudest moment of the middle."
+    ],
+    "colour": [
+     "The look turns: a lighter, open, hopeful ground, clearly different from the leak ground."
+    ],
+    "motion": [
+     "The new ground arrives as a wipe on 'So'.",
+     "The word 'split' parts into two halves once, then closes to a readable word."
+    ],
+    "picture": [
+     "Piece pages: starts as the one tall heap from the opening, on 'So'.",
+     "It splits into 3 smaller heaps on 'split', named '1', '2', '3'."
+    ]
+   },
+   "handover": {
+    "ground": "changes",
+    "move": "a hit"
+   }
+  },
+  {
+   "units": [
+    15,
+    16
+   ],
+   "why": "small parts, separate days",
+   "call": {
+    "reader": [
+     "Key word is 'another day'; 'today' is second and smaller."
+    ],
+    "layout": [
+     "'A little today' and 'A little another day' are two matching groups, one above the other."
+    ],
+    "picture": [
+     "Piece days: 2 calendar squares named 'today' and 'another day'.",
+     "The first is ticked on 'today', the second on 'day' and not before."
+    ]
+   },
+   "handover": {
+    "ground": "same",
+    "move": "a next step"
+   }
+  },
+  {
+   "units": [
+    17
+   ],
+   "why": "scale of the evidence",
+   "call": {
+    "reader": [
+     "Key word is 'hundreds'; loud."
+    ],
+    "motion": [
+     "'hundreds' arrives by zoom, growing as the sheets gather."
+    ],
+    "picture": [
+     "Piece many: small sheets start flying in on 'combined' and form a full field on 'hundreds'.",
+     "No exact count is written on the picture."
+    ]
+   },
+   "handover": {
+    "ground": "same",
+    "move": "a dive into it"
+   }
+  },
+  {
+   "units": [
+    18
+   ],
+   "why": "names the two ways",
+   "call": {
+    "reader": [
+     "Key word is 'spread out'; 'one block' is second."
+    ],
+    "layout": [
+     "'learning in one block' and 'or spread out in time' are separate groups."
+    ],
+    "motion": [
+     "'spread out' comes in with its words sliding apart sideways, then stays readable."
+    ],
+    "picture": [
+     "Piece split_up: one big block named 'one block' stands from 'block'.",
+     "It breaks into small blocks along a line on 'spread', named 'spread out'; no percentages are shown."
+    ]
+   },
+   "handover": {
+    "ground": "same",
+    "move": "a next step"
+   }
+  },
+  {
+   "units": [
+    19
+   ],
+   "why": "first result, lower one",
+   "call": {
+    "reader": [
+     "Key word is 'thirty-seven percent'; 'about' stays visible beside it."
+    ],
+    "picture": [
+     "Piece blocks: only one block, named 'one block', value 37, rises on 'thirty-seven'.",
+     "The value 47 and a second block do not appear here."
+    ]
+   },
+   "handover": {
+    "ground": "same",
+    "move": "calm"
+   }
+  },
+  {
+   "units": [
+    20,
+    21
+   ],
+   "why": "second result stands taller",
+   "call": {
+    "reader": [
+     "Key word is 'forty-seven percent'; 'Those are averages' is talk, quiet and smaller."
+    ],
+    "layout": [
+     "'Those are averages' stands as its own group, apart from the number."
+    ],
+    "motion": [
+     "The phrase pushes in from the side, so the second block arrives next to the first.",
+     "'forty-seven percent' lands with one firm hit."
+    ],
+    "picture": [
+     "Piece blocks: 'one block' 37 already stands, 'spread out' 47 rises beside it on 'forty-seven'.",
+     "Both blocks use the same scale from the same base line, so 47 is only modestly taller."
+    ]
+   },
+   "handover": {
+    "ground": "same",
+    "move": "a next step"
+   }
+  },
+  {
+   "units": [
+    22
+   ],
+   "why": "honest about the source",
+   "call": {
+    "reader": [
+     "Key word is 'word lists'; the whole phrase is talk, quiet."
+    ],
+    "picture": [
+     "Piece cards: 2 cards reading 'word lists' and 'similar'.",
+     "The first card appears on 'word', the second on 'similar'."
+    ]
+   },
+   "handover": {
+    "ground": "same",
+    "move": "calm"
+   }
+  },
+  {
+   "units": [
+    23
+   ],
+   "why": "limits the claim",
+   "call": {
+    "reader": [
+     "Key word is 'No promise'."
+    ],
+    "motion": [
+     "The phrase arrives as a plain hard cut, with no bounce."
+    ],
+    "picture": [
+     "Piece paper: one sheet titled 'exam', appears on 'exam'.",
+     "Its mark is a big '?', never a check or a cross."
+    ]
+   },
+   "handover": {
+    "ground": "same",
+    "move": "a hit"
+   }
+  },
+  {
+   "units": [
+    24
+   ],
+   "why": "the next exam nears",
+   "call": {
+    "reader": [
+     "Key word is 'coming'."
+    ],
+    "motion": [
+     "'coming' grows toward the viewer from small to giant and stops fully on screen."
+    ]
+   },
+   "handover": {
+    "ground": "same",
+    "move": "a dive into it"
+   }
+  },
+  {
+   "units": [
+    25,
+    26,
+    27
+   ],
+   "why": "the three-step action",
+   "call": {
+    "reader": [
+     "Key word is 'tomorrow'; 'Close it' is the smallest and quietest."
+    ],
+    "layout": [
+     "Three groups in spoken order: 'Open the book early', 'Close it', 'Come back tomorrow'."
+    ],
+    "picture": [
+     "Piece book: opens on 'Open' and closes on 'Close'.",
+     "It opens again on 'back'; its lines stay sharp and never blur here."
+    ]
+   },
+   "handover": {
+    "ground": "same",
+    "move": "a next step"
+   }
+  },
+  {
+   "units": [
+    28
+   ],
+   "why": "opening returns, struck out",
+   "call": {
+    "reader": [
+     "Key word is 'night', giant as on the first screen; loud."
+    ],
+    "colour": [
+     "The look returns to exactly the dark night ground and accent of the first screen."
+    ],
+    "motion": [
+     "The night ground floods in on 'Not'."
+    ],
+    "picture": [
+     "Piece night_sky: the same crescent moon and stars as the first screen, present from 'Not'.",
+     "The moon is struck out on 'night'."
+    ]
+   },
+   "handover": {
+    "ground": "changes",
+    "move": "a hit"
+   }
+  },
+  {
+   "units": [
+    29
+   ],
+   "why": "closing advice, more days",
+   "call": {
+    "reader": [
+     "Key word is 'days'; giant, in the same accent colour 'night' had."
+    ],
+    "motion": [
+     "'days' repeats side by side in a short row, then settles into one word.",
+     "The last frame holds still with all words readable."
+    ],
+    "picture": [
+     "Piece days: 4 calendar squares, the first named 'now', the last named 'later'.",
+     "The ticks start on 'more' and the last square is ticked on 'days'."
+    ]
+   },
+   "handover": {
+    "ground": "same",
+    "move": "calm"
+   }
+  }
+ ]
+}

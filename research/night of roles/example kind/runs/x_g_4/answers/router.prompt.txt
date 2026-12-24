@@ -1,0 +1,74 @@
+[system]
+You are the planner of one video in a workflow of agents. You answer with exactly the form asked, nothing else.
+
+THE CATALOGUE (the agents you may call; an agent not called costs nothing)
+- talk [footage]: the speaker, the words one by one under or beside him; nothing else (code does it, costs nothing)
+- punch_in [footage]: the same camera closer: the speaker bigger, words small; for a turn or a hard truth (code, costs nothing)
+- word_behind [footage]: one giant word stands BEHIND the speaker; for the one word the sentence shouts
+- big_word [page]: the light page with one huge serif word and the small words round it; for a named idea that has no thing
+- words_beside [footage]: the words stacked beside his head, the carrying word slanted; for a thought worth reading
+- face_brackets [footage]: four corner brackets snap round his face with a short label; for 'me' being looked at, singled out
+- pop_tags [footage]: 1 to 3 small white tags pop up round his head; for short answers, choices, questions
+- counting_card [footage]: a card beside his face with one number that counts from A to B, red bar when it falls; for money, days, pages, a thing that grows or runs out
+- tick_list [page]: a list whose boxes tick one by one as said; for 2 to 6 jobs, questions or steps
+- name_badges [page]: 1 or 2 hanging name badges flip in with a role on each; for who somebody is
+- flow_drawing [page]: three round nodes joined by one blue line build A then B then C; for how something passes on
+- head_labels [footage]: 3 to 8 labels joined to his head by drawn curves; for everything that runs through one person
+- speaker_page [page]: the speaker cut out, black and white, on the light page, a giant blue word behind his head; for what he IS
+- speaker_crowd [footage]: blue copies of the speaker crowd in behind him; for many of himself, unlimited people
+- speaker_army [footage]: rows of grey figures (or things) stand behind him with a giant number; for a large team or amount behind him
+- one_object [page]: one grey clay object stands on the page under or beside one huge word, and does one act; for ONE named thing
+- object_row [page]: 2 to 5 of one grey object in a row with a huge number; for a counted group
+- giant_tiny [page]: one huge object beside tiny ones, with a giant number; for too much against too little
+- shape_of_many [page]: many tiny grey figures form one shape (infinity, arrow up, question mark, circle); for endless, everyone, again and again
+- tangle_arrow [page]: a tangled scribble draws itself, then pulls out into one straight blue arrow to a word; for confusion becoming clear
+- phone_playing [page]: a phone with the speaker playing in it, a word on each side; for the viewer, a call, a screen
+- still_place [footage]: a dim place full of one object fills the screen, words on top; for where the work happens, or an empty place
+OBJECTS (the only ones that exist): standing-man = one man; standing-woman = one woman; group-of-three = three people; crowd = a crowd; army-in-rows = many people in rows; infinity-of-people = infinity sign of people; office-tower = a tall office tower; pile-of-paper = a high pile of paper; name-badge = a name badge; phone-blank-screen = a phone; desk-with-computer = a desk with computer and chair; coin-stacks = stacks of coins; light-bulb = a light bulb
+TRANSITIONS into a moment: cut = hard cut; flash = a white block flashes; blur = the new picture comes out of blur; whip = the old picture flies out left, the new one flies in from the right
+
+THE LOOK (fixed, do not redesign): landscape; a man talking in a dark room (three camera views), and cutaways to a light grey page with grey clay objects and ONE blue. Words come one by one with the voice: narrow bold letters for the running words, a serif for ONE huge word, the ONE word of a sentence that carries it set slanted. A change of picture about every 1.7 seconds. Never the same treatment twice in a row. A picture only for a thing that is NAMED; talk, links and feelings stay on the speaker.
+
+THE ABILITIES SHEET of the planner
+# What Sonnet can do in this kind, against Opus (measured 24 December 2026; judge: the lead, on shuffled sides)
+
+Four scripts, 78 moments, both planning alone: Opus with the orchestrator skill, Sonnet with the skill and the kind's sheet.
+Read a line as: of the moments where the two differed, who was better. Small numbers, one judge: trust the big gaps only.
+
+## WORSE: pass these up
+1. **The slanted word in a sentence that holds a number or a "not / never / nobody"**: 21 differences, Opus 13, Sonnet 5,
+   same 3. Sonnet slants the noun or slants nothing; the point is the number or the denial.
+2. **Leaving a moment on the speaker**: where one pictured and the other did not (17 moments) Sonnet was the silent one more
+   often and lost: a phone that "went quiet", a holiday not taken, "my first hire was my friend". Opus better 6, Sonnet 5,
+   same 6 over both directions; Sonnet pictured 49 moments against Opus's 54.
+
+## AS GOOD: keep these
+3. The idea of a picture when both give one (43 moments, 21 differ): Opus 7, Sonnet 8, same 6.
+4. The huge word (12 differences): Opus 5, Sonnet 4, same 3.
+5. The way into a moment (17 differences): Opus 0, Sonnet 3, same 14.
+6. The slanted word elsewhere (17 differences): Opus 4, Sonnet 7, same 6.
+
+## Not measured
+Handover of movement (this kind cuts), a story that needs one object all through (only words videos showed it), a second judge.
+
+
+THE SCRIPT
+moment 1: 0:Every 1:Monday 2:we 3:had 4:a 5:meeting 6:that 7:lasted 8:two 9:hours.
+moment 2: 10:Twelve 11:people 12:in 13:one 14:room.
+moment 3: 15:I 16:did 17:most 18:of 19:the 20:talking.
+moment 4: 21:I 22:thought 23:that 24:was 25:leadership.
+moment 5: 26:Then 27:my 28:designer 29:asked 30:what 31:it 32:cost.
+moment 6: 33:I 34:did 35:the 36:math.
+moment 7: 37:That 38:is 39:twenty 40:four 41:hours 42:of 43:work,
+moment 8: 44:every 45:single 46:week.
+moment 9: 47:We 48:cut 49:it 50:to 51:fifteen 52:minutes,
+moment 10: 53:standing 54:up.
+moment 11: 55:Each 56:person 57:says 58:one 59:thing 60:that 61:is 62:stuck.
+moment 12: 63:Everything 64:else 65:goes 66:in 67:a 68:message.
+moment 13: 69:The 70:first 71:week 72:was 73:awkward.
+moment 14: 74:Now 75:the 76:room 77:is 78:empty 79:by 80:nine 81:fifteen,
+moment 15: 82:and 83:the 84:work 85:starts 86:before
+moment 16: 87:the 88:coffee 89:is 90:cold.
+
+You assign the planning BEFORE anyone plans. A Sonnet planner does everything you do not pass up to Opus (which costs much more per decision). Each moment has four decisions: picture (a picture or stay on the speaker, and which), slant (the slanted word), big (the huge word), in (the way in).
+Pass up only the kinds the abilities sheet says Sonnet is worse at. Answer with ONLY JSON: {"picture": [moment numbers], "slant": [...], "big": [...], "in": [...]} (empty lists are fine).

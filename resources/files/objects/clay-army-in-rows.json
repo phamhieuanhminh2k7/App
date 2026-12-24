@@ -1,0 +1,38 @@
+{
+ "front": {
+  "file": "clay-army-in-rows.png",
+  "picture": [
+   1024,
+   570
+  ],
+  "stands": [
+   513.4,
+   355.7
+  ],
+  "object": [
+   63,
+   63,
+   910,
+   507
+  ],
+  "faces": "almost straight at the viewer"
+ },
+ "turned": {
+  "file": "clay-army-in-rows-turned.png",
+  "picture": [
+   1024,
+   612
+  ],
+  "stands": [
+   489.8,
+   356.6
+  ],
+  "object": [
+   63,
+   63,
+   921,
+   549
+  ],
+  "faces": "three quarters, turned to the right"
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "front": {
+  "file": "clay-magnifying-glass.png",
+  "picture": [
+   694,
+   1024
+  ],
+  "stands": [
+   287.6,
+   944.0
+  ],
+  "object": [
+   63,
+   63,
+   510,
+   961
+  ],
+  "faces": "almost straight at the viewer"
+ },
+ "turned": {
+  "file": "clay-magnifying-glass-turned.png",
+  "picture": [
+   646,
+   1024
+  ],
+  "stands": [
+   269.2,
+   920.5
+  ],
+  "object": [
+   63,
+   63,
+   466,
+   961
+  ],
+  "faces": "three quarters, turned to the right"
+ }
+}

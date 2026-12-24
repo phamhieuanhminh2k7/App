@@ -1,0 +1,78 @@
+{
+ "front": {
+  "file": "clay-phone.png",
+  "picture": [
+   700,
+   1024
+  ],
+  "stands": [
+   286.8,
+   945.1
+  ],
+  "object": [
+   63,
+   63,
+   513,
+   938
+  ],
+  "faces": "almost straight at the viewer",
+  "corners": {
+   "screen": [
+    [
+     90.2,
+     91.3
+    ],
+    [
+     480.7,
+     95.2
+    ],
+    [
+     471.4,
+     916.6
+    ],
+    [
+     99.5,
+     904.1
+    ]
+   ]
+  }
+ },
+ "turned": {
+  "file": "clay-phone-turned.png",
+  "picture": [
+   624,
+   1024
+  ],
+  "stands": [
+   256.5,
+   914.5
+  ],
+  "object": [
+   63,
+   63,
+   436,
+   938
+  ],
+  "faces": "three quarters, turned to the right",
+  "corners": {
+   "screen": [
+    [
+     109.2,
+     109.1
+    ],
+    [
+     419.9,
+     89.5
+    ],
+    [
+     412.3,
+     849.0
+    ],
+    [
+     116.5,
+     912.9
+    ]
+   ]
+  }
+ }
+}

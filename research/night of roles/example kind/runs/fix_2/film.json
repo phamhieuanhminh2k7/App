@@ -1,0 +1,419 @@
+[
+ {
+  "s": 0,
+  "e": 2.75,
+  "from": 0,
+  "to": 7,
+  "slant": null,
+  "big": 6,
+  "at": "bottom",
+  "in": "cut",
+  "obj": null,
+  "ms": [
+   1
+  ],
+  "agent": "word_behind",
+  "set": {
+   "word": "only"
+  },
+  "view": 0
+ },
+ {
+  "s": 2.75,
+  "e": 4.95,
+  "from": 8,
+  "to": 12,
+  "slant": 11,
+  "big": null,
+  "at": "top",
+  "in": "cut",
+  "obj": null,
+  "ms": [
+   2
+  ],
+  "agent": "talk",
+  "set": {},
+  "view": 0
+ },
+ {
+  "s": 4.95,
+  "e": 6.99,
+  "from": 13,
+  "to": 17,
+  "slant": 14,
+  "big": null,
+  "at": "left",
+  "in": "cut",
+  "obj": null,
+  "ms": [
+   3
+  ],
+  "agent": "face_brackets",
+  "set": {
+   "label": "me",
+   "on": 17
+  },
+  "view": 0
+ },
+ {
+  "s": 6.99,
+  "e": 12.15,
+  "from": 18,
+  "to": 30,
+  "slant": null,
+  "big": null,
+  "at": "bottom",
+  "in": "blur",
+  "obj": null,
+  "ms": [
+   4,
+   5,
+   6
+  ],
+  "agent": "head_labels",
+  "set": {
+   "labels": [
+    {
+     "text": "invoice",
+     "on": 21
+    },
+    {
+     "text": "charge",
+     "on": 25
+    },
+    {
+     "text": "angry customer",
+     "on": 29
+    }
+   ]
+  },
+  "view": 0
+ },
+ {
+  "s": 12.15,
+  "e": 14.65,
+  "from": 31,
+  "to": 36,
+  "slant": 32,
+  "big": 36,
+  "at": "left",
+  "in": "whip",
+  "obj": null,
+  "ms": [
+   7
+  ],
+  "agent": "speaker_page",
+  "set": {
+   "word": "important"
+  },
+  "view": 0
+ },
+ {
+  "s": 14.65,
+  "e": 17.16,
+  "from": 37,
+  "to": 42,
+  "slant": 38,
+  "big": 42,
+  "at": "bottom",
+  "in": "flash",
+  "obj": null,
+  "ms": [
+   8
+  ],
+  "agent": "word_behind",
+  "set": {
+   "word": "bottleneck"
+  },
+  "view": 1
+ },
+ {
+  "s": 17.16,
+  "e": 19.06,
+  "from": 43,
+  "to": 47,
+  "slant": 47,
+  "big": null,
+  "at": "top",
+  "in": "cut",
+  "obj": "desk-with-computer",
+  "ms": [
+   9
+  ],
+  "agent": "still_place",
+  "set": {
+   "obj": "desk-with-computer"
+  },
+  "view": 1
+ },
+ {
+  "s": 19.06,
+  "e": 20.55,
+  "from": 48,
+  "to": 51,
+  "slant": 50,
+  "big": null,
+  "at": "top",
+  "in": "cut",
+  "obj": null,
+  "ms": [
+   10
+  ],
+  "agent": "punch_in",
+  "set": {},
+  "view": 1
+ },
+ {
+  "s": 20.55,
+  "e": 22.6,
+  "from": 52,
+  "to": 56,
+  "slant": 56,
+  "big": null,
+  "at": "right",
+  "in": "cut",
+  "obj": null,
+  "ms": [
+   11
+  ],
+  "agent": "talk",
+  "set": {},
+  "view": 1
+ },
+ {
+  "s": 22.6,
+  "e": 23.94,
+  "from": 57,
+  "to": 59,
+  "slant": 57,
+  "big": null,
+  "at": "left",
+  "in": "whip",
+  "obj": "standing-man",
+  "ms": [
+   12
+  ],
+  "agent": "punch_in",
+  "set": {
+   "shape": "question",
+   "on": 59
+  },
+  "view": 1
+ },
+ {
+  "s": 23.94,
+  "e": 25.42,
+  "from": 60,
+  "to": 63,
+  "slant": null,
+  "big": null,
+  "at": "left",
+  "in": "cut",
+  "obj": "standing-man",
+  "ms": [
+   12
+  ],
+  "agent": "talk",
+  "set": {
+   "shape": "question",
+   "on": 59
+  },
+  "view": 1
+ },
+ {
+  "s": 25.42,
+  "e": 27.8,
+  "from": 64,
+  "to": 69,
+  "slant": 67,
+  "big": 69,
+  "at": "bottom",
+  "in": "cut",
+  "obj": null,
+  "ms": [
+   13
+  ],
+  "agent": "word_behind",
+  "set": {
+   "word": "once"
+  },
+  "view": 1
+ },
+ {
+  "s": 27.8,
+  "e": 30.1,
+  "from": 70,
+  "to": 75,
+  "slant": 75,
+  "big": null,
+  "at": "top",
+  "in": "cut",
+  "obj": null,
+  "ms": [
+   14
+  ],
+  "agent": "talk",
+  "set": {},
+  "view": 1
+ },
+ {
+  "s": 30.1,
+  "e": 32.93,
+  "from": 76,
+  "to": 83,
+  "slant": 83,
+  "big": null,
+  "at": "bottom",
+  "in": "whip",
+  "obj": "pile-of-paper",
+  "ms": [
+   15
+  ],
+  "agent": "object_row",
+  "set": {
+   "obj": "pile-of-paper",
+   "count": 2,
+   "number": "200",
+   "on": 81
+  },
+  "view": 1
+ },
+ {
+  "s": 32.93,
+  "e": 34.87,
+  "from": 84,
+  "to": 88,
+  "slant": null,
+  "big": 88,
+  "at": "top",
+  "in": "cut",
+  "obj": "phone-blank-screen",
+  "ms": [
+   16
+  ],
+  "agent": "talk",
+  "set": {
+   "obj": "phone-blank-screen",
+   "act": "none",
+   "on": 88
+  },
+  "view": 2
+ },
+ {
+  "s": 34.87,
+  "e": 39.68,
+  "from": 89,
+  "to": 101,
+  "slant": null,
+  "big": null,
+  "at": "left",
+  "in": "blur",
+  "obj": null,
+  "ms": [
+   17,
+   18
+  ],
+  "agent": "counting_card",
+  "set": {
+   "label": "3 weeks to 4 days",
+   "from": 21,
+   "to": 4,
+   "unit": "days",
+   "on": 100
+  },
+  "view": 2
+ },
+ {
+  "s": 39.68,
+  "e": 41.51,
+  "from": 102,
+  "to": 106,
+  "slant": 105,
+  "big": null,
+  "at": "top",
+  "in": "cut",
+  "obj": null,
+  "ms": [
+   19
+  ],
+  "agent": "punch_in",
+  "set": {},
+  "view": 2
+ },
+ {
+  "s": 41.51,
+  "e": 42.94,
+  "from": 107,
+  "to": 109,
+  "slant": null,
+  "big": 109,
+  "at": "left",
+  "in": "whip",
+  "obj": "office-tower",
+  "ms": [
+   20
+  ],
+  "agent": "talk",
+  "set": {
+   "obj": "office-tower",
+   "act": "rise",
+   "on": 107
+  },
+  "view": 2
+ },
+ {
+  "s": 42.94,
+  "e": 44.08,
+  "from": 110,
+  "to": 112,
+  "slant": 112,
+  "big": 111,
+  "at": "bottom",
+  "in": "flash",
+  "obj": null,
+  "ms": [
+   21
+  ],
+  "agent": "punch_in",
+  "set": {
+   "word": "page"
+  },
+  "view": 2
+ },
+ {
+  "s": 44.08,
+  "e": 45.78,
+  "from": 113,
+  "to": 117,
+  "slant": 117,
+  "big": null,
+  "at": "top",
+  "in": "cut",
+  "obj": null,
+  "ms": [
+   22
+  ],
+  "agent": "talk",
+  "set": {},
+  "view": 2
+ },
+ {
+  "s": 45.78,
+  "e": 49.06,
+  "from": 118,
+  "to": 124,
+  "slant": 121,
+  "big": 124,
+  "at": "top",
+  "in": "blur",
+  "obj": "desk-with-computer",
+  "ms": [
+   23
+  ],
+  "agent": "still_place",
+  "set": {
+   "obj": "desk-with-computer"
+  },
+  "view": 2
+ }
+]

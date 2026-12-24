@@ -15,7 +15,9 @@ Y = os.path.join(APP, "research", "kinds by skill", "words on screen", "app run"
 SHEET = os.path.join(HERE, "sheet of words on screen.md"); RUNS = os.path.join(HERE, "runs")
 read = lambda *p: open(os.path.join(*p), encoding="utf-8").read()
 WHO = {"a": ("opus", "Opus with the skill"), "b": ("opus", "Opus, short order, no skill"), "c": ("sonnet", "Sonnet with the skill"), "d": ("sonnet", "Sonnet, skill and sheet"),
-       "e": ("sonnet", "Sonnet plans, Opus checks"), "f": ("opus", "Opus takes some moments, Sonnet the rest")}
+       "e": ("sonnet", "Sonnet plans, Opus checks"), "f": ("opus", "Opus first, by the abilities sheet"), "g": ("sonnet", "Router with the sheet"), "g2": ("sonnet", "Router, own judgement"),
+       "h": ("sonnet", "Sonnet passes up, with sheet"), "h2": ("sonnet", "Sonnet passes up, own judgement")}
+ABILITIES = os.path.join(HERE, "abilities.md")
 
 def layers():
     import flow_tools_night
@@ -34,9 +36,22 @@ VERIFY = """A cheaper planner has planned a "words on screen" short from the sam
 ANSWER with only this JSON:
 {"changes":{"3":{"picture":["new line"]},"7":{"motion":[]}},"join":[]}
 Under a moment's number: only the agents whose lines you rewrite (an empty list takes that agent out). "join": numbers of moments that become one with the next."""
-TAKE = """You will NOT plan the whole video. A cheaper planner plans the rest after you. First decide which moments of this video you must take yourself, because a cheaper planner would get them wrong (the big idea, the hero moments, the hardest pictures, the opening and the end - your judgement; as few as that allows). Plan ONLY those, in the form below; leave every other unit out.
-"""
-REST = """Another planner has already taken some moments (given below). Their units are done: do not plan them again. Plan EVERY OTHER unit, in the same form, so that it fits what is taken."""
+ANSWER_FORM = """ANSWER with only this JSON: {"fixed":[{"units":[3],"agent":"reader","lines":["..."]}]}
+"agent" is one of the catalogue; "lines" are what that agent must do on those units, one or two checkable lines, as short as possible (an empty list: that agent is not called there). Nothing else."""
+OPUS_FIRST = """You will NOT plan this video. A cheaper planner (Sonnet) plans it after you. Your sheet of abilities (among your own resources) says, measured, which KINDS of decision Sonnet does as well as you and which it does worse. Do not guess beyond the sheet: take ONLY the decisions of the kinds it says to pass up, only on the moments where they matter, and write just those lines.
+""" + ANSWER_FORM
+OPUS_ASKED = """You do not plan this video. A cheaper planner plans it and passes single decisions up to you. Write the lines for exactly the decisions in the list, no others.
+""" + ANSWER_FORM
+DONE_ALREADY = """\n\nSOME DECISIONS ARE NOT YOURS: a stronger planner takes the ones listed to you (units and agent). Plan the whole video, but leave that agent's line out of the moment that holds those units."""
+UP = """\n\nPASSING UP: you plan straight through. When you reach a single decision you cannot make as well as the stronger planner (Opus), do not leave it guessed: give your best line AND add the decision to "up" beside "phrases", which is sent to it:
+{"hero":"word","phrases":[...],"up":[{"units":[3],"agent":"reader","question":"one short line"}]}
+An empty "up" is a good answer. Each entry costs money."""
+BY_SHEET = " Which decisions those are is measured and written in your sheet of abilities (among your own resources): pass up the kinds it names, on the moments where they matter, and nothing else."
+BY_SELF = " Judge for yourself which those are."
+def router_text(by_sheet):
+    return ("You assign the work of planning a \"words on screen\" short; you do not plan it. A Sonnet planner plans it; a stronger planner (Opus) is called ONLY for the single decisions the cheaper one would get wrong. "
+            "A decision is one agent's line on some units (reader = the word that carries the moment; picture = which drawing and on which words; colour; motion; shapes; layout). The script is given cut into numbered units." + (BY_SHEET if by_sheet else BY_SELF)
+            + "\nANSWER with only this JSON: {\"up\":[{\"units\":[3],\"agent\":\"reader\",\"why\":\"five words\"}]} - an empty list is a good answer; each entry costs money.")
 
 def heads(L):
     """the standing order of each small task, as the layers cut words it"""
@@ -71,18 +86,26 @@ def skill(v):
     model = WHO[v][0]; fixed = [{"name": "The catalogue", "text": CAT}]
     if v == "d": fixed.append({"name": "The sheet of the kind", "text": open(SHEET, encoding="utf-8").read()})
     A = [code("cutter", "Cuts into units", "n_units", ["times", "voice"], ["units"], 100, "cut the script where a screen may end")]
-    if v in "abcd": A.append(one("orchestrator", "Orchestrator", model, ["units"], ["plan"], orchestrator_text(v), 300, "plan the video: moments, who works, what each must do", effort="medium", check="n_plan", fixed=fixed))
-    elif v == "e":
-        R += [res("draft", "Cheap draft"), res("listing", "Draft, a line a moment"), res("verdict", "Second look at the draft")]
-        A += [one("orchestrator", "Cheap planner", "sonnet", ["units"], ["draft"], orchestrator_text("c"), 250, "plan the whole video", effort="medium", check="n_plan", fixed=fixed),
-              code("lister", "Lists the draft", "n_list", ["units", "draft", "times"], ["listing"], 300, "one line a moment"),
-              one("verifier", "Verifier", "opus", ["units", "listing"], ["verdict"], orchestrator_text("c").split("THE JOB FOR THIS KIND")[0] + VERIFY, 350, "check the plan; rewrite only what is worse", effort="medium", fixed=fixed),
-              code("merge", "Joins plan and verdict", "n_merge", ["units", "draft", "verdict", "times"], ["plan"], 400, "apply the changes")]
-    else:
-        R += [res("taken", "Moments the strong planner took"), res("draft", "Cheap draft of the rest")]
-        A += [one("taker", "Strong planner", "opus", ["units"], ["taken"], TAKE + orchestrator_text("c"), 250, "take the moments only you can plan", effort="medium", fixed=fixed),
-              one("orchestrator", "Cheap planner", "sonnet", ["units", "taken"], ["draft"], REST + "\n\n" + orchestrator_text("c"), 300, "plan all the other units", effort="medium", fixed=fixed),
-              code("merge", "Joins the two plans", "n_merge", ["units", "draft", "taken", "times"], ["plan"], 400, "lay them into one")]
+    whole = orchestrator_text("c"); skill_only = whole.split("THE JOB FOR THIS KIND")[0]
+    sheeted = fixed + ([{"name": "The sheet of abilities", "text": read(ABILITIES)}] if v in ("f", "g", "h") else [])
+    def planner(reads, gives, extra="", x=300, fx=fixed, check="n_plan"): return one("orchestrator", "Cheap planner" if v not in "abcd" else "Orchestrator", model if v in "abcd" else "sonnet", reads, gives, (orchestrator_text(v) if v in "abcd" else whole) + extra, x, "plan the video: moments, who works, what each must do", effort="medium", check=check, fixed=fx)
+    def opus(reads, text, x, fx=fixed): return one("verifier", "Strong planner (Opus)", "opus", reads, ["verdict"], skill_only + text, x, "only the decisions that are its own", effort="medium", fixed=fx)
+    merge = lambda x: code("merge", "Joins the two", "n_merge", ["units", "draft", "verdict", "times"], ["plan"], x, "lay them into one")
+    if v in "abcd": A.append(planner(["units"], ["plan"]))
+    else: R += [res("draft", "Cheap plan"), res("verdict", "What Opus wrote")]
+    if v == "e":
+        R += [res("listing", "Draft, a line a moment")]
+        A += [planner(["units"], ["draft"], x=250), code("lister", "Lists the draft", "n_list", ["units", "draft", "times"], ["listing"], 300, "one line a moment"), opus(["units", "listing"], VERIFY, 350), merge(400)]
+    elif v == "f": A += [opus(["units"], OPUS_FIRST, 250, sheeted), planner(["units", "verdict"], ["draft"], DONE_ALREADY), merge(400)]
+    elif v in ("g", "g2"):
+        R += [res("routed", "What the router passes up"), res("flags", "Decisions for Opus")]
+        A += [one("router", "Router", "sonnet", ["units"], ["routed"], router_text(v == "g"), 200, "say which decisions go to Opus", effort="medium", fixed=sheeted),
+              code("ups", "Lists what goes up", "n_ups", ["routed", "units", "times"], ["flags"], 250, "none when nothing goes up"),
+              opus(["flags"], OPUS_ASKED, 300), planner(["units", "flags"], ["draft"], DONE_ALREADY, x=300), merge(400)]
+    elif v in ("h", "h2"):
+        R += [res("flags", "Decisions for Opus")]
+        A += [planner(["units"], ["draft"], UP + (BY_SHEET if v == "h" else BY_SELF), x=200, fx=sheeted),
+              code("ups", "Lists what goes up", "n_ups", ["draft", "units", "times"], ["flags"], 250, "none when nothing goes up"), opus(["flags"], OPUS_ASKED, 300), merge(400)]
     A.append(code("sorter", "Sorts the orders", "n_orders", ["units", "plan", "times"], [f"o_{a}" for a in ("reader", "layout", "colour", "motion", "shapes", "picture")], 500, "one order a called agent; none for the others"))
     crew = lambda tasks: {"crew": {"rule": "one subagent per part", "size": "", "jobs": [{"name": t.split(".")[1], "text": H[t]} for t in tasks]}}
     A.append(one("reader", "Reader", "haiku", ["o_reader"], ["t_reader"], "You are one small worker of the READER agent of a words-on-screen video. Your job below says which table you make.", 600, "key word and loudness of each phrase", kind="crew", y=40, **crew(["reader.key", "reader.volume"])))
@@ -95,16 +118,18 @@ def skill(v):
         A.append(one(f"check_{a}", f"Reviewer of {a}", "haiku", [f"o_{a}", *tabs], [f"r_{a}"], reviewer_text(L, a, tabs), 700, "hold the tables against the director's lines", finds="send_back", back=back, y=40 + 120 * i))
     A.append(code("code_check", "Code checks the tables", "n_check", ["units", "plan", "times", *[f"t_{a}" for a in W]], ["code_remarks"], 750, "name each fault and send it back", finds="send_back", back=W, y=800))
     A.append(code("builder", "Builds the screens", "n_build", ["units", "plan", "times", *[f"t_{a}" for a in W], *[f"r_{a}" for a in ("reader", "layout", "colour", "motion", "shapes", "picture")], "code_remarks"], ["score", "build_notes"], 900, "tables to score; words twice and leftovers repaired"))
-    A.append(code("film", "Makes the film", "n_film", ["score", "build_notes"], ["video"], 1000, "the film with the voice take"))
+    if v in "abcd": A.append(code("film", "Makes the film", "n_film", ["score", "build_notes"], ["video"], 1000, "the film with the voice take"))
+    else: R[:] = [r for r in R if r["id"] != "video"]
     return {"resources": R, "agents": A}
 
 def stand_in():
     """B's own plan and tables as the answers: a free walk through the plumbing"""
     D = os.path.join(APP, "research", "night of roles", "words B layers", "runs", "v2"); j = lambda f: read(D, f)
     P = j("plan.json"); pick = json.loads(j("picture.pick.json")); ok = json.dumps({"issues": [], "feedback": "stand-in"})
-    s = {"real": ["n_units", "n_orders", "n_check", "n_build", "n_list", "n_merge"], "hooks": True, "orchestrator.0": P, "verifier.0": json.dumps({"changes": {"1": {"colour": []}}, "join": []}), "taker.0": P,
+    s = {"real": ["n_units", "n_orders", "n_check", "n_build", "n_list", "n_merge", "n_ups"], "hooks": True, "orchestrator.0": P, "verifier.0": json.dumps({"fixed": [{"units": [6], "agent": "reader", "lines": ["key: leaks"]}]}), "router.0": json.dumps({"up": [{"units": [6], "agent": "reader", "why": "x"}]}),
          "reader.0": j("reader.key.json"), "motion.0": j("motion.enter.json"), "layout.0": j("layout.lines.json"), "colour.0": j("colour.ground.json"), "shapes.0": j("shapes.figure.json"),
          "timer.0": json.dumps({k: {"piece": v["piece"], "on": v.get("on", [])} for k, v in pick.items()}), "dresser.0": json.dumps(pick), "placer.0": json.dumps({k: "" for k in pick})}
+    for a in ("reader", "layout", "colour", "motion", "shapes", "timer", "dresser", "placer"): s[f"{a}.0"] = f"=== t_{a} ===\n" + s[f"{a}.0"]
     for a in ("reader", "layout", "colour", "motion", "shapes", "picture"): s[f"check_{a}.0"] = ok
     return s
 
@@ -146,15 +171,19 @@ def write_skill(v):
     if not os.path.abspath(FS.path(N)).startswith(os.path.abspath(T)): raise SystemExit("stop: the skill would be written outside the test copy")
     d = skill(v); os.path.isfile(FS.path(N)) and os.remove(FS.path(N)); FS.new(N, d)
     os.makedirs(RUNS, exist_ok=True); json.dump({"name": N, **d}, open(os.path.join(HERE, f"flow {v}.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1); return N, d
-def one_run(v):
+def one_run(v, again=None):
+    if again:                                                                    # the app's own "once more from this agent": the builder and the film again, no model
+        vid = again; call("/flow/video/again", {"video": vid, "agent": "builder"}); r, secs, when = follow(vid, v + " again"); say(v, "again ended as", r["state"], f"after {secs} s, {r['credits']} credits"); return keep(v, vid, r, secs, when)
     N, d = write_skill(v); call("/flow/skill", {"name": N, "ops": [{"op": "shape", "to": "upright"}]})
     vid = call("/flow/video/new", {"skill": N, "branch": "main", "title": f"Cramming, {WHO[v][1]}"})["video"]
     call("/flow/video/give", {"video": vid, "resource": "times", "material": {"text": read(TIMES)}}); M = call("/flow/video/add", {"video": vid, "paths": [WAV]})["materials"]["variable"]; call("/flow/video/give", {"video": vid, "resource": "voice", "material": M[-1]["id"]})
     say(v, "the video", vid); call("/flow/video/run", {"video": vid}); r, secs, when = follow(vid, v)
     say(v, "ended as", r["state"], f"after {secs} s, {r['credits']} credits")
+    return keep(v, vid, r, secs, when)
+def keep(v, vid, r, secs, when):
     out = os.path.join(RUNS, v + (" rehearsal" if FREE else "")); os.makedirs(out, exist_ok=True); folder = os.path.join(T, "projects", vid.split("/", 1)[1])
     json.dump({"video": vid, "state": r["state"], "credits": r["credits"], "seconds": secs, "when": when, "steps": {k: {x: s.get(x) for x in ("state", "credits", "seconds", "said", "error")} for k, s in r["steps"].items()}, "says": [[x["who"], x["text"]] for x in r["says"]]}, open(os.path.join(out, "run.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    for rid in ("plan", "draft", "taken", "verdict", "listing", "units", "score", "build_notes", "code_remarks", "r_reader", "r_layout", "r_colour", "r_motion", "r_shapes", "r_picture", "t_reader", "t_layout", "t_colour", "t_motion", "t_shapes", "t_timer", "t_dresser", "t_placer"):
+    for rid in ("plan", "draft", "routed", "flags", "verdict", "listing", "units", "score", "build_notes", "code_remarks", "r_reader", "r_layout", "r_colour", "r_motion", "r_shapes", "r_picture", "t_reader", "t_layout", "t_colour", "t_motion", "t_shapes", "t_timer", "t_dresser", "t_placer"):
         k = r["resources"].get(rid)
         if k and k["v"]:
             c = json.load(open(os.path.join(folder, "flow", rid, f"v{k['v']}.json"), encoding="utf-8")); open(os.path.join(out, rid + ".txt"), "w", encoding="utf-8").write(c["text"])
@@ -186,6 +215,11 @@ if __name__ == "__main__":
     if DO == "call": print(json.dumps(call(ARGS[0], json.loads(ARGS[1]) if len(ARGS) > 1 else None), ensure_ascii=False, indent=1)[:20000])
     elif DO == "skill": print(write_skill(ARGS[0])[0], "written")
     elif DO == "sheet": sheet()
+    elif DO == "again":
+        app = start()
+        try:
+            for v in ARGS: one_run(v, json.load(open(os.path.join(RUNS, v, "run.json"), encoding="utf-8"))["video"])
+        finally: app.terminate(); say("the copy is stopped")
     elif DO not in ("real", "rehearse"): print("say what: rehearse | real a b c d e f | sheet | skill v | call")
     else:
         json.dump({"work": os.path.join(T, "work").replace("\\", "/")}, open(note, "w", encoding="utf-8")); os.makedirs(os.path.join(T, "work"), exist_ok=True)

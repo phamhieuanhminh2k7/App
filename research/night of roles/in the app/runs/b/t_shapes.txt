@@ -1,0 +1,1 @@
+{"4":{"kind":"underline","of":"finished"},"9":{"kind":"bar","from":0,"to":0.33,"at":"third"},"14":{"kind":"count","from":0,"to":37,"at":"thirty-seven"}}

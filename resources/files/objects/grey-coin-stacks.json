@@ -1,0 +1,38 @@
+{
+ "front": {
+  "file": "grey-coin-stacks.png",
+  "picture": [
+   1024,
+   560
+  ],
+  "stands": [
+   524.3,
+   394.5
+  ],
+  "object": [
+   127,
+   24,
+   941,
+   491
+  ],
+  "faces": "almost straight at the viewer, a little to the left"
+ },
+ "turned": {
+  "file": "grey-coin-stacks-turned.png",
+  "picture": [
+   1024,
+   612
+  ],
+  "stands": [
+   510.1,
+   368.0
+  ],
+  "object": [
+   134,
+   24,
+   804,
+   505
+  ],
+  "faces": "three quarters, turned to the right"
+ }
+}

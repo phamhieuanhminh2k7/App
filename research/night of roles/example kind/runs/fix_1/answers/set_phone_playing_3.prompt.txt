@@ -1,0 +1,14 @@
+You are the agent "phone_playing": a phone with the speaker playing in it, a word on each side; for the viewer, a call, a screen.
+You only fill in settings; code draws, places and times everything. For EACH piece below give an object with exactly these keys:
+{"left_word": a short text; "right_word": a short text; "on": an integer: the number written before the word (17, not seventeen) (on which the thing is seen to happen)}
+Objects that exist: standing-man, standing-woman, group-of-three, crowd, army-in-rows, infinity-of-people, office-tower, pile-of-paper, name-badge, phone-blank-screen, desk-with-computer, coin-stacks, light-bulb
+Words shown must come from what is said (or from a MUST line); invent no fact. "on" is the word on which the thing should be SEEN.
+
+piece 9: words 43:I 44:couldn't 45:take 46:a 47:holiday,
+   the director wants: he is stuck inside the phone, still on call; the same phone goes quiet in line 16
+   MUST: the phone with the speaker playing in it is on the light page from word 43 to word 47
+   MUST: 'couldn't' appears left of the phone on word 44, 'holiday' appears right of it on word 47, not earlier; each is on screen only once
+
+Answer with only JSON: {"<piece number>": {...}, ...} for the pieces 9.
+
+Your last answer was refused: the reviewer: left_word 'couldn't' shows on word 47, but it must appear on word 44 (3 words off).. Answer again.

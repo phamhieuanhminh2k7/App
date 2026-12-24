@@ -1,0 +1,38 @@
+{
+ "front": {
+  "file": "grey-office-tower.png",
+  "picture": [
+   524,
+   1024
+  ],
+  "stands": [
+   245.0,
+   941.8
+  ],
+  "object": [
+   58,
+   24,
+   420,
+   987
+  ],
+  "faces": "almost straight at the viewer, a little to the left"
+ },
+ "turned": {
+  "file": "grey-office-tower-turned.png",
+  "picture": [
+   542,
+   1024
+  ],
+  "stands": [
+   265.0,
+   913.7
+  ],
+  "object": [
+   59,
+   24,
+   473,
+   982
+  ],
+  "faces": "three quarters, turned to the right"
+ }
+}

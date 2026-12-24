@@ -1,0 +1,1 @@
+The timer, dresser and placer tables now match the director's lines for all phrases. The three earlier fixes are in place: phrase 7 carries only the title 'test', phrase 14 has no name, and phrase 18 carries only the title 'grade'. The 37% and 47% blocks, the book opening and closing, and the day and sunrise pieces also match their lines.
