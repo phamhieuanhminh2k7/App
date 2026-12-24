@@ -1,0 +1,12 @@
+{
+ "frame": [
+  1080,
+  1920
+ ],
+ "font": "Arial, sans-serif",
+ "colours": {
+  "ground": "#1E37D8"
+ },
+ "least_letter": 0.0208,
+ "captions": "whole line"
+}

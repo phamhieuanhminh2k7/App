@@ -8,7 +8,7 @@
 5. Opus draws richer, but costs five times as much and takes three times as long. Not worth it for this.
 6. Ready parts (the grey objects, a ready person) saved no money and passed less often.
 7. A cheap look at stills works: Haiku was right 24 of 26 times, Sonnet 26 of 26.
-8. Cold test on a kind never used (a recipe): see the lines below.
+8. Cold test, a recipe (never used): 5 of 6 passed at once, 6 of 6 after one retry, $0.37. Watch `cold.mp4`.
 9. The skill for this seat: `.claude/skills/drawer/SKILL.md`.
 10. Judged by stills and code, by me. Nobody watched a piece move. Nothing is heard. You have judged none.
 
@@ -59,5 +59,34 @@ inside a word or ended with dots, `globalAlpha` set instead of multiplied (break
 A thin dark shape on a dark ground that is not writing (candle smoke: 4 of 72 pieces); a pose that reads wrong (a figure
 "sitting"); whether a state is dull. These stay with the look or the user.
 
-## The cold test and the video
-(see below)
+## The cold test and the video (`cold.mp4`, 35 s, silent)
+A fifth kind: a recipe told in steps (list of ingredients, bowl, steps rail, oven with timer, loaf, recipe card). Order =
+b plus the four rules learned (`form.py` LEARNED). Inputs B never shown: a longer recipe, longer names, other numbers.
+| | passed | $ | clock |
+|---|---|---|---|
+| Sonnet draws, 2 calls of 3 pieces | 5 of 6 | $0.303 | 95 s |
+| one retry (the steps rail's box) | 6 of 6 | $0.059 | 32 s |
+| Haiku looks once at each | accepted 5, refused the rail (pale quiet labels) | about $0.004 (ledger in `runs/look_cold`) | 10 s |
+| total | | **$0.37, $0.061 a piece** | about 2.5 min of models |
+The video runs on the floor of `design to film/` unchanged (`job/`, `makejob.py`); plan and timing written by my code,
+no leader call. Floor's check: only "much of the frame bare" (4 stretches). Seen in stills: pale quiet labels in the rail,
+captions small, pieces simple and flat. My eye on the six: all readable; no dark-on-dark.
+
+## What a new kind's first video should now cost
+Pieces: about $0.066 each passing, so 6 to 8 pieces $0.40 to $0.55 (measured for 6: $0.37). With the leader (Opus, about
+$0.12) and Haiku workers ($0.01 to $0.03) as measured by others tonight: **about $0.55 to $0.70**, against $0.70 to $0.98
+measured by design to film (11 to 13 abilities there, so part of the gap is fewer pieces). The clear gain is the repair:
+about a third of the drawing with a piece-by-piece retry (d b: $0.18 on $0.57), against more than the drawing there.
+
+## Limits
+One or two runs of each way; 12 pieces that I wrote the state lines for; my eye and code's checks were also what I
+improved during the test (contrast, squeeze and broken-word checks added after first seeing a to c; all runs were
+checked again with the final checks). The slot test is not a whole video. The floor does not yet read a piece's own
+texts in its every-frame check.
+
+## Money and files
+Model calls about $12 at API prices (ways a to g, looks, cold; `runs/*/ledger.jsonl`), Opus $2.59 of it. `specs.py`
+(the 12 pieces), `form.py`, `draw.py`, `retry.py`, `look.py`, `piececheck.py` + `harness.mjs` + `page.js`, `parts.js`,
+`cold_specs.py`, `cold.py`, `makejob.py`, `tally.py`. Sheets: `runs/<way>/sheet_0.png`, `sheet_1.png`. Nothing changed
+in `engine/`, `preview/`, `phone/`, `skills/`, `projects/`; the one new folder outside is `.claude/skills/drawer/`.
+I made no commit.
