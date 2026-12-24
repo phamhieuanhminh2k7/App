@@ -1,0 +1,95 @@
+{
+ "pace": "breaths",
+ "frame": "window",
+ "window": 608,
+ "keep": [
+  {
+   "from": "Time to leave the",
+   "to": "River Camp",
+   "near": 96,
+   "why": "the morning place"
+  },
+  {
+   "from": "Welcome to Sisters",
+   "to": "Rock",
+   "near": 177,
+   "why": "where"
+  },
+  {
+   "from": "So I'm gonna go see",
+   "to": "find it",
+   "near": 220,
+   "why": "he goes looking"
+  },
+  {
+   "at": [
+    242.1,
+    243.4
+   ],
+   "why": "do you hear that"
+  },
+  {
+   "at": [
+    246.6,
+    252.2
+   ],
+   "why": "the cave, no word"
+  },
+  {
+   "at": [
+    255.9,
+    257.7
+   ],
+   "why": "so cool"
+  },
+  {
+   "from": "My mood is",
+   "to": "better now",
+   "near": 267,
+   "why": "the day turns"
+  },
+  {
+   "from": "It's about eight",
+   "to": "day use area",
+   "near": 383,
+   "why": "next place, next hour"
+  },
+  {
+   "from": "Of course when",
+   "to": "heating up dinner",
+   "near": 398,
+   "why": "his dry joke"
+  },
+  {
+   "from": "so I'm gonna",
+   "to": "close call tonight",
+   "near": 462,
+   "why": "still open"
+  },
+  {
+   "from": "am back at",
+   "to": "better than",
+   "near": 504,
+   "why": "the answer"
+  },
+  {
+   "from": "and besides",
+   "to": "the sunset",
+   "near": 514,
+   "why": "why it is a good one"
+  },
+  {
+   "at": [
+    519.4,
+    523.6
+   ],
+   "why": "the view, no word"
+  },
+  {
+   "from": "my friends",
+   "to": "beautiful tomorrow",
+   "near": 527,
+   "why": "his goodnight"
+  }
+ ]
+}

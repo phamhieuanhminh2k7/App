@@ -52,3 +52,47 @@ are not going to wasted, they are going to be a part of the short form content. 
   Do not commit to git. Stop every program you started. Paths RELATIVE to the app's folder (its name has accents).
 - Keep `FAILURES.md` as types (see `research/kinds by skill/BRIEF.md`, the section FAILURES). Plain words; a guess
   is marked; never state as proven what was not tried.
+
+## The owner's words of 24 December, morning (these sharpen everything above)
+"Each person got their own goals for the video. However, one thing I am for sure is that they dont want their videos
+have the edit style look that much like others. People are applying using Claude for the work, but every Claude
+videos feel like the same." "At first, based on the videos in the past, you do have to ... know what type of editing
+they want. Do they want everything in the background being cut out like using a green screen, and being left with
+them saying animation, or for normal user, we cant add animation anywhere as it should be there when needed only, and
+there should be some moments needed to keep them as raw footage." For a person whose goal is rawness: "we should add
+some very little animation ... We would need a subtitle, and very little animation that dont ruin the rawness of the
+video." "There are animation layer as well. There might be somebody talking about research, and they would want to
+show you the research on screen, or research folder animation. There might be people explaining about the mechanism
+of something." "You gotta based on the script, analyze or knowing if they are talking shit, and they dont need
+animation, or they want animation or visualization, but they cant. I personally dont think it is that hard to tell."
+"We should also have a skill for subtitle and cutting only as a lot will need them. For this type of video, we will
+focus on keep the price stupidly cheap by using sonnet or haiku model only. It will be a packed skill/workflow in our
+app, and they will make some change to customize for their ideas only." And the go: "Build several skills/workflows
+at once ... It is fine to run them all simutaniously. Just pay attention to the CPU of this PC."
+
+## What follows from them (agreed with him in the talk)
+- The four looks of the kit (raw, clean, playful, calm) are only the SKIN, the smallest layer; used as presets they
+  make every video alike, which is the fault he names. The layers of an edit, top down (not a closed list: find more):
+  1 what the picture is made of (the raw footage full frame, or the person cut out over made animation, or a split);
+  2 how much is added and when (all the time, or only when needed); 3 what stays untouched raw; 4 what calls for an
+  addition; 5 the animation that SHOWS THE SUBJECT (the research on screen, a folder opening, a mechanism drawn, a
+  number, a place); 6 the rhythm of cutting; 7 the skin. A person's file answers all of them from their own videos;
+  the skin comes last and from their own footage.
+- THE READING OF THE SCRIPT: a cheap model reads the transcript with the notes on what is in the picture and marks
+  every sentence: **talk** (chat, opinion, joke: nothing but subtitles), **already shown** (the thing is in the
+  picture: nothing, or a small push-in), **wants a picture** (a number, a comparison, a place, how something works, a
+  source or research, a thing referred to but not shown: the fitting part is laid in). More marks will turn up: add
+  them. The person's file bounds how many "wants a picture" moments get anything.
+- "Very little animation that keeps it raw", as a first proposal to be judged on pictures: a small push-in on one
+  stressed word; one hand-drawn underline in the subtitle; a number taped on only when a number is said; at most 3 or
+  4 a minute; never over the face; none in the first seconds or at a moment of feeling.
+- THE PACK: cutting and subtitles only, almost all code, a cheap model only where a judgement is needed. Target: under
+  200 credits a short (measure it). It ships in the app as a ready project; a user changes small things only.
+- Sameness is the test: three finished shorts and three person files; a fresh agent must be able to match them.
+
+## The CPU rule (the owner's brother shut the PC down over the load)
+Several leads work at once, so EVERY heavy program (ffmpeg, speech-to-text, Chrome, a render, a model that looks at
+video) runs inside the engine's one lock for heavy work, which now queues fairly: read `engine/safe.py` (`heavy`) and
+`engine/programs.py` (`run`) and use them from your own scripts too (import them; `python engine/safe.py` shows who
+works and who waits). Never start a heavy program outside that lock. ffmpeg with `-threads 6`, faster-whisper with
+`cpu_threads=6`. Thinking and writing may run side by side; rendering never does.

@@ -1,0 +1,89 @@
+{
+ "pace": "breaths",
+ "frame": "window",
+ "window": 810,
+ "keep": [
+  {
+   "from": "it is about seven",
+   "to": "sleeping tonight",
+   "near": 343,
+   "why": "the question of the day: his own hook"
+  },
+  {
+   "from": "I'm a little bit frazzled today",
+   "to": "game cartridges",
+   "near": 108.7,
+   "why": "his trouble, in his words"
+  },
+  {
+   "from": "Welcome to Sisters",
+   "to": "Rock",
+   "near": 177,
+   "why": "where"
+  },
+  {
+   "from": "So I'm gonna go see",
+   "to": "find it",
+   "near": 220,
+   "why": "he goes looking"
+  },
+  {
+   "at": [
+    242.1,
+    243.4
+   ],
+   "why": "do you hear that"
+  },
+  {
+   "at": [
+    246.6,
+    252.2
+   ],
+   "why": "the cave, no word"
+  },
+  {
+   "at": [
+    255.9,
+    257.7
+   ],
+   "why": "so cool"
+  },
+  {
+   "from": "My mood is",
+   "to": "better now",
+   "near": 267,
+   "why": "the day turns"
+  },
+  {
+   "from": "It's about eight",
+   "to": "day use area",
+   "near": 383,
+   "why": "next place, next hour"
+  },
+  {
+   "from": "it's gonna be a close call",
+   "to": "tonight",
+   "near": 467,
+   "why": "still open"
+  },
+  {
+   "from": "am back at",
+   "to": "better than",
+   "near": 504,
+   "why": "the answer"
+  },
+  {
+   "at": [
+    519.4,
+    523.6
+   ],
+   "why": "the view, no word"
+  },
+  {
+   "from": "my friends",
+   "to": "beautiful tomorrow",
+   "near": 527,
+   "why": "his goodnight"
+  }
+ ]
+}

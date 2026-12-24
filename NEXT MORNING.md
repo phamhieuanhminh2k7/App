@@ -1,3 +1,21 @@
+# STATE AT 08:50 ON 24 DECEMBER (newest; read this first)
+- The owner woke, talked the direction through, and said go: `research/raw to short/BRIEF.md` now ends with his words
+  of this morning, the layers of an edit, the reading of the script (talk / already shown / wants a picture), the
+  cheap pack, and the CPU rule (every heavy program inside the engine's lock `safe.heavy`; several leads may think at
+  once, rendering queues).
+- RUNNING since 08:50, each leaving every step finished on disk: (1) THE PACK `research/raw to short/pack/` (Haiku in
+  the engine, the reading, cut + subtitles as a ready project under 200 credits, "very little animation" on top,
+  files for the owner in `C:\Users\Quan\raw-work\pack\for the owner\`); (2) kind 4 "one person explains"
+  `research/raw to short/explains/` (the subject shown; three compositions incl. the person cut out; two people side
+  by side); (3) kind 1 "steps to a result" `research/raw to short/steps/`; (4) since 08:00 kind 3 "a day in pieces"
+  `research/raw to short/day in pieces/` (skill `raw-day` written; `before and after.jpg` and `best.mp4` exist in
+  `C:\Users\Quan\raw-work\day in pieces\for the owner\`; not yet looked at by Claude, not yet sent).
+- NOT started: kinds 2 (find the fault), 5 (do as my body does), 6 (just watch): briefs like the three above.
+- Weekly usage was at 95% at 08:45: a cut is likely. To resume a lead: read its folder, say which steps are done
+  (a step is done when its file exists AND its pictures were looked at), finish the rest.
+- For the owner when he is back: the marked transcript, the three "how much animation" clips, the compositions; his
+  open question from Claude: none pending.
+
 # STATE AT 07:45 ON 24 DECEMBER (newest; read this first)
 - The owner's brother shut the PC down at about 06:00 because the CPU stood at 100%. THE OWNER'S NEW RULE: "dont use
   that much of the CPU or GPU, may be 70%-80% only". So: ONE heavy program at a time (ffmpeg, speech-to-text, Chrome,

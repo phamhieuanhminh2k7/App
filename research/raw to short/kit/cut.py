@@ -62,8 +62,8 @@ def pieces(S, plan):
         start = None
         for q, ix in enumerate(run):                                           # the cut before each run, and after it
             i, j = ix[0], ix[-1]; before = T[i - 1]["e"] if i else 0.; after = T[j + 1]["s"] if j + 1 < len(T) else S.long
-            lo = max(before - .01, T[i]["s"] - (to_ * .45 if q else .12)); ca, da = (max(lo, T[i]["s"] - .4), S.level(max(lo, 0))) if T[i]["s"] - before > .05 and S.clean(S.level(max(lo, 0))) else S.quietest(max(0, min(before - .02, T[i]["s"] - .02)), T[i]["s"] + .02)
-            hi = min(after + .01, T[j]["e"] + (to_ * .55 if q + 1 < len(run) else .3)); cb, dd = (hi, S.level(hi)) if after - T[j]["e"] > .05 and S.clean(S.level(hi)) else S.quietest(T[j]["e"] - .02, max(after + .02, T[j]["e"] + .02)) if after - T[j]["e"] < .3 else S.quietest(T[j]["e"], hi)
+            lo = max(before - .01, T[i]["s"] - (to_ * .45 if q else .12)); ca, da = (max(lo, T[i]["s"] - .4), S.level(max(lo, 0))) if T[i]["s"] - before > .05 and S.clean(S.level(max(lo, 0))) else S.quietest(max(0, min(before - .02, T[i]["s"] - .02), T[i]["s"] - NEAR), T[i]["s"] + .02)
+            hi = min(after + .01, T[j]["e"] + (to_ * .55 if q + 1 < len(run) else .3)); cb, dd = (hi, S.level(hi)) if after - T[j]["e"] > .05 and S.clean(S.level(hi)) else S.quietest(T[j]["e"] - .02, max(after + .02, T[j]["e"] + .02)) if after - T[j]["e"] < .3 else S.quietest(T[j]["e"], min(hi, T[j]["e"] + NEAR))
             if T[i]["s"] - before > .1: ca, da = S.settle(ca, -1, max(before + .03, T[i]["s"] - .35))
             if after - T[j]["e"] > .1: cb, dd = S.settle(cb, 1, min(after - .03, T[j]["e"] + .4))
             out.append({"a": ca, "b": max(cb, ca + .1), "da": da, "dd": dd, "w": ix, "why": why, "new": q == 0})
@@ -96,6 +96,7 @@ def pieces(S, plan):
         if p["b"] - t > .05 or not marks: cut.append({**p, "a": t, "b": p["b"], "by": 1})
     return cut, sorted(log, key=lambda r: r["from"])
 def track(S, name): return S.d["track"][name], S.d["track"]["rate"]
+NEAR = .7                                                                      # in a loud place (sea, wind) the quietest moment is looked for this near to the word, not seconds away
 WINDOW = 1180                                                                  # height of the picture when a wide film stands as a window on a ground: the ground below is room for words and things
 def wanted(S, P, how):
     """"auto": a wide film in which the cut-out face would be over 28 % of the height gets a window, else the full upright frame"""
@@ -118,7 +119,7 @@ def framed(S, p, how, high=H):
         out.append(c)
     k = rate | 1; out = np.convolve(np.pad(out, k // 2, "edge"), np.ones(k) / k, "valid"); return np.clip(out, share / 2, 1 - share / 2), what + ", followed"
 def cut(seen, plan, out, tell=print):
-    S = Source(seen); I = S.I; P, log = pieces(S, plan); how = wanted(S, P, plan.get("frame", "auto")); whole = how == "whole"; window = how == "window"; hh = WINDOW if window else H; F, rate = track(S, "face"); T, words, face, joins, snd, rows, N = S.T, [], [], [], [], [], 0; tails = []
+    S = Source(seen); I = S.I; P, log = pieces(S, plan); how = wanted(S, P, plan.get("frame", "auto")); whole = how == "whole"; window = how == "window"; hh = clampi(plan.get("window") or WINDOW, 608, WINDOW) // 2 * 2 if window else H; F, rate = track(S, "face"); T, words, face, joins, snd, rows, N = S.T, [], [], [], [], [], 0; tails = []
     if not P: raise Wrong("nothing is left after the cut")
     for f in (out, out[:-4] + ".json"): os.path.isfile(f) and os.remove(f)     # an older or half-made film must never be taken for this one
     sw, sh = (W, round(I["h"] * W / I["w"] / 2) * 2) if whole or I["w"] / I["h"] < W / H else (round(I["w"] * hh / I["h"] / 2) * 2, hh); share = min(1., W / sw)
@@ -155,7 +156,7 @@ def cut(seen, plan, out, tell=print):
     wav(out + ".wav", np.concatenate(snd)); subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-y", "-i", out + ".silent.mp4", "-i", out + ".wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-shortest", "-movflags", "+faststart", out], check=True, **QUIET); os.remove(out + ".silent.mp4"); os.remove(out + ".wav")
     for a, b in zip(words, words[1:]): a["gap"] = round(b["s"] - a["e"], 2)
     if words: words[-1]["gap"] = round(N / FPS - words[-1]["e"], 2)
-    d = {"n": N, "long": round(N / FPS, 2), "words": words, "joins": joins, "face": face, "source": S.f, "talk_db": S.talk, "whole": whole, "window": WINDOW if window else None, "cuts": S.d["cuts"], "film": I}; save(out[:-4] + ".json", d); bad = [j for j in joins if not j["clean"] and not j["noisy"]]; loud = [j for j in joins if not j["clean"] and j["noisy"]]
+    d = {"n": N, "long": round(N / FPS, 2), "words": words, "joins": joins, "face": face, "source": S.f, "talk_db": S.talk, "whole": whole, "window": hh if window else None, "cuts": S.d["cuts"], "film": I}; save(out[:-4] + ".json", d); bad = [j for j in joins if not j["clean"] and not j["noisy"]]; loud = [j for j in joins if not j["clean"] and j["noisy"]]
     t = [f"CUT: {I['long']:.1f} s raw -> {N / FPS:.1f} s. {len(P)} pieces, {len(joins)} joins; {len(joins) - len(bad) - len(loud)} of them lie in silence (at least {CLEAN} dB under the voice)" + (f"; {len(loud)} lie between words, but the place itself is loud there (8 to {CLEAN} dB under the voice): the noise may jump at {', '.join(f'{j['f'] / FPS:.2f}' for j in loud)} s" if loud else "") + ("" if not bad else "; IN OR NEAR A VOICE, listen: " + ", ".join(f"{j['f'] / FPS:.2f} s ({max(j['db']):.0f} dB)" for j in bad)), "", "THE FILM NOW", *rows, "", "WHAT WENT, AND WHY (raw seconds)", *[f"{r['from']:7.2f} to {r['to']:7.2f}  {r['to'] - r['from']:5.2f} s  {r['why']}" + (f": \"{r['words'][:140]}\"" if r["words"] else "") for r in log if r["to"] - r["from"] > .1 or r["words"]], "", "THE WORDS NOW (second of each)", " ".join(f"{w['w']}{'*' if w.get('stress') else ''}@{w['s']:.2f}" for w in words)]
     with open(out[:-4] + ".cut.txt", "w", encoding="utf-8") as h: h.write("\n".join(t) + "\n")
     tell(t[0]); return d

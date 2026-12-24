@@ -1,0 +1,78 @@
+{
+ "look": "C:/Users/Quan/raw-work/day in pieces/looks/jason.json",
+ "moves": [],
+ "lasting": {
+  "show": "route",
+  "title": "Where do I sleep tonight?",
+  "title at": 0.3,
+  "sign": "pin",
+  "turned": 90,
+  "steps": [
+   {
+    "at": 0.3,
+    "shot": false,
+    "place": [
+     -124.284,
+     42.06
+    ],
+    "say": "Chetco River Camp"
+   },
+   {
+    "on": "Welcome to Sisters",
+    "shot": {
+     "word": "Sisters Rock"
+    },
+    "place": [
+     -124.404,
+     42.594
+    ],
+    "via": [
+     [
+      -124.36,
+      42.13
+     ],
+     [
+      -124.4,
+      42.3
+     ],
+     [
+      -124.41,
+      42.42
+     ]
+    ],
+    "say": "Sisters Rock"
+   },
+   {
+    "on": "about eight",
+    "shot": {
+     "word": "Humbug"
+    },
+    "stamp": "about 8 PM",
+    "place": [
+     -124.437,
+     42.687
+    ],
+    "say": "Humbug",
+    "mark": "cross",
+    "mark on": "day use"
+   },
+   {
+    "on": "am back at",
+    "shot": {
+     "at": 54
+    },
+    "place": [
+     -124.404,
+     42.594
+    ],
+    "say": "Sisters Rock",
+    "mark": "tick",
+    "mark on": "known quantity"
+   }
+  ]
+ },
+ "turns": "auto",
+ "captions": {
+  "place": 0.355
+ }
+}

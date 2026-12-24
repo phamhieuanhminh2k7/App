@@ -1,0 +1,44 @@
+{
+ "look": "C:/Users/Quan/raw-work/day in pieces/looks/jason.json",
+ "moves": [],
+ "lasting": {
+  "show": "list",
+  "title": "Where do I sleep tonight?",
+  "title at": 0.3,
+  "room": [
+   70,
+   1170,
+   1010,
+   1500
+  ],
+  "steps": [
+   {
+    "on": "it says no camping",
+    "say": "This parking lot",
+    "mark": "?"
+   },
+   {
+    "on": "at Humbug",
+    "say": "Humbug State Park",
+    "stamp": "about 8 PM",
+    "mark": "cross",
+    "mark on": "day use"
+   },
+   {
+    "on": "it's gonna be a close",
+    "say": "By the beach",
+    "mark": "?"
+   },
+   {
+    "on": "am back at",
+    "say": "Sisters Rock",
+    "mark": "tick",
+    "mark on": "known quantity"
+   }
+  ]
+ },
+ "turns": "auto",
+ "captions": {
+  "place": 0.56
+ }
+}

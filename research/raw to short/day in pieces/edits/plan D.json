@@ -1,0 +1,90 @@
+{
+ "pace": "breaths",
+ "frame": "window",
+ "window": 608,
+ "keep": [
+  {
+   "from": "it is about seven",
+   "to": "sleeping tonight",
+   "near": 343,
+   "why": "the question of the day: his own hook"
+  },
+  {
+   "from": "I'm heading north",
+   "to": "in Oregon",
+   "near": 88,
+   "why": "the way, with his own time stamp"
+  },
+  {
+   "from": "Welcome to Sisters",
+   "to": "Rock",
+   "near": 177,
+   "why": "where"
+  },
+  {
+   "at": [
+    242.1,
+    243.4
+   ],
+   "why": "do you hear that"
+  },
+  {
+   "at": [
+    246.6,
+    252.2
+   ],
+   "why": "the cave, no word"
+  },
+  {
+   "at": [
+    255.9,
+    257.7
+   ],
+   "why": "so cool"
+  },
+  {
+   "from": "My mood is",
+   "to": "better now",
+   "near": 267,
+   "why": "the day turns"
+  },
+  {
+   "from": "It's about eight",
+   "to": "day use area",
+   "near": 383,
+   "why": "next place, next hour"
+  },
+  {
+   "from": "yeah it's gonna be",
+   "to": "close call tonight",
+   "near": 462,
+   "why": "still open"
+  },
+  {
+   "from": "am back at",
+   "to": "better than",
+   "near": 504,
+   "why": "the answer"
+  },
+  {
+   "from": "and besides",
+   "to": "the sunset okay",
+   "near": 514,
+   "why": "why it is a good one"
+  },
+  {
+   "at": [
+    519.4,
+    523.6
+   ],
+   "why": "the view, no word"
+  },
+  {
+   "from": "my friends",
+   "to": "beautiful tomorrow",
+   "near": 527,
+   "why": "his goodnight"
+  }
+ ],
+ "repeats": false
+}

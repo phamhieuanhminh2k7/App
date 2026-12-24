@@ -1,0 +1,74 @@
+{
+ "pace": "breaths",
+ "frame": "follow",
+ "keep": [
+  {
+   "from": "it is about seven",
+   "to": "sleeping tonight",
+   "near": 343,
+   "why": "the question of the day: his own hook"
+  },
+  {
+   "from": "So I gotta get",
+   "to": "hunt is on",
+   "near": 348,
+   "why": "the hunt begins"
+  },
+  {
+   "from": "it says no camping",
+   "to": "no overnight parking",
+   "near": 371,
+   "why": "the first way to sleep here"
+  },
+  {
+   "at": [
+    376.2,
+    379.2
+   ],
+   "why": "the road, no word"
+  },
+  {
+   "from": "It's about eight",
+   "to": "day use area",
+   "near": 383,
+   "why": "next place, next hour"
+  },
+  {
+   "from": "Of course when",
+   "to": "heating up dinner",
+   "near": 398,
+   "why": "his dry joke"
+  },
+  {
+   "from": "so I'm gonna",
+   "to": "close call tonight",
+   "near": 462,
+   "why": "still open"
+  },
+  {
+   "from": "am back at",
+   "to": "better than",
+   "near": 504,
+   "why": "the answer"
+  },
+  {
+   "from": "and besides",
+   "to": "the sunset",
+   "near": 514,
+   "why": "why it is a good one"
+  },
+  {
+   "at": [
+    519.4,
+    523.6
+   ],
+   "why": "the view, no word"
+  },
+  {
+   "from": "my friends",
+   "to": "beautiful tomorrow",
+   "near": 527,
+   "why": "his goodnight"
+  }
+ ]
+}

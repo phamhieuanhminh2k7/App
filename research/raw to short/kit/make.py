@@ -3,7 +3,7 @@
 #   python make.py look  base.mp4 edit.json out.png [word ...]    stills of every move, thing and turn (or of these words / seconds)
 #   python make.py film  base.mp4 edit.json out.mp4 [from to]     the film (or only these seconds)
 # edit.json: {"look": "raw" | "clean" | "playful" | "calm" | own file, "adjust": {changes of single settings of the look},
-#             "moves": [...] (moves.py), "things": [...] (things.py), "turns": "auto" | [{"at": "word after the join" or second, "do": kind}], "captions": true | false | {"place": ..., "fix": {"heard": "right"}}}
+#             "moves": [...] (moves.py), "things": [...] (things.py), "turns": "auto" | [{"at": "word after the join" or second, "do": kind}], "lasting": {...} (lasting.py: what grows under the picture), "captions": true | false | {"place": ..., "fix": {"heard": "right"}}}
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from core import *
 import moves as MV
@@ -13,6 +13,7 @@ try: import turns as TU
 except ImportError as e: TU = None; print("turns.py:", e)
 try: import captions as CP
 except ImportError as e: CP = None; print("captions.py:", e)
+import lasting as LA
 
 class Person:
     """where the person is in the base picture: made when first asked for a frame, kept"""
@@ -45,6 +46,10 @@ class Maker:
         if TU and edit.get("turns", "auto"):
             try: s.turns = TU.plan(S, edit.get("turns", "auto"), ins)
             except Wrong as e: s.wrong.append(str(e))
+        s.last = None
+        if edit.get("lasting"):                                                # before the captions: they keep out of its room
+            try: s.last = LA.Lasting(S, edit["lasting"], s.bare)
+            except Wrong as e: s.wrong.append(str(e))
         if CP and cf:
             try: s.caps = CP.Captions(S, cf if isinstance(cf, dict) else {}, s.things)
             except Wrong as e: s.wrong.append(str(e))
@@ -53,6 +58,10 @@ class Maker:
         for a, b in (fix or {}).items():
             for w in s.show.words:
                 if plain(w["w"]) == plain(a): t = re.search(r"[.,!?;:]+$", w["w"]); w["w"] = b + (t[0] if t and b and b[-1] not in ".,!?" else "")
+    def bare(s, f):
+        """the footage at one frame, with its camera moves and nothing laid on it"""
+        for b in frames(s.base, W, H, start=max(0, f / FPS - .004), n=1): return s.laid(b, f)
+        raise Wrong(f"there is no picture at {f / FPS:.2f} s")
     def laid(s, a, f):
         """the base picture as the camera moves lay it"""
         z, x, y, dx, dy, tr = s.show.matrix(f)
@@ -68,6 +77,7 @@ class Maker:
                 n = cv2.GaussianBlur(r.normal(0, 1, (hg, W)).astype(np.float32), (0, 0), 1.2) * 9 + cv2.GaussianBlur(r.normal(0, 1, (hg, W)).astype(np.float32), (41, 3), 0) * 14; g[:] = np.array([98, 139, 176], np.float32) * .92; g += n[..., None]; e = 30 + np.interp(x, np.arange(0, W + 40, 14), np.cumsum(r.normal(0, 3.2, len(np.arange(0, W + 40, 14)))) * .5 + r.normal(0, 4, len(np.arange(0, W + 40, 14)))); lip = 13 + 5 * np.sin(x / 37.) + np.interp(x, np.arange(0, W + 30, 9), r.normal(0, 3, len(np.arange(0, W + 30, 9)))); m = np.clip(yy - e, 0, 1); w_ = np.clip(e + lip - yy, 0, 1)[..., None]; g = g * (1 - w_) + np.array([196, 222, 236], np.float32) * w_
             elif K == "sticker": g[:] = c("second"); d = ((x[None] % 90 - 45) ** 2 + ((yy + (x[None] // 90 % 2) * 45) % 90 - 45) ** 2) < 13 ** 2; g[d] = g[d] * .55 + 255 * .45; e = 30 + 13 * np.sin(x / W * 6.283 * 6); m = np.clip(yy - e, 0, 1); w_ = np.clip(e + 17 - yy, 0, 1)[..., None]; g = g * (1 - w_) + 255 * w_
             elif K == "card": g[:] = c("edge"); m = np.repeat(np.clip(yy - 56, 0, 1), W, 1).astype(np.float32); g[60:64] = c("accent")
+            elif s.L["surface"].get("window") == "line": g[:] = c("edge"); m = np.repeat(np.clip(yy - 56, 0, 1), W, 1).astype(np.float32); g[57:61] = c("text")
             else: g[:] = c("edge"); m = np.repeat(np.clip((yy - 0) / 60., 0, 1), W, 1).astype(np.float32); m = m * m * (3 - 2 * m)
             s.ground = (y0 - 60, np.clip(g, 0, 255), m[..., None].astype(np.float32))
         y, g, m = s.ground; q = a[y:]; q[:60] = (q[:60] * (1 - m[:60]) + g[:60] * m[:60]).astype(np.uint8); q[60:] = g[60:]; return a
@@ -96,6 +106,7 @@ class Maker:
             if t.what == "join" and t.f0 <= f < t.f1:
                 if f < t.cut: B = s.tail(t.join, 1, 12 - (t.cut - f)); a = t.draw(a, s.laid(B, t.cut) if B is not None else a, f)
                 else: A = s.tail(t.join, 0, f - t.cut); a = t.draw(s.laid(A, t.cut - 1) if A is not None else a, a, f)
+        if s.last: s.last.draw(a, f)                                           # after the turns: it does not melt with the pictures above it
         now = [t for t in s.things if t.f0 <= f < t.f1 and t.mode in ("over", "behind")]
         for t in sorted(now, key=lambda t: t.mode != "behind"):
             m = 1 - cv2.warpAffine(s.person.of(base, f), *s.matrix_of(f)) if t.mode == "behind" else None; t.draw(a, f, m)
@@ -144,7 +155,7 @@ class Maker:
     def moments(s):
         R = []
         for r in s.show.log:
-            if r["what"] == "caption": continue
+            if r["what"] in ("caption", "lasting"): continue
             n = r["f1"] - r["f0"]; R += [(r["f0"] + min(3, n // 3), r["kind"] + " in"), (r["f0"] + n // 2, r["kind"]), (r["f1"] - 2, r["kind"] + " end")] if n > 24 else [(r["f0"] + n // 2, r["kind"])]
         R += [(u.f0 + round((u.f1 - u.f0) * q), f"{u.kind} {i}") for u in s.turns if u.f1 - u.f0 > 1 for i, q in enumerate((.25, .5, .75), 1)]; return sorted(dict((f, (f, n)) for f, n in R).values())
 def main(a):

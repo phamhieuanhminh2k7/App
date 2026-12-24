@@ -561,3 +561,4 @@ import flow_tools_explainer                                                   # 
 import flow_tools_part                                                        # two parts for any finished film: the words that take a few places, and the sound (request, then the owner's own files) (research/kinds by skill/words as a part/app run)
 import flow_tools_tutorial                                                    # the tools of a screen tutorial: a real page filmed by code (research/kinds by skill/screen tutorial/app run)
 import flow_tools_raw                                                         # the tools of "raw footage in, a finished short out": seeing, cutting, moves, things laid in, looks, the check (research/raw to short/kit)
+import flow_tools_day                                                          # a day in pieces: one edit in the person's own look, the lower part that grows, the short beside the original (research/raw to short/day in pieces)

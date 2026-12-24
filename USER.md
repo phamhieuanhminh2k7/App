@@ -278,3 +278,14 @@ such an agent is a hole in the design.
   show). The gap he names: Claude today only stresses what was said, "no animatiom, no transition". The kinds built
   the night before are parts of this, not wasted. When he goes to sleep saying "You shouldnt ask any questions ...
   Just work", end nothing with a question: decide, do, and write down what was decided and why.
+- **2026-12-24. Sameness is the enemy, and a style is not a skin.** I showed him four "looks" (raw, clean, playful,
+  calm). He: "they dont want their videos have the edit style look that much like others. People are applying using
+  Claude for the work, but every Claude videos feel like the same." What matters first is to read from a person's past
+  videos "what type of editing they want": the person cut out with animation behind, or animation "when needed only"
+  with moments kept as raw footage; plus the animation that shows the subject (research on screen, a mechanism).
+  Whether a sentence needs a picture is read from the script: "knowing if they are talking shit, and they dont need
+  animation, or they want animation or visualization, but they cant. I personally dont think it is that hard to
+  tell." And a cheap packed workflow for cutting and subtitles only, on Sonnet or Haiku, "stupidly cheap", which users
+  only customise a little. So: never offer him a fixed list of presets as the answer; presets are at most the last
+  layer. When he says "I dont know how to explain", he still holds the test in his hands: he will know it when a
+  result does not look like everybody else's.
