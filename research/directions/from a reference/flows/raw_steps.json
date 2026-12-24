@@ -1,0 +1,752 @@
+{
+ "resources": [
+  {
+   "id": "raw",
+   "name": "Your footage",
+   "type": "variable",
+   "kind": "video",
+   "gate": false,
+   "about": "what you filmed while you made it: one film, or its clips",
+   "x": 0,
+   "y": 60
+  },
+  {
+   "id": "numbers",
+   "name": "Your earlier videos in numbers",
+   "type": "variable",
+   "kind": "text",
+   "gate": false,
+   "about": "words, cuts, silences of 4 to 8 earlier videos",
+   "x": 0,
+   "y": 420
+  },
+  {
+   "id": "earlier",
+   "name": "Your earlier videos in stills",
+   "type": "variable",
+   "kind": "list",
+   "gate": false,
+   "about": "a sheet of stills for each",
+   "x": 0,
+   "y": 560
+  },
+  {
+   "id": "seen",
+   "name": "What is in the footage",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "words, silences, hands, and stills",
+   "x": 520,
+   "y": 60
+  },
+  {
+   "id": "stills_said",
+   "name": "What the stills show",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "a line for each still",
+   "x": 1040,
+   "y": 60
+  },
+  {
+   "id": "script",
+   "name": "The script in pieces",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "what is said, with what is seen",
+   "x": 1560,
+   "y": 60
+  },
+  {
+   "id": "marks",
+   "name": "The marks",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "a line for each piece",
+   "x": 2080,
+   "y": 60
+  },
+  {
+   "id": "reading",
+   "name": "What each sentence wants",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "the script, coloured",
+   "x": 2600,
+   "y": 60
+  },
+  {
+   "id": "ends",
+   "name": "Where the hands finish",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "likely ends of steps, by words and picture",
+   "x": 1040,
+   "y": 260
+  },
+  {
+   "id": "signs",
+   "name": "This person's own signs",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "what helpers saw on the earlier videos",
+   "x": 520,
+   "y": 480
+  },
+  {
+   "id": "person",
+   "name": "The person's rules and look",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "always, never, prefers; form; the look",
+   "x": 1040,
+   "y": 480
+  },
+  {
+   "id": "thread",
+   "name": "The steps",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "what a viewer must copy, with numbers and waits",
+   "x": 3120,
+   "y": 60
+  },
+  {
+   "id": "plan",
+   "name": "Plan of the cut",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "which words and seconds stay",
+   "x": 3120,
+   "y": 220
+  },
+  {
+   "id": "cut",
+   "name": "The cut film",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "upright; its words with new seconds",
+   "x": 3640,
+   "y": 60
+  },
+  {
+   "id": "added",
+   "name": "What is added",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "steps, numbers, waits, captions",
+   "x": 4160,
+   "y": 60
+  },
+  {
+   "id": "edit",
+   "name": "The whole edit",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "in the person's look",
+   "x": 4680,
+   "y": 60
+  },
+  {
+   "id": "looked",
+   "name": "Stills of the edit",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "every step, number and wait",
+   "x": 5200,
+   "y": 60
+  },
+  {
+   "id": "look_check",
+   "name": "Remarks on the stills",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "faults seen before the film is made",
+   "x": 5720,
+   "y": 60
+  },
+  {
+   "id": "video",
+   "name": "The short",
+   "type": "made",
+   "kind": "video",
+   "gate": false,
+   "about": "finished",
+   "x": 6240,
+   "y": 60
+  },
+  {
+   "id": "places",
+   "name": "Log of places",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "what lies where",
+   "x": 6240,
+   "y": 200
+  },
+  {
+   "id": "checked",
+   "name": "The check by numbers",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "faults by code",
+   "x": 6760,
+   "y": 200
+  },
+  {
+   "id": "beside",
+   "name": "Original above, short below",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "a still every two seconds, and the numbers",
+   "x": 6760,
+   "y": 60
+  },
+  {
+   "id": "verdict",
+   "name": "Could you make it now?",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "the final judge",
+   "x": 7280,
+   "y": 60
+  }
+ ],
+ "agents": [
+  {
+   "id": "see",
+   "name": "Watches the footage",
+   "kind": "tool",
+   "tool": "pack_see",
+   "model": null,
+   "reads": [
+    "raw"
+   ],
+   "steps": [
+    {
+     "works": [
+      "hears every word, finds hands and faces, takes stills"
+     ],
+     "gives": [
+      "seen"
+     ],
+     "after": null
+    }
+   ],
+   "x": 260,
+   "y": 60,
+   "breaks": "retry_once"
+  },
+  {
+   "id": "eyes",
+   "name": "Eyes on the footage",
+   "kind": "crew",
+   "model": "haiku",
+   "reads": [
+    "seen"
+   ],
+   "steps": [
+    {
+     "works": [
+      "say what each still shows"
+     ],
+     "gives": [
+      "stills_said"
+     ],
+     "after": null
+    }
+   ],
+   "instructions": "You see ONE sheet of numbered stills from one person's raw phone video. For each still on your sheet answer one line and nothing else:\nnumber | what is seen: who, doing what, what is held or shown and where in the picture; the place; words that can be read\nThe number is the one before \"at\"; do not write the time. Plain words, at most 20 a line. When a still shows the same as the one before it, write only \"same\" and what has changed. Say it when the person speaks to the lens and nothing else is shown: \"she speaks to the lens, a kitchen behind\". Only what is seen; what is not clear is \"not clear\". Never guess a brand, a name or what somebody feels.\n\n\nThe owner is away and nobody answers: never ask him a question, decide it yourself.",
+   "x": 780,
+   "y": 60,
+   "breaks": "retry_once",
+   "fixed": [],
+   "crew": {
+    "rule": "one subagent per given picture",
+    "size": "",
+    "jobs": []
+   },
+   "effort": "low"
+  },
+  {
+   "id": "pieces",
+   "name": "Script",
+   "kind": "tool",
+   "tool": "pack_script",
+   "model": null,
+   "reads": [
+    "seen",
+    "stills_said"
+   ],
+   "steps": [
+    {
+     "works": [
+      "puts the talk into pieces"
+     ],
+     "gives": [
+      "script"
+     ],
+     "after": null
+    }
+   ],
+   "x": 1300,
+   "y": 60,
+   "breaks": "retry_once"
+  },
+  {
+   "id": "marker",
+   "name": "Reading",
+   "kind": "one",
+   "model": "haiku",
+   "reads": [
+    "script"
+   ],
+   "steps": [
+    {
+     "works": [
+      "mark what each piece wants"
+     ],
+     "gives": [
+      "marks"
+     ],
+     "after": null,
+     "check": "pack_reading"
+    }
+   ],
+   "instructions": "You read what one person says in a raw phone video, piece by piece, with notes on what the picture shows at that moment. For every piece you decide ONE thing: would a viewer miss a picture here, or is the talk enough? People who film themselves mostly just talk. Then nothing is needed but the subtitles, and saying so is the right answer. Yet sometimes they say something they cannot show, and wish they could.\n\nAnswer with one line for EVERY piece, in order, and nothing else:\nnumber | mark | what is missing | stressed word | leave\n\nTHE MARK, one of four:\n- talk: chat, opinion, a joke, a greeting, how they feel, what they will say next, a general remark. Also a thing named only in passing. When in doubt: talk.\n- shown: the piece is about something that is in the picture now: they hold it, stand in it, do it with their hands. A step they say while their hands do it is shown. So is every piece that describes the thing in front of them: its make, its parts, its buttons, what is worn or broken on it. Words that point (\"look\", \"you see\", \"this one here\", \"over there\", \"if you noticed\") mean that they are showing it at that moment: shown, even when the PICTURE notes do not name it, for the notes are only a still now and then.\n- picture: the piece CLAIMS something a viewer would want to see and the picture does not show it. Not for a word; only when the sense of the piece hangs on it.\n- aside: not meant for the viewer: a false start that is said again, words to somebody else (a helper, a live chat, a housemate) and what is said back, checking the sound, the light or the phone, \"where was I\". But when somebody behind the camera asks and they answer FOR the film (\"What are you doing?\" \"I am plugging holes\"), that is talk.\n\nWHAT IS MISSING, only with \"picture\", written so: kind: what would have to be seen @ two or three words copied from this very piece, on which it should come. The kinds:\n- number: a figure that is the point (a price, a time, a count, a size). Not every number: \"one of my friends\", \"two seconds\", a date said in passing are talk.\n- comparison: this against that, before against after, more against less.\n- place: where something is, or a way from here to there, when the viewer needs to know it.\n- how: how something works, a hidden inside, a cause that cannot be seen.\n- source: a study, a book, an article, a post, a page that is named and not in the picture.\n- thing: an object, a person or an event they tell about AFTERWARDS or from elsewhere, that the picture cannot show now and that the story needs (they are back in the car and say \"there were a lot of old sports cars at that company\").\nWhen two pieces after each other want the same picture, only the first is \"picture\"; the others are talk.\n\nTHE STRESSED WORD: the one word of the piece that carries its sense, copied as it stands. Never a small word (the, and, it). Leave it empty when none does.\n\nLEAVE, mostly empty: \"feeling\" when the person is moved, sad, afraid, grateful, or tells of a death, an accident or an illness: nobody may lay anything on it. Give it to EVERY piece of that passage, from where it is first told to where they turn to something else. \"joke\" when a punch line lands by itself.\n\nExamples:\n12 | talk | | honestly |\n13 | picture | number: 8,000 dollars @ eight thousand | eight |\n14 | shown | | hinge |\n15 | picture | how: the spring inside pushes the pin back @ the spring pushes | spring |\n16 | talk | | miss | feeling\n17 | aside | | |\n\nLast, only if a word was clearly heard wrongly (the sense or the picture proves it), one line each:\nFIX bossy -> bothy\nDo not mend grammar or the person's way of talking.\n\n\nThe owner is away and nobody answers: never ask him a question, decide it yourself.",
+   "x": 1820,
+   "y": 60,
+   "breaks": "retry_once",
+   "fixed": [],
+   "effort": "medium"
+  },
+  {
+   "id": "colours",
+   "name": "Coloured script",
+   "kind": "tool",
+   "tool": "pack_reading",
+   "model": null,
+   "reads": [
+    "marks",
+    "seen"
+   ],
+   "steps": [
+    {
+     "works": [
+      "shows the marks"
+     ],
+     "gives": [
+      "reading"
+     ],
+     "after": null
+    }
+   ],
+   "x": 2340,
+   "y": 60,
+   "breaks": "retry_once"
+  },
+  {
+   "id": "finder",
+   "name": "Finds the steps",
+   "kind": "tool",
+   "tool": "steps_find",
+   "model": null,
+   "reads": [
+    "seen"
+   ],
+   "steps": [
+    {
+     "works": [
+      "looks where the hands finish something"
+     ],
+     "gives": [
+      "ends"
+     ],
+     "after": null
+    }
+   ],
+   "x": 780,
+   "y": 260,
+   "breaks": "retry_once"
+  },
+  {
+   "id": "signs_eyes",
+   "name": "Eyes on the earlier videos",
+   "kind": "crew",
+   "model": "sonnet",
+   "reads": [
+    "numbers",
+    "earlier"
+   ],
+   "steps": [
+    {
+     "works": [
+      "find this person's own signs on your sheet"
+     ],
+     "gives": [
+      "signs"
+     ],
+     "after": null
+    }
+   ],
+   "instructions": "You see ONE sheet of stills from one of this person's EARLIER, finished videos; its name is above, its numbers stand in the text. Look for this person's own signs. Report only what is on the sheet, each with the second written on the still:\n- the first and the last seconds: is the finished thing shown there?\n- every still with writing or a sign laid over the film: which letters (fat round, typewriter, leaning, plain), their colour, what ground, where, what it says;\n- clothes, tools, tiles, table: the two or three colours that come back;\n- how long one shot is held; hands or face; how near;\n- how waiting and fast pictures are treated, if you can see it.\nThen one line: what is NOT there at all (captions, zooms, stickers, arrows). At most 12 lines, no praise.\n\nThe owner is away and nobody answers: never ask him a question, decide it yourself.",
+   "x": 260,
+   "y": 480,
+   "breaks": "retry_once",
+   "fixed": [],
+   "crew": {
+    "rule": "one subagent per given picture",
+    "size": "",
+    "jobs": []
+   },
+   "effort": "low"
+  },
+  {
+   "id": "reader",
+   "name": "Reads the person",
+   "kind": "one",
+   "model": "sonnet",
+   "reads": [
+    "numbers",
+    "signs"
+   ],
+   "steps": [
+    {
+     "works": [
+      "turn earlier videos into rules, limits, a form and a look"
+     ],
+     "gives": [
+      "person"
+     ],
+     "after": null,
+     "check": "day_person"
+    }
+   ],
+   "instructions": "You turn what one person has already posted into RULES an editor can follow and a LOOK for his next short. You read the numbers of 4 to 8 of his earlier videos and what helpers saw on their stills. His new raw film is not your business. He films his hands making something.\n\nFirst the rules, each on one line, beginning with its name: A1.. (always, 3 to 5), N1.. (never, 3 to 5), P1.. (prefers, 2 to 4). Each says what an editor DOES or leaves, and ends with the video and second that shows it, like: cfc32bf3 @ 1-6. \"Never\" says in how many videos it is missing. No bare adjectives. A guess is marked (guess).\nThen four numbers, measured, then the limit for a short of 55 seconds: additions a minute (words or signs laid on the picture), length of a shot, words a minute, share of time without a word.\nThen three lines that decide the edit:\nFORM: \"list\" (all steps stand under the picture and tick; for a person who teaches in whole steps, slowly, in long shots) or \"counter\" (a bar and only the step at work; for a person who writes little and cuts every 2 to 4 seconds) or \"none\" (rawness is his point: no steps under the picture, captions and at most three additions), and why.\nWINDOW: 810 (with a list), 1080 (with a counter: nearer to the hands), and why.\nOPENS WITH: the finished thing, or the job in one sentence, as he does himself.\nLast the look, one JSON block, a change of the nearest of four looks: raw (torn paper, marker, trembling), clean (dark exact cards), playful (stickers, bouncing), calm (long fades, quiet). Change only what a rule asks for:\n```json\n{\"base\": \"calm\", \"change\": {\"colours\": {\"text\": \"#FFFFFF\", \"edge\": \"#5A4632\", \"accent\": \"#E8C24A\", \"good\": \"#5E9B45\", \"bad\": \"#C9252C\"}, \"type\": {\"font\": \"serif italic\", \"loud\": \"serif bold\", \"swell\": 0.02}, \"surface\": {\"window\": \"line\"}, \"turns\": {\"jump\": \"cut\", \"take\": \"cut\", \"insert\": \"cut\", \"leave\": \"cut\", \"speed\": \"cut\"}, \"captions\": {\"font\": \"serif italic\", \"size\": 56, \"ground\": \"none\", \"stress\": \"none\"}, \"limits\": {\"moves_a_minute\": [2, 10], \"still_at_most\": 12}}}\n```\n(An example; every value must come from HIS videos.) \"edge\" is the ground under his picture, large: take a colour of his clothes, his table, his screen, dark enough for white letters. \"accent\" is for numbers: the colour he writes in. \"type.loud\" and \"swell\" (0 to 0.04, fatter): the letters nearest to his. Letters there are: clean, clean thin, serif, serif bold, serif italic, georgiaz.ttf (leaning, bold), palab.ttf (soft, with feet), consolab.ttf (typewriter), courbd.ttf, hand, marker, narrow, black, round. Joins: cut, soft, slow fade.\n\nThe owner is away and nobody answers: never ask him a question, decide it yourself.",
+   "x": 780,
+   "y": 480,
+   "breaks": "retry_once",
+   "fixed": [],
+   "effort": "high"
+  },
+  {
+   "id": "planner",
+   "name": "Plans the steps and the cut",
+   "kind": "one",
+   "model": "sonnet",
+   "reads": [
+    "reading",
+    "ends",
+    "person"
+   ],
+   "steps": [
+    {
+     "works": [
+      "choose the steps a viewer must copy, and the exact words and seconds that show them"
+     ],
+     "gives": [
+      "thread",
+      "plan"
+     ],
+     "after": null,
+     "check": "steps_plan"
+    }
+   ],
+   "instructions": "You plan a short of 45 to 60 seconds from one person's raw film of MAKING something, and write the plan of its cut. You read the script in pieces (raw seconds, what is in the picture, what each sentence wants), where the hands may have finished a step (proposals of a program, about half of them right), and his rules. The viewer wants to be able to do it afterwards.\n\nGive two things.\n=== thread ===\nWHAT: the finished thing, in at most 20 letters.\nSTEPS: 4 to 7 rows, only what a viewer must copy, in the order of the work: name (at most 16 letters, what the hands do) | the words it opens on | the words or second where it is finished | its number (minutes, grams, degrees, setting), with the words that say it | wait: none, or how long, and whether its picture was filmed (then its seconds without words) or not.\nOPENS WITH and ENDS WITH: as his rules say; the finished thing is seen at the end longer than feels needed, 5 seconds or more.\nLEFT OUT: what a viewer would need and does not get, honestly (at most 3 lines).\n=== plan ===\none JSON object, the plan of the cut as the card says, with \"pace\": \"natural\", \"frame\": \"window\" and the \"window\" of his rules (none: \"frame\": \"follow\").\n- \"keep\" in the order of the film. Words: \"from\" and \"to\" copied word for word, 3 to 5 words, with \"near\": the raw second. A whole hand move is shown from its beginning to its end, at least once in the film: the most important one.\n- A cut lies where a step is finished, not where he breathes.\n- A wait that was filmed: \"at\": [from, to] of seconds WITHOUT words, and the same seconds in \"speed\" with \"by\" so that 1.2 to 2.5 seconds remain. A wait that was not filmed: keep the sentence that says how long, and right after it the sentence that says it is done (\"it has doubled\").\n- Fast pictures of repeated work (turning the sixth one): the same, \"by\" 4 or 5.\n- Nothing twice. No advertising, no \"like and subscribe\". If he burnt words into the picture (\"shown at 8x speed\"), do not speed that part up: his own words would become a lie.\n- Add the seconds up: 48 to 58 together.\n\nThe owner is away and nobody answers: never ask him a question, decide it yourself.",
+   "x": 2860,
+   "y": 60,
+   "breaks": "retry_once",
+   "fixed": [
+    {
+     "name": "The card for the plan",
+     "text": "## plan.json (all keys may be left out: then only dead air, um and repeats go)\n```json\n{\"pace\": \"breaths | natural | tight\", \"frame\": \"auto | window | follow | still | whole | 0.35\",\n \"keep\": [{\"from\": \"I don't know\", \"to\": \"do this today\", \"why\": \"the hook\"}, {\"at\": [61, 66.6], \"why\": \"his map\"}],\n \"drop\": [{\"from\": \"...\", \"to\": \"...\", \"why\": \"...\"}], \"hold\": [\"word whose pause before it stays\"], \"leave\": [\"um#2\"],\n \"speed\": [{\"at\": [61, 65.6], \"by\": 4}, {\"from\": \"...\", \"to\": \"...\", \"by\": 2}], \"fillers\": true, \"repeats\": true}\n```\n`keep` is in the order you want; end a piece where the person pauses, never in the middle of a run of words. `natural` = the person's own usual pause is the measure. A cut that would be heard inside the voice is not made (\"LEFT IN\" in the log).\n`window` (what `auto` takes for a wide take with a large face): the picture above, a ground of the look below it, room for words and things. `whole` = the full wide picture with a blurred surround (screen recordings).\n\n"
+    }
+   ],
+   "effort": "high"
+  },
+  {
+   "id": "cuts",
+   "name": "Cuts",
+   "kind": "tool",
+   "tool": "raw_cut",
+   "model": null,
+   "reads": [
+    "seen",
+    "plan"
+   ],
+   "steps": [
+    {
+     "works": [
+      "cuts the film upright and gives its words new seconds"
+     ],
+     "gives": [
+      "cut"
+     ],
+     "after": null
+    }
+   ],
+   "x": 3380,
+   "y": 60,
+   "breaks": "retry_once"
+  },
+  {
+   "id": "editor",
+   "name": "Steps, numbers, captions",
+   "kind": "one",
+   "model": "sonnet",
+   "reads": [
+    "thread",
+    "cut",
+    "person"
+   ],
+   "steps": [
+    {
+     "works": [
+      "let the steps stand under the picture and tick; everything else only where needed"
+     ],
+     "gives": [
+      "added"
+     ],
+     "after": null,
+     "check": "day_part"
+    }
+   ],
+   "instructions": "You make everything that is added to a person's short of making something. You read the steps, the words of the CUT film with their new seconds, and his rules. Answer with one JSON object and nothing else:\n{\"lasting\": {...}, \"things\": [...], \"moves\": [...], \"captions\": {\"place\": 0.468, \"fix\": {}}}\nLASTING: the steps under the picture, as its card says: \"show\": \"steps\", \"form\" as his rules say (FORM none: leave \"lasting\" out and use at most three things).\n- \"on\" and \"done\" are words said in the cut film, copied from its list, two to four words, with \"near\": the new second when they are said twice; a step finishes when the hands finish, on \"perfect\", \"there you go\", or the first word of the next step. Where nobody speaks: \"at\" or \"done at\": second.\n- \"end\": the first words over the finished thing: then the whole list stands there to be read.\n- The number of a step comes on the word that says it. A scale that is read aloud may count: two or three numbers one after the other.\n- wait \"clock\" only over seconds the cut runs faster (the log of the cut says \"times as fast\"); every other wait is a \"sign\", from the word that says how long to the word that says it is over, at least 1 second.\nTHINGS and MOVES: nearly always []. The list already shows steps and numbers. Something is laid INTO the picture only when a sentence claims what nobody can see and the list does not say it. Nothing over the hands.\nCAPTIONS: \"place\" 0.468 under a window of 810, 0.60 under a window of 1080. \"fix\": one wrongly heard word -> the right one, only where the sense proves it.\n\nThe owner is away and nobody answers: never ask him a question, decide it yourself.",
+   "x": 3900,
+   "y": 60,
+   "breaks": "retry_once",
+   "fixed": [
+    {
+     "name": "The card for the steps",
+     "text": "STEPS TO A RESULT: the list of steps that STAYS under the picture and ticks, the number large at its word, the wait as a clock or a sign. One row of the edit:\n\"lasting\": {\"show\": \"steps\", \"steps\": [...2 to 7...], \"at\": 0 (second it comes, or \"on\": words), \"end\": words | \"end at\": second (all steps close up into one list), \"room\": [x0, y0, x1, y1] (left out = under the window)}\nA step: \"say\" (what the hands do, at most 16 letters) | \"on\": words, or \"at\": second (it opens) | \"done\": words, or \"done at\": second: THE HANDS HAVE FINISHED IT (the tick; left out = when the next opens)\n\"numbers\": [{\"value\": \"100 g\", \"on\": word, \"start\": \"91\" (counts from it)}] at most 3: large at the word, then it stays small at the end of the step's row (the last one)\n\"wait\": {\"value\": \"10 min\", \"on\": word | \"at\": second, \"until\": word | \"until at\": second, \"way\": \"clock\" | \"sign\"}\nclock: the minutes run down with the picture; only where the plan of the cut SPEEDS the picture of this wait up. sign: \"10 min later\" beside a still clock: for time that was not filmed. The code refuses a clock over a picture at its own speed.\n\"form\": \"list\" (usual: all steps stand there, the one at work is open) | \"counter\" (a bar that fills, and only the step at work, large; at the end the whole list stands there if there is room): for a person who writes little and cuts quickly; it needs only 380 lines, so the picture may be 1080 high\nOnly what is said or seen in the film is a number. A coming step is shown pale from the start, so the viewer knows how long the way is.\nAs a thing laid on the footage, without the list: {\"thing\": \"clock\", \"from\": words, \"to\": words, \"value\": \"10 min\", \"way\": \"clock\" | \"sign\"}"
+    },
+    {
+     "name": "The card for things",
+     "text": "# Card: THINGS laid into the footage (one row each in `\"things\"` of edit.json)\nA row: `{\"thing\": kind, \"from\": \"words said\", \"to\": \"words said\", ...}`. It comes on the first word of `from` and goes after the last of `to`. All example rows below were drawn in all four looks.\n**Keys every kind has**\n- `from`, `to` (left out = the words of `from`), `near` (second, when the words are said twice), `hold` (seconds longer), `lead` (seconds earlier).\n- `how`: `over` (on the footage) | `insert` (is the whole picture) | `behind` (only `number`: between the wall and the person).\n- `where`: `top bottom left right middle`, or `[x, y]` pixels of the middle. Only a wish: the face and other things are never covered. `size`: 0.8 to 1.3.\n- `on`: the word a part comes on, looked for from this row's first word (`\"diesel#2\"` = the second time). A part without `on` comes with the part before it.\n- Nothing empty is shown: a thing begins with its first part, and stays 0.9 s after its last one by itself.\n- Say little: 1 to 3 words a part. `python make.py check` tells what cannot be done and why; then `make.py look` and LOOK.\n- Letters and numbers are never invented: only what is said or seen.\n\n**number**: one price or number. `value`, `on`, `strike` (old one, crossed out before; `strike on`), `note` (small words; `note on`), `start` (counts from it and lands on the word of `on`)\n`{\"thing\":\"number\",\"from\":\"if you get 8p\",\"to\":\"still more\",\"value\":\"£1.92\",\"strike\":\"£1.99\",\"note\":\"a litre of diesel\",\"on\":\"£1.92\"}`\n`{\"thing\":\"number\",\"from\":\"beds\",\"to\":\"there\",\"value\":\"140\",\"start\":\"0\",\"note\":\"spiders\",\"on\":\"cobwebs\",\"where\":\"bottom\"}`\n`{\"thing\":\"number\",\"how\":\"behind\",\"from\":\"I'm back and\",\"to\":\"started\",\"value\":\"2 km\",\"note\":\"to the stream\"}` (short values only, 2 to 4 signs: the head hides the middle)\n\n**label**: words with a pointer to a spot of the footage; the pointer stays on the spot while the camera moves. `at` [x, y], 0 to 1 of the picture of the cut film AS IT IS ON THE FIRST WORD, or at `seen` (word or second of the cut film) when you measured it there. `say` at most 28 letters.\n- Point at the middle of the thing, never at its edge (at an edge the pointer slides to the ground behind it), and at something with marks on it (not a bare wall).\n- When the spot leaves the picture or the shot changes, the label ends there. Under 0.8 s left = WRONG: take other words, or a `freeze` move there.\n- See how well a spot is followed: `python things_track.py base.mp4 x y second long out.jpg`\n`{\"thing\":\"label\",\"from\":\"My fuel\",\"to\":\"guys, right?\",\"at\":[0.61,0.40],\"seen\":0.2,\"say\":\"fuel filter\",\"on\":\"fuel\"}`\n\n**box**: a ring or box round a spot, followed the same way. `at` [x0, y0, x1, y1] (or [x, y] and `r` 0.11), `say` (may be left out), `shape` `ring` | `box`, `seen`.\n`{\"thing\":\"box\",\"from\":\"£1.73\",\"to\":\"£1.99\",\"at\":[0.33,0.41,0.73,0.56],\"say\":\"look here\"}`\n\n"
+    },
+    {
+     "name": "The card for moves",
+     "text": "**Moves** (`moves.py`): `punch` closer on the word until `to` (`by` 1.05-1.6, `on` \"face\" or [x, y] 0-1) | `push` slowly closer | `pull` slowly out | `jolt` a knock | `by hand` gives a tripod shot a hand's drift | `steady` takes trembling out | `freeze` picture stands, voice goes on (`mark` circle, arrow, underline, cross, \"cut out\"; `at` \"face\", \"hands\" or [x0,y0,x1,y1] 0-1; `say`) | `split` (`with` {\"raw\": second} or {\"file\": ...}, `side` top/bottom) | `dim` all but one thing (`at`). Speed belongs to the plan.\n**Things**: number, sum, chart, list, label (stays on a moving spot), box, draw, sticker, clip, map, screen, words: `card things.md`, with a tested row each.\n"
+    }
+   ],
+   "effort": "medium"
+  },
+  {
+   "id": "joiner",
+   "name": "Puts the edit together",
+   "kind": "tool",
+   "tool": "day_edit",
+   "model": null,
+   "reads": [
+    "cut",
+    "person",
+    "added"
+   ],
+   "steps": [
+    {
+     "works": [
+      "makes one edit in the person's look"
+     ],
+     "gives": [
+      "edit"
+     ],
+     "after": null
+    }
+   ],
+   "x": 4420,
+   "y": 60,
+   "breaks": "retry_once"
+  },
+  {
+   "id": "stills",
+   "name": "Draws the stills",
+   "kind": "tool",
+   "tool": "raw_look",
+   "model": null,
+   "reads": [
+    "cut",
+    "edit"
+   ],
+   "steps": [
+    {
+     "works": [
+      "draws every step, number and wait"
+     ],
+     "gives": [
+      "looked"
+     ],
+     "after": null
+    }
+   ],
+   "x": 4940,
+   "y": 60,
+   "breaks": "retry_once"
+  },
+  {
+   "id": "judge",
+   "name": "Eyes on the edit",
+   "kind": "crew",
+   "model": "sonnet",
+   "reads": [
+    "looked",
+    "person",
+    "thread",
+    "edit"
+   ],
+   "steps": [
+    {
+     "works": [
+      "look for what a viewer who wants to copy it would mind"
+     ],
+     "gives": [
+      "look_check"
+     ],
+     "after": null
+    }
+   ],
+   "instructions": "You look at ONE sheet of stills from a person's short BEFORE it is filmed. You did not make it. You read his rules, the steps, and the edit. Look as a stranger with the sound off who wants to do it afterwards:\n- is the step under the picture the one the hands are doing? Is a tick there before the hands have finished, or long after?\n- is every number true: said by him, or readable in the picture?\n- a wait: does a clock run only while the picture runs fast?\n- can everything be read; does something cover hands, a face, a caption?\nThen as somebody who knows him: which still breaks one of his rules? Name the rule.\nSend back only what a viewer would notice, at most three faults: \"item\" the second written over the still, \"fix\" what to change. Stills cannot show movement: what is half there is just arriving. If it works, give an empty list.\n\nThe owner is away and nobody answers: never ask him a question, decide it yourself.",
+   "x": 5460,
+   "y": 60,
+   "breaks": "retry_once",
+   "fixed": [],
+   "crew": {
+    "rule": "one subagent per given picture",
+    "size": "",
+    "jobs": []
+   },
+   "finds": "send_back",
+   "back": [
+    "editor"
+   ],
+   "effort": "medium"
+  },
+  {
+   "id": "film",
+   "name": "Makes the film",
+   "kind": "tool",
+   "tool": "raw_film",
+   "model": null,
+   "reads": [
+    "cut",
+    "edit",
+    "look_check"
+   ],
+   "steps": [
+    {
+     "works": [
+      "draws the finished short"
+     ],
+     "gives": [
+      "video",
+      "places"
+     ],
+     "after": null
+    }
+   ],
+   "x": 5980,
+   "y": 60,
+   "breaks": "retry_once"
+  },
+  {
+   "id": "checker",
+   "name": "Checks the film",
+   "kind": "tool",
+   "tool": "raw_check",
+   "model": null,
+   "reads": [
+    "places"
+   ],
+   "steps": [
+    {
+     "works": [
+      "faces free, words whole, captions readable"
+     ],
+     "gives": [
+      "checked"
+     ],
+     "after": null
+    }
+   ],
+   "x": 6500,
+   "y": 200,
+   "breaks": "retry_once"
+  },
+  {
+   "id": "besides",
+   "name": "Lays it beside the original",
+   "kind": "tool",
+   "tool": "day_compare",
+   "model": null,
+   "reads": [
+    "places"
+   ],
+   "steps": [
+    {
+     "works": [
+      "original above, short below; counts the moves"
+     ],
+     "gives": [
+      "beside"
+     ],
+     "after": null
+    }
+   ],
+   "x": 6500,
+   "y": 60,
+   "breaks": "retry_once"
+  },
+  {
+   "id": "last",
+   "name": "Final judge",
+   "kind": "crew",
+   "model": "sonnet",
+   "reads": [
+    "beside",
+    "person",
+    "checked"
+   ],
+   "steps": [
+    {
+     "works": [
+      "hold the short against the person's rules, and against somebody who wants to make the thing"
+     ],
+     "gives": [
+      "verdict"
+     ],
+     "after": null
+    }
+   ],
+   "instructions": "You are the last pair of eyes on a person's short. The sheet shows a still every two seconds: ABOVE the original film, BELOW the short made of it. You read his rules and limits, the numbers of the short, and what code found. You cannot hear it and never see it move. Nothing is changed any more: you tell the owner what it is.\n1. Could somebody make the thing after this? What is missing?\n2. His rules one by one: kept, broken (which second), or cannot be seen on stills. One line each. Then his limits against the numbers.\n3. Does it still feel like THIS person, or did the edit take him over? What would he take out?\n4. The weakest moment, with its second.\n5. A mark from 1 to 10 for the short, and one for how much of him is left. Do not be kind.\n\nThe owner is away and nobody answers: never ask him a question, decide it yourself.",
+   "x": 7020,
+   "y": 60,
+   "breaks": "retry_once",
+   "fixed": [],
+   "crew": {
+    "rule": "one subagent per given picture",
+    "size": "",
+    "jobs": []
+   },
+   "finds": "tell_me",
+   "effort": "medium"
+  }
+ ]
+}

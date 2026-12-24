@@ -1,0 +1,430 @@
+{
+ "words on screen": {
+  "lead_dollars": 14.855,
+  "helpers": 13,
+  "helpers_dollars": 34.44,
+  "all_dollars": 49.3,
+  "lead_hours": 5.3,
+  "output_tokens": 571725,
+  "skill_tests": [
+   [
+    "Fresh test of skill (sonnet)",
+    0.791,
+    24.2,
+    "claude-sonnet-5-6"
+   ],
+   [
+    "Check facts for the scripts",
+    0.706,
+    171.1,
+    "claude-sonnet-5-6"
+   ],
+   [
+    "Find and describe a model video",
+    0.702,
+    170.7,
+    "claude-sonnet-5-6"
+   ],
+   [
+    "Remake: the hero sheet",
+    7.583,
+    267.7,
+    "claude-opus-5-6"
+   ],
+   [
+    "Test camera, transitions and rhythm",
+    1.608,
+    197.2,
+    "claude-opus-5-6"
+   ],
+   [
+    "Fresh test of skill (haiku)",
+    0.078,
+    20.6,
+    "claude-haiku-5-5"
+   ],
+   [
+    "Third fresh skill test (haiku)",
+    0.054,
+    3.8,
+    "claude-haiku-5-5"
+   ],
+   [
+    "Test words that act",
+    3.108,
+    196.1,
+    "claude-opus-5-6"
+   ],
+   [
+    "Test layout, look and legibility",
+    1.631,
+    194.4,
+    "claude-opus-5-6"
+   ],
+   [
+    "Remake: one camera journey",
+    8.983,
+    275.4,
+    "claude-opus-5-6"
+   ],
+   [
+    "Read craft of kinetic typography",
+    0.549,
+    170.3,
+    "claude-sonnet-5-6"
+   ],
+   [
+    "Second fresh skill test (sonnet)",
+    0.63,
+    4.6,
+    "claude-sonnet-5-6"
+   ],
+   [
+    "Remake: designed posters",
+    8.021,
+    261.8,
+    "claude-opus-5-6"
+   ]
+  ]
+ },
+ "data story": {
+  "lead_dollars": 16.628,
+  "helpers": 12,
+  "helpers_dollars": 34.38,
+  "all_dollars": 51.01,
+  "lead_hours": 5.8,
+  "output_tokens": 578245,
+  "skill_tests": [
+   [
+    "Test: people, dots, coins",
+    3.234,
+    198.0,
+    "claude-opus-5-6"
+   ],
+   [
+    "Fresh test 2: haiku on repaired skill",
+    0.057,
+    6.7,
+    "claude-haiku-5-5"
+   ],
+   [
+    "Test: bars and races",
+    2.054,
+    179.2,
+    "claude-opus-5-6"
+   ],
+   [
+    "Remake A: coins and people",
+    6.844,
+    282.2,
+    "claude-opus-5-6"
+   ],
+   [
+    "Test: lines over time",
+    1.849,
+    181.0,
+    "claude-opus-5-6"
+   ],
+   [
+    "Test: words, numbers, look",
+    3.065,
+    195.1,
+    "claude-opus-5-6"
+   ],
+   [
+    "Fresh test 2: sonnet, whole order",
+    0.589,
+    4.9,
+    "claude-sonnet-5-6"
+   ],
+   [
+    "Fresh test: sonnet with skill only",
+    0.659,
+    4.9,
+    "claude-sonnet-5-6"
+   ],
+   [
+    "Fresh test: haiku with skill only",
+    0.045,
+    4.5,
+    "claude-haiku-5-5"
+   ],
+   [
+    "Read: narrated data shorts craft",
+    0.632,
+    173.6,
+    "claude-sonnet-5-6"
+   ],
+   [
+    "Remake C: one world, a camera",
+    7.644,
+    276.7,
+    "claude-opus-5-6"
+   ],
+   [
+    "Remake B: bars and big numbers",
+    7.707,
+    274.2,
+    "claude-opus-5-6"
+   ]
+  ]
+ },
+ "2D explainer": {
+  "lead_dollars": 22.68,
+  "helpers": 14,
+  "helpers_dollars": 44.91,
+  "all_dollars": 67.59,
+  "lead_hours": 6.0,
+  "output_tokens": 952547,
+  "skill_tests": [
+   [
+    "Skill test: fresh Haiku, soap",
+    0.116,
+    243.9,
+    "claude-haiku-5-5"
+   ],
+   [
+    "Remake C: the plan, quick cuts",
+    6.504,
+    247.1,
+    "claude-opus-5-6"
+   ],
+   [
+    "Read facts for the model video",
+    0.472,
+    175.9,
+    "claude-sonnet-5-6"
+   ],
+   [
+    "Test: movement and cuts",
+    3.963,
+    204.0,
+    "claude-opus-5-6"
+   ],
+   [
+    "Test: figures that act",
+    4.038,
+    201.5,
+    "claude-opus-5-6"
+   ],
+   [
+    "Test: words, numbers, comparisons",
+    3.418,
+    195.6,
+    "claude-opus-5-6"
+   ],
+   [
+    "Remake A: the actor",
+    5.669,
+    244.7,
+    "claude-opus-5-6"
+   ],
+   [
+    "Remake D: another look",
+    4.566,
+    243.3,
+    "claude-opus-5-6"
+   ],
+   [
+    "Remake B: the journey",
+    6.239,
+    244.9,
+    "claude-opus-5-6"
+   ],
+   [
+    "Skill test 2: fresh Haiku, popcorn",
+    0.087,
+    6.8,
+    "claude-haiku-5-5"
+   ],
+   [
+    "Test: worlds and filling the frame",
+    4.027,
+    202.9,
+    "claude-opus-5-6"
+   ],
+   [
+    "Skill test 2: fresh Sonnet, popcorn",
+    0.959,
+    5.5,
+    "claude-sonnet-5-6"
+   ],
+   [
+    "Skill test: fresh Sonnet, fridge",
+    1.374,
+    227.5,
+    "claude-sonnet-5-6"
+   ],
+   [
+    "Test: inside views",
+    3.48,
+    197.5,
+    "claude-opus-5-6"
+   ]
+  ]
+ },
+ "map story": {
+  "lead_dollars": 12.497,
+  "helpers": 13,
+  "helpers_dollars": 27.03,
+  "all_dollars": 39.53,
+  "lead_hours": 6.0,
+  "output_tokens": 549456,
+  "skill_tests": [
+   [
+    "Prepare the app workflow",
+    12.633,
+    305.8,
+    "claude-opus-5-6"
+   ],
+   [
+    "Remake: the argument",
+    3.144,
+    217.6,
+    "claude-opus-5-6"
+   ],
+   [
+    "Find a model map video",
+    0.358,
+    170.8,
+    "claude-sonnet-5-6"
+   ],
+   [
+    "Read craft of map shorts",
+    0.342,
+    170.3,
+    "claude-sonnet-5-6"
+   ],
+   [
+    "Remake: raised blocks",
+    3.915,
+    222.7,
+    "claude-opus-5-6"
+   ],
+   [
+    "Remake: one long move",
+    1.931,
+    217.6,
+    "claude-sonnet-5-6"
+   ],
+   [
+    "Skill test: sizes (Sonnet)",
+    1.835,
+    46.4,
+    "claude-sonnet-5-6"
+   ],
+   [
+    "Skill test 3: flight (Haiku)",
+    0.139,
+    29.8,
+    "claude-haiku-5-5"
+   ],
+   [
+    "Skill test 4: detour (Sonnet)",
+    1.731,
+    34.6,
+    "claude-sonnet-5-6"
+   ],
+   [
+    "Bir Tawil facts and points",
+    0.405,
+    175.8,
+    "claude-sonnet-5-6"
+   ],
+   [
+    "Skill test: border (Haiku)",
+    0.085,
+    42.8,
+    "claude-haiku-5-5"
+   ],
+   [
+    "Facts and coordinates for stories",
+    0.437,
+    171.0,
+    "claude-sonnet-5-6"
+   ],
+   [
+    "Skill test 2: flight (Haiku)",
+    0.077,
+    16.8,
+    "claude-haiku-5-5"
+   ]
+  ]
+ },
+ "screen tutorial": {
+  "lead_dollars": 12.603,
+  "helpers": 11,
+  "helpers_dollars": 28.61,
+  "all_dollars": 41.21,
+  "lead_hours": 6.7,
+  "output_tokens": 433488,
+  "skill_tests": [
+   [
+    "Second skill test: fresh sonnet",
+    0.624,
+    319.6,
+    "claude-sonnet-5-6"
+   ],
+   [
+    "Read: words and teaching",
+    0.691,
+    178.3,
+    "claude-sonnet-5-6"
+   ],
+   [
+    "Second skill test: fresh haiku",
+    0.044,
+    319.0,
+    "claude-haiku-5-5"
+   ],
+   [
+    "Test: filming real web pages",
+    2.755,
+    220.8,
+    "claude-opus-5-6"
+   ],
+   [
+    "Test: every kind of action",
+    0.938,
+    195.1,
+    "claude-sonnet-5-6"
+   ],
+   [
+    "Remake A: whole page, calm",
+    4.262,
+    256.7,
+    "claude-opus-5-6"
+   ],
+   [
+    "Test: camera and readability",
+    6.416,
+    260.3,
+    "claude-opus-5-6"
+   ],
+   [
+    "Remake C: a new way of drawing",
+    5.304,
+    263.7,
+    "claude-opus-5-6"
+   ],
+   [
+    "Skill test: fresh sonnet",
+    1.047,
+    303.4,
+    "claude-sonnet-5-6"
+   ],
+   [
+    "Remake B: camera leads the eye",
+    6.464,
+    286.2,
+    "claude-opus-5-6"
+   ],
+   [
+    "Skill test: fresh haiku",
+    0.065,
+    303.6,
+    "claude-haiku-5-5"
+   ]
+  ]
+ }
+}

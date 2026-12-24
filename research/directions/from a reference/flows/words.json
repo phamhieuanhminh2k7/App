@@ -1,0 +1,341 @@
+{
+ "resources": [
+  {
+   "id": "idea",
+   "name": "Idea and facts",
+   "type": "variable",
+   "kind": "text",
+   "gate": false,
+   "about": "what the video is about, and the facts it may use",
+   "x": 0,
+   "y": 200
+  },
+  {
+   "id": "script",
+   "name": "Script",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "the words, how they are spoken, and where the voice is silent",
+   "x": 520,
+   "y": 200
+  },
+  {
+   "id": "script_check",
+   "name": "Remarks on the script",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "faults of the script",
+   "x": 1040,
+   "y": 60
+  },
+  {
+   "id": "spoken",
+   "name": "Voice and word times",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "the voice, and when each word is heard",
+   "x": 1560,
+   "y": 200
+  },
+  {
+   "id": "score",
+   "name": "Score",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "every screen: its words, look, acts",
+   "x": 2080,
+   "y": 200
+  },
+  {
+   "id": "looks",
+   "name": "Pictures of the screens",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "every screen at every new word",
+   "x": 2600,
+   "y": 200
+  },
+  {
+   "id": "look_check",
+   "name": "Remarks on the screens",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "faults in the pictures",
+   "x": 3120,
+   "y": 60
+  },
+  {
+   "id": "seconds",
+   "name": "The film, second by second",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "a picture a second, and what was measured",
+   "x": 3640,
+   "y": 380
+  },
+  {
+   "id": "video",
+   "name": "The video",
+   "type": "made",
+   "kind": "video",
+   "gate": false,
+   "about": "the finished film with the voice",
+   "x": 3640,
+   "y": 200
+  },
+  {
+   "id": "film_check",
+   "name": "Remarks on the film",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "what is good and weak",
+   "x": 4160,
+   "y": 380
+  }
+ ],
+ "agents": [
+  {
+   "id": "writer",
+   "name": "Writer",
+   "kind": "one",
+   "model": "sonnet",
+   "reads": [
+    "idea"
+   ],
+   "steps": [
+    {
+     "works": [
+      "write the words and direct the voice"
+     ],
+     "gives": [
+      "script"
+     ],
+     "after": null,
+     "check": "ws_script"
+    }
+   ],
+   "instructions": "You write the words of a short vertical video (about 45 seconds) in which the spoken words themselves are the picture: they appear, grow and act while one voice says them. So write words that can be SEEN.\n\n- 112 to 130 words. Short sentences, 2 to 8 words, with full stops: every full stop is a place where the picture can change.\n- The first sentence is a picture or a claim that stops somebody who scrolls. No greeting, no \"did you know\".\n- One thought. It builds: small thing, trouble, a turn, the proof with its numbers, what it means for you. The last sentence is 2 to 5 words and answers the first.\n- Concrete verbs that a word can act: fall, stack, crumble, split, grow, vanish, double. One word comes back again and again (the hero).\n- At least two numbers that can be compared; write them as they are spoken (\"forty-seven percent\").\n- One place where the voice is silent for a second before the most important word.\n- Only facts you were given, worded as carefully as they are given. Study results are \"on average\" or \"across hundreds of comparisons\"; name whoever found it only if it helps.\n- Plain spoken English. No dashes, no brackets, no signs nobody can speak.\n\nThen direct the voice (a stock voice of the service): one of Charon (informative), Kore (firm), Puck (upbeat), Sulafat (warm), Achird (friendly), Sadaltager (knowledgeable), Algieba (smooth). The style in one or two sentences: natural talking speed, where it is quiet, where it rises.\n\nAnswer form, exactly:\nVoice: name\nStyle: ...\n## Words\nthe whole text, nothing else\n## Silences\n- after \"the last words before it\": 1.1\n(3 to 6 lines: at the turns 0.4 to 0.6, before the most important word 1.0 to 1.2. The words in quotes stand only once in the text.)",
+   "x": 260,
+   "y": 200,
+   "breaks": "retry_once",
+   "fixed": [],
+   "effort": "medium"
+  },
+  {
+   "id": "reader",
+   "name": "First reader",
+   "kind": "one",
+   "model": "sonnet",
+   "reads": [
+    "idea",
+    "script"
+   ],
+   "steps": [
+    {
+     "works": [
+      "hold the script against the facts"
+     ],
+     "gives": [
+      "script_check"
+     ],
+     "after": null
+    }
+   ],
+   "instructions": "You read the script of a short video before the voice is recorded: after you it cannot be changed cheaply. You did not write it. Compare it with the facts that were given.\nSend it back to the Writer only for: a claim the facts do not carry, or carry less strongly (numbers, \"always\", \"you will\", causes); a number that is wrong; a sentence nobody understands when hearing it once; a beginning that would not stop anybody; an end that has nothing to do with the beginning. At most four faults, each with the exact words to put instead. Taste is not a fault. If it holds, give an empty list.",
+   "x": 780,
+   "y": 60,
+   "breaks": "retry_once",
+   "fixed": [],
+   "finds": "send_back",
+   "back": [
+    "writer"
+   ],
+   "effort": "medium"
+  },
+  {
+   "id": "speaker",
+   "name": "Makes the voice",
+   "kind": "tool",
+   "tool": "ws_voice",
+   "model": null,
+   "reads": [
+    "script",
+    "script_check"
+   ],
+   "steps": [
+    {
+     "works": [
+      "makes the voice once, times every word, sets the silences"
+     ],
+     "gives": [
+      "spoken"
+     ],
+     "after": null
+    }
+   ],
+   "x": 1300,
+   "y": 200,
+   "breaks": "retry_once"
+  },
+  {
+   "id": "composer",
+   "name": "Composer",
+   "kind": "one",
+   "model": "sonnet",
+   "reads": [
+    "script",
+    "spoken"
+   ],
+   "steps": [
+    {
+     "works": [
+      "write the score of the whole video"
+     ],
+     "gives": [
+      "score"
+     ],
+     "after": null,
+     "check": "ws_score"
+    }
+   ],
+   "instructions": "You make the picture of a short vertical video: the narrator's own words, set large, coming and acting in time with the voice, with a few simple shapes. You write ONE file, the score (JSON); code draws it, puts every word on the moment it is heard and checks it. You get the words as they are spoken, one breath a line, with the silence after each. You cannot see the result; the card says what each thing does, so use it exactly.\n\nHow to work:\n1. **Read the script as thoughts.** Cut it into 16 to 26 screens; one thought = one screen, 2 to 7 words. A screen ends where the voice pauses (a sentence end), so a fast sentence may put 10 words on one screen. The last word of a screen has to stay 14 frames after it is heard (the check counts); too short = give the word to the next screen, or take the next words onto this one. Never leave one short word for a screen of its own.\n2. **Find the story's 2 or 3 turns.** Only there the ground changes colour (quiet ground > loud ground > dark > quiet again at the end).\n3. **Choose the hero**: one word or number that comes back, bigger, and in the last screen.\n4. **Give each screen its picture** from the table below: at least 6 screens must ACT their meaning. A stranger without sound should get it.\n\nEnd screens at full stops, best where the silence after it is longest. Leave out \"times\"; use no \"code\" and no \"painted\".\nGive the video its own look: choose one of the colour sets of the card, or your own of the same strength. Say in \"title\" what it is.\nWhen remarks come back, change what they name and leave the rest as it is.\nAnswer with the whole score in one ```json block and nothing else.",
+   "x": 1820,
+   "y": 200,
+   "breaks": "retry_once",
+   "fixed": [
+    {
+     "name": "The card for scores",
+     "text": "## The score\n```json\n{\"title\": \"...\", \"times\": \"times.json\",\n \"look\": {\"font\": \"impact\", \"ground\": \"paper\", \"text\": \"ink\", \"colours\": {\"paper\": \"#F2EEE6\", \"ink\": \"#16161A\", \"accent\": \"#E5391C\", \"night\": \"#12131A\", \"hot\": \"#FF5A36\"}},\n \"screens\": [\n  {\"poster\": true, \"lines\": [\"Take\", \"a sheet of\", \"*paper.*\"]},\n  {\"poster\": true, \"enter\": \"cut\", \"ground\": \"night\", \"text\": \"paper\", \"lines\": [\"Every fold\", {\"say\": \"*doubles*\", \"colour\": \"hot\"}, \"everything\"],\n   \"acts\": [{\"do\": \"shake\", \"of\": \"doubles\"}]},\n  {\"lines\": [{\"say\": \"It is nothing.\", \"size\": 110}]}]}\n```\n**Every spoken word stands on one screen, once, in the voice's order**, written as in the script. `*word*` = stressed (accent colour; on a poster its line is more than twice as high). One stressed line per screen.\n\n**`\"poster\": true` is the usual screen.** Every line gets the full width and the lines share the whole height; a line alone stands giant and makes room when the next comes. You give no sizes. Two of three screens are posters. Best with 2 to 4 lines of 1 to 3 words. **Little words (and, at, the, it is, so, to) never stand alone on a line**: they would be the biggest thing on the screen; put them before the next word (\"and *everybody*\"). Without `poster` the lines are a small pile in the middle: for the quiet moments (`size` 100 to 150, or s, m, l, xl, fill; a line too long for the width is shrunk, so at most 4 words, or 2 lines).\n\n**A line** is a text or an object: `say` (spoken) or `show` (nobody says it; needs `at`), `colour`, `size`, `font` (impact, narrow, black, serif italic ...), `in` (pop, cut, rise, drop, slam, left, right, letters, grow, stretch), `weight` (its share of a poster's height), `align`, `gap`, `turn` and `xy` [x, y] (its middle there; only without poster; it is NOT shrunk to fit and ignores the other lines: rarely needed). `[word]` = the word from the screen before stays and moves here (not spoken); `{word}` = the same and spoken again; both only after `clear`. `Twenty-three:=23` = the voice says the first, the picture shows the second.\nRows instead of words, `{\"row\": ...}`: `bar` (from, to 0-1, h, at) | `dots` (n, lit, cols, h, `at` they come, `until` the lit ones light up) | `count` (from, to, format \"{:,.0f} m\", h, `at`, `until` the word on which it ends) | `space` (h).\n\n**A moment** (`at`, `until`): \"fold\" when that word is heard; \"fold#2\" the second \"fold\" of the screen; \"fold+6\" six frames later (30 frames = 1 s); \"start\", \"end-10\". Left out = when the word itself is heard.\n\n**enter**: clear (usual) | cut (contradiction, a hit) | `{\"how\": \"push\", \"to\": \"up\"}` next step, also down, left, right | `{\"how\": \"zoom\", \"from\": \"head\"}` into a word of the old screen | `{\"how\": \"flood\", \"from\": \"is\"}` a colour takes everything (another ground) | `{\"how\": \"wipe\", \"to\": \"up\"}` something fills | turn (another ground). Vary them; push, zoom and turn need a pause of the voice.\n\n**acts** `{\"do\", \"of\": word, list or \"all\", \"at\"}`: grow, shrink, dim, fade, colour, lift, fall, shake, punch, press, stretch, lean, split, strike, repeat (n, dy), scatter, letters, move. Also `over` (frames), `scale`, `sx`, `sy`, `dx`, `dy`, `turn`, `alpha`, `colour`, `ease` (out, in, soft, back, hard, bounce), `every`.\n**marks** `{\"do\": underline, strike, ring or box, \"of\", \"at\", \"colour\"}`. **shapes**: `{\"kind\": rect (x, y, w, h), circle (x, y, r), ring, line, arrow (x, y, x2, y2, thick), \"colour\", \"at\", \"until\", \"moves\": [{\"at\", \"dx\", \"dy\", \"scale\", \"over\"}]}`, x, y = middle, picture 1080 x 1920. **camera**: `[{\"do\": \"punch\", \"at\": word}, {\"do\": \"shake\", \"at\": word}, {\"at\": word, \"zoom\": 1.5, \"on\": word, \"over\": 14}]`.\nFull list, painted moves and how to draw something of your own with a small Python function (`paint`): `research/kinds by skill/words on screen/tool/CARD.md`. **The words are the picture.** No drawn people, faces, clothes or doors: cheap little figures push the words aside and look poor (seen in two test films). Simple shapes only (dots, bars, circles, lines, blocks, at most staring eyes), in 4 screens at most; `paint` only when no act can say it. In every drawing call x, y is the MIDDLE of the thing.\n\n## What to show when\n| The words | The picture |\n|---|---|\n| a number that matters | poster, the number alone first and stressed, as a figure (`=`), what it means under it |\n| a share (\"a quarter\") | `dots` with `lit`, 20 or 24 dots, `until` the word; or a `bar` |\n| a growing amount | `count`, ending on its word |\n| nothing, small, alone | no poster: one small line in an empty picture, after something loud |\n| not, wrong, false | `strike` on the word just after it is heard |\n| gives up, falls, fails | `lean` turn 9, then `fall` |\n| hits, fights | `in` slam + camera shake, red ground |\n| again, many, everybody | `repeat`, or `\"paint\": \"burst\", \"note\": {\"word\": \"everybody\"}` |\n| doubles, spreads | `\"paint\": \"double_words\", \"note\": {\"word\": \"fold\", \"at\": [\"is\", \"what\", \"doubling\"]}`; words over it need a `box` mark |\n| everything, the biggest moment | a small quiet line before it, STILL through the voice's silence; then cut or flood ON the word, poster, one word |\n| but, yet | cut, the other ground |\n| you, the last thought | the first screen's look comes back; end on 1 to 4 words that stay still |\n\nColour sets that work (ground, text, accent): paper as above; night #12131A #F2EEE6 #FF5A36; blue #1E37D8 #FFFFFF #FFD84A; black #0A0A0A #FFFFFF #FFC400; green #0E3B2E #F4EFD9 #FFB52E. On a ground of the accent colour stressed words take the text colour: give them \"ink\" for contrast.\n\n## Traps\n- **Judge every state, not the end of a screen.** Two words on an empty sheet for a second are a hole.\n- All screens loud = shouting. After two or three posters one quiet screen.\n- Give away nothing: no flood of colour before the punchline.\n- An act must be over before its screen is (the check says so). Falling needs 20 frames, scattering 22.\n- `grow` on a poster word pushes it over its neighbours: use `punch`.\n- Contrast under 4.5 only for giant words. Words stay in x 90-950, y 288-1440.\n- At most one movement at a time besides the arriving word. Move with a reason.\n- After a loud screen the next one must not begin with one small word in an empty picture: make it a poster (a first line alone then stands large).\n\n"
+    }
+   ],
+   "effort": "high"
+  },
+  {
+   "id": "look",
+   "name": "Draws the screens",
+   "kind": "tool",
+   "tool": "ws_look",
+   "model": null,
+   "reads": [
+    "spoken",
+    "score"
+   ],
+   "steps": [
+    {
+     "works": [
+      "draws every screen at every new word"
+     ],
+     "gives": [
+      "looks"
+     ],
+     "after": null
+    }
+   ],
+   "x": 2340,
+   "y": 200,
+   "breaks": "retry_once"
+  },
+  {
+   "id": "judge",
+   "name": "Picture judge",
+   "kind": "crew",
+   "model": "sonnet",
+   "reads": [
+    "looks"
+   ],
+   "steps": [
+    {
+     "works": [
+      "look at your screens"
+     ],
+     "gives": [
+      "look_check"
+     ],
+     "after": null
+    }
+   ],
+   "instructions": "You look at a few screens of a video whose picture is the spoken words. You did not make it. You see each screen at every new word (yellow: the screen's number and the second), and under the pictures the lines of the score they came from, and what code found.\nSay to yourself what a stranger sees who has the sound off. Then send back to the Composer only what a viewer would notice:\n- a word that is cut, covered, unreadable or too small on a phone (the pictures here are as large as a phone at arm's length);\n- lines that lie on each other; a shape over words;\n- more than half a second with one small word in an empty picture, when the screen is not meant to be the quiet one;\n- a stressed word that is not the one that matters; a little word (and, the, it) that is the largest;\n- an act that says the opposite of the word, or that hides it before it was read;\n- two screens in a row that look the same.\nAt most three faults, the worst first. In \"item\" write exactly: Screen and its number. In \"fix\" say what to write instead, in the words of the score. Small matters of taste are not faults. If the screens work, give an empty list.",
+   "x": 2860,
+   "y": 60,
+   "breaks": "retry_once",
+   "fixed": [],
+   "crew": {
+    "rule": "one subagent per given picture",
+    "size": "",
+    "jobs": []
+   },
+   "finds": "send_back",
+   "back": [
+    "composer"
+   ],
+   "effort": "low"
+  },
+  {
+   "id": "film",
+   "name": "Makes the film",
+   "kind": "tool",
+   "tool": "ws_film",
+   "model": null,
+   "reads": [
+    "spoken",
+    "score",
+    "look_check"
+   ],
+   "steps": [
+    {
+     "works": [
+      "makes the film with the voice and measures it"
+     ],
+     "gives": [
+      "video",
+      "seconds"
+     ],
+     "after": null
+    }
+   ],
+   "x": 3380,
+   "y": 200,
+   "breaks": "retry_once"
+  },
+  {
+   "id": "eyes",
+   "name": "Last eyes",
+   "kind": "crew",
+   "model": "sonnet",
+   "reads": [
+    "seconds"
+   ],
+   "steps": [
+    {
+     "works": [
+      "look at your part of the film"
+     ],
+     "gives": [
+      "film_check"
+     ],
+     "after": null
+    }
+   ],
+   "instructions": "You look at a part of the finished film, one picture a second, with what code measured. You did not make it. You see single pictures, never the movement, and you hear nothing: say so when it matters.\nName for the owner, at most four lines: what works, what is weak (a second in which nothing can be read, neighbours that look the same, a hole), each with its second. Faults that a viewer would certainly notice go into the list, with the second and what to change.",
+   "x": 3900,
+   "y": 380,
+   "breaks": "retry_once",
+   "fixed": [],
+   "crew": {
+    "rule": "one subagent per given picture",
+    "size": "",
+    "jobs": []
+   },
+   "finds": "tell_me",
+   "effort": "low"
+  }
+ ]
+}

@@ -1,0 +1,388 @@
+{
+ "resources": [
+  {
+   "id": "idea",
+   "name": "The idea",
+   "type": "variable",
+   "kind": "text",
+   "gate": false,
+   "about": "what is taught, on which page (a line Page: ...)",
+   "x": 0,
+   "y": 200
+  },
+  {
+   "id": "page_map",
+   "name": "What stands on the page",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "every name that can be pressed",
+   "x": 520,
+   "y": 60
+  },
+  {
+   "id": "path",
+   "name": "The path",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "the acts alone, walked on the page",
+   "x": 1040,
+   "y": 200
+  },
+  {
+   "id": "walk",
+   "name": "What each act changed",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "new and gone after every act",
+   "x": 1560,
+   "y": 60
+  },
+  {
+   "id": "seen",
+   "name": "What is really seen",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "the witness on every act",
+   "x": 1560,
+   "y": 340
+  },
+  {
+   "id": "order",
+   "name": "The order",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "the whole tutorial as data",
+   "x": 2080,
+   "y": 200
+  },
+  {
+   "id": "sheets",
+   "name": "Sheets of the draft",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "the press and the end of every step",
+   "x": 2600,
+   "y": 200
+  },
+  {
+   "id": "look_check",
+   "name": "Remarks on the pictures",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "faults in the pictures",
+   "x": 3120,
+   "y": 200
+  },
+  {
+   "id": "video",
+   "name": "The video",
+   "type": "made",
+   "kind": "video",
+   "gate": false,
+   "about": "with the narrator's voice when there is one",
+   "x": 3640,
+   "y": 60
+  },
+  {
+   "id": "measures",
+   "name": "Measures of the film",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "what code found",
+   "x": 3640,
+   "y": 340
+  },
+  {
+   "id": "final_check",
+   "name": "Final remarks",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "what the finished film is",
+   "x": 4160,
+   "y": 200
+  }
+ ],
+ "agents": [
+  {
+   "id": "reader",
+   "name": "Reads the page",
+   "kind": "tool",
+   "tool": "tut_map",
+   "model": null,
+   "reads": [
+    "idea"
+   ],
+   "steps": [
+    {
+     "works": [
+      "opens the page and lists what stands on it"
+     ],
+     "gives": [
+      "page_map"
+     ],
+     "after": null
+    }
+   ],
+   "x": 260,
+   "y": 200,
+   "breaks": "retry_once"
+  },
+  {
+   "id": "pathfinder",
+   "name": "Pathfinder",
+   "kind": "one",
+   "model": "sonnet",
+   "reads": [
+    "idea",
+    "page_map"
+   ],
+   "steps": [
+    {
+     "works": [
+      "find the way through the page, act by act"
+     ],
+     "gives": [
+      "path"
+     ],
+     "after": null,
+     "check": "tut_path"
+    }
+   ],
+   "instructions": "You find the way through a web page for a short screen tutorial. You get what the video shall teach and a list of everything that stands on the page now, by name. You write an order (JSON) that holds only the acts, in the form of the resource \"The order's form\": \"title\", \"ready\", and \"steps\", each with a short \"say\" (4 to 8 words are enough, they are not the video's words), \"do\", \"at\", \"see\", \"look\": \"all\". Code then really walks your steps on the page. When one fails you are told what stood there at that moment: correct it.\n\n- Teach exactly one thing. The way goes: the trouble shown by doing it, the fix, the proof, and back again (the undo). 5 to 9 acts.\n- The list says what every button brings, each pressed once on a fresh page. Never write a name that stands in neither list. You get ONE correction after the walk, so be careful, not bold.\n- What comes only after two acts is unknown: leave it out, or use {\"js\": \"...\"} as proof.\n- A thing below the edge must be scrolled to first (\"do\": \"scroll\", \"to\": its name).\n- \"see\" proves the act: something that was not there before it. For a switch or a slider: {\"js\": \"an expression that is true only afterwards\"}.\n- No sign-in, no upload, no file window, no other site.\nAnswer with the JSON only.\n\nThe owner is away and nobody answers: never ask him a question, decide it yourself.",
+   "x": 780,
+   "y": 200,
+   "breaks": "retry_once",
+   "fixed": [
+    {
+     "name": "The order's form",
+     "text": "## 3. The order\n```json\n{\"title\": \"Freeze rows and columns\", \"start\": \"research/kinds by skill/screen tutorial/pages/sheet.html\", \"stage\": [520, 580], \"ready\": \"#grid\",\n \"open\": {\"say\": \"In a long list, you can keep the headers and the names in view. Here's how.\", \"show\": 4},\n \"steps\": [\n  {\"say\": \"Normally, when you ^scroll down, the headers are gone. Is this number paid, or open?\", \"do\": \"scroll\", \"at\": \"#grid\", \"by\": [0, 900], \"look\": \"all\",\n   \"marks\": [{\"at\": \"tbody tr:nth-child(29) td:nth-child(4)\", \"on\": \"this\", \"label\": \"paid? open?\"}]},\n  {\"say\": \"Open the *View* menu,\", \"do\": \"click\", \"at\": \"text=View\", \"see\": \"text=Freeze top row\", \"look\": \"all\", \"hold\": 0.1},\n  {\"say\": \"and choose *Freeze top row*.\", \"do\": \"click\", \"at\": \"text=Freeze top row\", \"see\": {\"gone\": \"#menu\"}, \"look\": \"all\", \"good\": true},\n  {\"say\": \"^Scroll down: the headers are still there.\", \"do\": \"scroll\", \"at\": \"#grid\", \"by\": [0, -500], \"look\": \"all\",\n   \"marks\": [{\"at\": [\"text=Customer\", \"text=Paid\"], \"on\": \"headers\", \"label\": \"still here\"}]}]}\n```\n**The whole**\n- `title`: a small plate at the top, under 32 letters. `start`: a file from the app's folder, or an address.\n- `stage`: the page's size in its own pixels; it fills the picture's width, so narrower = larger letters. `[520, 580]` for pages with 14 to 16 px letters; high at most 1.13 x wide. A page that falls apart when narrow: up to `[700, 780]`, then use `near`.\n- `ready`: a name that must be there first, one that `map` printed (or leave it out). `prepare`: JavaScript before filming, to press or scroll; it never changes how a real page looks. `pointer`: [x, y] where it starts: an empty place. `dark`: true for a dark page.\n- `open`: the first line; its picture is step number `show`, moving, from its act on. Choose a step in which much of the page moves, best the proof. `end`: a last line over the last picture.\n- `colors`: `ground`, `good`, `ink`, `accent`, `good_accent` as [r,g,b]. Leave them unless asked.\n\n**A step**\n- `say`: `*name on the screen*`; `^` before the word on which the act falls (left out: the first name); for `type`, the name of the field. A real star is `\\\\*`.\n- `do`: `click` `double` `right` `hover`; `type` (`words`, `enter`: true); `keys` (\"Ctrl+A\", drawn as keycaps); `scroll` (`by` [x, y] or `to` a name; `secs`); `drag` (`to` a name or `by`); `choose` (a browser's own drop-down: `value`); `goto` (`to`); `look` (nothing is done).\n- Names: `text=Save` (exactly these words), `has=Save` (contains them), or CSS. ` #2` at the end = the second one.\n- `see`: what is there AFTER and was not before: a name, `{\"gone\": name}` or `{\"js\": \"expression\"}`. The proof that it worked; without it nothing is filmed.\n- `look`: `\"all\"` keeps the whole page in view: write it in every step unless you mean to zoom. `near`: 1.2 to 1.8 zooms to the act. At most three zooms a film.\n- `marks`: boxes, each appearing on its word `on` (left out: when the act is done). `at` a name, or a list = one box round all. `label` up to 4 words. The next box replaces the one before; `\"keep\": true` leaves both. `side`: \"right\", \"below\", \"above\", \"left\" for the label. `spot`: false = the rest is not darkened.\n- `good`: true on the step that solves the trouble (the ground floods to blue), false on the step that undoes it.\n- `hold`: seconds of rest at the end (0.8). 0.1 between two clicks that belong together. `point`, `drop`: [0..1, 0..1] where in the thing to press, to let go.\n\n## 4. Recipes\n- **A canvas** (drawing programs): `\"at\": \"canvas\", \"point\": [0.2, 0.4], \"by\": [170, 110]`; proof by `js` from what the page keeps, for example its `localStorage`.\n- **A slider**: `drag` with `\"point\": [0.5, 0.5], \"by\": [90, 0]`.\n- **A small result**: `look` step with `\"near\": 1.6` and a mark on it.\n- **Headers that stay while the page scrolls**: mark the cells (`[\"text=Customer\", \"text=Paid\"]`), not `thead`.\n- **Starting somewhere else**: `prepare` presses or scrolls before the film.\n- **A tooltip covers the next thing**: first a `hover` step on something free."
+    }
+   ],
+   "effort": "medium"
+  },
+  {
+   "id": "walker",
+   "name": "Walks the path",
+   "kind": "tool",
+   "tool": "tut_walk",
+   "model": null,
+   "reads": [
+    "page_map",
+    "path"
+   ],
+   "steps": [
+    {
+     "works": [
+      "does every act on the page and writes down what changed"
+     ],
+     "gives": [
+      "walk"
+     ],
+     "after": null
+    }
+   ],
+   "x": 1300,
+   "y": 200,
+   "breaks": "retry_once"
+  },
+  {
+   "id": "witness",
+   "name": "Witness",
+   "kind": "crew",
+   "model": "sonnet",
+   "reads": [
+    "walk"
+   ],
+   "steps": [
+    {
+     "works": [
+      "say what can really be seen after each act"
+     ],
+     "gives": [
+      "seen"
+     ],
+     "after": null
+    }
+   ],
+   "instructions": "You look at pictures of a web page. Your picture shows either four acts, each with the press and the end; or one act close up, only the part that changed, before and after. In a close-up compare the two halves shape by shape: edges, gaps, numbers. The captions on them are only working notes. You are the eyes of a Writer who cannot see: he will say in a video only what you confirm.\n\nFor each act, in one or two plain sentences: what is VISIBLY different between the press and the end, at the size of a phone; which numbers and words can be read there, exactly as written; what stands in the way (a message, a dialog, the pointer); and whether a stranger would notice the change at all. If something should have changed (a drawing that ought to look worse) and you cannot see it, say \"NOT VISIBLE\". Never explain what the program surely did. For every number say what the page itself writes beside it; if it does not say what the number means, say that.\n\nThe owner is away and nobody answers: never ask him a question, decide it yourself.",
+   "x": 1690,
+   "y": 340,
+   "breaks": "retry_once",
+   "fixed": [],
+   "crew": {
+    "rule": "one subagent per given picture",
+    "size": "",
+    "jobs": []
+   },
+   "effort": "low"
+  },
+  {
+   "id": "writer",
+   "name": "Writer",
+   "kind": "one",
+   "model": "sonnet",
+   "reads": [
+    "idea",
+    "page_map",
+    "path",
+    "walk",
+    "seen"
+   ],
+   "steps": [
+    {
+     "works": [
+      "write the whole tutorial: its lines, boxes and rests"
+     ],
+     "gives": [
+      "order"
+     ],
+     "after": null,
+     "check": "tut_order"
+    }
+   ],
+   "instructions": "You write a short upright screen tutorial as ONE order (JSON). Code films the real page from it; you never see the page yourself, but you get its names, and a path that was really walked, with what was new and gone after every act. Your knowledge of the form and of what makes it good is in the resources that belong to you: keep to them.\n\n- Use the acts of the path: their \"do\", \"at\", \"see\", \"to\", \"by\" word for word. You may leave an act out only if the later ones do not need it. Put lines, \"open\", \"marks\", \"good\", \"hold\", \"look\" to them.\n- 110 to 140 words in all, with \"open\". Code counts them.\n- The witness has seen the page: what he calls NOT VISIBLE does not exist for this video, also when the idea promises it. Then teach what can be seen, and say the rest honestly in a few words or not at all.\n- Say what a number means (\"59 percent of the old weight is left\") only when the names or the witness make it certain.\n- Say only what the walked path shows, or what the idea says. No numbers that you did not read there; say \"look at the size\" and put a box on it rather than a number you guess. A label is true or it is not there.\n- The box (\"marks\") lies on what the words speak of, on the word that speaks of it. Use only names from the lists.\n- Page letters are small: \"look\": \"all\" everywhere, and \"near\" 1.4 to 1.7 at most three times, on what is small and important.\nFaults that code measures come back to you with the step: mend exactly those. Remarks of the judge name a step: mend that step.\nAnswer with the JSON only.\n\nThe owner is away and nobody answers: never ask him a question, decide it yourself.",
+   "x": 1820,
+   "y": 200,
+   "breaks": "retry_once",
+   "fixed": [
+    {
+     "name": "The skill of this kind",
+     "text": "## 2. The words\n- The shape: **the finished result** (first line, the picture already moves) - **the trouble**, shown by doing it - **the fix**, one act a line - **the proof**: do again what failed - **the undo**.\n- One act in one line. First where, then what: \"Open the *View* menu,\" then \"and choose *Freeze panes*.\"\n- Names exactly as on the screen, between stars. Never \"click here\".\n- After an act say what changed, not what you did.\n- Follow **one thing** through: the same number or row asked about in the trouble (\"paid? open?\") and answered in the proof (\"paid!\").\n- 6 to 11 steps. Lines of 5 to 16 words. Commas and full stops where one breathes: captions are cut there.\n- Say only what you saw the page do, at a size one can see: walk the way first, then decide what it teaches. Say what a number means (\"59 percent is left\"). No filler to reach the length: a longer film needs one more act, not more words on the same picture.\n\n## 3. The order\n```json\n{\"title\": \"Freeze rows and columns\", \"start\": \"research/kinds by skill/screen tutorial/pages/sheet.html\", \"stage\": [520, 580], \"ready\": \"#grid\",\n \"open\": {\"say\": \"In a long list, you can keep the headers and the names in view. Here's how.\", \"show\": 4},\n \"steps\": [\n  {\"say\": \"Normally, when you ^scroll down, the headers are gone. Is this number paid, or open?\", \"do\": \"scroll\", \"at\": \"#grid\", \"by\": [0, 900], \"look\": \"all\",\n   \"marks\": [{\"at\": \"tbody tr:nth-child(29) td:nth-child(4)\", \"on\": \"this\", \"label\": \"paid? open?\"}]},\n  {\"say\": \"Open the *View* menu,\", \"do\": \"click\", \"at\": \"text=View\", \"see\": \"text=Freeze top row\", \"look\": \"all\", \"hold\": 0.1},\n  {\"say\": \"and choose *Freeze top row*.\", \"do\": \"click\", \"at\": \"text=Freeze top row\", \"see\": {\"gone\": \"#menu\"}, \"look\": \"all\", \"good\": true},\n  {\"say\": \"^Scroll down: the headers are still there.\", \"do\": \"scroll\", \"at\": \"#grid\", \"by\": [0, -500], \"look\": \"all\",\n   \"marks\": [{\"at\": [\"text=Customer\", \"text=Paid\"], \"on\": \"headers\", \"label\": \"still here\"}]}]}\n```\n**The whole**\n- `title`: a small plate at the top, under 32 letters. `start`: a file from the app's folder, or an address.\n- `stage`: the page's size in its own pixels; it fills the picture's width, so narrower = larger letters. `[520, 580]` for pages with 14 to 16 px letters; high at most 1.13 x wide. A page that falls apart when narrow: up to `[700, 780]`, then use `near`.\n- `ready`: a name that must be there first, one that `map` printed (or leave it out). `prepare`: JavaScript before filming, to press or scroll; it never changes how a real page looks. `pointer`: [x, y] where it starts: an empty place. `dark`: true for a dark page.\n- `open`: the first line; its picture is step number `show`, moving, from its act on. Choose a step in which much of the page moves, best the proof. `end`: a last line over the last picture.\n- `colors`: `ground`, `good`, `ink`, `accent`, `good_accent` as [r,g,b]. Leave them unless asked.\n\n**A step**\n- `say`: `*name on the screen*`; `^` before the word on which the act falls (left out: the first name); for `type`, the name of the field. A real star is `\\\\*`.\n- `do`: `click` `double` `right` `hover`; `type` (`words`, `enter`: true); `keys` (\"Ctrl+A\", drawn as keycaps); `scroll` (`by` [x, y] or `to` a name; `secs`); `drag` (`to` a name or `by`); `choose` (a browser's own drop-down: `value`); `goto` (`to`); `look` (nothing is done).\n- Names: `text=Save` (exactly these words), `has=Save` (contains them), or CSS. ` #2` at the end = the second one.\n- `see`: what is there AFTER and was not before: a name, `{\"gone\": name}` or `{\"js\": \"expression\"}`. The proof that it worked; without it nothing is filmed.\n- `look`: `\"all\"` keeps the whole page in view: write it in every step unless you mean to zoom. `near`: 1.2 to 1.8 zooms to the act. At most three zooms a film.\n- `marks`: boxes, each appearing on its word `on` (left out: when the act is done). `at` a name, or a list = one box round all. `label` up to 4 words. The next box replaces the one before; `\"keep\": true` leaves both. `side`: \"right\", \"below\", \"above\", \"left\" for the label. `spot`: false = the rest is not darkened.\n- `good`: true on the step that solves the trouble (the ground floods to blue), false on the step that undoes it.\n- `hold`: seconds of rest at the end (0.8). 0.1 between two clicks that belong together. `point`, `drop`: [0..1, 0..1] where in the thing to press, to let go.\n\n## 4. Recipes\n- **A canvas** (drawing programs): `\"at\": \"canvas\", \"point\": [0.2, 0.4], \"by\": [170, 110]`; proof by `js` from what the page keeps, for example its `localStorage`.\n- **A slider**: `drag` with `\"point\": [0.5, 0.5], \"by\": [90, 0]`.\n- **A small result**: `look` step with `\"near\": 1.6` and a mark on it.\n- **Headers that stay while the page scrolls**: mark the cells (`[\"text=Customer\", \"text=Paid\"]`), not `thead`.\n- **Starting somewhere else**: `prepare` presses or scrolls before the film.\n- **A tooltip covers the next thing**: first a `hover` step on something free.\n\n## 5. Traps\n- **A label can lie.** The tool does not know whether \"paid!\" stands on the right number. Read every mark on the sheet against the words.\n- `text=Done` with several hits takes the first; the tool prints a NOTE. Look at it.\n- `see` and `ready` count only what is inside the visible page. Scroll to it first.\n- A file's `text=` includes its icon's words; copy the name from `map`.\n- Not possible: the browser's own boxes (alert, file window), names inside an embedded frame, bot walls, a page that computes for seconds outside its own clock.\n- A long line on a short act stands still; a short line on a long act is silent: the check says which. Move words from one step to the next.\n- \"Nothing moves for 5 s\": a line that is too long on one picture. Cut it, or put a box on a later word (a box coming counts as movement), or do something there.\n- Longer than 3 seconds darkened looks gloomy: `\"spot\": false` on every box of that stretch. A page with a dialog that darkens itself needs no `spot` at all.\n- A box without `on` comes only when the act is done: on a short line it is gone at once. Give it a word.\n- `good` belongs on the step that PROVES or finishes the fix, not on one in its middle.\n- A box on the last word is gone at once: put it on an earlier one.\n- The pointer rests where it last pressed, over the next picture: choose `point` so that it covers nothing.\n- A real program: say only what this page does today; names change."
+    },
+    {
+     "name": "An order that worked, for another page",
+     "text": "{\"title\": \"Freeze rows and columns\", \"start\": \"research/kinds by skill/screen tutorial/pages/sheet.html\", \"stage\": [520, 580], \"ready\": \"#grid\", \"open\": {\"say\": \"In a long list, you can keep the headers and the names in view. Here's how.\", \"show\": 7}, \"steps\": [{\"say\": \"Normally, when you ^scroll down, the headers are gone. Is this number paid, or open?\", \"do\": \"scroll\", \"at\": \"#grid\", \"by\": [0, 900], \"look\": \"all\", \"marks\": [{\"at\": \"tbody tr:nth-child(29) td:nth-child(4)\", \"on\": \"this\", \"label\": \"paid? open?\"}]}, {\"say\": \"And when you ^scroll right, you can't see whose number it is.\", \"do\": \"scroll\", \"at\": \"#grid\", \"by\": [310, 0], \"look\": \"all\", \"marks\": [{\"at\": \"tbody tr:nth-child(29) td:nth-child(5)\", \"on\": \"whose\", \"label\": \"whose?\"}]}, {\"say\": \"So go ^back to the start,\", \"do\": \"scroll\", \"at\": \"#grid\", \"by\": [-900, -2000], \"look\": \"all\", \"secs\": 1.1, \"hold\": 0}, {\"say\": \"and click the first ^cell below the headers, and right of the names.\", \"do\": \"click\", \"at\": \"tbody tr:first-child td:nth-child(3)\", \"see\": \".sel\", \"look\": \"all\", \"marks\": [{\"at\": [\"text=Customer\", \"text=Paid\"], \"on\": \"cell\", \"spot\": false}, {\"at\": [\"tbody tr:nth-child(1) td:nth-child(2)\", \"tbody tr:nth-child(12) td:nth-child(2)\"], \"on\": \"right\"}]}, {\"say\": \"Open the *View* menu,\", \"do\": \"click\", \"at\": \"text=View\", \"see\": \"text=Freeze panes\", \"look\": \"all\", \"hold\": 0.1}, {\"say\": \"and choose *Freeze panes*. Everything above that cell, and everything left of it, now stays.\", \"do\": \"click\", \"at\": \"text=Freeze panes\", \"see\": {\"gone\": \"#menu\"}, \"look\": \"all\", \"good\": true, \"marks\": [{\"at\": [\"text=Customer\", \"text=Paid\"], \"on\": \"above\"}, {\"at\": [\"tbody tr:nth-child(1) td:nth-child(2)\", \"tbody tr:nth-child(12) td:nth-child(2)\"], \"on\": \"left\", \"keep\": true}]}, {\"say\": \"^Scroll down: the headers are still there.\", \"do\": \"scroll\", \"at\": \"#grid\", \"by\": [0, 900], \"look\": \"all\", \"marks\": [{\"at\": [\"thead th:nth-child(4)\", \"tbody tr:nth-child(29) td:nth-child(4)\"], \"on\": \"still\", \"label\": \"paid!\"}]}, {\"say\": \"^Scroll right: so are the names.\", \"do\": \"scroll\", \"at\": \"#grid\", \"by\": [310, 0], \"look\": \"all\", \"marks\": [{\"at\": [\"tbody tr:nth-child(29) td:nth-child(2)\", \"tbody tr:nth-child(29) td:nth-child(5)\"], \"on\": \"so\", \"label\": \"Iris Flowers II\"}]}, {\"say\": \"To undo it, open *View* again,\", \"do\": \"click\", \"at\": \"text=View\", \"see\": \"text=Unfreeze panes\", \"look\": \"all\", \"hold\": 0.1}, {\"say\": \"and choose *Unfreeze panes*.\", \"do\": \"click\", \"at\": \"text=Unfreeze panes\", \"see\": {\"gone\": \"#menu\"}, \"look\": \"all\", \"good\": false}, {\"say\": \"Your list itself has not ^changed at all.\", \"do\": \"scroll\", \"at\": \"#grid\", \"by\": [-900, -2000], \"look\": \"all\", \"secs\": 1.1, \"hold\": 0.4}]}"
+    }
+   ],
+   "effort": "medium"
+  },
+  {
+   "id": "draft",
+   "name": "Draws the draft",
+   "kind": "tool",
+   "tool": "tut_draft",
+   "model": null,
+   "reads": [
+    "order"
+   ],
+   "steps": [
+    {
+     "works": [
+      "walks the whole order and lays sheets"
+     ],
+     "gives": [
+      "sheets"
+     ],
+     "after": null
+    }
+   ],
+   "x": 2340,
+   "y": 200,
+   "breaks": "retry_once"
+  },
+  {
+   "id": "picture_judge",
+   "name": "Picture judge",
+   "kind": "crew",
+   "model": "sonnet",
+   "reads": [
+    "sheets"
+   ],
+   "steps": [
+    {
+     "works": [
+      "look at your sheet and hold it against the lines"
+     ],
+     "gives": [
+      "look_check"
+     ],
+     "after": null
+    }
+   ],
+   "instructions": "You look at one sheet of a short upright screen tutorial before it is made: four steps, each with two pictures, the act (the pointer presses) and its end. The words over the page are the caption; pale words have not been said yet; dark plates are names on the screen. You also get all the lines with what is done and boxed in each step. You did not make it.\n\nFirst say to yourself what a stranger sees in each picture. Then hold it against that step's line. Send back to the Writer only what a viewer on a phone would notice:\n- the line says something the picture does not show, or the opposite; a label that is not true of what it stands on (read the thing in the box!);\n- the pressed thing or the result is cut off, covered, outside the picture, or too small to read;\n- one cannot tell what changed between the act and its end, and no box shows it;\n- a fault \"measured by code\" that belongs to a step of your sheet: send it on, in its words;\n- the page shows a message, an error or an empty place that the words do not speak of.\nYou see single pictures, not movement. Taste is not a fault. At most four, the worst first.\n\"agent\" is writer. \"item\": the step's number. \"fix\": what to change in that step, in plain words. If the sheet works, give an empty list.\n\nThe owner is away and nobody answers: never ask him a question, decide it yourself.",
+   "x": 2860,
+   "y": 200,
+   "breaks": "retry_once",
+   "fixed": [],
+   "crew": {
+    "rule": "one subagent per given picture",
+    "size": "",
+    "jobs": []
+   },
+   "finds": "send_back",
+   "back": [
+    "writer"
+   ],
+   "effort": "medium"
+  },
+  {
+   "id": "shoot",
+   "name": "Speaks and films",
+   "kind": "tool",
+   "tool": "tut_film",
+   "model": null,
+   "reads": [
+    "order",
+    "look_check"
+   ],
+   "steps": [
+    {
+     "works": [
+      "makes the voice once and the film"
+     ],
+     "gives": [
+      "video",
+      "measures"
+     ],
+     "after": null
+    }
+   ],
+   "x": 3380,
+   "y": 200,
+   "breaks": "retry_once"
+  },
+  {
+   "id": "final_judge",
+   "name": "Final judge",
+   "kind": "crew",
+   "model": "sonnet",
+   "reads": [
+    "idea",
+    "video",
+    "measures"
+   ],
+   "steps": [
+    {
+     "works": [
+      "look at the whole film and tell the owner what it is"
+     ],
+     "gives": [
+      "final_check"
+     ],
+     "after": null
+    }
+   ],
+   "instructions": "You are the last pair of eyes on a finished short screen tutorial. Nothing is changed any more: you tell the owner what it is. You see one picture a second. You cannot hear it and never see it move: say so and do not judge either. You also get the lines and what code measured. Words \"read by code\" from the pictures are often misread: believe the pictures.\n\nLook for: a line the picture does not show or contradicts; a false label; something too small, cut or covered; a stretch where nothing happens; whether somebody who has never seen this page could do it alone afterwards; the first picture and the last.\nAt most six faults, the worst first, with their second, and what would mend each.\nThe feedback for the owner, at most five plain sentences: what one learns; what is best; what is weakest; a mark from 1 to 10 against good short tutorials; what you could not judge.\n\nThe owner is away and nobody answers: never ask him a question, decide it yourself.",
+   "x": 3900,
+   "y": 200,
+   "breaks": "retry_once",
+   "fixed": [],
+   "crew": {
+    "rule": "one subagent per given video",
+    "size": "",
+    "jobs": []
+   },
+   "finds": "tell_me",
+   "effort": "medium"
+  }
+ ]
+}

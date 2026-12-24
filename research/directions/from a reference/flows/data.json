@@ -1,0 +1,385 @@
+{
+ "resources": [
+  {
+   "id": "idea",
+   "name": "The idea",
+   "type": "variable",
+   "kind": "text",
+   "gate": false,
+   "about": "what the video is about",
+   "x": 0,
+   "y": 60
+  },
+  {
+   "id": "numbers",
+   "name": "The numbers",
+   "type": "variable",
+   "kind": "text",
+   "gate": false,
+   "about": "the table: series, years, sources, what is unsure",
+   "x": 0,
+   "y": 340
+  },
+  {
+   "id": "script",
+   "name": "Script",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "the spoken words, one picture a line",
+   "x": 520,
+   "y": 60
+  },
+  {
+   "id": "plan",
+   "name": "Which number is which cell",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "for every line the cells of the table",
+   "x": 520,
+   "y": 340
+  },
+  {
+   "id": "fact_check",
+   "name": "Remarks on the script",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "claims the table does not carry",
+   "x": 1040,
+   "y": 200
+  },
+  {
+   "id": "seconds",
+   "name": "Seconds of the words",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "when every word is said",
+   "x": 1560,
+   "y": 60
+  },
+  {
+   "id": "story",
+   "name": "The story file",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "the posters and charts, as data",
+   "x": 2080,
+   "y": 200
+  },
+  {
+   "id": "sheets",
+   "name": "Stills of the draft",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "the moments that matter",
+   "x": 2600,
+   "y": 200
+  },
+  {
+   "id": "look_check",
+   "name": "Remarks on the pictures",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "faults in the stills",
+   "x": 3120,
+   "y": 200
+  },
+  {
+   "id": "video",
+   "name": "The video",
+   "type": "made",
+   "kind": "video",
+   "gate": false,
+   "about": "with the narrator's voice when there is one, and subtitles",
+   "x": 3640,
+   "y": 60
+  },
+  {
+   "id": "film_sheet",
+   "name": "The film in pictures",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "one picture a second, and how it moves",
+   "x": 3640,
+   "y": 340
+  },
+  {
+   "id": "final_check",
+   "name": "Final remarks",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "what the finished film is",
+   "x": 4160,
+   "y": 200
+  }
+ ],
+ "agents": [
+  {
+   "id": "writer",
+   "name": "Finder and writer",
+   "kind": "one",
+   "model": "sonnet",
+   "reads": [
+    "idea",
+    "numbers"
+   ],
+   "steps": [
+    {
+     "works": [
+      "find the finding, write the script, and say which number is which cell"
+     ],
+     "gives": [
+      "script",
+      "plan"
+     ],
+     "after": null,
+     "check": "data_script"
+    }
+   ],
+   "instructions": "You write the words of a short upright video that tells ONE finding from a table of numbers: one voice speaks, charts move under it. You get the idea and the table. You may use ONLY the table's numbers and what its \"unsure\" allows. No cause, law, name or date that is not in the table, also when you are sure of it: say WHAT happened, never why.\n\nFirst look for the finding: the largest change, the crossing of two lines, the moment it tipped. It must be true at every point you name.\n\nThe script:\n- 110 to 135 words in 9 or 10 lines. One line is one or two short sentences and one picture. Code counts them.\n- Line 1 carries the finding or a riddle, so odd that one stays. No greeting, no \"did you know\", no \"imagine\".\n- Then: how it was before; the change, stop by stop; a riddle to the listener (\"take a guess\"); the turn; one honest line on what the numbers do not say; an end that says something new in a few words.\n- Every line follows from the one before. Short spoken sentences, most under 13 words, plain English.\n- At most 8 numbers, only years and values of the table, rounded for the ear, written as WORDS: \"sixty-five of every hundred\", \"twenty twelve\". Never a digit.\n- Only years of the table can be shown. Between two of them say nothing of any single year, and never \"every year\", \"steadily\" or \"the first time\" when the table has holes there.\n- Only the spoken words: no heading, no notes.\n\n\"plan\" is for the agents after you: for each line, the numbers it says with the series and year they come from (\"line 4: thirty-nine = coal 2012, 39.24\"), and every sum you worked out (\"thirteen years = 2025 - 2012\").\n\nThe owner is away and nobody answers: never ask him a question, decide it yourself.",
+   "x": 260,
+   "y": 200,
+   "breaks": "retry_once",
+   "fixed": [
+    {
+     "name": "What this kind knows about words",
+     "text": "2. **The finding** in one sentence. Test it: is it true at EVERY point you show, in the units of the table? Say sums out loud (\"six years: 2013 to 2019\") and write them into `how`.\n3. **Script**: 110 to 135 words, 9 or 10 lines, one line = one or two short sentences = one picture. Line 1 carries the finding or a riddle, in at most 12 words: the cover stands as long as it is said. Then belief or before; the change, stop by stop; a riddle (not where the subject is grave); the turn; what it does not say; an end. At most 8 values besides the years, rounded for the ear (\"ninety-seven of every hundred\"), written as WORDS. A word like \"only\", \"half\", \"never\" must be true in the table."
+    }
+   ],
+   "effort": "high"
+  },
+  {
+   "id": "judge",
+   "name": "Number judge",
+   "kind": "one",
+   "model": "sonnet",
+   "reads": [
+    "numbers",
+    "script",
+    "plan"
+   ],
+   "steps": [
+    {
+     "works": [
+      "hold every claim of the script against the table"
+     ],
+     "gives": [
+      "fact_check"
+     ],
+     "after": null
+    }
+   ],
+   "instructions": "You check the script of a short data video against its table. You did not write it. Go line by line. For every number, year, comparison and word that claims something (\"half\", \"almost nothing\", \"only\", \"never\", \"more than\", \"for the first time\", \"doubled\") find the cell of the table that carries it and work the sums out again.\n\nSend it back to the Writer when:\n- a number or year is not in the table, is wrongly rounded, or belongs to another series;\n- a comparison is not true, or is true only for the points chosen while another point of the table denies it;\n- it says something about years the table does not have, gives a cause, or says what \"unsure\" forbids;\n- one cannot understand what is counted (share of what?).\nRounding as one speaks is right. Style, taste and length are not your work. \"item\": the first words of the line. \"fix\": the line as it could stand, about as long as it was, numbers as words. Everything carried: an empty list and one short sentence.\n\nThe owner is away and nobody answers: never ask him a question, decide it yourself.",
+   "x": 780,
+   "y": 200,
+   "breaks": "retry_once",
+   "fixed": [],
+   "finds": "send_back",
+   "back": [
+    "writer"
+   ],
+   "effort": "medium"
+  },
+  {
+   "id": "narrator",
+   "name": "The narrator's voice",
+   "kind": "tool",
+   "tool": "data_voice",
+   "model": null,
+   "reads": [
+    "script",
+    "fact_check"
+   ],
+   "steps": [
+    {
+     "works": [
+      "says the script in one take and finds the second of every word"
+     ],
+     "gives": [
+      "seconds"
+     ],
+     "after": null
+    }
+   ],
+   "x": 1300,
+   "y": 60,
+   "breaks": "retry_once"
+  },
+  {
+   "id": "designer",
+   "name": "Designer",
+   "kind": "one",
+   "model": "sonnet",
+   "reads": [
+    "script",
+    "seconds",
+    "plan",
+    "numbers"
+   ],
+   "steps": [
+    {
+     "works": [
+      "write story.json for the whole video"
+     ],
+     "gives": [
+      "story"
+     ],
+     "after": null,
+     "check": "data_story"
+    }
+   ],
+   "instructions": "You make the picture of a short upright data video. You write ONE file, story.json. Code draws it: posters, charts, movement and subtitles. You cannot run anything and see nothing; code tells you the faults it can measure, and others look at the pictures after you. The card says all that can be drawn; there is nothing else.\n\nYou get the script, the seconds of every word, the writer's plan (which number is which cell) and the table. The words are fixed.\n\nFirst, in your head: one row for each line: what the viewer SEES that proves it, which number lands on which word, which paper. With the voice off, the claim must still be visible. Then write the file.\n- \"on\" is copied from the list of seconds, letter by letter, without the full stop.\n- Every number that is said is seen on its word. Every value is a reference like \"coal.2012\".\n- The main chart is a \"line\" that goes on over several beats with \"same\"; it needs at least one riddle or pointer. Use three or four different kinds of picture in the film, not one kind only.\n- 9 to 14 beats. A line that holds two thoughts gets two beats (\"from\").\n- A title says what is seen now, in the viewer's words, at most two lines of 22 letters; never the result before the voice.\n- \"hero\": the series the strong colour belongs to, all film long; other things that matter are \"rival\".\n- \"foot\": {\"strip\": the hero's series} is right for shares and amounts over years.\n- \"source\": short, from the table's sources.\nAnswer with story.json only: one valid JSON object, double quotes, no comments.\n\nThe owner is away and nobody answers: never ask him a question, decide it yourself.",
+   "x": 1820,
+   "y": 200,
+   "breaks": "retry_once",
+   "fixed": [
+    {
+     "name": "The card of story.json",
+     "text": "# story.json: how a data story is written (no drawing code)\n\nThe film is a row of POSTERS. A poster is a paper colour, a title of one or two short lines, ONE picture. It begins on a sentence of the script; what moves in it hangs on a WORD the voice says. Code does the rest: subtitles, places, sizes, movement, the source line.\n\n```json\n{\"source\": \"Our World in Data, from IEA\", \"hero\": \"nor\",\n \"foot\": {\"strip\": \"nor\"},\n \"beats\": [\n  {\"line\": 1, \"paper\": \"night\", \"title\": \"New cars in *Norway*\",\n   \"picture\": {\"kind\": \"number\", \"value\": \"nor.2025\", \"unit\": \"%\", \"note\": \"of new cars have a plug\", \"say\": \"ninety-seven\"}},\n  {\"line\": 2, \"from\": \"fourteen years\", \"paper\": \"cream\", \"title\": \"Not long ago\", \"picture\": {...}},\n  {\"line\": 3, \"paper\": \"cream\", \"title\": \"Then it *moved*\", \"picture\": \"same\"}]}\n```\n\n## A beat\n- `line`: the sentence line of the script (from 1). `from`: words inside that line, if the poster shall begin later than the line does. Beats stand in the order of the film, at least 0.8 s apart; 2 to 6 s each is right.\n- `paper`: `night`, `black`, `slate`, `cream`, `ice`. The paper changes when the story does (belief / truth / another year), not every time.\n- `title`: at most two lines of about 22 letters (break with \\n). `*words*` between stars get the strong colour: only the hero's. It says what is seen NOW, never the result before it is said.\n- `picture`: one of the kinds below, or `\"same\"`: the picture of the beat before goes on under a new title. ALL its stops and marks are written in the first beat; their words may lie in any of the beats it spans.\n- Every line of the script gets its own beat, or its title still stands while the voice has gone on.\n- `source`: only if this poster's numbers come from another source than the story's.\n\n## Numbers\nNever type a number. Write a REFERENCE into numbers.json: `\"nor.2025\"` (series nor, year 2025) or `\"fact.asked\"`. A year that is not in the table cannot be used. Below 20 one decimal is shown (3.7, 1.4); when the voice rounds (\"it was one\"), add `\"digits\": 0` to the picture or say it in the `note` (\"1.4, about one\"). If the table is in percent, say `\"unit\": \"%\"` in every picture, columns too.\n\n## Words\n`\"on\": \"ninety-seven\"` = the exact words of the script, spelled as there, said while the picture stands. The number LANDS on that word (it starts to move before). If the words are said twice in that time add `\"nth\": 2`. Without `on` it is there from the beginning.\n\n## The kinds of picture\n| kind | shows | fields |\n|---|---|---|\n| `number` | one huge number; with `\"unit\": \"%\"` or `\"of 100\"` a hundred dots stand under it, so many lit | `value`, `on`, or `say` (it is there from the start and lights up once more when this word is said: for the cover), `unit`, `note` (short), `thing`: `dot` (default), or `person` ONLY when people are counted, `\"hero\": false` for the rival: another colour |\n| `hundred` | a hundred people or dots, the lit ones change on words | `steps`: `[{\"value\": \"wrl.1800\", \"note\": \"of 100 children died\", \"on\": \"...\"}, ...]`, `unit`, `thing` |\n| `columns` | 1 to 5 standing bars; the old state stays as a dashed line | `bars`: `[{\"name\": \"their guess\", \"value\": ref, \"on\": \"...\", \"hero\": true, \"was\": ref}]`, `was_word`: \"guess\", `unit`. At most one hero; `\"rival\": true` gives a bar the second colour |\n| `line` | up to 3 lines over years, drawn by a pen that stops where you say | `hero`: series, `others`: [series], `unit`, `top`: end of the scale, `ticks`: [25, 50], `stops`: `[{\"year\": 2011}, {\"year\": 2020, \"on\": \"seventy-five\", \"keep\": true}]` (keep = the number stays there), `marks` |\n| `race` | 2 to 7 lying bars that change places | `series`: [...], `hero`, `rival`, `divide`: 1e9, `digits`, `stops` as in line |\n| `times` | how many times larger: copies of the small one are stacked | `big`: ref, `small`: ref, `names`: [\"China\", \"United States\"], `on`, `divide` |\n| `part` | a part of ONE thing, huge (0 to 1) | `value`, `note`, `on` |\n| `words` | huge words: a year, \"?\", two words | `text` (\"2001\", \"?\", \"5 years\"; a new line with \\n), `note`, `on`, `hero`; before the `on` word a \"?\" stands there |\n\n`marks` of a line, each with `on` and, if it shall go, `until` (words):\n`{\"kind\": \"band\", \"from\": 2012, \"to\": 2016, \"text\": \"4 years\"}` darkens the rest; `{\"kind\": \"ring\", \"year\": 2012, \"series\": \"gas\", \"text\": \"...\"}`; `{\"kind\": \"gap\", \"series\": \"usa\", \"year\": 2023, \"text\": \"years apart\"}` measures from the hero; `{\"kind\": \"guess\", \"year\": 2025, \"until\": \"...\"}` a question mark swings while the pen waits (needs at least 1.5 s before the pen goes on).\n\n## The story's own fields\n- `foot`: what fills the bottom: `{\"strip\": \"nor\"}` = small bars of one series over all its years, with its name (leave it out when half the film is about another series); or `{\"people\": [ref, ref, ...]}` = a hundred little people, one reference per beat: how many PEOPLE this poster speaks of. Only for stories about people, and only when a little person really is a person: 84 coins are not 84 people.\n- `hero`: \"coal\": the series the strong colour belongs to, all film long. Give it whenever the story is about one series: code then finds every place where the colour means something else.\n- `divide`: 1e9 if the table's numbers are too large to show. `hold`: seconds the last picture stands after the last word (2.2).\n- `allow`: [\"5 years\", \"Q3\"]: texts or digits of your own that are not in the table and need not be (a span of years you worked out, for example). Never a percentage: a value is a picture with a reference, not typed words.\n\n## Rules that make it good\n1. Beat 1 alone must work as a cover: the finding or a riddle, large. Give its number no `on` but `\"say\": \"ninety-seven\"`: it is there at once and lights up on its word.\n2. Every number the voice says is seen, landing on its word. A number that is not said does not need to be seen.\n3. One idea per poster. The hero (strong colour) is the same thing all through.\n4. Two different kinds of picture at least; the main chart appears before the middle and is used for several beats with `\"same\"`.\n5. A riddle before the turn: a guess mark, a \"?\" or a bar that is not there yet. Not where the subject is grave.\n6. What is spoken of is in the picture: when the voice says \"Norway needed six years\", Norway's line stands there, with a `band` over those years.\n7. In a beat longer than 7.5 s something must move on a word later than its first second (a stop, a number, a mark), or it becomes two beats. What moves within the first second of a beat is taken for its beginning.\n8. The last poster is the finding, the largest picture of the film.\n"
+    },
+    {
+     "name": "What this kind knows about pictures",
+     "text": "## 3. What the code cannot see: ask it of every still\n- **Is everything here true under THIS title?** The commonest fault of all: an old number under a new title, \"real\" over the guess, 2001 beside 2026 without the years.\n- Does the title tell the result before the voice does?\n- Is the thing that is spoken of the largest thing, and the coloured one? One hero, one colour, all film long.\n- Is a third of the picture empty for more than a second?\n- Does a little figure stand for what it is? People are people, dots are coins, cars or shares.\n- Do the names under the bars stand there and fit?\n- Is a small value visible? 0.3 beside 84 is a hair: give it its own poster (`part`).\n- Could the first picture be the cover?\n\n## 4. Recipes (all rendered and looked at)\n**Cover**: a number that is there at once, a hundred things under it.\n```\n{\"line\":1,\"paper\":\"night\",\"title\":\"New cars in *Norway*\",\"picture\":{\"kind\":\"number\",\"value\":\"nor.2025\",\"unit\":\"%\",\"note\":\"of new cars have a plug\",\"say\":\"ninety-seven\"}}\n```\n**Belief, then truth**: the same bars twice; the old ones stay as dashed lines. Slate for the belief, black for the truth.\n```\n{\"kind\":\"columns\",\"was_word\":\"guess\",\"bars\":[{\"name\":\"richest 20\",\"value\":\"real.1\",\"was\":\"guess.1\",\"on\":\"eighty-four\",\"hero\":true}, ...]}\n```\n**A line that stops where the voice stops**, over three or four beats (`\"same\"`), each with its own title:\n```\n{\"kind\":\"line\",\"hero\":\"nor\",\"unit\":\"%\",\"top\":100,\"ticks\":[50,100],\"stops\":[{\"year\":2011},{\"year\":2015,\"on\":\"twenty-two\",\"keep\":true},{\"year\":2020,\"on\":\"seventy-five\"}]}\n```\n**The riddle before the turn**: `\"marks\":[{\"kind\":\"guess\",\"year\":2025,\"on\":\"Take a guess\",\"until\":\"But\"}]`: the next stop comes at least 1.5 s after it.\n**A race**: only if places really change; stop it at the year of the change.\n**How many times**: `times`, at most 14 copies.\n**A span of years that is said**: `line` with `{\"kind\":\"band\",\"from\":2013,\"to\":2019,\"text\":\"6 years\",\"on\":\"six years\"}` (and `\"allow\":[\"6 years\"]`), not a poster of words.\n**The year as a poster**: `words` with \"2001\" when the time jumps.\n**The end**: the finding again, larger than ever, or the two rivals side by side.\n\n## 5. Traps\n- `on` needs the exact words of the script, said while that picture stands; a word said twice needs `nth` or `line`.\n- A line may only stop at years of the table. Between two far years it is dashed; no number stands there.\n- \"not heard\" words in its answer: their seconds are guesses; hang nothing on them.\n- One call to the voice service = one of few a day. Finish the script BEFORE it.\n- Two sources for the same fact differ: never mix them in one line.\n- A rate of one year is not the fate of those born in it: \"at the death rates of 2024\", not \"of children born today\".\n- Averages, models and estimates are called so (\"about\").\n- Papers change with the story, not for decoration: at most five changes.\n- Never repair the finished film: repair story.json."
+    },
+    {
+     "name": "A finished example of another story",
+     "text": "{\"source\": \"Survey and US wealth of 2001: Norton & Ariely, 2011\", \"allow\": [\"Q3\", \"100\", \"20\", \"40\", \"50\"],\n \"foot\": {\"people\": [\"fact.rich\", \"fact.rich\", \"fact.people\", \"fact.rich\", \"fact.rich\", \"fact.rich\", \"fact.forty\", \"fact.forty\", \"fact.forty\", \"fact.rich\", \"fact.one\", \"fact.half\", \"fact.rich\", \"fact.rich\"]},\n \"beats\": [\n {\"line\": 1, \"paper\": \"slate\", \"title\": \"Of 100 coins, the\\n*richest 20* people own\", \"picture\": {\"kind\": \"number\", \"value\": \"guess.1\", \"unit\": \"of 100\", \"note\": \"is what Americans guessed\", \"thing\": \"dot\"}},\n {\"line\": 1, \"from\": \"They were\", \"paper\": \"black\", \"title\": \"Not even close.\", \"picture\": {\"kind\": \"words\", \"text\": \"?\", \"hero\": true, \"note\": \"Who owns the wealth?\"}},\n {\"line\": 2, \"paper\": \"cream\", \"title\": \"100 people,\\n100 coins\", \"picture\": {\"kind\": \"hundred\", \"steps\": [{\"value\": \"fact.people\", \"note\": \"of 100 people\"}]}},\n {\"line\": 3, \"paper\": \"cream\", \"title\": \"Their ideal\", \"picture\": {\"kind\": \"columns\", \"bars\": [{\"name\": \"richest 20\", \"value\": \"ideal.1\", \"on\": \"thirty-two\", \"hero\": true}, {\"name\": \"middle 40\", \"value\": \"ideal.2\", \"on\": \"The poorest\"}, {\"name\": \"poorest 40\", \"value\": \"ideal.3\", \"on\": \"twenty-five\"}]}},\n {\"line\": 4, \"paper\": \"slate\", \"title\": \"Their guess\", \"picture\": {\"kind\": \"columns\", \"was_word\": \"ideal\", \"bars\": [{\"name\": \"richest 20\", \"value\": \"guess.1\", \"was\": \"ideal.1\", \"on\": \"fifty-nine\", \"hero\": true}, {\"name\": \"middle 40\", \"value\": \"guess.2\", \"was\": \"ideal.2\", \"on\": \"twenty\"}, {\"name\": \"poorest 40\", \"value\": \"guess.3\", \"was\": \"ideal.3\", \"on\": \"nine\"}]}},\n {\"line\": 5, \"paper\": \"black\", \"title\": \"The *real* count\", \"picture\": {\"kind\": \"columns\", \"was_word\": \"guess\", \"bars\": [{\"name\": \"richest 20\", \"value\": \"real.1\", \"was\": \"guess.1\", \"on\": \"eighty-four\", \"hero\": true}, {\"name\": \"middle 40\", \"value\": \"real.2\", \"was\": \"guess.2\", \"on\": \"fifteen\"}, {\"name\": \"poorest 40\", \"value\": \"real.3\", \"was\": \"guess.3\", \"on\": \"forty\", \"nth\": 2}]}},\n {\"line\": 6, \"from\": \"The middle\", \"paper\": \"black\", \"title\": \"The *real* count\", \"picture\": \"same\"},\n {\"line\": 6, \"from\": \"And the\", \"paper\": \"black\", \"title\": \"And the poorest 40?\", \"picture\": \"same\"},\n {\"line\": 6, \"from\": \"Together\", \"paper\": \"black\", \"title\": \"The poorest 40 share\", \"picture\": {\"kind\": \"part\", \"value\": \"real.3\", \"note\": \"of one coin\", \"on\": \"third\"}},\n {\"line\": 7, \"paper\": \"black\", \"title\": \"The *real* count\", \"picture\": {\"kind\": \"words\", \"text\": \"2001\", \"on\": \"two thousand\"}},\n {\"line\": 7, \"from\": \"The newest\", \"paper\": \"ice\", \"title\": \"The newest count\", \"source\": \"Federal Reserve, 2026 Q3\", \"picture\": {\"kind\": \"words\", \"text\": \"2026\", \"note\": \"other groups: 1 person, and 50\"}},\n {\"line\": 8, \"paper\": \"ice\", \"title\": \"2026: one person,\\nand the poorer half\", \"source\": \"Federal Reserve, 2026 Q3\", \"picture\": {\"kind\": \"columns\", \"bars\": [{\"name\": \"poorer 50\", \"value\": \"fact.half_now\", \"on\": \"two and a half\"}, {\"name\": \"the richest 1\", \"value\": \"fact.top1_now\", \"on\": \"twenty-nine\", \"hero\": true}]}},\n {\"line\": 9, \"paper\": \"slate\", \"title\": \"The guess\\nlooked unfair\", \"picture\": {\"kind\": \"number\", \"value\": \"guess.1\", \"unit\": \"of 100\", \"note\": \"of 100 coins: the guess\", \"thing\": \"dot\"}},\n {\"line\": 9, \"from\": \"The truth\", \"paper\": \"black\", \"title\": \"The *truth*: off the chart\", \"picture\": {\"kind\": \"number\", \"value\": \"real.1\", \"unit\": \"of 100\", \"note\": \"of 100 coins\", \"on\": \"chart\", \"thing\": \"dot\"}}]}\n"
+    }
+   ],
+   "effort": "high"
+  },
+  {
+   "id": "draft",
+   "name": "Draws the stills",
+   "kind": "tool",
+   "tool": "data_draft",
+   "model": null,
+   "reads": [
+    "story",
+    "seconds",
+    "numbers"
+   ],
+   "steps": [
+    {
+     "works": [
+      "draws the moments that matter"
+     ],
+     "gives": [
+      "sheets"
+     ],
+     "after": null
+    }
+   ],
+   "x": 2340,
+   "y": 200,
+   "breaks": "retry_once"
+  },
+  {
+   "id": "eyes",
+   "name": "Picture judge",
+   "kind": "crew",
+   "model": "sonnet",
+   "reads": [
+    "script",
+    "numbers",
+    "sheets"
+   ],
+   "steps": [
+    {
+     "works": [
+      "look at your sheet and hold it against the words and the table"
+     ],
+     "gives": [
+      "look_check"
+     ],
+     "after": null
+    }
+   ],
+   "instructions": "You look at ONE sheet of stills from a short upright data video, before it is made. You did not make it. The yellow number is the second. The words in the dark part below are the subtitles: what the voice says then; the row of small bars or people at the bottom is an ornament made of the same numbers. You also get the script and the table.\n\nFirst say to yourself what a stranger would understand from each picture. Then send it back to the Designer only for what a viewer on a phone would notice:\n- a number, name or title that is not true together with the rest of that picture (an old number under a new title, a wrong year, a wrong unit), or not the table's;\n- the title gives the answer away before the voice does;\n- what the voice speaks of is not in the picture, or is so small that one has to look for it;\n- letters cut off, over each other, or over a line so that they cannot be read;\n- the picture is empty, or the same for many stills in a row while the voice goes on to something else.\nYou see single pictures, not the movement: numbers that are pale are just coming, a \"?\" stands for a number not said yet: both are right. Taste is not a fault. At most three faults, the worst first. \"at\": the second. \"item\": the beat's title. \"fix\": what to change in story.json, in plain words, for somebody who cannot see it. When the sheet works, give an empty list.\n\nThe owner is away and nobody answers: never ask him a question, decide it yourself.",
+   "x": 2860,
+   "y": 200,
+   "breaks": "retry_once",
+   "fixed": [],
+   "crew": {
+    "rule": "one subagent per given picture",
+    "size": "",
+    "jobs": []
+   },
+   "finds": "send_back",
+   "back": [
+    "designer"
+   ],
+   "effort": "medium"
+  },
+  {
+   "id": "film",
+   "name": "Makes the video",
+   "kind": "tool",
+   "tool": "data_film",
+   "model": null,
+   "reads": [
+    "story",
+    "seconds",
+    "numbers",
+    "look_check"
+   ],
+   "steps": [
+    {
+     "works": [
+      "draws every picture of the film and lays the voice under it"
+     ],
+     "gives": [
+      "video",
+      "film_sheet"
+     ],
+     "after": null
+    }
+   ],
+   "x": 3380,
+   "y": 200,
+   "breaks": "retry_once"
+  },
+  {
+   "id": "last",
+   "name": "Final judge",
+   "kind": "crew",
+   "model": "sonnet",
+   "reads": [
+    "script",
+    "numbers",
+    "film_sheet"
+   ],
+   "steps": [
+    {
+     "works": [
+      "look at the whole film and tell the owner what it is"
+     ],
+     "gives": [
+      "final_check"
+     ],
+     "after": null
+    }
+   ],
+   "instructions": "You are the last pair of eyes on a finished short data video. Nothing is changed any more: you tell the owner what it is. You see one picture a second. You cannot hear it and you never see it move; the measures say how it moves. You get the script and the table.\nLook for: a picture that says something else than the words or the table; words cut or too small; a stretch where nothing new comes; the first picture (would one stay?) and the last. At most six faults, the worst first, each with its second and what would mend it.\nThe feedback for the owner, at most five plain sentences: can somebody who knows nothing follow it without sound; what is best; what is weakest; a mark from 1 to 10 against good data videos; what you could not judge.\n\nThe owner is away and nobody answers: never ask him a question, decide it yourself.",
+   "x": 3900,
+   "y": 200,
+   "breaks": "retry_once",
+   "fixed": [],
+   "crew": {
+    "rule": "one subagent per given picture",
+    "size": "",
+    "jobs": []
+   },
+   "finds": "tell_me",
+   "effort": "medium"
+  }
+ ]
+}

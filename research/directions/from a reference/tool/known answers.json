@@ -1,0 +1,82 @@
+{
+ "k01": {
+  "base": "talk_cut",
+  "part": "",
+  "video": "research/three kinds/long talk cut/result/cut by the agents v2.mp4"
+ },
+ "k02": {
+  "base": "explainer",
+  "part": "",
+  "video": "research/kinds by skill/animation 2d/app run/why do we get goosebumps.mp4"
+ },
+ "k03": {
+  "base": "map",
+  "part": "",
+  "video": "research/kinds by skill/map story/app run/result/video.mp4"
+ },
+ "k04": {
+  "base": "words",
+  "part": "",
+  "video": "research/kinds by skill/words on screen/app run/video by the agents.mp4"
+ },
+ "k05": {
+  "base": "tutorial",
+  "part": "",
+  "video": "research/kinds by skill/screen tutorial/app run/result 1/video.mp4"
+ },
+ "k06": {
+  "base": "map",
+  "part": "",
+  "video": "research/kinds by skill/map story/from skill/sizes/video.mp4"
+ },
+ "k07": {
+  "base": "explainer",
+  "part": "",
+  "video": "research/kinds by skill/animation 2d/from skill/popcorn 2/video.mp4"
+ },
+ "k08": {
+  "base": "words",
+  "part": "",
+  "video": "research/kinds by skill/words on screen/remake/posters/remake voice.mp4"
+ },
+ "k09": {
+  "base": "data",
+  "part": "words",
+  "video": "research/kinds by skill/words as a part/app run/result with sounds/video.mp4"
+ },
+ "k10": {
+  "base": "data",
+  "part": "words",
+  "video": "research/kinds by skill/words as a part/combined/new.mp4"
+ },
+ "k11": {
+  "base": "minecraft",
+  "part": "",
+  "video": "research/minecraft film/app run/app run v1.mp4"
+ },
+ "k12": {
+  "base": "data",
+  "part": "",
+  "video": "research/kinds by skill/data story/remake/poster/film voice.mp4"
+ },
+ "k13": {
+  "base": "data",
+  "part": "",
+  "video": "research/kinds by skill/data story/app run/result coal/video.mp4"
+ },
+ "k14": {
+  "base": "tutorial",
+  "part": "",
+  "video": "research/kinds by skill/screen tutorial/remake/calm/film.mp4"
+ },
+ "k15": {
+  "base": "raw_day",
+  "part": "",
+  "video": "C:/Users/Quan/raw-work/day in pieces/for the owner/best.mp4"
+ },
+ "k16": {
+  "base": "raw_pack",
+  "part": "",
+  "video": "C:/Users/Quan/raw-work/pack/app/funk/result/short.mp4"
+ }
+}
