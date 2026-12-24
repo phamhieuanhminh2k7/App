@@ -1,0 +1,64 @@
+```js
+function draw(g, t) {
+  const tk = S.tankK(t);
+  const flapK = S.flapUp(t);
+  const hk = S.handleTurn(t);
+  const tapK = S.tapOpen(t);
+  const fy = S.floatY(t);
+  const fx = S.geo.float.x;
+  const fr = S.geo.float.r;
+
+  // Handle: pivot at the tank's top right, arm turns down when pushed.
+  const hp = S.geo.handle.pivot;
+  const he = S.geo.handle.end;
+  const ang = hk * 22; // degrees the arm lifts/turns
+  const hx = he.x + Math.sin(ang * Math.PI / 180) * 0;
+  const hy = he.y + hk * 30;
+
+  g.at({ id: "handle" }, g => {
+    g.line([[hp.x, hp.y], [hx, hy]], { w: 18, color: S.col.handle, line: 0 });
+    g.circle(hp.x, hp.y, 14, { fill: S.col.handle, line: 0 });
+    g.circle(hx, hy, 10, { fill: S.col.handle, line: 0 });
+  });
+
+  // Chain: from the handle arm end down to the top of the flap, sagging when slack.
+  const cf = S.geo.chain.from;
+  const ct = S.geo.chain.to;
+  const lift = flapK * 0; // flap rises: chain stays attached to the flap top
+  const fTopY = S.geo.flap.y - S.geo.flap.h / 2 - flapK * 60;
+  const chainStartX = hx, chainStartY = hy;
+  const chainEndX = ct.x, chainEndY = fTopY + 0;
+  const slack = Math.max(0, 1 - hk) * 0; // chain is taut between handle and flap
+  g.at({ id: "chain" }, g => {
+    g.line([[chainStartX, chainStartY], [chainEndX, chainEndY]], { w: 8, color: S.col.chain, line: 0, soft: true });
+  });
+
+  // Flap: sits on the tank floor over the outlet when closed; hinges at its left edge and lifts.
+  const fl = S.geo.flap;
+  const ang2 = flapK * -65 * Math.PI / 180;
+  const hingeX = fl.hinge.x, hingeY = fl.hinge.y;
+  const cx = hingeX + Math.cos(ang2) * (fl.w / 2 + 0);
+  const cy = hingeY + Math.sin(ang2) * (fl.w / 2 + 0);
+  g.at({ id: "flap" }, g => {
+    g.shape([
+      [hingeX, hingeY - fl.h / 2],
+      [hingeX + fl.w * Math.cos(ang2), hingeY + fl.w * Math.sin(ang2) - fl.h / 2],
+      [hingeX + fl.w * Math.cos(ang2), hingeY + fl.w * Math.sin(ang2) + fl.h / 2],
+      [hingeX, hingeY + fl.h / 2]
+    ], { fill: S.col.flap, line: 0 });
+  });
+
+  // Float: rides on the tank water surface, arm to the tank wall pivot.
+  g.at({ id: "float" }, g => {
+    g.line([[fx, fy - fr], [fx + 60, fy - fr - 40]], { w: 8, color: S.col.float, line: 0 });
+    g.circle(fx, fy, fr, { fill: S.col.float, line: 0 });
+  });
+
+  // Tap: mounted on the tank's right wall, spout pointing inward.
+  const tp = S.geo.tap;
+  g.at({ id: "tap" }, g => {
+    g.rect(tp.x + 40, tp.y, 60, 26, { fill: S.col.tap, round: 8, line: 0 });
+    g.rect(tp.x + 90, tp.y - 14, 22, 40, { fill: S.col.tap, round: 6, line: 0 });
+  });
+}
+```

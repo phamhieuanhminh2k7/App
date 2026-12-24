@@ -1,0 +1,1 @@
+{"ok": false, "role": "motion", "change": "Keep the person inside the 1080 px width during the handle push (about 3.0-5.6 s): at 3.5 s its box reaches x 1090, so shift the lean or reach at least 30 px left (right edge at most 1060) while the hand still touches the handle."}

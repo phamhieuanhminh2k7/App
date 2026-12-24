@@ -1,0 +1,65 @@
+{
+ "screens": {
+  "3": {
+   "shapes": [],
+   "rows": [
+    {
+     "row": "dots",
+     "n": 4,
+     "lit": 4,
+     "cols": 4,
+     "h": 120,
+     "at": "four",
+     "until": "end",
+     "colour": "ink",
+     "after": "four."
+    }
+   ]
+  },
+  "6": {
+   "shapes": [],
+   "rows": [
+    {
+     "row": "dots",
+     "n": 20,
+     "lit": 10,
+     "cols": 10,
+     "h": 200,
+     "at": "512",
+     "until": "end",
+     "colour": "accent",
+     "after": "coins."
+    }
+   ]
+  },
+  "8": {
+   "shapes": [
+    {
+     "kind": "rect",
+     "x": 540,
+     "y": 1650,
+     "w": 900,
+     "h": 300,
+     "colour": "accent",
+     "at": "full"
+    }
+   ],
+   "rows": []
+  },
+  "11": {
+   "shapes": [
+    {
+     "kind": "ring",
+     "x": 540,
+     "y": 1650,
+     "w": 300,
+     "h": 300,
+     "thick": 14,
+     "colour": "hot",
+     "at": "explodes"
+    }
+   ],
+   "rows": []
+  }
+ }
+}

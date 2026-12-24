@@ -1,0 +1,20 @@
+[
+ [
+  "move",
+  "nothing-happens",
+  "5",
+  "during line 5 (11.3-14.5) \"He faces the two of them.\" nobody it speaks of (['hale', 'mara', 'jonas']) moves, turns or acts"
+ ],
+ [
+  "move",
+  "beat1",
+  "pip",
+  "beat 1: Pip does not come up to Mara (within 1.8 blocks) in the first 6.5 seconds"
+ ],
+ [
+  "camera",
+  "not-seen",
+  "line7 hale",
+  "line 7 speaks of hale, who is seen only 6% of that line: hidden behind a block (shot 7)"
+ ]
+]

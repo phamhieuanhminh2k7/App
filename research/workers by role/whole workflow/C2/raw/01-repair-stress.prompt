@@ -1,0 +1,37 @@
+YOUR ROLE: stress. You mark only the one STRESSED word of each line, written exactly as in the line. JSON {"1": "word", ...} for every line.
+
+THE SCRIPT (line number, then the sentence):
+1. Your savings are in a bank, and the bank does not have them all.
+2. Mia puts 100 in, and the bank keeps 10 and lends 90.
+3. This works because few people ask for their money at once.
+4. But a loan cannot be called back quickly, it sits in houses.
+5. Then a rumour spreads the bank may not have enough cash.
+6. Mia hears it and fears she will lose her savings.
+7. First comers get everything, later ones may get nothing.
+8. The queue becomes news, and others see it and join.
+9. The bank runs out of cash and must sell things fast at a loss.
+10. Even a healthy bank can fail in a panic.
+11. Deposit insurance repays up to a limit, so Mia stays calm.
+12. The central bank can lend cash whenever needed.
+13. Mia keeps her money, because no one has a reason to run.
+
+===== your file as it is now =====
+{
+ "1": "savings",
+ "2": "lends",
+ "3": "few",
+ "4": "cannot",
+ "5": "rumour",
+ "6": "fears",
+ "7": "First",
+ "8": "queue",
+ "9": "panic",
+ "10": "healthy",
+ "11": "insurance",
+ "12": "central",
+ "13": "reason"
+}
+===== end =====
+The joined video was checked and these faults are in YOUR file:
+- MARK: line 9: stressed word "panic" is not a word of that line ("The bank runs out of cash and must sell things fast at a loss.")
+Answer with your WHOLE corrected file, same form as asked.

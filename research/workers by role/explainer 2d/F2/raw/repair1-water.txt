@@ -1,0 +1,50 @@
+```js
+function waterRamp(t, keys) {
+  if (t <= keys[0][0]) return keys[0][1];
+  for (let i = 0; i < keys.length - 1; i++) {
+    const a = keys[i][0], va = keys[i][1];
+    const b = keys[i + 1][0], vb = keys[i + 1][1];
+    if (t <= b) {
+      const u = Math.min(1, Math.max(0, (t - a) / (b - a)));
+      return va + (vb - va) * (u * u * (3 - 2 * u));
+    }
+  }
+  return keys[keys.length - 1][1];
+}
+
+function draw(g, t) {
+  // Same numbers as the shared sheet, computed here so this file does not depend on K.
+  const tankK = waterRamp(t, [[0, 1], [6.0, 1], [8.4, 0.2], [14.3, 0.2], [17.2, 0.25], [19.6, 0.7]]);
+  const bowlK = waterRamp(t, [[0, 0.8], [6.0, 0.8], [8.4, 1], [11.8, 1], [13.9, 0.3], [19.6, 0.8]]);
+  const pipeK = waterRamp(t, [[0, 0.35], [8.8, 0.35], [11.4, 1], [13.9, 1], [14.8, 0.35], [19.6, 0.35]]);
+  const tapK = waterRamp(t, [[0, 0], [14.0, 0], [14.3, 1], [17.2, 1], [18.8, 0]]);
+
+  // Tank water: the rectangle of the tank.
+  const tankPts = [[240, 260], [600, 260], [600, 620], [240, 620]];
+  // Bowl water: the glass shape of the bowl.
+  const bowlPts = [[330, 760], [510, 760], [580, 900], [540, 1010], [300, 1010], [260, 900]];
+  // Pipe water: the inside of the bent pipe (70 wide, legs at x 420 and x 760, bend at y 1140).
+  const tubePts = [[385, 1000], [455, 1000], [455, 1105], [725, 1105], [725, 1000], [795, 1000], [795, 1175], [385, 1175]];
+
+  g.at({ id: "tankwater" }, g => {
+    level(g, tankPts, { k: tankK, color: S.col.water });
+  });
+
+  g.at({ id: "bowlwater" }, g => {
+    level(g, bowlPts, { k: bowlK, color: S.col.water });
+  });
+
+  g.at({ id: "pipewater" }, g => {
+    level(g, tubePts, { k: pipeK, color: S.col.water });
+  });
+
+  // Tap stream: from the spout tip (tap at x 600, y 430, spout points left) down to the tank water surface.
+  if (t >= 14.0 && t < 19.9 && tapK > 0.01) {
+    // Surface of the tank water, same formula as level() for the tank rectangle (bottom 620, top 260).
+    const sy = 620 + 14 - tankK * (620 - 260 + 28);
+    g.at({ id: "tapflow" }, g => {
+      g.line([[570, 444], [570, sy]], { w: 14, color: S.col.water, soft: true, draw: tapK });
+    });
+  }
+}
+```

@@ -1,0 +1,9 @@
+YOUR ROLE: "words". You own ONE thing: the one short line of text under each year. Code writes the year itself above it.
+File form ("XXX" is what you write):
+{"labels":[{"year":1867,"line":"XXX"},{"year":1891,"line":"XXX"}, ...]}
+Rules, each is checked by code:
+- exactly 5 labels, years 1867,1891,1903,1911,1934.
+- each line: 3 to 22 characters, at most 4 words, NO digits at all.
+- 1867 must contain the words "born" and "Warsaw". 1891 must contain "Paris". 1903 must contain "first" and "Nobel". 1911 must contain "second" and "Nobel" (the word "second", not "2nd"). 1934 must contain "dies" or "death".
+- no fact that is not on the sheet (no prize subject, no husband, no discovery, no "first woman").
+Answer with only the file.

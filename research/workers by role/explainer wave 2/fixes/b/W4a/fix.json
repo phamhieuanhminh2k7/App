@@ -1,0 +1,27 @@
+{
+ "name": "W4a",
+ "fix": "b",
+ "looked_again": [
+  "one note reader"
+ ],
+ "named_by_code": [],
+ "tweak": {
+  "compressor": {
+   "scale": 1.5,
+   "color": "#ff0000"
+  }
+ },
+ "dollars": 0.00019,
+ "model_seconds": 1.6,
+ "calls": 1,
+ "faults_before": 0,
+ "faults_after": 0,
+ "types": [],
+ "acts_lost": [],
+ "compressor_area_x": 2.25,
+ "main_colour_after": [
+  "255,0,0",
+  "231,237,243"
+ ],
+ "seconds_where_other_parts_changed": 0
+}

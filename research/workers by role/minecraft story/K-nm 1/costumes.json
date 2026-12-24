@@ -1,0 +1,64 @@
+{
+ "characters": [
+  {
+   "id": "pip",
+   "name": "Pip",
+   "skin": {
+    "skin_colour": "#e0ac7e",
+    "hair_colour": "#c9a227",
+    "hair_style": "short, messy, tufted up at the front, flopping over the left eyebrow",
+    "eye_colour": "#3b6fb6",
+    "top_colour": "#2e8b3a",
+    "top_detail": "a white newspaper logo stripe across the chest, and a small folded newspaper printed in black on the left upper arm",
+    "legs_colour": "#3a3a4a",
+    "shoes_colour": "#6b4423",
+    "mark": "a canvas satchel strapped across his chest, bulging with newspapers, and a bright red cap"
+   }
+  },
+  {
+   "id": "mara",
+   "name": "Mara",
+   "skin": {
+    "skin_colour": "#f1c7a5",
+    "hair_colour": "#4a2c1a",
+    "hair_style": "long, pulled back into a bun at the back, with a neat parting in the middle",
+    "eye_colour": "#5a4632",
+    "top_colour": "#6a2c91",
+    "top_detail": "a small white lace collar at the neck, and a row of white buttons down the front of the chest",
+    "legs_colour": "#2b2b2b",
+    "shoes_colour": "#1a1a1a",
+    "mark": "a long purple dress reaching to her ankles, and a black handbag held in front of her with both hands"
+   }
+  },
+  {
+   "id": "jonas",
+   "name": "Jonas",
+   "skin": {
+    "skin_colour": "#8d5524",
+    "hair_colour": "#1b1b1b",
+    "hair_style": "very short, cropped close to the scalp",
+    "eye_colour": "#2a1d12",
+    "top_colour": "#c0392b",
+    "top_detail": "a thick white stripe across the shoulders, and a dark grey patch on the left knee of the trousers",
+    "legs_colour": "#4b4f58",
+    "shoes_colour": "#2f2f2f",
+    "mark": "a thick brown leather dock belt with a large brass buckle, and a grey wool cap pulled low"
+   }
+  },
+  {
+   "id": "hale",
+   "name": "Hale",
+   "skin": {
+    "skin_colour": "#f5d0b0",
+    "hair_colour": "#d9d9d9",
+    "hair_style": "neatly combed back, silver-grey, thinning at the crown",
+    "eye_colour": "#4a4a4a",
+    "top_colour": "#111111",
+    "top_detail": "a thin gold chain across the front of the waistcoat, and a gold pocket watch chain on the left side",
+    "legs_colour": "#0d0d0d",
+    "shoes_colour": "#050505",
+    "mark": "a tall black top hat and a long black frock coat reaching to the knees, with a silver-topped black cane"
+   }
+  }
+ ]
+}

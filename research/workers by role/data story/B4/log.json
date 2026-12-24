@@ -1,0 +1,9 @@
+{
+ "set": "B",
+ "manager_model": "sonnet",
+ "look": "always",
+ "first": 1,
+ "after1": 3,
+ "after2": 0,
+ "final": 0
+}

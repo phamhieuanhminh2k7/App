@@ -1,0 +1,54 @@
+```js
+// WORDS (words role only). Draws the groups headline, sub, price and button.
+// The leading words of each moment make its move in the first 0.4 s.
+function draw(t, g) {
+  const C = S.col;
+  const T = S.textY;
+  const m = S.moment(t);
+  const w = S.words[m.name] || {};
+  const k = Math.min(1, Math.max(0, S.ease(t, m.from, m.from + 0.4)));
+
+  // HEADLINE: hook pop, p1 rise, p2 slide_left, p3 drop; end shows at once with no move.
+  if (w.head) {
+    let size = w.headSize;
+    let x = 540;
+    let y = T.headline;
+    if (m.name === "hook") size = w.headSize * (0.7 + 0.3 * k);   // pop: 0.7 -> 1
+    if (m.name === "p1") y += 16 * (1 - k);                       // rise: comes up from below
+    if (m.name === "p2") x += 30 * (1 - k);                       // slide_left: moves into place
+    if (m.name === "p3") y -= 16 * (1 - k);                       // drop: comes down from above
+    g.group("headline", () => {
+      g.text(w.head, x, y, size, { fill: C.INK, bold: true });
+    });
+  }
+
+  // SUB: only appears at the moment's start, no move.
+  if (w.sub) {
+    g.group("sub", () => {
+      g.text(w.sub, 540, T.sub, w.subSize, { fill: C.INK });
+    });
+  }
+
+  // PRICE: pops in the price moment; shown at once in end.
+  if (w.price && m.name === "price") {
+    const size = w.priceSize * (0.7 + 0.3 * k);                   // pop: 0.7 -> 1
+    g.group("price", () => {
+      g.text(w.price, 540, T.price, size, { fill: C.INK, bold: true });
+    });
+  } else if (w.price && m.name === "end") {
+    g.group("price", () => {
+      g.text(w.price, 540, T.price, w.priceSize, { fill: C.INK, bold: true });
+    });
+  }
+
+  // BUTTON: only in end. Visible from the first instant; its shape fades in over 0.4 s.
+  // The label is always fully opaque so the call to act is on screen at every instant.
+  if (m.name === "end") {
+    const a = 0.5 + 0.5 * k;
+    g.group("button", () => {
+      g.rect(240, 1680, 600, 130, { fill: C.TERRA, r: 65, alpha: a });
+      g.text(w.button, 540, T.button, w.buttonSize, { fill: C.CREAM, bold: true });
+    });
+  }
+}
+```

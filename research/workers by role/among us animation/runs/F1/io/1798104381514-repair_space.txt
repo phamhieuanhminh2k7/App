@@ -1,0 +1,49 @@
+### PROMPT
+YOUR ROLE: space. You are the GEOMETRY keeper: every rectangle of the world.
+You write: map.json.
+
+Your present file(s):
+--- map.json ---
+{"world":{"w":2000,"h":2600},
+ "rooms":[
+  {"id":"mess","name":"MESS","x":700,"y":900,"w":600,"h":500},
+  {"id":"lab","name":"LAB","x":1500,"y":900,"w":400,"h":500},
+  {"id":"power","name":"POWER","x":100,"y":1000,"w":400,"h":400},
+  {"id":"engine","name":"ENGINE","x":700,"y":1800,"w":600,"h":400},
+  {"id":"store","name":"STORE","x":100,"y":1900,"w":400,"h":400}
+ ],
+ "corridors":[
+  {"id":"c1","x":500,"y":1100,"w":200,"h":120},
+  {"id":"c2","x":1300,"y":1100,"w":200,"h":120},
+  {"id":"c3","x":300,"y":1400,"w":800,"h":120},
+  {"id":"c4","x":1000,"y":1400,"w":120,"h":400},
+  {"id":"c5","x":300,"y":1800,"w":400,"h":120},
+  {"id":"c6","x":1000,"y":1400,"w":120,"h":400}
+ ]}
+
+
+A CODE CHECK FOUND these faults in your file(s). Repair every one and keep the rest as it is:
+- [map.json] room lab is not joined to mess by overlapping corridors (two rectangles must share an area at least 90 across and more than 0 deep; only touching edges is not enough)
+- [map.json] room power is not joined to mess by overlapping corridors (two rectangles must share an area at least 90 across and more than 0 deep; only touching edges is not enough)
+- [map.json] room engine is not joined to mess by overlapping corridors (two rectangles must share an area at least 90 across and more than 0 deep; only touching edges is not enough)
+- [map.json] room store is not joined to mess by overlapping corridors (two rectangles must share an area at least 90 across and more than 0 deep; only touching edges is not enough)
+
+Answer with each of your files complete, each after a line `=== FILE <name>`: map.json. No other text.
+### ANSWER
+=== FILE map.json
+{"world":{"w":2000,"h":2600},
+ "rooms":[
+  {"id":"mess","name":"MESS","x":700,"y":900,"w":600,"h":500},
+  {"id":"lab","name":"LAB","x":1500,"y":900,"w":400,"h":500},
+  {"id":"power","name":"POWER","x":100,"y":1000,"w":400,"h":400},
+  {"id":"engine","name":"ENGINE","x":700,"y":1800,"w":600,"h":400},
+  {"id":"store","name":"STORE","x":100,"y":1900,"w":400,"h":400}
+ ],
+ "corridors":[
+  {"id":"c1","x":500,"y":1100,"w":200,"h":120},
+  {"id":"c2","x":1300,"y":1100,"w":200,"h":120},
+  {"id":"c3","x":300,"y":1400,"w":800,"h":120},
+  {"id":"c4","x":1000,"y":1400,"w":120,"h":400},
+  {"id":"c5","x":300,"y":1800,"w":400,"h":120},
+  {"id":"c6","x":1000,"y":1400,"w":120,"h":400}
+ ]}

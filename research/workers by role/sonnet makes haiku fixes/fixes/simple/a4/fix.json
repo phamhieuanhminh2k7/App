@@ -1,0 +1,24 @@
+{
+ "name": "a4",
+ "note": "simple",
+ "who": "haiku table",
+ "answers": [
+  "ask",
+  "files"
+ ],
+ "retries": 0,
+ "question": "Which part of the second scene should be simpler: fewer parts on screen, a shorter scene, or fewer labels?",
+ "dollars": 0.00382,
+ "seconds": 19.6,
+ "calls": 2,
+ "sonnet_dollars": 0,
+ "new_faults": [],
+ "old_table_broke": false,
+ "unasked_parts": [],
+ "unasked_seconds": 0,
+ "seconds_words_differ": 0,
+ "looks": 59,
+ "did": {
+  "shapes_line2_x": 0.99
+ }
+}

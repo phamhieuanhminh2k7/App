@@ -1,0 +1,48 @@
+{
+ "faults": [
+  {
+   "kind": "tool: ONE OVER THE OTHER",
+   "owner": "distance",
+   "text": "ONE OVER THE OTHER: thing 10 (measure \"8,800 km\") and thing 2 (dot \"Lisbon\") at 4.0 s"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "stops",
+   "text": "CUT OFF: thing 3 (dot \"Cape of Good Hope\") at 13.7 s runs over the edge of the picture (x 17-455, y 840-892; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "stops",
+   "text": "CUT OFF: thing 2 (dot \"Lisbon\") at 14.5 s runs over the edge of the picture (x 153-308, y 104-156; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: THE MAP IS EMPTY from 0.0 to 1.5 s",
+   "owner": "camera",
+   "text": "THE MAP IS EMPTY from 0.0 to 1.5 s: nothing you put on it (line, paint, dot, label) is in the picture; the camera looks at the wrong place"
+  },
+  {
+   "kind": "the moving ship is out of the picture",
+   "owner": "camera",
+   "text": "the ship is outside the picture for 3 s of its way, first at 9.5 s"
+  },
+  {
+   "kind": "words on the subtitles",
+   "owner": "stops",
+   "text": "thing 3 (dot \"Cape of Good Hope\") lies on the subtitles at 17.1 s (y 1159-1211)"
+  }
+ ],
+ "fix": [
+  {
+   "t": 12.1,
+   "wide": 1997,
+   "x": 540,
+   "y": 800
+  },
+  {
+   "t": 13.1,
+   "wide": 1976,
+   "x": 540,
+   "y": 800
+  }
+ ]
+}

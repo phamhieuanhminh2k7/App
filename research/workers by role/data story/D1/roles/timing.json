@@ -1,0 +1,45 @@
+{
+ "moves": [
+  {
+   "picture": "number",
+   "ref": "nor.2025",
+   "words": "ninety-seven"
+  },
+  {
+   "picture": "line",
+   "ref": "nor.2011",
+   "words": "one point four"
+  },
+  {
+   "picture": "line",
+   "ref": "nor.2015",
+   "words": "twenty-two"
+  },
+  {
+   "picture": "line",
+   "ref": "nor.2020",
+   "words": "seventy-five"
+  },
+  {
+   "picture": "line",
+   "ref": "nor.2025",
+   "words": "nearly all"
+  },
+  {
+   "picture": "columns",
+   "ref": "nor.2025",
+   "words": "Others"
+  },
+  {
+   "picture": "columns",
+   "ref": "chn.2025",
+   "words": "fifty-three"
+  },
+  {
+   "picture": "columns",
+   "ref": "wrl.2025",
+   "words": "twenty-five"
+  }
+ ],
+ "note": "Unresolved, not fixable by timing. The two CHECKS faults are confirmed: the line-chart pen reaches nor.2025 on 'nearly all', and the bar nor.2025 rises on 'Others'. Neither says 97. The only allowed words for Norway's 2025 value are in line 1 ('ninety-seven'), which is the huge-number line and outside the line chart (lines 2–3) and columns (line 4) spans. Line 5 cannot be used because the columns are already held there. 'nearly all' and 'Others' are kept as the closest allowed words and are not changed. Needs a narration change (for example, Norway's 2025 value spoken in line 2–3 or line 4) or a decision from the team."
+}

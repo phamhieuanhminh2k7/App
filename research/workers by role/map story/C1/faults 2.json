@@ -1,0 +1,63 @@
+{
+ "faults": [
+  {
+   "kind": "tool: ONE OVER THE OTHER",
+   "owner": "marks",
+   "text": "ONE OVER THE OTHER: thing 3 (measure \"8,800 km\") and thing 2 (dot \"Lisbon\") at 4.0 s"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "marks",
+   "text": "CUT OFF: thing 6 (dot \"Calicut\") at 7.4 s runs over the edge of the picture (x 890-1071, y 765-817; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "marks",
+   "text": "CUT OFF: thing 8 (label \"Atlantic Ocean\") at 10.7 s runs over the edge of the picture (x -8-394, y 824-876; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "marks",
+   "text": "CUT OFF: thing 2 (dot \"Lisbon\") at 10.8 s runs over the edge of the picture (x 373-528, y 111-162; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: UNDER THE SUBTITLES",
+   "owner": "marks",
+   "text": "UNDER THE SUBTITLES: thing 4 (dot \"Cape of Good Hope\") at 13.6 s (x 66-504, y 1139-1190; the subtitles take y 1180-1320)"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "marks",
+   "text": "CUT OFF: thing 4 (dot \"Cape of Good Hope\") at 13.7 s runs over the edge of the picture (x 16-454, y 1230-1281; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: ONE OVER THE OTHER",
+   "owner": "marks",
+   "text": "ONE OVER THE OTHER: thing 5 (dot \"Malindi\") and thing 9 (label \"pilot\") at 16.9 s"
+  },
+  {
+   "kind": "the moving ship is out of the picture",
+   "owner": "camera",
+   "text": "the ship is outside the picture for 1 s of its way, first at 10 s"
+  },
+  {
+   "kind": "words on the subtitles",
+   "owner": "marks",
+   "text": "thing 4 (dot \"Cape of Good Hope\") lies on the subtitles at 13.6 s (y 1139-1190)"
+  }
+ ],
+ "fix": [
+  {
+   "t": 12.1,
+   "wide": 4982,
+   "x": 470,
+   "y": 906
+  },
+  {
+   "t": 13.1,
+   "wide": 4991,
+   "x": 455,
+   "y": 927
+  }
+ ]
+}

@@ -1,3 +1,9 @@
+# State at 18:25 on 24 December 2026 (written before the 5-hour limit ran out)
+- Read `research/workers by role/RESULTS 24 December.md` first: the afternoon's tests of cheap workers, what they found, the open questions for the owner.
+- Still running when this was written: `sonnet makes haiku fixes` (stills done, the eight fixes not yet), the helper bringing music and sounds into `resources/`.
+- Waiting for the owner's word, nothing to start without it: Among Us story repair and second render; Minecraft second half (voice, music, sounds, subtitles); anything from `ENGINE PLAN.md`; the foundation choice.
+- All video generation other than these tests stays stopped (his word of 24 December). The PC is not to be shut down.
+
 # STATE AT 14:45 ON 24 DECEMBER (newest; read this first)
 - THE OWNER STOPPED THE RAW-FOOTAGE LINE at about 12:20: "stop with raw footage type". Do NOT resume its leads (the
   pack, a day in pieces, explains, steps, fault, watch). What they left is on disk and is kept: `research/raw to

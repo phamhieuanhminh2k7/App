@@ -1,0 +1,17 @@
+YOUR ROLE: emph. You pick for each line the ONE word the subtitle shows in another colour, written exactly as in the line. JSON {"1": "word", ...} for every line.
+YOUR JOB MANAGER SAYS: Cut at natural phrase breaks, keeping units whole: "a bank run", "only 10", "the other 90", "up to a limit", "central bank". Never strand "a", "the", "to" or "of" at a piece's end. Keep punctuation attached to its word. Colour the word that carries each line's turn, matching the cut so it lands in a short piece, such as "vanish", "10", "90", "few", "rumour", "queue", "everyone", "fail" or "stay". Pick words the narrator would naturally stress, and copy them exactly, without punctuation.
+
+THE SCRIPT (line number, then the sentence):
+1. Mia's savings can vanish by tomorrow, taken by scared neighbours.
+2. Mia puts 100 in the bank, which keeps only 10 as cash.
+3. It lends the other 90 out to families and businesses.
+4. This works because normally few people ask for their money at once.
+5. A loan cannot be called back quickly; it sits in houses and shops.
+6. One day Mia hears a rumour that the bank may not have enough money.
+7. Fear spreads, and she joins a long queue outside.
+8. The first in line gets all; later ones may get nothing, so everyone hurries.
+9. Others see the queue, and they join it too.
+10. The bank runs out of cash, sells at a loss, and can fail though healthy.
+11. Deposit insurance repays savings up to a limit, and a central bank lends cash.
+12. Mia and her neighbours have no reason to run, so her savings stay.
+The narrator stresses: {"1": "vanish", "2": "100", "3": "90", "4": "few", "5": "quickly", "6": "rumour", "7": "queue", "8": "first", "9": "join", "10": "fail", "11": "limit", "12": "stay"}

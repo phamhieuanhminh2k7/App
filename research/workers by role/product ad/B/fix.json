@@ -1,0 +1,17 @@
+{
+ "before": 3,
+ "ratio_before": 1.3,
+ "looked": [
+  "alone"
+ ],
+ "after": 3,
+ "seconds": 44.14384889602661,
+ "dollars": 0.0026366999999999996,
+ "ratio_after": 1.625,
+ "faults": [
+  "SMALL headline: \"SIPPO\" is only 33 high",
+  "OVERLAP headline+sub: headline (x 105..975 y 1050..1110) lies on sub (x 122..958 y 1086..1134)",
+  "PICTURE pic3: pic3 does not move in p3"
+ ],
+ "applied": true
+}

@@ -1,0 +1,27 @@
+{
+ "run": "B",
+ "faults_before": 15,
+ "fix_done_before": false,
+ "looked": [
+  "alone"
+ ],
+ "faults_after": 15,
+ "fix_done": false,
+ "fix_measures": [
+  {
+   "t": 12.1,
+   "wide": 3992,
+   "x": 262,
+   "y": 1177
+  },
+  {
+   "t": 13.1,
+   "wide": 3948,
+   "x": 261,
+   "y": 1183
+  }
+ ],
+ "seconds_fix": 21.7,
+ "fix_dollars": 0.00143,
+ "fix_manager_dollars": 0
+}

@@ -1,0 +1,1 @@
+{"ok":false,"role":"typo","what":"On screens 5 and 11, put 'doubling.' and 'explodes.' alone on their lines, stressed, with the other words much smaller, so each is at least 1.25 times taller than any other word."}

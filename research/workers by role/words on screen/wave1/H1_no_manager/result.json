@@ -1,0 +1,52 @@
+{
+ "name": "H1_no_manager",
+ "cfg": {
+  "set": "E",
+  "mgr": null,
+  "look": false
+ },
+ "first_faults": 9,
+ "first_seconds": 41.1,
+ "made_faults": 4,
+ "made_types": {
+  "word not on its second": 2,
+  "big word not big": 2
+ },
+ "first_types": {
+  "word not on its second": 2,
+  "big word not big": 4,
+  "outside the frame": 1,
+  "words on each other": 2
+ },
+ "making_seconds": 95.9,
+ "making": {
+  "calls": 8,
+  "dollars": 0.01347903,
+  "manager": 0,
+  "seconds_work": 145.8,
+  "max_in": 3774,
+  "cache_read": 10703
+ },
+ "review": "",
+ "fix_seconds": 22.8,
+ "fix": {
+  "calls": 2,
+  "dollars": 0.00104939,
+  "manager": 0.00017,
+  "seconds_work": 20.15,
+  "max_in": 3368,
+  "cache_read": 1529
+ },
+ "fix_faults": 4,
+ "fix_applied": true,
+ "fix_roles": [
+  "colour"
+ ],
+ "changed_elsewhere": 0,
+ "log": [
+  "first: 9 faults",
+  "make_repair1: 7 faults",
+  "make_repair2: 4 faults",
+  "fix: 4 faults"
+ ]
+}

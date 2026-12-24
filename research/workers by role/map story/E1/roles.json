@@ -1,0 +1,584 @@
+{
+ "geographer": {
+  "route_points": [
+   [
+    -9.14,
+    38.72
+   ],
+   [
+    -18.0,
+    33.0
+   ],
+   [
+    -28.0,
+    22.0
+   ],
+   [
+    -30.0,
+    5.0
+   ],
+   [
+    -22.0,
+    -15.0
+   ],
+   [
+    12.0,
+    -38.0
+   ],
+   [
+    18.47,
+    -34.36
+   ],
+   [
+    27.0,
+    -37.0
+   ],
+   [
+    36.0,
+    -30.0
+   ],
+   [
+    41.0,
+    -22.0
+   ],
+   [
+    42.5,
+    -16.0
+   ],
+   [
+    43.0,
+    -10.0
+   ],
+   [
+    43.0,
+    -6.0
+   ],
+   [
+    40.12,
+    -3.22
+   ],
+   [
+    55.0,
+    5.0
+   ],
+   [
+    57.0,
+    9.0
+   ],
+   [
+    63.0,
+    10.0
+   ],
+   [
+    71.0,
+    13.0
+   ],
+   [
+    72.5,
+    10.0
+   ],
+   [
+    75.78,
+    11.25
+   ]
+  ],
+  "point_number_of": {
+   "Cape": 6,
+   "Malindi": 13,
+   "Calicut": 19
+  },
+  "names": [
+   {
+    "text": "Lisbon",
+    "place": [
+     -9.14,
+     38.72
+    ]
+   },
+   {
+    "text": "Cape of Good Hope",
+    "place": [
+     18.47,
+     -34.36
+    ]
+   },
+   {
+    "text": "Malindi",
+    "place": [
+     40.12,
+     -3.22
+    ]
+   },
+   {
+    "text": "Calicut",
+    "place": [
+     75.78,
+     11.25
+    ]
+   }
+  ],
+  "see": [
+   {
+    "sentence": "S1",
+    "points": [
+     [
+      -9.14,
+      38.72
+     ],
+     [
+      -18.0,
+      33.0
+     ]
+    ],
+    "km_across": 1100
+   },
+   {
+    "sentence": "S2",
+    "points": [
+     [
+      -9.14,
+      38.72
+     ],
+     [
+      75.78,
+      11.25
+     ]
+    ],
+    "km_across": 9000
+   },
+   {
+    "sentence": "S3",
+    "points": [
+     [
+      -9.14,
+      38.72
+     ],
+     [
+      -28.0,
+      22.0
+     ],
+     [
+      -30.0,
+      5.0
+     ]
+    ],
+    "km_across": 2500
+   },
+   {
+    "sentence": "S4",
+    "points": [
+     [
+      12.0,
+      -38.0
+     ],
+     [
+      18.47,
+      -34.36
+     ],
+     [
+      27.0,
+      -37.0
+     ]
+    ],
+    "km_across": 1400
+   },
+   {
+    "sentence": "S5",
+    "points": [
+     [
+      41.0,
+      -22.0
+     ],
+     [
+      40.12,
+      -3.22
+     ]
+    ],
+    "km_across": 2200
+   },
+   {
+    "sentence": "S6",
+    "points": [
+     [
+      40.12,
+      -3.22
+     ],
+     [
+      75.78,
+      11.25
+     ]
+    ],
+    "km_across": 4200
+   }
+  ]
+ },
+ "timekeeper": {
+  "beats": [
+   {
+    "sentence": "S1",
+    "camera_moves_on": "In",
+    "appears": [
+     {
+      "what": "ship",
+      "at": "leave",
+      "until": null
+     },
+     {
+      "what": "route",
+      "at": "leave",
+      "until": null
+     },
+     {
+      "what": "dot Lisbon",
+      "at": "Lisbon",
+      "until": null
+     },
+     {
+      "what": "name Lisbon",
+      "at": "Lisbon",
+      "until": null
+     }
+    ]
+   },
+   {
+    "sentence": "S2",
+    "camera_moves_on": "India#2",
+    "appears": [
+     {
+      "what": "dot Calicut",
+      "at": "India#2",
+      "until": null
+     },
+     {
+      "what": "name Calicut",
+      "at": "India#2",
+      "until": null
+     },
+     {
+      "what": "straight line",
+      "at": "8,800",
+      "until": "after line"
+     },
+     {
+      "what": "label 8,800 km",
+      "at": "kilometres",
+      "until": "after line"
+     }
+    ]
+   },
+   {
+    "sentence": "S3",
+    "camera_moves_on": "Africa",
+    "appears": [
+     {
+      "what": "route swings west",
+      "at": "swing",
+      "until": "after Atlantic"
+     }
+    ]
+   },
+   {
+    "sentence": "S4",
+    "camera_moves_on": "Cape-1.2",
+    "appears": [
+     {
+      "what": "dot Cape of Good Hope",
+      "at": "Cape",
+      "until": null
+     },
+     {
+      "what": "name Cape of Good Hope",
+      "at": "Cape",
+      "until": null
+     },
+     {
+      "what": "tip arrives Cape",
+      "at": "Cape",
+      "until": null
+     }
+    ]
+   },
+   {
+    "sentence": "S5",
+    "camera_moves_on": "Malindi-1.2",
+    "appears": [
+     {
+      "what": "dot Malindi",
+      "at": "Malindi",
+      "until": null
+     },
+     {
+      "what": "name Malindi",
+      "at": "Malindi",
+      "until": null
+     },
+     {
+      "what": "tip arrives Malindi",
+      "at": "Malindi",
+      "until": null
+     }
+    ]
+   },
+   {
+    "sentence": "S6",
+    "camera_moves_on": "Calicut-1.2",
+    "appears": [
+     {
+      "what": "tip arrives Calicut",
+      "at": "Calicut",
+      "until": null
+     }
+    ]
+   }
+  ]
+ },
+ "cameraman": {
+  "camera": [
+   {
+    "at": 0,
+    "cut": true,
+    "look": [
+     -9.14,
+     38.72
+    ],
+    "wide": 10500
+   },
+   {
+    "at": "In#1",
+    "look": [
+     -9.14,
+     38.72
+    ],
+    "wide": 3000,
+    "take": 1.2
+   },
+   {
+    "at": "India#2-0.8",
+    "look": [
+     [
+      -9.14,
+      38.72
+     ],
+     [
+      75.78,
+      11.25
+     ]
+    ],
+    "wide": 10000,
+    "take": 1.2
+   },
+   {
+    "at": "Africa-0.2",
+    "look": [
+     [
+      -9.14,
+      38.72
+     ],
+     [
+      -30.0,
+      5.0
+     ],
+     [
+      12.0,
+      -38.0
+     ]
+    ],
+    "wide": 9000,
+    "take": 2.0
+   },
+   {
+    "at": "Cape-1.6",
+    "look": [
+     18.47,
+     -34.36
+    ],
+    "wide": 3000,
+    "take": 1.4
+   },
+   {
+    "at": "Hope",
+    "look": [
+     40.12,
+     -3.22
+    ],
+    "wide": 4000,
+    "take": 1.7
+   },
+   {
+    "at": "Twenty-six",
+    "look": [
+     75.78,
+     11.25
+    ],
+    "wide": 5000,
+    "take": 1.8
+   }
+  ]
+ },
+ "drawer": {
+  "things": [
+   {
+    "do": "line",
+    "name": "route",
+    "points": [
+     [
+      -9.14,
+      38.72
+     ],
+     [
+      -18.0,
+      33.0
+     ],
+     [
+      -28.0,
+      22.0
+     ],
+     [
+      -30.0,
+      5.0
+     ],
+     [
+      -22.0,
+      -15.0
+     ],
+     [
+      12.0,
+      -38.0
+     ],
+     [
+      18.47,
+      -34.36
+     ],
+     [
+      21.0,
+      -40.0
+     ],
+     [
+      27.0,
+      -37.0
+     ],
+     [
+      36.0,
+      -30.0
+     ],
+     [
+      41.0,
+      -22.0
+     ],
+     [
+      42.5,
+      -16.0
+     ],
+     [
+      43.0,
+      -10.0
+     ],
+     [
+      43.0,
+      -6.0
+     ],
+     [
+      40.12,
+      -3.22
+     ],
+     [
+      44.5,
+      -2.0
+     ],
+     [
+      48.0,
+      1.5
+     ],
+     [
+      52.0,
+      6.5
+     ],
+     [
+      57.0,
+      9.0
+     ],
+     [
+      63.0,
+      10.0
+     ],
+     [
+      71.0,
+      13.0
+     ],
+     [
+      72.5,
+      10.0
+     ],
+     [
+      75.78,
+      11.25
+     ]
+    ],
+    "curve": "smooth",
+    "color": "orange",
+    "head": "ship",
+    "at": "leave",
+    "by": {
+     "6": "Cape",
+     "14": "Malindi",
+     "22": "Calicut"
+    }
+   },
+   {
+    "do": "dot",
+    "place": [
+     -9.14,
+     38.72
+    ],
+    "text": "Lisbon",
+    "side": "up",
+    "at": "Lisbon"
+   },
+   {
+    "do": "dot",
+    "place": [
+     18.47,
+     -34.36
+    ],
+    "text": "Cape of Good Hope",
+    "side": "right",
+    "at": "Cape"
+   },
+   {
+    "do": "dot",
+    "place": [
+     40.12,
+     -3.22
+    ],
+    "text": "Malindi",
+    "side": "up",
+    "at": "Malindi"
+   },
+   {
+    "do": "dot",
+    "place": [
+     75.78,
+     11.25
+    ],
+    "text": "Calicut",
+    "side": "left",
+    "at": "India#2"
+   },
+   {
+    "do": "measure",
+    "a": [
+     -9.14,
+     38.72
+    ],
+    "b": [
+     75.78,
+     11.25
+    ],
+    "text": "8,800 km",
+    "color": "#a0f0ff",
+    "at": "8,800",
+    "until": "after line"
+   }
+  ]
+ }
+}

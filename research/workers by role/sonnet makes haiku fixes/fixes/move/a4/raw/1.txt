@@ -1,0 +1,1 @@
+ASK: Which words does the boiler cover, and how far left should it move? At second 23 the only word on screen is "tiny sensor", and the boiler doesn't overlap it.

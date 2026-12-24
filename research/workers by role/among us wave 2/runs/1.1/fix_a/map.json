@@ -1,0 +1,154 @@
+{
+ "rooms": [
+  {
+   "name": "ENGINE",
+   "col": 0,
+   "row": 0,
+   "props": [
+    "engine",
+    "engine",
+    "tank"
+   ]
+  },
+  {
+   "name": "BRIDGE",
+   "col": 1,
+   "row": 0,
+   "props": [
+    "console",
+    "screen"
+   ]
+  },
+  {
+   "name": "RADAR",
+   "col": 2,
+   "row": 0,
+   "props": [
+    "screen",
+    "console"
+   ]
+  },
+  {
+   "name": "REACTOR",
+   "col": 0,
+   "row": 1,
+   "props": [
+    "reactor",
+    "tank"
+   ]
+  },
+  {
+   "name": "MESS",
+   "col": 1,
+   "row": 1,
+   "props": [
+    "plant",
+    "screen"
+   ]
+  },
+  {
+   "name": "GARDEN",
+   "col": 2,
+   "row": 1,
+   "props": [
+    "plant",
+    "plant",
+    "tank"
+   ]
+  },
+  {
+   "name": "POWER",
+   "col": 0,
+   "row": 2,
+   "props": [
+    "wires",
+    "console"
+   ]
+  },
+  {
+   "name": "MEDBAY",
+   "col": 1,
+   "row": 2,
+   "props": [
+    "bed",
+    "bed",
+    "screen"
+   ]
+  },
+  {
+   "name": "LAB",
+   "col": 2,
+   "row": 2,
+   "props": [
+    "table",
+    "tank",
+    "screen"
+   ]
+  },
+  {
+   "name": "CARGO",
+   "col": 1,
+   "row": 3,
+   "props": [
+    "crate",
+    "crate",
+    "wires"
+   ]
+  }
+ ],
+ "links": [
+  [
+   "ENGINE",
+   "BRIDGE"
+  ],
+  [
+   "BRIDGE",
+   "RADAR"
+  ],
+  [
+   "ENGINE",
+   "REACTOR"
+  ],
+  [
+   "BRIDGE",
+   "MESS"
+  ],
+  [
+   "RADAR",
+   "GARDEN"
+  ],
+  [
+   "REACTOR",
+   "MESS"
+  ],
+  [
+   "MESS",
+   "GARDEN"
+  ],
+  [
+   "REACTOR",
+   "POWER"
+  ],
+  [
+   "MESS",
+   "MEDBAY"
+  ],
+  [
+   "GARDEN",
+   "LAB"
+  ],
+  [
+   "POWER",
+   "MEDBAY"
+  ],
+  [
+   "MEDBAY",
+   "LAB"
+  ],
+  [
+   "MEDBAY",
+   "CARGO"
+  ]
+ ],
+ "meeting": "MESS"
+}

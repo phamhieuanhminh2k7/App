@@ -1,0 +1,178 @@
+YOUR ROLE: sfx. You choose the sound effects: 3 to 8 of them, each on an EVENT of the list (code takes its second from the event), a card that fits it, at least 0.6 s apart. JSON list: [{"event": "ev_03", "sound": "card id"}]
+
+THE SCRIPT (line number, then the sentence):
+1. Your savings are in a bank, and the bank does not have them all.
+2. Mia puts 100 in, and the bank keeps 10 and lends 90.
+3. This works because few people ask for their money at once.
+4. But a loan cannot be called back quickly, it sits in houses.
+5. Then a rumour spreads the bank may not have enough cash.
+6. Mia hears it and fears she will lose her savings.
+7. First comers get everything, later ones may get nothing.
+8. The queue becomes news, and others see it and join.
+9. The bank runs out of cash and must sell things fast at a loss.
+10. Even a healthy bank can fail in a panic.
+11. Deposit insurance repays up to a limit, so Mia stays calm.
+12. The central bank can lend cash whenever needed.
+13. Mia keeps her money, because no one has a reason to run.
+THE EVENT LIST:
+[
+{
+"id": "ev_01",
+"line": 1,
+"word": "bank",
+"owner": "bank",
+"what": "Dark cracks spread across the bank building's facade."
+},
+{
+"id": "ev_02",
+"line": 1,
+"word": "savings",
+"owner": "people",
+"what": "Mia stands at the bank door holding her savings book."
+},
+{
+"id": "ev_03",
+"line": 2,
+"word": "100",
+"owner": "labels",
+"what": "The label 100 appears over Mia's coins going into the bank."
+},
+{
+"id": "ev_04",
+"line": 2,
+"word": "lends",
+"owner": "money",
+"what": "Ninety coins slide out of the bank as a loan."
+},
+{
+"id": "ev_05",
+"line": 3,
+"word": "few",
+"owner": "people",
+"what": "Only two people wait at the bank counter."
+},
+{
+"id": "ev_06",
+"line": 4,
+"word": "houses",
+"owner": "money",
+"what": "Loaned coins turn into houses and stay locked in place."
+},
+{
+"id": "ev_07",
+"line": 5,
+"word": "rumour",
+"owner": "labels",
+"what": "A speech bubble reading rumour drifts toward the bank."
+},
+{
+"id": "ev_08",
+"line": 6,
+"word": "fears",
+"owner": "people",
+"what": "Mia's face tightens as she hears the rumour."
+},
+{
+"id": "ev_09",
+"line": 7,
+"word": "First",
+"owner": "people",
+"what": "The first people rush through the bank door with bags."
+},
+{
+"id": "ev_10",
+"line": 7,
+"word": "nothing",
+"owner": "money",
+"what": "A later person's money bag hangs empty."
+},
+{
+"id": "ev_11",
+"line": 8,
+"word": "queue",
+"owner": "people",
+"what": "A long line of people forms outside the bank."
+},
+{
+"id": "ev_12",
+"line": 8,
+"word": "news",
+"owner": "labels",
+"what": "A news headline flashes on a screen above the queue."
+},
+{
+"id": "ev_13",
+"line": 9,
+"word": "sell",
+"owner": "money",
+"what": "The bank sells a house and cash flows out at a loss."
+},
+{
+"id": "ev_14",
+"line": 10,
+"word": "fail",
+"owner": "bank",
+"what": "The bank building tilts and its doors slam shut."
+},
+{
+"id": "ev_15",
+"line": 11,
+"word": "insurance",
+"owner": "money",
+"what": "A shield of state money appears around the bank's cash."
+},
+{
+"id": "ev_16",
+"line": 11,
+"word": "calm",
+"owner": "people",
+"what": "Mia relaxes and stands calm by the door."
+},
+{
+"id": "ev_17",
+"line": 12,
+"word": "central",
+"owner": "money",
+"what": "Cash flows from a central bank vault into the bank."
+},
+{
+"id": "ev_18",
+"line": 13,
+"word": "money",
+"owner": "people",
+"what": "Mia keeps her money in her hands while calm people stay near the bank."
+},
+{
+"id": "ev_19",
+"line": 13,
+"word": "reason",
+"owner": "people",
+"what": "Mia stands calm, holding her money as the crowd thins."
+}
+]
+THE SOUND CARDS:
+[{"id": "sound-pencil-writing", "what": "a pencil that writes on paper", "fits": "a line, a word or a tick that draws itself", "not_for": "a felt pen, a keyboard, a hit", "real": true}, {"id": "sound-camera-shutter", "what": "the shutter of a simple old camera", "fits": "the moment a picture freezes, a photo that lands", "not_for": "a phone's camera, a switch, a clock", "real": true}, {"id": "standin-coin-clink", "what": "one coin falls into a jar", "fits": "money put in, one coin", "not_for": "many coins", "real": false}, {"id": "standin-coins-pour", "what": "a stream of coins", "fits": "money going out in a rush", "not_for": "a single deposit", "real": false}, {"id": "standin-murmur", "what": "low voices of a crowd", "fits": "a queue that forms, a rumour", "not_for": "one person", "real": false}, {"id": "standin-door-shut", "what": "a heavy door shuts", "fits": "a bank closing, a failure", "not_for": "a light click", "real": false}, {"id": "standin-paper-flip", "what": "a sheet of paper flips", "fits": "news, a paper, a contract", "not_for": "a hit", "real": false}, {"id": "standin-soft-chime", "what": "one soft bell tone", "fits": "a protection, a relief", "not_for": "danger", "real": false}, {"id": "standin-low-thud", "what": "a dull hit", "fits": "a sudden loss, a collapse", "not_for": "happy moments", "real": false}, {"id": "standin-footsteps", "what": "quick steps", "fits": "people hurrying", "not_for": "standing still", "real": false}]
+
+===== your file as it is now =====
+[
+ {
+  "event": "ev_07",
+  "sound": "standin-murmur"
+ },
+ {
+  "event": "ev_11",
+  "sound": "standin-murmur"
+ },
+ {
+  "event": "ev_13",
+  "sound": "standin-coins-pour"
+ },
+ {
+  "event": "ev_15",
+  "sound": "standin-soft-chime"
+ }
+]
+===== end =====
+The joined video was checked and these faults are in YOUR file:
+- YOUR JOB MANAGER: Replace one of the two standin-murmur cues with a distinct hurried-footsteps or queue sound at the moment the queue forms, so the rush reads as action rather than chatter.
+Answer with your WHOLE corrected file, same form as asked.

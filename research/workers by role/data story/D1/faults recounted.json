@@ -1,0 +1,47 @@
+{
+ "first": [
+  {
+   "k": "sync",
+   "t": "the pen reaches 2025 on the words 'nearly all', which say neither the year nor Norway's value 97"
+  },
+  {
+   "k": "sync",
+   "t": "the bar nor.2025 rises on 'Others', which does not say 97"
+  },
+  {
+   "k": "sync",
+   "t": "the bar chn.2025 rises on 'China', which does not say 53"
+  },
+  {
+   "k": "sync",
+   "t": "the bar wrl.2025 rises on 'the world', which does not say 25"
+  },
+  {
+   "k": "kit",
+   "t": "beat 5: \"picture\" needs a kind: number, hundred, columns, line, race, times, part, words (or \"same\")"
+  }
+ ],
+ "final": [
+  {
+   "k": "sync",
+   "t": "the pen reaches 2025 on the words 'nearly all', which say neither the year nor Norway's value 97"
+  },
+  {
+   "k": "sync",
+   "t": "the bar nor.2025 rises on 'Others', which does not say 97"
+  },
+  {
+   "k": "kit",
+   "t": "beat 2: \"on\": 'nearly all' (the pen at 2025) is not said while this picture stands (4.0 to 12.4 s); it is not said at all: copy the words exactly from the script"
+  },
+  {
+   "k": "kit",
+   "t": "beat 4: \"on\": 'Others' (the bar Norway) is not said while this picture stands (12.4 to 16.8 s); it is not said at all: copy the words exactly from the script"
+  },
+  {
+   "k": "kit",
+   "t": "beat 5: \"picture\" needs a kind: number, hundred, columns, line, race, times, part, words (or \"same\")"
+  }
+ ],
+ "fixed": []
+}

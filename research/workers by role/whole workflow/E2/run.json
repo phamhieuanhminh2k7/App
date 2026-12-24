@@ -1,0 +1,47 @@
+{
+ "name": "E2",
+ "jm": "E",
+ "first": {
+  "script": 0,
+  "beats": 0,
+  "picture": 13
+ },
+ "first_faults": {
+  "picture": [
+   "MISSING",
+   "EVENT",
+   "EVENT",
+   "EVENT",
+   "EVENT",
+   "EVENT",
+   "EVENT",
+   "EVENT",
+   "EVENT",
+   "EVENT",
+   "ARGS",
+   "FRAME",
+   "SUBTITLE"
+  ]
+ },
+ "after": {
+  "script": 0,
+  "direction": 0,
+  "beats": 0
+ },
+ "tries": {
+  "stress": 2,
+  "people": 2,
+  "bank": 2,
+  "labels": 3
+ },
+ "looks": {},
+ "boss": {
+  "ok": false,
+  "score": 6,
+  "role": "bank",
+  "change": "Redraw ev_17 so a thick, dark, jagged crack runs from the roof to the door across the full height of the bank (about y 436 to 1003, not the 16 x 33 px mark now drawn) and the whole building visibly tilts and greys on \"fail\".",
+  "worst": "The climax, the healthy bank failing, appears as a tiny crack that a phone viewer would barely see, so the sentence is heard but not shown."
+ },
+ "final": 0,
+ "seconds": 317
+}

@@ -1,0 +1,199 @@
+{
+ "screens": {
+  "1": {
+   "enter": "clear",
+   "in": {
+    "coin": "slam"
+   },
+   "acts": [],
+   "marks": [
+    {
+     "do": "ring",
+     "of": "coin"
+    }
+   ],
+   "camera": []
+  },
+  "2": {
+   "enter": {
+    "how": "push",
+    "to": "up"
+   },
+   "in": {
+    "two": "pop"
+   },
+   "acts": [
+    {
+     "do": "punch",
+     "of": "two"
+    }
+   ],
+   "marks": [],
+   "camera": []
+  },
+  "3": {
+   "enter": {
+    "how": "zoom",
+    "from": "two"
+   },
+   "in": {
+    "four": "slam"
+   },
+   "acts": [
+    {
+     "do": "colour",
+     "of": "four"
+    }
+   ],
+   "marks": [],
+   "camera": []
+  },
+  "4": {
+   "enter": "clear",
+   "in": {
+    "nothing": "drop"
+   },
+   "acts": [],
+   "marks": [
+    {
+     "do": "underline",
+     "of": "nothing"
+    }
+   ],
+   "camera": []
+  },
+  "5": {
+   "enter": {
+    "how": "flood",
+    "from": "nothing"
+   },
+   "in": {
+    "doubling": "pop"
+   },
+   "acts": [
+    {
+     "do": "repeat",
+     "of": "doubling",
+     "n": 3
+    }
+   ],
+   "marks": [],
+   "camera": []
+  },
+  "6": {
+   "enter": "clear",
+   "in": {
+    "512": "slam"
+   },
+   "acts": [
+    {
+     "do": "colour",
+     "of": "512"
+    }
+   ],
+   "marks": [],
+   "camera": [
+    {
+     "do": "shake",
+     "at": "512"
+    }
+   ]
+  },
+  "7": {
+   "enter": {
+    "how": "push",
+    "to": "left"
+   },
+   "in": {
+    "million": "pop"
+   },
+   "acts": [],
+   "marks": [
+    {
+     "do": "underline",
+     "of": "million"
+    }
+   ],
+   "camera": []
+  },
+  "8": {
+   "enter": {
+    "how": "zoom",
+    "from": "million"
+   },
+   "in": {
+    "full": "slam"
+   },
+   "acts": [
+    {
+     "do": "punch",
+     "of": "full"
+    }
+   ],
+   "marks": [],
+   "camera": [
+    {
+     "do": "punch",
+     "at": "full"
+    }
+   ]
+  },
+  "9": {
+   "enter": {
+    "how": "flood",
+    "from": "full"
+   },
+   "in": {
+    "doubling": "pop",
+    "slow": "pop"
+   },
+   "acts": [
+    {
+     "do": "colour",
+     "of": "doubling"
+    }
+   ],
+   "marks": [],
+   "camera": []
+  },
+  "10": {
+   "enter": {
+    "how": "push",
+    "to": "down"
+   },
+   "in": {
+    "looks": "rise"
+   },
+   "acts": [],
+   "marks": [
+    {
+     "do": "underline",
+     "of": "slow"
+    }
+   ],
+   "camera": []
+  },
+  "11": {
+   "enter": {
+    "how": "flood",
+    "from": "slow"
+   },
+   "in": {
+    "until": "drop"
+   },
+   "acts": [
+    {
+     "do": "scatter",
+     "of": "explodes"
+    }
+   ],
+   "marks": [],
+   "camera": [
+    {
+     "do": "punch",
+     "at": "explodes"
+    }
+   ]
+  }
+ }
+}

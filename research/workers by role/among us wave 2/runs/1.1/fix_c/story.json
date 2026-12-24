@@ -1,0 +1,105 @@
+{
+ "tasks": [
+  {
+   "who": "PIP",
+   "room": "BRIDGE",
+   "t0": 5.2,
+   "t1": 10
+  },
+  {
+   "who": "BOB",
+   "room": "ENGINE",
+   "t0": 6.2,
+   "t1": 12.4
+  },
+  {
+   "who": "YARA",
+   "room": "LAB",
+   "t0": 6.5,
+   "t1": 11
+  },
+  {
+   "who": "OTTO",
+   "room": "REACTOR",
+   "t0": 5.8,
+   "t1": 13
+  },
+  {
+   "who": "GUS",
+   "room": "GARDEN",
+   "t0": 6,
+   "t1": 13.5
+  },
+  {
+   "who": "KIKI",
+   "room": "CARGO",
+   "t0": 7,
+   "t1": 13.8
+  }
+ ],
+ "lights": {
+  "off": 15,
+  "on": 20.5
+ },
+ "kill1": {
+  "t": 18,
+  "victim": "KIKI",
+  "room": "CARGO"
+ },
+ "found": {
+  "t": 24,
+  "by": "BOB"
+ },
+ "meeting": {
+  "t": 25.5
+ },
+ "votes": [
+  {
+   "t": 33,
+   "who": "BOB",
+   "for": "VEX"
+  },
+  {
+   "t": 33.9,
+   "who": "VEX",
+   "for": "BOB"
+  },
+  {
+   "t": 34.8,
+   "who": "YARA",
+   "for": "BOB"
+  },
+  {
+   "t": 35.7,
+   "who": "GUS",
+   "for": "VEX"
+  },
+  {
+   "t": 36.6,
+   "who": "OTTO",
+   "for": "BOB"
+  },
+  {
+   "t": 37.5,
+   "who": "PIP",
+   "for": "OTTO"
+  },
+  {
+   "t": 38.4,
+   "who": "CLEO",
+   "for": "BOB"
+  }
+ ],
+ "eject": {
+  "t": 40,
+  "who": "BOB"
+ },
+ "kill2": {
+  "t": 51.5,
+  "victim": "GUS",
+  "room": "LAB"
+ },
+ "end": {
+  "t": 56
+ }
+}

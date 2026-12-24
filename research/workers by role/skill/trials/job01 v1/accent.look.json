@@ -1,0 +1,68 @@
+{
+ "rows": [
+  {
+   "line": "L1",
+   "word": "triangle",
+   "item": "tri",
+   "effect": "glow",
+   "dur": 1.0
+  },
+  {
+   "line": "L2",
+   "word": "squares",
+   "item": "cells_a",
+   "effect": "glow",
+   "dur": 1.0
+  },
+  {
+   "line": "L3",
+   "word": "squares",
+   "item": "cells_b",
+   "effect": "glow",
+   "dur": 1.0
+  },
+  {
+   "line": "L4",
+   "word": "squares",
+   "item": "cells_c",
+   "effect": "glow",
+   "dur": 1.0
+  },
+  {
+   "line": "L5",
+   "word": "nine",
+   "item": "num_9",
+   "effect": "pulse",
+   "dur": 0.8
+  },
+  {
+   "line": "L5",
+   "word": "sixteen",
+   "item": "num_16",
+   "effect": "pulse",
+   "dur": 0.8
+  },
+  {
+   "line": "L5",
+   "word": "twenty-five",
+   "item": "num_25",
+   "effect": "pulse",
+   "dur": 0.8
+  },
+  {
+   "line": "L5",
+   "word": "a",
+   "item": "eq_numbers",
+   "effect": "glow",
+   "dur": 1.0
+  },
+  {
+   "line": "L5",
+   "word": "equals",
+   "item": "eq_letters",
+   "effect": "glow",
+   "dur": 1.0
+  }
+ ],
+ "note": ""
+}

@@ -1,0 +1,51 @@
+{
+ "name": "a1",
+ "note": "big",
+ "who": "haiku table",
+ "answers": [
+  "files",
+  "files",
+  "files"
+ ],
+ "retries": 2,
+ "faults_named": [
+  "ACT: line 7 (26.544-29.991 s, \"Squeezed gas gets hot, much hotter than your kitchen.\"): \"compressor\" does not move or change",
+  "ACT: line 13 (50.163-54.222 s, \"When inside is cold enough, the thermostat stops the compressor.\"): \"compressor\" does not move or change",
+  "ACT: line 14 (54.602-57.861 s, \"When it warms up, the thermostat starts it again.\"): \"compressor\" is not seen",
+  "ACT: line 7 (26.544-29.991 s, \"Squeezed gas gets hot, much hotter than your kitchen.\"): \"compressor\" does not move or change",
+  "ACT: line 13 (50.163-54.222 s, \"When inside is cold enough, the thermostat stops the compressor.\"): \"compressor\" does not move or change",
+  "ACT: line 14 (54.602-57.861 s, \"When it warms up, the thermostat starts it again.\"): \"compressor\" is not seen",
+  "ACT: line 7 (26.544-29.991 s, \"Squeezed gas gets hot, much hotter than your kitchen.\"): \"compressor\" does not move or change",
+  "ACT: line 13 (50.163-54.222 s, \"When inside is cold enough, the thermostat stops the compressor.\"): \"compressor\" does not move or change",
+  "ACT: line 14 (54.602-57.861 s, \"When it warms up, the thermostat starts it again.\"): \"thermostat\" does not move or change"
+ ],
+ "gave_up": false,
+ "dollars": 0.01104,
+ "seconds": 60.2,
+ "calls": 3,
+ "sonnet_dollars": 0,
+ "new_faults": [
+  "ACT: line 7 (26.544-29.991 s, \"Squeezed gas gets hot, much hotter than your kitchen.\"): \"compressor\" does not move or change",
+  "ACT: line 13 (50.163-54.222 s, \"When inside is cold enough, the thermostat stops the compressor.\"): \"compressor\" does not move or change",
+  "ACT: line 14 (54.602-57.861 s, \"When it warms up, the thermostat starts it again.\"): \"thermostat\" does not move or change"
+ ],
+ "old_table_broke": false,
+ "unasked_parts": [
+  "condenser",
+  "coolant",
+  "evaporator",
+  "food",
+  "fridge",
+  "thermostat"
+ ],
+ "unasked_seconds": 0,
+ "seconds_words_differ": 0,
+ "looks": 62,
+ "did": {
+  "area_x": 2.2,
+  "main_colours": [
+   "232,69,42",
+   "170,180,192"
+  ]
+ }
+}

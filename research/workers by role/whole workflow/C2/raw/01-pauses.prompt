@@ -1,0 +1,18 @@
+YOUR ROLE: pauses. You mark only the PAUSE after each line, in seconds (0.15 to 1.6; longer after a turn). JSON {"1": 0.5, ...} for every line. Make them add up to what code says.
+YOUR JOB MANAGER SAYS: Keep pace near 1.0 and set pauses so the total runtime lands at 59 to 61 seconds. The script is 13 lines and 142 words, which takes about 54.6 s at pace 1.0, so pauses must total roughly 4.5 to 6.5 s, with longer pauses after lines 4, 7, 9 and 12. Stress one word per line, copied exactly from the script, favouring nouns and verbs that carry the logic, such as "lend", "rumour", "queue", "panic" and "insurance". Keep line 1 as the threat and line 13 as the payoff, and ensure every line has 5 to 16 words.
+
+Code counted: 13 lines, 143 words; at pace 1.0 they take 55.0 s and the video starts with 0.3 s of silence, so the pauses after the 13 lines must add up to about 4.7 s.
+THE SCRIPT (line number, then the sentence):
+1. Your savings are in a bank, and the bank does not have them all.
+2. Mia puts 100 in, and the bank keeps 10 and lends 90.
+3. This works because few people ask for their money at once.
+4. But a loan cannot be called back quickly, it sits in houses.
+5. Then a rumour spreads the bank may not have enough cash.
+6. Mia hears it and fears she will lose her savings.
+7. First comers get everything, later ones may get nothing.
+8. The queue becomes news, and others see it and join.
+9. The bank runs out of cash and must sell things fast at a loss.
+10. Even a healthy bank can fail in a panic.
+11. Deposit insurance repays up to a limit, so Mia stays calm.
+12. The central bank can lend cash whenever needed.
+13. Mia keeps her money, because no one has a reason to run.

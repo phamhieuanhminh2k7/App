@@ -1,0 +1,44 @@
+{
+ "name": "A2_sonnet",
+ "cfg": {
+  "solo": "sonnet"
+ },
+ "first_faults": 3,
+ "first_seconds": 30.2,
+ "made_faults": 0,
+ "made_types": {},
+ "first_types": {
+  "contrast": 1,
+  "word not on its second": 2
+ },
+ "making_seconds": 44.8,
+ "making": {
+  "calls": 2,
+  "dollars": 0.067478,
+  "manager": 0,
+  "seconds_work": 42.45,
+  "max_in": 4918,
+  "cache_read": 0
+ },
+ "review": "",
+ "fix_seconds": 16.1,
+ "fix": {
+  "calls": 1,
+  "dollars": 0.028494,
+  "manager": 0,
+  "seconds_work": 15.27,
+  "max_in": 4827,
+  "cache_read": 0
+ },
+ "fix_faults": 0,
+ "fix_applied": true,
+ "fix_roles": [
+  "solo"
+ ],
+ "changed_elsewhere": 0,
+ "log": [
+  "first: 3 faults",
+  "make_repair1: 0 faults",
+  "fix: 0 faults"
+ ]
+}

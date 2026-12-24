@@ -1,0 +1,13 @@
+{
+ "charts": [
+  "the pen reaches 2025 on the words 'almost all', which say neither the year nor Norway's value 97",
+  "the bar nor.2025 rises on 'Norway', which does not say 97",
+  "the bar chn.2025 rises on 'China', which does not say 53",
+  "the bar wrl.2025 rises on 'the whole world', which does not say 25",
+  "0.0-4.7 s: 'of every 100 new cars sold': 100 is not in the table (say allow=['of every 100 new cars sold'] if it is a sum you worked out, and write the sum down)",
+  "0.0-4.8 s: nothing changes for 4.8 s"
+ ],
+ "titles": [
+  "16.1 s: the voice says 'twenty twenty five' (line 4) and 2025 is not on the screen within a second"
+ ]
+}

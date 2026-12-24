@@ -164,6 +164,7 @@ def needs(skill):
     return {"skill": d["skill"], "sections": d["sections"], "mb": round(mb, 2), "have": have, "missing": missing, "asks": asks, "says": f"This kind of video needs {mb:.1f} MB from the database. Here: {', '.join(have) or 'nothing'}. Missing: {', '.join(missing) or 'nothing'}." + (f" It will ask you for: {', '.join(asks)}." if asks else "")}
 
 # ---------- looking after the database ----------
+HEARD = ("sounds", "music")                                                   # nothing to see: no still, nobody looked; the card says what was measured
 def faults():
     """what is wrong with the database, by code: a card without a field, without clear rights, without its picture or file"""
     bad, seen = [], {}; S = sections(); K = kits()
@@ -182,8 +183,8 @@ def faults():
                 if not u.get("file") or not os.path.isfile(path_of(u["file"])): bad.append(f"{i}: its file is not there")
                 if r.get("kind") == "OFL 1.1" and not any("OFL" in x for x in u.get("with") or []): bad.append(f"{i}: this licence has to travel with the file")
             elif u.get("kit") not in K or not u.get("call"): bad.append(f"{i}: which kit, and how is it called?")
-            if c["section"] != "sounds" and not (c.get("picture") and os.path.isfile(path_of(c["picture"]))): bad.append(f"{i}: no picture")
-            if c["section"] != "sounds" and not c.get("looks"): bad.append(f"{i}: nobody looked at it")
+            if c["section"] not in HEARD and not (c.get("picture") and os.path.isfile(path_of(c["picture"]))): bad.append(f"{i}: no picture")
+            if c["section"] not in HEARD and not c.get("looks"): bad.append(f"{i}: nobody looked at it")
     return bad
 
 # ---------- the tools ----------

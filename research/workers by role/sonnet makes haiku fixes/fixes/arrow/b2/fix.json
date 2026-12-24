@@ -1,0 +1,27 @@
+{
+ "name": "b2",
+ "note": "arrow",
+ "who": "haiku look+table",
+ "answers": [
+  "ask",
+  "files"
+ ],
+ "retries": 0,
+ "question": "By \"pump,\" do you mean the compressor, the humming box at the bottom? And should the arrow point to the cold coil inside, the black coil on the back, or both?",
+ "dollars": 0.00597,
+ "seconds": 31.2,
+ "calls": 2,
+ "sonnet_dollars": 0,
+ "new_faults": [],
+ "old_table_broke": false,
+ "unasked_parts": [
+  "heat"
+ ],
+ "unasked_seconds": 0,
+ "seconds_words_differ": 0,
+ "looks": 62,
+ "did": {
+  "shapes_x": 1.001,
+  "seconds_with_more": 13
+ }
+}

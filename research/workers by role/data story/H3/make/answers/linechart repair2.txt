@@ -1,0 +1,1 @@
+{"lines":[2,3],"picture":{"kind":"line","hero":"nor","unit":"%","top":100,"ticks":[50,100],"stops":[{"year":2011,"keep":true},{"year":2019,"keep":true},{"year":2020}]}}

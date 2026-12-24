@@ -1,0 +1,20 @@
+{
+ "run": "B",
+ "before": 15,
+ "after": 12,
+ "seconds": 529,
+ "left": [
+  "tool: wrong field",
+  "tool: wrong field",
+  "tool: CAMERA TOO FAST at 11.4 s",
+  "tool: ONE OVER THE OTHER",
+  "tool: UNDER THE SUBTITLES",
+  "tool: CAMERA TOO FAST at 16.7 s",
+  "tool: ZOOM TOO FAST at 16.7 s (3.8, at most 2.6)",
+  "tool: CUT OFF",
+  "camera does not show what is spoken",
+  "camera does not show what is spoken",
+  "the moving ship is out of the picture",
+  "S2 does not show the right km"
+ ]
+}

@@ -1,0 +1,262 @@
+{
+ "words": "words.json",
+ "camera": [
+  {
+   "at": 0,
+   "look": [
+    -9.14,
+    38.72
+   ],
+   "wide": 3000,
+   "cut": true
+  },
+  {
+   "at": "India#2-1.8",
+   "look": [
+    [
+     -9.14,
+     38.72
+    ],
+    [
+     75.78,
+     11.25
+    ]
+   ],
+   "take": 1.6
+  },
+  {
+   "at": "Africa-0.2",
+   "look": [
+    [
+     -22,
+     -8
+    ],
+    [
+     30,
+     -10
+    ]
+   ],
+   "wide": 9000,
+   "take": 1.4
+  },
+  {
+   "at": "Atlantic",
+   "follow": "route",
+   "wide": 5000,
+   "cut": true
+  },
+  {
+   "at": "Calicut-1.6",
+   "look": [
+    72,
+    15
+   ],
+   "wide": 3500,
+   "take": 1.4
+  }
+ ],
+ "things": [
+  {
+   "do": "line",
+   "name": "route",
+   "points": [
+    [
+     -9.14,
+     38.72
+    ],
+    [
+     -13.5,
+     35.5
+    ],
+    [
+     -18,
+     28
+    ],
+    [
+     -20,
+     18
+    ],
+    [
+     -18,
+     8
+    ],
+    [
+     -5,
+     -4
+    ],
+    [
+     2,
+     -12
+    ],
+    [
+     9,
+     -26
+    ],
+    [
+     12,
+     -34.5
+    ],
+    [
+     18.47,
+     -34.36
+    ],
+    [
+     25,
+     -37
+    ],
+    [
+     33,
+     -35
+    ],
+    [
+     37,
+     -27
+    ],
+    [
+     42,
+     -17
+    ],
+    [
+     43,
+     -9
+    ],
+    [
+     42,
+     -5
+    ],
+    [
+     40.12,
+     -3.22
+    ],
+    [
+     48,
+     0
+    ],
+    [
+     55,
+     8
+    ],
+    [
+     62,
+     14
+    ],
+    [
+     68,
+     13
+    ],
+    [
+     70,
+     10
+    ],
+    [
+     75.78,
+     11.25
+    ]
+   ],
+   "curve": "smooth",
+   "color": "red",
+   "head": "ship",
+   "at": "leave",
+   "by": {
+    "9": "Cape",
+    "16": "Malindi",
+    "22": "Calicut"
+   }
+  },
+  {
+   "do": "dot",
+   "place": [
+    -9.14,
+    38.72
+   ],
+   "text": "Lisbon",
+   "side": "right",
+   "at": "Lisbon"
+  },
+  {
+   "do": "dot",
+   "place": [
+    18.47,
+    -34.36
+   ],
+   "text": "Cape of Good Hope",
+   "side": "right",
+   "at": "Cape"
+  },
+  {
+   "do": "dot",
+   "place": [
+    40.12,
+    -3.22
+   ],
+   "text": "Malindi",
+   "side": "up",
+   "at": "Malindi"
+  },
+  {
+   "do": "dot",
+   "place": [
+    75.78,
+    11.25
+   ],
+   "text": "Calicut",
+   "side": "up",
+   "at": "India#2"
+  },
+  {
+   "do": "label",
+   "text": "Africa",
+   "place": [
+    20,
+    2
+   ],
+   "kind": "country",
+   "at": "Africa",
+   "until": "after Atlantic"
+  },
+  {
+   "do": "label",
+   "text": "Atlantic",
+   "place": [
+    -22,
+    8
+   ],
+   "kind": "sea",
+   "at": "Atlantic",
+   "until": "Cape-1.2"
+  },
+  {
+   "do": "label",
+   "text": "India",
+   "place": [
+    68,
+    22
+   ],
+   "kind": "country",
+   "at": "India#2"
+  },
+  {
+   "do": "paint",
+   "who": [
+    "IN"
+   ],
+   "color": "orange",
+   "at": "India#2"
+  },
+  {
+   "do": "measure",
+   "a": [
+    -9.14,
+    38.72
+   ],
+   "b": [
+    75.78,
+    11.25
+   ],
+   "text": "8,800 km",
+   "color": "#FFD84A",
+   "at": "8,800",
+   "until": "after line"
+  }
+ ]
+}

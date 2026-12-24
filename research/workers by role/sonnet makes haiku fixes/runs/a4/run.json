@@ -1,0 +1,20 @@
+{
+ "name": "a4",
+ "way": "a",
+ "subject": "espresso",
+ "faults": [
+  9,
+  0
+ ],
+ "left": [],
+ "dollars": 0.435376,
+ "calls": 2,
+ "minutes": 3.3103333353996276,
+ "seconds_of_video": 59.04,
+ "hex_typed_in_drawing": 0,
+ "size": {
+  "LOOK": 2009,
+  "TABLE": 7948,
+  "DRAWING": 13686
+ }
+}

@@ -299,3 +299,16 @@ such an agent is a hole in the design.
   research. "No dont start, discuss with me on how. You can go with option 2 and 3 for now, but discuss with me the
   first one." A go for some numbered parts is a go for exactly those. The part he is still describing ("I think
   abstractly, so it is very hard to tell you in exact what I want") is the one to keep talking about.
+
+## Corrections, 24 December 2026 (afternoon): how he wants cheap workers organised
+- **Split by ROLE, not by shot.** His words: "it is not divided by short, it is divided by roles." One Haiku worker pays attention to one single thing through the whole video and keeps its own file for it (his example: one holds where the crew may go, another only the crew's movement). Cutting a video into 10-second parts and giving one to each Haiku is what he calls wrong, "not close". Short pieces are only a way to keep one worker's load small.
+- Why, in his words: Haiku is bad when it handles a lot at once.
+- **The manager checks the final result only**, like a manager in a business; it does not read every worker's work.
+- **Agents do not judge from a render.** They pass and judge code, or a summary of code. Only the best result is rendered at the end.
+- When he lists work, he means it as examples of a much larger field: try many domains and whole workflows, not only the ones he named.
+- He now speaks his messages (voice). Typing the long ones took him about an hour.
+
+## His rule on looking before judging (24 December 2026, evening)
+- A few stills, or a very short render, before a result counts as good: fine. His words: "a few, fine. What matters is just an overall speed. It doesnt matter that much if it is a few or a very short render only." "what important is the overall speed, and quality. If sacrificing very little time to have a much better quality, that is a very good trade off."
+- So his earlier line (agents should not get the final render before judging) was about TIME, not about never looking: no full render for every try; a small look that costs little time and buys much quality is wanted.
+- The measure for any step: how much overall time it adds against how much quality it buys.

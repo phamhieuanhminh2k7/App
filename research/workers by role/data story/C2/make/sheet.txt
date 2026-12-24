@@ -1,0 +1,15 @@
+SHARED SHEET
+
+Names: Norway, China, World. References: nor.2011, nor.2015, nor.2019, nor.2020, nor.2025, chn.2025, wrl.2025.
+Colours: Norway red (only Norway), China dark grey, World light grey; off-white paper, black text.
+Say "new cars sold with a plug", never "fully electric".
+
+5 lines:
+1. 0.3–3.4, 8–10 words. HUGE number: nor.2025. Story: nearly every new Norwegian car now has a plug (says ninety-seven, twenty twenty-five).
+2. 3.8–7.4, 8–10 words. Line chart. Story: in twenty eleven, about one in a hundred (nor.2011; say "one").
+3. 7.8–11.8, 9–11 words. Line chart continues. Story: the climb, stops at nor.2015 and nor.2020.
+4. 12.2–15.4, 7–9 words. Columns (all 2025). Story: China reached fifty-three (Norway bar rises only when ninety-seven is said; say it here or in 5).
+5. 15.8–19.2, 8–10 words. Columns. Story: whole world twenty-five, Norway ninety-seven.
+
+Total 42–50 words. Columns: Norway rises in line 5, China in 4, World in 5.
+Line chart shows Norway only; pen stops only at years spoken.

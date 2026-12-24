@@ -1,0 +1,20 @@
+{
+ "name": "L3_roles_code",
+ "first": {
+  "word not on its second": 4,
+  "big word not big": 4,
+  "outside the frame": 1,
+  "words on each other": 2
+ },
+ "after_code": {},
+ "built": true,
+ "making": {
+  "calls": 4,
+  "dollars": 0.00645593,
+  "manager": 0,
+  "seconds_work": 71.82000000000001,
+  "max_in": 2840,
+  "cache_read": 8863
+ },
+ "model_seconds": 36.4
+}

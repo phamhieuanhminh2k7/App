@@ -1,0 +1,19 @@
+{
+ "looked": [
+  "walker",
+  "walker",
+  "camera"
+ ],
+ "seconds": 61.3,
+ "faults_before": 0,
+ "faults_after": 2,
+ "new_faults": [
+  "line 3 speaks of jonas, who is seen only 59% of that line: out of the picture (shot 3)",
+  "line 3: mara is too small in the picture (camera too far)"
+ ],
+ "applied": false,
+ "keys_changed": [
+  "actors",
+  "shots"
+ ]
+}

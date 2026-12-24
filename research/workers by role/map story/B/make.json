@@ -1,0 +1,29 @@
+{
+ "run": "B",
+ "faults_first": 18,
+ "faults_repaired": 15,
+ "faults_final": 15,
+ "seconds_making": 192.0,
+ "kinds_final": [
+  "tool: wrong field",
+  "tool: wrong field",
+  "tool: ONE OVER THE OTHER",
+  "tool: CAMERA TOO FAST at 11.4 s",
+  "tool: ONE OVER THE OTHER",
+  "tool: ONE OVER THE OTHER",
+  "tool: UNDER THE SUBTITLES",
+  "tool: CAMERA TOO FAST at 16.7 s",
+  "tool: ZOOM TOO FAST at 16.7 s (3.8, at most 2.6)",
+  "tool: CUT OFF",
+  "tool: CUT OFF",
+  "camera does not show what is spoken",
+  "camera does not show what is spoken",
+  "the moving ship is out of the picture",
+  "S2 does not show the right km"
+ ],
+ "calls": 2,
+ "dollars": 0.0214,
+ "manager_dollars": 0,
+ "max_tokens_in": 6741,
+ "cache_read": 0
+}

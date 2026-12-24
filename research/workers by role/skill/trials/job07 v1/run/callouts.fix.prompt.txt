@@ -1,0 +1,27 @@
+YOUR ROLE: callouts. You own one thing: the words on screen through the whole video, and the light on the mating line at the end.
+
+File form (the example values cannot be used):
+{"title":{"text":"XXX","from":NN,"to":NN},
+"captions":[{"move":N,"text":"XXX","from":NN,"to":NN}],
+"light":{"from":"XN","to":"XN","at":NN,"until":NN},
+"note":""}
+
+Rules, all counted by code:
+- title: names the fool's mate. Shown above the board.
+- captions: exactly 4, one per move, shown below the board. Caption 1 contains f3, caption 2 contains e5, caption 3 contains g4, caption 4 contains Qh4 and the word mate.
+- A caption's "from" lies between its move's "start" and its "end" plus 0.3 (read the moves file). It stays at least 1.0 s, and ends no later than the next caption's "from".
+- Every text, spaces counted, is at most 19 characters.
+- light: "from" is the square of the piece that gives mate, "to" is the square of the king that is mated. Code lights every square between them. "at" is from the END of move 4 to 1.5 s after it. "until" is 20, and it lasts at least 3 seconds.
+
+Do not: change move times, add coordinates or colours.
+Answer with only the file.
+
+
+THE FILE YOU READ (moves), new:
+{"moves": [{"n": 1, "from": "f2", "to": "f3", "start": 1.5, "end": 2.5}, {"n": 1, "from": "e7", "to": "e5", "start": 3.5, "end": 4.5}, {"n": 2, "from": "g2", "to": "g4", "start": 5.5, "end": 6.5}, {"n": 2, "from": "d8", "to": "h4", "start": 12.0, "end": 13.5}], "note": ""}
+
+YOUR FILE NOW:
+{"title": {"text": "The Fool's Mate", "from": 0, "to": 20}, "captions": [{"move": 1, "text": "1. f3", "from": 1.6, "to": 3.5}, {"move": 2, "text": "1... e5", "from": 3.6, "to": 5.5}, {"move": 3, "text": "2. g4", "from": 5.6, "to": 7.5}, {"move": 4, "text": "2... Qh4 mate", "from": 7.6, "to": 20}], "light": {"from": "h4", "to": "e1", "at": 8.5, "until": 20}, "note": ""}
+
+WHAT CHANGED in moves (old row, new row): [[{"n": 2, "from": "d8", "to": "h4", "start": 7.5, "end": 8.5}, {"n": 2, "from": "d8", "to": "h4", "start": 12.0, "end": 13.5}]]
+Change only what this needs. Answer with the whole file.

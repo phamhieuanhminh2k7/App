@@ -1,0 +1,24 @@
+{
+ "looked": [],
+ "changed": [],
+ "named_by_code": [],
+ "code_only": {
+  "places_changed": 2,
+  "bank_red": true,
+  "other_groups_changed_colour": [
+   "ev_17",
+   "ev_19"
+  ],
+  "new_faults": 0
+ },
+ "bank_red_after": true,
+ "calls": 0,
+ "dollars": 0,
+ "seconds": 62.9,
+ "length": 59.96,
+ "words_that_moved": 0,
+ "events_moved": 0,
+ "new_faults": [],
+ "faults_before": 2,
+ "faults_after": 2
+}

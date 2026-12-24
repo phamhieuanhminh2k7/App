@@ -1,0 +1,28 @@
+SHARED SHEET: "The long way to India" (20.0 s, vertical globe, silent)
+
+COLOURS
+Ocean deep blue #0E2A47. Land sand #D8C49A. Route and ship red #E4472F. Stop dots and names white with dark outline. Straight line and km yellow #FFD23F, dashed. Africa and Atlantic names soft pale blue-grey, smaller than stop names.
+
+OWNERS
+route: only the red line and ship at its tip. No dots, names, straight line, land or camera.
+camera: only the globe camera. Draws nothing.
+marks: paint, dots, names, straight line, km, other names. Never the route or ship.
+
+TIMING (seconds)
+0.2: Lisbon dot and name on screen.
+1.27 "leave": ship departs Lisbon.
+3.3 "India": straight line draws Lisbon to Calicut; Calicut dot and name appear. 3.93 "8,800": label "8,800 km". Line and km gone by 6.9.
+7.1 "Africa": name AFRICA. 8.56 "swing": route heading far west. 9.49 "Atlantic": name ATLANTIC OCEAN.
+11.98 "Cape": route tip arrives; Cape of Good Hope mark visible.
+14.74 "Malindi": tip arrives; Malindi mark visible. 15.94 "pilot": small "pilot" tag.
+16.6 "Twenty-six": "26 days" tag.
+18.45 "Calicut": tip arrives; Calicut mark visible; hold to 20.0.
+
+STOPS [lon, lat]
+Lisbon [-9.14, 38.72]; Cape of Good Hope [18.47, -34.36]; Malindi [40.12, -3.22]; Calicut [75.78, 11.25].
+
+AGREEMENT
+Route is sea only, touching coast only near stops; goes south of Africa.
+Camera keeps the spoken place and ship tip clearly visible, above y 1180. During S2, both Lisbon and Calicut are in view.
+Subtitles fill y 1180–1320: put no important item there.
+Labels never overlap each other. Offset them from dots, route and ship. Remove temporary tags before they crowd.

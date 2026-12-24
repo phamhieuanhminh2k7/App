@@ -1,0 +1,34 @@
+[
+ {
+  "k": "lines",
+  "t": "line 2 has digits; numbers are written as words"
+ },
+ {
+  "k": "lines",
+  "t": "line 3 has digits; numbers are written as words"
+ },
+ {
+  "k": "lines",
+  "t": "line 4 has digits; numbers are written as words"
+ },
+ {
+  "k": "order",
+  "t": "3 line charts (one, held with \"same\")"
+ },
+ {
+  "k": "sync",
+  "t": "the line chart's pen stops on fewer than 2 words"
+ },
+ {
+  "k": "sync",
+  "t": "the bar nor.2025 rises on 'Then', which does not say 97"
+ },
+ {
+  "k": "early",
+  "t": "title of beat 3 tells 75 before the voice says it"
+ },
+ {
+  "k": "kit",
+  "t": "6.5 s: the voice says 'four' (line 2) and 4 is not on the screen within a second"
+ }
+]

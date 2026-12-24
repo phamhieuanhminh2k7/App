@@ -1,0 +1,33 @@
+You check the timeline of a 20 second upright chalk-board lesson: why a squared plus b squared equals c squared, 3-4-5 triangle. Each thing is drawn by hand, nothing is erased, positions are done by code.
+TIMELINE (second, event):
+ 0.00  draw tri (0.4 s)
+ 0.00  NARRATOR L1 until 3.0: "Right triangle, sides three, four, five."
+ 0.44  draw right_angle (0.7 s)
+ 0.44  glow tri (1.0 s)
+ 1.61  draw label_a (0.4 s)
+ 2.12  draw label_b (0.4 s)
+ 2.56  draw label_c (0.4 s)
+ 3.00  draw sq_a (0.35 s)
+ 3.00  NARRATOR L2 until 6.0: "Side a's square: nine little squares."
+ 3.39  draw cells_a (0.8 s)
+ 4.34  draw num_9 (0.5 s)
+ 5.29  glow cells_a (1.0 s)
+ 6.00  draw sq_b (0.35 s)
+ 6.00  NARRATOR L3 until 9.0: "Side b's square: sixteen little squares."
+ 6.37  draw cells_b (0.8 s)
+ 7.24  draw num_16 (0.5 s)
+ 8.34  glow cells_b (1.0 s)
+ 9.00  draw sq_c (0.3 s)
+ 9.00  NARRATOR L4 until 12.0: "Side c's square: twenty-five little squares."
+ 9.60  draw cells_c (0.5 s)
+10.13  draw num_25 (0.5 s)
+11.40  glow cells_c (1.0 s)
+12.00  draw eq_numbers (1.0 s)
+12.00  pulse num_9 (0.8 s)
+12.00  NARRATOR L5 until 19.5: "Nine plus sixteen little squares make twenty-five: a squared plus b squared equals c squared."
+12.80  pulse num_16 (0.8 s)
+14.63  glow eq_numbers (1.0 s)
+15.03  pulse num_25 (0.8 s)
+16.07  draw eq_letters (1.5 s)
+18.06  glow eq_letters (1.0 s)
+Say no only for what a viewer would notice as wrong. Answer only JSON: {"ok":true} or {"ok":false,"role":"words|drawing|accent","change":"..."}

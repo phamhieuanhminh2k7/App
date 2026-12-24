@@ -1,0 +1,20 @@
+{
+ "sounds": [
+  {
+   "res": "sound-pencil-writing",
+   "at": 3.8,
+   "for": "T2"
+  },
+  {
+   "res": "sound-camera-shutter",
+   "at": 10.09,
+   "for": "T3"
+  }
+ ],
+ "music": null,
+ "missing": [
+  "music-baroque-strings: licence not stated, so its rights are not one of the allowed ones; no music used",
+  "no sound in the database fits the Pepys quote card (T4) or the house number card (T5)",
+  "no sound in the database fits the fire spreading (S3) or the fire starting in the bakery (S2)"
+ ]
+}

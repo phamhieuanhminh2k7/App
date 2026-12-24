@@ -1,0 +1,8 @@
+```json
+{
+  "box": null,
+  "floor_line": null,
+  "status": "unavailable",
+  "reason": "No clip frames, coordinates, or sheet contents were provided, and no tools are available to read the file."
+}
+```

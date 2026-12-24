@@ -1,0 +1,61 @@
+### PROMPT
+YOUR ROLE: route. You keep WHO GOES WHERE and when, by room name, for the whole video.
+You write: route.json.
+
+The files of others you build on:
+--- map.json ---
+{"world":{"w":2000,"h":2600},
+ "rooms":[
+  {"id":"mess","name":"MESS","x":600,"y":200,"w":700,"h":420},
+  {"id":"power","name":"POWER","x":100,"y":900,"w":450,"h":380},
+  {"id":"lab","name":"LAB","x":1350,"y":900,"w":450,"h":380},
+  {"id":"engine","name":"ENGINE","x":400,"y":1650,"w":450,"h":400},
+  {"id":"store","name":"STORE","x":1150,"y":1650,"w":450,"h":400}
+ ],
+ "corridors":[
+  {"id":"c1","x":600,"y":500,"w":130,"h":1300},
+  {"id":"c2","x":420,"y":900,"w":310,"h":130},
+  {"id":"c3","x":1170,"y":500,"w":130,"h":1300},
+  {"id":"c4","x":1170,"y":900,"w":330,"h":130},
+  {"id":"c5","x":600,"y":1700,"w":700,"h":130}
+ ]}
+
+--- events.json ---
+{"impostor":"red",
+ "tasks":[{"who":"green","t0":4.0,"t1":8.0}],
+ "kill":{"t":9.0,"killer":"red","victim":"blue"},
+ "report":{"t":12.6,"by":"yellow"},
+ "meeting":{"t":14.0,"room":"mess"},
+ "votes":[
+  {"t":15.0,"who":"green","for":"red"},
+  {"t":15.5,"who":"yellow","for":"red"},
+  {"t":16.0,"who":"purple","for":"red"},
+  {"t":16.5,"who":"red","for":"green"}
+ ],
+ "eject":{"t":17.5,"who":"red"}}
+
+
+Your present file(s):
+--- route.json ---
+{"crew":[
+{"id":"red","moves":[{"leave":1.0,"arrive":3.8,"room":"power","dx":60,"dy":0},{"leave":9.6,"arrive":13.6,"room":"store","dx":100,"dy":60}]},
+{"id":"blue","moves":[{"leave":0.8,"arrive":3.4,"room":"power","dx":-60,"dy":0}]},
+{"id":"green","moves":[{"leave":0.8,"arrive":3.6,"room":"lab","dx":0,"dy":0}]},
+{"id":"yellow","moves":[{"leave":0.8,"arrive":4.6,"room":"engine","dx":0,"dy":0},{"leave":10.0,"arrive":12.4,"room":"power","dx":100,"dy":0}]},
+{"id":"purple","moves":[{"leave":0.8,"arrive":4.2,"room":"store","dx":-150,"dy":-100}]}
+]}
+
+
+A CODE CHECK FOUND these faults in your file(s). Repair every one and keep the rest as it is:
+- [route.json] red is in or through a wall at t=2.9 at (635,895) (outside every room and corridor)
+
+Answer with each of your files complete, each after a line `=== FILE <name>`: route.json. No other text.
+### ANSWER
+=== FILE route.json
+{"crew":[
+{"id":"red","moves":[{"leave":1.0,"arrive":4.2,"room":"power","dx":60,"dy":0},{"leave":9.6,"arrive":13.6,"room":"store","dx":100,"dy":60}]},
+{"id":"blue","moves":[{"leave":0.8,"arrive":3.4,"room":"power","dx":-60,"dy":0}]},
+{"id":"green","moves":[{"leave":0.8,"arrive":3.6,"room":"lab","dx":0,"dy":0}]},
+{"id":"yellow","moves":[{"leave":0.8,"arrive":4.6,"room":"engine","dx":0,"dy":0},{"leave":10.0,"arrive":12.4,"room":"power","dx":100,"dy":0}]},
+{"id":"purple","moves":[{"leave":0.8,"arrive":4.2,"room":"store","dx":-150,"dy":-100}]}
+]}

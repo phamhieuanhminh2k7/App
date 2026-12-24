@@ -1,0 +1,18 @@
+{
+ "first": [
+  {
+   "k": "order",
+   "t": "2 line charts (one, held with \"same\")"
+  },
+  {
+   "k": "sync",
+   "t": "the line chart's pen stops on fewer than 2 words"
+  },
+  {
+   "k": "kit",
+   "t": "beat 4: \"on\": 'twenty-five' is said 2 times here: say \"line\" or \"nth\""
+  }
+ ],
+ "final": [],
+ "fixed": []
+}

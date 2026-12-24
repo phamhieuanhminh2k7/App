@@ -1,0 +1,36 @@
+{
+ "lines": [
+  2,
+  3
+ ],
+ "picture": {
+  "kind": "line",
+  "hero": "nor",
+  "unit": "%",
+  "top": 100,
+  "ticks": [
+   50,
+   100
+  ],
+  "stops": [
+   {
+    "year": 2011
+   },
+   {
+    "year": 2015,
+    "on": "climbed to twenty-two",
+    "keep": true
+   },
+   {
+    "year": 2020,
+    "on": "soared to seventy-five percent",
+    "keep": true
+   },
+   {
+    "year": 2025,
+    "on": "then to nearly all",
+    "keep": true
+   }
+  ]
+ }
+}

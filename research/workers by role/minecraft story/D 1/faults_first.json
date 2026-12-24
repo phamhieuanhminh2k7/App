@@ -1,0 +1,32 @@
+[
+ [
+  "move",
+  "beat1",
+  "pip",
+  "beat 1: Pip does not come up to Mara (within 1.8 blocks) in the first 6.5 seconds"
+ ],
+ [
+  "move",
+  "beat2",
+  "mara",
+  "beat 2: Mara must start away from the door (4+ blocks) and walk to just outside it (door middle is x=3000, z=8.5)"
+ ],
+ [
+  "move",
+  "beat3",
+  "jonas",
+  "beat 3: Jonas must start away (5+ blocks) and come to queue behind Mara: within 3 blocks of her, farther from the door than she"
+ ],
+ [
+  "camera",
+  "not-seen",
+  "line4 mara",
+  "line 4 speaks of mara, who is seen only 39% of that line: out of the picture (shot 3)"
+ ],
+ [
+  "camera",
+  "not-seen",
+  "line6 hale",
+  "line 6 speaks of hale, who is seen only 35% of that line: hidden behind a block (shot 6)"
+ ]
+]

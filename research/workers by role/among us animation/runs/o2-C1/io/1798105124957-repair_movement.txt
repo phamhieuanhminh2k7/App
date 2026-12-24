@@ -1,0 +1,59 @@
+### PROMPT
+YOUR ROLE: movement. You keep WHERE EVERY CREW MEMBER IS at every second of the whole video. Only walk inside rooms and corridors.
+You write: paths.json.
+
+The files of others you build on:
+--- map.json ---
+{"world":{"w":2000,"h":2600},
+ "rooms":[
+  {"id":"mess","name":"MESS","x":700,"y":100,"w":600,"h":450},
+  {"id":"lab","name":"LAB","x":1400,"y":100,"w":500,"h":450},
+  {"id":"power","name":"POWER","x":100,"y":1100,"w":600,"h":500},
+  {"id":"engine","name":"ENGINE","x":1400,"y":1100,"w":500,"h":500},
+  {"id":"store","name":"STORE","x":100,"y":100,"w":500,"h":500}
+ ],
+ "corridors":[
+  {"id":"c_ms","x":510,"y":250,"w":280,"h":110},
+  {"id":"c_ml","x":1210,"y":250,"w":280,"h":110},
+  {"id":"door","x":300,"y":500,"w":110,"h":700},
+  {"id":"c_le","x":1600,"y":450,"w":110,"h":750}
+ ],
+ "vents":[{"room":"power","x":250,"y":1450},{"room":"engine","x":1650,"y":1350}]}
+
+--- events.json ---
+{"impostor":"red",
+ "tasks":[{"who":"green","t0":3.0,"t1":6.1,"x":1600,"y":300}],
+ "kill":{"t":9.4,"killer":"red","victim":"blue"},
+ "report":{"t":13.2,"by":"yellow"},
+ "meeting":{"t":14.8,"room":"mess"},
+ "votes":[{"t":15.6,"who":"green","for":"red"},{"t":16.1,"who":"yellow","for":"red"},{"t":16.6,"who":"purple","for":"red"},{"t":17.1,"who":"red","for":"green"}],
+ "eject":{"t":17.8,"who":"red"},
+ "door":{"from":8.8,"to":12.2}}
+
+
+Your present file(s):
+--- paths.json ---
+{"crew":[
+{"id":"red","keys":[{"t":0,"x":900,"y":305},{"t":0.8,"x":900,"y":305},{"t":1.27,"x":760,"y":305},{"t":2.3,"x":450,"y":305},{"t":2.8,"x":355,"y":420},{"t":3.13,"x":355,"y":520},{"t":5.6,"x":355,"y":1260},{"t":5.97,"x":260,"y":1320},{"t":9.4,"x":260,"y":1320},{"t":10.5,"x":250,"y":1450},{"t":10.6,"x":1650,"y":1350,"jump":true},{"t":14.8,"x":960,"y":440,"jump":true}]},
+{"id":"blue","keys":[{"t":0,"x":1000,"y":305},{"t":0.8,"x":1000,"y":305},{"t":1.6,"x":760,"y":305},{"t":2.63,"x":450,"y":305},{"t":3.13,"x":355,"y":420},{"t":3.47,"x":355,"y":520},{"t":5.93,"x":355,"y":1260},{"t":6.15,"x":380,"y":1320}]},
+{"id":"green","keys":[{"t":0,"x":1150,"y":250},{"t":0.8,"x":1150,"y":250},{"t":1.34,"x":1250,"y":305},{"t":2.29,"x":1450,"y":305},{"t":3.0,"x":1600,"y":300},{"t":6.1,"x":1600,"y":300},{"t":6.475,"x":1450,"y":305},{"t":6.975,"x":1250,"y":305},{"t":8.1,"x":820,"y":440}]},
+{"id":"yellow","keys":[{"t":0,"x":1000,"y":400},{"t":0.8,"x":1000,"y":400},{"t":2.52,"x":760,"y":305},{"t":4.59,"x":450,"y":305},{"t":6.77,"x":240,"y":555},{"t":12.2,"x":240,"y":555},{"t":12.42,"x":350,"y":555},{"t":13.63,"x":350,"y":1160},{"t":14.8,"x":1100,"y":440,"jump":true}]},
+{"id":"purple","keys":[{"t":0,"x":1150,"y":400},{"t":0.8,"x":1150,"y":400},{"t":3.48,"x":760,"y":305},{"t":5.54,"x":450,"y":305},{"t":7.3,"x":240,"y":465},{"t":12.2,"x":240,"y":465},{"t":12.42,"x":350,"y":465},{"t":13.63,"x":350,"y":1070},{"t":14.8,"x":1240,"y":440,"jump":true}]}
+],
+"note":"NOT MET: yellow cannot be inside power at 13.2. The door opens at 12.2, yellow must stay outside the shut door until then, and the nearest point inside power is about 580 units from any waiting spot. At 500 units/s that takes over 1.1 s. This file has yellow inside power at 13.63 (162 from body at 380,1320). Yellow and purple stay 90 apart and all other rules are kept. Fixing 13.2 needs a timeline change (door opening or report time), not a path change."}
+
+
+A CODE CHECK FOUND these faults in your file(s). Repair every one and keep the rest as it is:
+- [paths.json] at the report t=13.2 yellow (350,945) must be in power within 220 of the body (380,1320)
+
+Answer with each of your files complete, each after a line `=== FILE <name>`: paths.json. No other text.
+### ANSWER
+=== FILE paths.json
+{"crew":[
+{"id":"red","keys":[{"t":0,"x":900,"y":305},{"t":0.8,"x":900,"y":305},{"t":1.27,"x":760,"y":305},{"t":2.3,"x":450,"y":305},{"t":2.8,"x":355,"y":420},{"t":3.13,"x":355,"y":520},{"t":5.6,"x":355,"y":1260},{"t":5.97,"x":260,"y":1320},{"t":9.4,"x":260,"y":1320},{"t":10.5,"x":250,"y":1450},{"t":10.6,"x":1650,"y":1350,"jump":true},{"t":14.8,"x":960,"y":440,"jump":true}]},
+{"id":"blue","keys":[{"t":0,"x":1000,"y":305},{"t":0.8,"x":1000,"y":305},{"t":1.6,"x":760,"y":305},{"t":2.63,"x":450,"y":305},{"t":3.13,"x":355,"y":420},{"t":3.47,"x":355,"y":520},{"t":5.93,"x":355,"y":1260},{"t":6.15,"x":380,"y":1320}]},
+{"id":"green","keys":[{"t":0,"x":1150,"y":250},{"t":0.8,"x":1150,"y":250},{"t":1.34,"x":1250,"y":305},{"t":2.29,"x":1450,"y":305},{"t":3.0,"x":1600,"y":300},{"t":6.1,"x":1600,"y":300},{"t":6.475,"x":1450,"y":305},{"t":6.975,"x":1250,"y":305},{"t":8.1,"x":820,"y":440}]},
+{"id":"yellow","keys":[{"t":0,"x":1000,"y":400},{"t":0.8,"x":1000,"y":400},{"t":2.52,"x":760,"y":305},{"t":4.59,"x":450,"y":305},{"t":6.77,"x":240,"y":555},{"t":12.2,"x":240,"y":555},{"t":12.42,"x":350,"y":555},{"t":13.63,"x":350,"y":1160},{"t":14.8,"x":1100,"y":440,"jump":true}]},
+{"id":"purple","keys":[{"t":0,"x":1150,"y":400},{"t":0.8,"x":1150,"y":400},{"t":3.48,"x":760,"y":305},{"t":5.54,"x":450,"y":305},{"t":7.3,"x":240,"y":465},{"t":12.2,"x":240,"y":465},{"t":12.42,"x":350,"y":465},{"t":13.63,"x":350,"y":1070},{"t":14.8,"x":1240,"y":440,"jump":true}]}
+],
+"note":"NOT FIXED, timeline conflict. The door is shut until 12.2 and no living crew circle may touch it before then, so yellow starts moving from outside the door at 12.2. The door corridor starts at y=500 and power starts at y=1100, so yellow needs at least about 540 units of downward travel from the store edge to reach power. At 500 units/s that takes about 1.1 s after 12.2, so yellow cannot be in power at 13.2 under any path. This file has yellow reach power at 13.63 at (350,1160), which is 163 from the body at (380,1320). Fix needed from the timeline owner: report at 13.65 or later, or door opening about 0.5 s earlier. Yellow and purple stay 90 apart and all other rules are kept."}

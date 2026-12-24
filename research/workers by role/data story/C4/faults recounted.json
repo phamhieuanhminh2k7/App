@@ -1,0 +1,52 @@
+{
+ "first": [
+  {
+   "k": "lines",
+   "t": "line 2 has digits; numbers are written as words"
+  },
+  {
+   "k": "lines",
+   "t": "line 3 has digits; numbers are written as words"
+  },
+  {
+   "k": "lines",
+   "t": "line 4 has digits; numbers are written as words"
+  },
+  {
+   "k": "order",
+   "t": "3 line charts (one, held with \"same\")"
+  },
+  {
+   "k": "sync",
+   "t": "the line chart's pen stops on fewer than 2 words"
+  },
+  {
+   "k": "sync",
+   "t": "the bar nor.2025 rises on 'Then', which does not say 97"
+  },
+  {
+   "k": "early",
+   "t": "title of beat 3 tells 75 before the voice says it"
+  }
+ ],
+ "final": [
+  {
+   "k": "kit",
+   "t": "11.8 s: the voice says 'two thousand twenty five' (line 4) and 2025 is not on the screen within a second"
+  }
+ ],
+ "fixed": [
+  {
+   "k": "order",
+   "t": "2 line charts (one, held with \"same\")"
+  },
+  {
+   "k": "sync",
+   "t": "the line chart's pen stops on fewer than 2 words"
+  },
+  {
+   "k": "kit",
+   "t": "beat 5: \"on\": 'ninety-seven' (the bar Norway) is not said while this picture stands (15.3 to 21.7 s); it is said at 0.3, 13.9 s"
+  }
+ ]
+}

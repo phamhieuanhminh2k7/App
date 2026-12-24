@@ -1,0 +1,17 @@
+{
+ "before": 0,
+ "after_owner": 0,
+ "after": 0,
+ "looked": [
+  "alone"
+ ],
+ "calls": 1,
+ "dollars": 0.0078455,
+ "seconds": 80.29316020011902,
+ "grew": [
+  1.4,
+  1.4,
+  1.4
+ ],
+ "faults": []
+}

@@ -1,0 +1,79 @@
+{
+ "characters": [
+  {
+   "id": "pip",
+   "name": "Pip",
+   "skin": {
+    "skin_colour": "#f1c27d",
+    "hair_colour": "#6b3e1f",
+    "hair_style": "short messy hair, tufted up at the front, no hat",
+    "eye_colour": "#3a2a1a",
+    "top_colour": "#d62828",
+    "top_detail": "a white newspaper bundle drawn in a wide band across the chest, front of the top, white letters-like stripes",
+    "legs_colour": "#1f2a44",
+    "shoes_colour": "#2b1b0e",
+    "mark": "a red top with a white newspaper bundle under one arm, seen from far"
+   }
+  },
+  {
+   "id": "mara",
+   "name": "Mara",
+   "skin": {
+    "skin_colour": "#e8b89a",
+    "hair_colour": "#3b2a20",
+    "hair_style": "long hair pinned up in a bun, covered by a black shawl hanging to the shoulders",
+    "eye_colour": "#4a3b2a",
+    "top_colour": "#222222",
+    "top_detail": "a white lace collar drawn in a thin band at the neck, front of the top, pale grey stitch lines down the front",
+    "legs_colour": "#222222",
+    "shoes_colour": "#111111",
+    "mark": "a long black dress and black shawl over her head, seen from far"
+   }
+  },
+  {
+   "id": "jonas",
+   "name": "Jonas",
+   "skin": {
+    "skin_colour": "#c68642",
+    "hair_colour": "#1a1a1a",
+    "hair_style": "short curly hair, cropped close, no hat",
+    "eye_colour": "#2a1f16",
+    "top_colour": "#1d4ed8",
+    "top_detail": "a white anchor drawn in the centre of the chest, front of the top, with a yellow stripe along each sleeve",
+    "legs_colour": "#4b3621",
+    "shoes_colour": "#3b2a1a",
+    "mark": "a bright blue top with a white anchor on the chest, seen from far"
+   }
+  },
+  {
+   "id": "hale",
+   "name": "Hale",
+   "skin": {
+    "skin_colour": "#f1c27d",
+    "hair_colour": "#c9c9c9",
+    "hair_style": "neatly combed grey hair, a tall black top hat sitting on it",
+    "eye_colour": "#4d4d4d",
+    "top_colour": "#2d6a4f",
+    "top_detail": "a gold watch chain drawn as a thin line across the chest, front of the top, gold buttons down the centre",
+    "legs_colour": "#1b1b1b",
+    "shoes_colour": "#0d0d0d",
+    "mark": "a dark green coat with a tall black top hat, seen from far"
+   }
+  }
+ ],
+ "door": {
+  "x": [
+   2999,
+   3000
+  ],
+  "z": 8
+ },
+ "sets": [
+  "fill 2988 -60 8 3012 -55 8 minecraft:bricks",
+  "fill 2999 -60 8 3000 -59 8 minecraft:air",
+  "fill 2988 -60 -12 2993 -54 -7 minecraft:oak_planks",
+  "setblock 2998 -57 6 minecraft:lantern",
+  "setblock 3004 -57 10 minecraft:lantern",
+  "summon text_display 3000.000 -53.000 8.500 {text:{text:\"HALE BANK\",color:\"#ffe14d\"},billboard:\"center\"}"
+ ]
+}

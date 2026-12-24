@@ -1,0 +1,38 @@
+{
+ "crew": [
+  {
+   "name": "REX",
+   "colour": "green"
+  },
+  {
+   "name": "BEA",
+   "colour": "blue"
+  },
+  {
+   "name": "GUS",
+   "colour": "red"
+  },
+  {
+   "name": "YARA",
+   "colour": "yellow"
+  },
+  {
+   "name": "PIP",
+   "colour": "purple"
+  },
+  {
+   "name": "OTTO",
+   "colour": "orange"
+  },
+  {
+   "name": "KIKI",
+   "colour": "pink"
+  },
+  {
+   "name": "CY",
+   "colour": "cyan"
+  }
+ ],
+ "impostor": "REX",
+ "_wanted": "green"
+}

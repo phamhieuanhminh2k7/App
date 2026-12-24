@@ -1,0 +1,52 @@
+{
+ "name": "D2",
+ "jm": null,
+ "first": {
+  "script": 0,
+  "direction": 1,
+  "beats": 0,
+  "picture": 5,
+  "subs": 0,
+  "sound": 0
+ },
+ "first_faults": {
+  "script": [],
+  "direction": [
+   "LENGTH"
+  ],
+  "beats": [],
+  "picture": [
+   "MISSING",
+   "EVENT",
+   "OVERLAP",
+   "WORDS",
+   "WORDS"
+  ],
+  "subs": [],
+  "sound": []
+ },
+ "after": {
+  "script": 0,
+  "direction": 0,
+  "beats": 0,
+  "picture": 0,
+  "subs": 0,
+  "sound": 0
+ },
+ "tries": {
+  "pauses": 2,
+  "people": 2,
+  "labels": 3
+ },
+ "looks": {},
+ "boss": {
+  "ok": false,
+  "score": 6,
+  "role": "lines",
+  "change": "Rewrite line 13 as a clear payoff to line 1's riddle, for example \"Only part is there, but with these protections, Mia has no reason to run.\", keeping the total at 130 to 148 words.",
+  "worst": "The last line, \"A bank run is panic and insurance plus a central bank removes the reason\", is garbled, sounds at first as if a bank run is insurance, and never answers the opening question."
+ },
+ "boss_undone": true,
+ "final": 0,
+ "seconds": 362
+}

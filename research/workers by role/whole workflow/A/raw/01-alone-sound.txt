@@ -1,0 +1,15 @@
+```file:music.json
+{"id": "standin-pulse", "from": 0, "why": "Its slow, tightening pulse follows the run as it builds from a quiet riddle to the bank's failure, and it stays serious enough to sit under the explanation and the protection at the end."}
+```
+
+```file:sfx.json
+[
+{"event": "ev_01", "sound": "standin-coin-clink"},
+{"event": "ev_05", "sound": "standin-coins-pour"},
+{"event": "ev_10", "sound": "standin-murmur"},
+{"event": "ev_13", "sound": "standin-footsteps"},
+{"event": "ev_14", "sound": "standin-paper-flip"},
+{"event": "ev_18", "sound": "standin-door-shut"},
+{"event": "ev_19", "sound": "standin-soft-chime"}
+]
+```

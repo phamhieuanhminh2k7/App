@@ -1,0 +1,1 @@
+{"role":"camera","change":"At sentence S4, when the ship rounds the Cape of Good Hope, switch to a closer shot: center the Cape in the frame so about 2000 km fills the width, and keep it on the Cape while the narrator says 'Cape of Good Hope'."}

@@ -1,0 +1,21 @@
+```js
+function draw(g, t) {
+  const k = S.handleTurn(t);
+  const mood = t < 6.4 ? "calm" : t < 17.2 ? "happy" : "proud";
+  const pushing = t >= 3.0 && t < 6.4;
+
+  g.at({ id: "person" }, g => {
+    man(g, {
+      x: 900,
+      y: 1340,
+      h: 720,
+      shirt: S.col.shirt,
+      hair: "#3b2a20",
+      skin: "#f1c9a5",
+      style: "long",
+      face: { mood: mood, blink: !pushing },
+      do: [t < 6.4 ? push(k, t) : cheer(ease(t, 17.2, 18.0), t)]
+    });
+  });
+}
+```

@@ -1,0 +1,30 @@
+{
+ "n": 0,
+ "faults": [],
+ "cues": [],
+ "events": [
+  "ev_01 line 1 \"vanish\" 1.4s money: Mia's coin pile shakes and starts to fade at its edges.",
+  "ev_02 line 1 \"scared\" 3.3s people: Neighbours turn toward Mia, looking worried and whispering.",
+  "ev_03 line 2 \"100\" 5.8s money: One coin stack of 100 slides through the bank's door.",
+  "ev_04 line 2 \"10\" 8.7s bank: The stack splits: 10 stays inside the visible cash store.",
+  "ev_05 line 3 \"90\" 11.4s money: The other 90 coins leave the bank, travelling right toward houses.",
+  "ev_06 line 3 \"businesses\" 13.1s money: Houses and shops appear on the right and receive the 90 coins.",
+  "ev_07 line 4 \"few\" 16.0s people: Only two or three people walk up to the bank door.",
+  "ev_08 line 5 \"quickly\" 21.3s money: Loan coins stay locked in houses and shops, with a blocked return arrow.",
+  "ev_09 line 6 \"rumour\" 26.3s labels: The written word RUMOUR appears in the top band.",
+  "ev_10 line 6 \"enough\" 29.2s bank: The visible cash store shrinks, looking low.",
+  "ev_11 line 7 \"queue\" 33.1s people: A long queue of people forms from the door downward-left.",
+  "ev_12 line 8 \"first\" 34.5s money: The first person in line receives a full coin stack.",
+  "ev_13 line 8 \"nothing\" 37.3s people: Later people in line reach the door with empty hands.",
+  "ev_14 line 8 \"hurries\" 38.5s people: The whole queue speeds up and pushes forward.",
+  "ev_15 line 9 \"join\" 41.4s people: More people from the side step into the queue.",
+  "ev_16 line 10 \"loss\" 45.2s money: A house or shop is hurriedly sold and returns a visibly smaller coin stack than its loan.",
+  "ev_17 line 10 \"fail\" 46.2s bank: The cash store empties and the bank's door shuts.",
+  "ev_18 line 11 \"limit\" 51.3s labels: The label INSURED UP TO A LIMIT appears in the top band.",
+  "ev_19 line 11 \"central\" 52.2s money: A central bank block appears and sends cash back into the bank.",
+  "ev_20 line 12 \"stay\" 59.3s money: Mia's coin pile turns solid again and sits safely back in the bank."
+ ],
+ "colours": {},
+ "texts": [],
+ "stills": []
+}

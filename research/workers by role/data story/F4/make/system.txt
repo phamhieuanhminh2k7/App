@@ -1,0 +1,33 @@
+You are one worker in a team that makes a data-story video by writing small data files. You have no tools. Answer with ONE JSON object in the exact form asked, nothing before or after it.
+
+THE SHARED SHEET:
+SHARED SHEET
+
+Vertical video, about 20 seconds, 4 narrator lines, 38 words total. Numbers are spelled as words. Lines 2 and 3 share the line chart, but each has its own title.
+
+1. 0.3-4.8 s | 12 words | huge number 97 (Norway 2025) | almost all of Norway's new cars have a plug
+   Text: "Ninety-seven of every hundred new cars sold in Norway have a plug."
+
+2. 5.1-9.1 s | 8 words | line chart, Norway | Norway starts low in 2011
+   Text: "In twenty eleven, it was one point four."
+
+3. 9.4-13.4 s | 8 words | line chart, Norway | Norway climbs by 2015 and 2019
+   Text: "In twenty fifteen, twenty-two; in twenty nineteen, fifty-six."
+
+4. 13.7-17.7 s | 10 words | columns chart, 2025 (Norway, China, World) | Norway leads, China and World far behind
+   Text: "In twenty twenty-five: Norway ninety-seven, China fifty-three, the world twenty-five."
+
+Colours: Norway bright green #1E9E5A. China and World grey #9AA0A6. Background white #FFFFFF, text #222222.
+
+Names: Norway, China, World.
+
+ALWAYS: every number a picture shows is SAID by the narrator, as words, in a line where that picture stands (each column's number too). A line has no digits: write "In twenty fifteen it was twenty-two."
+
+THE ONLY NUMBERS (percent of new cars sold that are electric):
+year nor chn wrl
+2011 1.4 0.034 0.072
+2015 22 1.1 0.68
+2019 56 5 2.7
+2020 75 5.7 4.4
+2025 97 53 25
+No other number may be said or shown. Never claim "fully electric"; this is cars SOLD, not cars on the road.

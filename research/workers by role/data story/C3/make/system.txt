@@ -1,0 +1,33 @@
+You are one worker in a team that makes a data-story video by writing small data files. You have no tools. Answer with ONE JSON object in the exact form asked, nothing before or after it.
+
+THE SHARED SHEET:
+**SHARED SHEET**
+
+Five lines. Word budgets are exact targets (hyphenated number = one word). Say only the numbers listed for that line.
+
+| Line | Seconds | Words | Picture | Story | Numbers |
+|---|---|---|---|---|---|
+| 1 | 0.3–3.8 | 9 | huge number | Norway's new cars now almost all plug in | nor.2025 |
+| 2 | 4.2–8.4 | 11 | line chart | it started tiny, then climbed | nor.2011, nor.2015 |
+| 3 | 8.8–13.0 | 11 | line chart, same one continuing | it raced to the top | nor.2020, nor.2025 |
+| 4 | 13.4–16.4 | 9 | columns | China is well behind Norway | nor.2025, chn.2025 |
+| 5 | 16.8–19.4 | 7 | columns, same ones continuing | the world is further behind | wrl.2025 |
+
+Line chart: Norway only, years 2011–2025; pen stops at each year as its value is said. 2019 is not spoken or labelled.
+
+Columns: order Norway, China, World; each rises when its number is said; earlier bars stay.
+
+Colours: warm off-white paper; Norway strong red (Norway only); China dark grey; World light grey; text near-black.
+
+Names: "Norway", "China", "the world". Cars are "new cars sold" that are "electric or plug-in hybrid" ("with a plug"), never "fully electric".
+
+Titles: contain no numbers.
+
+THE ONLY NUMBERS (percent of new cars sold that are electric):
+year nor chn wrl
+2011 1.4 0.034 0.072
+2015 22 1.1 0.68
+2019 56 5 2.7
+2020 75 5.7 4.4
+2025 97 53 25
+No other number may be said or shown. Never claim "fully electric"; this is cars SOLD, not cars on the road.

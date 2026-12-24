@@ -1,0 +1,108 @@
+{
+ "faults": [
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "all",
+   "text": "CUT OFF: thing 5 (label \"India\") at 3.3 s runs over the edge of the picture (x 927-1114, y 763-828; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: ONE OVER THE OTHER",
+   "owner": "all",
+   "text": "ONE OVER THE OTHER: thing 4 (measure) and thing 2 (dot \"Lisbon\") at 4.0 s"
+  },
+  {
+   "kind": "tool: ZOOM TOO FAST at 14.0 s (3.5, at most 2.6)",
+   "owner": "all",
+   "text": "ZOOM TOO FAST at 14.0 s (3.5, at most 2.6): give the move more \"take\""
+  },
+  {
+   "kind": "tool: CAMERA TOO FAST at 14.1 s",
+   "owner": "all",
+   "text": "CAMERA TOO FAST at 14.1 s: it crosses 1.4 picture widths a second (at most 1.35): give the move more \"take\""
+  },
+  {
+   "kind": "tool: ZOOM TOO FAST at 14.1 s (3.2, at most 2.6)",
+   "owner": "all",
+   "text": "ZOOM TOO FAST at 14.1 s (3.2, at most 2.6): give the move more \"take\""
+  },
+  {
+   "kind": "tool: UNDER THE SUBTITLES",
+   "owner": "all",
+   "text": "UNDER THE SUBTITLES: thing 9 (dot \"Cape of Good Hope\") at 14.7 s (x 321-759, y 1181-1232; the subtitles take y 1180-1320)"
+  },
+  {
+   "kind": "tool: TOO LOW",
+   "owner": "all",
+   "text": "TOO LOW: thing 9 (dot \"Cape of Good Hope\") at 14.9 s (x 187-625, y 1434-1485): phones cover this part with buttons"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "all",
+   "text": "CUT OFF: thing 9 (dot \"Cape of Good Hope\") at 15.1 s runs over the edge of the picture (x -77-361, y 1929-1981; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: CAMERA TOO FAST at 17.4 s",
+   "owner": "all",
+   "text": "CAMERA TOO FAST at 17.4 s: it crosses 1.5 picture widths a second (at most 1.35): give the move more \"take\""
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "all",
+   "text": "CUT OFF: thing 11 (dot \"Malindi\") at 17.6 s runs over the edge of the picture (x -23-157, y 1114-1166; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: THE MAP IS EMPTY from 0.0 to 1.5 s",
+   "owner": "all",
+   "text": "THE MAP IS EMPTY from 0.0 to 1.5 s: nothing you put on it (line, paint, dot, label) is in the picture; the camera looks at the wrong place"
+  },
+  {
+   "kind": "tool: NOT IN THE PICTURE",
+   "owner": "all",
+   "text": "NOT IN THE PICTURE: thing 5 (label \"India\") at 3.0 s lies behind the globe"
+  },
+  {
+   "kind": "camera does not show what is spoken",
+   "owner": "all",
+   "text": "at 9.6 s the narrator speaks of the Atlantic at [-22,-8], but it is at x -93, y 569, outside the picture's free area (x 60-1020, y 120-1150); the camera there is wide 3991 km"
+  },
+  {
+   "kind": "ship runs over land",
+   "owner": "all",
+   "text": "the sea route crosses land: Comoros at [43.4,-11.8]; thing 6 (line) runs 150 km over South Africa, from [19.0,-34.3] to [20.3,-34.5]; put points at sea around it"
+  },
+  {
+   "kind": "the moving ship is out of the picture",
+   "owner": "all",
+   "text": "the ship is outside the picture for 3.5 s of its way, first at 7.5 s"
+  },
+  {
+   "kind": "S2 does not show the right km",
+   "owner": "all",
+   "text": "the straight line's length 8,800 km is not written on the picture"
+  },
+  {
+   "kind": "words on the subtitles",
+   "owner": "all",
+   "text": "thing 9 (dot \"Cape of Good Hope\") lies on the subtitles at 14.7 s (y 1181-1232)"
+  },
+  {
+   "kind": "words on the subtitles",
+   "owner": "all",
+   "text": "thing 11 (dot \"Malindi\") lies on the subtitles at 17.7 s (y 1186-1237)"
+  }
+ ],
+ "fix": [
+  {
+   "t": 12.1,
+   "wide": 2723,
+   "x": 561,
+   "y": 762
+  },
+  {
+   "t": 13.1,
+   "wide": 1994,
+   "x": 540,
+   "y": 800
+  }
+ ]
+}

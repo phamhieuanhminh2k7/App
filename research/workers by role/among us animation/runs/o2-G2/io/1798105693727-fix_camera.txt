@@ -1,0 +1,108 @@
+### PROMPT
+YOUR ROLE: camera. You keep the CAMERA for the whole video.
+You write: shots.json.
+
+The files of others you build on:
+--- events.json ---
+{"impostor":"red",
+ "tasks":[{"who":"green","t0":3.3,"t1":6.5}],
+ "kill":{"t":10.5,"killer":"red","victim":"blue"},
+ "report":{"t":14.8,"by":"yellow"},
+ "meeting":{"t":16.0,"room":"mess"},
+ "votes":[
+  {"t":16.6,"who":"green","for":"red"},
+  {"t":17.0,"who":"yellow","for":"red"},
+  {"t":17.4,"who":"purple","for":"red"},
+  {"t":17.8,"who":"red","for":"green"}
+ ],
+ "eject":{"t":18.5,"who":"red"},
+ "door":{"from":9.0,"to":12.5}}
+
+--- route.json ---
+{"crew":[{"id":"red","moves":[{"leave":1.0,"arrive":4.0,"room":"power","dx":110,"dy":0},{"leave":12.5,"arrive":13.3,"room":"power","at":"vent"},{"leave":13.4,"vent":true}]},{"id":"blue","moves":[{"leave":1.0,"arrive":4.0,"room":"power","dx":0,"dy":0}]},{"id":"green","moves":[{"leave":0.8,"arrive":3.2,"room":"lab","dx":0,"dy":0}]},{"id":"yellow","moves":[{"leave":1.0,"arrive":3.6,"room":"store","dx":-70,"dy":0},{"leave":12.5,"arrive":14.3,"room":"power","dx":-60,"dy":150}]},{"id":"purple","moves":[{"leave":1.35,"arrive":4.0,"room":"store","dx":40,"dy":0},{"leave":12.5,"arrive":14.2,"room":"power","dx":90,"dy":170}]}]}
+
+
+A NOTE FROM THE USER (it overrides the order): The POWER room (where the kill happens) must now lie in the RIGHT half of the map, not the left. Everything else of the story stays.
+Because of it map.json changed. OLD map.json:
+{"world":{"w":2000,"h":2600},
+ "rooms":[
+  {"id":"mess","name":"MESS","x":800,"y":1000,"w":400,"h":400},
+  {"id":"lab","name":"LAB","x":1400,"y":1000,"w":400,"h":400},
+  {"id":"power","name":"POWER","x":150,"y":1000,"w":550,"h":560},
+  {"id":"engine","name":"ENGINE","x":1400,"y":1900,"w":400,"h":400},
+  {"id":"store","name":"STORE","x":800,"y":1700,"w":400,"h":400}
+ ],
+ "corridors":[
+  {"id":"door","x":620,"y":1180,"w":220,"h":120},
+  {"id":"c2","x":1150,"y":1100,"w":300,"h":140},
+  {"id":"c3","x":1000,"y":1300,"w":140,"h":500},
+  {"id":"c4","x":1500,"y":1300,"w":140,"h":650},
+  {"id":"c5","x":1000,"y":1700,"w":140,"h":200}
+ ],
+ "vents":[
+  {"room":"power","x":275,"y":1130},
+  {"room":"engine","x":1600,"y":2100}
+ ]}
+
+NEW map.json:
+{"world":{"w":2000,"h":2600},
+ "rooms":[
+  {"id":"mess","name":"MESS","x":800,"y":1000,"w":400,"h":400},
+  {"id":"lab","name":"LAB","x":1400,"y":1000,"w":400,"h":400},
+  {"id":"power","name":"POWER","x":1240,"y":1700,"w":550,"h":560},
+  {"id":"engine","name":"ENGINE","x":1400,"y":300,"w":400,"h":400},
+  {"id":"store","name":"STORE","x":800,"y":1700,"w":400,"h":400}
+ ],
+ "corridors":[
+  {"id":"door","x":1100,"y":1850,"w":240,"h":140},
+  {"id":"c2","x":1150,"y":1100,"w":300,"h":140},
+  {"id":"c3","x":1000,"y":1300,"w":140,"h":500},
+  {"id":"c4","x":1500,"y":600,"w":140,"h":500},
+  {"id":"c5","x":1000,"y":1700,"w":140,"h":200}
+ ],
+ "vents":[
+  {"room":"power","x":1315,"y":1860},
+  {"room":"engine","x":1600,"y":500}
+ ]}
+
+
+Your present file(s):
+--- shots.json ---
+{"shots":[
+{"t":0,"look":"all","zoom":0.5},
+{"t":2.5,"look":"all","zoom":0.5},
+{"t":4.9,"look":["green"],"zoom":1.2},
+{"t":6.5,"look":["green"],"zoom":1.2},
+{"t":8.5,"look":["red"],"zoom":0.9},
+{"t":10.5,"look":["red","blue"],"zoom":0.95},
+{"t":11.0,"look":["red"],"zoom":0.95},
+{"t":11.8,"look":["red"],"zoom":0.9},
+{"t":11.9,"look":["red"],"zoom":0.9},
+{"t":13.5,"look":["red"],"zoom":0.9},
+{"t":14.8,"look":["yellow","blue"],"zoom":0.95},
+{"t":16.0,"look":"all","zoom":0.5},
+{"t":20.0,"look":"all","zoom":0.5}
+]}
+
+
+A CODE CHECK FOUND these faults in your file(s). Repair every one and keep the rest as it is:
+- [shots.json] at t=13.2 red at (1354,1875) is not followed (view (1605,778) zoom 0.90; from 8.5 to 13.4 red on screen, zoom 0.8 or more)
+
+Answer with each of your files complete, each after a line `=== FILE <name>`: shots.json. No other text.
+### ANSWER
+=== FILE shots.json
+{"shots":[
+{"t":0,"look":"all","zoom":0.5},
+{"t":2.5,"look":"all","zoom":0.5},
+{"t":4.9,"look":["green"],"zoom":1.2},
+{"t":6.5,"look":["green"],"zoom":1.2},
+{"t":8.5,"look":["red"],"zoom":0.9},
+{"t":10.5,"look":["red","blue"],"zoom":0.95},
+{"t":11.0,"look":["red"],"zoom":0.95},
+{"t":11.8,"look":["red"],"zoom":0.9},
+{"t":11.9,"look":["red"],"zoom":0.9},
+{"t":13.3,"look":["red"],"zoom":0.9},
+{"t":14.8,"look":["yellow","blue"],"zoom":0.95},
+{"t":16.0,"look":"all","zoom":0.5},
+{"t":20.0,"look":"all","zoom":0.5}
+]}

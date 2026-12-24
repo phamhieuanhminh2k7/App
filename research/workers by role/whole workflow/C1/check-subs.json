@@ -1,0 +1,32 @@
+{
+ "n": 0,
+ "faults": [],
+ "cues": [],
+ "events": [
+  "ev_01 line 1 \"healthy\" 1.4s bank: The bank building stands solid, glowing in the morning light.",
+  "ev_02 line 2 \"Mia\" 4.7s people: Mia walks up to the bank and deposits a stack of 100 coins.",
+  "ev_03 line 2 \"keeps\" 7.5s money: Of the 100 coins, 10 slide into the bank's cash store.",
+  "ev_04 line 3 \"lends\" 9.0s money: The other 90 coins leave the cash store as a loan.",
+  "ev_05 line 3 \"builder\" 11.3s people: A builder and a shop owner appear and take the loan.",
+  "ev_06 line 4 \"few\" 14.5s people: Only two people stand at the counter asking for money.",
+  "ev_07 line 5 \"cannot\" 18.5s money: The loan coins turn into a house and stay locked there.",
+  "ev_08 line 6 \"rumour\" 23.3s labels: A speech bubble appears reading: the bank has no cash.",
+  "ev_09 line 6 \"bank\" 24.6s bank: The bank building gets a thin crack down its front.",
+  "ev_10 line 7 \"Mia\" 26.3s people: Mia turns, looks worried, and walks toward the door.",
+  "ev_11 line 7 \"fears\" 27.6s money: Mia's coins flicker and shake as she clutches them.",
+  "ev_12 line 8 \"First\" 29.6s people: The first person in line gets paid and walks away smiling.",
+  "ev_13 line 8 \"nothing\" 31.9s labels: A sign appears reading: NOTHING LEFT for late ones.",
+  "ev_14 line 9 \"news\" 35.5s labels: A headline flashes: BANK IN TROUBLE.",
+  "ev_15 line 9 \"joins\" 36.4s people: Mia joins a long queue stretching out the bank door.",
+  "ev_16 line 10 \"runs\" 37.8s bank: The cash store empties and the bank door slams shut.",
+  "ev_17 line 10 \"loss\" 41.3s money: Houses and coins are sold cheap, and the pile shrinks.",
+  "ev_18 line 11 \"fail\" 44.2s bank: The bank building cracks and sinks down into the ground.",
+  "ev_19 line 12 \"repays\" 47.1s money: A state shield appears and coins flow back to Mia.",
+  "ev_20 line 12 \"limit\" 48.6s labels: A line is drawn reading: SAFE UP TO THE LIMIT.",
+  "ev_21 line 13 \"reason\" 53.0s money: A central bank cash pile arrives and fills the bank's store.",
+  "ev_22 line 14 \"calm\" 55.1s people: Mia stands calm at the bank door as the queue quietly dissolves away."
+ ],
+ "colours": {},
+ "texts": [],
+ "stills": []
+}

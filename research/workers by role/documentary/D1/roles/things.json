@@ -1,0 +1,44 @@
+{
+ "things": [
+  {
+   "shot": "S1",
+   "res": "sign-star",
+   "again": false
+  },
+  {
+   "shot": "S2",
+   "res": "flame",
+   "again": false
+  },
+  {
+   "shot": "S3",
+   "res": "steam-puffs",
+   "again": false
+  },
+  {
+   "shot": "S3",
+   "res": "heat-waves",
+   "again": false
+  },
+  {
+   "shot": "S4",
+   "res": "house",
+   "again": false
+  },
+  {
+   "shot": "S5",
+   "res": "flame",
+   "again": true
+  },
+  {
+   "shot": "S6",
+   "res": "notepad",
+   "again": false
+  }
+ ],
+ "missing": [
+  "S5: no cathedral thing in the database; the flame is a stand-in and is reused on purpose, and it has no background to sit on.",
+  "S4: no embers or burnt-house thing; the house is a stand-in for many burned houses.",
+  "S1: no thing marks London by name; sign-star is a stand-in for the spot on the map."
+ ]
+}

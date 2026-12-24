@@ -1,0 +1,64 @@
+{
+ "characters": [
+  {
+   "id": "pip",
+   "name": "Pip",
+   "skin": {
+    "skin_colour": "#f1c27d",
+    "hair_colour": "#8b5a2b",
+    "hair_style": "short messy curls, flat on top, a loose fringe over the forehead",
+    "eye_colour": "#3b2f2f",
+    "top_colour": "#2e8b57",
+    "top_detail": "a white newspaper strip across the chest, from the left shoulder to the right hip, with the black letters PRESS drawn on it",
+    "legs_colour": "#3a3a4a",
+    "shoes_colour": "#1a1a1a",
+    "mark": "a flat grey newsboy cap, and a leather satchel of papers slung across the back from the right shoulder"
+   }
+  },
+  {
+   "id": "mara",
+   "name": "Mara",
+   "skin": {
+    "skin_colour": "#e8b895",
+    "hair_colour": "#3d2b1f",
+    "hair_style": "long hair pulled back into a low bun at the nape, with a few loose strands at the sides",
+    "eye_colour": "#4a6b8a",
+    "top_colour": "#6a2c91",
+    "top_detail": "a long purple dress with a black lace collar at the neck and a small black ribbon bow at the front of the waist",
+    "legs_colour": "#2b2b2b",
+    "shoes_colour": "#111111",
+    "mark": "a black veil hanging from the back of a black hat with a short brim, worn in mourning"
+   }
+  },
+  {
+   "id": "jonas",
+   "name": "Jonas",
+   "skin": {
+    "skin_colour": "#c68642",
+    "hair_colour": "#1c1c1c",
+    "hair_style": "very short buzz cut, shaved at the sides",
+    "eye_colour": "#2a1a0e",
+    "top_colour": "#1f4fb4",
+    "top_detail": "a blue work shirt with rolled-up sleeves, a white anchor drawn on the left chest, and a yellow stripe along each sleeve",
+    "legs_colour": "#5c4a2e",
+    "shoes_colour": "#3b2412",
+    "mark": "a thick brown leather belt with a big square brass buckle, and a dark dock hook hung from the belt on the right hip"
+   }
+  },
+  {
+   "id": "hale",
+   "name": "Hale",
+   "skin": {
+    "skin_colour": "#f5d0b0",
+    "hair_colour": "#c9c9c9",
+    "hair_style": "neat grey side parting, combed flat, a little thinning on top",
+    "eye_colour": "#5a5a5a",
+    "top_colour": "#b71c1c",
+    "top_detail": "a dark red waistcoat over a white shirt, with a thin gold watch chain across the front from one pocket to the other and gold buttons down the centre",
+    "legs_colour": "#222222",
+    "shoes_colour": "#0d0d0d",
+    "mark": "round gold-rimmed spectacles and a tall black top hat, always worn outdoors"
+   }
+  }
+ ]
+}

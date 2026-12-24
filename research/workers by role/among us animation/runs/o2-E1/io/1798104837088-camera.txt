@@ -1,0 +1,8 @@
+### PROMPT
+YOUR ROLE: camera. You keep the CAMERA for the whole video.
+You write: camera.json.
+
+Answer with each of your files complete, each after a line `=== FILE <name>`: camera.json. No other text.
+### ANSWER
+=== FILE camera.json
+{"keys":[{"t":0,"x":1000,"y":1300,"zoom":0.5},{"t":1.5,"x":1000,"y":1300,"zoom":0.5},{"t":4.5,"x":1600,"y":1250,"zoom":1.2},{"t":6.6,"x":1600,"y":1250,"zoom":1.2},{"t":8.0,"x":450,"y":1250,"zoom":1.1},{"t":14.2,"x":450,"y":1250,"zoom":1.1},{"t":15.0,"x":1000,"y":400,"zoom":1.2},{"t":20,"x":1000,"y":400,"zoom":1.2}]}

@@ -1,0 +1,45 @@
+{
+ "name": "B_haiku",
+ "cfg": {
+  "solo": "haiku"
+ },
+ "first_faults": 8,
+ "first_seconds": 89.8,
+ "made_faults": 0,
+ "made_types": {},
+ "first_types": {
+  "word not on its second": 3,
+  "words on each other": 3,
+  "big word not big": 2
+ },
+ "making_seconds": 143.8,
+ "making": {
+  "calls": 2,
+  "dollars": 0.016094,
+  "manager": 0,
+  "seconds_work": 141.85000000000002,
+  "max_in": 5110,
+  "cache_read": 0
+ },
+ "review": "",
+ "fix_seconds": 9.2,
+ "fix": {
+  "calls": 1,
+  "dollars": 0.0013625,
+  "manager": 0,
+  "seconds_work": 8.8,
+  "max_in": 4855,
+  "cache_read": 0
+ },
+ "fix_faults": 0,
+ "fix_applied": true,
+ "fix_roles": [
+  "solo"
+ ],
+ "changed_elsewhere": 0,
+ "log": [
+  "first: 8 faults",
+  "make_repair1: 0 faults",
+  "fix: 0 faults"
+ ]
+}

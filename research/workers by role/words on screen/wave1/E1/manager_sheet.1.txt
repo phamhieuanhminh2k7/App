@@ -1,0 +1,18 @@
+{"colours":{"ink":"#111827","white":"#FFFFFF","yellow":"#FFD23F","cream":"#FFF4DC","wine":"#7A1020","red":"#B3261E"},
+"screens":"11, one per sentence, in order (s1-s11)",
+"grounds":{
+"s1-s4":{"ground":"ink","text":"white","accent":"yellow"},
+"s5-s8":{"ground":"yellow","text":"ink","accent":"wine"},
+"s9-s11":{"ground":"cream","text":"ink","accent":"red"}},
+"turns":["s5 'But keep doubling.'","s9 'Doubling is not slow.'"],
+"accent_use":"big words (one, two, four, doubling, 512, million, full, explodes) take accent; all others take text colour",
+"hero":"explodes (s11): largest in the video",
+"shapes":{
+"s1":"row of 1 dot",
+"s2":"row of 2 dots",
+"s3":"row of 4 dots",
+"s6":"row of many dots",
+"s8":"block filling the lower area"},
+"shape_colour":"that screen's accent",
+"layout":"on shape screens, words stay in y 288-1050 and shapes in y 1100-1440; shapes never touch words",
+"moves":"neighbouring screens must differ; at least 6 screens need an act, mark, shape or row (5 have shapes, so add an act or mark to s11 at least)"}

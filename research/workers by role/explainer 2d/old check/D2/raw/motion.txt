@@ -1,0 +1,44 @@
+```js
+// MOTION: the state of the toilet at second t, drawn part by part.
+function draw(g, t) {
+  const k = S.handleTurn(t);
+  const tankK = S.tankK(t);
+  const bowlK = S.bowlK(t);
+  const pipeK = S.pipeK(t);
+  const tapOpen = S.tapOpen(t);
+  const floatY = S.floatY(t);
+  const up = S.flapUp(t);
+  const pour = ease(t, 6.0, 8.4);
+  const surfaceY = S.geo.levelY(S.geo.tank.water, tankK);
+
+  S.art.back(g);
+  S.art.person(g, t, k);
+  S.art.tank(g);
+  S.art.tankwater(g, tankK);
+  S.art.bowl(g);
+  S.art.pipe(g);
+  S.art.pipewater(g, pipeK, t);
+  S.art.bowlwater(g, bowlK, pour * (1 - ease(t, 11.8, 12.4)), t);
+  S.art.float(g, floatY);
+  S.art.tap(g, tapOpen);
+  S.art.tapflow(g, tapOpen, surfaceY, t);
+  S.art.flap(g, up);
+  S.art.chain(g, k, up);
+  S.art.handle(g, k);
+}
+
+function drawTop(g, t) {
+  const labels = [
+    { at: [1, 3.2], text: "Push", pos: [700, 420] },
+    { at: [3.4, 5.6], text: "Flap lifts", pos: [330, 420] },
+    { at: [8.8, 11.4], text: "Pipe sucks", pos: [560, 1050] },
+    { at: [14.3, 16.8], text: "Float drops", pos: [330, 560] },
+    { at: [17.2, 19.6], text: "Float rises", pos: [330, 560] }
+  ];
+  labels.forEach(L => {
+    if (t >= L.at[0] && t <= L.at[1]) {
+      g.at({ id: "label" }, g => g.text(L.text, L.pos[0], L.pos[1], { size: 64, color: S.col.ink, plate: "#ffffff" }));
+    }
+  });
+}
+```

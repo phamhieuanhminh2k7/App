@@ -1,0 +1,9 @@
+{
+ "hook": "Your money is in the bank, but most of it isn't.",
+ "mia": [
+  "Mia deposits 100; the bank keeps 10 and lends 90 to a bakery that cannot pay it back quickly.",
+  "A rumour spreads that the bank lacks cash; Mia sees the queue grow and joins it, afraid to be last.",
+  "Mia reaches the counter as cash runs low and the bank sells assets at a loss; she gets her money only because she was early, or she goes home with nothing if she was late."
+ ],
+ "payoff": "With deposit insurance and a central bank that lends cash, Mia can stay home, because the money is safe either way."
+}

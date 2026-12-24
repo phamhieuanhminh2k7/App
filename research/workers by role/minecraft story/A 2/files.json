@@ -1,0 +1,426 @@
+{
+ "alone": {
+  "characters": [
+   {
+    "id": "pip",
+    "name": "Pip",
+    "skin": {
+     "skin_colour": "#f0c29c",
+     "hair_colour": "#b5651d",
+     "hair_style": "short and messy, with tufts poking out under a flat bright red newsboy cap (#d92b2b) that covers the top of the head and has a short darker red brim (#a81f1f) in front",
+     "eye_colour": "#3b6ea8",
+     "top_colour": "#e8dcc0",
+     "top_detail": "cream shirt with two brown braces (#6b4226) running straight down front and back; a tan canvas satchel strap (#b08d57) crosses the chest from his right shoulder to his left hip; a white folded newspaper (#f4f4f0) with three black text lines is drawn on the left hip",
+     "legs_colour": "#6e5a44",
+     "shoes_colour": "#2e2018",
+     "mark": "bright red newsboy cap"
+    }
+   },
+   {
+    "id": "mara",
+    "name": "Mara",
+    "skin": {
+     "skin_colour": "#eab896",
+     "hair_colour": "#8c8c94",
+     "hair_style": "grey hair parted in the middle, covering the sides of the head, tied in a round bun at the back",
+     "eye_colour": "#4a3728",
+     "top_colour": "#6b2d86",
+     "top_detail": "purple dress top with a white collar (#f2f2f2) around the neck, a black shawl edge (#1d1a22) over both shoulders, a small gold brooch (#e0b43c) at the centre below the collar, and a black belt at the waist",
+     "legs_colour": "#5a2472",
+     "shoes_colour": "#1a1a1a",
+     "mark": "long purple dress, the purple covering the legs down to the black shoes"
+    }
+   },
+   {
+    "id": "jonas",
+    "name": "Jonas",
+    "skin": {
+     "skin_colour": "#b98260",
+     "hair_colour": "#1f1a17",
+     "hair_style": "very short black hair under a navy knitted cap (#1f3a5f) with a folded band; short black stubble on the jaw",
+     "eye_colour": "#2b1d12",
+     "top_colour": "#d9771e",
+     "top_detail": "orange work jersey with a brown leather vest (#5a3a22) open down the middle, a coil of pale rope (#d8c690) drawn diagonally over the left shoulder, sleeves rolled so the forearms are bare skin",
+     "legs_colour": "#2f3e52",
+     "shoes_colour": "#3a2a1c",
+     "mark": "orange jersey and navy knitted cap"
+    }
+   },
+   {
+    "id": "hale",
+    "name": "Hale",
+    "skin": {
+     "skin_colour": "#f2cbae",
+     "hair_colour": "#d6d6d6",
+     "hair_style": "bald on top, white hair on the sides and back, a thick white moustache; a tall black top hat (#111111) with a dark green band drawn on the top of the head",
+     "eye_colour": "#4f5d66",
+     "top_colour": "#1c1c22",
+     "top_detail": "black tailcoat open at the front showing an emerald green waistcoat (#1f8a4c) across the middle of the chest, a white shirt collar, a black tie, and a gold watch chain (#f0c440) across the waistcoat",
+     "legs_colour": "#3c3c44",
+     "shoes_colour": "#0d0d0d",
+     "mark": "black top hat and bright green waistcoat"
+    }
+   }
+  ],
+  "door": {
+   "x": [
+    2999,
+    3000
+   ],
+   "z": 8
+  },
+  "sets": [
+   "fill 2994 -60 8 3006 -55 8 minecraft:stone_bricks",
+   "fill 2994 -60 14 3006 -55 14 minecraft:stone_bricks",
+   "fill 2994 -60 9 2994 -55 13 minecraft:stone_bricks",
+   "fill 3006 -60 9 3006 -55 13 minecraft:stone_bricks",
+   "fill 2994 -54 8 3006 -54 14 minecraft:dark_oak_planks",
+   "fill 2999 -60 8 3000 -59 8 minecraft:air",
+   "fill 2998 -60 8 2998 -58 8 minecraft:polished_andesite",
+   "fill 3001 -60 8 3001 -58 8 minecraft:polished_andesite",
+   "fill 2999 -58 8 3000 -58 8 minecraft:polished_andesite",
+   "fill 2995 -59 8 2996 -58 8 minecraft:glass",
+   "fill 3003 -59 8 3004 -58 8 minecraft:glass",
+   "setblock 3000 -54 11 minecraft:sea_lantern",
+   "setblock 2998 -57 7 minecraft:lantern",
+   "setblock 3001 -57 7 minecraft:lantern",
+   "fill 2987 -60 1 2991 -57 6 minecraft:bricks",
+   "fill 2987 -56 1 2991 -56 6 minecraft:spruce_planks",
+   "fill 2991 -59 3 2991 -59 4 minecraft:glass",
+   "fill 3010 -60 -6 3014 -57 -1 minecraft:oak_planks",
+   "fill 3010 -56 -6 3014 -56 -1 minecraft:dark_oak_planks",
+   "fill 3010 -59 -4 3010 -59 -3 minecraft:glass",
+   "summon text_display 3000.000 -57.000 7.900 {text:{text:\"HALE BANK\",color:\"#ffe14d\"},billboard:\"center\"}"
+  ],
+  "lines": [
+   {
+    "t0": 0.3,
+    "t1": 3.9,
+    "text": "Pip, the paperboy, says: no money!",
+    "about": [
+     "pip",
+     "mara"
+    ]
+   },
+   {
+    "t0": 4.3,
+    "t1": 7.1,
+    "text": "Her savings! The widow in purple runs.",
+    "about": [
+     "mara"
+    ]
+   },
+   {
+    "t0": 7.4,
+    "t1": 10.4,
+    "text": "Jonas, in orange, lines up behind her.",
+    "about": [
+     "jonas",
+     "mara"
+    ]
+   },
+   {
+    "t0": 11.0,
+    "t1": 13.9,
+    "text": "Then out steps Hale, the banker himself.",
+    "about": [
+     "hale"
+    ]
+   },
+   {
+    "t0": 14.2,
+    "t1": 17.0,
+    "text": "His black coat shines. They wait.",
+    "about": [
+     "hale",
+     "mara",
+     "jonas"
+    ]
+   },
+   {
+    "t0": 17.3,
+    "t1": 19.8,
+    "text": "Then Hale shuts the door.",
+    "about": [
+     "hale"
+    ]
+   }
+  ],
+  "actors": [
+   {
+    "id": "pip",
+    "at": [
+     3008.5,
+     1.5
+    ],
+    "yaw": 90,
+    "moves": [
+     {
+      "t0": 0.2,
+      "t1": 2.0,
+      "to": [
+       3003.5,
+       1.5
+      ]
+     }
+    ],
+    "looks": [
+     {
+      "t": 2.1,
+      "at": "mara"
+     },
+     {
+      "t": 5.0,
+      "at": "mara"
+     },
+     {
+      "t": 6.8,
+      "at": "mara"
+     }
+    ],
+    "acts": [
+     {
+      "t": 2.3,
+      "do": "swing"
+     },
+     {
+      "t": 2.9,
+      "do": "swing"
+     }
+    ]
+   },
+   {
+    "id": "mara",
+    "at": [
+     3002.5,
+     1.5
+    ],
+    "yaw": 90,
+    "moves": [
+     {
+      "t0": 4.5,
+      "t1": 6.5,
+      "to": [
+       2999.5,
+       6.8
+      ]
+     }
+    ],
+    "looks": [
+     {
+      "t": 2.4,
+      "at": "pip"
+     },
+     {
+      "t": 6.6,
+      "yaw": 0
+     },
+     {
+      "t": 12.4,
+      "at": "hale"
+     },
+     {
+      "t": 17.6,
+      "at": "hale"
+     }
+    ],
+    "acts": []
+   },
+   {
+    "id": "jonas",
+    "at": [
+     2999.5,
+     -5.5
+    ],
+    "yaw": 0,
+    "moves": [
+     {
+      "t0": 5.0,
+      "t1": 8.6,
+      "to": [
+       2999.5,
+       4.8
+      ]
+     }
+    ],
+    "looks": [
+     {
+      "t": 9.7,
+      "yaw": 0
+     },
+     {
+      "t": 12.5,
+      "at": "hale"
+     },
+     {
+      "t": 17.6,
+      "at": "hale"
+     }
+    ],
+    "acts": []
+   },
+   {
+    "id": "hale",
+    "at": [
+     3000.5,
+     11.5
+    ],
+    "yaw": 180,
+    "moves": [
+     {
+      "t0": 10.8,
+      "t1": 12.3,
+      "to": [
+       3000.5,
+       7.5
+      ]
+     },
+     {
+      "t0": 17.2,
+      "t1": 18.6,
+      "to": [
+       3000.5,
+       11.5
+      ]
+     }
+    ],
+    "looks": [
+     {
+      "t": 12.4,
+      "at": "mara"
+     },
+     {
+      "t": 18.7,
+      "yaw": 180
+     }
+    ],
+    "acts": [
+     {
+      "t": 14.8,
+      "do": "swing"
+     }
+    ]
+   }
+  ],
+  "events": [
+   {
+    "t": 19.0,
+    "cmd": "fill 2999 -60 8 3000 -59 8 minecraft:dark_oak_planks"
+   }
+  ],
+  "shots": [
+   {
+    "t0": 0,
+    "t1": 4.2,
+    "from": [
+     3004,
+     -58,
+     -8
+    ],
+    "to": [
+     3004,
+     -58,
+     -7
+    ],
+    "look": [
+     3004,
+     -59.6,
+     1.5
+    ],
+    "fov": 55
+   },
+   {
+    "t0": 4.2,
+    "t1": 7.2,
+    "from": [
+     3005,
+     -57.8,
+     -2
+    ],
+    "to": [
+     3003.5,
+     -57.8,
+     -1
+    ],
+    "look": "mara",
+    "fov": 50
+   },
+   {
+    "t0": 7.2,
+    "t1": 10.6,
+    "from": [
+     3007,
+     -57.5,
+     -0.5
+    ],
+    "to": null,
+    "look": [
+     2999.6,
+     -59.5,
+     3.6
+    ],
+    "fov": 62
+   },
+   {
+    "t0": 10.6,
+    "t1": 14.1,
+    "from": [
+     3002,
+     -58,
+     -1
+    ],
+    "to": [
+     3001.7,
+     -58,
+     0
+    ],
+    "look": [
+     3000.3,
+     -59.5,
+     7.5
+    ],
+    "fov": 50
+   },
+   {
+    "t0": 14.1,
+    "t1": 17.1,
+    "from": [
+     3008,
+     -58,
+     5.5
+    ],
+    "to": [
+     3007.5,
+     -58,
+     5.5
+    ],
+    "look": [
+     2999.8,
+     -59.5,
+     6
+    ],
+    "fov": 52
+   },
+   {
+    "t0": 17.1,
+    "t1": 20.0,
+    "from": [
+     3002,
+     -58,
+     -1
+    ],
+    "to": [
+     3001.3,
+     -58,
+     0
+    ],
+    "look": [
+     3000.2,
+     -59.4,
+     8
+    ],
+    "fov": 50
+   }
+  ]
+ }
+}

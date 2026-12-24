@@ -1,0 +1,14 @@
+{
+ "low_before": "0.16",
+ "faults_before": 2,
+ "roles": [
+  "state"
+ ],
+ "new_faults_after_first_step": 0,
+ "faults_after": 2,
+ "low_after": "0.42",
+ "seconds": 24.7,
+ "dollars": 0.01651167,
+ "manager_dollars": 0.015283999999999999,
+ "calls": 2
+}

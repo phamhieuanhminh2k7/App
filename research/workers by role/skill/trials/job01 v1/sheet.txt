@@ -1,0 +1,11 @@
+Job: a 20.0 second upright chalk lesson on a green board: why a squared plus b squared equals c squared, using a 3-4-5 right triangle. Five narrator lines, ids L1 L2 L3 L4 L5. Things are drawn by one hand, one after another; nothing is ever erased.
+Sides: a=3, b=4, c=5. Little unit squares inside each big square show its area.
+Items on the board (exact names):
+tri, right_angle, label_a, label_b, label_c (the triangle and its side lengths)
+sq_a, cells_a, num_9 (square on side a, its little squares, the number 9)
+sq_b, cells_b, num_16 (same for side b)
+sq_c, cells_c, num_25 (same for side c)
+eq_numbers ("9 + 16 = 25"), eq_letters ("a² + b² = c²")
+The narrator says the words "nine", "sixteen" and "twenty-five"; numbers in narration are written as words. Each number appears on its word.
+Roles: words owns the narrator lines. drawing owns when each item is drawn. accent owns highlights.
+Positions, sizes and colours are done by code. Never give coordinates.

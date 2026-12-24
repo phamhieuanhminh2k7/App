@@ -1,0 +1,69 @@
+{
+ "words": [
+  {
+   "t0": 0.4,
+   "t1": 5.9,
+   "text": "Crew of 8. Red is the impostor."
+  },
+  {
+   "t0": 6.0,
+   "t1": 8.1,
+   "text": "Alex fixes the engine."
+  },
+  {
+   "t0": 8.2,
+   "t1": 10.3,
+   "text": "Ben scans the console."
+  },
+  {
+   "t0": 10.4,
+   "t1": 13.7,
+   "text": "Cora checks the screen."
+  },
+  {
+   "t0": 13.8,
+   "t1": 16.1,
+   "text": "Lights out!"
+  },
+  {
+   "t0": 16.2,
+   "t1": 20.6,
+   "text": "Finn is attacked in the dark!"
+  },
+  {
+   "t0": 20.7,
+   "t1": 23.7,
+   "text": "Gia finds the body!"
+  },
+  {
+   "t0": 23.8,
+   "t1": 29.3,
+   "text": "Emergency meeting! Who did it?"
+  },
+  {
+   "t0": 34.7,
+   "t1": 40.2,
+   "text": "Everyone votes."
+  },
+  {
+   "t0": 42.1,
+   "t1": 46.0,
+   "text": "BEN was not the impostor."
+  },
+  {
+   "t0": 46.1,
+   "t1": 51.6,
+   "text": "Red is still hiding..."
+  },
+  {
+   "t0": 53.3,
+   "t1": 56.2,
+   "text": "Cora is attacked in Lab!"
+  },
+  {
+   "t0": 56.3,
+   "t1": 59.9,
+   "text": "Red wins. The impostor escapes."
+  }
+ ]
+}

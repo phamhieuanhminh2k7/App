@@ -1,0 +1,38 @@
+{
+ "name": "E1",
+ "set": "many",
+ "manager": "sonnet",
+ "first": 8,
+ "first_types": [
+  "ACT:bowlwater",
+  "ACT:flap",
+  "ACT:tankwater",
+  "FRAME:person",
+  "LOOK:float",
+  "TOUCH:bowlwater",
+  "TOUCH:flap"
+ ],
+ "after1": 6,
+ "repaired1": [
+  "person",
+  "float",
+  "flap",
+  "bowlwater",
+  "tankwater"
+ ],
+ "after2": 5,
+ "repaired2": [
+  "float",
+  "bowlwater",
+  "flap"
+ ],
+ "look": {
+  "ok": false,
+  "role": "bowlwater",
+  "change": "Paint bowlwater rgb(74,168,234) like the tank water, and make its surface start near y 1060, rise to about y 990 during 6.0-8.4 s (up 70), drop to about y 1140 during 11.8-13.9 s (down 150), then return to y 1060 by 19.6 s, always staying inside the bowl and with no part of the group fixed higher than the surface."
+ },
+ "after_look": 5,
+ "final": 5,
+ "minutes": 2.302247782548269,
+ "roles": 9
+}

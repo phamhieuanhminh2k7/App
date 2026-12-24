@@ -1,0 +1,63 @@
+{
+ "lines": [
+  {
+   "t0": 0.3,
+   "t1": 2.4,
+   "text": "A rumour ran down the street that morning.",
+   "about": [
+    "pip"
+   ]
+  },
+  {
+   "t0": 2.5,
+   "t1": 4.7,
+   "text": "The boy in the yellow coat said the bank had no money.",
+   "about": [
+    "pip",
+    "mara"
+   ]
+  },
+  {
+   "t0": 5.0,
+   "t1": 7.2,
+   "text": "The widow in purple hurried to the bank door.",
+   "about": [
+    "mara"
+   ]
+  },
+  {
+   "t0": 7.5,
+   "t1": 10.2,
+   "text": "The dockworker in blue fell in behind her.",
+   "about": [
+    "jonas"
+   ]
+  },
+  {
+   "t0": 11.0,
+   "t1": 13.0,
+   "text": "Then Hale himself came out, in black.",
+   "about": [
+    "hale"
+   ]
+  },
+  {
+   "t0": 13.1,
+   "t1": 16.0,
+   "text": "He looked at the two of them and said nothing.",
+   "about": [
+    "hale",
+    "mara",
+    "jonas"
+   ]
+  },
+  {
+   "t0": 16.1,
+   "t1": 18.3,
+   "text": "He stepped back inside, and the door was shut.",
+   "about": [
+    "hale"
+   ]
+  }
+ ]
+}

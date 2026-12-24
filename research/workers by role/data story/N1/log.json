@@ -1,0 +1,15 @@
+{
+ "set": "C",
+ "manager_model": "sonnet",
+ "look": "onfault",
+ "first": 8,
+ "after1": 7,
+ "after2": 6,
+ "before_manager": 6,
+ "manager": {
+  "ok": false,
+  "role": "narrator",
+  "change": "Say every shown number in words with its country and year: line 1 'ninety-seven percent' for Norway in twenty twenty-five; lines 2–3 'one percent' in twenty eleven, 'seventy-five percent' in twenty twenty and 'ninety-seven' in twenty twenty-five; line 4 'Norway, ninety-seven; China, fifty-three; the whole world, twenty-five'. Keep 35–55 words at 2–3.5 words a second, so the charts and the line 1 number can be re-cued to those spoken numbers."
+ },
+ "final": 6
+}

@@ -1,0 +1,13 @@
+{
+ "looked": [
+  "alone"
+ ],
+ "seconds": 22.8,
+ "faults_before": 1,
+ "faults_after": 1,
+ "new_faults": [],
+ "applied": true,
+ "keys_changed": [
+  "actors"
+ ]
+}

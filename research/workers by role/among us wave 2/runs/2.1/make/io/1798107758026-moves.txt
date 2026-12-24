@@ -1,0 +1,18 @@
+### PROMPT
+You hold one thing for the whole video: WHERE EVERYBODY GOES.
+=== FILE map.json (given, do not repeat)
+{"rooms":[{"name":"REACTOR","col":0,"row":0,"props":["reactor","wires","tank"]},{"name":"MEDBAY","col":1,"row":0,"props":["bed","console"]},{"name":"NAVIGATION","col":2,"row":0,"props":["console","screen"]},{"name":"LOWERENG","col":0,"row":1,"props":["engine","wires"]},{"name":"CAFETERIA","col":1,"row":1,"props":["table","plant"]},{"name":"STORAGE","col":2,"row":1,"props":["crate","crate"]},{"name":"OXYGEN","col":0,"row":2,"props":["plant","tank"]},{"name":"ADMIN","col":1,"row":2,"props":["table","screen"]},{"name":"WEAPONS","col":2,"row":2,"props":["console","crate"]}],"links":[["REACTOR","MEDBAY"],["MEDBAY","NAVIGATION"],["REACTOR","LOWERENG"],["MEDBAY","CAFETERIA"],["NAVIGATION","STORAGE"],["LOWERENG","CAFETERIA"],["CAFETERIA","STORAGE"],["LOWERENG","OXYGEN"],["CAFETERIA","ADMIN"],["STORAGE","WEAPONS"],["OXYGEN","ADMIN"],["ADMIN","WEAPONS"]],"meeting":"CAFETERIA"}
+=== FILE cast.json (given, do not repeat)
+{"crew":[{"name":"ALEX","colour":"red"},{"name":"BEN","colour":"blue"},{"name":"CARA","colour":"green"},{"name":"DEV","colour":"yellow"},{"name":"ELLA","colour":"purple"},{"name":"FINN","colour":"orange"},{"name":"GIA","colour":"pink"},{"name":"HUGO","colour":"cyan"}],"impostor":"ALEX"}
+=== FILE story.json (given, do not repeat)
+{"tasks":[{"who":"BEN","room":"STORAGE","t0":6,"t1":11},{"who":"CARA","room":"MEDBAY","t0":6,"t1":12},{"who":"DEV","room":"OXYGEN","t0":7,"t1":13},{"who":"FINN","room":"REACTOR","t0":8,"t1":13}],"lights":{"off":12,"on":18},"kill1":{"t":15,"victim":"GIA","room":"WEAPONS"},"found":{"t":22,"by":"HUGO"},"meeting":{"t":24},"votes":[{"t":28,"who":"ALEX","for":"CARA"},{"t":29,"who":"BEN","for":"CARA"},{"t":30,"who":"CARA","for":"ALEX"},{"t":31,"who":"DEV","for":"BEN"},{"t":32,"who":"ELLA","for":"BEN"},{"t":33,"who":"FINN","for":"DEV"},{"t":34,"who":"HUGO","for":"BEN"}],"eject":{"t":36,"who":"BEN"},"kill2":{"t":44,"victim":"ELLA","room":"LOWERENG"},"end":{"t":50}}
+
+Write this file:
+FILE moves.json: WHO GOES WHERE, by room name. {"moves":[{"who":"<name>","t":<second he SETS OFF>,"room":"<ROOM>"}, ...]}
+All 8 start in the meeting room at second 0. A walk to a neighbour room takes about 1.7 s, each further room about 1.5 s more. He stays until his next move.
+Code seats everyone for the meeting and puts the living back in the meeting room 4 s after the ejection: give no moves for that.
+The story (given) must come true: each task-doer is in his room at t0 and stays to t1; impostor AND victim are in the kill room at the kill
+(set off early enough); nobody else is in that room from 1 s before to 1.5 s after a kill; the impostor leaves after kill1; the finder arrives
+in the kill1 room at found.t and not before. Also move the others around so the station feels alive (2 to 3 moves per person, before and after the meeting).
+### ANSWER
+{"moves":[{"who":"GIA","t":2,"room":"STORAGE"},{"who":"BEN","t":3,"room":"STORAGE"},{"who":"CARA","t":3,"room":"MEDBAY"},{"who":"DEV","t":3,"room":"OXYGEN"},{"who":"FINN","t":4,"room":"REACTOR"},{"who":"HUGO","t":4,"room":"NAVIGATION"},{"who":"ELLA","t":5,"room":"STORAGE"},{"who":"GIA","t":8,"room":"WEAPONS"},{"who":"ALEX","t":10,"room":"WEAPONS"},{"who":"BEN","t":11.5,"room":"NAVIGATION"},{"who":"CARA","t":13,"room":"REACTOR"},{"who":"DEV","t":13.5,"room":"ADMIN"},{"who":"FINN","t":13.5,"room":"LOWERENG"},{"who":"ALEX","t":17,"room":"ADMIN"},{"who":"HUGO","t":18.8,"room":"WEAPONS"},{"who":"DEV","t":41,"room":"NAVIGATION"},{"who":"HUGO","t":41,"room":"ADMIN"},{"who":"ELLA","t":41,"room":"LOWERENG"},{"who":"CARA","t":42,"room":"MEDBAY"},{"who":"FINN","t":42,"room":"STORAGE"},{"who":"ALEX","t":42,"room":"LOWERENG"}]}

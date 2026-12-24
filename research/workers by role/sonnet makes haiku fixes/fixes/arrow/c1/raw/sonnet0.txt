@@ -1,0 +1,18 @@
+//== NEWPART
+// PART flowArrow: plain directional arrows along the flow, from the compressor to the condenser coil and on to the evaporator coil
+PARTS.flowArrow = (g, s) => {
+  const draw = (pts, k) => {
+    if (k <= 0) return;
+    const e = pts[pts.length - 1], b = pts[pts.length - 2];
+    const len = Math.hypot(e[0] - b[0], e[1] - b[1]), ux = (e[0] - b[0]) / len, uy = (e[1] - b[1]) / len;
+    g.line(pts, { w: 38, color: "#ffffff", soft: true, draw: k });
+    g.line(pts, { w: 22, color: "#23313f", soft: true, draw: k });
+    if (k >= 1) g.shape([[e[0] + ux * 48, e[1] + uy * 48], [e[0] - uy * 34, e[1] + ux * 34], [e[0] + uy * 34, e[1] - ux * 34]], { fill: "#23313f" });
+  };
+  draw([[875, 1170], [875, 1080], [875, 990]], clamp(s.k / 0.7, 0, 1));
+  draw([[885, 400], [820, 290], [710, 255], [620, 295]], clamp((s.k - 0.8) / 0.9, 0, 1));
+};
+//== ROWS
+[
+{"part": "flowArrow", "from": "12", "to": "13"}
+]

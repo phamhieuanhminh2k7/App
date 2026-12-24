@@ -1,0 +1,30 @@
+[
+ {
+  "k": "lines",
+  "t": "line 2 has digits; numbers are written as words"
+ },
+ {
+  "k": "lines",
+  "t": "line 3 has digits; numbers are written as words"
+ },
+ {
+  "k": "lines",
+  "t": "line 4 has digits; numbers are written as words"
+ },
+ {
+  "k": "number",
+  "t": "line 2: 'four' is said of nor but is not one of its numbers"
+ },
+ {
+  "k": "sync",
+  "t": "the bar nor.2025 does not rise on a word"
+ },
+ {
+  "k": "kit",
+  "t": "7.1-7.1 s: '56%' stands for only 0.4 s"
+ },
+ {
+  "k": "kit",
+  "t": "5.3 s: the voice says 'four' (line 2) and 4 is not on the screen within a second"
+ }
+]

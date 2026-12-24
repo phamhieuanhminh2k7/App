@@ -1,0 +1,51 @@
+{
+ "name": "D2",
+ "cfg": {
+  "set": "D"
+ },
+ "first_faults": 10,
+ "first_seconds": 71.6,
+ "made_faults": 2,
+ "made_types": {
+  "word not on its second": 2
+ },
+ "first_types": {
+  "word not on its second": 2,
+  "words on each other": 3,
+  "big word not big": 4,
+  "outside the frame": 1
+ },
+ "making_seconds": 157.7,
+ "making": {
+  "calls": 13,
+  "dollars": 0.0417108,
+  "manager": 0.02386,
+  "seconds_work": 198.08,
+  "max_in": 4354,
+  "cache_read": 16460
+ },
+ "review": "{\"ok\": false, \"role\": \"typo\", \"what\": \"On screens 5 and 11, put 'doubling.' and 'explodes.' alone on their lines, stressed, with the other words much smaller, so each is at least 1.25 times taller than any other word.\"}",
+ "fix_seconds": 15.4,
+ "fix": {
+  "calls": 2,
+  "dollars": 0.00325986,
+  "manager": 0.002134,
+  "seconds_work": 14.989999999999998,
+  "max_in": 3859,
+  "cache_read": 1646
+ },
+ "fix_faults": 2,
+ "fix_applied": true,
+ "fix_roles": [
+  "colour"
+ ],
+ "changed_elsewhere": 0,
+ "log": [
+  "first: 10 faults",
+  "make_repair1: 4 faults",
+  "make_repair2: 4 faults",
+  "after_look: 2 faults",
+  "after_look_repair1: 2 faults",
+  "fix: 2 faults"
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "run": "E1",
+ "manager_model": "sonnet",
+ "end_look": true,
+ "faults_first": 17,
+ "sent_back": {
+  "cameraman": 8,
+  "drawer": 9
+ },
+ "faults_repaired": 13,
+ "manager": {
+  "ok": false,
+  "role": "cameraman",
+  "change": "Keep the ship and dot names inside x 40-1040, y 180-1150 throughout, especially Cape, Malindi, Lisbon and Calicut; widen or recentre views. Start a camera move within S3 (6.9-9.9 s) following the Atlantic swing. Lengthen the take near 11.2 s. Have Lisbon in view from 0.0 with an opening move."
+ },
+ "faults_final": 10,
+ "seconds_making": 244.7,
+ "kinds_final": [
+  "tool: ONE OVER THE OTHER",
+  "tool: CUT OFF",
+  "tool: CUT OFF",
+  "tool: UNDER THE SUBTITLES",
+  "tool: TOO LOW",
+  "tool: CUT OFF",
+  "tool: CUT OFF",
+  "tool: THE MAP IS EMPTY from 0.0 to 1.5 s",
+  "the moving ship is out of the picture",
+  "words on the subtitles"
+ ],
+ "calls": 9,
+ "dollars": 0.05622,
+ "manager_dollars": 0.02978,
+ "max_tokens_in": 6381,
+ "cache_read": 14910
+}

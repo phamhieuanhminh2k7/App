@@ -1,0 +1,10 @@
+FILE events.json (JSON, no comments). All t are seconds 0..20.
+{"impostor":"red",
+ "tasks":[{"who":"green","t0":<start>,"t1":<end>,"x":<spot>,"y":<spot>}],
+ "kill":{"t":..,"killer":"red","victim":"blue"},
+ "report":{"t":..,"by":"yellow"},
+ "meeting":{"t":..,"room":"mess"},
+ "votes":[{"t":..,"who":"green","for":"red"}, ... one for every living crew member],
+ "eject":{"t":..,"who":"red"}}
+The one doing a task stands within 60 of x,y from t0 to t1.
+Also: "door":{"from":<second it shuts>,"to":<second it opens>}.

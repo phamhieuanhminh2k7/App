@@ -1,0 +1,40 @@
+YOUR ROLE: pauses. You mark only the PAUSE after each line, in seconds (0.15 to 1.6; longer after a turn). JSON {"1": 0.5, ...} for every line. Make them add up to what code says.
+
+Code counted: 14 lines, 153 words; at pace 1.0 they take 58.8 s and the video starts with 0.3 s of silence, so the pauses after the 14 lines must add up to about 2.0 s.
+THE SCRIPT (line number, then the sentence):
+1. A healthy bank can die in a single day.
+2. Mia puts in 100, and her bank keeps only 10.
+3. But that money sits in somebody's house, and nobody can pull it back today.
+4. This works because normally only a few people want money together.
+5. Loans cannot be called back quickly; that money sits in houses and businesses.
+6. Then bad news makes some people fear the cash will run out.
+7. Whoever comes first gets everything, but later ones may get nothing.
+8. So Mia hurries, and so does everybody else.
+9. The queue itself becomes news, so others join it.
+10. The bank runs out of cash and must sell things fast, at a loss.
+11. Now it can fail, even if it was healthy before.
+12. But deposit insurance means the state promises to repay, up to a limit.
+13. A central bank can lend cash too.
+14. Then Mia has no reason to run, and the healthy bank lives.
+
+===== your file as it is now =====
+{
+ "1": 0.15,
+ "2": 0.15,
+ "3": 0.15,
+ "4": 0.15,
+ "5": 0.15,
+ "6": 0.15,
+ "7": 0.15,
+ "8": 0.15,
+ "9": 0.15,
+ "10": 0.15,
+ "11": 0.15,
+ "12": 0.15,
+ "13": 0.15,
+ "14": 0.15
+}
+===== end =====
+The joined video was checked and these faults are in YOUR file:
+- LENGTH: the video is 62.9 s, 59 to 61 wanted. Your pauses add up to 2.1 s now; they must add up to about -0.8 s
+Answer with your WHOLE corrected file, same form as asked.

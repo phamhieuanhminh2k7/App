@@ -1,0 +1,26 @@
+[
+ [
+  "move",
+  "nothing-happens",
+  "5",
+  "during line 5 (14.8-16.2) \"He says nothing.\" nobody it speaks of (['hale']) moves, turns or acts"
+ ],
+ [
+  "move",
+  "in-block",
+  "hale",
+  "hale is inside a block (bricks at 3001,-60,8) at second 12.9, standing at (3000.7,8.3)"
+ ],
+ [
+  "camera",
+  "not-seen",
+  "line3 jonas",
+  "line 3 speaks of jonas, who is seen only 49% of that line: out of the picture (shot 3)"
+ ],
+ [
+  "camera",
+  "not-seen",
+  "line6 hale",
+  "line 6 speaks of hale, who is seen only 54% of that line: out of the picture (shot 6)"
+ ]
+]

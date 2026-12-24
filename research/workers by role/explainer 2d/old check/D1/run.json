@@ -1,0 +1,45 @@
+{
+ "name": "D1",
+ "set": "pipeline",
+ "manager": "sonnet",
+ "first": 25,
+ "first_types": [
+  "ACT:bowlwater",
+  "ACT:chain",
+  "ACT:flap",
+  "ACT:float",
+  "ACT:handle",
+  "ACT:person",
+  "ACT:tankwater",
+  "ACT:tapflow",
+  "MISSING:bowl",
+  "MISSING:bowlwater",
+  "MISSING:chain",
+  "MISSING:flap",
+  "MISSING:float",
+  "MISSING:handle",
+  "MISSING:person",
+  "MISSING:tankwater",
+  "MISSING:tap",
+  "MISSING:tapflow",
+  "RUN:role:motion",
+  "WORDS:labels"
+ ],
+ "after1": 4,
+ "repaired1": [
+  "motion"
+ ],
+ "after2": 0,
+ "repaired2": [
+  "motion"
+ ],
+ "look": {
+  "ok": false,
+  "role": "motion",
+  "change": "Make the tank water fall from y 596 to about y 845 during 6.0-8.4 s while the flap is open (not stopping at 720), stay there with the flap closed until the tap opens at 14.3 s, then only rise (never drop as it now does from 744 at 15 s to 845 at 17 s) back to 596 by 19.6 s, with the float riding its surface and never going below the tank floor at y 872 (it reaches 881 at 17 s)."
+ },
+ "after_look": 0,
+ "final": 0,
+ "minutes": 5.066557916005452,
+ "roles": 4
+}

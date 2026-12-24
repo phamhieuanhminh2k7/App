@@ -1,0 +1,8 @@
+[
+ [
+  "set",
+  "block-unknown",
+  "setblock 3000 -54 11 minecraft:sea_lantern",
+  "unknown block id minecraft:sea_lantern"
+ ]
+]

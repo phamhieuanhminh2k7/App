@@ -1,0 +1,255 @@
+YOUR ROLE: people. You draw ONLY people: Mia (group id "mia", visible from second 0, she goes through the whole video, her face changes) and the others (group id "people"), the queue. Answer with ONLY the JavaScript of your file. It defines `function draw(g, t) {...}` (and may define `function drawTop(g, t)` for things over everybody). Do not call scene(). Each of YOUR events (owner = your role) is drawn inside its own group g.at({ id: "ev_05" }, g => {...}), with nothing in that group before S.ev("ev_05") - 0.25 and something shown from then on. Never write a second as a number: every moment is S.ev(id), line(n).s or line(n).e plus or minus a little. Never call at() yourself. Use the colours of S.col, never a colour code of your own for the bank. Stay in your zone S.zone; nothing on y 1385 to 1515.
+
+THE SCRIPT (line number, then the sentence):
+1. Your savings are in a bank, and the bank does not have them all.
+2. Mia puts 100 in, and the bank keeps 10 and lends 90.
+3. This works because few people ask for their money at once.
+4. But a loan cannot be called back quickly, it sits in houses.
+5. Then a rumour spreads the bank may not have enough cash.
+6. Mia hears it and fears she will lose her savings.
+7. First comers get everything, later ones may get nothing.
+8. The queue becomes news, and others see it and join.
+9. The bank runs out of cash and must sell things fast at a loss.
+10. Even a healthy bank can fail in a panic.
+11. Deposit insurance repays up to a limit, so Mia stays calm.
+12. The central bank can lend cash whenever needed.
+13. Mia keeps her money, because no one has a reason to run.
+THE EVENT LIST:
+[
+{
+"id": "ev_01",
+"line": 1,
+"word": "bank",
+"owner": "bank",
+"what": "Dark cracks spread across the bank building's facade."
+},
+{
+"id": "ev_02",
+"line": 1,
+"word": "savings",
+"owner": "people",
+"what": "Mia stands at the bank door holding her savings book."
+},
+{
+"id": "ev_03",
+"line": 2,
+"word": "100",
+"owner": "labels",
+"what": "The label 100 appears over Mia's coins going into the bank."
+},
+{
+"id": "ev_04",
+"line": 2,
+"word": "lends",
+"owner": "money",
+"what": "Ninety coins slide out of the bank as a loan."
+},
+{
+"id": "ev_05",
+"line": 3,
+"word": "few",
+"owner": "people",
+"what": "Only two people wait at the bank counter."
+},
+{
+"id": "ev_06",
+"line": 4,
+"word": "houses",
+"owner": "money",
+"what": "Loaned coins turn into houses and stay locked in place."
+},
+{
+"id": "ev_07",
+"line": 5,
+"word": "rumour",
+"owner": "labels",
+"what": "A speech bubble reading rumour drifts toward the bank."
+},
+{
+"id": "ev_08",
+"line": 6,
+"word": "fears",
+"owner": "people",
+"what": "Mia's face tightens as she hears the rumour."
+},
+{
+"id": "ev_09",
+"line": 7,
+"word": "First",
+"owner": "people",
+"what": "The first people rush through the bank door with bags."
+},
+{
+"id": "ev_10",
+"line": 7,
+"word": "nothing",
+"owner": "money",
+"what": "A later person's money bag hangs empty."
+},
+{
+"id": "ev_11",
+"line": 8,
+"word": "queue",
+"owner": "people",
+"what": "A long line of people forms outside the bank."
+},
+{
+"id": "ev_12",
+"line": 8,
+"word": "news",
+"owner": "labels",
+"what": "A news headline flashes on a screen above the queue."
+},
+{
+"id": "ev_13",
+"line": 9,
+"word": "sell",
+"owner": "money",
+"what": "The bank sells a house and cash flows out at a loss."
+},
+{
+"id": "ev_14",
+"line": 10,
+"word": "fail",
+"owner": "bank",
+"what": "The bank building tilts and its doors slam shut."
+},
+{
+"id": "ev_15",
+"line": 11,
+"word": "insurance",
+"owner": "money",
+"what": "A shield of state money appears around the bank's cash."
+},
+{
+"id": "ev_16",
+"line": 11,
+"word": "calm",
+"owner": "people",
+"what": "Mia relaxes and stands calm by the door."
+},
+{
+"id": "ev_17",
+"line": 12,
+"word": "central",
+"owner": "money",
+"what": "Cash flows from a central bank vault into the bank."
+},
+{
+"id": "ev_18",
+"line": 13,
+"word": "money",
+"owner": "people",
+"what": "Mia keeps her money in her hands while calm people stay near the bank."
+},
+{
+"id": "ev_19",
+"line": 13,
+"word": "reason",
+"owner": "people",
+"what": "Mia stands calm, holding her money as the crowd thins."
+}
+]
+
+===== your file as it is now =====
+// people file: Mia and the queue. Only the people zone is drawn here.
+
+function draw(g, t) {
+  const L = (n) => line(n);
+  const mood = (t < L(5).s) ? "calm"
+    : (t < L(6).s) ? "calm"
+    : (t < L(10).s) ? "worried"
+    : (t < L(11).s) ? "scared"
+    : (t < L(13).s) ? "calm"
+    : "happy";
+
+  // Mia: visible from second 0 to the end, stands at the door at the start
+  g.at({ id: "mia" }, g => {
+    const go = path(t, S.mia.x, [0, 0], [at("5:frost"), S.mia.x]);
+    man(g, {
+      id: "mia",
+      x: S.mia.x,
+      y: S.mia.y,
+      h: S.mia.h,
+      shirt: S.col.mia,
+      hair: "#3a2a1f",
+      skin: "#f2c9a0",
+      style: "long",
+      face: { mood: mood, talk: talking(t, L(1).s, L(13).e) },
+      do: [
+        point(land(t, "savings", "ease", .6), [S.door.x, 1200]),
+        think(land(t, "fears"), t)
+      ]
+    });
+  });
+
+  // Ev 02: Mia at the door with her savings book
+  g.at({ id: "ev_02" }, g => {
+    if (t < S.ev("ev_02") - .25) return;
+    g.rect(640, 1250, 60, 40, { fill: S.col.paper, round: 4 });
+  });
+
+  // Ev 05: only two people wait at the counter
+  g.at({ id: "ev_05" }, g => {
+    if (t < S.ev("ev_05") - .25) return;
+    man(g, { id: "q1", x: 560, y: S.ground, h: 160, shirt: S.col.people, hair: "#222", skin: "#e0b48a", style: "short", face: { mood: "calm" }, do: [] });
+    man(g, { id: "q2", x: 640, y: S.ground, h: 160, shirt: S.col.people, hair: "#555", skin: "#d9a777", style: "short", face: { mood: "calm" }, do: [] });
+  });
+
+  // Ev 08: Mia's face tightens on the rumour
+  g.at({ id: "ev_08" }, g => {
+    if (t < S.ev("ev_08") - .25) return;
+    g.face(S.mia.x, S.mia.y - 600, 90, { mood: "worried" });
+  });
+
+  // Ev 09: first people rush through the door with bags
+  g.at({ id: "ev_09" }, g => {
+    if (t < S.ev("ev_09") - .25) return;
+    const k = ease(t, S.ev("ev_09"), S.ev("ev_09") + .8);
+    man(g, { id: "f1", x: mix(980, 520, k), y: S.ground, h: 165, shirt: S.col.people, hair: "#333", skin: "#c99a70", style: "short", face: { mood: "scared" }, do: [] });
+    man(g, { id: "f2", x: mix(1000, 540, k), y: S.ground, h: 165, shirt: S.col.people, hair: "#111", skin: "#e8bd95", style: "short", face: { mood: "scared" }, do: [] });
+  });
+
+  // Ev 11: long queue forms outside the bank
+  g.at({ id: "ev_11" }, g => {
+    if (t < S.ev("ev_11") - .25) return;
+    const k = ease(t, S.ev("ev_11"), S.ev("ev_11") + 1.2);
+    for (let i = 0; i < 7; i++) {
+      const x = mix(1010, 560 + i * 70, k);
+      man(g, { id: "qq" + i, x: x, y: S.ground, h: 160, shirt: S.col.people, hair: ["#222", "#555", "#333"][i % 3], skin: "#d9a777", style: "short", face: { mood: "worried" }, do: [] });
+    }
+  });
+
+  // Ev 16: Mia relaxes, calm by the door
+  g.at({ id: "ev_16" }, g => {
+    if (t < S.ev("ev_16") - .25) return;
+    g.face(S.mia.x, S.mia.y - 600, 90, { mood: "calm" });
+  });
+
+  // Ev 18/19: Mia holds her money, crowd thins, calm people stay near
+  g.at({ id: "ev_18" }, g => {
+    if (t < S.ev("ev_18") - .25) return;
+    const k = ease(t, S.ev("ev_18"), S.ev("ev_18") + 1);
+    for (let i = 0; i < 3; i++) {
+      man(g, { id: "calm" + i, x: 620 + i * 90 * k, y: S.ground, h: 160, shirt: S.col.people, hair: "#444", skin: "#e0b48a", style: "short", face: { mood: "calm" }, do: [] });
+    }
+  });
+
+  g.at({ id: "ev_19" }, g => {
+    if (t < S.ev("ev_19") - .25) return;
+    g.face(S.mia.x, S.mia.y - 600, 90, { mood: "calm" });
+  });
+}
+
+===== end =====
+The joined video was checked and these faults are in YOUR file:
+- RUN: the file of "people" fails: at("5:frost"): that word is not said in line 5 (second 0.0)
+- MISSING: the group "mia" is never drawn
+- MISSING: the group "people" is never drawn
+- EVENT: event ev_02 ("Mia stands at the bank door holding her savings book.") is never drawn: draw it inside g.at({ id: "ev_02" }, ...) from S.ev("ev_02")
+- EVENT: event ev_05 ("Only two people wait at the bank counter.") is never drawn: draw it inside g.at({ id: "ev_05" }, ...) from S.ev("ev_05")
+- EVENT: event ev_08 ("Mia's face tightens as she hears the rumour.") is never drawn: draw it inside g.at({ id: "ev_08" }, ...) from S.ev("ev_08")
+- EVENT: event ev_09 ("The first people rush through the bank door with bags.") is never drawn: draw it inside g.at({ id: "ev_09" }, ...) from S.ev("ev_09")
+- EVENT: event ev_11 ("A long line of people forms outside the bank.") is never drawn: draw it inside g.at({ id: "ev_11" }, ...) from S.ev("ev_11")
+- EVENT: event ev_16 ("Mia relaxes and stands calm by the door.") is never drawn: draw it inside g.at({ id: "ev_16" }, ...) from S.ev("ev_16")
+Answer with your WHOLE corrected file, same form as asked.

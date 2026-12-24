@@ -1,0 +1,115 @@
+[
+{
+"start": 0.2,
+"end": 0.8,
+"text": "So here's"
+},
+{
+"start": 0.8,
+"end": 1.7,
+"text": "the thing.",
+"stress": "thing"
+},
+{
+"start": 1.8,
+"end": 2.7,
+"text": "Nobody reads"
+},
+{
+"start": 2.7,
+"end": 3.6,
+"text": "the manual.",
+"stress": "manual"
+},
+{
+"start": 3.9,
+"end": 4.9,
+"text": "Not once.",
+"stress": "once"
+},
+{
+"start": 5.0,
+"end": 5.7,
+"text": "I checked"
+},
+{
+"start": 5.7,
+"end": 6.7,
+"text": "forty houses"
+},
+{
+"start": 6.7,
+"end": 7.3,
+"text": "and found"
+},
+{
+"start": 7.3,
+"end": 8.8,
+"text": "thirty-nine manuals"
+},
+{
+"start": 8.8,
+"end": 9.9,
+"text": "still sealed.",
+"stress": "sealed"
+},
+{
+"start": 10.3,
+"end": 10.8,
+"text": "One was"
+},
+{
+"start": 10.8,
+"end": 11.2,
+"text": "under"
+},
+{
+"start": 11.2,
+"end": 12.1,
+"text": "a plant.",
+"stress": "plant"
+},
+{
+"start": 12.6,
+"end": 13.3,
+"text": "The plant"
+},
+{
+"start": 13.3,
+"end": 13.9,
+"text": "was doing"
+},
+{
+"start": 13.9,
+"end": 14.6,
+"text": "great.",
+"stress": "great"
+},
+{
+"start": 15.2,
+"end": 15.6,
+"text": "Read"
+},
+{
+"start": 15.6,
+"end": 16.6,
+"text": "the manual,"
+},
+{
+"start": 16.6,
+"end": 17.2,
+"text": "or buy"
+},
+{
+"start": 17.2,
+"end": 18.1,
+"text": "a plant.",
+"stress": "plant"
+},
+{
+"start": 18.4,
+"end": 19.4,
+"text": "Your call.",
+"stress": "call"
+}
+]

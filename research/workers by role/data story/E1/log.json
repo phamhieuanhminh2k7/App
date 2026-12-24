@@ -1,0 +1,15 @@
+{
+ "set": "E",
+ "manager_model": "sonnet",
+ "look": "always",
+ "first": 11,
+ "after1": 3,
+ "after2": 3,
+ "before_manager": 3,
+ "manager": {
+  "ok": false,
+  "role": "titles",
+  "change": "Put 2025 in the titles for lines 4 and 5 (for example \"2025: *Norway* leads,\\nChina is far behind\" and \"2025: the world is\\nfurther behind still\"), because the voice says the year and the columns chart never shows it."
+ },
+ "final": 1
+}

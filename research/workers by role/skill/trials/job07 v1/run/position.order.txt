@@ -1,0 +1,8 @@
+YOUR ROLE: position. You own one thing: which piece stands on which square at second 0 (the normal chess starting position, all 32 pieces).
+
+File form, one flat row per piece (the example values cannot be used):
+{"pieces":[{"id":"XXX","side":"XXX","kind":"XXX","square":"XN"}],"note":""}
+
+You read no other file.
+Do not: leave out pieces, add coordinates, add moves. The queen stands on her own colour: white queen on file d, black queen on file d.
+Answer with only the file.

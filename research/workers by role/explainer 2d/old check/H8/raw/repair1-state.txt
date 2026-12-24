@@ -1,0 +1,29 @@
+```js
+// State: what happens when. Each function takes the narrator's second t.
+// Uses lin(t, a, b) from the kit: 0 before a, steady rise to 1 at b, 1 after b.
+
+// Tank drains 6.0-8.4 to 0.3, refills 14.3-19.6 (ends at 0.9 by the sheet's 0.6 rise).
+S.tankK = t => 1 - 0.7 * lin(t, 6.0, 8.4) + 0.6 * lin(t, 14.3, 19.6);
+
+// Bowl rises 6.0-8.4, empties 11.8-13.9.
+S.bowlK = t => 0.7 + 0.25 * lin(t, 6.0, 8.4) - 0.95 * lin(t, 11.8, 13.9);
+
+// Pipe holds water at rest, fills 8.8-11.4, drains 11.8-13.9.
+S.pipeK = t => 0.4 + 0.6 * lin(t, 8.8, 11.4) - 1.0 * lin(t, 11.8, 13.9);
+
+// Handle pushed down 3.0-3.8, released 5.4-6.2.
+S.handleTurn = t => ease(t, 3.0, 3.8) - ease(t, 5.4, 6.2);
+
+// Flap opens 3.6-4.6, closes 13.6-14.2.
+S.flapUp = t => ease(t, 3.6, 4.6) - ease(t, 13.6, 14.2);
+
+// Tap open 14.0-14.3 through 19.4-19.6.
+S.tapOpen = t => ease(t, 14.0, 14.3) - ease(t, 19.4, 19.6);
+
+// Float centre sits on the tank water surface, same formula as level():
+// y = bottom + 14 - k * (bottom - top + 28), with top = y0 and bottom = y1.
+S.floatY = t => {
+  const g = S.geo.tank;
+  return g.y1 + 14 - S.tankK(t) * (g.y1 - g.y0 + 28);
+};
+```

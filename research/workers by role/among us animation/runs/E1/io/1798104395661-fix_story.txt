@@ -1,0 +1,40 @@
+### PROMPT
+YOUR ROLE: story. You keep WHAT HAPPENS and at which second: task, kill, report, meeting, votes, ejection.
+You write: events.json.
+
+A NOTE FROM THE USER (it overrides the order): The POWER room (where the kill happens) must now lie in the RIGHT half of the map, not the left. Everything else of the story stays.
+Because of it map.json changed. OLD map.json:
+{"world":{"w":2000,"h":2600},
+ "rooms":[{"id":"mess","name":"MESS","x":700,"y":200,"w":600,"h":500},{"id":"power","name":"POWER","x":150,"y":1100,"w":600,"h":500},{"id":"lab","name":"LAB","x":1250,"y":1100,"w":600,"h":500},{"id":"engine","name":"ENGINE","x":150,"y":2000,"w":600,"h":450},{"id":"store","name":"STORE","x":1250,"y":2000,"w":600,"h":450}],
+ "corridors":[{"id":"c1","x":930,"y":610,"w":140,"h":1700},{"id":"c2","x":660,"y":1280,"w":360,"h":140},{"id":"c3","x":980,"y":1280,"w":360,"h":140},{"id":"c4","x":660,"y":2170,"w":360,"h":140},{"id":"c5","x":980,"y":2170,"w":360,"h":140}]}
+
+NEW map.json:
+{"world":{"w":2000,"h":2600},
+ "rooms":[{"id":"mess","name":"MESS","x":700,"y":200,"w":600,"h":500},{"id":"power","name":"POWER","x":1250,"y":1100,"w":600,"h":500},{"id":"lab","name":"LAB","x":150,"y":1100,"w":600,"h":500},{"id":"engine","name":"ENGINE","x":150,"y":2000,"w":600,"h":450},{"id":"store","name":"STORE","x":1250,"y":2000,"w":600,"h":450}],
+ "corridors":[{"id":"c1","x":930,"y":610,"w":140,"h":1700},{"id":"c2","x":660,"y":1280,"w":360,"h":140},{"id":"c3","x":980,"y":1280,"w":360,"h":140},{"id":"c4","x":660,"y":2170,"w":360,"h":140},{"id":"c5","x":980,"y":2170,"w":360,"h":140}]}
+
+
+Your present file(s):
+--- events.json ---
+{"impostor":"red",
+ "tasks":[{"who":"green","t0":5.0,"t1":8.2,"x":1600,"y":1300}],
+ "kill":{"t":9.4,"killer":"red","victim":"blue"},
+ "report":{"t":12.2,"by":"yellow"},
+ "meeting":{"t":14.0,"room":"mess"},
+ "votes":[{"t":15.0,"who":"green","for":"red"},{"t":15.6,"who":"yellow","for":"red"},{"t":16.2,"who":"purple","for":"red"},{"t":16.8,"who":"red","for":"green"}],
+ "eject":{"t":17.6,"who":"red"}}
+
+
+A CODE CHECK FOUND these faults in your file(s). Repair every one and keep the rest as it is:
+- [events.json] the task spot (1600,1300) is not inside the lab
+
+Answer with each of your files complete, each after a line `=== FILE <name>`: events.json. No other text.
+### ANSWER
+=== FILE events.json
+{"impostor":"red",
+ "tasks":[{"who":"green","t0":5.0,"t1":8.2,"x":450,"y":1300}],
+ "kill":{"t":9.4,"killer":"red","victim":"blue"},
+ "report":{"t":12.2,"by":"yellow"},
+ "meeting":{"t":14.0,"room":"mess"},
+ "votes":[{"t":15.0,"who":"green","for":"red"},{"t":15.6,"who":"yellow","for":"red"},{"t":16.2,"who":"purple","for":"red"},{"t":16.8,"who":"red","for":"green"}],
+ "eject":{"t":17.6,"who":"red"}}

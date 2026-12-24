@@ -1,0 +1,59 @@
+You are the manager of the whole video. You judge only the finished result, from this summary made by code; you see no pictures. Judge what code cannot: is the script true to the facts and worth watching, does each event SHOW its sentence, do sounds and music fit.
+
+THE ORDER:
+# The order (the same for every run)
+A narrated explainer short of 60 seconds, upright 1080 x 1920, made fully by code: WHY A BANK RUN HAPPENS.
+The facts, in this order (use only these, search for nothing):
+1. A bank keeps only a small part of the money people put in; the rest it lends out. Example: of 100 put in, it keeps 10 and lends 90.
+2. This works because normally only a few people ask for their money at the same time.
+3. A loan cannot be called back quickly (the money sits in a house or a business).
+4. A rumour or bad news makes some people fear the bank will not have enough.
+5. Those who come first get all their money, later ones may get nothing, so everybody hurries.
+6. The queue itself becomes news: others see it and join.
+7. The bank runs out of cash, has to sell things fast at a loss, and can fail even if it was healthy before.
+8. Protection: deposit insurance (the state promises to repay up to a limit) and a central bank that can lend cash. Then there is no reason to run.
+Script: 11 to 14 sentences, one a line, 130 to 148 words together, 5 to 16 words each. Line 1 is a riddle or a threat, no greeting; the last line pays it off. No numbers but 100, 10 and 90.
+Narrator: marks only (pace, pause, stress). A word takes 1/2.6 of a second at pace 1.0; the whole is 59 to 61 seconds.
+Picture: a bank building, one depositor called Mia who goes through the whole video, other people, money that moves.
+
+Length 59.96 s.
+Script (start second, pace, pause):
+1. [0.3s pace 0.92 pause 0.5] Mia's savings can vanish by tomorrow, taken by scared neighbours.
+2. [5.0s pace 0.98 pause 0.3] Mia puts 100 in the bank, which keeps only 10 as cash.
+3. [10.0s pace 1.0 pause 0.3] It lends the other 90 out to families and businesses.
+4. [14.1s pace 1.0 pause 0.3] This works because normally few people ask for their money at once.
+5. [19.1s pace 0.98 pause 0.4] A loan cannot be called back quickly; it sits in houses and shops.
+6. [24.6s pace 0.95 pause 0.7] One day Mia hears a rumour that the bank may not have enough money.
+7. [30.9s pace 1.12 pause 0.2] Fear spreads, and she joins a long queue outside.
+8. [34.2s pace 1.12 pause 0.15] The first in line gets all; later ones may get nothing, so everyone hurries.
+9. [39.2s pace 1.12 pause 0.15] Others see the queue, and they join it too.
+10. [42.4s pace 1.12 pause 0.7] The bank runs out of cash, sells at a loss, and can fail though healthy.
+11. [48.3s pace 0.95 pause 0.4] Deposit insurance repays savings up to a limit, and a central bank lends cash.
+12. [54.3s pace 0.92 pause 0.2] Mia and her neighbours have no reason to run, so her savings stay.
+Picture events (when the word is, where drawn):
+ev_01 line 1 "vanish" 1.4s money: Mia's coin pile shakes and starts to fade at its edges. -> drawn 1.2s x 778..822 y 551..647
+ev_02 line 1 "scared" 3.3s people: Neighbours turn toward Mia, looking worried and whispering. -> drawn 3.2s x 829..1035 y 1118..1347
+ev_03 line 2 "100" 5.8s money: One coin stack of 100 slides through the bank's door. -> drawn 5.6s x 778..822 y 571..667
+ev_04 line 2 "10" 8.7s bank: The stack splits: 10 stays inside the visible cash store. -> drawn 8.8s x 120..360 y 1169..1180
+ev_05 line 3 "90" 11.4s money: The other 90 coins leave the bank, travelling right toward houses. -> drawn 11.4s x 215..255 y 982..997
+ev_06 line 3 "businesses" 13.1s money: Houses and shops appear on the right and receive the 90 coins. -> drawn 13.2s x 764..895 y 570..713
+ev_07 line 4 "few" 16.0s people: Only two or three people walk up to the bank door. -> drawn 15.8s x 949..1052 y 1018..1347
+ev_08 line 5 "quickly" 21.3s money: Loan coins stay locked in houses and shops, with a blocked return arrow. -> drawn 21.2s x 808..997 y 665..707
+ev_09 line 6 "rumour" 26.3s labels: The written word RUMOUR appears in the top band. -> NOT DRAWN
+ev_10 line 6 "enough" 29.2s bank: The visible cash store shrinks, looking low. -> drawn 29.2s x 120..360 y 1002..1126
+ev_11 line 7 "queue" 33.1s people: A long queue of people forms from the door downward-left. -> drawn 33.0s x 589..835 y 1018..1347
+ev_12 line 8 "first" 34.5s money: The first person in line receives a full coin stack. -> drawn 34.4s x 492..536 y 1112..1208
+ev_13 line 8 "nothing" 37.3s people: Later people in line reach the door with empty hands. -> drawn 37.2s x 739..1015 y 1018..1347
+ev_14 line 8 "hurries" 38.5s people: The whole queue speeds up and pushes forward. -> drawn 38.6s x 616..635 y 1306..1334
+ev_15 line 9 "join" 41.4s people: More people from the side step into the queue. -> drawn 41.2s x 1006..1097 y 1118..1347
+ev_16 line 10 "loss" 45.2s money: A house or shop is hurriedly sold and returns a visibly smaller coin stack than its loan. -> drawn 45.0s x 808..852 y 587..707
+ev_17 line 10 "fail" 46.2s bank: The cash store empties and the bank's door shuts. -> drawn 46.4s x 445..555 y 1040..1099
+ev_18 line 11 "limit" 51.3s labels: The label INSURED UP TO A LIMIT appears in the top band. -> NOT DRAWN
+ev_19 line 11 "central" 52.2s money: A central bank block appears and sends cash back into the bank. -> drawn 52.2s x 151..188 y 588..611
+ev_20 line 12 "stay" 59.3s money: Mia's coin pile turns solid again and sits safely back in the bank. -> drawn 59.4s x 757..842 y 625..654
+Texts on screen: []
+Music: {"id": "standin-pulse", "from": 0, "why": "A slow restrained pulse suits the calm setup, tightens through the rumour and queue, and can settle for the reassuring ending without vocals or drops."}
+Sounds (second): 5.78 standin-coin-clink on ev_03, 26.3 standin-paper-flip on ev_09, 33.15 standin-murmur on ev_11, 46.17 standin-low-thud on ev_17, 51.25 standin-soft-chime on ev_18
+Faults code still finds: ["picture/labels: event ev_09 (\"The written word RUMOUR appears in the top band.\") is never drawn: draw it inside g.at({ id: \"ev_09\" }, ...) from S.ev(\"ev_09\"", "picture/labels: event ev_18 (\"The label INSURED UP TO A LIMIT appears in the top band.\") is never drawn: draw it inside g.at({ id: \"ev_18\" }, ...) from S.ev"]
+
+Answer ONLY JSON {"ok": true|false, "score": 1 to 10, "role": "the ONE role that must change (idea, lines, pace, pauses, stress, beats, bank, people, money, labels, breaks, emph, music, sfx), or empty", "change": "one sentence, concrete", "worst": "the weakest thing, one sentence"}

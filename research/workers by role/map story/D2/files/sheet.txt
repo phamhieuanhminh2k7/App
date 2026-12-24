@@ -1,0 +1,22 @@
+SHARED SHEET: "The long way to India" (20.0 s, vertical, silent, globe only)
+
+COLOURS
+Ocean #0B2A45. Land #D9C9A3. Route and ship #E8452C. Stop dots and names #FFFFFF with dark outline. Africa and Atlantic names #9FB6C8. India name and paint #F2A93B. Distance line and km #FFD84A, dashed.
+
+TIMING
+Lisbon@1.6: Lisbon mark on. leave@1.27: ship sets off.
+India@3.3: India name and Calicut mark on. Straight line starts; "8,800 km" on at 8,800@3.93. Line and km gone by 6.9.
+Africa@7.1: Africa name. swing@8.56: route heads far west. Atlantic@9.49: Atlantic name.
+Route arrives: Cape@11.98, Malindi@14.74, Calicut@18.45. Each new mark appears on its word and stays.
+
+OWNERSHIP
+route: points only, Lisbon, Cape, Malindi, Calicut in order. Sea only, land touched only near stops; far out into the Atlantic; round southern Africa. No labels.
+stops: four dots with names (Lisbon, Cape of Good Hope, Malindi, Calicut). Nothing else.
+names: Africa, Atlantic, India only. No dots, lines.
+distance: the S2 line and km only. No dots, names.
+camera: whole film. Show what is being spoken about; every sentence gets a move or something new. S2 keeps Lisbon and Calicut both visible. S3 shows Africa and the western swing. Ship tip stays in frame while sailing.
+
+AGREEMENT
+Stops: [-9.14,38.72], [18.47,-34.36], [40.12,-3.22], [75.78,11.25].
+Nothing important in y 1180–1320 (subtitles).
+Labels never overlap. Stop names have priority. Keep India clear of Calicut, Africa clear of route and stop names, Atlantic clear of the route, km clear of all names.

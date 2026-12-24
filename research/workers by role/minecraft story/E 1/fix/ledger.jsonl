@@ -1,0 +1,2 @@
+{"role": "movement", "model": "haiku", "model_ids": ["claude-haiku-5-5"], "in": 2, "out": 1201, "cache_written": 1645, "cache_read": 2482, "dollars": 0.0009545200000000002, "seconds": 7.15, "start": 1798103602.53, "try": 1, "ok": true, "error": "", "think": false, "effort": null, "plain": false}
+{"role": "cinema", "model": "haiku", "model_ids": ["claude-haiku-5-5"], "in": 2, "out": 2951, "cache_written": 2038, "cache_read": 2482, "dollars": 0.00190812, "seconds": 14.88, "start": 1798103609.74, "try": 1, "ok": true, "error": "", "think": false, "effort": null, "plain": false}

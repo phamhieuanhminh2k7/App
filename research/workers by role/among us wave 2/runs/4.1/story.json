@@ -1,0 +1,93 @@
+{
+ "tasks": [
+  {
+   "who": "MIKE",
+   "room": "LAB",
+   "t0": 5,
+   "t1": 10
+  },
+  {
+   "who": "LUNA",
+   "room": "ENGINE",
+   "t0": 5,
+   "t1": 11
+  },
+  {
+   "who": "SAM",
+   "room": "MEDBAY",
+   "t0": 6,
+   "t1": 10
+  },
+  {
+   "who": "ERIN",
+   "room": "OXYGEN",
+   "t0": 6,
+   "t1": 12
+  }
+ ],
+ "lights": {
+  "off": 16,
+  "on": 22
+ },
+ "kill1": {
+  "t": 19,
+  "victim": "KIM",
+  "room": "STORAGE"
+ },
+ "found": {
+  "t": 26,
+  "by": "HAL"
+ },
+ "meeting": {
+  "t": 28
+ },
+ "votes": [
+  {
+   "t": 32,
+   "who": "MIKE",
+   "for": "TOM"
+  },
+  {
+   "t": 33,
+   "who": "LUNA",
+   "for": "TOM"
+  },
+  {
+   "t": 34,
+   "who": "SAM",
+   "for": "RIO"
+  },
+  {
+   "t": 35,
+   "who": "TOM",
+   "for": "SAM"
+  },
+  {
+   "t": 36,
+   "who": "ERIN",
+   "for": "TOM"
+  },
+  {
+   "t": 37,
+   "who": "HAL",
+   "for": "RIO"
+  },
+  {
+   "t": 38,
+   "who": "RIO",
+   "for": "TOM"
+  }
+ ],
+ "eject": {
+  "t": 40,
+  "who": "TOM"
+ },
+ "kill2": {
+  "t": 48,
+  "victim": "HAL",
+  "room": "NAV"
+ },
+ "end": {
+  "t": 54
+ }
+}

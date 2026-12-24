@@ -1,0 +1,21 @@
+{
+ "n": 2,
+ "faults": [
+  {
+   "type": "OUT",
+   "id": "pic3",
+   "msg": "line reaches x 998..1048 y 1200..1240",
+   "at": 13,
+   "frames": 48
+  },
+  {
+   "type": "PICTURE",
+   "id": "pic2",
+   "msg": "pic2 does not move in p2",
+   "at": 7.2,
+   "frames": 1
+  }
+ ],
+ "summary": "hook 0-3.2 s, move drop: product[x300-780 y672-1540, 9 shapes] headline[x323-758 y155-305, 1 shapes, \"SIPPO\"] sub[x106-974 y416-484, 1 shapes, \"Forgot to water again?\"]\np1 3.2-7.2 s, move slide_left: product[x130-530 y727-1450, 9 shapes] headline[x236-845 y155-305, 1 shapes, \"30 days\"] sub[x224-856 y416-484, 1 shapes, \"It waters itself\"] pic1[x640-1030 y760-1230, 30 shapes]\np2 7.2-11.2 s, move rise: product[x130-530 y727-1450, 9 shapes] headline[x192-888 y155-305, 1 shapes, \"A window\"] sub[x185-895 y416-484, 1 shapes, \"It shows the water\"] pic2[x710-1024 y750-1340, 6 shapes]\np3 11.2-14.6 s, move slide_right: product[x130-530 y727-1450, 9 shapes] headline[x105-975 y155-305, 1 shapes, \"No battery\"] sub[x185-895 y416-484, 1 shapes, \"No plug. No wires.\"] pic3[x680-1039 y900-1404, 10 shapes]\nprice 14.6-17 s, move pop: product[x340-740 y207-930, 9 shapes] price[x279-801 y1150-1450, 1 shapes, \"$24\"]\nend 17-20 s, move rise: product[x380-700 y421-1000, 9 shapes] headline[x323-758 y155-305, 1 shapes, \"SIPPO\"] price[x366-714 y1100-1300, 1 shapes, \"$24\"] button[x220-860 y1450-1610, 2 shapes, \"Get yours\"]\n",
+ "ratio": 1.0980392156862746
+}

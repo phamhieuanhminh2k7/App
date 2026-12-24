@@ -1,0 +1,15 @@
+{
+ "name": "W4a",
+ "faults": [
+  4,
+  2,
+  0
+ ],
+ "final": 0,
+ "dollars": 0.24748783,
+ "own_dollars": 0.00980983,
+ "kit_dollars": 0.237678,
+ "calls": 7,
+ "minutes": 2.559166665871938,
+ "types": []
+}

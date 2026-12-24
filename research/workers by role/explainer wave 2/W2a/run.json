@@ -1,0 +1,14 @@
+{
+ "name": "W2a",
+ "faults": [
+  2,
+  0
+ ],
+ "final": 0,
+ "dollars": 0.24468771,
+ "own_dollars": 0.00700971,
+ "kit_dollars": 0.237678,
+ "calls": 7,
+ "minutes": 2.156166664759318,
+ "types": []
+}

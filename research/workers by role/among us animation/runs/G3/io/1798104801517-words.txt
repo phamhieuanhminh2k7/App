@@ -1,0 +1,27 @@
+### PROMPT
+YOUR ROLE: words. You keep the WORDS on screen for the whole video.
+You write: words.json.
+
+The files of others you build on:
+--- events.json ---
+{"impostor":"red",
+ "tasks":[{"who":"green","t0":4.8,"t1":8.2}],
+ "kill":{"t":9.4,"killer":"red","victim":"blue"},
+ "report":{"t":12.6,"by":"yellow"},
+ "meeting":{"t":14.4,"room":"mess"},
+ "votes":[
+  {"t":15.2,"who":"green","for":"red"},
+  {"t":15.8,"who":"yellow","for":"red"},
+  {"t":16.4,"who":"purple","for":"red"},
+  {"t":17.0,"who":"red","for":"green"}
+ ],
+ "eject":{"t":17.8,"who":"red"}}
+
+--- shots.json ---
+{"shots":[{"t":0,"look":"all"},{"t":2.5,"look":"all"},{"t":4.8,"look":["green"],"zoom":1.2},{"t":7.0,"look":["green"],"zoom":1.2},{"t":8.8,"look":["red","blue"],"zoom":1.2},{"t":10.2,"look":["red","blue"],"zoom":1.2},{"t":12.4,"look":["yellow","blue"],"zoom":1.2},{"t":13.0,"look":["yellow","blue"],"zoom":1.2},{"t":14.4,"look":["green","yellow","purple","red"],"zoom":1.1},{"t":20,"look":["green","yellow","purple","red"],"zoom":1.1}]}
+
+
+Answer with each of your files complete, each after a line `=== FILE <name>`: words.json. No other text.
+### ANSWER
+=== FILE words.json
+{"labels":[{"t0":9.5,"t1":11.3,"text":"RED STRIKES!","y":280,"size":80},{"t0":12.7,"t1":14.2,"text":"BODY FOUND","y":280,"size":80},{"t0":18.0,"t1":20.0,"text":"RED WAS THE IMPOSTOR","y":280,"size":70}]}

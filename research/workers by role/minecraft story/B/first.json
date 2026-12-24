@@ -1,0 +1,355 @@
+{
+ "characters": [
+  {
+   "id": "pip",
+   "name": "Pip",
+   "skin": {
+    "skin_colour": "#e0ac69",
+    "hair_colour": "#3b2a1a",
+    "hair_style": "short tousled brown hair with a fringe over the forehead",
+    "eye_colour": "#3a5f8a",
+    "top_colour": "#c0392b",
+    "top_detail": "red vest over a white shirt; a white strip of newsprint with black lines runs across the middle of the chest",
+    "legs_colour": "#2c3e50",
+    "shoes_colour": "#222222",
+    "mark": "a flat grey newsboy cap pulled low"
+   }
+  },
+  {
+   "id": "mara",
+   "name": "Mara",
+   "skin": {
+    "skin_colour": "#f1c27d",
+    "hair_colour": "#cfcfcf",
+    "hair_style": "grey hair pulled back in a low bun at the nape",
+    "eye_colour": "#6b4f3a",
+    "top_colour": "#2e6fb5",
+    "top_detail": "long blue shawl over the shoulders with a thin white stripe down each front edge, from shoulders to waist",
+    "legs_colour": "#3d2b1f",
+    "shoes_colour": "#111111",
+    "mark": "a long blue shawl"
+   }
+  },
+  {
+   "id": "jonas",
+   "name": "Jonas",
+   "skin": {
+    "skin_colour": "#8d5524",
+    "hair_colour": "#1a1a1a",
+    "hair_style": "very short tight black curls",
+    "eye_colour": "#4b3621",
+    "top_colour": "#e6e6e6",
+    "top_detail": "white shirt with sleeves rolled to the elbow; a green canvas apron from chest to knees, tied with a brown belt, a steel hook hanging at the left hip",
+    "legs_colour": "#4a4a4a",
+    "shoes_colour": "#5a3a1a",
+    "mark": "a green apron"
+   }
+  },
+  {
+   "id": "hale",
+   "name": "Hale",
+   "skin": {
+    "skin_colour": "#e8b98a",
+    "hair_colour": "#1e1e1e",
+    "hair_style": "black hair slicked straight back and parted on the left",
+    "eye_colour": "#556b2f",
+    "top_colour": "#2f3640",
+    "top_detail": "dark slate-grey suit coat with a thin gold watch chain across the waistcoat and gold buttons",
+    "legs_colour": "#22262d",
+    "shoes_colour": "#0d0d0d",
+    "mark": "a tall black top hat"
+   }
+  }
+ ],
+ "door": {
+  "x": [
+   2999,
+   3000
+  ],
+  "z": 8
+ },
+ "sets": [
+  "fill 2995 -60 8 3005 -57 8 minecraft:bricks",
+  "fill 2999 -60 8 3000 -59 8 minecraft:air",
+  "fill 2995 -60 9 2995 -57 14 minecraft:bricks",
+  "fill 3005 -60 9 3005 -57 14 minecraft:bricks",
+  "fill 2995 -60 15 3005 -57 15 minecraft:bricks",
+  "fill 2995 -56 8 3005 -56 15 minecraft:stone_bricks",
+  "fill 2988 -60 -12 2992 -57 -8 minecraft:spruce_planks",
+  "fill 3010 -60 9 3014 -57 12 minecraft:oak_planks",
+  "summon text_display 3000.000 -57.000 7.900 {text:{text:\"HALE BANK\",color:\"#ffe14d\"},billboard:\"center\"}"
+ ],
+ "lines": [
+  {
+   "t0": 0.3,
+   "t1": 5.0,
+   "text": "Pip gives the widow in blue a rumour: the bank is empty.",
+   "about": [
+    "pip",
+    "mara"
+   ]
+  },
+  {
+   "t0": 5.2,
+   "t1": 7.8,
+   "text": "Mara runs to the bank door.",
+   "about": [
+    "mara"
+   ]
+  },
+  {
+   "t0": 8.0,
+   "t1": 11.8,
+   "text": "The man in the green apron queues behind her.",
+   "about": [
+    "jonas",
+    "mara"
+   ]
+  },
+  {
+   "t0": 12.0,
+   "t1": 15.5,
+   "text": "Hale, the banker, steps out to face them.",
+   "about": [
+    "hale",
+    "mara",
+    "jonas"
+   ]
+  },
+  {
+   "t0": 15.8,
+   "t1": 17.8,
+   "text": "Hale goes back in.",
+   "about": [
+    "hale"
+   ]
+  },
+  {
+   "t0": 18.0,
+   "t1": 19.8,
+   "text": "The door is shut.",
+   "about": []
+  }
+ ],
+ "actors": [
+  {
+   "id": "pip",
+   "at": [
+    3008.5,
+    -4.5
+   ],
+   "yaw": 90,
+   "moves": [
+    {
+     "t0": 0.5,
+     "t1": 3.0,
+     "to": [
+      2998.5,
+      -4.5
+     ]
+    }
+   ],
+   "looks": [
+    {
+     "t": 3.1,
+     "at": "mara"
+    }
+   ],
+   "acts": [
+    {
+     "t": 1.2,
+     "do": "swing"
+    }
+   ]
+  },
+  {
+   "id": "mara",
+   "at": [
+    2996.5,
+    -4.5
+   ],
+   "yaw": -90,
+   "moves": [
+    {
+     "t0": 4.0,
+     "t1": 7.5,
+     "to": [
+      2998.5,
+      7.5
+     ]
+    }
+   ],
+   "looks": [
+    {
+     "t": 3.2,
+     "at": "pip"
+    }
+   ],
+   "acts": []
+  },
+  {
+   "id": "jonas",
+   "at": [
+    2990.5,
+    2.5
+   ],
+   "yaw": -90,
+   "moves": [
+    {
+     "t0": 4.5,
+     "t1": 9.0,
+     "to": [
+      3001.5,
+      5.5
+     ]
+    }
+   ],
+   "looks": [
+    {
+     "t": 8.5,
+     "at": "mara"
+    }
+   ],
+   "acts": [
+    {
+     "t": 9.2,
+     "do": "stand"
+    }
+   ]
+  },
+  {
+   "id": "hale",
+   "at": [
+    3000.5,
+    11.5
+   ],
+   "yaw": 180,
+   "moves": [
+    {
+     "t0": 9.5,
+     "t1": 11.5,
+     "to": [
+      3000.5,
+      7.5
+     ]
+    },
+    {
+     "t0": 11.6,
+     "t1": 13.0,
+     "to": [
+      3004.5,
+      7.5
+     ]
+    },
+    {
+     "t0": 14.5,
+     "t1": 16.0,
+     "to": [
+      3000.5,
+      7.5
+     ]
+    },
+    {
+     "t0": 16.1,
+     "t1": 17.5,
+     "to": [
+      3000.5,
+      11.5
+     ]
+    }
+   ],
+   "looks": [
+    {
+     "t": 13.2,
+     "at": "mara"
+    }
+   ],
+   "acts": [
+    {
+     "t": 13.5,
+     "do": "stand"
+    }
+   ]
+  }
+ ],
+ "events": [
+  {
+   "t": 18.5,
+   "cmd": "fill 2999 -60 8 3000 -59 8 minecraft:bricks"
+  }
+ ],
+ "shots": [
+  {
+   "t0": 0,
+   "t1": 5.0,
+   "from": [
+    3004,
+    -57,
+    -13
+   ],
+   "to": null,
+   "look": [
+    2997.5,
+    -59,
+    -4.5
+   ],
+   "fov": 60
+  },
+  {
+   "t0": 5.0,
+   "t1": 8.0,
+   "from": [
+    2988,
+    -57,
+    -1
+   ],
+   "to": null,
+   "look": "mara",
+   "fov": 50
+  },
+  {
+   "t0": 8.0,
+   "t1": 12.0,
+   "from": [
+    3008,
+    -58,
+    -2
+   ],
+   "to": null,
+   "look": [
+    2999,
+    -59,
+    5
+   ],
+   "fov": 60
+  },
+  {
+   "t0": 12.0,
+   "t1": 16.0,
+   "from": [
+    3010,
+    -57,
+    3
+   ],
+   "to": null,
+   "look": [
+    3002,
+    -59,
+    6.5
+   ],
+   "fov": 60
+  },
+  {
+   "t0": 16.0,
+   "t1": 20.0,
+   "from": [
+    3000,
+    -58,
+    0
+   ],
+   "to": null,
+   "look": "hale",
+   "fov": 50
+  }
+ ]
+}

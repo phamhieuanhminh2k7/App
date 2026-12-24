@@ -1,0 +1,1 @@
+{"things":[{"do":"label","text":"Africa","place":[20,2],"kind":"country","at":"Africa","until":"after Atlantic"},{"do":"label","text":"Atlantic","place":[-38,-5],"kind":"sea","at":"Atlantic","until":"Cape-1.2"},{"do":"label","text":"India","place":[78,22],"kind":"country","at":"India#2"},{"do":"paint","who":["IN"],"color":"orange","at":"India#2"}]}

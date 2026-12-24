@@ -1,0 +1,1 @@
+{"role": "drawing", "model": "sonnet", "model_ids": ["claude-sonnet-5-6"], "in": 1455, "out": 6069, "cache_written": 0, "cache_read": 0, "dollars": 0.06359999999999999, "seconds": 34.98, "start": 1798105417.9, "try": 1, "ok": true, "error": "", "think": false, "effort": null, "plain": false}

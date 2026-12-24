@@ -1,0 +1,153 @@
+YOUR ROLE: people. You draw ONLY people: Mia (group id "mia", visible from second 0, she goes through the whole video, her face changes) and the others (group id "people"), the queue. Answer with ONLY the JavaScript of your file. It defines `function draw(g, t) {...}` (and may define `function drawTop(g, t)` for things over everybody). Do not call scene(). Each of YOUR events (owner = your role) is drawn inside its own group g.at({ id: "ev_05" }, g => {...}), with nothing in that group before S.ev("ev_05") - 0.25 and something shown from then on. Never write a second as a number: every moment is S.ev(id), line(n).s or line(n).e plus or minus a little. Never call at() yourself. Use the colours of S.col, never a colour code of your own for the bank. Stay in your zone S.zone; nothing on y 1385 to 1515.
+YOUR JOB MANAGER SAYS: Shared clock: each line's start and end second is its word count divided by 2.6 at pace 1.0, and every file uses those times. Bank group "bank" and Mia "mia" are visible from second 0 to the end. Mia's face changes at lines 5, 6, 10, 11 and 13. Money moves at lines 2, 4, 7 and 9; 100, 10 and 90 appear as labels. The bank's cash store empties from line 9 and refills from line 12. Labels: one at a time, at most 8, removed before the next.
+
+THE SCRIPT (line number, then the sentence):
+1. Your savings are in a bank, and the bank does not have them all.
+2. Mia puts 100 in, and the bank keeps 10 and lends 90.
+3. This works because few people ask for their money at once.
+4. But a loan cannot be called back quickly, it sits in houses.
+5. Then a rumour spreads the bank may not have enough cash.
+6. Mia hears it and fears she will lose her savings.
+7. First comers get everything, later ones may get nothing.
+8. The queue becomes news, and others see it and join.
+9. The bank runs out of cash and must sell things fast at a loss.
+10. Even a healthy bank can fail in a panic.
+11. Deposit insurance repays up to a limit, so Mia stays calm.
+12. The central bank can lend cash whenever needed.
+13. Mia keeps her money, because no one has a reason to run.
+THE EVENT LIST:
+[
+{
+"id": "ev_01",
+"line": 1,
+"word": "bank",
+"owner": "bank",
+"what": "Dark cracks spread across the bank building's facade."
+},
+{
+"id": "ev_02",
+"line": 1,
+"word": "savings",
+"owner": "people",
+"what": "Mia stands at the bank door holding her savings book."
+},
+{
+"id": "ev_03",
+"line": 2,
+"word": "100",
+"owner": "labels",
+"what": "The label 100 appears over Mia's coins going into the bank."
+},
+{
+"id": "ev_04",
+"line": 2,
+"word": "lends",
+"owner": "money",
+"what": "Ninety coins slide out of the bank as a loan."
+},
+{
+"id": "ev_05",
+"line": 3,
+"word": "few",
+"owner": "people",
+"what": "Only two people wait at the bank counter."
+},
+{
+"id": "ev_06",
+"line": 4,
+"word": "houses",
+"owner": "money",
+"what": "Loaned coins turn into houses and stay locked in place."
+},
+{
+"id": "ev_07",
+"line": 5,
+"word": "rumour",
+"owner": "labels",
+"what": "A speech bubble reading rumour drifts toward the bank."
+},
+{
+"id": "ev_08",
+"line": 6,
+"word": "fears",
+"owner": "people",
+"what": "Mia's face tightens as she hears the rumour."
+},
+{
+"id": "ev_09",
+"line": 7,
+"word": "First",
+"owner": "people",
+"what": "The first people rush through the bank door with bags."
+},
+{
+"id": "ev_10",
+"line": 7,
+"word": "nothing",
+"owner": "money",
+"what": "A later person's money bag hangs empty."
+},
+{
+"id": "ev_11",
+"line": 8,
+"word": "queue",
+"owner": "people",
+"what": "A long line of people forms outside the bank."
+},
+{
+"id": "ev_12",
+"line": 8,
+"word": "news",
+"owner": "labels",
+"what": "A news headline flashes on a screen above the queue."
+},
+{
+"id": "ev_13",
+"line": 9,
+"word": "sell",
+"owner": "money",
+"what": "The bank sells a house and cash flows out at a loss."
+},
+{
+"id": "ev_14",
+"line": 10,
+"word": "fail",
+"owner": "bank",
+"what": "The bank building tilts and its doors slam shut."
+},
+{
+"id": "ev_15",
+"line": 11,
+"word": "insurance",
+"owner": "money",
+"what": "A shield of state money appears around the bank's cash."
+},
+{
+"id": "ev_16",
+"line": 11,
+"word": "calm",
+"owner": "people",
+"what": "Mia relaxes and stands calm by the door."
+},
+{
+"id": "ev_17",
+"line": 12,
+"word": "central",
+"owner": "money",
+"what": "Cash flows from a central bank vault into the bank."
+},
+{
+"id": "ev_18",
+"line": 13,
+"word": "money",
+"owner": "people",
+"what": "Mia keeps her money in her hands while calm people stay near the bank."
+},
+{
+"id": "ev_19",
+"line": 13,
+"word": "reason",
+"owner": "people",
+"what": "Mia stands calm, holding her money as the crowd thins."
+}
+]

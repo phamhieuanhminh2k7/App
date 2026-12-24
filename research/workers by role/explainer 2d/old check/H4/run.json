@@ -1,0 +1,29 @@
+{
+ "name": "H4",
+ "set": "parts",
+ "manager": "haiku",
+ "first": 8,
+ "first_types": [
+  "ACT:bowlwater",
+  "ACT:person",
+  "ACT:pipewater",
+  "ACT:tankwater",
+  "LOOK:tapflow",
+  "TOUCH:float"
+ ],
+ "after1": 8,
+ "repaired1": [
+  "water",
+  "mechanism",
+  "actor"
+ ],
+ "after2": 7,
+ "repaired2": [
+  "water",
+  "mechanism",
+  "actor"
+ ],
+ "final": 7,
+ "minutes": 2.239392614364624,
+ "roles": 5
+}

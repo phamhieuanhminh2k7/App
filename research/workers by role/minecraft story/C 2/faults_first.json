@@ -1,0 +1,62 @@
+[
+ [
+  "move",
+  "look",
+  "mara",
+  "mara: a look needs at (a character id) or yaw"
+ ],
+ [
+  "move",
+  "look",
+  "hale",
+  "hale: a look needs at (a character id) or yaw"
+ ],
+ [
+  "move",
+  "in-block",
+  "pip",
+  "pip is inside a block (grass_block at 3011,-60,2) at second 0.0, standing at (3011.5,2.5)"
+ ],
+ [
+  "move",
+  "in-block",
+  "mara",
+  "mara is inside a block (grass_block at 3006,-60,3) at second 0.0, standing at (3006.5,3.5)"
+ ],
+ [
+  "move",
+  "in-block",
+  "hale",
+  "hale is inside a block (smooth_stone at 3000,-60,11) at second 0.0, standing at (3000.5,11.5)"
+ ],
+ [
+  "move",
+  "in-block",
+  "jonas",
+  "jonas is inside a block (grass_block at 2993,-60,3) at second 8.6, standing at (2992.7,3.5)"
+ ],
+ [
+  "move",
+  "beat2",
+  "mara",
+  "beat 2: Mara must start away from the door (4+ blocks) and walk to just outside it (door middle is x=3000, z=8.5)"
+ ],
+ [
+  "move",
+  "beat3",
+  "jonas",
+  "beat 3: Jonas must start away (5+ blocks) and come to queue behind Mara: within 3 blocks of her, farther from the door than she"
+ ],
+ [
+  "camera",
+  "not-seen",
+  "line1 mara",
+  "line 1 speaks of mara, who is seen only 58% of that line: out of the picture (shot 1)"
+ ],
+ [
+  "camera",
+  "not-seen",
+  "line3 mara",
+  "line 3 speaks of mara, who is seen only 20% of that line: out of the picture (shot 4)"
+ ]
+]

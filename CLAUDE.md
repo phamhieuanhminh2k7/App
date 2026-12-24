@@ -146,6 +146,18 @@ The owner's app for making videos with agents, on this PC (a Python server and p
 - From outside only through a relay (`relay\`), off until an address is set. An Android project exists, no app was built from it.
 - Proven: by the checks, in a headless Chrome on this PC. NOT proven: a real phone, a real relay host, a real notification.
 
+## Cheap workers inside one job (2026-12-24, tests outside the engine)
+- The owner wants the work mainly on Haiku 5.5 with Sonnet 5.6 above it, Opus 5.6 at most as last judge; the app runs on these three only.
+- Start with `research\workers by role\RESULTS 24 December.md` (ten lines and where everything is). About 300 runs, 8 kinds, a
+  laboratory of 6,860 Haiku calls. Nothing of it runs in the engine yet; `ENGINE PLAN.md` there is the plan on paper, waiting for him.
+- What held: Haiku chooses, places, times, checks and FIXES nearly for free; it draws weakly from nothing and drops the point of a
+  video while passing every check; a Sonnet manager was 50 to 87% of a group's money for little; "zero faults by code" never meant
+  good (stills decide); code must work out every number; workers split by thing collide when they share space or time.
+- `tools\role_run.py` calls a model with no tools and a short system text and writes tokens, dollars and seconds to a ledger
+  (`research\workers by role\THE TOOL.md`). The skill `.claude\skills\role-workflow\SKILL.md` (version 12) says how to give one job to cheap workers.
+- The owner's example of the level he wants: `..\premium-intro.mp4` (other people's video: never into this folder); taken apart in `example\ANALYSIS.md`.
+- NOT proven: the owner has judged none of it; looks were judged by helpers on stills; only Opus (on stills) reviewed the one rendered video.
+
 ## Where things are
 | Place | What |
 |---|---|

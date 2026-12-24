@@ -1,0 +1,60 @@
+You are the manager of the whole video. You judge only the finished result, from this summary made by code; you see no pictures. Judge what code cannot: is the script true to the facts and worth watching, does each event SHOW its sentence, do sounds and music fit.
+
+THE ORDER:
+# The order (the same for every run)
+A narrated explainer short of 60 seconds, upright 1080 x 1920, made fully by code: WHY A BANK RUN HAPPENS.
+The facts, in this order (use only these, search for nothing):
+1. A bank keeps only a small part of the money people put in; the rest it lends out. Example: of 100 put in, it keeps 10 and lends 90.
+2. This works because normally only a few people ask for their money at the same time.
+3. A loan cannot be called back quickly (the money sits in a house or a business).
+4. A rumour or bad news makes some people fear the bank will not have enough.
+5. Those who come first get all their money, later ones may get nothing, so everybody hurries.
+6. The queue itself becomes news: others see it and join.
+7. The bank runs out of cash, has to sell things fast at a loss, and can fail even if it was healthy before.
+8. Protection: deposit insurance (the state promises to repay up to a limit) and a central bank that can lend cash. Then there is no reason to run.
+Script: 11 to 14 sentences, one a line, 130 to 148 words together, 5 to 16 words each. Line 1 is a riddle or a threat, no greeting; the last line pays it off. No numbers but 100, 10 and 90.
+Narrator: marks only (pace, pause, stress). A word takes 1/2.6 of a second at pace 1.0; the whole is 59 to 61 seconds.
+Picture: a bank building, one depositor called Mia who goes through the whole video, other people, money that moves.
+
+Length 60.1 s.
+Script (start second, pace, pause):
+1. [0.3s pace 1.0 pause 0.3] Your bank keeps only ten of your hundred and lends the rest out.
+2. [5.6s pace 0.95 pause 0.25] Mia deposits 100 at her bank, which keeps 10 and lends 90.
+3. [10.7s pace 1.0 pause 0.3] This works because only a few people ask for their money at once.
+4. [16.0s pace 0.95 pause 0.25] A loan cannot be called back quickly; the money sits in a business.
+5. [21.5s pace 1.05 pause 0.25] A rumour says the bank may not have enough cash.
+6. [25.4s pace 0.95 pause 0.3] Those who come first get everything, and later ones may get nothing.
+7. [30.6s pace 1.1 pause 0.25] So everybody hurries, and Mia joins the growing line.
+8. [34.0s pace 1.0 pause 0.25] The queue itself becomes news, and others see it and join.
+9. [38.5s pace 0.9 pause 0.3] The bank runs out of cash and sells assets at a loss.
+10. [43.9s pace 0.9 pause 0.3] Even a healthy bank can fail, and Mia may get nothing.
+11. [48.9s pace 0.95 pause 0.25] The state repays deposits up to a limit, and a central bank lends cash.
+12. [54.8s pace 0.9 pause 0.15] So there is no reason to run, and Mia keeps her money.
+Picture events (when the word is, where drawn):
+ev_01 line 1 "ten" 1.9s money: Ten coins stay in the bank's cash store while ninety coins drift out. -> drawn 1.8s x 98..469 y 678..900
+ev_02 line 2 "Mia" 5.6s people: Mia walks in and deposits a stack of coins. -> drawn 5.4s x 670..710 y 908..1020
+ev_03 line 2 "lends" 9.7s money: Ninety coins leave the bank as a loan to a business. -> drawn 9.6s x 367..903 y 476..915
+ev_04 line 2 "100" 6.7s labels: A label reads 100 above Mia's stack. -> drawn 6.8s x 391..675 y 358..835
+ev_05 line 3 "few" 12.7s people: Only a few people step up to the counter. -> drawn 12.6s x 949..1095 y 888..1127
+ev_06 line 3 "once" 15.3s people: The rest of the crowd stays seated, calm. -> drawn 15.2s x 893..1016 y 933..1127
+ev_07 line 4 "sits" 19.7s money: The ninety coins sit locked inside a business building. -> drawn 19.6s x 696..903 y 476..730
+ev_08 line 5 "rumour" 21.7s labels: A speech bubble reads: the bank may fail. -> drawn 21.8s x 348..707 y 201..331
+ev_09 line 5 "enough" 24.3s bank: The cash store shows only a few coins, not enough. -> drawn 24.2s x 106..383 y 985..1054
+ev_10 line 6 "first" 26.5s people: The first people at the counter receive full stacks. -> drawn 26.4s x 750..838 y 1034..1118
+ev_11 line 6 "later" 28.3s people: Later people get empty hands. -> drawn 28.2s x 738..1001 y 896..1127
+ev_12 line 7 "hurries" 31.4s people: Everyone runs to the door, Mia among them. -> drawn 31.2s x 951..1093 y 898..1127
+ev_13 line 7 "growing" 33.0s people: The line at the door grows longer and longer. -> drawn 32.8s x 949..1055 y 888..1127
+ev_14 line 8 "news" 35.8s labels: A headline BANK RUN flashes on a screen. -> NOT DRAWN
+ev_15 line 8 "join" 37.8s people: Passers-by see the line and walk over to join. -> drawn 37.6s x 991..1093 y 898..1127
+ev_16 line 9 "assets" 41.9s money: The bank sells its houses cheaply, at a loss. -> drawn 41.8s x 540..1033 y 571..1063
+ev_17 line 10 "healthy" 44.6s bank: The building looks solid, then its door slams shut. -> drawn 44.4s x 451..568 y 906..1123
+ev_18 line 10 "nothing" 47.9s people: Mia leaves the counter with empty hands. -> drawn 47.8s x 563..681 y 859..1127
+ev_19 line 11 "limit" 51.7s labels: A label marks a ceiling on the repayment amount. -> drawn 51.8s x 616..1015 y 268..395
+ev_20 line 11 "central" 52.7s money: A central bank's cash pours in to refill the store. -> drawn 52.6s x 106..1060 y 391..1056
+ev_21 line 12 "reason" 56.3s people: Mia calmly keeps her money, with no reason to run. -> drawn 56.4s x 753..836 y 872..941
+Texts on screen: ["100 coins", "the bank may fail", "ceiling"]
+Music: {"id": "standin-pulse", "from": 0, "why": "A slow pulse that tightens fits the rising tension of the bank run and the serious tone, and at 90 seconds it covers the full 60.1-second video."}
+Sounds (second): 5.6 standin-coin-clink on ev_02, 21.71 standin-murmur on ev_08, 31.37 standin-footsteps on ev_12, 35.79 standin-paper-flip on ev_14, 44.56 standin-door-shut on ev_17, 52.68 standin-soft-chime on ev_20
+Faults code still finds: ["picture/labels: event ev_14 (\"A headline BANK RUN flashes on a screen.\") is never drawn: draw it inside g.at({ id: \"ev_14\" }, ...) from S.ev(\"ev_14\")", "picture/labels: the text \"the bank may fail\" is too small (36, at least 44)"]
+
+Answer ONLY JSON {"ok": true|false, "score": 1 to 10, "role": "the ONE role that must change (idea, lines, pace, pauses, stress, beats, bank, people, money, labels, breaks, emph, music, sfx), or empty", "change": "one sentence, concrete", "worst": "the weakest thing, one sentence"}

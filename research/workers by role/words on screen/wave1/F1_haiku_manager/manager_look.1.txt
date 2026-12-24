@@ -1,0 +1,1 @@
+{"ok":false,"role":"colour","what":"Screen 11: change the ground or the colour of 'It' so its contrast reaches 4.5 (it is 1.1 now). Ground change to night would also fix it, but a dark text colour on paper is simpler."}

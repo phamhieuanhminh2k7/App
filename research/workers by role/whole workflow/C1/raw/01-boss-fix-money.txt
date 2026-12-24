@@ -1,0 +1,129 @@
+```js
+function draw(g, t) {
+  const M = S.col.money;
+  const INK = S.col.ink;
+  const BD = S.col.bankDark;
+  const W = S.col.paper;
+
+  // helper: a big coin stack with a visible number label
+  function stack(g, x, y, n, label) {
+    for (let i = 0; i < n; i++) {
+      const cx = x + (i % 4) * 46 - 69;
+      const cy = y - Math.floor(i / 4) * 30;
+      g.oval(cx, cy, 80, 40, { fill: M, line: 5 });
+    }
+    g.text(label, x, y - 210, { size: 120, color: INK, plate: W });
+  }
+
+  // ev_02 / ev_03 (line 2): Mia's stack of 100 coins is big, marked 100
+  g.at({ id: "ev_02" }, g => {
+    if (t < S.ev("ev_02") - 0.25) return;
+    const k = ease(t, S.ev("ev_02"), S.ev("ev_02") + 0.6);
+    g.at({ x: S.mia.x + 60, y: S.mia.y - 120, s: 0.6 + 0.4 * k }, g => {
+      stack(g, 0, 0, 12, "100");
+    });
+  });
+
+  // ev_03: 10 big coins slide from Mia's stack into the cash store (keeps)
+  g.at({ id: "ev_03" }, g => {
+    if (t < S.ev("ev_03") - 0.25) return;
+    const k = ease(t, S.ev("ev_03"), S.ev("ev_03") + 0.9);
+    const from = [S.mia.x + 60, S.mia.y - 120];
+    const to = [S.vault.x + 85, S.vault.y + 150];
+    const p = mix(from, to, k);
+    g.at({ x: p[0], y: p[1], s: 1.4 }, g => {
+      stack(g, 0, 0, 10, "10");
+    });
+  });
+
+  // ev_04: 90 big coins leave the cash store as a loan (lends)
+  g.at({ id: "ev_04" }, g => {
+    if (t < S.ev("ev_04") - 0.25) return;
+    const k = ease(t, S.ev("ev_04"), S.ev("ev_04") + 1.0);
+    const from = [S.vault.x + 85, S.vault.y + 150];
+    const to = [240, 700];
+    const p = arc(from, to, k, 160);
+    g.at({ x: p[0], y: p[1], s: 1.5 }, g => {
+      stack(g, 0, 0, 9, "90");
+    });
+  });
+
+  // ev_07: loan coins turn into a big house and stay locked there (cannot)
+  g.at({ id: "ev_07" }, g => {
+    if (t < S.ev("ev_07") - 0.25) return;
+    const k = ease(t, S.ev("ev_07"), S.ev("ev_07") + 0.8);
+    const cx = 240, cy = 700;
+    g.at({ x: cx, y: cy, s: 2.2 * (0.4 + 0.6 * k) }, g => {
+      g.rect(0, 40, 160, 110, { fill: "#D9A441", round: 6, line: 4 });
+      g.shape([[-100, -10], [0, -90], [100, -10]], { fill: BD, line: 4 });
+      g.rect(0, 50, 36, 56, { fill: BD, round: 4, line: 3 });
+    });
+    g.lock = true;
+  });
+
+  // ev_11: Mia's big coins flicker and shake as she clutches them (fears)
+  g.at({ id: "ev_11" }, g => {
+    if (t < S.ev("ev_11") - 0.25) return;
+    const k = ease(t, S.ev("ev_11"), S.ev("ev_11") + 0.6);
+    const sh = wave(t, 0.08, 6) * k;
+    const bx = S.mia.x + 60 + sh;
+    const by = S.mia.y - 120;
+    for (let i = 0; i < 6; i++) {
+      const fl = Math.sin(t * 40 + i * 2) > 0 ? 1 : 0.4;
+      g.oval(bx + (i % 3) * 36 - 36, by - Math.floor(i / 3) * 24, 70, 36, { fill: M, line: 5, alpha: fl });
+    }
+  });
+
+  // ev_17: houses and coins sold cheap, pile shrinks (loss)
+  g.at({ id: "ev_17" }, g => {
+    if (t < S.ev("ev_17") - 0.25) return;
+    const k = ease(t, S.ev("ev_17"), S.ev("ev_17") + 1.2);
+    const n = Math.max(0, Math.round(10 * (1 - k)));
+    for (let i = 0; i < n; i++) {
+      const p = arc([S.vault.x + 85, S.vault.y + 150], [120, 900], k, 100);
+      g.at({ x: p[0] + (i % 4) * 46, y: p[1] - Math.floor(i / 4) * 30, s: 1.4 }, g => {
+        g.oval(0, 0, 80, 40, { fill: M, line: 5 });
+      });
+    }
+  });
+
+  // ev_19: state shield repays, big coins flow back to Mia (repays)
+  g.at({ id: "ev_19" }, g => {
+    if (t < S.ev("ev_19") - 0.25) return;
+    const k = ease(t, S.ev("ev_19"), S.ev("ev_19") + 1.2);
+    const shieldK = ease(t, S.ev("ev_19") - 0.25, S.ev("ev_19") + 0.3);
+    g.at({ x: 200, y: 600, s: 0.5 + 0.5 * shieldK, a: shieldK }, g => {
+      g.shape([[0, -150], [120, -90], [120, 40], [0, 150], [-120, 40], [-120, -90]], { fill: "#9EC5F0", line: 6 });
+      g.text("STATE", 0, 0, { size: 60, color: INK });
+    });
+    const from = [200, 760];
+    const to = [S.mia.x + 60, S.mia.y - 120];
+    for (let i = 0; i < 8; i++) {
+      const kk = clamp(k - i * 0.05, 0, 1);
+      const p = arc(from, to, kk, 180);
+      g.at({ x: p[0] + (i % 4) * 46, y: p[1] - Math.floor(i / 4) * 30, s: 1.4 }, g => {
+        g.oval(0, 0, 80, 40, { fill: M, line: 5 });
+      });
+    }
+  });
+
+  // ev_21: central bank cash pile arrives and fills the bank's store (reason)
+  g.at({ id: "ev_21" }, g => {
+    if (t < S.ev("ev_21") - 0.25) return;
+    const k = ease(t, S.ev("ev_21"), S.ev("ev_21") + 1.0);
+    const from = [100, 560];
+    const to = [S.vault.x + 85, S.vault.y + 150];
+    const p = arc(from, to, k, 160);
+    g.at({ x: p[0], y: p[1], s: 1.8 }, g => {
+      stack(g, 0, 0, 12, "CB");
+    });
+    for (let i = 0; i < 12; i++) {
+      const kk = clamp(k - i * 0.03, 0, 1);
+      const q = arc(from, to, kk, 160);
+      g.at({ x: q[0] + (i % 4) * 46, y: q[1] - Math.floor(i / 4) * 30, s: 1.6 }, g => {
+        g.oval(0, 0, 80, 40, { fill: M, line: 5 });
+      });
+    }
+  });
+}
+```

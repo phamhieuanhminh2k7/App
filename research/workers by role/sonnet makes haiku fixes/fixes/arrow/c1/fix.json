@@ -1,0 +1,24 @@
+{
+ "name": "c1",
+ "note": "arrow",
+ "who": "Sonnet, one new part",
+ "answers": [
+  "drawing"
+ ],
+ "retries": 0,
+ "needs": "a plain directional arrow from the compressor (the pump) to the coils (evaporator and condenser). No catalogue part is a plain arrow: bigArrow shows orange heat moving from inside to outside, and coolant shows flowing drops. No row kind draws an arrow.",
+ "dollars": 0.05358,
+ "seconds": 21.9,
+ "calls": 2,
+ "sonnet_dollars": 0.05263,
+ "new_faults": [],
+ "old_table_broke": false,
+ "unasked_parts": [],
+ "unasked_seconds": 0,
+ "seconds_words_differ": 0,
+ "looks": 62,
+ "did": {
+  "shapes_x": 1.001,
+  "seconds_with_more": 4
+ }
+}

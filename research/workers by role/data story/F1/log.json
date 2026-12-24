@@ -1,0 +1,15 @@
+{
+ "set": "F",
+ "manager_model": "sonnet",
+ "look": "always",
+ "first": 3,
+ "after1": 1,
+ "after2": 1,
+ "before_manager": 1,
+ "manager": {
+  "ok": false,
+  "role": "titles",
+  "change": "Rewrite the titles for lines 3 and 4 in correct English with no years, since line 3's title shows 2019 and 2020 before the voice says them and line 4's (\"far ahead, 2025 of China and the world\") is garbled. For example, \"*Norway* keeps climbing\" and \"*Norway* is far ahead of\nChina and the world\"."
+ },
+ "final": 3
+}

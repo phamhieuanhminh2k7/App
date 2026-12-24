@@ -1,0 +1,64 @@
+{
+ "faults_draft": [
+  {
+   "file": "map.json",
+   "type": "format",
+   "msg": "map.json does not have the asked fields/numbers"
+  }
+ ],
+ "repairs_making": [
+  "map",
+  "movement"
+ ],
+ "faults_after_code": [],
+ "verdict": "ROLE movement: make purple leave mess after second 0 for another room that isn't power (for example store), staying wholly inside rooms and corridors at 500 units/s or less, and be standing back in mess by the meeting at second 14.",
+ "faults_made": [],
+ "faults_fix_first": [
+  {
+   "file": "events.json",
+   "type": "task place",
+   "msg": "the task spot (1550,1100) is not inside the lab"
+  },
+  {
+   "file": "paths.json",
+   "type": "kill room",
+   "msg": "at the kill t=9.5 red and blue must both be in power (red (385,1020), blue (300,1080))"
+  },
+  {
+   "file": "paths.json",
+   "type": "witness",
+   "msg": "green is in power at the kill t=9.5"
+  },
+  {
+   "file": "paths.json",
+   "type": "report far",
+   "msg": "at the report t=12.5 yellow (330,980) must be in power within 220 of the body (300,1080)"
+  }
+ ],
+ "code_says_look_again": [
+  "movement",
+  "story"
+ ],
+ "fix_looked_again": [
+  "map",
+  "story",
+  "movement",
+  "camera"
+ ],
+ "faults_fixed": [],
+ "make": {
+  "calls": 11,
+  "dollars": 0.07546,
+  "seconds": 406.3,
+  "manager_share": 0.56,
+  "max_input": 5894
+ },
+ "fix": {
+  "calls": 4,
+  "dollars": 0.02415,
+  "seconds": 211.2,
+  "manager_share": 0.0,
+  "max_input": 7363
+ },
+ "set": "D"
+}

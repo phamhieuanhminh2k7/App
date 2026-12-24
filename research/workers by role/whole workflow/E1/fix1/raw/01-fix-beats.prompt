@@ -1,0 +1,21 @@
+YOUR ROLE: beats. You write the EVENT LIST of the picture: what is SEEN to happen, on which word. 16 to 22 events, in order, every line 1 to 3 of them. JSON list: {"id": "ev_01", "line": 1, "word": "one word of that line", "owner": "bank"|"people"|"money"|"labels", "what": "one short sentence: what appears or changes"}. Owners: bank = the building, its door, its cash store; people = Mia and every other person, the queue; money = coins and notes that move, loans, houses, the central bank's cash, the protection; labels = written words and numbers (at most 8 events).
+
+THE SCRIPT (line number, then the sentence):
+1. Your bank can fail just because people think it will.
+2. Mia puts in 100, and her bank keeps 10 and lends 90.
+3. But that money sits in somebody's house, and nobody can pull it back today.
+4. Loans sit in houses and businesses, so they cannot return quickly.
+5. Then a rumour makes some people fear the cash will run short.
+6. First in line get everything, later ones may get nothing.
+7. So Mia hurries, and so does everybody else.
+8. The queue itself becomes news, and people who see it join.
+9. The cash runs out, so the bank sells things fast at a loss.
+10. Now it can fail, even if it was healthy before.
+11. Deposit insurance means the state promises to repay you, up to a limit.
+12. A central bank can also lend your bank cash in a panic.
+13. Then Mia has no reason to run, and thinking cannot break her bank.
+Stressed words: {"1": "fail", "2": "lends", "3": "today", "4": "quickly", "5": "fear", "6": "nothing", "7": "hurries", "8": "news", "9": "loss", "10": "healthy", "11": "promises", "12": "panic", "13": "thinking"}
+
+ONE LINE CHANGED. Line 3 of the script was "That works because usually only a few people want money back together." and is now "But that money sits in somebody's house, and nobody can pull it back today.".
+The events of line 3 were: [{"id": "ev_06", "line": 3, "word": "works", "owner": "labels", "until": 4, "what": "A label 'KEEPS 10 \u00b7 LENDS 90' appears at the top."}, {"id": "ev_07", "line": 3, "word": "few", "owner": "people", "until": 3, "what": "On the street, one or two people about 260 high calmly receive a note at the door while Mia waits relaxed at the left, showing that few ask at once."}]
+Answer with ONLY a JSON list of the events of line 3 as they should be now (keep an id when the event stays; change its word to one of the new line).

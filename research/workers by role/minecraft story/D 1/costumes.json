@@ -1,0 +1,64 @@
+{
+ "characters": [
+  {
+   "id": "pip",
+   "name": "Pip",
+   "skin": {
+    "skin_colour": "#e8b98a",
+    "hair_colour": "#6b4226",
+    "hair_style": "short messy hair, flat on top, a little tuft over the forehead",
+    "eye_colour": "#3a6ea5",
+    "top_colour": "#2e8b3a",
+    "top_detail": "a white newspaper badge with a small black 'P' on the left chest, and a thin white stripe along the bottom hem of the top, green main colour",
+    "legs_colour": "#3b3b5c",
+    "shoes_colour": "#1a1a1a",
+    "mark": "a bulging leather satchel strapped across the body, bright yellow, with rolled newspapers sticking out of the top"
+   }
+  },
+  {
+   "id": "mara",
+   "name": "Mara",
+   "skin": {
+    "skin_colour": "#e8b98a",
+    "hair_colour": "#c9b27c",
+    "hair_style": "long pale hair tied in a low bun at the back of the head, with a few loose strands at the sides",
+    "eye_colour": "#4a3728",
+    "top_colour": "#6a2c91",
+    "top_detail": "a small white lace collar at the neck and a black mourning band (a dark horizontal stripe) on the left upper arm, purple main colour",
+    "legs_colour": "#2b2b2b",
+    "shoes_colour": "#4a2c1a",
+    "mark": "a long black mourning veil hanging from a dark wide-brimmed hat down past the shoulders"
+   }
+  },
+  {
+   "id": "jonas",
+   "name": "Jonas",
+   "skin": {
+    "skin_colour": "#c68642",
+    "hair_colour": "#1e1410",
+    "hair_style": "very short cropped hair, nearly shaved, with no fringe",
+    "eye_colour": "#2d2d2d",
+    "top_colour": "#e07b1a",
+    "top_detail": "two horizontal reflective silver stripes across the chest and across the upper arms, orange main colour, with a small dark rope-coil patch on the left shoulder",
+    "legs_colour": "#4d3b2a",
+    "shoes_colour": "#3a2a1a",
+    "mark": "a thick brown leather dock belt with a large round iron buckle, and a rolled canvas cargo sack slung over one shoulder"
+   }
+  },
+  {
+   "id": "hale",
+   "name": "Hale",
+   "skin": {
+    "skin_colour": "#f1c9a5",
+    "hair_colour": "#bfbfbf",
+    "hair_style": "neatly combed grey hair, parted on the left, with side-burns",
+    "eye_colour": "#5c5c5c",
+    "top_colour": "#111111",
+    "top_detail": "a thin gold waistcoat stripe down the centre of the chest and a gold watch chain across the waistcoat, black main colour",
+    "legs_colour": "#1c1c1c",
+    "shoes_colour": "#000000",
+    "mark": "a tall black top hat with a thin gold band, and a gold-topped black cane held in the right hand"
+   }
+  }
+ ]
+}

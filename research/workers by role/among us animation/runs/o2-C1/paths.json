@@ -1,0 +1,8 @@
+{"crew":[
+{"id":"red","keys":[{"t":0,"x":1150,"y":200},{"t":1.64,"x":1150,"y":200},{"t":1.9,"x":1150,"y":305},{"t":3.16,"x":1655,"y":305},{"t":5.75,"x":1655,"y":1340},{"t":6.05,"x":1560,"y":1340},{"t":9.4,"x":1560,"y":1340},{"t":10.2,"x":1650,"y":1450},{"t":10.6,"x":350,"y":1350,"jump":true},{"t":14.8,"x":1000,"y":500,"jump":true}]},
+{"id":"blue","keys":[{"t":0,"x":1000,"y":200},{"t":1.84,"x":1000,"y":200},{"t":2.1,"x":1000,"y":305},{"t":3.74,"x":1655,"y":305},{"t":6.1,"x":1655,"y":1250},{"t":9.4,"x":1655,"y":1250}]},
+{"id":"green","keys":[{"t":0,"x":900,"y":330},{"t":0.8,"x":900,"y":330},{"t":1.1,"x":900,"y":305},{"t":2.5,"x":450,"y":305},{"t":2.75,"x":350,"y":300},{"t":6.1,"x":350,"y":300},{"t":14.8,"x":880,"y":380,"jump":true}]},
+{"id":"yellow","keys":[{"t":0,"x":1050,"y":430},{"t":0.8,"x":1050,"y":430},{"t":1.11,"x":1050,"y":305},{"t":2.885,"x":1760,"y":305},{"t":3.32,"x":1760,"y":480},{"t":12.2,"x":1760,"y":480},{"t":12.456,"x":1660,"y":560},{"t":13.616,"x":1660,"y":1140},{"t":14.8,"x":1120,"y":380,"jump":true}]},
+{"id":"purple","keys":[{"t":0,"x":1250,"y":430},{"t":0.8,"x":1250,"y":430},{"t":1.11,"x":1250,"y":305},{"t":1.735,"x":1500,"y":305},{"t":1.97,"x":1500,"y":400},{"t":12.2,"x":1500,"y":400},{"t":12.66,"x":1660,"y":560},{"t":13.56,"x":1660,"y":1000},{"t":14.8,"x":1000,"y":260,"jump":true}]}
+],
+"note":"Known conflict, not fixed by movement: door opens at 12.2 and yellow needs about 1.4 s at the 500 units/s limit to get from outside the door into power, so he is inside power only at about 13.6 s. He cannot be inside power within 220 of the body at 13.2. Fix from the timeline owner: report at 13.7 or later, or door opening at about 11.7 s or earlier. Purple stays 80 to 300 from yellow throughout."}

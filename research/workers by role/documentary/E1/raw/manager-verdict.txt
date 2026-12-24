@@ -1,0 +1,1 @@
+{"ok":false,"role":"librarian","change":"In S5, remove impact-star, which reads as a cartoon collision rather than a cathedral burning down, and show fire there with the flame item marked \"again\": true (with the sparks), provided it is the same kit as the rest of the shot; otherwise use another fire item of that kit."}

@@ -1,0 +1,25 @@
+### PROMPT
+YOUR ROLE: map. You keep where the crew are ALLOWED to go: the rooms and corridors.
+You write: map.json.
+
+Answer with each of your files complete, each after a line `=== FILE <name>`: map.json. No other text.
+### ANSWER
+=== FILE map.json
+{"world":{"w":2000,"h":2600},
+ "rooms":[
+  {"id":"mess","name":"MESS","x":740,"y":1050,"w":520,"h":500},
+  {"id":"lab","name":"LAB","x":740,"y":200,"w":520,"h":500},
+  {"id":"power","name":"POWER","x":100,"y":1000,"w":520,"h":500},
+  {"id":"engine","name":"ENGINE","x":1360,"y":1000,"w":520,"h":500},
+  {"id":"store","name":"STORE","x":740,"y":1900,"w":520,"h":500}
+ ],
+ "corridors":[
+  {"id":"door","x":530,"y":1250,"w":300,"h":140},
+  {"id":"c_engine","x":1170,"y":1250,"w":280,"h":140},
+  {"id":"c_lab","x":920,"y":580,"w":140,"h":570},
+  {"id":"c_store","x":920,"y":1460,"w":140,"h":580}
+ ],
+ "vents":[
+  {"room":"power","x":200,"y":1100},
+  {"room":"engine","x":1700,"y":1100}
+ ]}

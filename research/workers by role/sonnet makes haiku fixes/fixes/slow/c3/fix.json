@@ -1,0 +1,27 @@
+{
+ "name": "c3",
+ "note": "slow",
+ "who": "haiku reads, code moves seconds",
+ "answers": [
+  "ask",
+  "timing"
+ ],
+ "retries": 0,
+ "question": "Do you mean the narrator should speak more slowly in the middle (about lines 6 to 11), or that the animation should play more slowly there?",
+ "timing": {
+  "from_line": 6,
+  "to_line": 11,
+  "factor": 1.25
+ },
+ "dollars": 0.00164,
+ "seconds": 7.0,
+ "calls": 2,
+ "sonnet_dollars": 0,
+ "new_faults": [],
+ "old_table_broke": false,
+ "unasked_parts": [],
+ "unasked_seconds": 0,
+ "seconds_words_differ": 0,
+ "looks": 65,
+ "did": {}
+}

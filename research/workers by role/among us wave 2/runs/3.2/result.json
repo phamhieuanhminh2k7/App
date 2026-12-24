@@ -1,0 +1,24 @@
+{
+ "run": "3.2",
+ "faults_first": [],
+ "faults_after_models": [],
+ "faults_left": [],
+ "forced": [],
+ "look_changes": [
+  {
+   "role": "words",
+   "change": "Replace 'Everyone talks. Then votes.' (28.5) with a line that shows why the crew suspects the wrong one, such as 'Some suspect IVAN. They vote.' This way the 3 votes against IVAN don't come out of nowhere."
+  },
+  {
+   "role": "words",
+   "change": "Keep the final line on screen from 50.0 to 60.0, not ending at 54.5, so the last seconds are not left without an explanation."
+  },
+  {
+   "role": "words",
+   "change": "Change the final line 'TOBI wins. The impostor escapes.' to 'The crew never caught TOBI. Impostor wins!' Nothing shown is an escape, so 'escapes' is confusing."
+  }
+ ],
+ "look_kept": [
+  "words"
+ ]
+}

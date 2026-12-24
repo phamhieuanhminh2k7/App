@@ -1,0 +1,68 @@
+{
+ "faults_draft": [
+  {
+   "file": "paths.json",
+   "type": "report far",
+   "msg": "at the report t=16 yellow (800,1160) must be in power within 220 of the body (450,1250)"
+  }
+ ],
+ "repairs_making": [
+  "movement",
+  "movement",
+  "movement"
+ ],
+ "faults_after_code": [
+  {
+   "file": "paths.json",
+   "type": "report far",
+   "msg": "at the report t=16 yellow (795,1160) must be in power within 220 of the body (450,1250)"
+  }
+ ],
+ "verdict": "ROLE movement: at t=16 move yellow into power, e.g. key (600,1200) at t=16 (within 158 of the body at 450,1250), reached from (795,1160) through the corridor, so he is inside power at the report.",
+ "faults_made": [
+  {
+   "file": "paths.json",
+   "type": "file",
+   "msg": "paths.json is not valid JSON: Unexpected non-whitespace character after JSON at position 1706 (line 9 column 1)"
+  }
+ ],
+ "faults_fix_first": [
+  {
+   "file": "paths.json",
+   "type": "file",
+   "msg": "paths.json is not valid JSON: Unexpected non-whitespace character after JSON at position 1706 (line 9 column 1)"
+  }
+ ],
+ "code_says_look_again": [
+  "movement"
+ ],
+ "fix_looked_again": [
+  "map",
+  "movement",
+  "show",
+  "movement",
+  "show"
+ ],
+ "faults_fixed": [
+  {
+   "file": "words.json",
+   "type": "covers crew",
+   "msg": "label \"BLUE WAS KILLED\" (y 150) covers yellow at t=13.2 (he is at screen y 102)"
+  }
+ ],
+ "make": {
+  "calls": 10,
+  "dollars": 0.08563,
+  "seconds": 870.1,
+  "manager_share": 0.11,
+  "max_input": 6944
+ },
+ "fix": {
+  "calls": 5,
+  "dollars": 0.05723,
+  "seconds": 489.5,
+  "manager_share": 0.0,
+  "max_input": 9989
+ },
+ "set": "H"
+}

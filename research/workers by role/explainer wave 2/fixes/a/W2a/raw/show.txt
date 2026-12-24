@@ -1,0 +1,1 @@
+{"line": 12, "view": "loop", "parts": ["fridge", "food", "thermostat", "evaporator", "compressor", "condenser", "valve"], "focus": "empty", "on": {"compressor": 1}, "hot": {"condenser": 1}, "heat": "both", "flow": true, "word": ""}

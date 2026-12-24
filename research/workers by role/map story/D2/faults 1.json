@@ -1,0 +1,98 @@
+{
+ "faults": [
+  {
+   "kind": "tool: wrong field",
+   "owner": "camera",
+   "text": "camera 2 starts at 1.50 s, but camera 1 is still moving until 1.60 s"
+  },
+  {
+   "kind": "tool: ONE OVER THE OTHER",
+   "owner": "distance",
+   "text": "ONE OVER THE OTHER: thing 10 (measure \"8,800 km\") and thing 2 (dot \"Lisbon\") at 3.3 s"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "names",
+   "text": "CUT OFF: thing 8 (label \"India\") at 6.0 s runs over the edge of the picture (x 878-1065, y 645-710; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "stops",
+   "text": "CUT OFF: thing 2 (dot \"Lisbon\") at 8.9 s runs over the edge of the picture (x 194-349, y 110-161; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "names",
+   "text": "CUT OFF: thing 7 (label \"Atlantic\") at 9.8 s runs over the edge of the picture (x -385--155, y 528-580; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "stops",
+   "text": "CUT OFF: thing 3 (dot \"Cape of Good Hope\") at 12.3 s runs over the edge of the picture (x -7-431, y 725-776; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "stops",
+   "text": "CUT OFF: thing 5 (dot \"Calicut\") at 12.7 s runs over the edge of the picture (x 1052-1233, y 207-259; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: UNDER THE SUBTITLES",
+   "owner": "stops",
+   "text": "UNDER THE SUBTITLES: thing 4 (dot \"Malindi\") at 17.3 s (x 20-201, y 1126-1178; the subtitles take y 1180-1320)"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "stops",
+   "text": "CUT OFF: thing 4 (dot \"Malindi\") at 17.4 s runs over the edge of the picture (x -22-159, y 1136-1187; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: THE MAP IS EMPTY from 0.0 to 1.5 s",
+   "owner": "camera",
+   "text": "THE MAP IS EMPTY from 0.0 to 1.5 s: nothing you put on it (line, paint, dot, label) is in the picture; the camera looks at the wrong place"
+  },
+  {
+   "kind": "tool: NOT IN THE PICTURE",
+   "owner": "names",
+   "text": "NOT IN THE PICTURE: thing 7 (label \"Atlantic\") at 9.9 s lies at x -271, y 550"
+  },
+  {
+   "kind": "camera does not show what is spoken",
+   "owner": "camera",
+   "text": "at 6.4 s the narrator speaks of Calicut (S2, both ends of the straight line) at [75.78,11.25], but it is at x 1051, y 664, outside the picture's free area (x 60-1020, y 120-1150); the camera there is wide 9894 km"
+  },
+  {
+   "kind": "camera does not show what is spoken",
+   "owner": "camera",
+   "text": "at 9.6 s the narrator speaks of the Atlantic at [-22,-8], but it is at x -79, y 518, outside the picture's free area (x 60-1020, y 120-1150); the camera there is wide 5002 km"
+  },
+  {
+   "kind": "name at a wrong place",
+   "owner": "names",
+   "text": "the label Atlantic at [-38.0,-5.0] is not in the Atlantic sea"
+  },
+  {
+   "kind": "words on the subtitles",
+   "owner": "stops",
+   "text": "thing 3 (dot \"Cape of Good Hope\") lies on the subtitles at 13.7 s (y 1151-1202)"
+  },
+  {
+   "kind": "words on the subtitles",
+   "owner": "stops",
+   "text": "thing 4 (dot \"Malindi\") lies on the subtitles at 17.4 s (y 1136-1187)"
+  }
+ ],
+ "fix": [
+  {
+   "t": 12.1,
+   "wide": 4868,
+   "x": 513,
+   "y": 789
+  },
+  {
+   "t": 13.1,
+   "wide": 4814,
+   "x": 196,
+   "y": 919
+  }
+ ]
+}

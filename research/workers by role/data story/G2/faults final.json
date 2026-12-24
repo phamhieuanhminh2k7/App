@@ -1,0 +1,10 @@
+[
+ {
+  "k": "order",
+  "t": "2 line charts (one, held with \"same\")"
+ },
+ {
+  "k": "sync",
+  "t": "the line chart's pen stops on fewer than 2 words"
+ }
+]

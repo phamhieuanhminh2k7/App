@@ -1,0 +1,158 @@
+function potArt(g, level) {
+  g.group("body", () => {
+    g.rect(-120, -220, 240, 220, { fill: S.col.TERRA, r: 18 });
+  });
+  g.group("rim", () => {
+    g.rect(-140, -240, 280, 30, { fill: S.col.INK, r: 10 });
+  });
+  g.group("window", () => {
+    g.rect(-40, -180, 80, 120, { fill: S.col.CREAM, r: 8 });
+  });
+  g.group("water", () => {
+    g.rect(-40, -60 - 120 * level, 80, 120 * level, { fill: S.col.WATER });
+  });
+  g.group("plant", () => {
+    g.line(0, -240, 0, -330, { stroke: S.col.LEAF, width: 8 });
+    g.ellipse(-30, -290, 30, 14, { fill: S.col.LEAF, turn: -30 });
+    g.ellipse(30, -310, 30, 14, { fill: S.col.LEAF, turn: 30 });
+  });
+}
+
+function pic1Art(g, k) {
+  for (let i = 0; i < 30; i++) {
+    const col = i % 6;
+    const row = Math.floor(i / 6);
+    const x = -225 + col * 90;
+    const y = -160 + row * 80;
+    const on = i < k * 30;
+    g.circle(x, y, 22, { fill: on ? S.col.LEAF : S.col.INK, alpha: on ? 1 : 0.2 });
+  }
+}
+
+function pic2Art(g, k) {
+  g.rect(-120, -180, 240, 360, { fill: S.col.INK, alpha: 0.15, r: 16 });
+  g.rect(-120, 180 - 360 * k, 240, 360 * k, { fill: S.col.WATER, r: 16 });
+  g.line(-150, 180 - 360 * k, 150, 180 - 360 * k, { stroke: S.col.INK, width: 6 });
+}
+
+function pic3Art(g, k) {
+  g.rect(-150, -60, 300, 120, { fill: S.col.INK, alpha: 0.15, r: 20 });
+  g.line(-170, -100, 170, 100, { stroke: S.col.TERRA, width: 16 });
+}
+
+const FALLBACK_BOX = {
+  pot: { w: 280, h: 330 },
+  picture1: { w: 600, h: 420 },
+  picture2: { w: 600, h: 420 },
+  picture3: { w: 600, h: 420 }
+};
+
+function draw(t, g) {
+  const m = S.now(t);
+  const name = m.name;
+  const box = S.box[name];
+  const words = S.words[name];
+  const on = S.on[name];
+  const INK = S.col.INK, TERRA = S.col.TERRA, CREAM = S.col.CREAM;
+
+  const art = S.art || {};
+  const artBox = S.artBox || FALLBACK_BOX;
+  const potFn = art.pot || potArt;
+  const picFn = n => art["picture" + n] || [pic1Art, pic2Art, pic3Art][n - 1];
+
+  // entrance: 0..1 over the first S.moveDur seconds of the moment
+  const e = S.ease(t, m.from, m.from + S.moveDur);
+  // progress through the moment, 0..1
+  const k = Math.max(0, Math.min(1, (t - m.from) / (m.to - m.from)));
+
+  // move transform: text, pictures, price, button
+  // pop starts visible (0.3) and grows to 1.0; fade starts faintly visible and rises to 1.0
+  const tr = (move, p) => {
+    const d = (1 - p) * S.moveDist;
+    switch (move) {
+      case "rise":        return { dx: 0,  dy: d,  sc: 1, al: 1 };
+      case "drop":        return { dx: 0,  dy: -d, sc: 1, al: 1 };
+      case "slide_left":  return { dx: d,  dy: 0,  sc: 1, al: 1 };
+      case "slide_right": return { dx: -d, dy: 0,  sc: 1, al: 1 };
+      case "pop":         return { dx: 0,  dy: 0,  sc: 0.3 + 0.7 * p, al: 1 };
+      case "fade":        return { dx: 0,  dy: 0,  sc: 1, al: 0.15 + 0.85 * p };
+      default:            return { dx: 0,  dy: 0,  sc: 1, al: 1 };
+    }
+  };
+  const T = tr(m.move, e);
+
+  // product: moves only by position where the move is positional; otherwise full size
+  const pT = (m.move === "rise" || m.move === "drop" || m.move === "slide_left" || m.move === "slide_right")
+    ? T : { dx: 0, dy: 0, sc: 1, al: 1 };
+
+  // product
+  const pb = box.product;
+  const sPot = Math.min(pb.w / artBox.pot.w, pb.h / artBox.pot.h);
+  let level;
+  if (name === "p1") level = 0.9 - 0.6 * k;
+  else if (name === "p2" || name === "p3") level = 0.3;
+  else level = 0.9;
+
+  g.group("product", () => {
+    g.at(pb.x + pb.w / 2 + pT.dx, pb.y + pb.h + pT.dy, sPot, () => {
+      potFn(g, level);
+    });
+  });
+
+  // headline
+  if (on.includes("headline")) {
+    const hb = box.headline;
+    const size = (name === "hook" || name === "end") ? S.size.name : S.size.headline;
+    g.group("headline", () => {
+      g.at(hb.x + hb.w / 2 + T.dx, hb.y + hb.h / 2 + T.dy, T.sc, () => {
+        g.text(words.headline, 0, 0, size, { fill: INK, alpha: T.al, bold: true });
+      });
+    });
+  }
+
+  // sub line
+  if (on.includes("sub")) {
+    const sb = box.sub;
+    g.group("sub", () => {
+      g.at(sb.x + sb.w / 2 + T.dx, sb.y + sb.h / 2 + T.dy, T.sc, () => {
+        g.text(words.sub, 0, 0, S.size.sub, { fill: INK, alpha: T.al });
+      });
+    });
+  }
+
+  // picture (moving picture for p1, p2, p3)
+  if (on.includes("pic")) {
+    const n = name === "p1" ? 1 : name === "p2" ? 2 : 3;
+    const pic = picFn(n);
+    const pics = artBox["picture" + n];
+    const pib = box.pic;
+    const sPic = Math.min(pib.w / pics.w, pib.h / pics.h);
+    g.group("pic" + n, () => {
+      g.at(pib.x + pib.w / 2 + T.dx, pib.y + pib.h / 2 + T.dy, sPic, () => {
+        pic(g, k);
+      });
+    });
+  }
+
+  // price
+  if (on.includes("price")) {
+    const prb = box.price;
+    const size = name === "end" ? S.size.endPrice : S.size.price;
+    g.group("price", () => {
+      g.at(prb.x + prb.w / 2 + T.dx, prb.y + prb.h / 2 + T.dy, T.sc, () => {
+        g.text(words.price, 0, 0, size, { fill: INK, alpha: T.al, bold: true });
+      });
+    });
+  }
+
+  // button (end only)
+  if (on.includes("button")) {
+    const bb = box.button;
+    g.group("button", () => {
+      g.rect(bb.x + T.dx, bb.y + T.dy, bb.w, bb.h, { fill: TERRA, r: 28, alpha: T.al });
+      g.text(words.button, bb.x + bb.w / 2 + T.dx, bb.y + bb.h / 2 + T.dy, S.size.button, {
+        fill: CREAM, alpha: T.al, bold: true
+      });
+    });
+  }
+}

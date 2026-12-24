@@ -1,0 +1,80 @@
+{
+ "shots": [
+  {
+   "t": 0,
+   "look": "MEETING",
+   "zoom": "mid"
+  },
+  {
+   "t": 2,
+   "look": "map",
+   "zoom": "wide"
+  },
+  {
+   "t": 6,
+   "look": "LAB",
+   "zoom": "close"
+  },
+  {
+   "t": 9,
+   "look": "OXYGEN",
+   "zoom": "close"
+  },
+  {
+   "t": 14,
+   "look": "map",
+   "zoom": "wide"
+  },
+  {
+   "t": 18,
+   "look": [
+    "RIO",
+    "KIM"
+   ],
+   "zoom": "close"
+  },
+  {
+   "t": 22,
+   "look": "STORAGE",
+   "zoom": "mid"
+  },
+  {
+   "t": 25,
+   "look": "HAL",
+   "zoom": "close"
+  },
+  {
+   "t": 29,
+   "look": "MEETING",
+   "zoom": "mid"
+  },
+  {
+   "t": 33,
+   "look": "MEETING",
+   "zoom": "close"
+  },
+  {
+   "t": 42,
+   "look": "TOM",
+   "zoom": "mid"
+  },
+  {
+   "t": 46,
+   "look": "map",
+   "zoom": "wide"
+  },
+  {
+   "t": 51,
+   "look": [
+    "RIO",
+    "HAL"
+   ],
+   "zoom": "close"
+  },
+  {
+   "t": 54,
+   "look": "map",
+   "zoom": "wide"
+  }
+ ]
+}

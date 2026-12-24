@@ -1,0 +1,1 @@
+{"stops":[{"year":1867,"arrive":0,"leave":2.9},{"year":1891,"arrive":4.9,"leave":7.7},{"year":1903,"arrive":8.9,"leave":11.7},{"year":1911,"arrive":12.5,"leave":17.1},{"year":1934,"arrive":17.8,"leave":20}]}

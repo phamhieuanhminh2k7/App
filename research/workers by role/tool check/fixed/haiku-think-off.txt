@@ -1,0 +1,1 @@
+I can't open the shared clip, so I can't read the ball's positions. If you paste the per-second coordinates or the frame data, I'll format them as the JSON list.

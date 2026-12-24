@@ -1,0 +1,1 @@
+{"line": 12, "view": "loop", "parts": ["evaporator", "condenser"], "focus": "", "on": {"compressor": 1}, "hot": {"condenser": 1, "evaporator": 0}, "heat": "both", "flow": true, "word": "ENDLESS LOOP"}

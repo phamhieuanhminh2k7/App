@@ -1,0 +1,90 @@
+{
+ "faults_draft": [
+  {
+   "file": "map.json",
+   "type": "not joined",
+   "msg": "room power is not joined to mess by overlapping corridors (two rectangles must share an area at least 90 across and more than 0 deep; only touching edges is not enough)"
+  },
+  {
+   "file": "map.json",
+   "type": "not joined",
+   "msg": "room lab is not joined to mess by overlapping corridors (two rectangles must share an area at least 90 across and more than 0 deep; only touching edges is not enough)"
+  },
+  {
+   "file": "map.json",
+   "type": "not joined",
+   "msg": "room engine is not joined to mess by overlapping corridors (two rectangles must share an area at least 90 across and more than 0 deep; only touching edges is not enough)"
+  },
+  {
+   "file": "map.json",
+   "type": "not joined",
+   "msg": "room store is not joined to mess by overlapping corridors (two rectangles must share an area at least 90 across and more than 0 deep; only touching edges is not enough)"
+  },
+  {
+   "file": "route.json",
+   "type": "too fast",
+   "msg": "red moves 960 units/s between t=8.9 and t=9.53 (max 500)"
+  },
+  {
+   "file": "route.json",
+   "type": "through wall",
+   "msg": "green is in or through a wall at t=2.2 at (1373,578) (outside every room and corridor)"
+  }
+ ],
+ "repairs_making": [
+  "map",
+  "route"
+ ],
+ "faults_after_code": [],
+ "verdict": "OK",
+ "faults_made": [],
+ "faults_fix_first": [
+  {
+   "file": "route.json",
+   "type": "through wall",
+   "msg": "blue is in or through a wall at t=1.5 at (1224,579) (centre closer than 40 to a wall of mess)"
+  },
+  {
+   "file": "route.json",
+   "type": "through wall",
+   "msg": "yellow is in or through a wall at t=2.0 at (1224,579) (centre closer than 40 to a wall of mess)"
+  },
+  {
+   "file": "shots.json",
+   "type": "camera fast",
+   "msg": "the view centre moves faster than 1500 units/s between t=7.2 and 8"
+  }
+ ],
+ "code_says_look_again": [
+  "camera",
+  "route"
+ ],
+ "fix_looked_again": [
+  "map",
+  "route",
+  "camera",
+  "route"
+ ],
+ "faults_fixed": [
+  {
+   "file": "route.json",
+   "type": "through wall",
+   "msg": "yellow is in or through a wall at t=2.1 at (1231,601) (outside every room and corridor)"
+  }
+ ],
+ "make": {
+  "calls": 10,
+  "dollars": 0.0525,
+  "seconds": 152.2,
+  "manager_share": 0.86,
+  "max_input": 5341
+ },
+ "fix": {
+  "calls": 4,
+  "dollars": 0.00944,
+  "seconds": 120.9,
+  "manager_share": 0.0,
+  "max_input": 6361
+ },
+ "set": "G"
+}

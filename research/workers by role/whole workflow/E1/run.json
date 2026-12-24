@@ -1,0 +1,44 @@
+{
+ "name": "E1",
+ "jm": "E",
+ "first": {
+  "script": 0,
+  "beats": 0,
+  "picture": 10
+ },
+ "first_faults": {
+  "picture": [
+   "MISSING",
+   "EVENT",
+   "EVENT",
+   "EVENT",
+   "EVENT",
+   "EVENT",
+   "ARGS",
+   "WORDS",
+   "FRAME",
+   "FRAME"
+  ]
+ },
+ "after": {
+  "script": 0,
+  "direction": 0,
+  "beats": 0
+ },
+ "tries": {
+  "bank": 4,
+  "labels": 4,
+  "money": 4,
+  "people": 2
+ },
+ "looks": {},
+ "boss": {
+  "ok": false,
+  "score": 6,
+  "role": "labels",
+  "change": "Remove the 'DEPOSIT INSURANCE' label before 'CENTRAL BANK' appears at second 50.4, so the two titles never overlap.",
+  "worst": "At line 12 the 'CENTRAL BANK' title is drawn over 'DEPOSIT INSURANCE', making the protection payoff unreadable."
+ },
+ "final": 2,
+ "seconds": 343
+}

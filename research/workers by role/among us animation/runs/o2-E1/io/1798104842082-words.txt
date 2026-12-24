@@ -1,0 +1,8 @@
+### PROMPT
+YOUR ROLE: words. You keep the WORDS on screen for the whole video.
+You write: words.json.
+
+Answer with each of your files complete, each after a line `=== FILE <name>`: words.json. No other text.
+### ANSWER
+=== FILE words.json
+{"labels":[{"t0":10.2,"t1":11.7,"text":"BLUE IS DOWN!","y":350,"size":72},{"t0":14.1,"t1":15.5,"text":"BODY FOUND","y":350,"size":80},{"t0":18.3,"t1":20.0,"text":"RED WAS THE IMPOSTOR","y":1500,"size":80}]}

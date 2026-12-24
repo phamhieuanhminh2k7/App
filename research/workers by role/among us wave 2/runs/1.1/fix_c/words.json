@@ -1,0 +1,84 @@
+{
+ "words": [
+  {
+   "t0": 0.2,
+   "t1": 2.7,
+   "text": "8 crew on a space station"
+  },
+  {
+   "t0": 2.8,
+   "t1": 6.2,
+   "text": "RED (VEX) is the impostor!"
+  },
+  {
+   "t0": 6.4,
+   "t1": 10.4,
+   "text": "The others do their tasks"
+  },
+  {
+   "t0": 11.6,
+   "t1": 14.8,
+   "text": "KIKI is all alone in CARGO..."
+  },
+  {
+   "t0": 15.2,
+   "t1": 17.6,
+   "text": "LIGHTS OUT!"
+  },
+  {
+   "t0": 18.2,
+   "t1": 21,
+   "text": "VEX strikes in the dark!"
+  },
+  {
+   "t0": 21.4,
+   "t1": 23.9,
+   "text": "BOB walks into CARGO..."
+  },
+  {
+   "t0": 24.2,
+   "t1": 27.4,
+   "text": "KIKI is dead! BOB reports it"
+  },
+  {
+   "t0": 27.8,
+   "t1": 31.6,
+   "text": "Who did it? They talk it over"
+  },
+  {
+   "t0": 32.2,
+   "t1": 34.8,
+   "text": "Time to vote"
+  },
+  {
+   "t0": 35.2,
+   "t1": 39.6,
+   "text": "Most of them blame BOB!"
+  },
+  {
+   "t0": 40.4,
+   "t1": 44.5,
+   "text": "BOB was not the impostor"
+  },
+  {
+   "t0": 46,
+   "t1": 49.8,
+   "text": "VEX is still on board..."
+  },
+  {
+   "t0": 51.8,
+   "t1": 55.2,
+   "text": "VEX kills again! GUS is down"
+  },
+  {
+   "t0": 56.2,
+   "t1": 58,
+   "text": "THE IMPOSTOR WINS"
+  },
+  {
+   "t0": 58.1,
+   "t1": 60,
+   "text": "Both who suspected VEX are gone"
+  }
+ ]
+}

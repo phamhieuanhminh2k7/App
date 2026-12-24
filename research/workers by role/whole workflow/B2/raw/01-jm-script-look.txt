@@ -1,0 +1,1 @@
+{"ok": false, "role": "lines", "change": "Fix the clash between line 3 (the loan went to a bakery) and line 5 (it sits in a house) by rewriting line 5 as \"A loan cannot be called back quickly; it sits in that bakery.\""}

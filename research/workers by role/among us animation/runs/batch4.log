@@ -1,0 +1,5 @@
+G3: draft 4 made 0 fixed 0 | make $0.05726 99.5s 9 calls mgr 0.86 | fix $0.00349 31.7s ['map']
+G2: draft 1 made 0 fixed 0 | make $0.06436 243.9s 9 calls mgr 0.69 | fix $0.00537 65.2s ['map', 'camera']
+N1: draft 0 made 0 fixed 0 | make $0.05609 250.5s 5 calls mgr 0.53 | fix $0.02044 189.5s ['map', 'movement', 'show']
+H1: draft 1 made 0 fixed 0 | make $0.04407 413.8s 8 calls mgr 0.13 | fix $0.02396 218.1s ['map', 'movement', 'show']
+C3: draft 15 made 0 fixed 0 | make $0.08183 360.5s 9 calls mgr 0.55 | fix $0.03796 330.5s ['map', 'movement', 'show']

@@ -1,0 +1,1 @@
+{"ok":false,"role":"motion","what":"Put each act on a word on its own screen: screen 3 shrink 'nothing' (replacing repeat), screen 4 repeat 'doubling', screen 5 punch 'million', screen 7 press 'slow', screen 8 punch 'explodes'."}

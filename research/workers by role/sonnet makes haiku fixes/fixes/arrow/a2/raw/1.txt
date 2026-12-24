@@ -1,0 +1,1 @@
+NEEDS DRAWING: a plain arrow from the compressor (pump) to the evaporator and condenser coils. No part or row type draws a plain arrow; the only arrows are orange wavy heat arrows, and the "ride" set is heat carried in the pipes.

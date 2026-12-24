@@ -1,0 +1,291 @@
+{
+ "from": "estimated",
+ "end": 19.3,
+ "lines": [
+  {
+   "text": "In twenty twenty-five, Norway's new cars sold were ninety-seven percent electric.",
+   "s": 0.3,
+   "e": 4.0,
+   "words": [
+    {
+     "w": "In",
+     "s": 0.3,
+     "e": 0.469
+    },
+    {
+     "w": "twenty",
+     "s": 0.488,
+     "e": 0.762
+    },
+    {
+     "w": "twenty-five,",
+     "s": 0.793,
+     "e": 1.286
+    },
+    {
+     "w": "Norway's",
+     "s": 1.34,
+     "e": 1.615
+    },
+    {
+     "w": "new",
+     "s": 1.645,
+     "e": 1.814
+    },
+    {
+     "w": "cars",
+     "s": 1.833,
+     "e": 2.002
+    },
+    {
+     "w": "sold",
+     "s": 2.021,
+     "e": 2.19
+    },
+    {
+     "w": "were",
+     "s": 2.209,
+     "e": 2.378
+    },
+    {
+     "w": "ninety-seven",
+     "s": 2.396,
+     "e": 2.988
+    },
+    {
+     "w": "percent",
+     "s": 3.053,
+     "e": 3.328
+    },
+    {
+     "w": "electric.",
+     "s": 3.359,
+     "e": 3.936
+    }
+   ]
+  },
+  {
+   "text": "In twenty eleven about one percent; by twenty fifteen, twenty-two.",
+   "s": 4.3,
+   "e": 8.0,
+   "words": [
+    {
+     "w": "In",
+     "s": 4.3,
+     "e": 4.484
+    },
+    {
+     "w": "twenty",
+     "s": 4.504,
+     "e": 4.803
+    },
+    {
+     "w": "eleven",
+     "s": 4.836,
+     "e": 5.249
+    },
+    {
+     "w": "about",
+     "s": 5.295,
+     "e": 5.594
+    },
+    {
+     "w": "one",
+     "s": 5.627,
+     "e": 5.811
+    },
+    {
+     "w": "percent;",
+     "s": 5.831,
+     "e": 6.252
+    },
+    {
+     "w": "by",
+     "s": 6.299,
+     "e": 6.483
+    },
+    {
+     "w": "twenty",
+     "s": 6.503,
+     "e": 6.802
+    },
+    {
+     "w": "fifteen,",
+     "s": 6.835,
+     "e": 7.256
+    },
+    {
+     "w": "twenty-two.",
+     "s": 7.303,
+     "e": 7.93
+    }
+   ]
+  },
+  {
+   "text": "Norway reached fifty-six in twenty nineteen, then seventy-five a year later.",
+   "s": 8.3,
+   "e": 11.8,
+   "words": [
+    {
+     "w": "Norway",
+     "s": 8.3,
+     "e": 8.56
+    },
+    {
+     "w": "reached",
+     "s": 8.589,
+     "e": 8.848
+    },
+    {
+     "w": "fifty-six",
+     "s": 8.877,
+     "e": 9.237
+    },
+    {
+     "w": "in",
+     "s": 9.277,
+     "e": 9.437
+    },
+    {
+     "w": "twenty",
+     "s": 9.454,
+     "e": 9.714
+    },
+    {
+     "w": "nineteen,",
+     "s": 9.743,
+     "e": 10.209
+    },
+    {
+     "w": "then",
+     "s": 10.261,
+     "e": 10.421
+    },
+    {
+     "w": "seventy-five",
+     "s": 10.438,
+     "e": 10.898
+    },
+    {
+     "w": "a",
+     "s": 10.949,
+     "e": 11.109
+    },
+    {
+     "w": "year",
+     "s": 11.127,
+     "e": 11.286
+    },
+    {
+     "w": "later.",
+     "s": 11.304,
+     "e": 11.75
+    }
+   ]
+  },
+  {
+   "text": "Norway reached ninety-seven percent, while China reached fifty-three percent.",
+   "s": 12.1,
+   "e": 15.8,
+   "words": [
+    {
+     "w": "Norway",
+     "s": 12.1,
+     "e": 12.395
+    },
+    {
+     "w": "reached",
+     "s": 12.428,
+     "e": 12.723
+    },
+    {
+     "w": "ninety-seven",
+     "s": 12.756,
+     "e": 13.392
+    },
+    {
+     "w": "percent,",
+     "s": 13.462,
+     "e": 13.879
+    },
+    {
+     "w": "while",
+     "s": 13.925,
+     "e": 14.22
+    },
+    {
+     "w": "China",
+     "s": 14.253,
+     "e": 14.548
+    },
+    {
+     "w": "reached",
+     "s": 14.581,
+     "e": 14.876
+    },
+    {
+     "w": "fifty-three",
+     "s": 14.909,
+     "e": 15.204
+    },
+    {
+     "w": "percent.",
+     "s": 15.237,
+     "e": 15.744
+    }
+   ]
+  },
+  {
+   "text": "The whole world reached twenty-five percent in twenty twenty-five.",
+   "s": 16.1,
+   "e": 19.3,
+   "words": [
+    {
+     "w": "The",
+     "s": 16.1,
+     "e": 16.29
+    },
+    {
+     "w": "whole",
+     "s": 16.311,
+     "e": 16.62
+    },
+    {
+     "w": "world",
+     "s": 16.654,
+     "e": 16.844
+    },
+    {
+     "w": "reached",
+     "s": 16.865,
+     "e": 17.173
+    },
+    {
+     "w": "twenty-five",
+     "s": 17.208,
+     "e": 17.635
+    },
+    {
+     "w": "percent",
+     "s": 17.682,
+     "e": 17.991
+    },
+    {
+     "w": "in",
+     "s": 18.025,
+     "e": 18.215
+    },
+    {
+     "w": "twenty",
+     "s": 18.236,
+     "e": 18.545
+    },
+    {
+     "w": "twenty-five.",
+     "s": 18.579,
+     "e": 19.228
+    }
+   ]
+  }
+ ]
+}

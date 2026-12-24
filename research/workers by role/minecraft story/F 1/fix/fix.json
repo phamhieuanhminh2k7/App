@@ -1,0 +1,15 @@
+{
+ "looked": [
+  "direction",
+  "direction"
+ ],
+ "seconds": 56.2,
+ "faults_before": 2,
+ "faults_after": 1,
+ "new_faults": [],
+ "applied": false,
+ "keys_changed": [
+  "actors",
+  "shots"
+ ]
+}

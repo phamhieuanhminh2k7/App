@@ -1,0 +1,217 @@
+{
+ "n": 8,
+ "faults": [
+  {
+   "job": "picture",
+   "role": "people",
+   "type": "MISSING",
+   "msg": "the group \"people\" is never drawn"
+  },
+  {
+   "job": "picture",
+   "role": "people",
+   "type": "SMALL",
+   "msg": "event ev_02 (\"Mia stands at the bank door holding her savings book.\") is tiny, 67 points at its largest; draw it at least 200 across so a phone shows it"
+  },
+  {
+   "job": "picture",
+   "role": "people",
+   "type": "SMALL",
+   "msg": "event ev_08 (\"Mia's face tightens as she hears the rumour.\") is tiny, 63 points at its largest; draw it at least 200 across so a phone shows it"
+  },
+  {
+   "job": "picture",
+   "role": "bank",
+   "type": "SMALL",
+   "msg": "event ev_14 (\"The bank building tilts and its doors slam shut.\") is tiny, 128 points at its largest; draw it at least 200 across so a phone shows it"
+  },
+  {
+   "job": "picture",
+   "role": "people",
+   "type": "SMALL",
+   "msg": "event ev_16 (\"Mia relaxes and stands calm by the door.\") is tiny, 63 points at its largest; draw it at least 200 across so a phone shows it"
+  },
+  {
+   "job": "picture",
+   "role": "people",
+   "type": "SMALL",
+   "msg": "event ev_19 (\"Mia stands calm, holding her money as the crowd thins.\") is tiny, 63 points at its largest; draw it at least 200 across so a phone shows it"
+  },
+  {
+   "job": "picture",
+   "role": "money",
+   "type": "WORDS",
+   "msg": "the text \"nothing\" is too small (10, at least 44)"
+  },
+  {
+   "job": "picture",
+   "role": "people",
+   "type": "FRAME",
+   "msg": "\"ev_18\" leaves the picture (around second 55.8: x 822..1111, y 1174..1347)"
+  }
+ ],
+ "cues": [
+  {
+   "event": "ev_07",
+   "sound": "standin-murmur",
+   "at": 21.14
+  },
+  {
+   "event": "ev_11",
+   "sound": "standin-footsteps",
+   "at": 33.3
+  },
+  {
+   "event": "ev_13",
+   "sound": "standin-coins-pour",
+   "at": 40.06
+  },
+  {
+   "event": "ev_15",
+   "sound": "standin-soft-chime",
+   "at": 47.23
+  }
+ ],
+ "events": [
+  "ev_01 line 1 \"bank\" 2.3s bank: Dark cracks spread across the bank building's facade. -> drawn 2.4s x 116..534 y 786..814",
+  "ev_02 line 1 \"savings\" 0.7s people: Mia stands at the bank door holding her savings book. -> drawn 0.6s x 606..673 y 1226..1273",
+  "ev_03 line 2 \"100\" 7.0s labels: The label 100 appears over Mia's coins going into the bank. -> drawn 7.0s x 642..757 y 213..286",
+  "ev_04 line 2 \"lends\" 10.0s money: Ninety coins slide out of the bank as a loan. -> drawn 9.8s x 534..585 y 974..1025",
+  "ev_05 line 3 \"few\" 12.3s people: Only two people wait at the bank counter. -> drawn 12.2s x 523..679 y 1184..1347",
+  "ev_06 line 4 \"houses\" 19.7s money: Loaned coins turn into houses and stay locked in place. -> drawn 19.8s x 708..989 y 803..949",
+  "ev_07 line 5 \"rumour\" 21.1s labels: A speech bubble reading rumour drifts toward the bank. -> drawn 21.2s x 682..955 y 146..253",
+  "ev_08 line 6 \"fears\" 26.4s people: Mia's face tightens as she hears the rumour. -> drawn 26.2s x 668..731 y 702..760",
+  "ev_09 line 7 \"First\" 29.0s people: The first people rush through the bank door with bags. -> drawn 28.8s x 942..1081 y 1175..1347",
+  "ev_10 line 7 \"nothing\" 32.2s money: A later person's money bag hangs empty. -> drawn 32.2s x 880..919 y 1171..1213",
+  "ev_11 line 8 \"queue\" 33.3s people: A long line of people forms outside the bank. -> drawn 33.2s x 972..1051 y 1174..1347",
+  "ev_12 line 8 \"news\" 34.3s labels: A news headline flashes on a screen above the queue. -> drawn 34.4s x 316..763 y 111..348",
+  "ev_13 line 9 \"sell\" 40.1s money: The bank sells a house and cash flows out at a loss. -> drawn 40.0s x 536..833 y 771..1103",
+  "ev_14 line 10 \"fail\" 45.0s bank: The bank building tilts and its doors slam shut. -> drawn 44.8s x 436..563 y 892..915",
+  "ev_15 line 11 \"insurance\" 47.2s money: A shield of state money appears around the bank's cash. -> drawn 47.0s x 215..245 y 985..1015",
+  "ev_16 line 11 \"calm\" 50.5s people: Mia relaxes and stands calm by the door. -> drawn 50.4s x 668..731 y 711..760",
+  "ev_17 line 12 \"central\" 51.4s money: Cash flows from a central bank vault into the bank. -> drawn 51.2s x 891..1028 y 761..883",
+  "ev_18 line 13 \"money\" 55.9s people: Mia keeps her money in her hands while calm people stay near the bank. -> drawn 55.8s x 822..1111 y 1174..1347",
+  "ev_19 line 13 \"reason\" 58.5s people: Mia stands calm, holding her money as the crowd thins. -> drawn 58.4s x 668..731 y 711..760"
+ ],
+ "colours": {
+  "bank": [
+   47,
+   95,
+   179
+  ],
+  "mia": [
+   55,
+   41,
+   37
+  ],
+  "ev_02": [
+   255,
+   250,
+   240
+  ],
+  "ev_03": [
+   255,
+   250,
+   240
+  ],
+  "ev_04": [
+   46,
+   158,
+   91
+  ],
+  "ev_05": [
+   107,
+   101,
+   119
+  ],
+  "ev_06": [
+   255,
+   250,
+   240
+  ],
+  "ev_07": [
+   255,
+   250,
+   240
+  ],
+  "ev_08": [
+   255,
+   255,
+   255
+  ],
+  "ev_09": [
+   107,
+   101,
+   119
+  ],
+  "ev_10": [
+   255,
+   250,
+   240
+  ],
+  "ev_11": [
+   217,
+   167,
+   119
+  ],
+  "ev_12": [
+   31,
+   27,
+   45
+  ],
+  "ev_13": [
+   46,
+   158,
+   91
+  ],
+  "ev_14": [
+   31,
+   27,
+   45
+  ],
+  "ev_16": [
+   255,
+   255,
+   255
+  ],
+  "ev_17": [
+   29,
+   61,
+   120
+  ],
+  "ev_18": [
+   224,
+   180,
+   138
+  ],
+  "ev_19": [
+   255,
+   255,
+   255
+  ]
+ },
+ "texts": [
+  "100",
+  "10",
+  "90",
+  "rumour",
+  "nothing",
+  "NEWS",
+  "CB"
+ ],
+ "stills": [
+  28,
+  23,
+  22,
+  24,
+  22,
+  19,
+  18,
+  19,
+  28,
+  18,
+  21,
+  16,
+  25
+ ]
+}

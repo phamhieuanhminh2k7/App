@@ -1,0 +1,38 @@
+{
+ "name": "a4",
+ "note": "big",
+ "who": "haiku look",
+ "answers": [
+  "files",
+  "files"
+ ],
+ "retries": 1,
+ "faults_named": [
+  "ACT: line 3 (7.987-11.334 s, \"A small pump pulls it out and squeezes it forward.\"): \"pump\" is not seen"
+ ],
+ "dollars": 0.00486,
+ "seconds": 23.5,
+ "calls": 2,
+ "sonnet_dollars": 0,
+ "new_faults": [],
+ "old_table_broke": false,
+ "unasked_parts": [
+  "basket",
+  "boiler",
+  "cup",
+  "machine",
+  "tank",
+  "thermostat",
+  "water"
+ ],
+ "unasked_seconds": 0,
+ "seconds_words_differ": 0,
+ "looks": 59,
+ "did": {
+  "area_x": 0.93,
+  "main_colours": [
+   "70,181,154",
+   "238,241,244"
+  ]
+ }
+}

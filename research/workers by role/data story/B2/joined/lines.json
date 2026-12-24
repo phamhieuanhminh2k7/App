@@ -1,0 +1,24 @@
+{
+ "lines": [
+  {
+   "text": "In twenty twenty-five, ninety-seven of every hundred new cars sold had a plug.",
+   "s": 0.3,
+   "e": 6.3
+  },
+  {
+   "text": "In twenty eleven, it was about one.",
+   "s": 6.8,
+   "e": 9.8
+  },
+  {
+   "text": "Then it rose fast, to seventy-five in twenty twenty.",
+   "s": 10.3,
+   "e": 13.8
+  },
+  {
+   "text": "In twenty twenty-five, China reached fifty-three and the world twenty-five.",
+   "s": 14.3,
+   "e": 18.3
+  }
+ ]
+}

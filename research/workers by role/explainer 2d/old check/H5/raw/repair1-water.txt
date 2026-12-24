@@ -1,0 +1,46 @@
+```js
+// ===== role "water": all water and only water =====
+const WATER_LIGHT = tint(S.col.water, "#ffffff", 0.4); // same look as the level() water in the tank
+
+function draw(g, t) {
+  g.at({ id: "tankwater" }, g => {
+    level(g, S.geo.tankPts, { k: S.tankK(t), color: S.col.water });
+    // water pouring from the tank drain down into the bowl during line 3
+    const pour = bump(t, 6.0, 2.4);
+    if (pour > 0.001) {
+      g.at({ a: pour }, g => {
+        stream(g, [[540, 752], [540, 830]], {
+          n: 7,
+          moved: t * 300,
+          draw: (g, i, k) => g.circle(0, 0, 9, { fill: WATER_LIGHT, line: 0 })
+        });
+      });
+    }
+  });
+
+  g.at({ id: "bowlwater" }, g => {
+    level(g, S.geo.bowl, { k: S.bowlK(t), color: S.col.water });
+  });
+
+  g.at({ id: "pipewater" }, g => {
+    pipe(g, S.geo.pipe.pts, {
+      w: S.geo.pipe.w,
+      full: S.pipeK(t),
+      moved: t * 200,
+      color: S.col.water
+    });
+  });
+
+  const open = S.tapOpen(t);
+  if (open > 0.001) {
+    g.at({ id: "tapflow", a: open }, g => {
+      const surf = S.floatY(t);
+      stream(g, [[S.geo.tap.x, S.geo.tap.y + 12], [S.geo.tap.x, surf]], {
+        n: 9,
+        moved: t * 300,
+        draw: (g, i, k) => g.circle(0, 0, 10, { fill: WATER_LIGHT, line: 0 })
+      });
+    });
+  }
+}
+```

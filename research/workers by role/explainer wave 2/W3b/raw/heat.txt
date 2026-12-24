@@ -1,0 +1,28 @@
+```js
+// Role: heat. Orange arrows from the food and inside air into the cold coil,
+// and from the black coil out into the kitchen.
+function draw(g, t) {
+  const kIn = S.heatIn(t);
+  const kOut = S.heatOut(t);
+
+  g.at({ id: "heat" }, g => {
+    // Heat from the warm food and inside air, rising into the cold coil (lines 2-5).
+    if (kIn > 0.01) {
+      const starts = [
+        [330, 880], [400, 880], [470, 880],
+        [620, 800], [700, 800],
+      ];
+      for (const [x, y] of starts) {
+        g.arrow([x, y], [x, 520], { bend: 0, draw: kIn, color: S.col.heat, w: 14 });
+      }
+    }
+
+    // Heat leaving the black coil into the kitchen (line 8 onward).
+    if (kOut > 0.01) {
+      for (const y of [420, 600, 780]) {
+        g.arrow([1000, y], [1036, y], { bend: 0, draw: kOut, color: S.col.heat, w: 12 });
+      }
+    }
+  });
+}
+```

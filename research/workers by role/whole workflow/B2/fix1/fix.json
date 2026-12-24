@@ -1,0 +1,39 @@
+{
+ "looked": [
+  "fix:emph",
+  "fix:breaks",
+  "fix:stress",
+  "fix:beats",
+  "fix:labels",
+  "fix:money",
+  "fix-repair:breaks",
+  "fix-repair:pauses"
+ ],
+ "changed": [
+  "labels",
+  "money"
+ ],
+ "named_by_code": [
+  "stress",
+  "emph",
+  "breaks",
+  "beats (events of line 3)",
+  "drawer labels",
+  "drawer money"
+ ],
+ "new_before_repair": [
+  "pauses:LENGTH",
+  "breaks:WORDS"
+ ],
+ "calls": 8,
+ "dollars": 0.0091,
+ "seconds": 134.9,
+ "length": 62.95,
+ "words_that_moved": 120,
+ "events_moved": 0,
+ "new_faults": [
+  "pauses:LENGTH:the video is 63.0 s, 59 to 61 wanted. Your pauses add up to 2.4 s now; they must add up to about -0."
+ ],
+ "faults_before": 2,
+ "faults_after": 4
+}

@@ -1,0 +1,1 @@
+{"id": "standin-pulse", "from": 0, "why": "A slow pulse that tightens suits the rising tension of the bank run and its serious, reassuring close."}

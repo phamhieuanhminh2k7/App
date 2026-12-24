@@ -1,0 +1,22 @@
+SHARED SHEET: "The long way to India"
+
+COLOURS
+Sea: dark blue. Land: dark grey-green. Route line: gold, solid. Ship: white with gold outline. Stop dots and names: white. Straight line and its km label: pale grey, dashed.
+
+HOOK WORDS (seconds)
+leave 1.27: route starts drawing from Lisbon.
+Lisbon 1.6: Lisbon dot and name appear.
+India 3.3: straight line starts drawing from Lisbon. Calicut dot appears as its far end; Calicut name stays hidden.
+8,800 3.93: km label appears beside the straight line.
+Africa 7.1: camera holds on Africa.
+Cape 11.98: route tip arrives at Cape; Cape dot and name appear.
+Malindi 14.74: route tip arrives at Malindi; dot and name appear.
+Calicut 18.45: route tip arrives at Calicut; Calicut name appears.
+
+ROLES
+route: draws only the gold route line and the ship. The line is sea only, never crossing land except near the stops. It swings far west into the Atlantic and passes south of Africa. Does not draw dots, names, or the straight line.
+camera: owns the globe and all motion. Each sentence shows a new picture or moves. Centres on the place named in that sentence. Draws no labels or lines.
+marks: all dots, names, the straight line, its km label, and any other names or paint. Does not draw the route or ship.
+
+RULES
+Labels never overlap each other, the route, the ship, or the subtitles. The km label sits beside the straight line, not on it. Nothing is drawn in the subtitle band at the bottom of the frame. The Calicut dot is on screen from 3.3 onward. All four stops are fully labelled by 19.5.

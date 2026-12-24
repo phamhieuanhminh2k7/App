@@ -1,0 +1,38 @@
+[
+ [
+  "move",
+  "in-each-other",
+  "pip+jonas",
+  "pip and jonas stand in each other at second 8.5"
+ ],
+ [
+  "move",
+  "in-each-other",
+  "mara+hale",
+  "mara and hale stand in each other at second 13.2"
+ ],
+ [
+  "move",
+  "beat1",
+  "pip",
+  "beat 1: Pip does not come up to Mara (within 1.8 blocks) in the first 6.5 seconds"
+ ],
+ [
+  "camera",
+  "not-seen",
+  "line1 pip",
+  "line 1 speaks of pip, who is seen only 58% of that line: out of the picture (shot 1)"
+ ],
+ [
+  "camera",
+  "not-seen",
+  "line1 mara",
+  "line 1 speaks of mara, who is seen only 0% of that line: out of the picture (shot 1)"
+ ],
+ [
+  "camera",
+  "not-seen",
+  "line6 hale",
+  "line 6 speaks of hale, who is seen only 2% of that line: hidden behind a block (shot 5)"
+ ]
+]

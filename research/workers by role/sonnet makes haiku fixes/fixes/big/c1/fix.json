@@ -1,0 +1,36 @@
+{
+ "name": "c1",
+ "note": "big",
+ "who": "haiku table",
+ "answers": [
+  "files",
+  "files",
+  "files"
+ ],
+ "retries": 2,
+ "faults_named": [
+  "FRAME: \"compressor\" is more than a third outside the picture at second 0.2 (box x 984..1268, y 1437..1748)",
+  "FRAME: \"compressor\" is more than a third outside the picture at second 0.2 (box x 1814..2098, y 2657..2968)",
+  "FRAME: \"compressor\" is more than a third outside the picture at second 0.2 (box x 984..1268, y 1437..1748)"
+ ],
+ "gave_up": false,
+ "dollars": 0.00565,
+ "seconds": 37.2,
+ "calls": 3,
+ "sonnet_dollars": 0,
+ "new_faults": [
+  "FRAME: \"compressor\" is more than a third outside the picture at second 0.2 (box x 984..1268, y 1437..1748)"
+ ],
+ "old_table_broke": false,
+ "unasked_parts": [],
+ "unasked_seconds": 0,
+ "seconds_words_differ": 0,
+ "looks": 62,
+ "did": {
+  "area_x": 1.81,
+  "main_colours": [
+   "89,97,109",
+   "74,82,94"
+  ]
+ }
+}

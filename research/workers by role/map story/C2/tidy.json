@@ -1,0 +1,9 @@
+{
+ "run": "C2",
+ "before": 5,
+ "after": 1,
+ "seconds": 383,
+ "left": [
+  "tool: CUT OFF"
+ ]
+}

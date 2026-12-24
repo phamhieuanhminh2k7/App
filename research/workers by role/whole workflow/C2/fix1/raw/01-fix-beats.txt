@@ -1,0 +1,1 @@
+[{"id": "ev_05", "line": 3, "word": "house", "owner": "money", "what": "Coins of Mia's savings are shown locked inside a house, out of reach."}]

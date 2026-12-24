@@ -1,0 +1,8 @@
+{"colours":{"cream":"#FFF4E0","ink":"#111111","red":"#A61B12","navy":"#0B1E3F","white":"#FFFFFF","gold":"#FFD23F"},
+"screens":{"1":"Save one coin today.","2":"Tomorrow, two.","3":"Then four.","4":"It feels like nothing.","5":"But keep doubling.","6":"On day ten you add 512 coins.","7":"On day twenty, over half a million.","8":"Your room is full.","9":"Doubling is not slow.","10":"It only looks slow.","11":"Until it explodes."},
+"grounds":{"1-4":{"ground":"cream","text":"ink","accent":"red"},"5-8":{"ground":"navy","text":"white","accent":"gold"},"9-11":{"ground":"gold","text":"ink","accent":"red"}},
+"hero":"explodes",
+"shapes":{"1":"one dot (coin)","2":"row of 2 dots","3":"row of 4 dots","6":"bar, tall growth","8":"block filling lower area"},
+"shape_colour":"that screen's accent",
+"layout":"shapes never overlap words: words y 288-1100, shapes y 1140-1440",
+"shared":"one screen per numbered sentence; big words in accent; neighbouring screens use different MOVEs; screen 11 has an act"}

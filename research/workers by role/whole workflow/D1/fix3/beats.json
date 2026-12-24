@@ -1,0 +1,149 @@
+[
+ {
+  "id": "ev_01",
+  "line": 1,
+  "word": "ten",
+  "owner": "money",
+  "what": "Ten coins stay in the bank's cash store while ninety coins drift out."
+ },
+ {
+  "id": "ev_02",
+  "line": 2,
+  "word": "Mia",
+  "owner": "people",
+  "what": "Mia walks in and deposits a stack of coins."
+ },
+ {
+  "id": "ev_03",
+  "line": 2,
+  "word": "lends",
+  "owner": "money",
+  "what": "Ninety coins leave the bank as a loan to a business."
+ },
+ {
+  "id": "ev_04",
+  "line": 2,
+  "word": "100",
+  "owner": "labels",
+  "what": "A label reads 100 above Mia's stack."
+ },
+ {
+  "id": "ev_05",
+  "line": 3,
+  "word": "few",
+  "owner": "people",
+  "what": "Only a few people step up to the counter."
+ },
+ {
+  "id": "ev_06",
+  "line": 3,
+  "word": "once",
+  "owner": "people",
+  "what": "The rest of the crowd stays seated, calm."
+ },
+ {
+  "id": "ev_07",
+  "line": 4,
+  "word": "sits",
+  "owner": "money",
+  "what": "The ninety coins sit locked inside a business building."
+ },
+ {
+  "id": "ev_08",
+  "line": 5,
+  "word": "rumour",
+  "owner": "labels",
+  "what": "A speech bubble reads: the bank may fail."
+ },
+ {
+  "id": "ev_09",
+  "line": 5,
+  "word": "enough",
+  "owner": "bank",
+  "what": "The cash store shows only a few coins, not enough."
+ },
+ {
+  "id": "ev_10",
+  "line": 6,
+  "word": "first",
+  "owner": "people",
+  "what": "The first people at the counter receive full stacks."
+ },
+ {
+  "id": "ev_11",
+  "line": 6,
+  "word": "later",
+  "owner": "people",
+  "what": "Later people get empty hands."
+ },
+ {
+  "id": "ev_12",
+  "line": 7,
+  "word": "hurries",
+  "owner": "people",
+  "what": "Everyone runs to the door, Mia among them."
+ },
+ {
+  "id": "ev_13",
+  "line": 7,
+  "word": "growing",
+  "owner": "people",
+  "what": "The line at the door grows longer and longer."
+ },
+ {
+  "id": "ev_14",
+  "line": 8,
+  "word": "news",
+  "owner": "labels",
+  "what": "A headline BANK RUN flashes on a screen."
+ },
+ {
+  "id": "ev_15",
+  "line": 8,
+  "word": "join",
+  "owner": "people",
+  "what": "Passers-by see the line and walk over to join."
+ },
+ {
+  "id": "ev_16",
+  "line": 9,
+  "word": "assets",
+  "owner": "money",
+  "what": "The bank sells its houses cheaply, at a loss."
+ },
+ {
+  "id": "ev_17",
+  "line": 10,
+  "word": "healthy",
+  "owner": "bank",
+  "what": "The building looks solid, then its door slams shut."
+ },
+ {
+  "id": "ev_18",
+  "line": 10,
+  "word": "nothing",
+  "owner": "people",
+  "what": "Mia leaves the counter with empty hands."
+ },
+ {
+  "id": "ev_19",
+  "line": 11,
+  "word": "limit",
+  "owner": "labels",
+  "what": "A label marks a ceiling on the repayment amount."
+ },
+ {
+  "id": "ev_20",
+  "line": 11,
+  "word": "central",
+  "owner": "money",
+  "what": "A central bank's cash pours in to refill the store."
+ },
+ {
+  "id": "ev_21",
+  "line": 12,
+  "word": "reason",
+  "owner": "people",
+  "what": "Mia calmly keeps her money, with no reason to run."
+ }
+]

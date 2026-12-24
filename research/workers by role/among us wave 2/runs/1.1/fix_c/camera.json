@@ -1,0 +1,100 @@
+{
+ "shots": [
+  {
+   "t": 0,
+   "look": "MESS",
+   "zoom": "mid"
+  },
+  {
+   "t": 2.4,
+   "look": "map",
+   "zoom": "wide"
+  },
+  {
+   "t": 6.2,
+   "look": "PIP",
+   "zoom": "close"
+  },
+  {
+   "t": 8.6,
+   "look": "GUS",
+   "zoom": "close"
+  },
+  {
+   "t": 10.8,
+   "look": "map",
+   "zoom": "wide"
+  },
+  {
+   "t": 12,
+   "look": "KIKI",
+   "zoom": "close"
+  },
+  {
+   "t": 14.2,
+   "look": "map",
+   "zoom": "wide"
+  },
+  {
+   "t": 16.9,
+   "look": [
+    "VEX",
+    "KIKI"
+   ],
+   "zoom": "close"
+  },
+  {
+   "t": 19.6,
+   "look": "map",
+   "zoom": "wide"
+  },
+  {
+   "t": 21.2,
+   "look": "BOB",
+   "zoom": "mid"
+  },
+  {
+   "t": 23.6,
+   "look": "BOB",
+   "zoom": "close"
+  },
+  {
+   "t": 25.5,
+   "look": "MESS",
+   "zoom": "mid"
+  },
+  {
+   "t": 44,
+   "look": "MESS",
+   "zoom": "mid"
+  },
+  {
+   "t": 45.8,
+   "look": "map",
+   "zoom": "wide"
+  },
+  {
+   "t": 48.2,
+   "look": "GUS",
+   "zoom": "mid"
+  },
+  {
+   "t": 50.4,
+   "look": [
+    "VEX",
+    "GUS"
+   ],
+   "zoom": "close"
+  },
+  {
+   "t": 53.2,
+   "look": "VEX",
+   "zoom": "close"
+  },
+  {
+   "t": 55,
+   "look": "map",
+   "zoom": "wide"
+  }
+ ]
+}

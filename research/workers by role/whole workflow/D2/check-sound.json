@@ -1,0 +1,61 @@
+{
+ "n": 0,
+ "faults": [],
+ "cues": [
+  {
+   "event": "ev_02",
+   "sound": "standin-coin-clink",
+   "at": 5.53
+  },
+  {
+   "event": "ev_06",
+   "sound": "standin-murmur",
+   "at": 20.7
+  },
+  {
+   "event": "ev_09",
+   "sound": "standin-footsteps",
+   "at": 29.06
+  },
+  {
+   "event": "ev_10",
+   "sound": "standin-paper-flip",
+   "at": 33.83
+  },
+  {
+   "event": "ev_15",
+   "sound": "standin-door-shut",
+   "at": 43.33
+  },
+  {
+   "event": "ev_16",
+   "sound": "standin-soft-chime",
+   "at": 45.44
+  }
+ ],
+ "events": [
+  "ev_01 line 1 \"bank\" 0.7s bank: The bank building fills the frame while Mia stands at its door.",
+  "ev_02 line 2 \"puts\" 5.5s money: Mia drops a stack of coins into the bank, and the coins slide into its cash store.",
+  "ev_03 line 2 \"100\" 6.0s labels: The label 100 appears over the coins, then 10 and 90 split off beside them.",
+  "ev_04 line 3 \"few\" 11.7s people: Only a few people stand at the door while most people walk past.",
+  "ev_05 line 4 \"cannot\" 15.3s money: Loan coins go into a house and a shop, and a chain stops them from coming back out.",
+  "ev_06 line 5 \"rumour\" 20.7s labels: A speech bubble with the word rumour drifts toward the bank.",
+  "ev_07 line 6 \"first\" 24.3s people: A few people at the front of the queue reach the door and get their coins.",
+  "ev_08 line 6 \"nothing\" 27.7s money: The coin slots at the back of the queue stay empty.",
+  "ev_09 line 7 \"hurries\" 29.1s people: Mia runs to the front of a growing queue toward the door.",
+  "ev_10 line 8 \"news\" 33.8s labels: A headline banner about the queue flashes above the bank.",
+  "ev_11 line 8 \"join\" 35.8s people: More people see the banner and step into the queue.",
+  "ev_12 line 9 \"runs\" 37.2s bank: The cash store empties onto the floor until it is bare.",
+  "ev_13 line 9 \"sells\" 39.1s money: House and shop icons are pushed into a sale pile and pulled away at a lower price.",
+  "ev_14 line 10 \"healthy\" 41.8s bank: The bank building, once solid, starts to crack and sag.",
+  "ev_15 line 10 \"fail\" 43.3s bank: The bank's doors shut and a closed sign hangs in the window.",
+  "ev_16 line 11 \"insurance\" 45.4s money: A protective shield forms over Mia's coins.",
+  "ev_17 line 11 \"limit\" 48.9s labels: A limit line marks the top of the shield on a label.",
+  "ev_18 line 12 \"central\" 49.7s money: A large central vault appears and coins flow from it into the bank.",
+  "ev_19 line 13 \"panic\" 55.1s people: The crowd calms and Mia walks calmly away from the door.",
+  "ev_20 line 13 \"removes\" 58.3s bank: The bank building stands whole again with its doors open."
+ ],
+ "colours": {},
+ "texts": [],
+ "stills": []
+}

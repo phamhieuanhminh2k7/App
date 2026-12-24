@@ -1,0 +1,63 @@
+You are the manager. Below is the order and a summary of your team's film file (there is no picture), and what the program still finds wrong. Judge it once. Do not rewrite anything.
+
+# The order: "The long way to India" (about 20 seconds, a vertical map story, silent, with subtitles)
+
+## The narrator (written text; seconds are fixed, do not change them)
+| # | from | to | sentence |
+|---|---|---|---|
+| S1 | 0.2 | 3.0 | In 1497, four ships leave Lisbon to look for India. |
+| S2 | 3.3 | 6.6 | India is 8,800 kilometres away in a straight line. |
+| S3 | 6.9 | 9.9 | But Africa is in the way, so they swing out into the Atlantic. |
+| S4 | 10.2 | 13.2 | In November, they round the Cape of Good Hope. |
+| S5 | 13.5 | 16.3 | In April, they reach Malindi and find a pilot. |
+| S6 | 16.6 | 19.5 | Twenty-six days later, they see Calicut, in India. |
+The film is 20.0 seconds long. The subtitles are made by the drawing program from the words; you do not make them.
+
+## The facts (given; nothing has to be looked up, and nothing may be added)
+| stop | place | [longitude, latitude] | date |
+|---|---|---|---|
+| 1 | Lisbon | [-9.14, 38.72] | leaves July 1497 |
+| 2 | Cape of Good Hope | [18.47, -34.36] | rounds it November 1497 |
+| 3 | Malindi | [40.12, -3.22] | arrives April 1498, finds a pilot |
+| 4 | Calicut | [75.78, 11.25] | arrives May 1498, 26 days after leaving Malindi |
+Lisbon to Calicut in a straight line over the globe: 8,800 km.
+
+## What the picture must do
+- One ship's route, drawn as a moving line with a ship at its tip, through the four stops in order. It is a SEA route: it never
+  runs over land (only near the four stops may it touch the coast). Between Lisbon and the Cape it swings far out west into the
+  Atlantic. It must go round the south of Africa.
+- The route's tip arrives at a stop on the narrator's word for it: Cape ("Cape", S4), Malindi ("Malindi", S5), Calicut ("Calicut", S6).
+- The globe with a moving camera (no flat map). The camera shows the place that is being spoken about at that second.
+- Each of the four stops has a mark (dot) and its name, at its true coordinates.
+- S2 has its own picture: the straight line from Lisbon to Calicut with its length in km.
+- Every sentence has its own picture: something new appears or the camera moves.
+- Labels never lie on each other or on the subtitles (the subtitles fill y 1180 to 1320).
+
+
+FILM:
+camera @0: [-9.14, 38.72] wide 3000 take None
+camera @Lisbon: [[-9.14, 38.72], [75.78, 11.25]] wide None take 1.4
+camera @But: [[-28, 30], [18.47, -34.36], [20, 0]] wide None take 1.4
+camera @Cape-1.6: [5, -25] wide 6000 take 1.4
+camera @Malindi-1.6: [40.12, -3.22] wide 4000 take 1.4
+camera @Calicut-1.6: [65, 8] wide 4000 take 1.4
+line by {'7': 'Cape', '12': 'Malindi', '16': 'Calicut'} [[-9.14,38.72],[-25,28],[-25,10],[-18,-8],[-8,-25],[5,-38],[12,-38.5],[18.47,-34.36],[25,-42],[35,-40],[58,-22],[50,-8],[40.12,-3.22],[55,-1],[60,5],[68,14],[75.78,11.25]] @leave
+dot Lisbon [-9.14, 38.72] @Lisbon
+dot Cape of Good Hope [18.47, -34.36] @Cape
+dot Malindi [40.12, -3.22] @Malindi
+dot  [75.78, 11.25] @India#2 until Calicut
+dot Calicut [75.78, 11.25] @Calicut
+measure 8,800 km [[-9.14, 38.72], [75.78, 11.25]] @India#2 until after line
+
+FAULTS:
+- CUT OFF: thing 2 (dot "Lisbon") at 11.4 s runs over the edge of the picture (x 313-467, y 101-153; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)
+- UNDER THE SUBTITLES: thing 3 (dot "Cape of Good Hope") at 13.9 s (x 138-576, y 1181-1232; the subtitles take y 1180-1320)
+- CUT OFF: thing 3 (dot "Cape of Good Hope") at 14.1 s runs over the edge of the picture (x -9-429, y 1342-1393; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)
+- CUT OFF: thing 4 (dot "Malindi") at 17.7 s runs over the edge of the picture (x 11-192, y 921-972; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)
+- THE MAP IS EMPTY from 0.0 to 1.5 s: nothing you put on it (line, paint, dot, label) is in the picture; the camera looks at the wrong place
+- the ship is outside the picture for 3.25 s of its way, first at 9.25 s
+- thing 3 (dot "Cape of Good Hope") lies on the subtitles at 13.9 s (y 1181-1232)
+
+The roles: route (the ship's route line and nothing else), camera (the camera for the whole film), marks (everything else on the map: the four stops' dots and names, the straight line with its km, other names, paint)
+
+Answer with ONLY JSON: {"ok": true} or {"ok": false, "role": "one role name", "change": "what it must change, at most 60 words"}

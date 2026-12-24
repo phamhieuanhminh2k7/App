@@ -1,0 +1,29 @@
+You manage the picture job (roles: bank, people, money, labels). You judge the result from this; you see no pictures.
+Code faults left in this job: none
+Each event, when its word is, and where it was drawn:
+ev_01 line 1 "healthy" 1.4s bank: The bank building stands solid, glowing in the morning light. -> drawn 1.6s x 395..1084 y 355..1044
+ev_02 line 2 "Mia" 4.7s people: Mia walks up to the bank and deposits a stack of 100 coins. -> drawn 4.6s x 231..328 y 1188..1248
+ev_03 line 2 "keeps" 7.5s money: Of the 100 coins, 10 slide into the bank's cash store. -> drawn 7.4s x 236..323 y 1190..1235
+ev_04 line 3 "lends" 9.0s money: The other 90 coins leave the cash store as a loan. -> drawn 8.8s x 559..622 y 882..945
+ev_05 line 3 "builder" 11.3s people: A builder and a shop owner appear and take the loan. -> drawn 11.2s x 825..1038 y 1069..1327
+ev_06 line 4 "few" 14.5s people: Only two people stand at the counter asking for money. -> drawn 14.4s x 828..1026 y 943..1187
+ev_07 line 5 "cannot" 18.5s money: The loan coins turn into a house and stay locked there. -> drawn 18.4s x 199..280 y 663..738
+ev_08 line 6 "rumour" 23.3s labels: A speech bubble appears reading: the bank has no cash. -> drawn 23.4s x 210..870 y 172..403
+ev_09 line 6 "bank" 24.6s bank: The bank building gets a thin crack down its front. -> drawn 24.6s x 897..903 y 517..523
+ev_10 line 7 "Mia" 26.3s people: Mia turns, looks worried, and walks toward the door. -> drawn 26.4s x 278..306 y 1095..1124
+ev_11 line 7 "fears" 27.6s money: Mia's coins flicker and shake as she clutches them. -> drawn 27.4s x 253..306 y 1193..1234
+ev_12 line 8 "First" 29.6s people: The first person in line gets paid and walks away smiling. -> drawn 29.4s x 477..797 y 859..1287
+ev_13 line 8 "nothing" 31.9s labels: A sign appears reading: NOTHING LEFT for late ones. -> drawn 32.0s x 216..864 y 181..319
+ev_14 line 9 "news" 35.5s labels: A headline flashes: BANK IN TROUBLE. -> drawn 35.6s x 86..993 y 181..318
+ev_15 line 9 "joins" 36.4s people: Mia joins a long queue stretching out the bank door. -> drawn 36.2s x 397..507 y 1098..1347
+ev_16 line 10 "runs" 37.8s bank: The cash store empties and the bank door slams shut. -> drawn 38.0s x 676..747 y 856..1043
+ev_17 line 10 "loss" 41.3s money: Houses and coins are sold cheap, and the pile shrinks. -> drawn 41.2s x 559..632 y 886..945
+ev_18 line 11 "fail" 44.2s bank: The bank building cracks and sinks down into the ground. -> drawn 44.4s x 440..1040 y 1027..1040
+ev_19 line 12 "repays" 47.1s money: A state shield appears and coins flow back to Mia. -> drawn 47.0s x 184..257 y 730..775
+ev_20 line 12 "limit" 48.6s labels: A line is drawn reading: SAFE UP TO THE LIMIT. -> drawn 48.6s x 77..1003 y 187..313
+ev_21 line 13 "reason" 53.0s money: A central bank cash pile arrives and fills the bank's store. -> drawn 52.8s x 84..157 y 516..575
+ev_22 line 14 "calm" 55.1s people: Mia stands calm at the bank door as the queue quietly dissolves away. -> drawn 55.0s x 370..630 y 1060..1320
+Texts on screen: ["THE BANK HAS NO CASH", "NOTHING LEFT", "BANK IN TROUBLE", "SAFE UP TO THE LIMIT"]
+Colours S.col: see the sheet. Different pictures (at 5 a second) within each line: [19, 19, 21, 20, 25, 17, 16, 20, 15, 23, 14, 20, 25, 28]
+
+Is it good enough? Answer ONLY JSON {"ok": true|false, "role": "the ONE role that must change, or empty", "change": "one sentence, concrete"}

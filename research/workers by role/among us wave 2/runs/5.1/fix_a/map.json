@@ -1,0 +1,142 @@
+{
+ "rooms": [
+  {
+   "name": "REACTOR",
+   "col": 0,
+   "row": 0,
+   "props": [
+    "reactor",
+    "wires",
+    "tank"
+   ]
+  },
+  {
+   "name": "LAB",
+   "col": 1,
+   "row": 0,
+   "props": [
+    "table",
+    "screen",
+    "plant"
+   ]
+  },
+  {
+   "name": "BRIDGE",
+   "col": 2,
+   "row": 0,
+   "props": [
+    "console",
+    "screen",
+    "wires"
+   ]
+  },
+  {
+   "name": "ENGINE",
+   "col": 0,
+   "row": 1,
+   "props": [
+    "engine",
+    "wires",
+    "crate"
+   ]
+  },
+  {
+   "name": "MEETING",
+   "col": 1,
+   "row": 1,
+   "props": [
+    "table",
+    "console",
+    "plant"
+   ]
+  },
+  {
+   "name": "CANTEEN",
+   "col": 2,
+   "row": 1,
+   "props": [
+    "table",
+    "plant"
+   ]
+  },
+  {
+   "name": "STORAGE",
+   "col": 0,
+   "row": 2,
+   "props": [
+    "crate",
+    "tank",
+    "wires"
+   ]
+  },
+  {
+   "name": "MEDBAY",
+   "col": 1,
+   "row": 2,
+   "props": [
+    "bed",
+    "screen"
+   ]
+  },
+  {
+   "name": "OXYGEN",
+   "col": 2,
+   "row": 2,
+   "props": [
+    "plant",
+    "tank"
+   ]
+  }
+ ],
+ "links": [
+  [
+   "REACTOR",
+   "LAB"
+  ],
+  [
+   "LAB",
+   "BRIDGE"
+  ],
+  [
+   "REACTOR",
+   "ENGINE"
+  ],
+  [
+   "LAB",
+   "MEETING"
+  ],
+  [
+   "BRIDGE",
+   "CANTEEN"
+  ],
+  [
+   "ENGINE",
+   "MEETING"
+  ],
+  [
+   "MEETING",
+   "CANTEEN"
+  ],
+  [
+   "ENGINE",
+   "STORAGE"
+  ],
+  [
+   "MEETING",
+   "MEDBAY"
+  ],
+  [
+   "CANTEEN",
+   "OXYGEN"
+  ],
+  [
+   "STORAGE",
+   "MEDBAY"
+  ],
+  [
+   "MEDBAY",
+   "OXYGEN"
+  ]
+ ],
+ "meeting": "MEETING"
+}

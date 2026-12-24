@@ -1,0 +1,276 @@
+{
+ "from": "estimated",
+ "end": 19.4,
+ "lines": [
+  {
+   "text": "Ninety-seven percent of Norway's new cars sold plug in.",
+   "s": 0.3,
+   "e": 3.8,
+   "words": [
+    {
+     "w": "Ninety-seven",
+     "s": 0.3,
+     "e": 1.092
+    },
+    {
+     "w": "percent",
+     "s": 1.18,
+     "e": 1.548
+    },
+    {
+     "w": "of",
+     "s": 1.589,
+     "e": 1.815
+    },
+    {
+     "w": "Norway's",
+     "s": 1.84,
+     "e": 2.208
+    },
+    {
+     "w": "new",
+     "s": 2.249,
+     "e": 2.475
+    },
+    {
+     "w": "cars",
+     "s": 2.501,
+     "e": 2.727
+    },
+    {
+     "w": "sold",
+     "s": 2.752,
+     "e": 2.978
+    },
+    {
+     "w": "plug",
+     "s": 3.004,
+     "e": 3.23
+    },
+    {
+     "w": "in.",
+     "s": 3.255,
+     "e": 3.746
+    }
+   ]
+  },
+  {
+   "text": "It started at twenty-two of a hundred in twenty-fifteen, then climbed.",
+   "s": 4.2,
+   "e": 8.4,
+   "words": [
+    {
+     "w": "It",
+     "s": 4.2,
+     "e": 4.412
+    },
+    {
+     "w": "started",
+     "s": 4.436,
+     "e": 4.78
+    },
+    {
+     "w": "at",
+     "s": 4.818,
+     "e": 5.03
+    },
+    {
+     "w": "twenty-two",
+     "s": 5.054,
+     "e": 5.531
+    },
+    {
+     "w": "of",
+     "s": 5.584,
+     "e": 5.796
+    },
+    {
+     "w": "a",
+     "s": 5.819,
+     "e": 6.031
+    },
+    {
+     "w": "hundred",
+     "s": 6.055,
+     "e": 6.399
+    },
+    {
+     "w": "in",
+     "s": 6.437,
+     "e": 6.649
+    },
+    {
+     "w": "twenty-fifteen,",
+     "s": 6.673,
+     "e": 7.424
+    },
+    {
+     "w": "then",
+     "s": 7.507,
+     "e": 7.719
+    },
+    {
+     "w": "climbed.",
+     "s": 7.743,
+     "e": 8.334
+    }
+   ]
+  },
+  {
+   "text": "It raced to the top: seventy-five by two-thousand-twenty, ninety-seven by two-thousand-twenty-five.",
+   "s": 8.8,
+   "e": 13.0,
+   "words": [
+    {
+     "w": "It",
+     "s": 8.8,
+     "e": 8.957
+    },
+    {
+     "w": "raced",
+     "s": 8.974,
+     "e": 9.229
+    },
+    {
+     "w": "to",
+     "s": 9.257,
+     "e": 9.414
+    },
+    {
+     "w": "the",
+     "s": 9.431,
+     "e": 9.588
+    },
+    {
+     "w": "top:",
+     "s": 9.605,
+     "e": 9.866
+    },
+    {
+     "w": "seventy-five",
+     "s": 9.895,
+     "e": 10.346
+    },
+    {
+     "w": "by",
+     "s": 10.396,
+     "e": 10.553
+    },
+    {
+     "w": "two-thousand-twenty,",
+     "s": 10.57,
+     "e": 11.223
+    },
+    {
+     "w": "ninety-seven",
+     "s": 11.295,
+     "e": 11.844
+    },
+    {
+     "w": "by",
+     "s": 11.905,
+     "e": 12.061
+    },
+    {
+     "w": "two-thousand-twenty-five.",
+     "s": 12.079,
+     "e": 12.908
+    }
+   ]
+  },
+  {
+   "text": "China is at fifty-three percent, well behind Norway's ninety-seven.",
+   "s": 13.4,
+   "e": 16.4,
+   "words": [
+    {
+     "w": "China",
+     "s": 13.4,
+     "e": 13.667
+    },
+    {
+     "w": "is",
+     "s": 13.696,
+     "e": 13.86
+    },
+    {
+     "w": "at",
+     "s": 13.878,
+     "e": 14.043
+    },
+    {
+     "w": "fifty-three",
+     "s": 14.061,
+     "e": 14.327
+    },
+    {
+     "w": "percent,",
+     "s": 14.357,
+     "e": 14.733
+    },
+    {
+     "w": "well",
+     "s": 14.775,
+     "e": 14.939
+    },
+    {
+     "w": "behind",
+     "s": 14.957,
+     "e": 15.224
+    },
+    {
+     "w": "Norway's",
+     "s": 15.253,
+     "e": 15.52
+    },
+    {
+     "w": "ninety-seven.",
+     "s": 15.549,
+     "e": 16.315
+    }
+   ]
+  },
+  {
+   "text": "The world is twenty-five percent, further behind.",
+   "s": 16.8,
+   "e": 19.4,
+   "words": [
+    {
+     "w": "The",
+     "s": 16.8,
+     "e": 16.996
+    },
+    {
+     "w": "world",
+     "s": 17.017,
+     "e": 17.213
+    },
+    {
+     "w": "is",
+     "s": 17.235,
+     "e": 17.431
+    },
+    {
+     "w": "twenty-five",
+     "s": 17.452,
+     "e": 17.893
+    },
+    {
+     "w": "percent,",
+     "s": 17.941,
+     "e": 18.39
+    },
+    {
+     "w": "further",
+     "s": 18.44,
+     "e": 18.758
+    },
+    {
+     "w": "behind.",
+     "s": 18.793,
+     "e": 19.339
+    }
+   ]
+  }
+ ]
+}

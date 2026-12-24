@@ -1,0 +1,23 @@
+{
+ "run": "1.2",
+ "fix": "a",
+ "wish_met": true,
+ "faults_left": [],
+ "forced": [
+  "BEA -> STORAGE for found at 23.0"
+ ],
+ "routed": null,
+ "looked": [
+  "story",
+  "moves"
+ ],
+ "changed": [
+  "story",
+  "moves"
+ ],
+ "silent": {},
+ "clock": 36.8199999332428,
+ "kill2_moved": 0,
+ "dollars": 0.078758,
+ "calls": 2
+}

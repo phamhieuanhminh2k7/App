@@ -1,0 +1,1 @@
+{"ok":false,"role":"backgrounds","change":"Give S5 an allowed background so its line has a picture: reuse an allowed city or night-street background marked \"again\": true (such as city-street-night), with the existing flame and St Paul's label over it, since no cathedral background exists."}

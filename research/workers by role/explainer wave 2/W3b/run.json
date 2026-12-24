@@ -1,0 +1,22 @@
+{
+ "name": "W3b",
+ "faults": [
+  12,
+  10,
+  9
+ ],
+ "final": 9,
+ "dollars": 0.030474090000000002,
+ "own_dollars": 0.030474090000000002,
+ "kit_dollars": 0,
+ "calls": 21,
+ "minutes": 2.4004999955495196,
+ "types": [
+  "ACT:compressor",
+  "MISSING:compressor",
+  "RUN:compressor",
+  "RUN:coolant",
+  "RUN:labels",
+  "WORDS:hot coil"
+ ]
+}

@@ -1,0 +1,11 @@
+You draw the oven, the tray, one loaf and the delivery bike. You own only their looks.
+LOOK: a JSON object, one key per id: oven, tray, loaf, bike. Each value is a list of shapes, painted in order. Point 0,0 is the thing's foot, up is negative y. Stay inside the box of the id.
+Shapes: ["circle",cx,cy,r,"colour"]  ["rect",left,top,width,height,"colour"]  ["line",x1,y1,x2,y2,thickness,"colour"]
+Colours only: red, green, blue, brown, tan, white, grey, black, orange, yellow, pink.
+BOXES
+oven: x -110..110, y -200..0
+tray: x -130..130, y -40..0
+loaf: x -30..30, y -30..0
+bike: x -80..80, y -130..0
+oven, tray, bike, loaf: 2 to 12 shapes each; the tray at least 160 px wide; the bike has two wheels (two circles).
+ANSWER with only the JSON object.

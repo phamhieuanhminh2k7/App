@@ -1,0 +1,15 @@
+{
+ "kind": "C",
+ "repaired_by": [
+  "direction",
+  "direction"
+ ],
+ "verdict": "no: direction: In shot 1 (0.3-3.6 s), move the camera closer so Pip and Mara appear large enough, keeping Pip's newspaper bundle and Mara's veil in frame.",
+ "look_change_faults": [
+  2,
+  0
+ ],
+ "minutes": 2.92,
+ "job": "ok",
+ "fix_new_faults": 0
+}

@@ -1,0 +1,5 @@
+o2-A: draft 0 made 0 fixed 0 | make $0.17231 112.8s 1 calls mgr 0.0 | fix $0.11224 64.7s ['alone']
+o2-G1: draft 2 made 0 fixed 1 | make $0.08811 298.5s 13 calls mgr 0.77 | fix $0.02408 236.9s ['map', 'route', 'route']
+o2-B: draft 0 made 0 fixed 1 | make $0.05713 496.9s 1 calls mgr 0.0 | fix $0.03923 329.5s ['alone']
+o2-L: draft 0 made 0 fixed 0 | make $0.05106 435.1s 1 calls mgr 0.0 | fix $0.04733 415.8s ['alone']
+o2-C1: draft 1 made 1 fixed 1 | make $0.1528 971.8s 10 calls mgr 0.43 | fix $0.0622 566.9s ['map', 'story', 'movement', 'show', 'movement']

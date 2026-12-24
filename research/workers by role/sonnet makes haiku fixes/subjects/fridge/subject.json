@@ -1,0 +1,6 @@
+{"ids": ["fridge","food","thermostat","evaporator","compressor","condenser","valve","coolant","heat"],
+ "six": ["food","thermostat","evaporator","compressor","condenser","valve"], "big": ["fridge","coolant","heat"], "main": "compressor",
+ "needs": [["heat"],["food","heat"],["coolant"],["evaporator"],["coolant","heat"],["compressor"],["compressor","coolant"],["condenser","heat"],["coolant","condenser"],["valve"],["coolant","valve"],["coolant"],["thermostat","compressor"],["thermostat","compressor"],["condenser"]],
+ "new12": "Round and round, the same coolant hauls heat outside, day and night.",
+ "notes": {"big": "Make the main part bigger and red.", "slow": "Slower in the middle.", "move": "Move the compressor to the left, it covers the words.", "early": "Show the cold going in earlier.", "simple": "I don't like the second scene, make it simpler.", "arrow": "Add an arrow from the pump to the coils.", "warm": "Make the whole thing feel warmer."},
+ "move_part": "compressor", "move_at": 23}

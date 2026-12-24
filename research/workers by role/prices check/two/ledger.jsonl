@@ -1,0 +1,1 @@
+{"role": "in-system-other-folder", "model": "haiku", "model_ids": ["claude-haiku-5-5"], "in": 2, "out": 4, "cache_written": 641, "cache_read": 2728, "dollars": 0.00015768, "seconds": 1.38, "start": 1798103222.12, "try": 1, "ok": true, "error": "", "think": false, "effort": null, "plain": false}

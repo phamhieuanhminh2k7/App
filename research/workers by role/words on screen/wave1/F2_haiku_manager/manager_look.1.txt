@@ -1,0 +1,1 @@
+{"ok":false,"role":"motion","what":"Set each word's appear frame to its spoken frame (screens 2, 5, 7: 'Tomorrow,' at 62, 'But' at 206, 'On' at 348) so no word appears early, and enlarge 'doubling.' and 'explodes.' to at least 1.25 times the tallest other word on their screens."}

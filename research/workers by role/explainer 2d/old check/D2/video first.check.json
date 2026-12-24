@@ -1,0 +1,146 @@
+{
+ "n": 28,
+ "faults": [
+  {
+   "type": "RUN",
+   "id": "role:motion",
+   "msg": "the file of \"motion\" throws: Cannot read properties of undefined (reading 'tankFull')"
+  },
+  {
+   "type": "MISSING",
+   "id": "tank",
+   "msg": "the part \"tank\" is never drawn"
+  },
+  {
+   "type": "MISSING",
+   "id": "tankwater",
+   "msg": "the part \"tankwater\" is never drawn"
+  },
+  {
+   "type": "MISSING",
+   "id": "bowl",
+   "msg": "the part \"bowl\" is never drawn"
+  },
+  {
+   "type": "MISSING",
+   "id": "bowlwater",
+   "msg": "the part \"bowlwater\" is never drawn"
+  },
+  {
+   "type": "MISSING",
+   "id": "pipe",
+   "msg": "the part \"pipe\" is never drawn"
+  },
+  {
+   "type": "MISSING",
+   "id": "pipewater",
+   "msg": "the part \"pipewater\" is never drawn"
+  },
+  {
+   "type": "MISSING",
+   "id": "handle",
+   "msg": "the part \"handle\" is never drawn"
+  },
+  {
+   "type": "MISSING",
+   "id": "chain",
+   "msg": "the part \"chain\" is never drawn"
+  },
+  {
+   "type": "MISSING",
+   "id": "flap",
+   "msg": "the part \"flap\" is never drawn"
+  },
+  {
+   "type": "MISSING",
+   "id": "float",
+   "msg": "the part \"float\" is never drawn"
+  },
+  {
+   "type": "MISSING",
+   "id": "tap",
+   "msg": "the part \"tap\" is never drawn"
+  },
+  {
+   "type": "MISSING",
+   "id": "tapflow",
+   "msg": "the part \"tapflow\" is never drawn"
+  },
+  {
+   "type": "MISSING",
+   "id": "person",
+   "msg": "the part \"person\" is never drawn"
+  },
+  {
+   "type": "ACT",
+   "id": "person",
+   "msg": "line 1 (0.3-2.6 s, \"Why does one small push empty a whole toilet?\"): the person does not move"
+  },
+  {
+   "type": "ACT",
+   "id": "handle",
+   "msg": "line 2 (3-5.6 s, \"The handle pulls a chain and lifts a rubber flap.\"): the handle does not move"
+  },
+  {
+   "type": "ACT",
+   "id": "person",
+   "msg": "line 2 (3-5.6 s, \"The handle pulls a chain and lifts a rubber flap.\"): the person's hand never reaches the handle"
+  },
+  {
+   "type": "ACT",
+   "id": "chain",
+   "msg": "line 2 (3-5.6 s, \"The handle pulls a chain and lifts a rubber flap.\"): the chain does not move"
+  },
+  {
+   "type": "ACT",
+   "id": "flap",
+   "msg": "line 2 (3-5.6 s, \"The handle pulls a chain and lifts a rubber flap.\"): the flap does not go up (by 30 or more)"
+  },
+  {
+   "type": "ACT",
+   "id": "tankwater",
+   "msg": "line 3 (6-8.4 s, \"Water from the tank pours down into the bowl.\"): the tank water does not go down (by 60 or more)"
+  },
+  {
+   "type": "ACT",
+   "id": "bowlwater",
+   "msg": "line 3 (6-8.4 s, \"Water from the tank pours down into the bowl.\"): the bowl water does not go up (by 20 or more)"
+  },
+  {
+   "type": "ACT",
+   "id": "pipewater",
+   "msg": "line 4 (8.8-11.4 s, \"The pipe behind the bowl fills and starts to suck.\"): no water climbs in the pipe"
+  },
+  {
+   "type": "ACT",
+   "id": "bowlwater",
+   "msg": "line 5 (11.8-13.9 s, \"Everything is pulled over the bend and away.\"): the bowl water does not go down (by 40 or more)"
+  },
+  {
+   "type": "ACT",
+   "id": "float",
+   "msg": "line 6 (14.3-16.8 s, \"The float drops and opens the tap.\"): the float is not lower than before the flush"
+  },
+  {
+   "type": "ACT",
+   "id": "tapflow",
+   "msg": "line 6 (14.3-16.8 s, \"The float drops and opens the tap.\"): no water comes out of the tap"
+  },
+  {
+   "type": "ACT",
+   "id": "flap",
+   "msg": "line 6 (14.3-16.8 s, \"The float drops and opens the tap.\"): the flap is not closed again"
+  },
+  {
+   "type": "ACT",
+   "id": "tankwater",
+   "msg": "line 7 (17.2-19.6 s, \"Water rises, lifts the float, and the tap closes.\"): the tank water does not go up (by 60 or more)"
+  },
+  {
+   "type": "ACT",
+   "id": "float",
+   "msg": "line 7 (17.2-19.6 s, \"Water rises, lifts the float, and the tap closes.\"): the float does not ride up"
+  }
+ ],
+ "summary": "Boxes of the named parts (x0 y0 x1 y1), per second:\ntank: 1s - | 4s - | 5.4s - | 8s - | 11s - | 13.5s - | 15s - | 17s - | 19.8s -\ntankwater: 1s - | 4s - | 5.4s - | 8s - | 11s - | 13.5s - | 15s - | 17s - | 19.8s -\nbowl: 1s - | 4s - | 5.4s - | 8s - | 11s - | 13.5s - | 15s - | 17s - | 19.8s -\nbowlwater: 1s - | 4s - | 5.4s - | 8s - | 11s - | 13.5s - | 15s - | 17s - | 19.8s -\npipe: 1s - | 4s - | 5.4s - | 8s - | 11s - | 13.5s - | 15s - | 17s - | 19.8s -\npipewater: 1s - | 4s - | 5.4s - | 8s - | 11s - | 13.5s - | 15s - | 17s - | 19.8s -\nhandle: 1s - | 4s - | 5.4s - | 8s - | 11s - | 13.5s - | 15s - | 17s - | 19.8s -\nchain: 1s - | 4s - | 5.4s - | 8s - | 11s - | 13.5s - | 15s - | 17s - | 19.8s -\nflap: 1s - | 4s - | 5.4s - | 8s - | 11s - | 13.5s - | 15s - | 17s - | 19.8s -\nfloat: 1s - | 4s - | 5.4s - | 8s - | 11s - | 13.5s - | 15s - | 17s - | 19.8s -\ntap: 1s - | 4s - | 5.4s - | 8s - | 11s - | 13.5s - | 15s - | 17s - | 19.8s -\ntapflow: 1s - | 4s - | 5.4s - | 8s - | 11s - | 13.5s - | 15s - | 17s - | 19.8s -\nperson: 1s - | 4s - | 5.4s - | 8s - | 11s - | 13.5s - | 15s - | 17s - | 19.8s -\nlabels: Push (1s), Flap lifts (3s), Pipe sucks (9s), Float drops (14s), Float rises (17s)"
+}

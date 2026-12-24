@@ -1,0 +1,44 @@
+[
+ [
+  "set",
+  "block-unknown",
+  "setblock 3000 -54 11 minecraft:glowstone",
+  "unknown block id minecraft:glowstone"
+ ],
+ [
+  "words",
+  "colour-untrue",
+  "1",
+  "line 1 \"Pip, in his red cap, says: no money!\" says red, but ['pip', 'mara'] wear ['black', 'brown', 'gray', 'grey', 'orange', 'pink', 'purple', 'tan']"
+ ],
+ [
+  "words",
+  "colour-untrue",
+  "5",
+  "line 5 \"His green waistcoat shines. They wait.\" says green, but ['hale', 'mara', 'jonas'] wear ['black', 'blue', 'brown', 'gray', 'grey', 'navy', 'orange', 'pink', 'purple', 'tan', 'white']"
+ ],
+ [
+  "move",
+  "beat1",
+  "pip",
+  "beat 1: Pip does not come up to Mara (within 1.8 blocks) in the first 6.5 seconds"
+ ],
+ [
+  "move",
+  "beat2",
+  "mara",
+  "beat 2: Mara must start away from the door (4+ blocks) and walk to just outside it (door middle is x=3000, z=8.5)"
+ ],
+ [
+  "move",
+  "beat3",
+  "jonas",
+  "beat 3: Jonas must start away (5+ blocks) and come to queue behind Mara: within 3 blocks of her, farther from the door than she"
+ ],
+ [
+  "camera",
+  "not-seen",
+  "line3 mara",
+  "line 3 speaks of mara, who is seen only 50% of that line: out of the picture (shot 3)"
+ ]
+]

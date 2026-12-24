@@ -1,0 +1,14 @@
+{
+ "history": [
+  0
+ ],
+ "faults": [],
+ "clock": 23.3,
+ "also_changed": [
+  "milk: row moved or retimed",
+  "salt: row moved or retimed",
+  "whisk: row moved or retimed",
+  "rest: row moved or retimed",
+  "fry: row moved or retimed"
+ ]
+}

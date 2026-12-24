@@ -1,0 +1,29 @@
+{
+ "lines": [
+  {
+   "text": "Ninety-seven percent of Norway's new cars sold plug in.",
+   "s": 0.3,
+   "e": 3.8
+  },
+  {
+   "text": "It started at twenty-two of a hundred in twenty-fifteen, then climbed.",
+   "s": 4.2,
+   "e": 8.4
+  },
+  {
+   "text": "It raced to the top: seventy-five by two-thousand-twenty, ninety-seven by two-thousand-twenty-five.",
+   "s": 8.8,
+   "e": 13.0
+  },
+  {
+   "text": "China is at fifty-three percent, well behind Norway's ninety-seven.",
+   "s": 13.4,
+   "e": 16.4
+  },
+  {
+   "text": "The world is twenty-five percent, further behind.",
+   "s": 16.8,
+   "e": 19.4
+  }
+ ]
+}

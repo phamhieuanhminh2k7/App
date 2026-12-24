@@ -1,0 +1,82 @@
+{
+ "source": "Our World in Data, from IEA",
+ "hero": "nor",
+ "beats": [
+  {
+   "line": 1,
+   "paper": "night",
+   "title": "New cars in *Norway*",
+   "picture": {
+    "kind": "number",
+    "value": "nor.2025",
+    "unit": "%",
+    "note": "Norway 2025, new cars sold",
+    "say": "ninety-seven"
+   }
+  },
+  {
+   "line": 2,
+   "paper": "slate",
+   "title": "Where *Norway* started",
+   "picture": {
+    "kind": "line",
+    "hero": "nor",
+    "unit": "%",
+    "top": 100,
+    "ticks": [
+     50,
+     100
+    ],
+    "stops": [
+     {
+      "year": 2015
+     },
+     {
+      "year": 2019,
+      "on": "fifty-six of every hundred by twenty nineteen"
+     }
+    ]
+   }
+  },
+  {
+   "line": 3,
+   "paper": "night",
+   "title": "The steep climb\nin *Norway*",
+   "picture": "same"
+  },
+  {
+   "line": 4,
+   "paper": "black",
+   "title": "The rivals in 2025:\nChina and the world",
+   "picture": {
+    "kind": "columns",
+    "unit": "%",
+    "bars": [
+     {
+      "name": "Norway",
+      "value": "nor.2025",
+      "on": "ninety-seven",
+      "hero": true
+     },
+     {
+      "name": "China",
+      "value": "chn.2025",
+      "on": "fifty-three"
+     },
+     {
+      "name": "World",
+      "value": "wrl.2025",
+      "on": "twenty-five",
+      "nth": 2
+     }
+    ]
+   }
+  },
+  {
+   "line": 5,
+   "paper": "cream",
+   "title": "*Norway* leads",
+   "picture": "same"
+  }
+ ]
+}

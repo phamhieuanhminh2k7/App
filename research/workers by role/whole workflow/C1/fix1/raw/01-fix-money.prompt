@@ -1,0 +1,276 @@
+YOUR ROLE: money. You draw ONLY money and what money becomes: coins and notes that move, loans going out, houses, cash sold off, the central bank's cash, the protection. Answer with ONLY the JavaScript of your file. It defines `function draw(g, t) {...}` (and may define `function drawTop(g, t)` for things over everybody). Do not call scene(). Each of YOUR events (owner = your role) is drawn inside its own group g.at({ id: "ev_05" }, g => {...}), with nothing in that group before S.ev("ev_05") - 0.25 and something shown from then on. Never write a second as a number: every moment is S.ev(id), line(n).s or line(n).e plus or minus a little. Never call at() yourself. Use the colours of S.col, never a colour code of your own for the bank. Stay in your zone S.zone; nothing on y 1385 to 1515.
+
+THE SCRIPT (line number, then the sentence):
+1. Why would a healthy bank run out of money?
+2. Mia deposits 100 dollars, and the bank keeps only 10.
+3. But that money sits in somebody's house, and nobody can pull it back today.
+4. This works because few people ask for money at once.
+5. But a loan cannot be called back quickly; it sits in a house.
+6. Then a rumour says the bank may lack cash.
+7. Mia hears it and fears losing her savings.
+8. First come, first paid; latecomers may get nothing, so everyone hurries.
+9. The queue itself becomes news, and Mia joins it.
+10. The bank runs out of cash and sells things fast at a loss.
+11. So even a healthy bank can fail.
+12. Deposit insurance: the state repays you up to a limit.
+13. A central bank can lend cash, so there is no reason to run.
+14. Mia stays calm: a healthy bank fails only when everyone runs at once.
+THE EVENT LIST:
+[
+{
+"id": "ev_01",
+"line": 1,
+"word": "healthy",
+"owner": "bank",
+"what": "The bank building stands solid, glowing in the morning light."
+},
+{
+"id": "ev_02",
+"line": 2,
+"word": "Mia",
+"owner": "people",
+"what": "Mia walks up to the bank and deposits a stack of 100 coins."
+},
+{
+"id": "ev_03",
+"line": 2,
+"word": "keeps",
+"owner": "money",
+"what": "Of the 100 coins, 10 slide into the bank's cash store."
+},
+{
+"id": "ev_04",
+"line": 3,
+"word": "sits",
+"owner": "money",
+"what": "The other 90 coins leave the cash store and settle inside a house as a loan."
+},
+{
+"id": "ev_05",
+"line": 3,
+"word": "somebody's",
+"owner": "people",
+"what": "A house owner appears, holding the loaned money."
+},
+{
+"id": "ev_06",
+"line": 4,
+"word": "few",
+"owner": "people",
+"what": "Only two people stand at the counter asking for money."
+},
+{
+"id": "ev_07",
+"line": 5,
+"word": "cannot",
+"owner": "money",
+"what": "The loan coins turn into a house and stay locked there."
+},
+{
+"id": "ev_08",
+"line": 6,
+"word": "rumour",
+"owner": "labels",
+"what": "A speech bubble appears reading: the bank has no cash."
+},
+{
+"id": "ev_09",
+"line": 6,
+"word": "bank",
+"owner": "bank",
+"what": "The bank building gets a thin crack down its front."
+},
+{
+"id": "ev_10",
+"line": 7,
+"word": "Mia",
+"owner": "people",
+"what": "Mia turns, looks worried, and walks toward the door."
+},
+{
+"id": "ev_11",
+"line": 7,
+"word": "fears",
+"owner": "money",
+"what": "Mia's coins flicker and shake as she clutches them."
+},
+{
+"id": "ev_12",
+"line": 8,
+"word": "First",
+"owner": "people",
+"what": "The first person in line gets paid and walks away smiling."
+},
+{
+"id": "ev_13",
+"line": 8,
+"word": "nothing",
+"owner": "labels",
+"what": "A sign appears reading: NOTHING LEFT for late ones."
+},
+{
+"id": "ev_14",
+"line": 9,
+"word": "news",
+"owner": "labels",
+"what": "A headline flashes: BANK IN TROUBLE."
+},
+{
+"id": "ev_15",
+"line": 9,
+"word": "joins",
+"owner": "people",
+"what": "Mia joins a long queue stretching out the bank door."
+},
+{
+"id": "ev_16",
+"line": 10,
+"word": "runs",
+"owner": "bank",
+"what": "The cash store empties and the bank door slams shut."
+},
+{
+"id": "ev_17",
+"line": 10,
+"word": "loss",
+"owner": "money",
+"what": "Houses and coins are sold cheap, and the pile shrinks."
+},
+{
+"id": "ev_18",
+"line": 11,
+"word": "fail",
+"owner": "bank",
+"what": "The bank building cracks and sinks down into the ground."
+},
+{
+"id": "ev_19",
+"line": 12,
+"word": "repays",
+"owner": "money",
+"what": "A state shield appears and coins flow back to Mia."
+},
+{
+"id": "ev_20",
+"line": 12,
+"word": "limit",
+"owner": "labels",
+"what": "A line is drawn reading: SAFE UP TO THE LIMIT."
+},
+{
+"id": "ev_21",
+"line": 13,
+"word": "reason",
+"owner": "money",
+"what": "A central bank cash pile arrives and fills the bank's store."
+},
+{
+"id": "ev_22",
+"line": 14,
+"word": "calm",
+"owner": "people",
+"what": "Mia stands calm at the bank door as the queue quietly dissolves away."
+}
+]
+
+===== your file as it is now =====
+function draw(g, t) {
+  const M = S.col.money;
+  const INK = S.col.ink;
+  const BD = S.col.bankDark;
+
+  // ev_03: 10 coins slide from Mia's stack into the cash store (keeps)
+  g.at({ id: "ev_03" }, g => {
+    if (t < S.ev("ev_03") - 0.25) return;
+    const k = ease(t, S.ev("ev_03"), S.ev("ev_03") + 0.9);
+    for (let i = 0; i < 10; i++) {
+      const p = mix([S.mia.x + 60, S.mia.y - 120], [S.vault.x + 85, S.vault.y + 150], k);
+      g.circle(p[0] + (i % 5) * 14 - 28, p[1] - Math.floor(i / 5) * 14 - k * 40, 14, { fill: M, line: 3 });
+    }
+  });
+
+  // ev_04: 90 coins leave the cash store as a loan (lends)
+  g.at({ id: "ev_04" }, g => {
+    if (t < S.ev("ev_04") - 0.25) return;
+    const k = ease(t, S.ev("ev_04"), S.ev("ev_04") + 1.0);
+    const from = [S.vault.x + 85, S.vault.y + 150];
+    const to = [240, 700];
+    const p = arc(from, to, k, 120);
+    for (let i = 0; i < 9; i++) {
+      const d = i * 0.04;
+      const kk = clamp(k - d, 0, 1);
+      const q = arc(from, to, kk, 120);
+      g.circle(q[0] + (i % 3) * 16, q[1] - Math.floor(i / 3) * 16, 14, { fill: M, line: 3 });
+    }
+  });
+
+  // ev_07: loan coins turn into a house and stay locked there (cannot)
+  g.at({ id: "ev_07" }, g => {
+    if (t < S.ev("ev_07") - 0.25) return;
+    const k = ease(t, S.ev("ev_07"), S.ev("ev_07") + 0.8);
+    const cx = 240, cy = 700;
+    g.at({ x: cx, y: cy, s: 0.4 + 0.6 * k }, g => {
+      g.rect(0, 40, 160, 110, { fill: "#D9A441", round: 6, line: 4 });
+      g.shape([[-100, -10], [0, -90], [100, -10]], { fill: BD, line: 4 });
+      g.rect(0, 50, 36, 56, { fill: BD, round: 4, line: 3 });
+    });
+    g.lock = true;
+  });
+
+  // ev_11: Mia's coins flicker and shake as she clutches them (fears)
+  g.at({ id: "ev_11" }, g => {
+    if (t < S.ev("ev_11") - 0.25) return;
+    const k = ease(t, S.ev("ev_11"), S.ev("ev_11") + 0.6);
+    const sh = wave(t, 0.08, 6) * k;
+    const bx = S.mia.x + 60 + sh;
+    const by = S.mia.y - 120;
+    for (let i = 0; i < 6; i++) {
+      const fl = Math.sin(t * 40 + i * 2) > 0 ? 1 : 0.4;
+      g.circle(bx + (i % 3) * 12 - 12, by - Math.floor(i / 3) * 12, 13, { fill: M, line: 3, alpha: fl });
+    }
+  });
+
+  // ev_17: houses and coins sold cheap, pile shrinks (loss)
+  g.at({ id: "ev_17" }, g => {
+    if (t < S.ev("ev_17") - 0.25) return;
+    const k = ease(t, S.ev("ev_17"), S.ev("ev_17") + 1.2);
+    const n = Math.max(0, Math.round(10 * (1 - k)));
+    for (let i = 0; i < n; i++) {
+      const p = arc([S.vault.x + 85, S.vault.y + 150], [120, 900], k, 100);
+      g.circle(p[0] + (i % 4) * 14, p[1] - Math.floor(i / 4) * 14, 14, { fill: M, line: 3 });
+    }
+  });
+
+  // ev_19: state shield repays, coins flow back to Mia (repays)
+  g.at({ id: "ev_19" }, g => {
+    if (t < S.ev("ev_19") - 0.25) return;
+    const k = ease(t, S.ev("ev_19"), S.ev("ev_19") + 1.2);
+    const from = [200, 760];
+    const to = [S.mia.x + 60, S.mia.y - 120];
+    for (let i = 0; i < 8; i++) {
+      const kk = clamp(k - i * 0.05, 0, 1);
+      const p = arc(from, to, kk, 140);
+      g.circle(p[0] + (i % 4) * 14, p[1] - Math.floor(i / 4) * 14, 14, { fill: M, line: 3 });
+    }
+  });
+
+  // ev_21: central bank cash pile arrives and fills the bank's store (reason)
+  g.at({ id: "ev_21" }, g => {
+    if (t < S.ev("ev_21") - 0.25) return;
+    const k = ease(t, S.ev("ev_21"), S.ev("ev_21") + 1.0);
+    const from = [100, 560];
+    const to = [S.vault.x + 85, S.vault.y + 150];
+    const p = arc(from, to, k, 120);
+    for (let i = 0; i < 12; i++) {
+      const kk = clamp(k - i * 0.03, 0, 1);
+      const q = arc(from, to, kk, 120);
+      g.circle(q[0] + (i % 4) * 14, q[1] - Math.floor(i / 4) * 14, 14, { fill: M, line: 3 });
+    }
+  });
+}
+
+===== end =====
+Line 3 of the script was "It lends the other 90 to a builder or a shop." and is now "But that money sits in somebody's house, and nobody can pull it back today.".
+The events of line 3 were: [{"id": "ev_04", "line": 3, "word": "lends", "owner": "money", "what": "The other 90 coins leave the cash store as a loan."}, {"id": "ev_05", "line": 3, "word": "builder", "owner": "people", "what": "A builder and a shop owner appear and take the loan."}]
+They are now: [{"id": "ev_04", "line": 3, "word": "sits", "owner": "money", "what": "The other 90 coins leave the cash store and settle inside a house as a loan."}, {"id": "ev_05", "line": 3, "word": "somebody's", "owner": "people", "what": "A house owner appears, holding the loaned money."}]
+Change only what this touches. If your file needs no change answer with the one word UNCHANGED, otherwise with your WHOLE corrected file.

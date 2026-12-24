@@ -1,0 +1,120 @@
+function draw(g, t) {
+  // Mia: visible the whole video, stands at her home spot, her face changes with the story
+  const moodAt = t < S.ev("ev_05") ? "calm"
+    : t < S.ev("ev_10") ? "worried"
+    : t < S.ev("ev_18") ? "scared"
+    : "sad";
+
+  man(g, {
+    id: "mia",
+    x: S.mia.x,
+    y: S.mia.y,
+    h: S.mia.h,
+    shirt: S.col.mia,
+    hair: "#3a2a20",
+    skin: "#f2c9a0",
+    style: "long",
+    face: { mood: moodAt, talk: talking(t, line(2).s, line(2).e) },
+    do: [
+      land(t, "Mia", "ease", .6) > 0 ? point(ease(t, line(2).s, line(2).e), [S.door.x, 900]) : wavePose(0, t)
+    ]
+  });
+
+  // The queue: others stand on the ground to the right of Mia, feet on S.ground
+  const queueStart = S.ev("ev_12");
+  const queueGrow = S.ev("ev_13");
+  const count = t < S.ev("ev_05") ? 0
+    : t < queueStart ? 1
+    : t < S.ev("ev_15") ? 4
+    : 7;
+
+  for (let i = 0; i < count; i++) {
+    const x = 740 + i * 52;
+    const appear = i < 1 ? 1 : pop(t, S.ev("ev_12") + i * .15);
+    if (appear <= 0) continue;
+    const sit = t < S.ev("ev_06") && i > 0;
+    man(g, {
+      id: "people" + i,
+      x: x,
+      y: S.ground,
+      h: 230 + (i % 3) * 15,
+      shirt: S.col.people,
+      hair: "#2a2030",
+      skin: "#e8b890",
+      style: "short",
+      face: { mood: t >= S.ev("ev_11") && i > 1 ? "sad" : "calm", talk: null },
+      do: [
+        sit ? sitPose(1) : (t >= S.ev("ev_12") ? cheer(0, t) : wavePose(0, t))
+      ]
+    });
+  }
+
+  // Early arrivals in the crowd who get full stacks: a happy face at the counter
+  if (t >= S.ev("ev_10") && t < S.ev("ev_11")) {
+    man(g, {
+      id: "people_first",
+      x: S.mia.x - 90,
+      y: S.ground,
+      h: 230,
+      shirt: S.col.people,
+      hair: "#2a2030",
+      skin: "#e8b890",
+      style: "short",
+      face: { mood: "happy", talk: null },
+      do: [cheer(0, t)]
+    });
+  }
+}
+
+function drawTop(g, t) {
+  // Passers-by who join the line after the news (ev_15)
+  const joinK = ease(t, S.ev("ev_15"), S.ev("ev_15") + .8);
+  if (joinK > 0) {
+    man(g, {
+      id: "passer",
+      x: 1000 - joinK * 60,
+      y: S.ground,
+      h: 230,
+      shirt: S.col.people,
+      hair: "#2a2030",
+      skin: "#e8b890",
+      style: "short",
+      face: { mood: "shocked", talk: null },
+      do: [wavePose(joinK, t)]
+    });
+  }
+
+  // Mia leaves the counter with empty hands (ev_18)
+  const leaveK = ease(t, S.ev("ev_18"), S.ev("ev_18") + .9);
+  if (leaveK > 0) {
+    man(g, {
+      id: "mia_leave",
+      x: S.mia.x + leaveK * 120,
+      y: S.ground,
+      h: 270,
+      shirt: S.col.mia,
+      hair: "#3a2a20",
+      skin: "#f2c9a0",
+      style: "long",
+      face: { mood: "sad", talk: null },
+      do: [shrug(leaveK)]
+    });
+  }
+
+  // Mia keeps her money, calm (ev_21)
+  const calmK = pop(t, S.ev("ev_21"));
+  if (calmK > 0) {
+    man(g, {
+      id: "mia_calm",
+      x: S.mia.x,
+      y: S.mia.y,
+      h: S.mia.h,
+      shirt: S.col.mia,
+      hair: "#3a2a20",
+      skin: "#f2c9a0",
+      style: "long",
+      face: { mood: "calm", talk: null },
+      do: [hips(calmK)]
+    });
+  }
+}

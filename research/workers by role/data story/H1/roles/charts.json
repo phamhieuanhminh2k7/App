@@ -1,0 +1,60 @@
+{
+ "pictures": {
+  "1": {
+   "kind": "number",
+   "value": "nor.2025",
+   "unit": "%",
+   "note": "Norway 2025, new cars sold",
+   "say": "ninety-seven"
+  },
+  "2": {
+   "kind": "line",
+   "hero": "nor",
+   "unit": "%",
+   "top": 100,
+   "ticks": [
+    50,
+    100
+   ],
+   "stops": [
+    {
+     "year": 2011
+    },
+    {
+     "year": 2011,
+     "on": "one in a hundred"
+    },
+    {
+     "year": 2019,
+     "on": "fifty-six of every hundred by twenty nineteen"
+    }
+   ]
+  },
+  "3": "same",
+  "4": {
+   "kind": "columns",
+   "unit": "%",
+   "bars": [
+    {
+     "name": "Norway",
+     "value": "nor.2025",
+     "on": "ninety-seven",
+     "hero": true
+    },
+    {
+     "name": "China",
+     "value": "chn.2025",
+     "on": "fifty-three"
+    },
+    {
+     "name": "World",
+     "value": "wrl.2025",
+     "on": "twenty-five",
+     "nth": 2
+    }
+   ]
+  },
+  "5": "same"
+ },
+ "note": "Not changed: the number picture format has no count-up or timing field (only value, unit, note, say). Line 1's number stays on screen from the start and lights up on 'ninety-seven' (0.3-4.6 s). A count from 0 to 97 between 0.8 and 4.8 s needs a new animation field, which the renderer would have to support first."
+}

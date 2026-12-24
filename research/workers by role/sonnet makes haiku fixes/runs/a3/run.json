@@ -1,0 +1,21 @@
+{
+ "name": "a3",
+ "way": "a",
+ "subject": "fridge",
+ "faults": [
+  9,
+  1,
+  0
+ ],
+ "left": [],
+ "dollars": 0.6405019999999999,
+ "calls": 3,
+ "minutes": 4.6185000022252405,
+ "seconds_of_video": 62.28,
+ "hex_typed_in_drawing": 0,
+ "size": {
+  "LOOK": 3258,
+  "TABLE": 6347,
+  "DRAWING": 14473
+ }
+}

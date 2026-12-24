@@ -1,0 +1,15 @@
+```file:script.txt
+Mia's money is in the bank, yet most is not there.
+Of every 100 put in, it keeps 10 and lends 90.
+Normally, only a few people want their money back at once.
+Loans sit in houses and businesses, so calling them back is slow.
+Then a rumour says the bank may not have enough.
+Early arrivals get everything, but late ones may get nothing.
+So Mia hurries, even if she doubts the story.
+Her queue becomes news, and others rush to join it.
+The cash runs out, so the bank sells things fast, at a loss.
+Even a bank that was healthy before can now fail.
+Deposit insurance means the state promises to repay savers, up to a limit.
+A central bank can also lend the bank cash in a panic.
+Now Mia need not run, and the missing money can safely stay missing.
+```

@@ -1,0 +1,37 @@
+{
+ "crew": [
+  {
+   "name": "REX",
+   "colour": "red"
+  },
+  {
+   "name": "ODA",
+   "colour": "blue"
+  },
+  {
+   "name": "PIP",
+   "colour": "green"
+  },
+  {
+   "name": "SAM",
+   "colour": "yellow"
+  },
+  {
+   "name": "LENA",
+   "colour": "purple"
+  },
+  {
+   "name": "NINA",
+   "colour": "pink"
+  },
+  {
+   "name": "KAI",
+   "colour": "cyan"
+  },
+  {
+   "name": "TOBI",
+   "colour": "orange"
+  }
+ ],
+ "impostor": "REX"
+}

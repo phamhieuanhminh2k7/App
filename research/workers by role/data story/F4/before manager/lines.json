@@ -1,0 +1,24 @@
+{
+ "lines": [
+  {
+   "text": "Ninety-seven of every hundred new cars sold in Norway have a plug.",
+   "s": 0.3,
+   "e": 4.8
+  },
+  {
+   "text": "In twenty eleven, it was one point four.",
+   "s": 5.1,
+   "e": 9.1
+  },
+  {
+   "text": "In twenty fifteen, twenty-two; in twenty nineteen, fifty-six.",
+   "s": 9.4,
+   "e": 13.4
+  },
+  {
+   "text": "In twenty twenty-five: Norway ninety-seven, China fifty-three, the world twenty-five.",
+   "s": 13.7,
+   "e": 17.7
+  }
+ ]
+}

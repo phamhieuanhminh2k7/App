@@ -1,0 +1,32 @@
+{
+ "first": [
+  {
+   "k": "kit",
+   "t": "0.3 s: the voice says 'twenty twenty five' (line 1) and 2025 is not on the screen within a second"
+  },
+  {
+   "k": "kit",
+   "t": "12.7 s: the voice says 'twenty twenty five' (line 4) and 2025 is not on the screen within a second"
+  },
+  {
+   "k": "kit",
+   "t": "16.3 s: the voice says 'twenty twenty five' (line 5) and 2025 is not on the screen within a second"
+  },
+  {
+   "k": "kit",
+   "t": "16.6 s: the voice says 'twenty five' (line 5) and 25 is not on the screen within a second"
+  }
+ ],
+ "final": [
+  {
+   "k": "kit",
+   "t": "16.6 s: the voice says 'twenty five' (line 5) and 25 is not on the screen within a second"
+  }
+ ],
+ "fixed": [
+  {
+   "k": "kit",
+   "t": "16.6 s: the voice says 'twenty five' (line 5) and 25 is not on the screen within a second"
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+//== NEWPART
+// PART pumpArrow: arrows from the compressor to both coils; settings: row pumpArrow (times, start and end points, colour, width)
+const drawBeforePumpArrow = draw;
+draw = function (g, t) {
+  drawBeforePumpArrow(g, t);
+  g.cam({ x: P.camera[0], y: P.camera[1], zoom: 1 }, g => {
+    for (const r of rowsOf(null, "pumpArrow")) {
+      const a = T(r.from), b = T(r.to);
+      if (t < a || t >= b) continue;
+      const k = ease(t, a, a + 0.6);
+      g.at({ id: "pumpArrow", a: 1 - ease(t, b - 0.3, b) }, g => {
+        for (const q of r.arrows) g.arrow(q[0], q[1], { bend: 0, draw: k, color: C(r.color), w: r.width });
+      });
+    }
+  });
+};
+
+//== ROWS
+[
+  { "part": "arrow", "do": "pumpArrow", "from": "12", "to": "13:stops", "arrows": [[[870, 1100], [880, 905]], [[705, 1105], [560, 535]]], "color": "ink", "width": 18 }
+]

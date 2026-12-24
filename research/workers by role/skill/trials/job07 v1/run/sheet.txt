@@ -1,0 +1,12 @@
+SHARED SHEET. One 20 second upright video (1080x1920): a replay of the fool's mate on a drawn chess board.
+The game: 1. f3 e5 2. g4 Qh4 mate.
+Squares are written like a2, h4: files a-h from left to right, ranks 1-8 from bottom to top. White is at the bottom (ranks 1 and 2).
+Sides: "white", "black". Kinds: "king", "queen", "rook", "bishop", "knight", "pawn".
+Times are seconds, 0 to 20.
+Rhythm: the starting position stands at least 1.5 s; pieces slide one at a time; at least 1 s between moves; after the mate the mating line lights and holds to the end.
+Three roles, one file each:
+position = which piece stands where at second 0.
+moves = the four moves: from, to, when each slide starts and ends.
+callouts = the words on screen and the light at the end.
+Code draws the board, the pieces, the colours and all places. Nobody writes coordinates or pixels.
+Answer with only one JSON object: no prose, no comments. You may add a short field "note" if something could not be done. If something you need is not here, write "MISSING: name" in the note.

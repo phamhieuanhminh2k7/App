@@ -1,0 +1,19 @@
+{
+ "changed_shots": [
+  "S4",
+  "S5",
+  "S6"
+ ],
+ "looked": [
+  "narrator",
+  "backgrounds",
+  "cardwords",
+  "things",
+  "placer",
+  "camera",
+  "sound",
+  "backgrounds(repair)"
+ ],
+ "faults": [],
+ "shots_changed": 3
+}

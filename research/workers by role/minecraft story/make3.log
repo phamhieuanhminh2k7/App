@@ -1,0 +1,17 @@
+  C-nm 1 manager-sheet sonnet ok=True $0.0111 5.73s 
+  C-hm 1 manager-sheet haiku ok=True $0.0020 17.29s 
+  C-nm 1 world haiku ok=True $0.0022 15.63s 
+  C-nm 1 story haiku ok=True $0.0006 3.13s 
+  C-hm 1 world haiku ok=True $0.0018 12.68s 
+  C-hm 1 story haiku ok=True $0.0014 9.96s 
+  C-nm 1 direction haiku ok=True $0.0064 53.76s 
+  C-hm 1 direction haiku ok=True $0.0048 40.64s 
+  C-nm 1 direction haiku ok=True $0.0013 8.38s 
+  C-nm 1 story haiku ok=True $0.0013 8.59s 
+  C-nm 1 direction haiku ok=True $0.0019 15.06s 
+C-nm research/workers by role/minecraft story/C-nm 1 first 8 final 0 {'kind': 'C-nm', 'repaired_by': ['story', 'direction', 'direction'], 'minutes': 1.7, 'job': 'ok'}
+  C-hm 1 direction haiku ok=True $0.0099 82.57s 
+  C-hm 1 direction haiku ok=True $0.0058 52.48s 
+  C-hm 1 manager-look haiku ok=True $0.0006 8.04s 
+  C-hm 1 direction haiku ok=True $0.0032 26.01s 
+C-hm research/workers by role/minecraft story/C-hm 1 first 6 final 2 {'kind': 'C-hm', 'repaired_by': ['direction', 'direction'], 'verdict': "no: direction: Move Pip so he reaches within 1.8 blocks of Mara by 5 s, as step 1 requires, and keep him, Jonas, and Hale off each other's blocks and out of the bricks.", 'look_change_faults': [4, 2], 'minutes': 4.17, 'job': 'ok'}

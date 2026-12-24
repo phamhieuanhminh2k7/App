@@ -1,0 +1,34 @@
+```js
+function draw(g, t) {
+  const W = S.col.water;
+
+  g.at({ id: "tankwater" }, g => {
+    level(g, S.geo.tankPts, { k: S.tankK(t), color: W });
+  });
+
+  g.at({ id: "bowlwater" }, g => {
+    level(g, S.geo.bowl, { k: S.bowlK(t), color: W });
+    const falling = sm(t, 5.9, 6.1) - sm(t, 8.4, 8.6);
+    if (falling > 0.001) {
+      g.line(S.geo.down.pts, { w: S.geo.down.w - 10, color: W, line: 0, draw: falling });
+    }
+  });
+
+  const pk = S.pipeK(t);
+  if (pk > 0.001) {
+    g.at({ id: "pipewater" }, g => {
+      g.line(S.geo.pipe.pts, { w: S.geo.pipe.w - 14, color: W, line: 0, draw: pk });
+    });
+  }
+
+  if (t >= 14.0 && t < 19.9) {
+    const open = S.tapOpen(t);
+    if (open > 0.001) {
+      const yEnd = 854 - S.tankK(t) * 368;
+      g.at({ id: "tapflow" }, g => {
+        g.line([[225, 520], [225, yEnd]], { w: 14, color: W, line: 0, draw: open });
+      });
+    }
+  }
+}
+```

@@ -1,0 +1,42 @@
+{
+ "run": "D2",
+ "manager_model": "sonnet",
+ "end_look": true,
+ "faults_first": 16,
+ "sent_back": {
+  "camera": 4,
+  "distance": 1,
+  "names": 4,
+  "stops": 7
+ },
+ "faults_repaired": 17,
+ "manager": {
+  "ok": false,
+  "role": "camera",
+  "change": "Keep every spoken place and its label inside x 40-1040, y 180-1150. Widen or recentre S3 so the Atlantic and the route show. While following, keep the Cape, then Malindi, above y 1150 and clear of the edges. Frame S2 and S6 so the Calicut and India names aren't cut off at the right."
+ },
+ "faults_final": 15,
+ "seconds_making": 227.4,
+ "kinds_final": [
+  "tool: THE START is empty",
+  "tool: ONE OVER THE OTHER",
+  "tool: ONE OVER THE OTHER",
+  "tool: CUT OFF",
+  "tool: CUT OFF",
+  "tool: CUT OFF",
+  "tool: CUT OFF",
+  "tool: UNDER THE SUBTITLES",
+  "tool: TOO LOW",
+  "tool: CUT OFF",
+  "tool: CUT OFF",
+  "tool: THE MAP IS EMPTY from 0.0 to 1.5 s",
+  "camera does not show what is spoken",
+  "name at a wrong place",
+  "words on the subtitles"
+ ],
+ "calls": 12,
+ "dollars": 0.04918,
+ "manager_dollars": 0.03003,
+ "max_tokens_in": 4346,
+ "cache_read": 22257
+}

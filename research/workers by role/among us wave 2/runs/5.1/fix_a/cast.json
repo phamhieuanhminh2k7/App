@@ -1,0 +1,37 @@
+{
+ "crew": [
+  {
+   "name": "VIKTOR",
+   "colour": "red"
+  },
+  {
+   "name": "LENA",
+   "colour": "blue"
+  },
+  {
+   "name": "DEV",
+   "colour": "green"
+  },
+  {
+   "name": "OSCAR",
+   "colour": "yellow"
+  },
+  {
+   "name": "IRIS",
+   "colour": "purple"
+  },
+  {
+   "name": "TOMAS",
+   "colour": "orange"
+  },
+  {
+   "name": "NORA",
+   "colour": "pink"
+  },
+  {
+   "name": "KAI",
+   "colour": "cyan"
+  }
+ ],
+ "impostor": "VIKTOR"
+}

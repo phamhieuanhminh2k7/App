@@ -1,0 +1,2 @@
+{"role": "alone", "model": "haiku", "model_ids": ["claude-haiku-5-5"], "in": 2296, "out": 17873, "cache_written": 0, "cache_read": 0, "dollars": 0.0091661, "seconds": 81.88, "start": 1798105275.34, "try": 1, "ok": true, "error": "", "think": false, "effort": null, "plain": false}
+{"role": "alone", "model": "haiku", "model_ids": ["claude-haiku-5-5"], "in": 4231, "out": 2920, "cache_written": 0, "cache_read": 0, "dollars": 0.0018831, "seconds": 16.48, "start": 1798105362.59, "try": 1, "ok": true, "error": "", "think": false, "effort": null, "plain": false}

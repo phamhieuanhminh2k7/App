@@ -1,0 +1,40 @@
+```js
+function draw(g, t) {
+  const W = S.col.water;
+
+  // tank water: surface falls at 6.0-8.4 s, rises at 17.2-19.6 s
+  const tk = S.tankK(t);
+  g.at({ id: "tankwater" }, g => {
+    level(g, S.geo.tankPts, { k: tk, color: W });
+  });
+
+  // bowl water: rises at 6.0-8.4 s, drains at 11.8-13.9 s; falling water while the flush runs
+  const bk = S.bowlK(t);
+  g.at({ id: "bowlwater" }, g => {
+    level(g, S.geo.bowl, { k: bk, color: W });
+    const falling = sm(t, 5.9, 6.1) - sm(t, 8.4, 8.6);
+    if (falling > 0.001) {
+      g.line(S.geo.down.pts, { w: S.geo.down.w - 10, color: W, line: 0, draw: falling });
+    }
+  });
+
+  // pipe water: climbs into the bent pipe at 8.8-11.4 s, pulled away at 11.8-13.9 s
+  const pk = S.pipeK(t);
+  g.at({ id: "pipewater" }, g => {
+    if (pk > 0.001) {
+      g.line(S.geo.pipe.pts, { w: S.geo.pipe.w - 14, color: W, line: 0, draw: pk });
+    }
+  });
+
+  // tap stream: only while the tap is open (14.0 to 19.9 s), from the outlet down to the tank water surface
+  if (t >= 14.0 && t < 19.9) {
+    const open = S.tapOpen(t);
+    if (open > 0.001) {
+      const yEnd = S.geo.tank.y1 + 14 - tk * (S.geo.tank.y1 - S.geo.tank.y0 + 28);
+      g.at({ id: "tapflow" }, g => {
+        g.line([S.geo.tap.outlet, [S.geo.tap.outlet[0], yEnd]], { w: 14, color: W, line: 0, draw: open });
+      });
+    }
+  }
+}
+```

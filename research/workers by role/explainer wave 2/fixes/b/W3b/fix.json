@@ -1,0 +1,30 @@
+{
+ "name": "W3b",
+ "fix": "b",
+ "looked_again": [
+  "compressor"
+ ],
+ "named_by_code": [
+  "compressor"
+ ],
+ "changed": [
+  "compressor"
+ ],
+ "dollars": 0.00142,
+ "model_seconds": 7.8,
+ "calls": 1,
+ "faults_before": 9,
+ "faults_after": 9,
+ "types": [
+  "ACT:compressor",
+  "MISSING:compressor",
+  "RUN:compressor",
+  "RUN:coolant",
+  "RUN:labels",
+  "WORDS:hot coil"
+ ],
+ "acts_lost": [],
+ "compressor_area_x": 0.0,
+ "main_colour_after": [],
+ "seconds_where_other_parts_changed": 0
+}

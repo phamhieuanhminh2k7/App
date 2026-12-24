@@ -1,0 +1,20 @@
+```js
+function draw(g, t) {}
+
+function drawTop(g, t) {
+  // Only one label at a time: ev_09 gives way to ev_18.
+  // ev_09 uses "HEARSAY" rather than the subtitle word "rumour".
+  // ev_18 uses "DEPOSITS INSURED" rather than the subtitle word "limit".
+  const fadeIn9 = ease(t, S.ev("ev_09") - 0.25, S.ev("ev_09") + 0.15);
+  const fadeOut9 = ease(t, S.ev("ev_18") - 0.6, S.ev("ev_18") - 0.3);
+  const fadeIn18 = ease(t, S.ev("ev_18") - 0.25, S.ev("ev_18") + 0.15);
+
+  g.at({ id: "ev_09", x: 540, y: 250, a: fadeIn9 * (1 - fadeOut9) }, g => {
+    g.text(0, 0, "HEARSAY", { size: 120, color: S.col.ink, plate: S.col.paper });
+  });
+
+  g.at({ id: "ev_18", x: 540, y: 250, a: fadeIn18 }, g => {
+    g.text(0, 0, "DEPOSITS INSURED", { size: 90, color: S.col.ink, plate: S.col.paper });
+  });
+}
+```

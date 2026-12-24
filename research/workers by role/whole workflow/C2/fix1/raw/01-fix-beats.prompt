@@ -1,0 +1,21 @@
+YOUR ROLE: beats. You write the EVENT LIST of the picture: what is SEEN to happen, on which word. 16 to 22 events, in order, every line 1 to 3 of them. JSON list: {"id": "ev_01", "line": 1, "word": "one word of that line", "owner": "bank"|"people"|"money"|"labels", "what": "one short sentence: what appears or changes"}. Owners: bank = the building, its door, its cash store; people = Mia and every other person, the queue; money = coins and notes that move, loans, houses, the central bank's cash, the protection; labels = written words and numbers (at most 8 events).
+
+THE SCRIPT (line number, then the sentence):
+1. Your savings are in a bank, and the bank does not have them all.
+2. Mia puts 100 in, and the bank keeps 10 and lends 90.
+3. But that money sits in somebody's house, and nobody can pull it back today.
+4. But a loan cannot be called back quickly, it sits in houses.
+5. Then a rumour spreads the bank may not have enough cash.
+6. Mia hears it and fears she will lose her savings.
+7. First comers get everything, later ones may get nothing.
+8. The queue becomes news, and others see it and join.
+9. The bank runs out of cash and must sell things fast at a loss.
+10. Even a healthy bank can fail in a panic.
+11. Deposit insurance repays up to a limit, so Mia stays calm.
+12. The central bank can lend cash whenever needed.
+13. Mia keeps her money, because no one has a reason to run.
+Stressed words: {"1": "savings", "2": "lends", "3": "nobody", "4": "cannot", "5": "rumour", "6": "fears", "7": "First", "8": "queue", "9": "sell", "10": "healthy", "11": "insurance", "12": "central", "13": "reason"}
+
+ONE LINE CHANGED. Line 3 of the script was "This works because few people ask for their money at once." and is now "But that money sits in somebody's house, and nobody can pull it back today.".
+The events of line 3 were: [{"id": "ev_05", "line": 3, "word": "few", "owner": "people", "what": "Only two people wait at the bank counter."}]
+Answer with ONLY a JSON list of the events of line 3 as they should be now (keep an id when the event stays; change its word to one of the new line).

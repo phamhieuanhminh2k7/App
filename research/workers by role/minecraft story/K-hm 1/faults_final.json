@@ -1,0 +1,38 @@
+[
+ [
+  "set",
+  "block-unknown",
+  "setblock 3000 -56 8 minecraft:oak_wall_sign[facing=north]",
+  "unknown block id minecraft:oak_wall_sign[facing=north]"
+ ],
+ [
+  "move",
+  "in-block",
+  "pip",
+  "pip is inside a block (grass_block at 3010,-60,14) at second 0.0, standing at (3010.5,14.5)"
+ ],
+ [
+  "move",
+  "in-block",
+  "mara",
+  "mara is inside a block (grass_block at 3002,-60,14) at second 0.0, standing at (3002.5,14.5)"
+ ],
+ [
+  "move",
+  "in-block",
+  "jonas",
+  "jonas is inside a block (grass_block at 3008,-60,18) at second 0.0, standing at (3008.5,18.5)"
+ ],
+ [
+  "move",
+  "in-block",
+  "hale",
+  "hale is inside a block (bricks at 2998,-60,4) at second 0.0, standing at (2998.5,4.5)"
+ ],
+ [
+  "camera",
+  "not-seen",
+  "line3 jonas",
+  "line 3 speaks of jonas, who is seen only 47% of that line: out of the picture (shot 3)"
+ ]
+]

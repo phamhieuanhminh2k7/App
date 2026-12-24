@@ -1,0 +1,91 @@
+{
+ "look": {
+  "font": "impact",
+  "ground": "paper",
+  "text": "ink",
+  "colours": {
+   "paper": "#F2EEE6",
+   "ink": "#16161A",
+   "accent": "#E5391C",
+   "night": "#12131A",
+   "light": "#F2EEE6",
+   "hot": "#FF5A36",
+   "blue": "#1E37D8",
+   "white": "#FFFFFF",
+   "sun": "#FFD84A"
+  }
+ },
+ "screens": {
+  "1": {
+   "ground": "paper",
+   "text": "ink",
+   "words": {
+    "one": "blue"
+   }
+  },
+  "2": {
+   "ground": "paper",
+   "text": "ink",
+   "words": {
+    "two": "blue"
+   }
+  },
+  "3": {
+   "ground": "paper",
+   "text": "ink",
+   "words": {
+    "four": "blue"
+   }
+  },
+  "4": {
+   "ground": "paper",
+   "text": "ink"
+  },
+  "5": {
+   "ground": "paper",
+   "text": "ink",
+   "words": {
+    "doubling": "blue"
+   }
+  },
+  "6": {
+   "ground": "night",
+   "text": "light",
+   "words": {
+    "512": "hot"
+   }
+  },
+  "7": {
+   "ground": "night",
+   "text": "light",
+   "words": {
+    "million": "hot"
+   }
+  },
+  "8": {
+   "ground": "night",
+   "text": "light",
+   "words": {
+    "full": "hot"
+   }
+  },
+  "9": {
+   "ground": "paper",
+   "text": "ink",
+   "words": {
+    "Doubling": "blue"
+   }
+  },
+  "10": {
+   "ground": "paper",
+   "text": "ink"
+  },
+  "11": {
+   "ground": "blue",
+   "text": "white",
+   "words": {
+    "explodes": "sun"
+   }
+  }
+ }
+}

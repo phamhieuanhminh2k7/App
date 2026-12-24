@@ -1,0 +1,35 @@
+{
+ "run": "C4h",
+ "manager_model": "haiku",
+ "end_look": true,
+ "faults_first": 12,
+ "sent_back": {
+  "marks": 7,
+  "camera": 4,
+  "route": 1
+ },
+ "faults_repaired": 7,
+ "manager": {
+  "ok": false,
+  "role": "marks",
+  "change": "Move the Lisbon, Cape of Good Hope and Malindi dots and their names inside x 40-1040 and y 180-1150, so none is cut off at the picture edge. Keep every label clear of the subtitle band y 1180-1320, and keep labels off each other."
+ },
+ "faults_final": 9,
+ "seconds_making": 220.7,
+ "kinds_final": [
+  "tool: ONE OVER THE OTHER",
+  "tool: CUT OFF",
+  "tool: CUT OFF",
+  "tool: UNDER THE SUBTITLES",
+  "tool: TOO LOW",
+  "tool: CUT OFF",
+  "tool: THE MAP IS EMPTY from 0.0 to 1.5 s",
+  "the moving ship is out of the picture",
+  "words on the subtitles"
+ ],
+ "calls": 9,
+ "dollars": 0.01851,
+ "manager_dollars": 0.0036,
+ "max_tokens_in": 4804,
+ "cache_read": 14262
+}

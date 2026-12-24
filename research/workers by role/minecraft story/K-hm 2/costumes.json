@@ -1,0 +1,64 @@
+{
+ "characters": [
+  {
+   "id": "pip",
+   "name": "Pip",
+   "skin": {
+    "skin_colour": "#e8b98a",
+    "hair_colour": "#5a3a1e",
+    "hair_style": "short messy hair, flat on top, a loose fringe falling over the forehead",
+    "eye_colour": "#3b6e8f",
+    "top_colour": "#c0392b",
+    "top_detail": "a white newspaper stripe across the chest, from the left shoulder to the right hip, with black letters 'DAILY' in the stripe",
+    "legs_colour": "#3d3d5c",
+    "shoes_colour": "#2b1d12",
+    "mark": "a satchel of folded papers hanging from his right shoulder, bright white against the red top"
+   }
+  },
+  {
+   "id": "mara",
+   "name": "Mara",
+   "skin": {
+    "skin_colour": "#f0c9a0",
+    "hair_colour": "#2a2a2a",
+    "hair_style": "long hair pulled back into a low bun at the nape of the neck",
+    "eye_colour": "#5c4033",
+    "top_colour": "#1a1a1a",
+    "top_detail": "a long black dress with a small white lace collar at the neck and a thin silver button line down the front",
+    "legs_colour": "#1a1a1a",
+    "shoes_colour": "#101010",
+    "mark": "a black veil hanging from the back of her head to her shoulders, with a grey band at its edge"
+   }
+  },
+  {
+   "id": "jonas",
+   "name": "Jonas",
+   "skin": {
+    "skin_colour": "#c68642",
+    "hair_colour": "#1c1410",
+    "hair_style": "very short cropped hair, shaved close at the sides, a flat top",
+    "eye_colour": "#3a2a1a",
+    "top_colour": "#2f6fb0",
+    "top_detail": "a blue work jacket with a yellow anchor drawn on the back, and two yellow stripes on each sleeve",
+    "legs_colour": "#4a4a4a",
+    "shoes_colour": "#2a2a2a",
+    "mark": "a wide yellow hook and rope coiled over his left shoulder, visible from afar"
+   }
+  },
+  {
+   "id": "hale",
+   "name": "Hale",
+   "skin": {
+    "skin_colour": "#e0b08a",
+    "hair_colour": "#9c9c9c",
+    "hair_style": "grey hair combed straight back, with short sideburns and a neat trimmed grey beard",
+    "eye_colour": "#2e4a3a",
+    "top_colour": "#1e5b3a",
+    "top_detail": "a dark green long coat with gold buttons down the front and a gold watch chain across the waistcoat",
+    "legs_colour": "#2a2a2a",
+    "shoes_colour": "#111111",
+    "mark": "a tall black top hat with a thin gold band around it"
+   }
+  }
+ ]
+}

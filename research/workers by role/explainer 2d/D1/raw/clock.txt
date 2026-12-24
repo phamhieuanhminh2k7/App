@@ -1,0 +1,31 @@
+```javascript
+// ===== CLOCK: what happens when (seconds from the narrator's lines) =====
+// smooth 0..1 step between seconds a and b (smoothstep)
+const sm = (t, a, b) => {
+  if (t <= a) return 0;
+  if (t >= b) return 1;
+  const u = (t - a) / (b - a);
+  return u * u * (3 - 2 * u);
+};
+
+// tank: full 0.75 at rest; drains to low 0.2 (line 3, 6.0-8.6); refills to full (line 7, 15.5-19.4)
+S.tankK = t => 0.75 - 0.55 * sm(t, 6.0, 8.6) + 0.55 * sm(t, 15.5, 19.4);
+
+// bowl: rest 0.59; rises to high 0.8 (line 3); drains to low 0.15 (line 5, 11.8-13.9); refills to rest (line 7)
+S.bowlK = t => 0.59 + 0.21 * sm(t, 6.0, 8.4) - 0.65 * sm(t, 11.8, 13.9) + 0.44 * sm(t, 16.8, 19.6);
+
+// pipe: rest 0.25; fills to 1 over line 4 (8.8-11.4); held full; empties back to rest as it is pulled away (12.4-13.9)
+S.pipeK = t => 0.25 + 0.75 * sm(t, 8.8, 11.4) - 0.75 * sm(t, 12.4, 13.9);
+
+// flap: closed 0; lifted by the handle (3.4-4.8), stays up while water flows; closed again in line 6 (14.2-15.0)
+S.flapUp = t => sm(t, 3.4, 4.8) - sm(t, 14.2, 15.0);
+
+// handle: rest 0; pushed during line 2 (3.0-3.8), held, returns to rest by 5.6
+S.handleTurn = t => sm(t, 3.0, 3.8) - sm(t, 4.8, 5.6);
+
+// tap: closed until the float drops; opens at 14.0 (pours from 14.0), closes when the tank is full again (18.9-19.4)
+S.tapOpen = t => sm(t, 14.0, 14.6) - sm(t, 18.9, 19.4);
+
+// float: the y of the ball's middle = the tank water's surface for the current tank level, as level() computes it
+S.floatY = t => S.geo.surf(S.geo.tankWater, S.tankK(t));
+```

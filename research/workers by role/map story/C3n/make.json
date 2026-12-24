@@ -1,0 +1,32 @@
+{
+ "run": "C3n",
+ "manager_model": "sonnet",
+ "end_look": false,
+ "faults_first": 14,
+ "sent_back": {
+  "marks": 10,
+  "camera": 3,
+  "route": 1
+ },
+ "faults_repaired": 10,
+ "manager": {},
+ "faults_final": 10,
+ "seconds_making": 183.8,
+ "kinds_final": [
+  "tool: ONE OVER THE OTHER",
+  "tool: CUT OFF",
+  "tool: CUT OFF",
+  "tool: CUT OFF",
+  "tool: CUT OFF",
+  "tool: CUT OFF",
+  "tool: THE MAP IS EMPTY from 0.0 to 1.5 s",
+  "tool: TOO SHORT TO READ",
+  "route misses a stop or has the wrong order",
+  "the moving ship is out of the picture"
+ ],
+ "calls": 7,
+ "dollars": 0.03326,
+ "manager_dollars": 0.01656,
+ "max_tokens_in": 5239,
+ "cache_read": 12390
+}

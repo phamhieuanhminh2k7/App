@@ -1,0 +1,84 @@
+{
+ "screens": {
+  "1": {
+   "shapes": [],
+   "rows": [
+    {
+     "row": "dots",
+     "n": 1,
+     "lit": 1,
+     "cols": 1,
+     "h": 120,
+     "colour": "yellow",
+     "at": "one",
+     "until": "today.",
+     "after": "today."
+    }
+   ]
+  },
+  "2": {
+   "shapes": [],
+   "rows": [
+    {
+     "row": "dots",
+     "n": 2,
+     "lit": 2,
+     "cols": 2,
+     "h": 120,
+     "colour": "yellow",
+     "at": "Tomorrow,",
+     "until": "two.",
+     "after": "two."
+    }
+   ]
+  },
+  "3": {
+   "shapes": [],
+   "rows": [
+    {
+     "row": "dots",
+     "n": 4,
+     "lit": 4,
+     "cols": 4,
+     "h": 120,
+     "colour": "yellow",
+     "at": "Then",
+     "until": "four.",
+     "after": "four."
+    }
+   ]
+  },
+  "6": {
+   "shapes": [],
+   "rows": [
+    {
+     "row": "dots",
+     "n": 20,
+     "lit": 10,
+     "cols": 10,
+     "h": 200,
+     "colour": "wine",
+     "at": "On",
+     "until": "coins.",
+     "after": "coins."
+    }
+   ]
+  },
+  "8": {
+   "shapes": [],
+   "rows": [
+    {
+     "row": "dots",
+     "n": 60,
+     "lit": 60,
+     "cols": 10,
+     "h": 340,
+     "colour": "wine",
+     "at": "Your",
+     "until": "full.",
+     "after": "full."
+    }
+   ]
+  }
+ }
+}

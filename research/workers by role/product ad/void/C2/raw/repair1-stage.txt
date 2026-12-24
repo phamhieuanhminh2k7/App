@@ -1,0 +1,51 @@
+function draw(t, g) {
+  var m = S.moment(t);
+  var e = S.ease(t, m.from, m.from + S.IN);
+
+  // Normal pot anchor: stands on y 1600.
+  var BX = 540;
+  var BY = 1600;
+
+  var s = 0.9;
+  var dx = 0;
+  var dy = 0;
+
+  if (m.name === "hook") {
+    s = 1.4;
+  }
+
+  if (m.move === "rise") {
+    dy = (1 - e) * 35;
+  } else if (m.move === "drop") {
+    dy = -(1 - e) * 35;
+  } else if (m.move === "slide_left") {
+    dx = (1 - e) * 80;
+  } else if (m.move === "slide_right") {
+    dx = -(1 - e) * 80;
+  } else if (m.move === "pop") {
+    if (m.name === "hook") {
+      s = 1.4 * (0.5 + 0.5 * e);
+    } else {
+      s = 0.9 * (0.8 + 0.2 * e);
+    }
+  }
+
+  var level = 0.8;
+  if (m.name === "hook") {
+    level = 1.0;
+  } else if (m.name === "p1") {
+    level = 1.0 - 0.65 * S.ease(t, 3.0, 7.0);
+  } else if (m.name === "p2") {
+    level = 0.35 + 0.45 * S.ease(t, 7.0, 10.6);
+  }
+
+  g.group("bg", function () {
+    g.rect(0, 0, 1080, 1920, { fill: S.col.cream });
+  });
+
+  g.group("product", function () {
+    g.at(BX + dx, BY + dy, s, function () {
+      S.pot(g, level);
+    });
+  });
+}

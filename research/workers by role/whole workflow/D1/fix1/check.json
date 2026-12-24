@@ -1,0 +1,203 @@
+{
+ "n": 2,
+ "faults": [
+  {
+   "job": "script",
+   "role": "lines",
+   "type": "SCRIPT",
+   "msg": "fact 2 is missing or comes too early (looked for few|same (time|day|moment)|at once|all at|together from line 2 on)"
+  },
+  {
+   "job": "picture",
+   "role": "labels",
+   "type": "EVENT",
+   "msg": "event ev_14 (\"A headline BANK RUN flashes on a screen.\") is never drawn: draw it inside g.at({ id: \"ev_14\" }, ...) from S.ev(\"ev_14\")"
+  }
+ ],
+ "cues": [
+  {
+   "event": "ev_02",
+   "sound": "standin-coin-clink",
+   "at": 5.6
+  },
+  {
+   "event": "ev_08",
+   "sound": "standin-murmur",
+   "at": 22.1
+  },
+  {
+   "event": "ev_12",
+   "sound": "standin-footsteps",
+   "at": 31.75
+  },
+  {
+   "event": "ev_14",
+   "sound": "standin-paper-flip",
+   "at": 36.18
+  },
+  {
+   "event": "ev_17",
+   "sound": "standin-door-shut",
+   "at": 44.94
+  },
+  {
+   "event": "ev_20",
+   "sound": "standin-soft-chime",
+   "at": 53.06
+  }
+ ],
+ "events": [
+  "ev_01 line 1 \"ten\" 1.9s money: Ten coins stay in the bank's cash store while ninety coins drift out. -> drawn 1.8s x 98..469 y 678..900",
+  "ev_02 line 2 \"Mia\" 5.6s people: Mia walks in and deposits a stack of coins. -> drawn 5.4s x 670..710 y 908..1020",
+  "ev_03 line 2 \"lends\" 9.7s money: Ninety coins leave the bank as a loan to a business. -> drawn 9.6s x 367..903 y 476..915",
+  "ev_04 line 2 \"100\" 6.7s labels: A label reads 100 above Mia's stack. -> drawn 6.8s x 391..675 y 358..835",
+  "ev_05 line 3 \"house\" 13.1s money: Coins slide into a house and stay there, locked in place. -> drawn 13.0s x 382..757 y 651..948",
+  "ev_06 line 3 \"back\" 15.3s people: Mia reaches for her money, and her hand stops short. -> drawn 15.2s x 586..614 y 946..974",
+  "ev_07 line 4 \"sits\" 20.1s money: The ninety coins sit locked inside a business building. -> drawn 20.0s x 696..903 y 476..730",
+  "ev_08 line 5 \"rumour\" 22.1s labels: A speech bubble reads: the bank may fail. -> drawn 22.2s x 327..722 y 189..331",
+  "ev_09 line 5 \"enough\" 24.7s bank: The cash store shows only a few coins, not enough. -> drawn 24.6s x 106..383 y 984..1055",
+  "ev_10 line 6 \"first\" 26.9s people: The first people at the counter receive full stacks. -> drawn 26.8s x 750..838 y 1034..1118",
+  "ev_11 line 6 \"later\" 28.7s people: Later people get empty hands. -> drawn 28.6s x 738..1001 y 897..1127",
+  "ev_12 line 7 \"hurries\" 31.8s people: Everyone runs to the door, Mia among them. -> drawn 31.6s x 951..1093 y 898..1127",
+  "ev_13 line 7 \"growing\" 33.4s people: The line at the door grows longer and longer. -> drawn 33.2s x 949..1055 y 888..1127",
+  "ev_14 line 8 \"news\" 36.2s labels: A headline BANK RUN flashes on a screen. -> NOT DRAWN",
+  "ev_15 line 8 \"join\" 38.2s people: Passers-by see the line and walk over to join. -> drawn 38.0s x 991..1093 y 898..1127",
+  "ev_16 line 9 \"assets\" 42.3s money: The bank sells its houses cheaply, at a loss. -> drawn 42.2s x 540..1033 y 571..1063",
+  "ev_17 line 10 \"healthy\" 44.9s bank: The building looks solid, then its door slams shut. -> drawn 44.8s x 451..568 y 906..1123",
+  "ev_18 line 10 \"nothing\" 48.3s people: Mia leaves the counter with empty hands. -> drawn 48.2s x 563..681 y 858..1127",
+  "ev_19 line 11 \"limit\" 52.1s labels: A label marks a ceiling on the repayment amount. -> drawn 52.2s x 616..1015 y 268..395",
+  "ev_20 line 11 \"central\" 53.1s money: A central bank's cash pours in to refill the store. -> drawn 53.0s x 106..1060 y 391..1056",
+  "ev_21 line 12 \"reason\" 56.7s people: Mia calmly keeps her money, with no reason to run. -> drawn 56.8s x 753..842 y 865..941"
+ ],
+ "colours": {
+  "bank": [
+   47,
+   107,
+   216
+  ],
+  "mia": [
+   55,
+   41,
+   38
+  ],
+  "people": [
+   232,
+   184,
+   144
+  ],
+  "ev_01": [
+   47,
+   166,
+   106
+  ],
+  "ev_02": [
+   47,
+   166,
+   106
+  ],
+  "ev_03": [
+   27,
+   63,
+   133
+  ],
+  "ev_04": [
+   34,
+   48,
+   74
+  ],
+  "ev_05": [
+   47,
+   166,
+   106
+  ],
+  "ev_06": [
+   47,
+   166,
+   106
+  ],
+  "ev_07": [
+   27,
+   63,
+   133
+  ],
+  "ev_08": [
+   34,
+   48,
+   74
+  ],
+  "ev_09": [
+   47,
+   166,
+   106
+  ],
+  "ev_10": [
+   47,
+   166,
+   106
+  ],
+  "ev_11": [
+   232,
+   184,
+   144
+  ],
+  "ev_12": [
+   232,
+   184,
+   144
+  ],
+  "ev_13": [
+   232,
+   184,
+   144
+  ],
+  "ev_15": [
+   232,
+   184,
+   144
+  ],
+  "ev_16": [
+   27,
+   63,
+   133
+  ],
+  "ev_17": [
+   27,
+   63,
+   133
+  ],
+  "ev_18": [
+   55,
+   41,
+   38
+  ],
+  "ev_19": [
+   34,
+   48,
+   74
+  ],
+  "ev_20": [
+   47,
+   166,
+   106
+  ]
+ },
+ "texts": [
+  "100 coins",
+  "the bank may fail",
+  "ceiling"
+ ],
+ "stills": [
+  25,
+  25,
+  26,
+  27,
+  18,
+  23,
+  16,
+  22,
+  25,
+  23,
+  28,
+  25
+ ]
+}

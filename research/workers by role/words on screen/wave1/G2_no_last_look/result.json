@@ -1,0 +1,50 @@
+{
+ "name": "G2_no_last_look",
+ "cfg": {
+  "set": "E",
+  "look": false
+ },
+ "first_faults": 7,
+ "first_seconds": 57.1,
+ "made_faults": 9,
+ "made_types": {
+  "word not on its second": 3,
+  "big word not big": 3,
+  "words on each other": 3
+ },
+ "first_types": {
+  "word not on its second": 3,
+  "big word not big": 4
+ },
+ "making_seconds": 108.6,
+ "making": {
+  "calls": 8,
+  "dollars": 0.02630074,
+  "manager": 0.014588,
+  "seconds_work": 154.67,
+  "max_in": 3679,
+  "cache_read": 11154
+ },
+ "review": "",
+ "fix_seconds": 24.3,
+ "fix": {
+  "calls": 2,
+  "dollars": 0.0031916899999999996,
+  "manager": 0.0023,
+  "seconds_work": 21.97,
+  "max_in": 3638,
+  "cache_read": 1859
+ },
+ "fix_faults": 9,
+ "fix_applied": true,
+ "fix_roles": [
+  "colour"
+ ],
+ "changed_elsewhere": 0,
+ "log": [
+  "first: 7 faults",
+  "make_repair1: 9 faults",
+  "make_repair2: 9 faults",
+  "fix: 9 faults"
+ ]
+}

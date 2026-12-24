@@ -1,0 +1,23 @@
+{
+ "sounds": [
+  {
+   "res": "sound-pencil-writing",
+   "at": 0.5,
+   "for": "T1"
+  },
+  {
+   "res": "sound-pencil-writing",
+   "at": 4.0,
+   "for": "T2"
+  },
+  {
+   "res": "sound-camera-shutter",
+   "at": 16.79,
+   "for": "T3"
+  }
+ ],
+ "music": null,
+ "missing": [
+  "background music: the only music card (music-baroque-strings) has licence not stated, so it is not allowed"
+ ]
+}

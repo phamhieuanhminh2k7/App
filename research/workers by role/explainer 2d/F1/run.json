@@ -1,0 +1,30 @@
+{
+ "name": "F1",
+ "set": "parts",
+ "manager": "haiku",
+ "first": 3,
+ "first_types": [
+  "ACT:person",
+  "ACT:pipewater",
+  "FRAME:person"
+ ],
+ "after1": 2,
+ "repaired1": [
+  "actor",
+  "state"
+ ],
+ "after2": 2,
+ "repaired2": [
+  "actor",
+  "state"
+ ],
+ "look": {
+  "ok": false,
+  "role": "water",
+  "change": "Between 8.8 s and 11.4 s, pipewater must rise from the bowl level into the pipe and crest over its top near y 998, so its box changes from the fixed 368 994 654 1386 to a shape that climbs above y 998 at 11.4 s."
+ },
+ "after_look": 2,
+ "final": 2,
+ "minutes": 2.3999815424283346,
+ "roles": 5
+}

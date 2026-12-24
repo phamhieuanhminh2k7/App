@@ -1,0 +1,22 @@
+{
+ "n": 0,
+ "faults": [],
+ "summary": "hook 0-3 s, move pop: product[x356-724 y274-790, 8 shapes] headline[x243-837 y883-947, 1 shapes, \"Forget to water?\"] sub[x470-610 y1016-1064, 1 shapes, \"SIPPO\"]\np1 3-6.5 s, move rise: product[x96-464 y214-730, 8 shapes] headline[x76-1004 y843-907, 1 shapes, \"waters itself for 30 days\"] sub[x164-916 y976-1024, 1 shapes, \"Water is stored in the pot.\"] pic1[x540-1020 y200-750, 31 shapes]\np2 6.5-10 s, move slide_left: product[x616-984 y214-730, 8 shapes] headline[x95-985 y843-907, 1 shapes, \"a window shows the water\"] sub[x67-1013 y976-1024, 1 shapes, \"Read the level through the window.\"] pic2[x220-392 y240-698, 8 shapes]\np3 10-13.5 s, move drop: product[x356-724 y214-730, 8 shapes] headline[x187-893 y843-907, 1 shapes, \"no battery, no plug\"] sub[x136-944 y976-1024, 1 shapes, \"Nothing to charge or plug in.\"] pic3[x254-810 y1220-1500, 10 shapes]\nprice 13.5-16.5 s, move slide_right: product[x96-464 y314-830, 8 shapes] price[x641-919 y620-780, 1 shapes, \"$24\"]\nend 16.5-20 s, move fade: product[x356-724 y234-750, 8 shapes] headline[x447-633 y833-897, 1 shapes, \"SIPPO\"] price[x401-679 y980-1140, 1 shapes, \"$24\"] button[x280-800 y1220-1350, 2 shapes, \"Buy now\"]\n",
+ "ratio": 1,
+ "more": [
+  {
+   "type": "PICTURE_TINY_pic2",
+   "msg": "pic2 is only 172 on its short side",
+   "at": 0,
+   "frames": 1
+  }
+ ],
+ "info2": {
+  "pic1Shapes": 31,
+  "picSize": {
+   "pic1": 480,
+   "pic2": 172,
+   "pic3": 317
+  }
+ }
+}

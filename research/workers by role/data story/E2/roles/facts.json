@@ -1,0 +1,53 @@
+{
+ "lines": [
+  {
+   "line": 1,
+   "claim": "Nearly every new car sold in Norway has a plug.",
+   "refs": [
+    "nor.2025"
+   ]
+  },
+  {
+   "line": 2,
+   "claim": "Norway started tiny: one point four percent in 2011, twenty-two by 2015.",
+   "refs": [
+    "nor.2011",
+    "nor.2015"
+   ]
+  },
+  {
+   "line": 3,
+   "claim": "Then it soared: seventy-five percent in 2020, ninety-seven in 2025.",
+   "refs": [
+    "nor.2020",
+    "nor.2025"
+   ]
+  },
+  {
+   "line": 4,
+   "claim": "China is far behind, at fifty-three percent in 2025.",
+   "refs": [
+    "chn.2025",
+    "nor.2025"
+   ]
+  },
+  {
+   "line": 5,
+   "claim": "The world is further behind, at twenty-five percent.",
+   "refs": [
+    "wrl.2025"
+   ]
+  }
+ ],
+ "never_say": [
+  "fully electric",
+  "electric cars on the road",
+  "cars on the road",
+  "one in a hundred",
+  "about",
+  "roughly",
+  "nearly 100",
+  "any number not in the table",
+  "any year other than 2011, 2015, 2019, 2020, 2025"
+ ]
+}

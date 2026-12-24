@@ -1,0 +1,313 @@
+### PROMPT
+YOUR ROLE: show. You keep what the viewer SEES: camera, words and the drawing code.
+You write: camera.json, words.json, look.js.
+
+The files of others you build on:
+--- map.json ---
+{"world":{"w":2000,"h":2600},
+ "rooms":[
+  {"id":"mess","name":"MESS","x":600,"y":100,"w":800,"h":600},
+  {"id":"power","name":"POWER","x":1300,"y":900,"w":600,"h":500},
+  {"id":"lab","name":"LAB","x":100,"y":900,"w":600,"h":500},
+  {"id":"engine","name":"ENGINE","x":1300,"y":1800,"w":600,"h":500},
+  {"id":"store","name":"STORE","x":100,"y":1800,"w":600,"h":500}
+ ],
+ "corridors":[
+  {"id":"c_mp","x":1300,"y":600,"w":200,"h":400},
+  {"id":"c_ml","x":500,"y":600,"w":200,"h":400},
+  {"id":"c_pe","x":1540,"y":1300,"w":160,"h":600},
+  {"id":"c_ls","x":440,"y":1300,"w":160,"h":600},
+  {"id":"c_es","x":600,"y":2000,"w":800,"h":110}
+ ]}
+
+--- events.json ---
+{"impostor":"red",
+ "tasks":[{"who":"green","t0":4.0,"t1":7.5,"x":200,"y":1150}],
+ "kill":{"t":9.0,"killer":"red","victim":"blue"},
+ "report":{"t":12.0,"by":"yellow"},
+ "meeting":{"t":13.5,"room":"mess"},
+ "votes":[{"t":14.5,"who":"green","for":"red"},{"t":15.0,"who":"yellow","for":"red"},{"t":15.5,"who":"purple","for":"red"},{"t":16.0,"who":"red","for":"green"}],
+ "eject":{"t":17.5,"who":"red"}}
+
+--- paths.json ---
+{"crew":[
+{"id":"red","keys":[{"t":0,"x":760,"y":300},{"t":1.0,"x":760,"y":300},{"t":2.5,"x":1350,"y":650},{"t":3.3,"x":1400,"y":1000},{"t":3.9,"x":1600,"y":1150},{"t":9.0,"x":1600,"y":1150},{"t":9.4,"x":1600,"y":1150},{"t":10.0,"x":1400,"y":1000},{"t":10.4,"x":1400,"y":840},{"t":13.4,"x":1400,"y":840},{"t":13.5,"x":760,"y":330,"jump":true}]},
+{"id":"blue","keys":[{"t":0,"x":880,"y":260},{"t":0.5,"x":880,"y":260},{"t":1.8,"x":1350,"y":650},{"t":2.6,"x":1400,"y":1000},{"t":3.35,"x":1700,"y":1150},{"t":9.0,"x":1700,"y":1150}]},
+{"id":"green","keys":[{"t":0,"x":1120,"y":260},{"t":0.5,"x":1120,"y":260},{"t":1.8,"x":650,"y":650},{"t":2.43,"x":650,"y":950},{"t":3.45,"x":200,"y":1150},{"t":13.4,"x":200,"y":1150},{"t":13.5,"x":1000,"y":250,"jump":true}]},
+{"id":"yellow","keys":[{"t":0,"x":1000,"y":420},{"t":0.5,"x":1000,"y":420},{"t":1.37,"x":650,"y":650},{"t":2.0,"x":650,"y":950},{"t":2.88,"x":520,"y":1350},{"t":3.92,"x":520,"y":1850},{"t":4.43,"x":650,"y":2055},{"t":5.89,"x":1350,"y":2055},{"t":6.41,"x":1600,"y":2050},{"t":10.0,"x":1600,"y":2050},{"t":10.5,"x":1620,"y":1850},{"t":11.7,"x":1620,"y":1300},{"t":13.4,"x":1620,"y":1300},{"t":13.5,"x":1240,"y":330,"jump":true}]},
+{"id":"purple","keys":[{"t":0,"x":1300,"y":250},{"t":0.5,"x":1300,"y":250},{"t":2.09,"x":650,"y":650},{"t":2.73,"x":650,"y":950},{"t":3.6,"x":520,"y":1350},{"t":4.64,"x":520,"y":1850},{"t":5.33,"x":300,"y":2100},{"t":13.4,"x":300,"y":2100},{"t":13.5,"x":1000,"y":480,"jump":true}]}
+]}
+
+
+A NOTE FROM THE USER (it overrides the order): The POWER room (where the kill happens) must now lie in the RIGHT half of the map, not the left. Everything else of the story stays.
+Because of it map.json changed. OLD map.json:
+{"world":{"w":2000,"h":2600},
+ "rooms":[
+  {"id":"mess","name":"MESS","x":600,"y":100,"w":800,"h":600},
+  {"id":"power","name":"POWER","x":100,"y":900,"w":600,"h":500},
+  {"id":"lab","name":"LAB","x":1300,"y":900,"w":600,"h":500},
+  {"id":"engine","name":"ENGINE","x":100,"y":1800,"w":600,"h":500},
+  {"id":"store","name":"STORE","x":1300,"y":1800,"w":600,"h":500}
+ ],
+ "corridors":[
+  {"id":"c_mp","x":500,"y":600,"w":200,"h":400},
+  {"id":"c_ml","x":1300,"y":600,"w":200,"h":400},
+  {"id":"c_pe","x":300,"y":1300,"w":160,"h":600},
+  {"id":"c_ls","x":1400,"y":1300,"w":160,"h":600},
+  {"id":"c_es","x":600,"y":2000,"w":800,"h":110}
+ ]}
+
+NEW map.json:
+{"world":{"w":2000,"h":2600},
+ "rooms":[
+  {"id":"mess","name":"MESS","x":600,"y":100,"w":800,"h":600},
+  {"id":"power","name":"POWER","x":1300,"y":900,"w":600,"h":500},
+  {"id":"lab","name":"LAB","x":100,"y":900,"w":600,"h":500},
+  {"id":"engine","name":"ENGINE","x":1300,"y":1800,"w":600,"h":500},
+  {"id":"store","name":"STORE","x":100,"y":1800,"w":600,"h":500}
+ ],
+ "corridors":[
+  {"id":"c_mp","x":1300,"y":600,"w":200,"h":400},
+  {"id":"c_ml","x":500,"y":600,"w":200,"h":400},
+  {"id":"c_pe","x":1540,"y":1300,"w":160,"h":600},
+  {"id":"c_ls","x":440,"y":1300,"w":160,"h":600},
+  {"id":"c_es","x":600,"y":2000,"w":800,"h":110}
+ ]}
+
+
+Your present file(s):
+--- camera.json ---
+{"keys":[
+{"t":0,"x":1000,"y":1200,"zoom":0.5},
+{"t":4.5,"x":1600,"y":1150,"zoom":1.0},
+{"t":7.0,"x":1600,"y":1150,"zoom":1.0},
+{"t":8.4,"x":400,"y":1150,"zoom":1.0},
+{"t":12.5,"x":400,"y":1150,"zoom":1.0},
+{"t":13.5,"x":1000,"y":400,"zoom":1.0},
+{"t":20,"x":1000,"y":400,"zoom":1.0}
+]}
+
+--- words.json ---
+{"labels":[
+{"t0":9.2,"t1":10.8,"text":"BLUE WAS KILLED","y":1500,"size":60},
+{"t0":12.1,"t1":13.4,"text":"BODY FOUND","y":1500,"size":60},
+{"t0":17.8,"t1":20.0,"text":"RED WAS THE IMPOSTOR","y":300,"size":60}
+]}
+
+--- look.js ---
+module.exports = {
+  drawRoom(ctx, room) {
+    ctx.save();
+    ctx.fillStyle = '#2a3442';
+    ctx.fillRect(room.x, room.y, room.w, room.h);
+    ctx.strokeStyle = '#8fa3b8';
+    ctx.lineWidth = 8;
+    ctx.strokeRect(room.x + 4, room.y + 4, room.w - 8, room.h - 8);
+    ctx.fillStyle = '#c9d6e3';
+    ctx.font = 'bold 48px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(room.name, room.x + room.w / 2, room.y + 50);
+    ctx.restore();
+  },
+
+  drawCorridor(ctx, c) {
+    ctx.save();
+    ctx.fillStyle = '#1f2834';
+    ctx.fillRect(c.x, c.y, c.w, c.h);
+    ctx.restore();
+  },
+
+  drawCrew(ctx, color, phase, facing) {
+    ctx.save();
+    const f = facing === -1 ? -1 : 1;
+    const step = phase > 0 ? Math.sin(phase * 10) * 4 : 0;
+    // body circle, radius 40
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(0, 0, 40, 0, Math.PI * 2);
+    ctx.fill();
+    // visor, kept inside the circle
+    ctx.fillStyle = '#bfe6ff';
+    ctx.beginPath();
+    ctx.ellipse(f * 12, -8 + step * 0.2, 18, 11, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  },
+
+  drawBody(ctx, color) {
+    ctx.save();
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(0, 0, 40, 0, Math.PI * 2);
+    ctx.fill();
+    // crossed-out eyes
+    ctx.strokeStyle = '#1a1a1a';
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.moveTo(-22, -12); ctx.lineTo(-8, 2);
+    ctx.moveTo(-8, -12); ctx.lineTo(-22, 2);
+    ctx.moveTo(8, -12); ctx.lineTo(22, 2);
+    ctx.moveTo(22, -12); ctx.lineTo(8, 2);
+    ctx.stroke();
+    ctx.restore();
+  },
+
+  drawTaskBar(ctx, progress) {
+    const p = Math.max(0, Math.min(1, progress));
+    ctx.save();
+    ctx.fillStyle = '#333333';
+    ctx.fillRect(-50, -70, 100, 12);
+    ctx.fillStyle = '#5be35b';
+    ctx.fillRect(-50, -70, 100 * p, 12);
+    ctx.restore();
+  },
+
+  drawVotes(ctx, count) {
+    ctx.save();
+    ctx.fillStyle = '#ff4d4d';
+    for (let i = 0; i < count; i++) {
+      const x = (i - (count - 1) / 2) * 18;
+      ctx.beginPath();
+      ctx.arc(x, -62, 6, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  },
+
+  drawLabel(ctx, text, x, y, size) {
+    ctx.save();
+    ctx.font = 'bold ' + size + 'px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    const w = ctx.measureText(text).width;
+    const h = size * 1.4;
+    ctx.fillStyle = 'rgba(0,0,0,0.6)';
+    ctx.fillRect(x - w / 2 - 14, y - h / 2, w + 28, h);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText(text, x, y);
+    ctx.restore();
+  }
+};
+
+
+A CODE CHECK FOUND these faults in your file(s). Repair every one and keep the rest as it is:
+- [camera.json] at the kill t=9.0 someone at (1600,1150) is off screen; the camera looks at (400,1150) zoom 1.00
+- [camera.json] at the report t=12.0 someone at (1620,1300) is off screen; the camera looks at (400,1150) zoom 1.00
+- [camera.json] at the task t=5.8 someone at (200,1150) is off screen; the camera looks at (1600,1150) zoom 1.00
+
+Answer with each of your files complete, each after a line `=== FILE <name>`: camera.json, words.json, look.js. No other text.
+### ANSWER
+=== FILE camera.json
+{"keys":[
+{"t":0,"x":1000,"y":1200,"zoom":0.5},
+{"t":4.5,"x":300,"y":1150,"zoom":1.0},
+{"t":7.0,"x":300,"y":1150,"zoom":1.0},
+{"t":8.4,"x":1600,"y":1150,"zoom":1.0},
+{"t":12.5,"x":1600,"y":1150,"zoom":1.0},
+{"t":13.5,"x":1000,"y":400,"zoom":1.0},
+{"t":20,"x":1000,"y":400,"zoom":1.0}
+]}
+
+=== FILE words.json
+{"labels":[
+{"t0":9.2,"t1":10.8,"text":"BLUE WAS KILLED","y":1500,"size":60},
+{"t0":12.1,"t1":13.4,"text":"BODY FOUND","y":1500,"size":60},
+{"t0":17.8,"t1":20.0,"text":"RED WAS THE IMPOSTOR","y":300,"size":60}
+]}
+
+=== FILE look.js
+module.exports = {
+  drawRoom(ctx, room) {
+    ctx.save();
+    ctx.fillStyle = '#2a3442';
+    ctx.fillRect(room.x, room.y, room.w, room.h);
+    ctx.strokeStyle = '#8fa3b8';
+    ctx.lineWidth = 8;
+    ctx.strokeRect(room.x + 4, room.y + 4, room.w - 8, room.h - 8);
+    ctx.fillStyle = '#c9d6e3';
+    ctx.font = 'bold 48px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(room.name, room.x + room.w / 2, room.y + 50);
+    ctx.restore();
+  },
+
+  drawCorridor(ctx, c) {
+    ctx.save();
+    ctx.fillStyle = '#1f2834';
+    ctx.fillRect(c.x, c.y, c.w, c.h);
+    ctx.restore();
+  },
+
+  drawCrew(ctx, color, phase, facing) {
+    ctx.save();
+    const f = facing === -1 ? -1 : 1;
+    const step = phase > 0 ? Math.sin(phase * 10) * 4 : 0;
+    // body circle, radius 40
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(0, 0, 40, 0, Math.PI * 2);
+    ctx.fill();
+    // visor, kept inside the circle
+    ctx.fillStyle = '#bfe6ff';
+    ctx.beginPath();
+    ctx.ellipse(f * 12, -8 + step * 0.2, 18, 11, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  },
+
+  drawBody(ctx, color) {
+    ctx.save();
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(0, 0, 40, 0, Math.PI * 2);
+    ctx.fill();
+    // crossed-out eyes
+    ctx.strokeStyle = '#1a1a1a';
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.moveTo(-22, -12); ctx.lineTo(-8, 2);
+    ctx.moveTo(-8, -12); ctx.lineTo(-22, 2);
+    ctx.moveTo(8, -12); ctx.lineTo(22, 2);
+    ctx.moveTo(22, -12); ctx.lineTo(8, 2);
+    ctx.stroke();
+    ctx.restore();
+  },
+
+  drawTaskBar(ctx, progress) {
+    const p = Math.max(0, Math.min(1, progress));
+    ctx.save();
+    ctx.fillStyle = '#333333';
+    ctx.fillRect(-50, -70, 100, 12);
+    ctx.fillStyle = '#5be35b';
+    ctx.fillRect(-50, -70, 100 * p, 12);
+    ctx.restore();
+  },
+
+  drawVotes(ctx, count) {
+    ctx.save();
+    ctx.fillStyle = '#ff4d4d';
+    for (let i = 0; i < count; i++) {
+      const x = (i - (count - 1) / 2) * 18;
+      ctx.beginPath();
+      ctx.arc(x, -62, 6, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  },
+
+  drawLabel(ctx, text, x, y, size) {
+    ctx.save();
+    ctx.font = 'bold ' + size + 'px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    const w = ctx.measureText(text).width;
+    const h = size * 1.4;
+    ctx.fillStyle = 'rgba(0,0,0,0.6)';
+    ctx.fillRect(x - w / 2 - 14, y - h / 2, w + 28, h);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText(text, x, y);
+    ctx.restore();
+  }
+};

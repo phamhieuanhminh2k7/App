@@ -1,0 +1,25 @@
+{
+ "faults_draft": [],
+ "repairs_making": [],
+ "faults_made": [],
+ "faults_fix_first": [],
+ "faults_fixed": [],
+ "fix_looked_again": [
+  "alone"
+ ],
+ "make": {
+  "calls": 1,
+  "dollars": 0.05106,
+  "seconds": 435.1,
+  "manager_share": 0.0,
+  "max_input": 3567
+ },
+ "fix": {
+  "calls": 1,
+  "dollars": 0.04733,
+  "seconds": 415.8,
+  "manager_share": 0.0,
+  "max_input": 7326
+ },
+ "set": "L"
+}

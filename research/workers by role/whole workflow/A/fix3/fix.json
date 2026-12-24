@@ -1,0 +1,18 @@
+{
+ "looked": [
+  "alone:fix3"
+ ],
+ "changed": [
+  "pace.json"
+ ],
+ "named_by_code": [],
+ "calls": 1,
+ "dollars": 0.05,
+ "seconds": 49.6,
+ "length": 60.83,
+ "words_that_moved": 138,
+ "events_moved": 0,
+ "new_faults": [],
+ "faults_before": 0,
+ "faults_after": 0
+}

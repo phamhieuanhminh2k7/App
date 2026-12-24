@@ -1,0 +1,3 @@
+```json
+{"lines":[{"t0":0.3,"t1":3.2,"text":"The boy in red spreads the rumour.","about":["pip","mara"]},{"t0":3.6,"t1":6.6,"text":"Mara in plum hurries to the door.","about":["mara"]},{"t0":6.8,"t1":9.8,"text":"The man in blue queues behind her.","about":["jonas","mara"]},{"t0":10.4,"t1":13.4,"text":"The man in black steps out.","about":["hale"]},{"t0":14.0,"t1":16.4,"text":"Hale faces the two of them.","about":["hale","mara","jonas"]},{"t0":16.6,"t1":19.4,"text":"Hale goes back in. The door shuts.","about":["hale"]}]}
+```

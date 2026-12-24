@@ -1,0 +1,46 @@
+[
+ {
+  "k": "lines",
+  "t": "line 1 has digits; numbers are written as words"
+ },
+ {
+  "k": "lines",
+  "t": "line 2 has digits; numbers are written as words"
+ },
+ {
+  "k": "lines",
+  "t": "line 3 has digits; numbers are written as words"
+ },
+ {
+  "k": "lines",
+  "t": "line 4 has digits; numbers are written as words"
+ },
+ {
+  "k": "lines",
+  "t": "line 4 has 1.9 words a second (2 to 3.5)"
+ },
+ {
+  "k": "lines",
+  "t": "line 5 has digits; numbers are written as words"
+ },
+ {
+  "k": "sync",
+  "t": "the pen reaches 2019 on the words '56', which say neither the year nor Norway's value 56"
+ },
+ {
+  "k": "sync",
+  "t": "the pen reaches 2025 on the words 'nearly all', which say neither the year nor Norway's value 97"
+ },
+ {
+  "k": "sync",
+  "t": "the bar nor.2025 rises on 'Norway', which does not say 97"
+ },
+ {
+  "k": "sync",
+  "t": "the bar chn.2025 rises on '53', which does not say 53"
+ },
+ {
+  "k": "sync",
+  "t": "the bar wrl.2025 rises on '25', which does not say 25"
+ }
+]

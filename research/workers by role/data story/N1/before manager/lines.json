@@ -1,0 +1,29 @@
+{
+ "lines": [
+  {
+   "text": "Nearly all of Norway's new cars sold have a plug.",
+   "s": 0.3,
+   "e": 4.5
+  },
+  {
+   "text": "In twenty eleven, about one percent had a plug.",
+   "s": 4.7,
+   "e": 8.4
+  },
+  {
+   "text": "By twenty-twenty, most cars sold had a plug. Now, almost all.",
+   "s": 8.6,
+   "e": 12.8
+  },
+  {
+   "text": "China and the whole world trail far behind Norway in twenty twenty-five.",
+   "s": 13.0,
+   "e": 17.4
+  },
+  {
+   "text": "Norway is way out in front.",
+   "s": 17.6,
+   "e": 19.8
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+**idea**
+```json
+{"hook": "Your savings are in a bank, and the bank does not have them all.", "mia": ["Mia puts 100 in, and the bank keeps 10 and lends 90.", "Mia hears a rumour and fears she will lose her savings.", "Mia keeps her money because the central bank can lend cash."], "payoff": "Deposit insurance and the central bank remove any reason to run."}
+```
+
+**lines**
+Your savings are in a bank, and the bank does not have them all.
+Mia puts 100 in, and the bank keeps 10 and lends 90.
+This works because only a few people ask for their money at once.
+But a loan cannot be called back quickly, the money sits in houses.
+Then a rumour spreads that the bank may not have enough cash.
+Mia hears it and fears she will lose her savings.
+The first to come get everything, later ones may get nothing.
+The queue itself becomes news, and others see it and join.
+Soon the bank runs out of cash and sells things at a loss.
+It can fail even if it was healthy before the run began.
+Deposit insurance promises the state will repay up to a limit.
+So Mia keeps her money, because the central bank can lend cash.
+
+**Note:** The hook, the three Mia beats (lines 2, 6, 12) and the payoff match across both files, and the facts follow the given order. The script is 12 lines and 144 words, about 55 seconds at pace 1.0, so the narrator should use pace 0.92 or add pauses to reach 59 to 61 seconds. Only 100, 10 and 90 appear as numbers.

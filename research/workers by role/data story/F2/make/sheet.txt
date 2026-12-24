@@ -1,0 +1,20 @@
+SHARED FACTS
+
+5 lines. Seconds and word budgets:
+L1 0.3–3.5, 9 words
+L2 3.8–7.0, 9 words
+L3 7.3–11.2, 11 words
+L4 11.5–14.8, 9 words
+L5 15.1–18.5, 9 words
+Total 47. Stay within 2–3.5 words a second.
+
+L1. Picture: huge number 97% (nor.2025). Story: in Norway, ninety-seven of every hundred new cars sold in twenty twenty-five had a plug.
+L2. Picture: line chart, pen at nor.2011 (1.4). Story: in twenty eleven it was about one.
+L3. Picture: line chart, pen to nor.2015 (22), then nor.2019 (56). Story: the climb, twenty-two, then fifty-six. Do not say 2020.
+L4. Picture: columns, nor.2025 (97) and chn.2025 (53) rise. Story: Norway against China.
+L5. Picture: columns, wrl.2025 (25) rises; all three stay. Story: the whole world is at twenty-five.
+
+Voice says each value's year or has it established: L2 names 2011; L3 names 2015 and 2019; L4 names 2025.
+The line chart runs 2011 to 2025; values appear only when spoken.
+Names: "Norway", "China", "the world". Say "new cars sold" and "with a plug"; never "fully electric".
+Colours: Norway strong red; China and World greys; light paper background, dark text.

@@ -1,0 +1,17 @@
+{
+ "run": "A",
+ "faults_first": 7,
+ "faults_repaired": 3,
+ "faults_final": 3,
+ "seconds_making": 58.0,
+ "kinds_final": [
+  "tool: ONE OVER THE OTHER",
+  "tool: CUT OFF",
+  "tool: ONE OVER THE OTHER"
+ ],
+ "calls": 2,
+ "dollars": 0.09005,
+ "manager_dollars": 0,
+ "max_tokens_in": 6499,
+ "cache_read": 0
+}

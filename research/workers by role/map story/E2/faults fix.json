@@ -1,0 +1,88 @@
+{
+ "faults": [
+  {
+   "kind": "tool: ONE OVER THE OTHER",
+   "owner": "drawer",
+   "text": "ONE OVER THE OTHER: thing 3 (measure \"8,800 km\") and thing 1 (dot \"Lisbon\") at 4.0 s"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "drawer",
+   "text": "CUT OFF: thing 2 (dot \"Calicut\") at 4.2 s runs over the edge of the picture (x 1028-1209, y 830-881; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "drawer",
+   "text": "CUT OFF: thing 1 (dot \"Lisbon\") at 10.9 s runs over the edge of the picture (x 450-605, y 88-140; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: CAMERA TOO FAST at 11.0 s",
+   "owner": "cameraman",
+   "text": "CAMERA TOO FAST at 11.0 s: it crosses 1.5 picture widths a second (at most 1.35): give the move more \"take\""
+  },
+  {
+   "kind": "tool: CAMERA TOO FAST at 11.1 s",
+   "owner": "cameraman",
+   "text": "CAMERA TOO FAST at 11.1 s: it crosses 1.5 picture widths a second (at most 1.35): give the move more \"take\""
+  },
+  {
+   "kind": "tool: ZOOM TOO FAST at 14.0 s (2.7, at most 2.6)",
+   "owner": "cameraman",
+   "text": "ZOOM TOO FAST at 14.0 s (2.7, at most 2.6): give the move more \"take\""
+  },
+  {
+   "kind": "tool: CAMERA TOO FAST at 14.1 s",
+   "owner": "cameraman",
+   "text": "CAMERA TOO FAST at 14.1 s: it crosses 2.4 picture widths a second (at most 1.35): give the move more \"take\""
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "drawer",
+   "text": "CUT OFF: thing 4 (dot \"Cape of Good Hope\") at 14.2 s runs over the edge of the picture (x -28-410, y 1292-1343; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "drawer",
+   "text": "CUT OFF: thing 5 (dot \"Malindi\") at 17.6 s runs over the edge of the picture (x 20-200, y 900-952; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: THE MAP IS EMPTY from 0.0 to 1.5 s",
+   "owner": "cameraman",
+   "text": "THE MAP IS EMPTY from 0.0 to 1.5 s: nothing you put on it (line, paint, dot, label) is in the picture; the camera looks at the wrong place"
+  },
+  {
+   "kind": "tool: NOT IN THE PICTURE",
+   "owner": "drawer",
+   "text": "NOT IN THE PICTURE: thing 2 (dot \"Calicut\") at 3.7 s lies behind the globe"
+  },
+  {
+   "kind": "ship runs over land",
+   "owner": "drawer",
+   "text": "the sea route crosses land: Mozambique at [40.6,-15.3]; Tanzania at [39.6,-10.7]; thing 6 (line) runs 75 km over South Africa, from [19.4,-34.6] to [20.0,-34.7]; thing 6 (line) runs 500 km over Mozambique, from [40.6,-15.3] to [39.7,-11.2]; thing 6 (line) runs 475 km over Tanzania, from [39.6,-10.9] to [39.3,-6.9]; thing 6 (line) runs 75 km over Tanzania, from [39.3,-6.2] to [39.3,-5.8]; put points at sea around it"
+  },
+  {
+   "kind": "the moving ship is out of the picture",
+   "owner": "cameraman",
+   "text": "the ship is outside the picture for 6.25 s of its way, first at 3.25 s"
+  },
+  {
+   "kind": "words on the subtitles",
+   "owner": "drawer",
+   "text": "thing 4 (dot \"Cape of Good Hope\") lies on the subtitles at 14.2 s (y 1292-1343)"
+  }
+ ],
+ "fix": [
+  {
+   "t": 12.1,
+   "wide": 1994,
+   "x": 540,
+   "y": 800
+  },
+  {
+   "t": 13.1,
+   "wide": 1972,
+   "x": 540,
+   "y": 800
+  }
+ ]
+}

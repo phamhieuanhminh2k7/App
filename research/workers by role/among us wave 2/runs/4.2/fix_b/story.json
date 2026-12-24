@@ -1,0 +1,93 @@
+{
+ "tasks": [
+  {
+   "who": "ODA",
+   "room": "LAB",
+   "t0": 6,
+   "t1": 12
+  },
+  {
+   "who": "PIP",
+   "room": "ENGINE",
+   "t0": 7,
+   "t1": 13
+  },
+  {
+   "who": "SAM",
+   "room": "GARDEN",
+   "t0": 8,
+   "t1": 14
+  },
+  {
+   "who": "LENA",
+   "room": "NAV",
+   "t0": 6,
+   "t1": 11
+  }
+ ],
+ "lights": {
+  "off": 16,
+  "on": 22
+ },
+ "kill1": {
+  "t": 19,
+  "victim": "TOBI",
+  "room": "STORE"
+ },
+ "found": {
+  "t": 25,
+  "by": "KAI"
+ },
+ "meeting": {
+  "t": 27
+ },
+ "votes": [
+  {
+   "t": 31,
+   "who": "ODA",
+   "for": "SAM"
+  },
+  {
+   "t": 32,
+   "who": "REX",
+   "for": "ODA"
+  },
+  {
+   "t": 33,
+   "who": "PIP",
+   "for": "SAM"
+  },
+  {
+   "t": 34,
+   "who": "SAM",
+   "for": "LENA"
+  },
+  {
+   "t": 35,
+   "who": "LENA",
+   "for": "SAM"
+  },
+  {
+   "t": 36,
+   "who": "NINA",
+   "for": "SAM"
+  },
+  {
+   "t": 37,
+   "who": "KAI",
+   "for": "PIP"
+  }
+ ],
+ "eject": {
+  "t": 39,
+  "who": "SAM"
+ },
+ "kill2": {
+  "t": 46,
+  "victim": "NINA",
+  "room": "ENGINE"
+ },
+ "end": {
+  "t": 52
+ }
+}

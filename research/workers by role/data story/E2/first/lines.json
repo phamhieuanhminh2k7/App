@@ -1,0 +1,29 @@
+{
+ "lines": [
+  {
+   "text": "Nearly every new car sold in Norway has a plug.",
+   "s": 0.3,
+   "e": 3.8
+  },
+  {
+   "text": "Norway started tiny: one point four percent in 2011, twenty-two by 2015.",
+   "s": 4.1,
+   "e": 8.0
+  },
+  {
+   "text": "Then it soared: seventy-five percent in 2020, ninety-seven in 2025.",
+   "s": 8.3,
+   "e": 12.1
+  },
+  {
+   "text": "China is far behind, at fifty-three percent in 2025.",
+   "s": 12.4,
+   "e": 15.9
+  },
+  {
+   "text": "The world is further behind, at twenty-five percent.",
+   "s": 16.2,
+   "e": 19.3
+  }
+ ]
+}

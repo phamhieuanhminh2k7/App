@@ -1,0 +1,27 @@
+{
+ "name": "c3",
+ "note": "move",
+ "who": "haiku look",
+ "answers": [
+  "files",
+  "files"
+ ],
+ "retries": 1,
+ "faults_named": [
+  "FRAME: \"boiler\" is more than a third outside the picture at second 0.2 (box x 867..1254, y 1017..1364)"
+ ],
+ "dollars": 0.0051,
+ "seconds": 29.0,
+ "calls": 2,
+ "sonnet_dollars": 0,
+ "new_faults": [],
+ "old_table_broke": false,
+ "unasked_parts": [],
+ "unasked_seconds": 0,
+ "seconds_words_differ": 0,
+ "looks": 59,
+ "did": {
+  "moved_x_at_23": 0,
+  "mean_x": 0
+ }
+}

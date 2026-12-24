@@ -1,0 +1,42 @@
+[
+ {
+  "type": "word not on its second",
+  "screen": 2,
+  "text": "screen 2: 'Tomorrow,' appears at frame 53, is spoken at 62"
+ },
+ {
+  "type": "words on each other",
+  "screen": 2,
+  "text": "screen 2: 'Tomorrow,' and 'two.' lie on each other"
+ },
+ {
+  "type": "word not on its second",
+  "screen": 7,
+  "text": "screen 7: 'On' appears at frame 339, is spoken at 348"
+ },
+ {
+  "type": "big word not big",
+  "screen": 7,
+  "text": "screen 7: 'million.' is 179 points tall, the tallest other word on the screen 173; it must be at least 1.25 times that and at least 150 (put it alone on its line, stressed)"
+ },
+ {
+  "type": "big word not big",
+  "screen": 8,
+  "text": "screen 8: 'full.' is 242 points tall, the tallest other word on the screen 246; it must be at least 1.25 times that and at least 150 (put it alone on its line, stressed)"
+ },
+ {
+  "type": "words on each other",
+  "screen": 9,
+  "text": "screen 9: 'Doubling' and 'is' lie on each other"
+ },
+ {
+  "type": "words on each other",
+  "screen": 9,
+  "text": "screen 9: 'Doubling' and 'not' lie on each other"
+ },
+ {
+  "type": "words on each other",
+  "screen": 9,
+  "text": "screen 9: 'Doubling' and 'slow.' lie on each other"
+ }
+]

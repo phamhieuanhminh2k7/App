@@ -1,0 +1,1 @@
+{"ok": false, "role": "camera", "change": "Keep every spoken place and its label inside x 40-1040, y 180-1150. Widen or recentre S3 so the Atlantic and the route show. While following, keep the Cape, then Malindi, above y 1150 and clear of the edges. Frame S2 and S6 so the Calicut and India names aren't cut off at the right."}

@@ -1,0 +1,5 @@
+At second 6, the red ball and the blue box are both on the white floor.
+The white floor is the only surface visible in the frame.
+The vertical 1080x1920 frame shows both objects at this point in the clip.
+The shared sheet doesn't say where the red ball is at second 6.
+The shared sheet doesn't say where the blue box is at second 6.

@@ -1,0 +1,10 @@
+{
+ "run": "A",
+ "before": 3,
+ "after": 2,
+ "seconds": 403,
+ "left": [
+  "tool: CUT OFF",
+  "tool: ONE OVER THE OTHER"
+ ]
+}

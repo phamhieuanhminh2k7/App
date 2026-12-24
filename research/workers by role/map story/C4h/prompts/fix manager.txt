@@ -1,0 +1,4 @@
+A user's note on a finished map story. Which ONE role must change its file?
+Note: When they round the Cape of Good Hope (sentence S4), show it from much closer: the Cape should be near the middle of the picture and about 2000 km should fill its width while the narrator says 'Cape of Good Hope'.
+Roles: route: the ship's route line and nothing else; camera: the camera for the whole film; marks: everything else on the map: the four stops' dots and names, the straight line with its km, other names, paint
+Answer with ONLY JSON: {"role":"name","change":"what to change, at most 50 words"}

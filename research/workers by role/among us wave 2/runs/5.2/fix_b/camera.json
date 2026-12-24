@@ -1,0 +1,81 @@
+{
+ "shots": [
+  {
+   "t": 0,
+   "look": "MEETING",
+   "zoom": "mid"
+  },
+  {
+   "t": 2.6,
+   "look": "map",
+   "zoom": "wide"
+  },
+  {
+   "t": 6.2,
+   "look": "ALEX",
+   "zoom": "close"
+  },
+  {
+   "t": 8.1,
+   "look": "BEN",
+   "zoom": "close"
+  },
+  {
+   "t": 10.0,
+   "look": "CORA",
+   "zoom": "close"
+  },
+  {
+   "t": 13.5,
+   "look": [
+    "DAN",
+    "FINN"
+   ],
+   "zoom": "mid"
+  },
+  {
+   "t": 14.9,
+   "look": [
+    "DAN",
+    "FINN"
+   ],
+   "zoom": "close"
+  },
+  {
+   "t": 18.299999999999997,
+   "look": "map",
+   "zoom": "wide"
+  },
+  {
+   "t": 19.2,
+   "look": "GIA",
+   "zoom": "close"
+  },
+  {
+   "t": 43.0,
+   "look": "map",
+   "zoom": "wide"
+  },
+  {
+   "t": 47.3,
+   "look": [
+    "DAN",
+    "CORA"
+   ],
+   "zoom": "mid"
+  },
+  {
+   "t": 49.3,
+   "look": [
+    "DAN",
+    "CORA"
+   ],
+   "zoom": "close"
+  },
+  {
+   "t": 52.099999999999994,
+   "look": "DAN",
+   "zoom": "close"
+  }
+ ]
+}

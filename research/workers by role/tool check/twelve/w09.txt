@@ -1,0 +1,5 @@
+1. The shared sheet gives no per-second detail, so second 9 can't be described from it.
+2. Assuming the red ball and blue box stay on the white floor, both are still in the frame.
+3. The vertical 1080x1920 frame shows the same white floor as the rest of the clip.
+4. Near the end of the clip, the red ball and blue box are in their established positions.
+5. Confirm second 9 against the actual footage before using these lines.

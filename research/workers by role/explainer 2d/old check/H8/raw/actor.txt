@@ -1,0 +1,28 @@
+```js
+function draw(g, t) {
+  // Walks in from the right during line 1, stands by the toilet.
+  const go = path(t, 720, [0, 1200], [2.6, 930]);
+
+  // Pushes the handle down during line 2, lets go after.
+  const pushK = S.handleTurn(t);
+
+  // Watches the flush, then cheers when the float rises.
+  const cheerK = bump(t, 18.0, 2.0);
+
+  const mood = t > 14 ? "happy" : "calm";
+
+  g.at({ id: "person" }, g => {
+    man(g, {
+      go,
+      y: 1290,
+      h: 720,
+      shirt: "#e8604c",
+      hair: "#3b2a1e",
+      skin: "#e8b48c",
+      style: "long",
+      face: { mood },
+      do: [push(pushK, t), cheer(cheerK, t)]
+    });
+  });
+}
+```

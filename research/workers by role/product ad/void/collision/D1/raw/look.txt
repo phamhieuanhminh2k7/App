@@ -1,0 +1,1 @@
+{"ok": false, "role": "motion", "change": "In the hook, make the headline \"SIPPO\" really pop, growing from about 60% to 100% scale between 0.0 s and 0.4 s around its centre (x540, y390) while staying inside x 40..1040 and y 80..1840 and at least 44 high, then holding still."}

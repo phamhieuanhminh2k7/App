@@ -1,0 +1,31 @@
+### PROMPT
+YOUR ROLE: time. You are the TIME keeper: every second of the video - what happens when, and which words are on screen when.
+You write: events.json, words.json.
+
+The files of others you build on:
+--- map.json ---
+{"world":{"w":2000,"h":2600},
+ "rooms":[
+  {"id":"mess","name":"MESS","x":500,"y":100,"w":600,"h":440},
+  {"id":"lab","name":"LAB","x":1300,"y":180,"w":500,"h":480},
+  {"id":"power","name":"POWER","x":60,"y":700,"w":560,"h":540},
+  {"id":"engine","name":"ENGINE","x":60,"y":100,"w":380,"h":420},
+  {"id":"store","name":"STORE","x":420,"y":1460,"w":600,"h":420}
+ ],
+ "corridors":[
+  {"id":"eng_mess","x":300,"y":200,"w":310,"h":140},
+  {"id":"mess_power","x":480,"y":440,"w":140,"h":380},
+  {"id":"mess_lab","x":960,"y":360,"w":460,"h":140},
+  {"id":"mess_store","x":780,"y":420,"w":140,"h":1180},
+  {"id":"door","x":440,"y":1100,"w":160,"h":490}
+ ],
+ "vents":[{"room":"power","x":200,"y":1100},{"room":"engine","x":250,"y":300}]
+}
+
+
+Answer with each of your files complete, each after a line `=== FILE <name>`: events.json, words.json. No other text.
+### ANSWER
+=== FILE events.json
+{"impostor":"red","tasks":[{"who":"green","t0":3.5,"t1":6.8,"x":1550,"y":420}],"kill":{"t":10.0,"killer":"red","victim":"blue"},"report":{"t":13.8,"by":"yellow"},"meeting":{"t":15.2,"room":"mess"},"votes":[{"t":15.9,"who":"green","for":"red"},{"t":16.4,"who":"yellow","for":"red"},{"t":16.9,"who":"purple","for":"red"},{"t":17.4,"who":"red","for":"green"}],"eject":{"t":18.5,"who":"red"},"door":{"from":9.0,"to":12.5}}
+=== FILE words.json
+{"labels":[{"t0":10.2,"t1":11.7,"text":"BLUE WAS KILLED","y":230,"size":72},{"t0":13.9,"t1":15.15,"text":"BODY FOUND","y":230,"size":72},{"t0":18.7,"t1":20.0,"text":"RED WAS THE IMPOSTOR","y":230,"size":72}]}

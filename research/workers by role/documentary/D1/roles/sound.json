@@ -1,0 +1,39 @@
+{
+ "sounds": [
+  {
+   "res": "sound-pencil-writing",
+   "at": 0.5,
+   "for": "T1"
+  },
+  {
+   "res": "sound-camera-shutter",
+   "at": 3.19,
+   "for": "S2"
+  },
+  {
+   "res": "sound-pencil-writing",
+   "at": 4.0,
+   "for": "T2"
+  },
+  {
+   "res": "sound-pencil-writing",
+   "at": 11.0,
+   "for": "T4"
+  },
+  {
+   "res": "sound-pencil-writing",
+   "at": 14.0,
+   "for": "T5"
+  },
+  {
+   "res": "sound-pencil-writing",
+   "at": 17.0,
+   "for": "T6"
+  }
+ ],
+ "music": null,
+ "missing": [
+  "music-baroque-strings: RIGHTS is 'licence not stated', which is not an allowed right, so no music was chosen",
+  "no database sound fits the spread of the fire at 7.0 s (S3); none was added"
+ ]
+}

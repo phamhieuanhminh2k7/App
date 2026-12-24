@@ -1,0 +1,35 @@
+{
+ "name": "a1",
+ "note": "move",
+ "who": "haiku look",
+ "answers": [
+  "ask",
+  "files",
+  "files",
+  "files"
+ ],
+ "retries": 2,
+ "question": "At second 23 the screen shows no words, and the compressor's labels (\"compressor\" at [240, 1160] and the ON/OFF switch at [220, 1150]) sit on the left, so moving the compressor left could bring it ont",
+ "faults_named": [
+  "ACT: line 6 (21.532-26.164 s, \"The compressor, the humming box at the bottom, squeezes that gas hard.\"): \"compressor\" is not seen",
+  "ACT: line 6 (21.532-26.164 s, \"The compressor, the humming box at the bottom, squeezes that gas hard.\"): \"compressor\" is not seen",
+  "ACT: line 6 (21.532-26.164 s, \"The compressor, the humming box at the bottom, squeezes that gas hard.\"): \"compressor\" is not seen"
+ ],
+ "gave_up": false,
+ "dollars": 0.00629,
+ "seconds": 27.8,
+ "calls": 4,
+ "sonnet_dollars": 0,
+ "new_faults": [
+  "ACT: line 6 (21.532-26.164 s, \"The compressor, the humming box at the bottom, squeezes that gas hard.\"): \"compressor\" is not seen"
+ ],
+ "old_table_broke": false,
+ "unasked_parts": [],
+ "unasked_seconds": 0,
+ "seconds_words_differ": 0,
+ "looks": 62,
+ "did": {
+  "moved_x_at_23": null,
+  "mean_x": -227
+ }
+}

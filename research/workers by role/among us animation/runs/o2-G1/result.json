@@ -1,0 +1,81 @@
+{
+ "faults_draft": [
+  {
+   "file": "route.json",
+   "type": "company",
+   "msg": "purple is 314 from yellow at t=4.0 (80 to 300 from second 4 to the meeting at 14.5; yellow is at (334,958))"
+  },
+  {
+   "file": "shots.json",
+   "type": "follow",
+   "msg": "at t=9.7 red at (375,230) is not followed (view (837,324) zoom 1.10; from 7 to 10.6 red on screen, zoom 0.8 or more)"
+  }
+ ],
+ "repairs_making": [
+  "route",
+  "camera",
+  "route",
+  "camera"
+ ],
+ "faults_after_code": [
+  {
+   "file": "shots.json",
+   "type": "camera fast",
+   "msg": "the view centre moves faster than 1500 units/s between t=10.1 and 10.6"
+  },
+  {
+   "file": "shots.json",
+   "type": "follow",
+   "msg": "at t=10.3 red at (360,140) is not followed (view (908,216) zoom 1.10; from 7 to 10.6 red on screen, zoom 0.8 or more)"
+  }
+ ],
+ "verdict": "ROLE camera: delete the t=10.6 shot that moves to red in engine (about (1730,330)), so the view glides straight from the t=10.1 shot on red at the power vent to the t=12.2 shot, which keeps red on screen until the jump and removes the too-fast move.",
+ "faults_made": [],
+ "faults_fix_first": [
+  {
+   "file": "route.json",
+   "type": "through wall",
+   "msg": "blue is in or through a wall at t=2.0 at (1377,507) (centre closer than 40 to a wall of mess)"
+  },
+  {
+   "file": "route.json",
+   "type": "through wall",
+   "msg": "yellow is in or through a wall at t=1.5 at (1224,519) (centre closer than 40 to a wall of mess)"
+  },
+  {
+   "file": "route.json",
+   "type": "through wall",
+   "msg": "purple is in or through a wall at t=1.7 at (1401,516) (centre closer than 40 to a wall of mess)"
+  }
+ ],
+ "code_says_look_again": [
+  "route"
+ ],
+ "fix_looked_again": [
+  "map",
+  "route",
+  "route"
+ ],
+ "faults_fixed": [
+  {
+   "file": "route.json",
+   "type": "through wall",
+   "msg": "yellow is in or through a wall at t=3.7 at (1404,1209) (centre closer than 40 to a wall of store)"
+  }
+ ],
+ "make": {
+  "calls": 13,
+  "dollars": 0.08811,
+  "seconds": 298.5,
+  "manager_share": 0.77,
+  "max_input": 5996
+ },
+ "fix": {
+  "calls": 3,
+  "dollars": 0.02408,
+  "seconds": 236.9,
+  "manager_share": 0.0,
+  "max_input": 7125
+ },
+ "set": "G"
+}

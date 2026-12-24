@@ -1,0 +1,51 @@
+{
+ "name": "F2",
+ "set": "parts",
+ "manager": "haiku",
+ "first": 27,
+ "first_types": [
+  "ACT:bowlwater",
+  "ACT:chain",
+  "ACT:flap",
+  "ACT:float",
+  "ACT:handle",
+  "ACT:person",
+  "ACT:pipewater",
+  "ACT:tankwater",
+  "ACT:tapflow",
+  "MISSING:bowlwater",
+  "MISSING:chain",
+  "MISSING:flap",
+  "MISSING:float",
+  "MISSING:handle",
+  "MISSING:person",
+  "MISSING:pipewater",
+  "MISSING:tankwater",
+  "MISSING:tap",
+  "MISSING:tapflow",
+  "RUN:role:actor",
+  "RUN:role:mechanism",
+  "RUN:role:water"
+ ],
+ "after1": 6,
+ "repaired1": [
+  "water",
+  "mechanism",
+  "actor",
+  "state"
+ ],
+ "after2": 1,
+ "repaired2": [
+  "actor",
+  "water"
+ ],
+ "look": {
+  "ok": false,
+  "role": "actor",
+  "change": "At 4s and 5.4s, raise the person box top from y 573 and y 560 to about y 265 so the hand overlaps the handle box (x 626-688, y 265-344) during the 3-5.6s push line."
+ },
+ "after_look": 1,
+ "final": 1,
+ "minutes": 2.389565865198771,
+ "roles": 5
+}

@@ -1,0 +1,8 @@
+- second 0.5 [guards] guard1: line 1 (0.5-4.5): guard1 must be walking at least 1.5 s
+- second 0.5 [guards] guard2: line 1 (0.5-4.5): guard2 must be walking at least 1.5 s
+- second 21.5 [heist] thief: thief stays too long where camera in the gallery cannot miss him (seconds 21.5 to 21.8); stand on another spot or less long
+- second 4.1 [show] guard1: line 1: guard1 is not on screen from second 4.1 to 4.5
+- second 3.8 [show] guard2: line 1: guard2 is not on screen from second 3.8 to 4.5
+- second 22.6 [show] thief: line 5: thief is not on screen from second 22.6 to 23.5
+- second 48.0 [show] thief: line 11: thief is not on screen from second 48.0 to 51.0
+- second 48.0 [show] lookout: line 11: lookout is not on screen from second 48.0 to 51.0

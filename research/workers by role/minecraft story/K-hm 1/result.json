@@ -1,0 +1,253 @@
+{
+ "auto_camera": true,
+ "lines": [
+  {
+   "t0": 0.3,
+   "t1": 3.2,
+   "text": "The boy in red brings bad news.",
+   "about": [
+    "pip",
+    "mara"
+   ]
+  },
+  {
+   "t0": 3.5,
+   "t1": 6.0,
+   "text": "Mara in blue hears the rumour.",
+   "about": [
+    "mara"
+   ]
+  },
+  {
+   "t0": 6.5,
+   "t1": 10.0,
+   "text": "A dockworker in brown shoes queues behind her.",
+   "about": [
+    "jonas",
+    "mara"
+   ]
+  },
+  {
+   "t0": 10.5,
+   "t1": 13.5,
+   "text": "Hale steps out to face them.",
+   "about": [
+    "hale"
+   ]
+  },
+  {
+   "t0": 13.6,
+   "t1": 16.4,
+   "text": "The man in black says nothing.",
+   "about": [
+    "hale"
+   ]
+  },
+  {
+   "t0": 16.6,
+   "t1": 19.4,
+   "text": "The man in black goes back inside.",
+   "about": [
+    "hale"
+   ]
+  }
+ ],
+ "characters": [
+  {
+   "id": "pip",
+   "name": "Pip",
+   "skin": {
+    "skin_colour": "#e0ac69",
+    "hair_colour": "#6b3e1f",
+    "hair_style": "short, brown, hidden under the cap",
+    "eye_colour": "#3b2a1a",
+    "top_colour": "#d62828",
+    "top_detail": "a small white newsboy-style strap of print across the chest, with a grey stripe at the hem, on the front of the top",
+    "legs_colour": "#3a3a3a",
+    "shoes_colour": "#222222",
+    "mark": "a grey newsboy cap, flat on top, worn on his head and visible from far away"
+   }
+  },
+  {
+   "id": "mara",
+   "name": "Mara",
+   "skin": {
+    "skin_colour": "#f1c27d",
+    "hair_colour": "#c9c9c9",
+    "hair_style": "grey hair pulled back into a bun at the back of the head",
+    "eye_colour": "#4a3b2a",
+    "top_colour": "#2f5fb3",
+    "top_detail": "a black shawl draped over the shoulders and across the chest, with a thin white edge along its border, on the front of the top",
+    "legs_colour": "#2b2b2b",
+    "shoes_colour": "#111111",
+    "mark": "a black shawl over blue clothes, with a grey bun at the back of the head"
+   }
+  },
+  {
+   "id": "jonas",
+   "name": "Jonas",
+   "skin": {
+    "skin_colour": "#8d5524",
+    "hair_colour": "#1a1a1a",
+    "hair_style": "short black hair, close to the head",
+    "eye_colour": "#2a1d12",
+    "top_colour": "#e0a526",
+    "top_detail": "a dark brown leather belt across the waist, with a grey metal hook on the left hip, on the front of the top",
+    "legs_colour": "#4a4a4a",
+    "shoes_colour": "#5c3a1e",
+    "mark": "a grey belt hook on his left hip and a yellow top"
+   }
+  },
+  {
+   "id": "hale",
+   "name": "Hale",
+   "skin": {
+    "skin_colour": "#c68642",
+    "hair_colour": "#5a5a5a",
+    "hair_style": "short grey hair under a hat",
+    "eye_colour": "#2e2e2e",
+    "top_colour": "#1a1a1a",
+    "top_detail": "a white shirt front (#ffffff) down the centre of the chest, with a thin black waistcoat edge on both sides, on the front of the top",
+    "legs_colour": "#1a1a1a",
+    "shoes_colour": "#000000",
+    "mark": "a tall black top hat and a white shirt front showing at the chest"
+   }
+  }
+ ],
+ "door": {
+  "x": [
+   2999,
+   3000
+  ],
+  "z": 8
+ },
+ "sets": [
+  "fill 2985 -60 -15 3015 -60 20 minecraft:grass_block",
+  "fill 2990 -60 8 3010 -57 8 minecraft:bricks",
+  "fill 2999 -60 8 3000 -59 8 minecraft:air",
+  "setblock 3000 -56 8 minecraft:oak_wall_sign[facing=north]",
+  "summon text_display 3000.000 -55.000 8.100 {text:{text:\"HALE BANK\",color:\"#ffe14d\"},billboard:\"center\"}",
+  "fill 2990 -60 0 3010 -57 4 minecraft:bricks",
+  "setblock 2997 -59 2 minecraft:lantern",
+  "setblock 3003 -59 2 minecraft:lantern"
+ ],
+ "events": [
+  {
+   "t": 19.5,
+   "cmd": "fill 2999 -60 8 3000 -59 8 minecraft:bricks"
+  }
+ ],
+ "actors": [
+  {
+   "id": "pip",
+   "at": [
+    3010.5,
+    14.5
+   ],
+   "yaw": 90,
+   "moves": [
+    {
+     "t0": 0.5,
+     "t1": 3.0,
+     "to": [
+      3003.5,
+      14.5
+     ]
+    }
+   ],
+   "looks": [
+    {
+     "t": 3.1,
+     "at": "mara"
+    }
+   ],
+   "acts": []
+  },
+  {
+   "id": "mara",
+   "at": [
+    3002.5,
+    14.5
+   ],
+   "yaw": 0,
+   "moves": [
+    {
+     "t0": 3.5,
+     "t1": 6.0,
+     "to": [
+      2999.5,
+      9.5
+     ]
+    }
+   ],
+   "looks": [
+    {
+     "t": 3.0,
+     "at": "pip"
+    }
+   ],
+   "acts": []
+  },
+  {
+   "id": "jonas",
+   "at": [
+    3008.5,
+    18.5
+   ],
+   "yaw": 0,
+   "moves": [
+    {
+     "t0": 6.5,
+     "t1": 8.5,
+     "to": [
+      3000.5,
+      18.5
+     ]
+    },
+    {
+     "t0": 8.5,
+     "t1": 10.0,
+     "to": [
+      2999.5,
+      12.5
+     ]
+    }
+   ],
+   "looks": [],
+   "acts": []
+  },
+  {
+   "id": "hale",
+   "at": [
+    2998.5,
+    4.5
+   ],
+   "yaw": 0,
+   "moves": [
+    {
+     "t0": 10.5,
+     "t1": 13.5,
+     "to": [
+      3001.5,
+      10.5
+     ]
+    },
+    {
+     "t0": 16.5,
+     "t1": 19.5,
+     "to": [
+      2998.5,
+      4.5
+     ]
+    }
+   ],
+   "looks": [
+    {
+     "t": 13.5,
+     "yaw": 80
+    }
+   ],
+   "acts": []
+  }
+ ]
+}

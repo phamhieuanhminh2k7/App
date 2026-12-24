@@ -1,0 +1,165 @@
+YOUR ROLE: money. You draw ONLY money and what money becomes: coins and notes that move, loans going out, houses, cash sold off, the central bank's cash, the protection. Answer with ONLY the JavaScript of your file. It defines `function draw(g, t) {...}` (and may define `function drawTop(g, t)` for things over everybody). Do not call scene(). Each of YOUR events (owner = your role) is drawn inside its own group g.at({ id: "ev_05" }, g => {...}), with nothing in that group before S.ev("ev_05") - 0.25 and something shown from then on. Never write a second as a number: every moment is S.ev(id), line(n).s or line(n).e plus or minus a little. Never call at() yourself. Use the colours of S.col, never a colour code of your own for the bank. Stay in your zone S.zone; nothing on y 1385 to 1515.
+
+THE SCRIPT (line number, then the sentence):
+1. Your bank keeps only ten of your hundred and lends the rest out.
+2. Mia deposits 100 at her bank, which keeps 10 and lends 90.
+3. This works because only a few people ask for their money at once.
+4. A loan cannot be called back quickly; the money sits in a business.
+5. A rumour says the bank may not have enough cash.
+6. Those who come first get everything, and later ones may get nothing.
+7. So everybody hurries, and Mia joins the growing line.
+8. The queue itself becomes news, and others see it and join.
+9. The bank runs out of cash and sells assets at a loss.
+10. Even a healthy bank can fail, and Mia may get nothing.
+11. The state repays deposits up to a limit, and a central bank lends cash.
+12. So there is no reason to run, and Mia keeps her money.
+THE EVENT LIST:
+[
+{
+"id": "ev_01",
+"line": 1,
+"word": "ten",
+"owner": "money",
+"what": "Ten coins stay in the bank's cash store while ninety coins drift out."
+},
+{
+"id": "ev_02",
+"line": 2,
+"word": "Mia",
+"owner": "people",
+"what": "Mia walks in and deposits a stack of coins."
+},
+{
+"id": "ev_03",
+"line": 2,
+"word": "lends",
+"owner": "money",
+"what": "Ninety coins leave the bank as a loan to a business."
+},
+{
+"id": "ev_04",
+"line": 2,
+"word": "100",
+"owner": "labels",
+"what": "A label reads 100 above Mia's stack."
+},
+{
+"id": "ev_05",
+"line": 3,
+"word": "few",
+"owner": "people",
+"what": "Only a few people step up to the counter."
+},
+{
+"id": "ev_06",
+"line": 3,
+"word": "once",
+"owner": "people",
+"what": "The rest of the crowd stays seated, calm."
+},
+{
+"id": "ev_07",
+"line": 4,
+"word": "sits",
+"owner": "money",
+"what": "The ninety coins sit locked inside a business building."
+},
+{
+"id": "ev_08",
+"line": 5,
+"word": "rumour",
+"owner": "labels",
+"what": "A speech bubble reads: the bank may fail."
+},
+{
+"id": "ev_09",
+"line": 5,
+"word": "enough",
+"owner": "bank",
+"what": "The cash store shows only a few coins, not enough."
+},
+{
+"id": "ev_10",
+"line": 6,
+"word": "first",
+"owner": "people",
+"what": "The first people at the counter receive full stacks."
+},
+{
+"id": "ev_11",
+"line": 6,
+"word": "later",
+"owner": "people",
+"what": "Later people get empty hands."
+},
+{
+"id": "ev_12",
+"line": 7,
+"word": "hurries",
+"owner": "people",
+"what": "Everyone runs to the door, Mia among them."
+},
+{
+"id": "ev_13",
+"line": 7,
+"word": "growing",
+"owner": "people",
+"what": "The line at the door grows longer and longer."
+},
+{
+"id": "ev_14",
+"line": 8,
+"word": "news",
+"owner": "labels",
+"what": "A headline BANK RUN flashes on a screen."
+},
+{
+"id": "ev_15",
+"line": 8,
+"word": "join",
+"owner": "people",
+"what": "Passers-by see the line and walk over to join."
+},
+{
+"id": "ev_16",
+"line": 9,
+"word": "assets",
+"owner": "money",
+"what": "The bank sells its houses cheaply, at a loss."
+},
+{
+"id": "ev_17",
+"line": 10,
+"word": "healthy",
+"owner": "bank",
+"what": "The building looks solid, then its door slams shut."
+},
+{
+"id": "ev_18",
+"line": 10,
+"word": "nothing",
+"owner": "people",
+"what": "Mia leaves the counter with empty hands."
+},
+{
+"id": "ev_19",
+"line": 11,
+"word": "limit",
+"owner": "labels",
+"what": "A label marks a ceiling on the repayment amount."
+},
+{
+"id": "ev_20",
+"line": 11,
+"word": "central",
+"owner": "money",
+"what": "A central bank's cash pours in to refill the store."
+},
+{
+"id": "ev_21",
+"line": 12,
+"word": "reason",
+"owner": "people",
+"what": "Mia calmly keeps her money, with no reason to run."
+}
+]

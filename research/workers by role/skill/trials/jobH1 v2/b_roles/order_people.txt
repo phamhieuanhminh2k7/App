@@ -1,0 +1,13 @@
+You draw the people and the dog. You own only their looks.
+LOOK: a JSON object, one key per id: baker, apprentice, red, green, oldman, dog. Each value is a list of shapes, painted in order. Point 0,0 is the thing's foot, up is negative y. Stay inside the box of the id.
+Shapes: ["circle",cx,cy,r,"colour"]  ["rect",left,top,width,height,"colour"]  ["line",x1,y1,x2,y2,thickness,"colour"]
+Colours only: red, green, blue, brown, tan, white, grey, black, orange, yellow, pink.
+BOXES
+baker: x -60..60, y -150..0
+apprentice: x -60..60, y -150..0
+red: x -60..60, y -150..0
+green: x -60..60, y -150..0
+oldman: x -60..60, y -150..0
+dog: x -60..60, y -80..0
+People: 4 to 12 shapes, a round head (circle with centre y above -90, i.e. y < -90), top of the drawing at y -110 or higher up. "red" has a big red coat (red rect or circle of at least 1500 px area). "green" has a green hat: at least one green shape wholly above y=-100. "oldman" uses grey. No two people drawn the same. dog: 4 to 12 shapes, low and long, not a person.
+ANSWER with only the JSON object.

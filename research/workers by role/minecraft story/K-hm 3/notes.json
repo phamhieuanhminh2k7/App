@@ -1,0 +1,15 @@
+{
+ "kind": "K-hm",
+ "repaired_by": [
+  "walker",
+  "walker"
+ ],
+ "verdict": "no: walker: Hale's exit (12.2-14.6 s) runs diagonally from x 3000.5 to 3002.5, so it passes through the wall at x≈3001.5 instead of the doorway at x 2999-3000, and the code check flags 5.6 blocks/s against a 4.3 maximum. Re-route him through the doorway columns at a walkable speed.",
+ "look_change_faults": [
+  1,
+  2
+ ],
+ "minutes": 2.48,
+ "job": "ok",
+ "fix_new_faults": 0
+}

@@ -1,0 +1,20 @@
+```js
+S.tankK = t => S.geo.tankFull - (S.geo.tankFull - S.geo.tankLow) * ease(t, 6.0, 8.4) + (S.geo.tankFull - S.geo.tankLow) * ease(t, 14.4, 19.6);
+
+S.bowlK = t => S.geo.bowlRest + (S.geo.bowlHigh - S.geo.bowlRest) * ease(t, 6.0, 8.4) - (S.geo.bowlHigh - S.geo.bowlEmpty) * ease(t, 11.8, 13.9);
+
+S.pipeK = t => S.geo.pipeRest + (1 - S.geo.pipeRest) * ease(t, 8.8, 11.2) - (1 - S.geo.pipeRest) * ease(t, 13.2, 14.6);
+
+S.flapUp = t => ease(t, 3.2, 3.9) - ease(t, 14.2, 15.0);
+
+S.handleTurn = t => ease(t, 3.0, 3.6) - ease(t, 14.0, 14.8);
+
+S.tapOpen = t => ease(t, 14.0, 14.4) - ease(t, 19.0, 19.5);
+
+S.floatY = t => {
+  const P = S.geo.tankPts;
+  const top = Math.min(...P.map(p => p[1]));
+  const bottom = Math.max(...P.map(p => p[1]));
+  return bottom + 14 - S.tankK(t) * (bottom - top + 28);
+};
+```

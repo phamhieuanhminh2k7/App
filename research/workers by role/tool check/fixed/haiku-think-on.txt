@@ -1,0 +1,3 @@
+```json
+{"error": "The clip is not attached and I have no tools to open the shared sheet, so I cannot read the ball's positions. Please upload the frames or the video."}
+```

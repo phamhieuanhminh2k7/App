@@ -1,0 +1,94 @@
+{
+ "look": {
+  "font": "impact",
+  "ground": "paper",
+  "text": "ink",
+  "colours": {
+   "paper": "#F2EEE6",
+   "ink": "#16161A",
+   "accent": "#E5391C",
+   "night": "#12131A",
+   "light": "#F2EEE6",
+   "hot": "#FF5A36",
+   "blue": "#1E37D8",
+   "white": "#FFFFFF",
+   "sun": "#FFD84A",
+   "green": "#0E3B2E"
+  }
+ },
+ "screens": {
+  "1": {
+   "ground": "paper",
+   "text": "ink",
+   "words": {
+    "one": "blue"
+   }
+  },
+  "2": {
+   "ground": "paper",
+   "text": "ink",
+   "words": {
+    "two": "blue"
+   }
+  },
+  "3": {
+   "ground": "paper",
+   "text": "ink",
+   "words": {
+    "four": "blue"
+   }
+  },
+  "4": {
+   "ground": "paper",
+   "text": "ink",
+   "words": {}
+  },
+  "5": {
+   "ground": "paper",
+   "text": "ink",
+   "words": {
+    "doubling": "blue"
+   }
+  },
+  "6": {
+   "ground": "green",
+   "text": "light",
+   "words": {
+    "512": "sun"
+   }
+  },
+  "7": {
+   "ground": "paper",
+   "text": "ink",
+   "words": {
+    "million": "blue"
+   }
+  },
+  "8": {
+   "ground": "night",
+   "text": "light",
+   "words": {
+    "full": "hot"
+   }
+  },
+  "9": {
+   "ground": "night",
+   "text": "light",
+   "words": {
+    "doubling": "hot"
+   }
+  },
+  "10": {
+   "ground": "night",
+   "text": "light",
+   "words": {}
+  },
+  "11": {
+   "ground": "paper",
+   "text": "ink",
+   "words": {
+    "explodes": "blue"
+   }
+  }
+ }
+}

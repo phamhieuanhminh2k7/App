@@ -1,0 +1,19 @@
+SHARED SHEET
+
+Vertical video, about 20 seconds, 4 narrator lines, 38 words total. Numbers are spelled as words. Lines 2 and 3 share the line chart, but each has its own title.
+
+1. 0.3-4.8 s | 12 words | huge number 97 (Norway 2025) | almost all of Norway's new cars have a plug
+   Text: "Ninety-seven of every hundred new cars sold in Norway have a plug."
+
+2. 5.1-9.1 s | 8 words | line chart, Norway | Norway starts low in 2011
+   Text: "In twenty eleven, it was one point four."
+
+3. 9.4-13.4 s | 8 words | line chart, Norway | Norway climbs by 2015 and 2019
+   Text: "In twenty fifteen, twenty-two; in twenty nineteen, fifty-six."
+
+4. 13.7-17.7 s | 10 words | columns chart, 2025 (Norway, China, World) | Norway leads, China and World far behind
+   Text: "In twenty twenty-five: Norway ninety-seven, China fifty-three, the world twenty-five."
+
+Colours: Norway bright green #1E9E5A. China and World grey #9AA0A6. Background white #FFFFFF, text #222222.
+
+Names: Norway, China, World.

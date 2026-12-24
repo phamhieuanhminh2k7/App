@@ -1,0 +1,35 @@
+```js
+function draw(g, t) {
+  const fx = S.geo.float.x;          // 300
+  const r = S.geo.float.r;           // 55
+  const fy = S.floatY(t);            // float sits on the tank water surface
+  const ax = S.geo.tap.armFrom;      // [195, 535], where the arm meets the tap
+
+  // tap, on the left wall of the tank
+  g.at({ id: "tap" }, g => {
+    g.line([[168, 530], [196, 530], [206, 550]], { w: 14, color: S.col.tap, soft: true });
+    g.rect(150, 528, 44, 30, { fill: S.col.tap, round: 8 });
+  });
+
+  // water coming out of the tap, only while the tap is open
+  if (t >= 14.0 && t <= 19.9 && S.tapOpen(t) > 0.02) {
+    const nx = S.geo.tap.nozzle[0];  // 205
+    const ny = S.geo.tap.nozzle[1];  // 550
+    const sy = S.surfaceY(S.tankK(t), S.geo.tank.y0, S.geo.tank.y1);
+    const L = sy - ny;
+    g.at({ id: "tapflow" }, g => {
+      g.line([[nx, ny], [nx, sy]], { w: 12, color: S.col.water, soft: true });
+      for (let i = 0; i < 4; i++) {
+        const k = ((t * 1.4) + i / 4) % 1;
+        g.circle(nx, ny + k * L, 7, { fill: S.col.water });
+      }
+    });
+  }
+
+  // float with its arm, riding on the tank water
+  g.at({ x: fx, y: fy, id: "float" }, g => {
+    g.line([[ax[0] - fx, ax[1] - fy], [0, 0]], { w: 12, color: S.col.arm, soft: true });
+    g.circle(0, 0, r, { fill: S.col.float });
+  });
+}
+```

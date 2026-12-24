@@ -1,0 +1,117 @@
+{
+ "name": "B2",
+ "jm": "sonnet",
+ "first": {
+  "script": 0,
+  "direction": 1,
+  "beats": 0,
+  "picture": 37,
+  "subs": 0,
+  "sound": 0
+ },
+ "first_faults": {
+  "script": [],
+  "direction": [
+   "LENGTH"
+  ],
+  "beats": [],
+  "picture": [
+   "RUN",
+   "MISSING",
+   "MISSING",
+   "EVENT",
+   "EVENT",
+   "EVENT",
+   "EVENT",
+   "EVENT",
+   "EVENT",
+   "EVENT",
+   "EVENT",
+   "EVENT",
+   "OVERLAP",
+   "OVERLAP",
+   "OVERLAP",
+   "OVERLAP",
+   "OVERLAP",
+   "OVERLAP",
+   "OVERLAP",
+   "OVERLAP",
+   "OVERLAP",
+   "OVERLAP",
+   "OVERLAP",
+   "OVERLAP",
+   "OVERLAP",
+   "OVERLAP",
+   "OVERLAP",
+   "OVERLAP",
+   "OVERLAP",
+   "OVERLAP",
+   "OVERLAP",
+   "OVERLAP",
+   "OVERLAP",
+   "OVERLAP",
+   "STILL",
+   "STILL",
+   "STILL"
+  ],
+  "subs": [],
+  "sound": []
+ },
+ "after": {
+  "script": 0,
+  "direction": 1,
+  "beats": 0,
+  "picture": 15,
+  "subs": 0,
+  "sound": 0
+ },
+ "tries": {
+  "pauses": 3,
+  "people": 2,
+  "bank": 3,
+  "labels": 3,
+  "money": 3
+ },
+ "looks": {
+  "script": {
+   "ok": false,
+   "role": "lines",
+   "change": "Fix the clash between line 3 (the loan went to a bakery) and line 5 (it sits in a house) by rewriting line 5 as \"A loan cannot be called back quickly; it sits in that bakery.\""
+  },
+  "direction": {
+   "ok": false,
+   "role": "pauses",
+   "change": "Cut the pauses from 3.5 s to a total of about 0.7 s: 0.15 s after line 1, 0.1 s after lines 6 and 10, 0.05 s after lines 3, 5, 7, 8 and 9, 0.1 s after line 12, and 0 after lines 2, 4, 11 and 13."
+  },
+  "beats": {
+   "ok": false,
+   "role": "beats",
+   "change": "Complete beats.json, which breaks off mid-sentence at ev_17, with whole events for the rest of line 9 and for lines 10 to 13: cash running out, assets sold at a loss, the bank failing, deposit insurance with its limit, the central bank lending cash, and Mia staying home with her money safe."
+  },
+  "picture": {
+   "ok": false,
+   "role": "bank",
+   "change": "Draw ev_01 (the bank building with its visible cash store) inside g.at({ id: \"ev_01\" }, ...) timed from S.ev so it stands in the centre from line 1, and place \"FAILS\" clear of the RUMOUR, NEWS, LIMIT and CENTRAL BANK areas, removing it when line 10 ends.",
+   "undone": true
+  },
+  "subs": {
+   "ok": false,
+   "role": "breaks",
+   "change": "Rebreak line 13 as \"So Mia can stay home,\" / \"because her money\" / \"is safe either way.\" so that \"stay home\" is not split across two captions."
+  },
+  "sound": {
+   "ok": true,
+   "role": "",
+   "change": ""
+  }
+ },
+ "boss": {
+  "ok": false,
+  "score": 5,
+  "role": "labels",
+  "change": "Fade out each label (100, 90, RUMOUR, NEWS) when its own sentence ends, and place 100 and 90 apart, so that no later text such as FAILS, LIMIT, CENTRAL BANK or SAFE is drawn over an old one.",
+  "worst": "Old labels stay on screen and pile under later ones, so the collapse and the protection payoff are unreadable, and the bank event of the opening riddle is also reported as never drawn."
+ },
+ "final": 2,
+ "seconds": 427
+}

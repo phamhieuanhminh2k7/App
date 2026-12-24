@@ -1,0 +1,13 @@
+{
+ "narrator": [
+  "line 2 has digits; numbers are written as words",
+  "line 3 has digits; numbers are written as words",
+  "line 4 has digits; numbers are written as words",
+  "line 2: 'four' is said of nor but is not one of its numbers"
+ ],
+ "charts": [
+  "the bar nor.2025 does not rise on a word",
+  "7.1-7.1 s: '56%' stands for only 0.4 s",
+  "5.3 s: the voice says 'four' (line 2) and 4 is not on the screen within a second"
+ ]
+}

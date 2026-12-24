@@ -1,0 +1,136 @@
+{
+ "rooms": [
+  {
+   "name": "ENGINE",
+   "col": 0,
+   "row": 0,
+   "props": [
+    "engine",
+    "wires"
+   ]
+  },
+  {
+   "name": "NAV",
+   "col": 1,
+   "row": 0,
+   "props": [
+    "console",
+    "screen"
+   ]
+  },
+  {
+   "name": "REACTOR",
+   "col": 2,
+   "row": 0,
+   "props": [
+    "reactor",
+    "wires"
+   ]
+  },
+  {
+   "name": "MEDBAY",
+   "col": 0,
+   "row": 1,
+   "props": [
+    "bed",
+    "console"
+   ]
+  },
+  {
+   "name": "MEETING",
+   "col": 1,
+   "row": 1,
+   "props": [
+    "table",
+    "plant"
+   ]
+  },
+  {
+   "name": "OXYGEN",
+   "col": 2,
+   "row": 1,
+   "props": [
+    "plant",
+    "tank"
+   ]
+  },
+  {
+   "name": "STORAGE",
+   "col": 0,
+   "row": 2,
+   "props": [
+    "crate",
+    "tank"
+   ]
+  },
+  {
+   "name": "GALLEY",
+   "col": 1,
+   "row": 2,
+   "props": [
+    "table",
+    "tank"
+   ]
+  },
+  {
+   "name": "LAB",
+   "col": 2,
+   "row": 2,
+   "props": [
+    "screen",
+    "console"
+   ]
+  }
+ ],
+ "links": [
+  [
+   "ENGINE",
+   "NAV"
+  ],
+  [
+   "NAV",
+   "REACTOR"
+  ],
+  [
+   "ENGINE",
+   "MEDBAY"
+  ],
+  [
+   "NAV",
+   "MEETING"
+  ],
+  [
+   "REACTOR",
+   "OXYGEN"
+  ],
+  [
+   "MEDBAY",
+   "MEETING"
+  ],
+  [
+   "MEETING",
+   "OXYGEN"
+  ],
+  [
+   "MEETING",
+   "GALLEY"
+  ],
+  [
+   "MEDBAY",
+   "STORAGE"
+  ],
+  [
+   "GALLEY",
+   "STORAGE"
+  ],
+  [
+   "GALLEY",
+   "LAB"
+  ],
+  [
+   "OXYGEN",
+   "LAB"
+  ]
+ ],
+ "meeting": "MEETING"
+}

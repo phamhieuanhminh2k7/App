@@ -1,0 +1,1 @@
+no: walker: Mara's yaw stays at -90 throughout 0.3-3.4, so she never turns to Pip. Animate her yaw during that clip so she faces him.

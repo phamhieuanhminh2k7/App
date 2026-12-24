@@ -1,0 +1,50 @@
+{
+ "name": "D1",
+ "set": "pipeline",
+ "manager": "sonnet",
+ "first": 28,
+ "first_types": [
+  "ACT:bowlwater",
+  "ACT:chain",
+  "ACT:flap",
+  "ACT:float",
+  "ACT:handle",
+  "ACT:person",
+  "ACT:pipewater",
+  "ACT:tankwater",
+  "ACT:tapflow",
+  "MISSING:bowl",
+  "MISSING:bowlwater",
+  "MISSING:chain",
+  "MISSING:flap",
+  "MISSING:float",
+  "MISSING:handle",
+  "MISSING:person",
+  "MISSING:pipe",
+  "MISSING:pipewater",
+  "MISSING:tank",
+  "MISSING:tankwater",
+  "MISSING:tap",
+  "MISSING:tapflow",
+  "RUN:role:motion"
+ ],
+ "after1": 28,
+ "repaired1": [
+  "motion",
+  "clock"
+ ],
+ "after2": 27,
+ "repaired2": [
+  "motion",
+  "clock"
+ ],
+ "look": {
+  "ok": false,
+  "role": "motion",
+  "change": "Fix the \"g.level is not a function\" crash in the motion file using only the drawing kit's real calls, so that all 13 named parts are drawn (11 are currently missing), the person moves in 0.3-2.6 s, the handle turns in 3.0-5.6 s, and pipe and pipewater stay above y 1385 (they now reach y 1394 and 1391)."
+ },
+ "after_look": 28,
+ "final": 27,
+ "minutes": 4.493828578790029,
+ "roles": 4
+}

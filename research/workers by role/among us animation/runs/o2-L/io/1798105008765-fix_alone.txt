@@ -1,0 +1,290 @@
+### PROMPT
+Your present files:
+--- map.json ---
+{"world":{"w":2000,"h":2600},
+"rooms":[
+{"id":"mess","name":"MESS","x":700,"y":100,"w":600,"h":400},
+{"id":"lab","name":"LAB","x":1300,"y":900,"w":500,"h":400},
+{"id":"power","name":"POWER","x":100,"y":900,"w":500,"h":500},
+{"id":"engine","name":"ENGINE","x":100,"y":1520,"w":500,"h":400},
+{"id":"store","name":"STORE","x":1300,"y":1520,"w":500,"h":400}],
+"corridors":[
+{"id":"c_ml","x":1180,"y":380,"w":240,"h":620},
+{"id":"door","x":500,"y":1080,"w":900,"h":140},
+{"id":"c_pe","x":250,"y":1300,"w":200,"h":320},
+{"id":"c_ls","x":1450,"y":1200,"w":200,"h":420}],
+"vents":[{"room":"power","x":300,"y":1340},{"room":"engine","x":300,"y":1580}]}
+
+--- events.json ---
+{"impostor":"red",
+"tasks":[{"who":"green","t0":4.2,"t1":7.4,"x":1600,"y":1050}],
+"kill":{"t":9.5,"killer":"red","victim":"blue"},
+"report":{"t":15.25,"by":"yellow"},
+"meeting":{"t":16.0,"room":"mess"},
+"votes":[{"t":16.6,"who":"green","for":"red"},{"t":16.8,"who":"yellow","for":"red"},{"t":17.0,"who":"purple","for":"red"},{"t":17.2,"who":"red","for":"green"}],
+"eject":{"t":17.6,"who":"red"},
+"door":{"from":8.5,"to":12.5}}
+
+--- paths.json ---
+{"crew":[
+{"id":"red","keys":[
+{"t":0,"x":1000,"y":200},
+{"t":1.3,"x":1000,"y":200},
+{"t":2.114,"x":1240,"y":420},
+{"t":2.655,"x":1360,"y":600},
+{"t":3.655,"x":1360,"y":1000},
+{"t":4.03,"x":1360,"y":1150},
+{"t":6.03,"x":560,"y":1150},
+{"t":6.523,"x":390,"y":1050},
+{"t":10.0,"x":390,"y":1050},
+{"t":10.759,"x":300,"y":1340},
+{"t":11.0,"x":300,"y":1580,"jump":true},
+{"t":15.9,"x":300,"y":1580},
+{"t":16.0,"x":800,"y":250,"jump":true}]},
+{"id":"blue","keys":[
+{"t":0,"x":1100,"y":200},
+{"t":1.0,"x":1100,"y":200},
+{"t":1.652,"x":1240,"y":420},
+{"t":2.193,"x":1360,"y":600},
+{"t":3.193,"x":1360,"y":1000},
+{"t":3.568,"x":1360,"y":1150},
+{"t":5.568,"x":560,"y":1150},
+{"t":6.241,"x":300,"y":1080}]},
+{"id":"green","keys":[
+{"t":0,"x":900,"y":200},
+{"t":1.0,"x":900,"y":200},
+{"t":2.012,"x":1240,"y":420},
+{"t":2.553,"x":1360,"y":600},
+{"t":3.553,"x":1360,"y":1000},
+{"t":4.166,"x":1600,"y":1050},
+{"t":15.9,"x":1600,"y":1050},
+{"t":16.0,"x":950,"y":250,"jump":true}]},
+{"id":"yellow","keys":[
+{"t":0,"x":800,"y":300},
+{"t":1.38,"x":800,"y":300},
+{"t":2.52,"x":1240,"y":420},
+{"t":3.061,"x":1360,"y":600},
+{"t":4.061,"x":1360,"y":1000},
+{"t":4.846,"x":1550,"y":1250},
+{"t":5.841,"x":1550,"y":1648},
+{"t":11.0,"x":1550,"y":1648},
+{"t":11.995,"x":1550,"y":1250},
+{"t":12.275,"x":1500,"y":1150},
+{"t":12.5,"x":1500,"y":1150},
+{"t":15.25,"x":400,"y":1150},
+{"t":15.9,"x":400,"y":1150},
+{"t":16.0,"x":1100,"y":250,"jump":true}]},
+{"id":"purple","keys":[
+{"t":0,"x":800,"y":200},
+{"t":1.0,"x":800,"y":200},
+{"t":2.23,"x":1240,"y":420},
+{"t":2.771,"x":1360,"y":600},
+{"t":3.771,"x":1360,"y":1000},
+{"t":4.556,"x":1550,"y":1250},
+{"t":5.931,"x":1550,"y":1800},
+{"t":11.0,"x":1550,"y":1800},
+{"t":12.275,"x":1550,"y":1290.2},
+{"t":12.5,"x":1550,"y":1290.2},
+{"t":12.601,"x":1550,"y":1250},
+{"t":12.88,"x":1500,"y":1150},
+{"t":15.25,"x":552,"y":1150},
+{"t":15.9,"x":552,"y":1150},
+{"t":16.0,"x":1000,"y":380,"jump":true}]}
+]}
+
+--- camera.json ---
+{"keys":[
+{"t":0,"x":1000,"y":1300,"zoom":0.3},
+{"t":2.5,"x":1200,"y":1000,"zoom":0.5},
+{"t":4.2,"x":1600,"y":1050,"zoom":1.0},
+{"t":5.8,"x":1600,"y":1050,"zoom":1.0},
+{"t":7.5,"x":800,"y":1100,"zoom":0.8},
+{"t":9.5,"x":450,"y":1100,"zoom":1.0},
+{"t":11.0,"x":450,"y":1100,"zoom":1.0},
+{"t":13.0,"x":900,"y":1150,"zoom":1.0},
+{"t":15.25,"x":400,"y":1140,"zoom":1.0},
+{"t":16.0,"x":1000,"y":380,"zoom":1.0},
+{"t":20.0,"x":1000,"y":380,"zoom":1.0}]}
+
+--- words.json ---
+{"labels":[
+{"t0":9.6,"t1":12.0,"text":"BLUE WAS KILLED","y":300,"size":56},
+{"t0":15.3,"t1":17.0,"text":"BODY FOUND","y":400,"size":64},
+{"t0":17.7,"t1":19.6,"text":"RED WAS THE IMPOSTOR","y":400,"size":60}]}
+
+--- look.js ---
+module.exports = {
+  drawRoom(ctx, room) {
+    ctx.save();
+    ctx.fillStyle = '#2b3a5c';
+    ctx.fillRect(room.x, room.y, room.w, room.h);
+    ctx.strokeStyle = '#9db4dd';
+    ctx.lineWidth = 10;
+    ctx.strokeRect(room.x + 5, room.y + 5, room.w - 10, room.h - 10);
+    ctx.fillStyle = '#dfe8ff';
+    ctx.font = 'bold 56px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(room.name, room.x + room.w / 2, room.y + room.h / 2);
+    ctx.restore();
+  },
+  drawCorridor(ctx, c) {
+    ctx.save();
+    ctx.fillStyle = '#1d2740';
+    ctx.fillRect(c.x, c.y, c.w, c.h);
+    ctx.restore();
+  },
+  drawCrew(ctx, color, phase, facing) {
+    ctx.save();
+    ctx.scale(facing, 1);
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(0, 0, 40, 0, Math.PI * 2);
+    ctx.fill();
+    const wob = phase > 0 ? Math.sin(phase * 10) * 3 : 0;
+    ctx.fillStyle = '#cfefff';
+    ctx.beginPath();
+    ctx.ellipse(12, -8 + wob, 16, 11, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  },
+  drawBody(ctx, color) {
+    ctx.save();
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 40, 22, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#334466';
+    ctx.beginPath();
+    ctx.ellipse(-8, -6, 8, 6, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  },
+  drawTaskBar(ctx, progress) {
+    const p = Math.max(0, Math.min(1, progress));
+    ctx.save();
+    ctx.fillStyle = '#000000';
+    ctx.fillRect(-62, -78, 124, 16);
+    ctx.fillStyle = '#6cff8a';
+    ctx.fillRect(-60, -76, 120 * p, 12);
+    ctx.restore();
+  },
+  drawVotes(ctx, count) {
+    ctx.save();
+    ctx.fillStyle = '#ffdd55';
+    for (let i = 0; i < count; i++) {
+      const x = (i - (count - 1) / 2) * 20;
+      ctx.beginPath();
+      ctx.moveTo(x, -60);
+      ctx.lineTo(x - 7, -48);
+      ctx.lineTo(x + 7, -48);
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.restore();
+  },
+  drawLabel(ctx, text, x, y, size) {
+    ctx.save();
+    ctx.font = 'bold ' + size + 'px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.lineWidth = Math.max(2, size / 10);
+    ctx.strokeStyle = '#000000';
+    ctx.fillStyle = '#ffffff';
+    ctx.strokeText(text, x, y);
+    ctx.fillText(text, x, y);
+    ctx.restore();
+  }
+};
+
+
+A NOTE FROM THE USER (it overrides the order): The POWER room (where the kill happens) must now lie in the RIGHT half of the map, not the left. Everything else of the story stays.
+Answer only with the files you change, each complete after a line `=== FILE <name>`.
+### ANSWER
+=== FILE map.json
+{"world":{"w":2000,"h":2600},
+"rooms":[
+{"id":"mess","name":"MESS","x":300,"y":100,"w":1000,"h":400},
+{"id":"lab","name":"LAB","x":100,"y":900,"w":500,"h":400},
+{"id":"power","name":"POWER","x":1300,"y":900,"w":500,"h":500},
+{"id":"engine","name":"ENGINE","x":100,"y":1520,"w":500,"h":400},
+{"id":"store","name":"STORE","x":1300,"y":1520,"w":500,"h":400}],
+"corridors":[
+{"id":"c_ml","x":1180,"y":380,"w":240,"h":620},
+{"id":"door","x":500,"y":1080,"w":900,"h":140},
+{"id":"c_lm","x":250,"y":400,"w":200,"h":600},
+{"id":"c_le","x":250,"y":1200,"w":200,"h":420},
+{"id":"c_ps","x":1450,"y":1300,"w":200,"h":320}],
+"vents":[{"room":"power","x":1360,"y":1340},{"room":"engine","x":520,"y":1600}]}
+
+=== FILE events.json
+{"impostor":"red",
+"tasks":[{"who":"green","t0":4.3,"t1":7.4,"x":180,"y":1000}],
+"kill":{"t":9.5,"killer":"red","victim":"blue"},
+"report":{"t":15.3,"by":"yellow"},
+"meeting":{"t":16.0,"room":"mess"},
+"votes":[{"t":16.6,"who":"green","for":"red"},{"t":16.8,"who":"yellow","for":"red"},{"t":17.0,"who":"purple","for":"red"},{"t":17.2,"who":"red","for":"green"}],
+"eject":{"t":17.6,"who":"red"},
+"door":{"from":8.5,"to":12.5}}
+
+=== FILE paths.json
+{"crew":[
+{"id":"red","keys":[
+{"t":0,"x":1100,"y":200},
+{"t":1.0,"x":1100,"y":200},
+{"t":1.75,"x":1240,"y":420},
+{"t":2.37,"x":1360,"y":600},
+{"t":3.51,"x":1360,"y":1000},
+{"t":4.1,"x":1560,"y":1050},
+{"t":9.5,"x":1560,"y":1050},
+{"t":10.3,"x":1500,"y":1300},
+{"t":10.7,"x":1360,"y":1340},
+{"t":12.9,"x":520,"y":1600,"jump":true},
+{"t":16.0,"x":550,"y":250,"jump":true}]},
+{"id":"blue","keys":[
+{"t":0,"x":1100,"y":380},
+{"t":1.0,"x":1100,"y":380},
+{"t":1.42,"x":1240,"y":420},
+{"t":2.04,"x":1360,"y":600},
+{"t":3.18,"x":1360,"y":1000},
+{"t":3.98,"x":1640,"y":1000}]},
+{"id":"green","keys":[
+{"t":0,"x":950,"y":300},
+{"t":0.2,"x":950,"y":300},
+{"t":0.55,"x":950,"y":160},
+{"t":1.85,"x":390,"y":160},
+{"t":3.8,"x":390,"y":1000},
+{"t":4.29,"x":180,"y":1000},
+{"t":16.0,"x":800,"y":220,"jump":true}]},
+{"id":"yellow","keys":[
+{"t":0,"x":800,"y":300},
+{"t":3.0,"x":800,"y":300},
+{"t":4.17,"x":390,"y":300},
+{"t":6.26,"x":390,"y":1030},
+{"t":6.74,"x":270,"y":1150},
+{"t":12.5,"x":270,"y":1150},
+{"t":15.28,"x":1520,"y":1150},
+{"t":16.0,"x":1050,"y":250,"jump":true}]},
+{"id":"purple","keys":[
+{"t":0,"x":800,"y":420},
+{"t":3.0,"x":800,"y":420},
+{"t":4.17,"x":390,"y":420},
+{"t":6.26,"x":410,"y":1150},
+{"t":12.5,"x":410,"y":1150},
+{"t":15.28,"x":1640,"y":1150},
+{"t":16.0,"x":800,"y":390,"jump":true}]}
+]}
+
+=== FILE camera.json
+{"keys":[
+{"t":0,"x":1000,"y":1300,"zoom":0.3},
+{"t":2.5,"x":800,"y":900,"zoom":0.5},
+{"t":4.3,"x":300,"y":1050,"zoom":1.0},
+{"t":5.85,"x":300,"y":1050,"zoom":1.0},
+{"t":7.5,"x":1100,"y":1200,"zoom":0.8},
+{"t":9.5,"x":1500,"y":1150,"zoom":1.0},
+{"t":10.7,"x":1400,"y":1200,"zoom":0.9},
+{"t":12.9,"x":950,"y":1450,"zoom":0.8},
+{"t":15.3,"x":1560,"y":1080,"zoom":0.9},
+{"t":16.1,"x":800,"y":400,"zoom":0.9},
+{"t":20.0,"x":800,"y":400,"zoom":0.9}]}

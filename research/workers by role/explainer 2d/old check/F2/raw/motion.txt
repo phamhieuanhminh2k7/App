@@ -1,0 +1,54 @@
+```js
+// MOTION. Puts the clock and the drawings together, second by second.
+// Labels are added over everybody in drawTop.
+
+function draw(g, t) {
+  const k = S.handleTurn(t);
+
+  S.art.tank(g);
+  S.art.tankwater(g, t);
+  S.art.bowl(g);
+  S.art.pipe(g);
+  S.art.bowlwater(g, t);
+  S.art.pipewater(g, t);
+  S.art.chain(g, k);
+  S.art.handle(g, k);
+  S.art.flap(g, k);
+  S.art.float(g, t);
+  S.art.tap(g);
+  S.art.tapflow(g, t);
+  S.art.person(g, t);
+}
+
+function drawTop(g, t) {
+  // Label 1: line 1 (0.3-2.6), the full quiet toilet.
+  if (t >= 0.3 && t <= 2.6) {
+    g.label("full tank", [300, 300], [-180, -80], { at: at("1:full") });
+  }
+  // Label 2: line 2 (3.0-5.6), the handle and the flap.
+  if (t >= 3.0 && t <= 5.6) {
+    g.label("handle", [600, 380], [120, -120], { at: at("2:handle") });
+    g.label("flap lifts", [430, 480], [-200, -150], { at: at("2:flap") });
+  }
+  // Label 3: line 3 (6.0-8.4), the water pours down.
+  if (t >= 6.0 && t <= 8.4) {
+    g.label("tank water", [340, 560], [-170, -60], { at: at("3:pours") });
+  }
+  // Label 4: line 4 (8.8-11.4), the trap fills.
+  if (t >= 8.8 && t <= 11.4) {
+    g.label("trap", [580, 910], [140, -110], { at: at("4:pipe") });
+  }
+  // Label 5: line 5 (11.8-13.9), pulled away.
+  if (t >= 11.8 && t <= 13.9) {
+    g.label("pulled away", [640, 1080], [170, 60], { at: at("5:away") });
+  }
+  // Label 6: line 6 (14.3-16.8), the float drops.
+  if (t >= 14.3 && t <= 16.8) {
+    g.label("float", [300, 520], [-170, -110], { at: at("6:float") });
+  }
+  // Label 7: line 7 (17.2-19.6), the float rises and the tap closes.
+  if (t >= 17.2 && t <= 19.6) {
+    g.label("float rises", [300, 430], [-200, -90], { at: at("7:rises") });
+  }
+}
+```

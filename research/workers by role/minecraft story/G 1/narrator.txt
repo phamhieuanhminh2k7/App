@@ -1,0 +1,8 @@
+{"lines": [
+  {"t0":0.3,"t1":3.0,"text":"A rumour ran down the street.","about":["pip"]},
+  {"t0":3.3,"t1":6.0,"text":"The red-topped boy had bad news.","about":["pip","mara"]},
+  {"t0":6.0,"t1":8.8,"text":"Mara, in purple, hurried to the bank.","about":["mara"]},
+  {"t0":9.0,"t1":12.3,"text":"Jonas in blue took his place behind her.","about":["jonas","mara"]},
+  {"t0":12.8,"t1":16.0,"text":"Hale stepped out in his green coat.","about":["hale"]},
+  {"t0":16.4,"t1":18.3,"text":"Hale went back in.","about":["hale"]}
+]}

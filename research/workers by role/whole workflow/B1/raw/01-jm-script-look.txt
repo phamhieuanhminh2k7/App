@@ -1,0 +1,1 @@
+{"ok": false, "role": "lines", "change": "Rewrite line 12 to drop the unsupported claim that fear was the only danger and pay off the neighbour threat from line 1 using fact 8, for example \"Now Mia and her neighbours have no reason to run, so her savings stay.\", keeping the total within 130 to 148 words."}

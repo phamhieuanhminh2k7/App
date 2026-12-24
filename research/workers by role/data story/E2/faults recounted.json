@@ -1,0 +1,56 @@
+{
+ "first": [
+  {
+   "k": "lines",
+   "t": "line 2 has digits; numbers are written as words"
+  },
+  {
+   "k": "lines",
+   "t": "line 3 has digits; numbers are written as words"
+  },
+  {
+   "k": "lines",
+   "t": "line 4 has digits; numbers are written as words"
+  },
+  {
+   "k": "sync",
+   "t": "the bar nor.2025 does not rise on a word"
+  },
+  {
+   "k": "sync",
+   "t": "beat 1: the number lights up on 'Nearly every', which does not say it"
+  },
+  {
+   "k": "kit",
+   "t": "7.1-7.1 s: '56%' stands for only 0.4 s"
+  }
+ ],
+ "final": [
+  {
+   "k": "sync",
+   "t": "the bar nor.2025 rises on 'twenty-twenty-five', which does not say 97"
+  },
+  {
+   "k": "sync",
+   "t": "beat 1: the number lights up on 'Nearly every', which does not say it"
+  },
+  {
+   "k": "kit",
+   "t": "10.0 s: the voice says 'twenty twenty' (line 3) and 2020 is not on the screen within a second"
+  },
+  {
+   "k": "kit",
+   "t": "14.9 s: the voice says 'twenty twenty five' (line 4) and 2025 is not on the screen within a second"
+  }
+ ],
+ "fixed": [
+  {
+   "k": "sync",
+   "t": "the bar nor.2025 does not rise on a word"
+  },
+  {
+   "k": "kit",
+   "t": "0.0-4.2 s: nothing changes for 4.2 s"
+  }
+ ]
+}

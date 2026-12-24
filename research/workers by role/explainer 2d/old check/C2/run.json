@@ -1,0 +1,29 @@
+{
+ "name": "C2",
+ "set": "parts",
+ "manager": "sonnet",
+ "first": 5,
+ "first_types": [
+  "ACT:bowlwater",
+  "ACT:tankwater",
+  "LOOK:tap",
+  "TOUCH:float"
+ ],
+ "after1": 1,
+ "repaired1": [
+  "mechanism",
+  "water"
+ ],
+ "after2": 0,
+ "repaired2": [
+  "mechanism"
+ ],
+ "look": {
+  "ok": true,
+  "role": "",
+  "change": ""
+ },
+ "final": 0,
+ "minutes": 4.457639551162719,
+ "roles": 5
+}

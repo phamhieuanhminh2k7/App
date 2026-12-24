@@ -1,0 +1,302 @@
+{
+ "lines": [
+  {
+   "id": "L1",
+   "from": 0.0,
+   "to": 3.0,
+   "text": "The Great Fire of London began on 2 September 1666."
+  },
+  {
+   "id": "L2",
+   "from": 3.0,
+   "to": 6.0,
+   "text": "In Pudding Lane, in the bakery of Thomas Farriner."
+  },
+  {
+   "id": "L3",
+   "from": 6.0,
+   "to": 9.5,
+   "text": "For four days, the fire burned across the city."
+  },
+  {
+   "id": "L4",
+   "from": 9.5,
+   "to": 12.5,
+   "text": "About 13,200 houses burned to the ground."
+  },
+  {
+   "id": "L5",
+   "from": 12.5,
+   "to": 16.0,
+   "text": "Old St Paul's Cathedral also burned down in the flames."
+  },
+  {
+   "id": "L6",
+   "from": 16.0,
+   "to": 20.0,
+   "text": "Samuel Pepys wrote in his diary: \"It made me weep to see it.\""
+  }
+ ],
+ "shots": {
+  "S1": {
+   "things": [
+    {
+     "res": "map-tag",
+     "x": 370,
+     "y": 700,
+     "w": 140,
+     "h": 200
+    }
+   ],
+   "background": "school-map-flat",
+   "again": false,
+   "move": {
+    "from": {
+     "s": 1.0,
+     "x": 540,
+     "y": 960
+    },
+    "to": {
+     "s": 1.1,
+     "x": 540,
+     "y": 960
+    }
+   }
+  },
+  "S2": {
+   "things": [
+    {
+     "res": "house",
+     "x": 540,
+     "y": 915,
+     "w": 500,
+     "h": 750
+    }
+   ],
+   "background": "city-street",
+   "again": false,
+   "move": {
+    "from": {
+     "s": 1.0,
+     "x": 540,
+     "y": 960
+    },
+    "to": {
+     "s": 1.2,
+     "x": 540,
+     "y": 960
+    }
+   }
+  },
+  "S3": {
+   "things": [
+    {
+     "res": "flame",
+     "x": 540,
+     "y": 900,
+     "w": 430,
+     "h": 650
+    },
+    {
+     "res": "glow",
+     "x": 540,
+     "y": 850,
+     "w": 950,
+     "h": 950
+    }
+   ],
+   "background": "city-street-night",
+   "again": false,
+   "move": {
+    "from": {
+     "s": 1.0,
+     "x": 540,
+     "y": 960
+    },
+    "to": {
+     "s": 1.2,
+     "x": 540,
+     "y": 900
+    }
+   }
+  },
+  "S4": {
+   "things": [
+    {
+     "res": "heat-waves",
+     "x": 525,
+     "y": 480,
+     "w": 750,
+     "h": 880
+    }
+   ],
+   "background": "house-at-night",
+   "again": false,
+   "move": {
+    "from": {
+     "s": 1.0,
+     "x": 540,
+     "y": 960
+    },
+    "to": {
+     "s": 1.15,
+     "x": 540,
+     "y": 960
+    }
+   }
+  },
+  "S5": {
+   "things": [
+    {
+     "res": "steam-puffs",
+     "x": 550,
+     "y": 800,
+     "w": 600,
+     "h": 900
+    }
+   ],
+   "background": "meadow-evening",
+   "again": false,
+   "move": {
+    "from": {
+     "s": 1.0,
+     "x": 540,
+     "y": 960
+    },
+    "to": {
+     "s": 1.2,
+     "x": 540,
+     "y": 960
+    }
+   }
+  },
+  "S6": {
+   "things": [
+    {
+     "res": "person-short-hair",
+     "x": 430,
+     "y": 955,
+     "w": 400,
+     "h": 730
+    },
+    {
+     "res": "pencil",
+     "x": 820,
+     "y": 1000,
+     "w": 240,
+     "h": 620
+    }
+   ],
+   "background": "living-room-lamp",
+   "again": false,
+   "move": {
+    "from": {
+     "s": 1.0,
+     "x": 540,
+     "y": 960
+    },
+    "to": {
+     "s": 1.15,
+     "x": 540,
+     "y": 960
+    }
+   }
+  }
+ },
+ "cards": [
+  {
+   "id": "T1",
+   "shot": "S1",
+   "kind": "date",
+   "text": "2 September 1666",
+   "from": 0.4,
+   "to": 3.0,
+   "x": 540,
+   "y": 300,
+   "w": 900,
+   "h": 160,
+   "size": 80,
+   "font": "font-anton"
+  },
+  {
+   "id": "T2",
+   "shot": "S2",
+   "kind": "name",
+   "text": "Thomas Farriner",
+   "from": 3.5,
+   "to": 6.0,
+   "x": 540,
+   "y": 300,
+   "w": 800,
+   "h": 120,
+   "size": 70,
+   "font": "font-patrick-hand"
+  },
+  {
+   "id": "T3",
+   "shot": "S4",
+   "kind": "number",
+   "text": "13,200",
+   "from": 10.0,
+   "to": 12.5,
+   "x": 540,
+   "y": 1040,
+   "w": 800,
+   "h": 200,
+   "size": 140,
+   "font": "font-anton"
+  },
+  {
+   "id": "T4",
+   "shot": "S5",
+   "kind": "place",
+   "text": "Old St Paul's",
+   "from": 13.0,
+   "to": 16.0,
+   "x": 540,
+   "y": 260,
+   "w": 800,
+   "h": 120,
+   "size": 70,
+   "font": "font-patrick-hand"
+  },
+  {
+   "id": "T5",
+   "shot": "S6",
+   "kind": "quote",
+   "text": "It made me weep to see it.",
+   "by": "Samuel Pepys",
+   "from": 16.5,
+   "to": 20.0,
+   "x": 540,
+   "y": 300,
+   "w": 900,
+   "h": 260,
+   "size": 90,
+   "font": "font-patrick-hand"
+  }
+ ],
+ "sounds": [
+  {
+   "res": "sound-pencil-writing",
+   "at": 3.0,
+   "for": "S2"
+  },
+  {
+   "res": "sound-pencil-writing",
+   "at": 16.0,
+   "for": "S6"
+  }
+ ],
+ "music": null,
+ "missing": [
+  "No bakery picture in the database for the Pudding Lane scene in S2; a city street stands in for it.",
+  "The only old London lane photo (photo-old-london-lane) has all rights reserved, so it cannot be used.",
+  "No picture of St Paul's Cathedral in the database; steam drifting over an evening sky stands in for the burning.",
+  "No picture of Samuel Pepys or any 17th-century figure; a plain modern person stands in for him.",
+  "No London marker on the map; a generic map pin is used in S1.",
+  "The painting of the Great Fire (painting-fire-of-london) is CC BY-NC 4.0, which is not an allowed right, so it was not used.",
+  "Music: music-baroque-strings has licence not stated, which is not one of made here, public domain, CC0 or OFL 1.1, so it cannot be used.",
+  "No camera shutter fits any shot start: the shots have no photo that freezes or lands, so sound-camera-shutter is not used."
+ ]
+}

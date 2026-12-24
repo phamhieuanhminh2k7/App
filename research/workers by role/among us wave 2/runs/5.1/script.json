@@ -1,0 +1,289 @@
+{
+ "map": {
+  "rooms": [
+   {
+    "name": "REACTOR",
+    "col": 0,
+    "row": 0,
+    "props": [
+     "reactor",
+     "wires",
+     "tank"
+    ]
+   },
+   {
+    "name": "LAB",
+    "col": 1,
+    "row": 0,
+    "props": [
+     "table",
+     "screen",
+     "plant"
+    ]
+   },
+   {
+    "name": "BRIDGE",
+    "col": 2,
+    "row": 0,
+    "props": [
+     "console",
+     "screen",
+     "wires"
+    ]
+   },
+   {
+    "name": "ENGINE",
+    "col": 0,
+    "row": 1,
+    "props": [
+     "engine",
+     "wires",
+     "crate"
+    ]
+   },
+   {
+    "name": "MEETING",
+    "col": 1,
+    "row": 1,
+    "props": [
+     "table",
+     "console",
+     "plant"
+    ]
+   },
+   {
+    "name": "CANTEEN",
+    "col": 2,
+    "row": 1,
+    "props": [
+     "table",
+     "plant"
+    ]
+   },
+   {
+    "name": "STORAGE",
+    "col": 0,
+    "row": 2,
+    "props": [
+     "crate",
+     "tank",
+     "wires"
+    ]
+   },
+   {
+    "name": "MEDBAY",
+    "col": 1,
+    "row": 2,
+    "props": [
+     "bed",
+     "screen"
+    ]
+   },
+   {
+    "name": "OXYGEN",
+    "col": 2,
+    "row": 2,
+    "props": [
+     "plant",
+     "tank"
+    ]
+   }
+  ],
+  "links": [
+   [
+    "REACTOR",
+    "LAB"
+   ],
+   [
+    "LAB",
+    "BRIDGE"
+   ],
+   [
+    "REACTOR",
+    "ENGINE"
+   ],
+   [
+    "LAB",
+    "MEETING"
+   ],
+   [
+    "BRIDGE",
+    "CANTEEN"
+   ],
+   [
+    "ENGINE",
+    "MEETING"
+   ],
+   [
+    "MEETING",
+    "CANTEEN"
+   ],
+   [
+    "ENGINE",
+    "STORAGE"
+   ],
+   [
+    "MEETING",
+    "MEDBAY"
+   ],
+   [
+    "CANTEEN",
+    "OXYGEN"
+   ],
+   [
+    "STORAGE",
+    "MEDBAY"
+   ],
+   [
+    "MEDBAY",
+    "OXYGEN"
+   ]
+  ],
+  "meeting": "MEETING"
+ },
+ "cast": {
+  "crew": [
+   {
+    "name": "VIKTOR",
+    "colour": "red"
+   },
+   {
+    "name": "LENA",
+    "colour": "blue"
+   },
+   {
+    "name": "DEV",
+    "colour": "green"
+   },
+   {
+    "name": "OSCAR",
+    "colour": "yellow"
+   },
+   {
+    "name": "IRIS",
+    "colour": "purple"
+   },
+   {
+    "name": "TOMAS",
+    "colour": "orange"
+   },
+   {
+    "name": "NORA",
+    "colour": "pink"
+   },
+   {
+    "name": "KAI",
+    "colour": "cyan"
+   }
+  ],
+  "impostor": "VIKTOR"
+ },
+ "beats": [
+  {
+   "do": "intro",
+   "say": "Red is the impostor. Do your tasks."
+  },
+  {
+   "do": "task",
+   "who": "LENA",
+   "room": "LAB",
+   "say": "LENA fixes the lab screen."
+  },
+  {
+   "do": "task",
+   "who": "NORA",
+   "room": "BRIDGE",
+   "say": "NORA scans the bridge console."
+  },
+  {
+   "do": "task",
+   "who": "OSCAR",
+   "room": "REACTOR",
+   "say": "OSCAR drains the reactor tank."
+  },
+  {
+   "do": "task",
+   "who": "KAI",
+   "room": "CANTEEN",
+   "say": "KAI cleans the canteen tables."
+  },
+  {
+   "do": "task",
+   "who": "DEV",
+   "room": "MEDBAY",
+   "say": "DEV checks the med screen."
+  },
+  {
+   "do": "lights",
+   "say": "Lights out. Red is in the dark."
+  },
+  {
+   "do": "kill",
+   "victim": "TOMAS",
+   "room": "OXYGEN",
+   "say": "Red kills TOMAS in the dark."
+  },
+  {
+   "do": "find",
+   "by": "DEV",
+   "say": "DEV finds TOMAS dead. Reports it!"
+  },
+  {
+   "do": "meeting",
+   "say": "Emergency meeting! Who is red?"
+  },
+  {
+   "do": "votes",
+   "votes": [
+    [
+     "VIKTOR",
+     "LENA"
+    ],
+    [
+     "LENA",
+     "VIKTOR"
+    ],
+    [
+     "DEV",
+     "LENA"
+    ],
+    [
+     "OSCAR",
+     "LENA"
+    ],
+    [
+     "IRIS",
+     "KAI"
+    ],
+    [
+     "NORA",
+     "KAI"
+    ],
+    [
+     "KAI",
+     "DEV"
+    ]
+   ],
+   "say": "Everyone votes. The votes are in."
+  },
+  {
+   "do": "eject",
+   "who": "LENA",
+   "say": "LENA was not the impostor"
+  },
+  {
+   "do": "calm",
+   "say": "Lights back. Red is still free."
+  },
+  {
+   "do": "kill",
+   "victim": "IRIS",
+   "room": "STORAGE",
+   "say": "Red strikes again: IRIS is gone."
+  },
+  {
+   "do": "end",
+   "say": "Red wins. The impostor escaped."
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "looked": [
+  "walker",
+  "walker"
+ ],
+ "seconds": 40.6,
+ "faults_before": 0,
+ "faults_after": 1,
+ "new_faults": [
+  "line 3: jonas is too small in the picture (camera too far)"
+ ],
+ "applied": true,
+ "keys_changed": [
+  "actors"
+ ]
+}

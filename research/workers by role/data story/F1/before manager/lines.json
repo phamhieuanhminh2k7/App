@@ -1,0 +1,24 @@
+{
+ "lines": [
+  {
+   "text": "Twenty twenty-five: ninety-seven percent of Norway's new cars sold had plugs.",
+   "s": 0.3,
+   "e": 4.3
+  },
+  {
+   "text": "It started tiny: one point four percent in twenty eleven, then twenty-two by twenty fifteen.",
+   "s": 4.5,
+   "e": 8.8
+  },
+  {
+   "text": "The climb kept going: fifty-six in twenty nineteen, seventy-five in twenty twenty, ninety-seven in twenty twenty-five.",
+   "s": 9.0,
+   "e": 13.8
+  },
+  {
+   "text": "In twenty twenty-five, Norway far ahead: ninety-seven, China fifty-three, the world twenty-five.",
+   "s": 14.1,
+   "e": 19.0
+  }
+ ]
+}

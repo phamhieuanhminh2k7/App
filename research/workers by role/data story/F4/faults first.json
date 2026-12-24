@@ -1,0 +1,22 @@
+[
+ {
+  "k": "order",
+  "t": "2 line charts (one, held with \"same\")"
+ },
+ {
+  "k": "sync",
+  "t": "the line chart's pen stops on fewer than 2 words"
+ },
+ {
+  "k": "kit",
+  "t": "8.4 s: the voice says 'four' (line 2) and 4 is not on the screen within a second"
+ },
+ {
+  "k": "kit",
+  "t": "13.9 s: the voice says 'twenty twenty five' (line 4) and 2025 is not on the screen within a second"
+ },
+ {
+  "k": "kit",
+  "t": "0.8-5.2 s: nothing changes for 4.4 s"
+ }
+]

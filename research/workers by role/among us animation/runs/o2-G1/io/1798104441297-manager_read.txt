@@ -1,0 +1,19 @@
+### PROMPT
+You are the manager. You see only this summary of the joined result, no picture.
+rooms: power[60,60 600x520] mess[900,120 600x420] lab[800,700 700x500] engine[1560,120 340x420] store[60,900 600x480]; corridors 5
+task green 3.6-6.8; kill 9; report 13; meeting 14.5; eject 17.4
+red: 0s mess; 3s corridor; 4s power; 11s engine; 14.5s mess;
+blue: 0s mess; 2.5s corridor; 3.5s power;
+green: 0s mess; 2s corridor; 2.5s lab; 14.5s mess;
+yellow: 0s mess; 1.5s corridor; 2s power; 3s corridor; 3.5s store; 12s corridor; 12.5s power; 14.5s mess;
+purple: 0s mess; 2s lab; 3.5s store; 12s corridor; 13s power; 14.5s mess;
+camera: 0s(980,720) z0.585 2.5s(980,720) z0.585 4s(1150,950) z1.2 6s(1150,950) z1.2 7s(335,320) z1.1 9s(335,320) z1.1 9.3s(390,320) z1.1 10.1s(360,140) z1.1 10.6s(1730,330) z1.1 12.2s(326,467) z1.1 13.2s(365,320) z1.1 14.5s(1200,330) z1.1 17.4s(1200,330) z1.1 20s(1200,330) z1.1
+labels: 9.1-10.6 "RED KILLED BLUE" y180 | 13.1-14.4 "BODY FOUND" y180 | 17.7-19.8 "RED WAS THE IMPOSTOR" y180
+
+Faults code still finds:
+- [shots.json] the view centre moves faster than 1500 units/s between t=10.1 and 10.6
+- [shots.json] at t=10.3 red at (360,140) is not followed (view (908,216) zoom 1.10; from 7 to 10.6 red on screen, zoom 0.8 or more)
+
+Answer with one line: `OK`, or `ROLE <name>: <the one change it must make>` (roles: map, look, story, route, camera, words).
+### ANSWER
+ROLE camera: delete the t=10.6 shot that moves to red in engine (about (1730,330)), so the view glides straight from the t=10.1 shot on red at the power vent to the t=12.2 shot, which keeps red on screen until the jump and removes the too-fast move.

@@ -1,0 +1,62 @@
+[
+ {
+  "type": "word not on its second",
+  "screen": 2,
+  "text": "screen 2: 'Tomorrow,' appears at frame 53, is spoken at 62"
+ },
+ {
+  "type": "outside the frame",
+  "screen": 3,
+  "text": "screen 3: 'four.' leaves the safe zone (x -106..1146, y 694..1440; words stay in x 90-950, y 288-1440)"
+ },
+ {
+  "type": "word not on its second",
+  "screen": 5,
+  "text": "screen 5: 'But' appears at frame 197, is spoken at 206"
+ },
+ {
+  "type": "big word not big",
+  "screen": 5,
+  "text": "screen 5: 'doubling.' is 399 points tall, the tallest other word on the screen 452; it must be at least 1.25 times that and at least 150 (put it alone on its line, stressed)"
+ },
+ {
+  "type": "word not on its second",
+  "screen": 7,
+  "text": "screen 7: 'On' appears at frame 339, is spoken at 348"
+ },
+ {
+  "type": "words on each other",
+  "screen": 7,
+  "text": "screen 7: 'over' and 'million.' lie on each other"
+ },
+ {
+  "type": "words on each other",
+  "screen": 7,
+  "text": "screen 7: 'half' and 'million.' lie on each other"
+ },
+ {
+  "type": "words on each other",
+  "screen": 7,
+  "text": "screen 7: 'a' and 'million.' lie on each other"
+ },
+ {
+  "type": "outside the frame",
+  "screen": 8,
+  "text": "screen 8: 'full.' leaves the safe zone (x 29..1001, y 872..1161; words stay in x 90-950, y 288-1440)"
+ },
+ {
+  "type": "word not on its second",
+  "screen": 9,
+  "text": "screen 9: 'Doubling' appears at frame 484, is spoken at 493"
+ },
+ {
+  "type": "word not on its second",
+  "screen": 10,
+  "text": "screen 10: 'It' appears at frame 542, is spoken at 551"
+ },
+ {
+  "type": "big word not big",
+  "screen": 11,
+  "text": "screen 11: 'explodes.' is 415 points tall, the tallest other word on the screen 519; it must be at least 1.25 times that and at least 150 (put it alone on its line, stressed)"
+ }
+]

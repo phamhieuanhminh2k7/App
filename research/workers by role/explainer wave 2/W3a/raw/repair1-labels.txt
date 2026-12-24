@@ -1,0 +1,29 @@
+```js
+// Labels only. The parts are drawn elsewhere; these words name them while the picture shows them.
+function draw(g, t) {
+  // no parts drawn here
+}
+
+function drawTop(g, t) {
+  // food: the warm bowl inside the fridge
+  g.label("Food", [540, 800], [-230, 0], { at: line(2).s });
+
+  // evaporator: the cold coil inside, where the spray boils; label moved up and left, clear of the coil
+  g.label("Evaporator", [540, 420], [-200, -180], { at: line(4).s });
+
+  // coolant: what flows inside the pipes
+  g.label("Coolant", [845, 1250], [0, 0], { at: line(4).s });
+
+  // compressor: the humming machine at the bottom
+  g.label("Compressor", [540, 1200], [-340, 0], { at: line(7).s });
+
+  // condenser: the black hot coil on the back
+  g.label("Condenser", [955, 300], [-170, -150], { at: line(8).s });
+
+  // valve: the very narrow tube; label moved to the right, clear of the valve and the pipes
+  g.label("Valve", [300, 1050], [110, 0], { at: line(10).s });
+
+  // thermostat: the switch inside the fridge; label moved up, clear of the evaporator coil
+  g.label("Thermostat", [740, 380], [0, -130], { at: line(12).s });
+}
+```

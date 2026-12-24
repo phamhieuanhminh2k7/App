@@ -1,0 +1,113 @@
+{
+ "lines": [
+  {
+   "id": "L1",
+   "from": 0.0,
+   "to": 3.5,
+   "text": "A great fire struck London on the second of September."
+  },
+  {
+   "id": "L2",
+   "from": 3.5,
+   "to": 7.0,
+   "text": "It began in Thomas Farriner's bakery, Pudding Lane."
+  },
+  {
+   "id": "L3",
+   "from": 7.0,
+   "to": 10.2,
+   "text": "It spread through the city and burned for four days."
+  },
+  {
+   "id": "L4",
+   "from": 10.2,
+   "to": 13.4,
+   "text": "About thirteen thousand two hundred houses burned."
+  },
+  {
+   "id": "L5",
+   "from": 13.4,
+   "to": 16.6,
+   "text": "The old St Paul's Cathedral burned down."
+  },
+  {
+   "id": "L6",
+   "from": 16.6,
+   "to": 20.0,
+   "text": "Samuel Pepys wrote: 'It made me weep to see it.'"
+  }
+ ],
+ "cards": [
+  {
+   "id": "T1",
+   "shot": "S1",
+   "kind": "date",
+   "text": "2 September 1666",
+   "from": 0.5,
+   "to": 3.5,
+   "x": 540,
+   "y": 300,
+   "w": 900,
+   "h": 160,
+   "size": 110,
+   "font": "font-anton"
+  },
+  {
+   "id": "T2",
+   "shot": "S2",
+   "kind": "name",
+   "text": "Thomas Farriner",
+   "from": 4.0,
+   "to": 7.0,
+   "x": 540,
+   "y": 300,
+   "w": 700,
+   "h": 120,
+   "size": 70,
+   "font": "font-patrick-hand"
+  },
+  {
+   "id": "T3",
+   "shot": "S4",
+   "kind": "number",
+   "text": "About 13,200",
+   "from": 10.7,
+   "to": 13.4,
+   "x": 540,
+   "y": 300,
+   "w": 800,
+   "h": 160,
+   "size": 110,
+   "font": "font-anton"
+  },
+  {
+   "id": "T4",
+   "shot": "S5",
+   "kind": "place",
+   "text": "Old St Paul's Cathedral",
+   "from": 13.9,
+   "to": 16.6,
+   "x": 540,
+   "y": 300,
+   "w": 900,
+   "h": 120,
+   "size": 70,
+   "font": "font-patrick-hand"
+  },
+  {
+   "id": "T5",
+   "shot": "S6",
+   "kind": "quote",
+   "text": "It made me weep to see it.",
+   "by": "Samuel Pepys",
+   "from": 17.1,
+   "to": 20.0,
+   "x": 540,
+   "y": 320,
+   "w": 900,
+   "h": 240,
+   "size": 60,
+   "font": "font-patrick-hand"
+  }
+ ]
+}

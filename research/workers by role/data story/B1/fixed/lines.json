@@ -1,0 +1,24 @@
+{
+ "lines": [
+  {
+   "text": "In twenty twenty-five, ninety-seven of every hundred new cars sold in Norway had a plug.",
+   "s": 0.3,
+   "e": 5.5
+  },
+  {
+   "text": "Back in twenty fifteen, it was twenty-two.",
+   "s": 5.8,
+   "e": 8.8
+  },
+  {
+   "text": "By twenty twenty it was seventy-five.",
+   "s": 9.3,
+   "e": 12.0
+  },
+  {
+   "text": "Norway was at ninety-seven, China at fifty-three, and the whole world at twenty-five.",
+   "s": 12.6,
+   "e": 17.4
+  }
+ ]
+}

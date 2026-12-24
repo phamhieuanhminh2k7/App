@@ -1,0 +1,53 @@
+### PROMPT
+Six cheap workers each wrote one file; code joined them. This is the joined video as text (seconds, events, camera, words). You see no picture. Ask for up to three changes a viewer would notice as wrong or unclear, or none. None may break a rule of the order.
+Roles: map, cast, story, moves, camera, words.
+
+rooms: ENGINE, NAVIGATION, WEAPONS, STORAGE, MEETING, LIFT, MEDBAY, REACTOR, OXYGEN; meeting room MEETING
+crew: MARA(blue), KOJI(green), IVAN(yellow), NADIA(purple), LENO(orange), SORA(pink), TOBI(red), EMMA(cyan); impostor TOBI
+  0.0  camera: MEETING mid
+  0.5  words until 3.5: "Meeting: 8 crew members"
+  3.0  camera: map wide
+  4.0  words until 7.0: "TOBI (red) is the impostor"
+  5.0  MARA does a task in ENGINE until 9
+  6.0  IVAN does a task in STORAGE until 11
+  6.0  NADIA does a task in REACTOR until 10
+  6.0  camera: ['IVAN', 'NADIA'] mid
+  7.0  LENO does a task in OXYGEN until 12
+  8.0  camera: ['MARA', 'IVAN'] mid
+  8.0  words until 11.0: "Crew does tasks. Fill the bar!"
+ 11.0  camera: ['LENO', 'NADIA'] mid
+ 14.0  lights off
+ 14.0  camera: WEAPONS mid
+ 14.0  words until 16.5: "Lights out!"
+ 16.0  camera: ['TOBI', 'KOJI'] close
+ 17.0  KOJI killed in WEAPONS
+ 17.0  words until 18.5: "In the dark: TOBI kills KOJI"
+ 19.0  lights on
+ 19.0  words until 21.0: "Lights back on..."
+ 20.0  camera: EMMA close
+ 22.0  EMMA finds the body
+ 22.0  words until 25.0: "EMMA finds KOJI's body!"
+ 24.0  meeting; vote table
+ 24.0  camera: MEETING mid
+ 25.5  words until 28.0: "Emergency meeting called!"
+ 28.5  words until 30.5: "Everyone talks. Then votes."
+ 30.0  camera: MEETING wide
+ 31.0  words until 34.0: "IVAN has the most votes (3)"
+ 34.5  words until 36.5: "Vote: IVAN is thrown out"
+ 37.0  IVAN thrown out
+ 37.0  camera: IVAN mid
+ 37.0  words until 40.5: "IVAN was not the impostor"
+ 41.5  words until 43.5: "TOBI is still among you!"
+ 42.0  camera: map wide
+ 44.0  camera: ['TOBI', 'LENO'] close
+ 45.0  LENO killed in LIFT
+ 45.0  words until 47.5: "TOBI kills LENO in the LIFT"
+ 50.0  ending card
+ 50.0  camera: TOBI mid
+ 50.0  words until 54.5: "TOBI wins. The impostor escapes."
+
+Faults code still sees: none
+
+Answer only JSON: {"changes":[{"role":"words","change":"..."}]}
+### ANSWER
+{"changes":[{"role":"words","change":"Replace 'Everyone talks. Then votes.' (28.5) with a line that shows why the crew suspects the wrong one, such as 'Some suspect IVAN. They vote.' This way the 3 votes against IVAN don't come out of nowhere."},{"role":"words","change":"Keep the final line on screen from 50.0 to 60.0, not ending at 54.5, so the last seconds are not left without an explanation."},{"role":"words","change":"Change the final line 'TOBI wins. The impostor escapes.' to 'The crew never caught TOBI. Impostor wins!' Nothing shown is an escape, so 'escapes' is confusing."}]}

@@ -1,0 +1,81 @@
+{
+ "shots": [
+  {
+   "t": 0,
+   "look": "MEETING",
+   "zoom": "mid"
+  },
+  {
+   "t": 2.6,
+   "look": "map",
+   "zoom": "wide"
+  },
+  {
+   "t": 6.2,
+   "look": "LENA",
+   "zoom": "close"
+  },
+  {
+   "t": 8.1,
+   "look": "NORA",
+   "zoom": "close"
+  },
+  {
+   "t": 10.0,
+   "look": "OSCAR",
+   "zoom": "close"
+  },
+  {
+   "t": 14.5,
+   "look": [
+    "VIKTOR",
+    "TOMAS"
+   ],
+   "zoom": "mid"
+  },
+  {
+   "t": 16.9,
+   "look": [
+    "VIKTOR",
+    "TOMAS"
+   ],
+   "zoom": "close"
+  },
+  {
+   "t": 20.299999999999997,
+   "look": "map",
+   "zoom": "wide"
+  },
+  {
+   "t": 23.2,
+   "look": "DEV",
+   "zoom": "close"
+  },
+  {
+   "t": 45.0,
+   "look": "map",
+   "zoom": "wide"
+  },
+  {
+   "t": 50.0,
+   "look": [
+    "VIKTOR",
+    "IRIS"
+   ],
+   "zoom": "mid"
+  },
+  {
+   "t": 52.0,
+   "look": [
+    "VIKTOR",
+    "IRIS"
+   ],
+   "zoom": "close"
+  },
+  {
+   "t": 54.8,
+   "look": "VIKTOR",
+   "zoom": "close"
+  }
+ ]
+}

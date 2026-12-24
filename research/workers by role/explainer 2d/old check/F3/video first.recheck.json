@@ -1,0 +1,51 @@
+{
+ "n": 9,
+ "faults": [
+  {
+   "type": "FRAME",
+   "id": "person",
+   "msg": "\"person\" leaves the picture at second 0.0 (box x 857..1143, y 541..1241)"
+  },
+  {
+   "type": "TOUCH",
+   "id": "chain",
+   "msg": "the chain does not reach the flap (chain bottom y 588, flap top y 614) at second 4.7"
+  },
+  {
+   "type": "ACT",
+   "id": "person",
+   "msg": "line 2 (3-5.6 s, \"The handle pulls a chain and lifts a rubber flap.\"): the person's hand never reaches the handle"
+  },
+  {
+   "type": "ACT",
+   "id": "tankwater",
+   "msg": "line 3 (6-8.4 s, \"Water from the tank pours down into the bowl.\"): the tank water does not go down (by 60 or more)"
+  },
+  {
+   "type": "ACT",
+   "id": "bowlwater",
+   "msg": "line 3 (6-8.4 s, \"Water from the tank pours down into the bowl.\"): the bowl water does not go up (by 20 or more)"
+  },
+  {
+   "type": "ACT",
+   "id": "bowlwater",
+   "msg": "line 5 (11.8-13.9 s, \"Everything is pulled over the bend and away.\"): the bowl water does not go down (by 40 or more)"
+  },
+  {
+   "type": "ACT",
+   "id": "tankwater",
+   "msg": "line 7 (17.2-19.6 s, \"Water rises, lifts the float, and the tap closes.\"): the tank water does not go up (by 60 or more)"
+  },
+  {
+   "type": "WORDS",
+   "id": "Tank",
+   "msg": "\"Tank\" at second 0.3 is too near the edge or outside (x 34..166)"
+  },
+  {
+   "type": "WORDS",
+   "id": "Bowl",
+   "msg": "\"Bowl\" at second 0.3 is too near the edge or outside (x 4..136)"
+  }
+ ],
+ "summary": "Boxes of the named parts (x0 y0 x1 y1), per second:\ntank: 1s 295 355 625 695 | 4s 295 355 625 695 | 5.4s 295 355 625 695 | 8s 295 355 625 695 | 11s 295 355 625 695 | 13.5s 295 355 625 695 | 15s 295 355 625 695 | 17s 295 355 625 695 | 19.8s 295 355 625 695\ntankwater: 1s 295 355 625 695 | 4s 295 355 625 695 | 5.4s 295 355 625 695 | 8s 295 355 625 695 | 11s 295 355 625 695 | 13.5s 295 355 625 695 | 15s 295 355 625 695 | 17s 295 355 625 695 | 19.8s 295 355 625 695\nbowl: 1s 257 687 704 1044 | 4s 257 687 704 1044 | 5.4s 257 687 704 1044 | 8s 257 687 704 1044 | 11s 257 687 704 1044 | 13.5s 257 687 704 1044 | 15s 257 687 704 1044 | 17s 257 687 704 1044 | 19.8s 257 687 704 1044\nbowlwater: 1s 255 685 705 1045 | 4s 255 685 705 1045 | 5.4s 255 685 705 1045 | 8s 255 685 705 1045 | 11s 255 685 705 1045 | 13.5s 255 685 705 1045 | 15s 255 685 705 1045 | 17s 255 685 705 1045 | 19.8s 255 685 705 1045\npipe: 1s 445 965 755 1235 | 4s 445 965 755 1235 | 5.4s 445 965 755 1235 | 8s 445 965 755 1235 | 11s 445 965 755 1235 | 13.5s 445 965 755 1235 | 15s 445 965 755 1235 | 17s 445 965 755 1235 | 19.8s 445 965 755 1235\npipewater: 1s - | 4s - | 5.4s - | 8s - | 11s 418 947 782 1253 | 13.5s 418 947 782 1253 | 15s 418 947 782 1253 | 17s 418 947 782 1253 | 19.8s 418 947 782 1253\nhandle: 1s 608 388 697 432 | 4s 608 366 684 432 | 5.4s 608 376 692 432 | 8s 608 388 697 432 | 11s 608 388 697 432 | 13.5s 608 388 697 432 | 15s 608 388 697 432 | 17s 608 388 697 432 | 19.8s 608 388 697 432\nchain: 1s 467 392 693 669 | 4s 467 370 680 643 | 5.4s 467 380 688 569 | 8s 467 392 693 569 | 11s 467 392 693 569 | 13.5s 467 392 693 569 | 15s 467 392 693 629 | 17s 467 392 693 669 | 19.8s 467 392 693 669\nflap: 1s 362 663 559 694 | 4s 362 647 559 678 | 5.4s 362 603 559 634 | 8s 362 603 559 634 | 11s 362 603 559 634 | 13.5s 362 603 559 634 | 15s 362 639 559 670 | 17s 362 663 559 694 | 19.8s 362 663 559 694\nfloat: 1s 296 313 594 396 | 4s 296 313 594 396 | 5.4s 296 313 594 396 | 8s 296 388 594 697 | 11s 296 388 594 709 | 13.5s 296 388 594 709 | 15s 296 388 594 700 | 17s 296 388 594 648 | 19.8s 296 313 594 396\ntap: 1s 277 377 342 414 | 4s 277 377 342 414 | 5.4s 277 377 342 414 | 8s 277 377 342 414 | 11s 277 377 342 414 | 13.5s 277 377 342 414 | 15s 277 377 342 414 | 17s 277 377 342 414 | 19.8s 277 377 342 414\ntapflow: 1s - | 4s - | 5.4s - | 8s - | 11s - | 13.5s - | 15s 321 405 335 674 | 17s 321 405 335 622 | 19.8s -\nperson: 1s 835 542 1121 1241 | 4s 719 537 993 1241 | 5.4s 723 541 1011 1241 | 8s 727 541 1013 1241 | 11s 727 541 1013 1241 | 13.5s 727 541 1013 1241 | 15s 727 541 1013 1241 | 17s 727 541 1013 1241 | 19.8s 727 541 1013 1241\nlabels: Tank (0s), Bowl (0s), Handle (0s), Float (0s), Trap (9s), Flap (12s)"
+}

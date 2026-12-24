@@ -1,0 +1,27 @@
+{
+ "name": "a2",
+ "note": "big",
+ "who": "Sonnet, one new part",
+ "answers": [
+  "drawing"
+ ],
+ "retries": 0,
+ "needs": "the compressor drawn larger than its usual size, with a red body. The catalogue gives the compressor only on/off, squeezing and mood settings, and LOOK has no compressor size. The red colour alone could be a LOOK change, but the size cannot.",
+ "dollars": 0.05449,
+ "seconds": 19.0,
+ "calls": 2,
+ "sonnet_dollars": 0.05344,
+ "new_faults": [],
+ "old_table_broke": false,
+ "unasked_parts": [],
+ "unasked_seconds": 0,
+ "seconds_words_differ": 0,
+ "looks": 62,
+ "did": {
+  "area_x": 1.69,
+  "main_colours": [
+   "214,47,47",
+   "177,45,54"
+  ]
+ }
+}

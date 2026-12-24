@@ -1,0 +1,1 @@
+C) NEEDS DRAWING: an arrow from the pump to the coil. No catalogue part draws a connecting arrow between two parts, and no row kind draws one. A label's pointer only links a word to one point, so it can't join the pump to the coil.

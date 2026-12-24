@@ -1,0 +1,35 @@
+{
+ "name": "F1",
+ "set": "parts",
+ "manager": "haiku",
+ "first": 8,
+ "first_types": [
+  "ACT:bowlwater",
+  "ACT:float",
+  "ACT:person",
+  "ACT:pipewater",
+  "ACT:tankwater",
+  "LOOK:tapflow"
+ ],
+ "after1": 3,
+ "repaired1": [
+  "water",
+  "actor",
+  "mechanism"
+ ],
+ "after2": 3,
+ "repaired2": [
+  "actor",
+  "water",
+  "mechanism"
+ ],
+ "look": {
+  "ok": false,
+  "role": "water",
+  "change": "Give pipewater a box that grows from 378 1250 755 1250 at 8.8s to 378 963 755 1250 by 11.4s, replacing the current '-' at 8s, so water visibly climbs over the pipe top."
+ },
+ "after_look": 2,
+ "final": 2,
+ "minutes": 5.153365846474966,
+ "roles": 5
+}

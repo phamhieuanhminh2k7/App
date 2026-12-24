@@ -1,0 +1,1 @@
+C) NEEDS DRAWING: a directed arrow from the compressor to the coils (evaporator and condenser). No catalogue part draws a free arrow between two points. The heat part only draws its fixed streams, and the pipes part only draws the pipe loop.

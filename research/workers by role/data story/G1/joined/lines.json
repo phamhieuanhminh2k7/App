@@ -1,0 +1,29 @@
+{
+ "lines": [
+  {
+   "text": "In twenty twenty-five, Norway's new cars sold were ninety-seven percent electric.",
+   "s": 0.3,
+   "e": 4.0
+  },
+  {
+   "text": "In twenty eleven about one percent; by twenty fifteen, twenty-two.",
+   "s": 4.3,
+   "e": 8.0
+  },
+  {
+   "text": "Norway reached fifty-six in twenty nineteen, then seventy-five a year later.",
+   "s": 8.3,
+   "e": 11.8
+  },
+  {
+   "text": "Norway reached ninety-seven percent, while China reached fifty-three percent.",
+   "s": 12.1,
+   "e": 15.8
+  },
+  {
+   "text": "The whole world reached twenty-five percent in twenty twenty-five.",
+   "s": 16.1,
+   "e": 19.3
+  }
+ ]
+}

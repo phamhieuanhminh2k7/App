@@ -1,0 +1,36 @@
+{
+ "run": "C4h",
+ "faults_before": 9,
+ "fix_done_before": false,
+ "manager_named": "camera",
+ "looked": [
+  "camera",
+  "marks",
+  "camera",
+  "marks"
+ ],
+ "new_faults_after_one_role": 6,
+ "code_named": [
+  "camera",
+  "marks"
+ ],
+ "faults_after": 9,
+ "fix_done": true,
+ "fix_measures": [
+  {
+   "t": 12.1,
+   "wide": 1994,
+   "x": 540,
+   "y": 800
+  },
+  {
+   "t": 13.1,
+   "wide": 2064,
+   "x": 531,
+   "y": 811
+  }
+ ],
+ "seconds_fix": 110.2,
+ "fix_dollars": 0.00672,
+ "fix_manager_dollars": 0.00019
+}

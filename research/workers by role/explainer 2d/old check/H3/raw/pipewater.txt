@@ -1,0 +1,14 @@
+```js
+function draw(g, t) {
+  const P = S.geo.pipe;
+  const k = S.pipeK(t);
+  g.at({ id: "pipewater" }, g => {
+    pipe(g, P.points, {
+      w: P.w,
+      full: k,
+      moved: t * 200,
+      color: S.col.water
+    });
+  });
+}
+```

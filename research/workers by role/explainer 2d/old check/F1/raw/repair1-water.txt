@@ -1,0 +1,102 @@
+```js
+// ===== the water role: tank, bowl, pipe and the tap stream =====
+
+// Clip a polygon to the half-plane y >= c (Sutherland-Hodgman, one edge).
+function clipBelowY(poly, c) {
+  const out = [];
+  const n = poly.length;
+  for (let i = 0; i < n; i++) {
+    const a = poly[i];
+    const b = poly[(i + 1) % n];
+    const aIn = a[1] >= c;
+    const bIn = b[1] >= c;
+    if (aIn) out.push(a);
+    if (aIn !== bIn) {
+      const k = (c - a[1]) / (b[1] - a[1]);
+      out.push([a[0] + (b[0] - a[0]) * k, c]);
+    }
+  }
+  return out;
+}
+
+// Part of a polyline between fractions f0 and f1 of its total length.
+function partOfPath(pts, f0, f1) {
+  const segs = [];
+  let L = 0;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const a = pts[i];
+    const b = pts[i + 1];
+    const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    segs.push({ a, b, len, s: L });
+    L += len;
+  }
+  const A = f0 * L;
+  const B = f1 * L;
+  if (B <= A) return [];
+  const pointAt = d => {
+    for (const sg of segs) {
+      if (d <= sg.s + sg.len) {
+        const k = sg.len ? (d - sg.s) / sg.len : 0;
+        return [sg.a[0] + (sg.b[0] - sg.a[0]) * k, sg.a[1] + (sg.b[1] - sg.a[1]) * k];
+      }
+    }
+    return pts[pts.length - 1];
+  };
+  const out = [pointAt(A)];
+  for (const sg of segs) {
+    if (sg.s > A && sg.s < B) out.push(sg.b);
+  }
+  out.push(pointAt(B));
+  return out;
+}
+
+function draw(g, t) {
+  const C = S.col.water;
+  const G = S.geo;
+
+  // TANK WATER: same surface formula as the shared sheet, drawn as a plain fill
+  const T = G.tank;
+  const tankSurf = T.y1 + 14 - S.tankK(t) * (T.y1 - T.y0 + 28);
+  const tankPoly = clipBelowY(G.tankPts, tankSurf);
+  g.at({ id: "tankwater" }, g => {
+    if (tankPoly.length > 2) {
+      g.shape(tankPoly, { fill: C, line: 0, shade: false });
+    }
+  });
+
+  // BOWL WATER: same surface formula, clipped to the bowl outline
+  const bTop = Math.min(...G.bowl.map(p => p[1]));
+  const bBot = Math.max(...G.bowl.map(p => p[1]));
+  const bowlSurf = bBot + 14 - S.bowlK(t) * (bBot - bTop + 28);
+  const bowlPoly = clipBelowY(G.bowl, bowlSurf);
+  g.at({ id: "bowlwater" }, g => {
+    if (bowlPoly.length > 2) {
+      g.shape(bowlPoly, { fill: C, line: 0, shade: false });
+    }
+  });
+
+  // PIPE WATER: fills along the trap from the bowl end, climbs the rising leg,
+  // then drains out of the far end as it is pulled away
+  const fill = ease(t, 8.8, 11.4);
+  const drain = ease(t, 12.2, 13.9);
+  const pipeSeg = partOfPath(G.pipe.pts, drain, fill);
+  g.at({ id: "pipewater" }, g => {
+    if (pipeSeg.length > 1) {
+      g.line(pipeSeg, { w: G.pipe.w, color: C, line: 0, shade: false });
+    }
+  });
+
+  // TAP STREAM: same blue, drawn only while the tap is open
+  if (t >= 14.0 && t < 19.9) {
+    const surf = T.y1 + 14 - S.tankK(t) * (T.y1 - T.y0 + 28);
+    const pts = [[G.tap.x, G.tap.y + 16], [G.tap.x, surf]];
+    g.at({ id: "tapflow" }, g => {
+      stream(g, pts, {
+        n: 9,
+        moved: t * 300,
+        draw: (g, i, k) => g.circle(0, 0, 9, { fill: C, line: 0, shade: false })
+      });
+    });
+  }
+}
+```

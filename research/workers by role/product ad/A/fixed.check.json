@@ -1,0 +1,6 @@
+{
+ "n": 0,
+ "faults": [],
+ "summary": "hook 0-3 s, move pop: product[x158-923 y690-1680, 9 shapes] headline[x221-859 y190-410, 1 shapes, \"SIPPO\"] sub[x132-948 y488-552, 1 shapes, \"Forgot to water again?\"]\np1 3-7 s, move slide_left: product[x243-838 y950-1720, 9 shapes] headline[x236-845 y145-295, 1 shapes, \"30 days\"] sub[x280-800 y332-388, 1 shapes, \"It waters itself\"] pic1[x290-790 y450-864, 46 shapes]\np2 7-10.5 s, move rise: product[x243-838 y950-1720, 9 shapes] headline[x93-987 y165-275, 1 shapes, \"See the window\"] sub[x231-849 y332-388, 1 shapes, \"Know when to refill\"] pic2[x360-715 y450-870, 9 shapes]\np3 10.5-14 s, move slide_right: product[x243-838 y950-1720, 9 shapes] headline[x163-917 y155-285, 1 shapes, \"No battery\"] sub[x248-832 y332-388, 1 shapes, \"No plug. No wires.\"] pic3[x155-905 y535-859, 11 shapes]\nprice 14-16.5 s, move drop: product[x158-923 y710-1700, 9 shapes] sub[x193-887 y599-651, 1 shapes, \"Happy plants, less fuss\"] price[x244-836 y230-570, 1 shapes, \"$24\"]\nend 16.5-20 s, move pop: product[x243-838 y690-1460, 9 shapes] headline[x265-816 y135-325, 1 shapes, \"SIPPO\"] price[x392-688 y375-545, 1 shapes, \"$24\"] button[x220-860 y1560-1740, 2 shapes, \"Get yours\"]\n",
+ "ratio": 1.4423076923076923
+}

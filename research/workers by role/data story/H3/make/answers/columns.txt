@@ -1,0 +1,1 @@
+{"lines":[4],"picture":{"kind":"columns","unit":"%","bars":[{"name":"Norway","value":"nor.2025","hero":true},{"name":"China","value":"chn.2025"},{"name":"World","value":"wrl.2025"}]}}

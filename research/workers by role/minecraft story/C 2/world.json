@@ -1,0 +1,84 @@
+{
+ "characters": [
+  {
+   "id": "pip",
+   "name": "Pip",
+   "skin": {
+    "skin_colour": "#e0ac69",
+    "hair_colour": "#3b2a1a",
+    "hair_style": "short messy hair with a flat cap pushed back",
+    "eye_colour": "#2e6b3a",
+    "top_colour": "#2e8b3a",
+    "top_detail": "a white newspaper bag strap drawn diagonally across the chest, with a small yellow 'NEWS' letter block on the left shoulder",
+    "legs_colour": "#3a3a4a",
+    "shoes_colour": "#4a2f1a",
+    "mark": "a tall flat cap and a newspaper bag slung over one shoulder"
+   }
+  },
+  {
+   "id": "mara",
+   "name": "Mara",
+   "skin": {
+    "skin_colour": "#f1c27d",
+    "hair_colour": "#6b4a2b",
+    "hair_style": "long hair tied in a low bun with a purple ribbon",
+    "eye_colour": "#4a3a2a",
+    "top_colour": "#7b2fbe",
+    "top_detail": "a white lace collar drawn at the neckline and a small silver brooch on the left chest",
+    "legs_colour": "#2b2b2b",
+    "shoes_colour": "#1a1a1a",
+    "mark": "a long purple dress reaching to the ankles and a black shawl over the shoulders"
+   }
+  },
+  {
+   "id": "jonas",
+   "name": "Jonas",
+   "skin": {
+    "skin_colour": "#c68642",
+    "hair_colour": "#1a1a1a",
+    "hair_style": "short curly hair with no hat",
+    "eye_colour": "#3a2a1a",
+    "top_colour": "#e8771e",
+    "top_detail": "a dark brown leather strap across the chest and two dark brown rope loops on the right hip, drawn in the orange top",
+    "legs_colour": "#4b4b4b",
+    "shoes_colour": "#2a1a0a",
+    "mark": "a bright orange work top and a thick rope coiled over his right shoulder"
+   }
+  },
+  {
+   "id": "hale",
+   "name": "Hale",
+   "skin": {
+    "skin_colour": "#e8b98a",
+    "hair_colour": "#c8c8c8",
+    "hair_style": "neat grey side-parted hair",
+    "eye_colour": "#2a2a2a",
+    "top_colour": "#111111",
+    "top_detail": "a thin gold watch chain drawn across the black waistcoat from the left pocket to the right button, in gold (#ffe14d)",
+    "legs_colour": "#0d0d0d",
+    "shoes_colour": "#050505",
+    "mark": "a long black tailcoat with a tall black top hat and a gold watch chain"
+   }
+  }
+ ],
+ "door": {
+  "x": [
+   2999,
+   3000
+  ],
+  "z": 8
+ },
+ "sets": [
+  "fill 2985 -60 -15 3015 -56 20 minecraft:air",
+  "fill 2985 -60 -15 3015 -60 20 minecraft:grass_block",
+  "fill 2993 -60 8 3007 -55 8 minecraft:bricks",
+  "fill 2999 -60 8 3000 -59 8 minecraft:air",
+  "fill 2994 -60 9 3006 -55 14 minecraft:air",
+  "fill 2994 -60 9 3006 -60 14 minecraft:smooth_stone",
+  "fill 2993 -54 8 3007 -54 8 minecraft:stone_bricks",
+  "setblock 2992 -60 3 minecraft:lantern",
+  "setblock 3008 -60 3 minecraft:lantern",
+  "setblock 3000 -58 9 minecraft:lantern",
+  "summon text_display 3000.000 -57.000 7.900 {text:{text:\"HALE BANK\",color:\"#ffe14d\"},billboard:\"center\"}"
+ ]
+}

@@ -1,0 +1,151 @@
+<!doctype html><meta charset=utf-8><canvas id=c width=1080 height=1920 style=height:95vh></canvas>
+<script>var module={exports:{}};
+module.exports = {
+  drawRoom(ctx, room) {
+    ctx.save();
+    ctx.fillStyle = "#2a3550";
+    ctx.fillRect(room.x, room.y, room.w, room.h);
+    ctx.strokeStyle = "#8fa3c7";
+    ctx.lineWidth = 12;
+    ctx.strokeRect(room.x + 6, room.y + 6, room.w - 12, room.h - 12);
+    ctx.fillStyle = "#c9d6ee";
+    ctx.font = "bold 64px sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(room.name, room.x + room.w / 2, room.y + room.h / 2);
+    ctx.restore();
+  },
+
+  drawCorridor(ctx, c) {
+    ctx.save();
+    ctx.fillStyle = "#1c2438";
+    ctx.fillRect(c.x, c.y, c.w, c.h);
+    ctx.strokeStyle = "#5d6e91";
+    ctx.lineWidth = 6;
+    ctx.strokeRect(c.x + 3, c.y + 3, c.w - 6, c.h - 6);
+    ctx.restore();
+  },
+
+  drawCrew(ctx, color, phase, facing) {
+    ctx.save();
+    const walking = phase > 0;
+    const bob = walking ? Math.sin(phase * 12) * 6 : 0;
+    const legSwing = walking ? Math.sin(phase * 12) * 10 : 0;
+    // body
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(0, 0, 40, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = "#101010";
+    ctx.lineWidth = 4;
+    ctx.stroke();
+    // visor
+    ctx.fillStyle = "#bfe6ff";
+    ctx.beginPath();
+    ctx.ellipse(facing * 14, -8 + bob * 0.2, 18, 12, 0, 0, Math.PI * 2);
+    ctx.fill();
+    // legs
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 0;
+    ctx.fillStyle = color;
+    ctx.fillRect(-22, 26, 14, 14 + legSwing * 0.3);
+    ctx.fillRect(8, 26, 14, 14 - legSwing * 0.3);
+    ctx.restore();
+  },
+
+  drawBody(ctx, color) {
+    ctx.save();
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.ellipse(0, 10, 46, 26, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = "#101010";
+    ctx.lineWidth = 4;
+    ctx.stroke();
+    ctx.fillStyle = "#101010";
+    ctx.beginPath();
+    ctx.ellipse(0, 4, 8, 6, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  },
+
+  drawTaskBar(ctx, progress) {
+    ctx.save();
+    const p = Math.max(0, Math.min(1, progress));
+    const w = 110, h = 14, y = -76;
+    ctx.fillStyle = "#222222";
+    ctx.fillRect(-w / 2, y, w, h);
+    ctx.fillStyle = "#6fe38a";
+    ctx.fillRect(-w / 2, y, w * p, h);
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = 3;
+    ctx.strokeRect(-w / 2, y, w, h);
+    ctx.restore();
+  },
+
+  drawVotes(ctx, count) {
+    ctx.save();
+    const y = -70;
+    const gap = 26;
+    for (let i = 0; i < count; i++) {
+      const x = (i - (count - 1) / 2) * gap;
+      ctx.fillStyle = "#ff4d4d";
+      ctx.beginPath();
+      ctx.arc(x, y, 9, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "#101010";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+    ctx.restore();
+  },
+
+  drawLabel(ctx, text, x, y, size) {
+    ctx.save();
+    ctx.font = "bold " + size + "px sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.lineWidth = Math.max(4, size / 8);
+    ctx.strokeStyle = "#000000";
+    ctx.strokeText(text, x, y);
+    ctx.fillStyle = "#ffffff";
+    ctx.fillText(text, x, y);
+    ctx.restore();
+  }
+};
+
+var LOOK=module.exports; module=undefined;</script>
+<script>// The one player of every run: data files + look.js -> a frame at second t. Used by the page and by the code check.
+(function(root){
+const COLORS={red:'#d8383b',blue:'#2f5fd6',green:'#2e9e53',yellow:'#e8c533',purple:'#8a4bc2'};
+function lerp(keys,t,fields){
+  const k=keys; if(t<=k[0].t) return k[0];
+  for(let i=1;i<k.length;i++){ if(t<k[i].t){ const a=k[i-1],b=k[i]; if(b.jump) return a; const f=(t-a.t)/(b.t-a.t||1); const o={}; for(const n of fields) o[n]=a[n]+(b[n]-a[n])*f; return o; } }
+  return k[k.length-1];
+}
+const posOf=(d,id,t)=>lerp(d.paths.crew.find(c=>c.id===id).keys,t,['x','y']);
+const camOf=(d,t)=>lerp(d.camera.keys,t,['x','y','zoom']);
+function frame(ctx,d,look,t){
+  const e=d.events, cam=camOf(d,t);
+  ctx.fillStyle='#10131c'; ctx.fillRect(0,0,1080,1920);
+  ctx.save(); ctx.translate(540,960); ctx.scale(cam.zoom,cam.zoom); ctx.translate(-cam.x,-cam.y);
+  for(const c of d.map.corridors){ctx.save(); look.drawCorridor(ctx,c); ctx.restore();}
+  for(const r of d.map.rooms){ctx.save(); look.drawRoom(ctx,r); ctx.restore();}
+  if(t>=e.kill.t && t<e.meeting.t){ const p=posOf(d,e.kill.victim,e.kill.t); ctx.save(); ctx.translate(p.x,p.y); look.drawBody(ctx,COLORS[e.kill.victim]); ctx.restore(); }
+  for(const c of d.paths.crew){
+    if(c.id===e.kill.victim && t>=e.kill.t) continue;
+    if(c.id===e.eject.who && t>=e.eject.t+0.6) continue;
+    const p=posOf(d,c.id,t), q=posOf(d,c.id,t+0.1), moving=Math.hypot(q.x-p.x,q.y-p.y)>1;
+    ctx.save(); ctx.translate(p.x,p.y); look.drawCrew(ctx,COLORS[c.id],moving?t:0,q.x<p.x-0.5?-1:1); ctx.restore();
+    for(const k of e.tasks) if(k.who===c.id && t>=k.t0 && t<=k.t1){ctx.save(); ctx.translate(p.x,p.y); look.drawTaskBar(ctx,(t-k.t0)/(k.t1-k.t0)); ctx.restore();}
+    const n=e.votes.filter(v=>v.for===c.id && v.t<=t).length;
+    if(n && t<e.eject.t+0.6){ctx.save(); ctx.translate(p.x,p.y); look.drawVotes(ctx,n); ctx.restore();}
+  }
+  ctx.restore();
+  for(const l of d.words.labels) if(t>=l.t0 && t<l.t1){ctx.save(); look.drawLabel(ctx,l.text,540,l.y,l.size); ctx.restore();}
+}
+const api={COLORS,lerp,posOf,camOf,frame};
+if(typeof module!=='undefined') module.exports=api; else root.Player=api;
+})(this);
+</script>
+<script>const D={"map": {"world": {"w": 2000, "h": 2600}, "rooms": [{"id": "mess", "name": "MESS", "x": 700, "y": 900, "w": 600, "h": 500}, {"id": "lab", "name": "LAB", "x": 1300, "y": 900, "w": 500, "h": 450}, {"id": "power", "name": "POWER", "x": 150, "y": 900, "w": 450, "h": 450}, {"id": "engine", "name": "ENGINE", "x": 150, "y": 1550, "w": 500, "h": 450}, {"id": "store", "name": "STORE", "x": 1300, "y": 1550, "w": 500, "h": 450}], "corridors": [{"id": "c1", "x": 500, "y": 1000, "w": 300, "h": 150}, {"id": "c2", "x": 1200, "y": 1000, "w": 200, "h": 150}, {"id": "c3", "x": 350, "y": 1250, "w": 150, "h": 400}, {"id": "c4", "x": 1150, "y": 1300, "w": 300, "h": 350}, {"id": "c5", "x": 1050, "y": 1400, "w": 250, "h": 150}, {"id": "c6", "x": 1050, "y": 1250, "w": 250, "h": 150}]}, "events": {"impostor": "red", "tasks": [{"who": "green", "t0": 4.5, "t1": 8.5, "x": 1550, "y": 1100}], "kill": {"t": 9.5, "killer": "red", "victim": "blue"}, "report": {"t": 12.5, "by": "yellow"}, "meeting": {"t": 14.0, "room": "mess"}, "votes": [{"t": 15.0, "who": "green", "for": "red"}, {"t": 15.6, "who": "yellow", "for": "red"}, {"t": 16.2, "who": "purple", "for": "red"}, {"t": 16.8, "who": "red", "for": "green"}], "eject": {"t": 18.0, "who": "red"}}, "paths": {"crew": [{"id": "red", "keys": [{"t": 0, "x": 780, "y": 1000}, {"t": 5.8, "x": 780, "y": 1000}, {"t": 6.6, "x": 780, "y": 1080}, {"t": 8.0, "x": 400, "y": 1080}, {"t": 8.6, "x": 385, "y": 1020}, {"t": 10.0, "x": 385, "y": 1020}, {"t": 10.6, "x": 540, "y": 1080}, {"t": 11.2, "x": 700, "y": 1080}, {"t": 12.0, "x": 900, "y": 1100}, {"t": 13.9, "x": 900, "y": 1100}, {"t": 14.0, "x": 800, "y": 1000, "jump": true}]}, {"id": "blue", "keys": [{"t": 0, "x": 1000, "y": 1000}, {"t": 2.0, "x": 1000, "y": 1000}, {"t": 2.8, "x": 1000, "y": 1080}, {"t": 4.6, "x": 300, "y": 1080}]}, {"id": "green", "keys": [{"t": 0, "x": 1200, "y": 1000}, {"t": 1.0, "x": 1200, "y": 1000}, {"t": 2.5, "x": 1550, "y": 1100}, {"t": 13.9, "x": 1550, "y": 1100}, {"t": 14.0, "x": 1200, "y": 1000, "jump": true}]}, {"id": "yellow", "keys": [{"t": 0, "x": 800, "y": 1300}, {"t": 4.0, "x": 800, "y": 1300}, {"t": 4.6, "x": 800, "y": 1080}, {"t": 5.7, "x": 425, "y": 1080}, {"t": 6.7, "x": 425, "y": 1450}, {"t": 7.6, "x": 425, "y": 1700}, {"t": 9.0, "x": 425, "y": 1700}, {"t": 9.8, "x": 425, "y": 1450}, {"t": 10.5, "x": 425, "y": 1450}, {"t": 10.9, "x": 480, "y": 1300}, {"t": 11.4, "x": 470, "y": 1150}, {"t": 12.2, "x": 330, "y": 980}, {"t": 13.9, "x": 330, "y": 980}, {"t": 14.0, "x": 800, "y": 1300, "jump": true}]}, {"id": "purple", "keys": [{"t": 0, "x": 1100, "y": 1300}, {"t": 1.0, "x": 1100, "y": 1300}, {"t": 1.4, "x": 1220, "y": 1340}, {"t": 2.0, "x": 1220, "y": 1600}, {"t": 2.6, "x": 1350, "y": 1600}, {"t": 3.6, "x": 1550, "y": 1700}, {"t": 11.0, "x": 1550, "y": 1700}, {"t": 11.5, "x": 1350, "y": 1600}, {"t": 11.9, "x": 1220, "y": 1600}, {"t": 12.6, "x": 1220, "y": 1340}, {"t": 13.1, "x": 1100, "y": 1300}, {"t": 13.9, "x": 1100, "y": 1300}, {"t": 14.0, "x": 1000, "y": 1250, "jump": true}]}]}, "camera": {"keys": [{"t": 0, "x": 975, "y": 1450, "zoom": 0.5}, {"t": 4.5, "x": 975, "y": 1450, "zoom": 0.5}, {"t": 5.5, "x": 1550, "y": 1100, "zoom": 1.2}, {"t": 7.5, "x": 1550, "y": 1100, "zoom": 1.2}, {"t": 9.0, "x": 350, "y": 1150, "zoom": 1.0}, {"t": 10.3, "x": 350, "y": 1150, "zoom": 1.0}, {"t": 12.0, "x": 315, "y": 1075, "zoom": 1.0}, {"t": 12.8, "x": 315, "y": 1075, "zoom": 1.0}, {"t": 14.0, "x": 1000, "y": 1150, "zoom": 1.5}, {"t": 20.0, "x": 1000, "y": 1150, "zoom": 1.5}]}, "words": {"labels": [{"t0": 9.6, "t1": 11.2, "text": "BLUE WAS KILLED", "y": 280, "size": 60}, {"t0": 12.6, "t1": 13.9, "text": "BODY FOUND", "y": 280, "size": 60}, {"t0": 18.2, "t1": 20.0, "text": "RED WAS THE IMPOSTOR", "y": 280, "size": 60}]}},x=document.getElementById('c').getContext('2d');let s=performance.now();(function f(n){Player.frame(x,D,LOOK,((n-s)/1000)%20);requestAnimationFrame(f)})(s)</script>

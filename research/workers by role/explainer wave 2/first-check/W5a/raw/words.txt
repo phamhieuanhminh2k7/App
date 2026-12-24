@@ -1,0 +1,17 @@
+[
+{"line": 1, "word": "HEAT OUT"},
+{"line": 2, "word": "HEAT FLOWS"},
+{"line": 3, "word": "COOLANT"},
+{"line": 4, "word": "FREEZING SPRAY"},
+{"line": 5, "word": "BOILS"},
+{"line": 6, "word": "SQUEEZE"},
+{"line": 7, "word": "HOT GAS"},
+{"line": 8, "word": "HEAT LEAKS"},
+{"line": 9, "word": "LIQUID"},
+{"line": 10, "word": "TINY TUBE"},
+{"line": 11, "word": "COLD AGAIN"},
+{"line": 12, "word": "ROUND & ROUND"},
+{"line": 13, "word": "THERMOSTAT"},
+{"line": 14, "word": "RESTARTS"},
+{"line": 15, "word": "WARM BACK"}
+]

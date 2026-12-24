@@ -1,0 +1,48 @@
+{
+ "screens": [
+  {
+   "n": 1,
+   "words": "Save one coin today."
+  },
+  {
+   "n": 2,
+   "words": "Tomorrow, two."
+  },
+  {
+   "n": 3,
+   "words": "Then four."
+  },
+  {
+   "n": 4,
+   "words": "It feels like nothing."
+  },
+  {
+   "n": 5,
+   "words": "But keep doubling."
+  },
+  {
+   "n": 6,
+   "words": "On day ten you add 512 coins."
+  },
+  {
+   "n": 7,
+   "words": "On day twenty, over half a million."
+  },
+  {
+   "n": 8,
+   "words": "Your room is full."
+  },
+  {
+   "n": 9,
+   "words": "Doubling is not slow."
+  },
+  {
+   "n": 10,
+   "words": "It only looks slow."
+  },
+  {
+   "n": 11,
+   "words": "Until it explodes."
+  }
+ ]
+}

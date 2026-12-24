@@ -1,0 +1,300 @@
+### PROMPT
+Your present files:
+--- map.json ---
+{"world":{"w":2000,"h":2600},
+ "rooms":[
+  {"id":"mess","name":"MESS","x":700,"y":100,"w":600,"h":400},
+  {"id":"power","name":"POWER","x":100,"y":600,"w":500,"h":500},
+  {"id":"lab","name":"LAB","x":1400,"y":600,"w":500,"h":500},
+  {"id":"engine","name":"ENGINE","x":100,"y":1300,"w":500,"h":500},
+  {"id":"store","name":"STORE","x":1400,"y":1300,"w":500,"h":500}],
+ "corridors":[
+  {"id":"c1","x":960,"y":400,"w":120,"h":500},
+  {"id":"c2","x":500,"y":800,"w":1000,"h":120},
+  {"id":"c3","x":260,"y":1000,"w":120,"h":400},
+  {"id":"c4","x":1560,"y":1000,"w":120,"h":400}]}
+
+--- events.json ---
+{"impostor":"red",
+ "tasks":[{"who":"green","t0":4.6,"t1":8.6,"x":1650,"y":860}],
+ "kill":{"t":8.0,"killer":"red","victim":"blue"},
+ "report":{"t":10.0,"by":"yellow"},
+ "meeting":{"t":15.0,"room":"mess"},
+ "votes":[
+  {"t":15.5,"who":"red","for":"green"},
+  {"t":15.7,"who":"green","for":"red"},
+  {"t":15.9,"who":"yellow","for":"red"},
+  {"t":16.1,"who":"purple","for":"red"}],
+ "eject":{"t":17.0,"who":"red"}}
+
+--- paths.json ---
+{"crew":[
+ {"id":"red","keys":[
+  {"t":0,"x":820,"y":220},
+  {"t":1.0,"x":820,"y":220},
+  {"t":2.2,"x":1020,"y":420},
+  {"t":3.6,"x":1020,"y":860},
+  {"t":5.4,"x":450,"y":860},
+  {"t":8.5,"x":450,"y":860},
+  {"t":10.0,"x":1020,"y":860},
+  {"t":11.5,"x":1020,"y":420},
+  {"t":12.4,"x":860,"y":240}]},
+ {"id":"blue","keys":[
+  {"t":0,"x":980,"y":220},
+  {"t":1.0,"x":980,"y":220},
+  {"t":2.0,"x":1020,"y":420},
+  {"t":3.6,"x":1020,"y":860},
+  {"t":5.4,"x":350,"y":860}]},
+ {"id":"green","keys":[
+  {"t":0,"x":1140,"y":220},
+  {"t":1.0,"x":1140,"y":220},
+  {"t":1.7,"x":1020,"y":420},
+  {"t":2.9,"x":1020,"y":860},
+  {"t":4.6,"x":1650,"y":860},
+  {"t":8.6,"x":1650,"y":860},
+  {"t":10.4,"x":1020,"y":860},
+  {"t":11.7,"x":1020,"y":420},
+  {"t":12.8,"x":1160,"y":240}]},
+ {"id":"yellow","keys":[
+  {"t":0,"x":900,"y":380},
+  {"t":1.0,"x":900,"y":380},
+  {"t":1.5,"x":1020,"y":420},
+  {"t":3.0,"x":1020,"y":860},
+  {"t":5.0,"x":320,"y":860},
+  {"t":6.7,"x":320,"y":1450},
+  {"t":8.6,"x":320,"y":1450},
+  {"t":10.0,"x":320,"y":1000},
+  {"t":10.5,"x":320,"y":1000},
+  {"t":10.9,"x":320,"y":860},
+  {"t":12.9,"x":1020,"y":860},
+  {"t":14.2,"x":1020,"y":420},
+  {"t":14.6,"x":900,"y":400}]},
+ {"id":"purple","keys":[
+  {"t":0,"x":1060,"y":380},
+  {"t":1.0,"x":1060,"y":380},
+  {"t":1.2,"x":1020,"y":420},
+  {"t":2.6,"x":1020,"y":860},
+  {"t":4.4,"x":1620,"y":860},
+  {"t":6.0,"x":1620,"y":1450},
+  {"t":6.3,"x":1700,"y":1550},
+  {"t":9.0,"x":1700,"y":1550},
+  {"t":9.3,"x":1620,"y":1450},
+  {"t":10.9,"x":1620,"y":860},
+  {"t":12.6,"x":1020,"y":860},
+  {"t":13.9,"x":1020,"y":420},
+  {"t":14.3,"x":1140,"y":400}]}
+]}
+
+--- camera.json ---
+{"keys":[
+ {"t":0,"x":1000,"y":1300,"zoom":0.4},
+ {"t":4.0,"x":1000,"y":1300,"zoom":0.4},
+ {"t":6.6,"x":1560,"y":900,"zoom":1.0},
+ {"t":8.0,"x":400,"y":860,"zoom":1.0},
+ {"t":10.0,"x":400,"y":900,"zoom":1.0},
+ {"t":14.0,"x":1010,"y":320,"zoom":1.5},
+ {"t":20.0,"x":1010,"y":320,"zoom":1.5}]}
+
+--- words.json ---
+{"labels":[
+ {"t0":8.2,"t1":9.8,"text":"BLUE WAS KILLED","y":400,"size":60},
+ {"t0":10.2,"t1":12.2,"text":"BODY FOUND","y":400,"size":60},
+ {"t0":17.2,"t1":19.6,"text":"RED WAS THE IMPOSTOR","y":400,"size":60}]}
+
+--- look.js ---
+module.exports = {
+  drawRoom(ctx, room) {
+    ctx.fillStyle = "#2b3a55";
+    ctx.fillRect(room.x, room.y, room.w, room.h);
+    ctx.strokeStyle = "#9fb3d1";
+    ctx.lineWidth = 12;
+    ctx.strokeRect(room.x + 6, room.y + 6, room.w - 12, room.h - 12);
+    ctx.fillStyle = "#e6eefc";
+    ctx.font = "bold 48px sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(room.name, room.x + room.w / 2, room.y + room.h / 2);
+  },
+
+  drawCorridor(ctx, c) {
+    ctx.fillStyle = "#34465f";
+    ctx.fillRect(c.x, c.y, c.w, c.h);
+  },
+
+  drawCrew(ctx, color, phase, facing) {
+    const lx = phase > 0 ? Math.sin(phase * 10) * 6 : 0;
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(0, 0, 40, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "rgba(0,0,0,0.25)";
+    ctx.fillRect(-16 + lx, 18, 10, 14);
+    ctx.fillRect(6 - lx, 18, 10, 14);
+    ctx.fillStyle = "#cfe8ff";
+    ctx.beginPath();
+    ctx.ellipse(facing * 12, -8, 18, 12, 0, 0, Math.PI * 2);
+    ctx.fill();
+  },
+
+  drawBody(ctx, color) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 40, 22, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = "#101820";
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(-18, -10); ctx.lineTo(-8, 0);
+    ctx.moveTo(-8, -10); ctx.lineTo(-18, 0);
+    ctx.moveTo(8, -10); ctx.lineTo(18, 0);
+    ctx.moveTo(18, -10); ctx.lineTo(8, 0);
+    ctx.stroke();
+  },
+
+  drawTaskBar(ctx, progress) {
+    const p = Math.max(0, Math.min(1, progress));
+    ctx.fillStyle = "#222222";
+    ctx.fillRect(-50, -72, 100, 14);
+    ctx.fillStyle = "#5cff7a";
+    ctx.fillRect(-50, -72, 100 * p, 14);
+  },
+
+  drawVotes(ctx, count) {
+    ctx.fillStyle = "#ff4444";
+    for (let i = 0; i < count; i++) {
+      const x = -((count - 1) * 14) + i * 28;
+      ctx.beginPath();
+      ctx.arc(x, -60, 8, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  },
+
+  drawLabel(ctx, text, x, y, size) {
+    ctx.font = "bold " + size + "px sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.lineWidth = size / 6;
+    ctx.strokeStyle = "#000000";
+    ctx.strokeText(text, x, y);
+    ctx.fillStyle = "#ffffff";
+    ctx.fillText(text, x, y);
+  }
+};
+
+
+A NOTE FROM THE USER (it overrides the order): The POWER room (where the kill happens) must now lie in the RIGHT half of the map, not the left. Everything else of the story stays.
+Answer only with the files you change, each complete after a line `=== FILE <name>`.
+### ANSWER
+=== FILE map.json
+{"world":{"w":2000,"h":2600},
+ "rooms":[
+  {"id":"mess","name":"MESS","x":700,"y":100,"w":600,"h":400},
+  {"id":"power","name":"POWER","x":1400,"y":1300,"w":500,"h":500},
+  {"id":"lab","name":"LAB","x":1400,"y":600,"w":500,"h":500},
+  {"id":"engine","name":"ENGINE","x":100,"y":600,"w":500,"h":500},
+  {"id":"store","name":"STORE","x":100,"y":1300,"w":500,"h":500}],
+ "corridors":[
+  {"id":"c1","x":960,"y":400,"w":120,"h":500},
+  {"id":"c2","x":500,"y":800,"w":1000,"h":120},
+  {"id":"c3","x":260,"y":1000,"w":120,"h":400},
+  {"id":"c4","x":1560,"y":1000,"w":120,"h":400},
+  {"id":"c5","x":500,"y":1450,"w":1000,"h":120}]}
+
+=== FILE events.json
+{"impostor":"red",
+ "tasks":[{"who":"green","t0":5.0,"t1":9.0,"x":1800,"y":800}],
+ "kill":{"t":8.0,"killer":"red","victim":"blue"},
+ "report":{"t":10.0,"by":"yellow"},
+ "meeting":{"t":15.0,"room":"mess"},
+ "votes":[
+  {"t":15.5,"who":"red","for":"green"},
+  {"t":15.7,"who":"green","for":"red"},
+  {"t":15.9,"who":"yellow","for":"red"},
+  {"t":16.1,"who":"purple","for":"red"}],
+ "eject":{"t":17.0,"who":"red"}}
+
+=== FILE paths.json
+{"crew":[
+ {"id":"red","keys":[
+  {"t":0,"x":820,"y":220},
+  {"t":1.0,"x":820,"y":220},
+  {"t":2.4,"x":1020,"y":420},
+  {"t":4.2,"x":1020,"y":860},
+  {"t":5.2,"x":1420,"y":860},
+  {"t":6.1,"x":1620,"y":1000},
+  {"t":7.1,"x":1620,"y":1400},
+  {"t":7.45,"x":1530,"y":1500},
+  {"t":7.6,"x":1530,"y":1560},
+  {"t":8.0,"x":1530,"y":1560},
+  {"t":8.8,"x":1620,"y":1250},
+  {"t":9.4,"x":1620,"y":1000},
+  {"t":10.4,"x":1420,"y":860},
+  {"t":11.4,"x":1020,"y":860},
+  {"t":12.4,"x":1020,"y":420},
+  {"t":13.2,"x":860,"y":240}]},
+ {"id":"blue","keys":[
+  {"t":0,"x":980,"y":220},
+  {"t":1.0,"x":980,"y":220},
+  {"t":2.0,"x":1020,"y":420},
+  {"t":3.6,"x":1020,"y":860},
+  {"t":4.6,"x":1420,"y":860},
+  {"t":5.2,"x":1620,"y":1000},
+  {"t":6.2,"x":1620,"y":1400},
+  {"t":6.6,"x":1620,"y":1560}]},
+ {"id":"green","keys":[
+  {"t":0,"x":1140,"y":220},
+  {"t":1.0,"x":1140,"y":220},
+  {"t":1.7,"x":1020,"y":420},
+  {"t":3.0,"x":1020,"y":860},
+  {"t":4.0,"x":1420,"y":860},
+  {"t":5.0,"x":1800,"y":800},
+  {"t":9.0,"x":1800,"y":800},
+  {"t":10.0,"x":1420,"y":860},
+  {"t":11.0,"x":1020,"y":860},
+  {"t":12.0,"x":1020,"y":420},
+  {"t":12.7,"x":760,"y":300}]},
+ {"id":"yellow","keys":[
+  {"t":0,"x":900,"y":380},
+  {"t":1.0,"x":900,"y":380},
+  {"t":1.4,"x":1020,"y":420},
+  {"t":2.4,"x":1020,"y":860},
+  {"t":4.4,"x":320,"y":860},
+  {"t":6.1,"x":320,"y":1450},
+  {"t":6.9,"x":320,"y":1450},
+  {"t":7.4,"x":520,"y":1510},
+  {"t":10.0,"x":1500,"y":1510},
+  {"t":10.6,"x":1620,"y":1400},
+  {"t":11.6,"x":1620,"y":1000},
+  {"t":12.2,"x":1420,"y":860},
+  {"t":13.2,"x":1020,"y":860},
+  {"t":14.2,"x":1020,"y":420},
+  {"t":14.5,"x":900,"y":380}]},
+ {"id":"purple","keys":[
+  {"t":0,"x":1060,"y":380},
+  {"t":0.9,"x":1020,"y":420},
+  {"t":1.9,"x":1020,"y":860},
+  {"t":2.9,"x":1420,"y":860},
+  {"t":3.65,"x":1600,"y":700},
+  {"t":8.8,"x":1600,"y":700},
+  {"t":9.4,"x":1420,"y":860},
+  {"t":10.4,"x":1020,"y":860},
+  {"t":11.4,"x":1020,"y":420},
+  {"t":11.8,"x":1140,"y":400}]}
+]}
+
+=== FILE camera.json
+{"keys":[
+ {"t":0,"x":1000,"y":1000,"zoom":0.4},
+ {"t":4.0,"x":1000,"y":1000,"zoom":0.4},
+ {"t":7.0,"x":1665,"y":1180,"zoom":1.0},
+ {"t":8.0,"x":1665,"y":1180,"zoom":1.0},
+ {"t":10.0,"x":1560,"y":1350,"zoom":1.0},
+ {"t":12.0,"x":1560,"y":1350,"zoom":1.0},
+ {"t":14.0,"x":1010,"y":320,"zoom":1.5},
+ {"t":20.0,"x":1010,"y":320,"zoom":1.5}]}
+
+=== FILE words.json
+{"labels":[
+ {"t0":8.2,"t1":9.8,"text":"BLUE WAS KILLED","y":300,"size":60},
+ {"t0":10.2,"t1":12.2,"text":"BODY FOUND","y":200,"size":60},
+ {"t0":17.2,"t1":19.6,"text":"RED WAS THE IMPOSTOR","y":400,"size":60}]}

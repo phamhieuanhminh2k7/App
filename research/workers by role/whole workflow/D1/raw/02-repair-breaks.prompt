@@ -1,0 +1,88 @@
+YOUR ROLE: breaks. You cut each line into subtitle pieces of 2 to 5 words, the words exactly as written, in order, none left out. JSON {"1": ["piece", "piece"], ...} for every line.
+
+THE SCRIPT (line number, then the sentence):
+1. Your bank keeps only ten of your hundred and lends the rest out.
+2. Mia deposits 100 at her bank, which keeps 10 and lends 90.
+3. This works because only a few people ask for their money at once.
+4. A loan cannot be called back quickly; the money sits in a business.
+5. A rumour says the bank may not have enough cash.
+6. Those who come first get everything, and later ones may get nothing.
+7. So everybody hurries, and Mia joins the growing line.
+8. The queue itself becomes news, and others see it and join.
+9. The bank runs out of cash and sells assets at a loss.
+10. Even a healthy bank can fail, and Mia may get nothing.
+11. The state repays deposits up to a limit, and a central bank lends cash.
+12. So there is no reason to run, and Mia keeps her money.
+
+===== your file as it is now =====
+{
+ "1": [
+  "Your bank keeps only ten",
+  "of your hundred",
+  "and lends the rest out."
+ ],
+ "2": [
+  "Mia deposits 100",
+  "at her bank,",
+  "which keeps 10",
+  "and lends 90."
+ ],
+ "3": [
+  "This works because",
+  "only a few people",
+  "ask for their money",
+  "at once."
+ ],
+ "4": [
+  "A loan cannot be",
+  "called back quickly;",
+  "the money sits",
+  "in a business."
+ ],
+ "5": [
+  "A rumour says",
+  "the bank may not",
+  "have enough cash."
+ ],
+ "6": [
+  "Those who come first",
+  "get everything,",
+  "and later ones",
+  "may get nothing."
+ ],
+ "7": [
+  "So everybody hurries,",
+  "and Mia joins",
+  "the growing line."
+ ],
+ "8": [
+  "The queue itself becomes news,",
+  "and others see it",
+  "and join."
+ ],
+ "9": [
+  "The bank runs out",
+  "of cash",
+  "and sells assets at a loss."
+ ],
+ "10": [
+  "Even a healthy bank can fail,",
+  "and Mia may get nothing."
+ ],
+ "11": [
+  "The state repays deposits up to a limit,",
+  "and a central bank lends cash."
+ ],
+ "12": [
+  "So there is no reason to run,",
+  "and Mia keeps her money."
+ ]
+}
+===== end =====
+The joined video was checked and these faults are in YOUR file:
+- LONG: line 9: the piece "and sells assets at a loss." has more than 5 words
+- LONG: line 10: the piece "Even a healthy bank can fail," has more than 5 words
+- LONG: line 11: the piece "The state repays deposits up to a limit," has more than 5 words
+- LONG: line 11: the piece "and a central bank lends cash." has more than 5 words
+- LONG: line 12: the piece "So there is no reason to run," has more than 5 words
+Answer with your WHOLE corrected file, same form as asked.

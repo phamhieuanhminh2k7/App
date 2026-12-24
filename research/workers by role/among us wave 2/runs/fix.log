@@ -1,0 +1,30 @@
+4.1 a wish True faults 0 looked ['story', 'moves', 'camera'] changed ['story', 'moves', 'camera'] s 23.5
+1.1 a wish True faults 0 looked ['story', 'moves', 'words'] changed ['story', 'moves', 'words'] s 26.5
+4.1 b wish True faults 0 looked ['cast', 'words'] changed ['cast', 'words'] s 7.0
+1.1 b wish True faults 0 looked ['cast', 'words'] changed ['cast', 'words'] s 6.9
+1.1 c wish True faults 0 looked ['story', 'moves', 'camera', 'words'] changed ['story', 'moves', 'camera', 'words'] s 20.9
+2.1 a wish True faults 0 looked ['story', 'moves', 'words'] changed ['story', 'moves', 'words'] s 68.5
+5.1 a wish True faults 0 looked ['script'] changed ['story', 'moves', 'words'] s 24.9
+2.1 b wish True faults 0 looked ['cast', 'words'] changed ['cast', 'words'] s 11.5
+4.1 c wish True faults 0 looked ['story', 'moves', 'camera', 'words'] changed ['story', 'moves', 'camera', 'words'] s 53.8
+5.1 b wish True faults 0 looked ['script'] changed ['cast', 'words'] s 21.0
+1.2 a wish True faults 0 looked ['story', 'moves'] changed ['story', 'moves'] s 36.9
+1.2 b wish True faults 0 looked ['cast', 'words'] changed ['cast', 'words'] s 6.2
+3.1 a wish True faults 1 looked ['story', 'moves', 'words', 'moves', 'moves'] changed ['story', 'moves', 'words'] s 141.9
+1.2 c wish True faults 0 looked ['story', 'moves', 'camera', 'words'] changed ['story', 'moves', 'camera', 'words'] s 19.5
+5.1 c wish False faults 1 looked ['script'] changed ['story', 'moves', 'camera', 'words'] s 48.7
+3.1 b wish True faults 0 looked ['cast', 'words'] changed ['cast', 'words'] s 12.3
+2.1 c wish False faults 1 looked ['story', 'moves', 'camera', 'words', 'moves', 'moves'] changed ['story', 'moves', 'camera', 'words'] s 113.5
+3.1 c wish True faults 0 looked ['story', 'moves', 'words'] changed ['story', 'moves', 'words'] s 40.8
+5.2 a wish True faults 0 looked ['script'] changed ['story', 'moves'] s 8.9
+2.2 a wish True faults 0 looked ['story', 'moves', 'moves'] changed ['story', 'moves'] s 60.6
+5.2 b wish True faults 0 looked ['script'] changed ['cast', 'words'] s 8.0
+4.2 a wish True faults 0 looked ['story', 'moves', 'camera'] changed ['story', 'moves', 'camera'] s 20.4
+2.2 b wish True faults 0 looked ['cast', 'words'] changed ['cast', 'words'] s 11.8
+4.2 b wish True faults 0 looked ['cast', 'words'] changed ['cast', 'words'] s 6.5
+2.2 c wish True faults 2 looked ['story'] changed ['story'] s 10.7
+5.2 c wish True faults 0 looked ['script'] changed ['story', 'moves', 'camera', 'words'] s 20.5
+3.2 a wish True faults 0 looked ['story', 'moves', 'camera', 'camera'] changed ['story', 'moves', 'camera'] s 97.1
+3.2 b wish True faults 0 looked ['cast', 'words'] changed ['cast', 'words'] s 15.6
+4.2 c wish True faults 0 looked ['story', 'moves', 'camera', 'words'] changed ['story', 'moves', 'camera', 'words'] s 47.7
+3.2 c wish False faults 0 looked ['story', 'moves', 'camera', 'words'] changed ['story', 'moves', 'camera', 'words'] s 88.8

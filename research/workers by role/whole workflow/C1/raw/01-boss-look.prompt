@@ -1,0 +1,63 @@
+You are the manager of the whole video. You judge only the finished result, from this summary made by code; you see no pictures. Judge what code cannot: is the script true to the facts and worth watching, does each event SHOW its sentence, do sounds and music fit.
+
+THE ORDER:
+# The order (the same for every run)
+A narrated explainer short of 60 seconds, upright 1080 x 1920, made fully by code: WHY A BANK RUN HAPPENS.
+The facts, in this order (use only these, search for nothing):
+1. A bank keeps only a small part of the money people put in; the rest it lends out. Example: of 100 put in, it keeps 10 and lends 90.
+2. This works because normally only a few people ask for their money at the same time.
+3. A loan cannot be called back quickly (the money sits in a house or a business).
+4. A rumour or bad news makes some people fear the bank will not have enough.
+5. Those who come first get all their money, later ones may get nothing, so everybody hurries.
+6. The queue itself becomes news: others see it and join.
+7. The bank runs out of cash, has to sell things fast at a loss, and can fail even if it was healthy before.
+8. Protection: deposit insurance (the state promises to repay up to a limit) and a central bank that can lend cash. Then there is no reason to run.
+Script: 11 to 14 sentences, one a line, 130 to 148 words together, 5 to 16 words each. Line 1 is a riddle or a threat, no greeting; the last line pays it off. No numbers but 100, 10 and 90.
+Narrator: marks only (pace, pause, stress). A word takes 1/2.6 of a second at pace 1.0; the whole is 59 to 61 seconds.
+Picture: a bank building, one depositor called Mia who goes through the whole video, other people, money that moves.
+
+Length 60.02 s.
+Script (start second, pace, pause):
+1. [0.3s pace 0.9 pause 0.6] Why would a healthy bank run out of money?
+2. [4.7s pace 1.0 pause 0.15] Mia deposits 100 dollars, and the bank keeps only 10.
+3. [8.7s pace 1.0 pause 0.15] It lends the other 90 to a builder or a shop.
+4. [13.1s pace 0.98 pause 0.5] This works because few people ask for money at once.
+5. [17.5s pace 1.0 pause 0.15] But a loan cannot be called back quickly; it sits in a house.
+6. [22.7s pace 1.0 pause 0.15] Then a rumour says the bank may lack cash.
+7. [26.3s pace 0.98 pause 0.15] Mia hears it and fears losing her savings.
+8. [29.6s pace 1.1 pause 0.4] First come, first paid; latecomers may get nothing, so everyone hurries.
+9. [33.8s pace 1.1 pause 0.15] The queue itself becomes news, and Mia joins it.
+10. [37.1s pace 1.1 pause 0.15] The bank runs out of cash and sells things fast at a loss.
+11. [41.8s pace 0.95 pause 0.5] So even a healthy bank can fail.
+12. [45.2s pace 1.0 pause 0.15] Deposit insurance: the state repays you up to a limit.
+13. [49.2s pace 1.0 pause 0.15] A central bank can lend cash, so there is no reason to run.
+14. [54.3s pace 0.9 pause 0.15] Mia stays calm: a healthy bank fails only when everyone runs at once.
+Picture events (when the word is, where drawn):
+ev_01 line 1 "healthy" 1.4s bank: The bank building stands solid, glowing in the morning light. -> drawn 1.6s x 395..1084 y 355..1044
+ev_02 line 2 "Mia" 4.7s people: Mia walks up to the bank and deposits a stack of 100 coins. -> drawn 4.6s x 231..328 y 1188..1248
+ev_03 line 2 "keeps" 7.5s money: Of the 100 coins, 10 slide into the bank's cash store. -> drawn 7.4s x 236..323 y 1190..1235
+ev_04 line 3 "lends" 9.0s money: The other 90 coins leave the cash store as a loan. -> drawn 8.8s x 559..622 y 882..945
+ev_05 line 3 "builder" 11.3s people: A builder and a shop owner appear and take the loan. -> drawn 11.2s x 825..1038 y 1069..1327
+ev_06 line 4 "few" 14.5s people: Only two people stand at the counter asking for money. -> drawn 14.4s x 828..1026 y 943..1187
+ev_07 line 5 "cannot" 18.5s money: The loan coins turn into a house and stay locked there. -> drawn 18.4s x 199..280 y 663..738
+ev_08 line 6 "rumour" 23.3s labels: A speech bubble appears reading: the bank has no cash. -> drawn 23.4s x 210..870 y 172..403
+ev_09 line 6 "bank" 24.6s bank: The bank building gets a thin crack down its front. -> drawn 24.6s x 897..903 y 517..523
+ev_10 line 7 "Mia" 26.3s people: Mia turns, looks worried, and walks toward the door. -> drawn 26.4s x 278..306 y 1095..1124
+ev_11 line 7 "fears" 27.6s money: Mia's coins flicker and shake as she clutches them. -> drawn 27.4s x 253..306 y 1193..1234
+ev_12 line 8 "First" 29.6s people: The first person in line gets paid and walks away smiling. -> drawn 29.4s x 477..797 y 859..1287
+ev_13 line 8 "nothing" 31.9s labels: A sign appears reading: NOTHING LEFT for late ones. -> drawn 32.0s x 216..864 y 181..319
+ev_14 line 9 "news" 35.5s labels: A headline flashes: BANK IN TROUBLE. -> drawn 35.6s x 86..993 y 181..318
+ev_15 line 9 "joins" 36.4s people: Mia joins a long queue stretching out the bank door. -> drawn 36.2s x 397..507 y 1098..1347
+ev_16 line 10 "runs" 37.8s bank: The cash store empties and the bank door slams shut. -> drawn 38.0s x 676..747 y 856..1043
+ev_17 line 10 "loss" 41.3s money: Houses and coins are sold cheap, and the pile shrinks. -> drawn 41.2s x 559..632 y 886..945
+ev_18 line 11 "fail" 44.2s bank: The bank building cracks and sinks down into the ground. -> drawn 44.4s x 440..1040 y 1027..1040
+ev_19 line 12 "repays" 47.1s money: A state shield appears and coins flow back to Mia. -> drawn 47.0s x 184..257 y 730..775
+ev_20 line 12 "limit" 48.6s labels: A line is drawn reading: SAFE UP TO THE LIMIT. -> drawn 48.6s x 77..1003 y 187..313
+ev_21 line 13 "reason" 53.0s money: A central bank cash pile arrives and fills the bank's store. -> drawn 52.8s x 84..157 y 516..575
+ev_22 line 14 "calm" 55.1s people: Mia stands calm at the bank door as the queue quietly dissolves away. -> drawn 55.0s x 370..630 y 1060..1320
+Texts on screen: ["THE BANK HAS NO CASH", "NOTHING LEFT", "BANK IN TROUBLE", "SAFE UP TO THE LIMIT"]
+Music: {"id": "standin-pulse", "from": 0, "why": "A slow pulse that tightens builds tension through lines 6 to 10 and suits the serious bank-run story, though it does not settle into the calm resolution of lines 12 to 14."}
+Sounds (second): 23.31 standin-murmur on ev_08, 35.48 standin-paper-flip on ev_14, 41.3 standin-coins-pour on ev_17, 52.97 standin-soft-chime on ev_21, 55.14 standin-soft-chime on ev_22
+Faults code still finds: none
+
+Answer ONLY JSON {"ok": true|false, "score": 1 to 10, "role": "the ONE role that must change (idea, lines, pace, pauses, stress, beats, bank, people, money, labels, breaks, emph, music, sfx), or empty", "change": "one sentence, concrete", "worst": "the weakest thing, one sentence"}

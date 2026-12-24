@@ -1,0 +1,25 @@
+{
+ "name": "b1",
+ "note": "slow",
+ "who": "haiku reads, code moves seconds",
+ "answers": [
+  "timing"
+ ],
+ "retries": 0,
+ "timing": {
+  "from_line": 4,
+  "to_line": 12,
+  "factor": 1.25
+ },
+ "dollars": 0.00086,
+ "seconds": 1.6,
+ "calls": 1,
+ "sonnet_dollars": 0,
+ "new_faults": [],
+ "old_table_broke": false,
+ "unasked_parts": [],
+ "unasked_seconds": 0,
+ "seconds_words_differ": 0,
+ "looks": 72,
+ "did": {}
+}

@@ -1,0 +1,22 @@
+{
+ "name": "W4b",
+ "fix": "a",
+ "looked_again": [
+  "alone"
+ ],
+ "named_by_code": [
+  "alone"
+ ],
+ "dollars": 0.00032,
+ "model_seconds": 3.9,
+ "calls": 1,
+ "faults_before": 0,
+ "faults_after": 1,
+ "types": [
+  "ACT:compressor"
+ ],
+ "acts_lost": [
+  "13:compressor"
+ ],
+ "seconds_before_line12_changed": 0
+}

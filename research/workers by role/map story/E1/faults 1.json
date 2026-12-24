@@ -1,0 +1,103 @@
+{
+ "faults": [
+  {
+   "kind": "tool: wrong field",
+   "owner": "cameraman",
+   "text": "camera 2 starts at 0.60 s, but camera 1 is still moving until 1.60 s"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "drawer",
+   "text": "CUT OFF: thing 2 (dot \"Lisbon\") at 3.5 s runs over the edge of the picture (x 4-158, y 629-681; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: ONE OVER THE OTHER",
+   "owner": "drawer",
+   "text": "ONE OVER THE OTHER: thing 6 (measure \"8,800 km\") and thing 2 (dot \"Lisbon\") at 4.0 s"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "drawer",
+   "text": "CUT OFF: thing 5 (dot \"Calicut\") at 6.4 s runs over the edge of the picture (x 928-1109, y 751-803; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: CAMERA TOO FAST at 6.5 s",
+   "owner": "cameraman",
+   "text": "CAMERA TOO FAST at 6.5 s: it crosses 1.6 picture widths a second (at most 1.35): give the move more \"take\""
+  },
+  {
+   "kind": "tool: UNDER THE SUBTITLES",
+   "owner": "drawer",
+   "text": "UNDER THE SUBTITLES: thing 3 (dot \"Cape of Good Hope\") at 13.6 s (x 107-545, y 1154-1205; the subtitles take y 1180-1320)"
+  },
+  {
+   "kind": "tool: CAMERA TOO FAST at 13.7 s",
+   "owner": "cameraman",
+   "text": "CAMERA TOO FAST at 13.7 s: it crosses 1.4 picture widths a second (at most 1.35): give the move more \"take\""
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "drawer",
+   "text": "CUT OFF: thing 3 (dot \"Cape of Good Hope\") at 13.8 s runs over the edge of the picture (x -15-423, y 1379-1430; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: CAMERA TOO FAST at 17.4 s",
+   "owner": "cameraman",
+   "text": "CAMERA TOO FAST at 17.4 s: it crosses 1.4 picture widths a second (at most 1.35): give the move more \"take\""
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "drawer",
+   "text": "CUT OFF: thing 4 (dot \"Malindi\") at 17.5 s runs over the edge of the picture (x 4-185, y 1002-1053; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: THE MAP IS EMPTY from 0.0 to 1.5 s",
+   "owner": "cameraman",
+   "text": "THE MAP IS EMPTY from 0.0 to 1.5 s: nothing you put on it (line, paint, dot, label) is in the picture; the camera looks at the wrong place"
+  },
+  {
+   "kind": "camera does not show what is spoken",
+   "owner": "cameraman",
+   "text": "at 8.5 s the narrator speaks of Africa at [20,2], but it is at x 1034, y 630, outside the picture's free area (x 60-1020, y 120-1150); the camera there is wide 6636 km"
+  },
+  {
+   "kind": "camera does not show what is spoken",
+   "owner": "cameraman",
+   "text": "at 9.9 s the narrator speaks of the Atlantic at [-22,-8], but it is at x 52, y 298, outside the picture's free area (x 60-1020, y 120-1150); the camera there is wide 4959 km"
+  },
+  {
+   "kind": "ship runs over land",
+   "owner": "drawer",
+   "text": "the sea route crosses land: thing 1 (line) runs 100 km over South Africa, from [19.3,-34.4] to [20.1,-34.6]; thing 1 (line) runs 100 km over Kenya, from [40.6,-2.5] to [41.1,-2.1]; put points at sea around it"
+  },
+  {
+   "kind": "the moving ship is out of the picture",
+   "owner": "cameraman",
+   "text": "the ship is outside the picture for 2 s of its way, first at 7.75 s"
+  },
+  {
+   "kind": "words on the subtitles",
+   "owner": "drawer",
+   "text": "thing 3 (dot \"Cape of Good Hope\") lies on the subtitles at 13.6 s (y 1154-1205)"
+  },
+  {
+   "kind": "words on the subtitles",
+   "owner": "drawer",
+   "text": "thing 4 (dot \"Malindi\") lies on the subtitles at 17.9 s (y 1139-1191)"
+  }
+ ],
+ "fix": [
+  {
+   "t": 12.1,
+   "wide": 2989,
+   "x": 540,
+   "y": 800
+  },
+  {
+   "t": 13.1,
+   "wide": 3061,
+   "x": 527,
+   "y": 816
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "before": 0,
+ "after_owner": 1,
+ "after": 0,
+ "looked": [
+  "places",
+  "motion"
+ ],
+ "calls": 2,
+ "dollars": 0.00301322,
+ "seconds": 61.802488803863525,
+ "grew": [
+  1.1,
+  1.1,
+  1.1
+ ],
+ "faults": []
+}

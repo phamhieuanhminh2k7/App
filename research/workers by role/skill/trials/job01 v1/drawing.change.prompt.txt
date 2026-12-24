@@ -1,0 +1,30 @@
+YOUR ROLE: drawing. You own one thing: when each item is drawn and how long the drawing takes.
+FILE FORM (the example values are placeholders):
+{"rows":[{"item":"XXX","line":"LN","word":null,"at":NN,"dur":NN},{"item":"XXX","line":"LN","word":"XXX","at":null,"dur":NN}],"note":""}
+RULES
+- One row for every item: tri, right_angle, label_a, label_b, label_c, sq_a, cells_a, num_9, sq_b, cells_b, num_16, sq_c, cells_c, num_25, eq_numbers, eq_letters
+- "line" is the line whose "shows" list has the item.
+- One hand: rows never overlap. Each row starts at or after the one before has ended (its start + dur).
+- A row starts either on a word ("word": copied letter for letter from that line, "at": null) or at a second ("word": null, "at": a number). The seconds of every word are given below.
+- num_9 has "word":"nine", num_16 "sixteen", num_25 "twenty-five".
+- A row starts inside its line (between the line's start and end). dur is 0.2 to 2.0 (eq_numbers and eq_letters up to 4.0). Everything has ended by 20.0.
+- An item starts only after what it stands on is finished: labels and squares after tri; cells after their square; num after its cells; eq_numbers after the three nums.
+- So plan backwards from each number's word: the square and its little squares must be finished before that word's second.
+If something you need is not here, write "MISSING: name" in "note". Answer with only the file: one JSON object, no prose, no comments.
+FILE words.json:
+{"lines": [{"id": "L1", "start": 0.0, "end": 3.0, "text": "Right triangle, sides three, four, five.", "shows": ["tri", "right_angle", "label_a", "label_b", "label_c"]}, {"id": "L2", "start": 3.0, "end": 6.0, "text": "Side a's square: nine little squares.", "shows": ["sq_a", "cells_a", "num_9"]}, {"id": "L3", "start": 6.0, "end": 9.0, "text": "Side b's square: sixteen little squares.", "shows": ["sq_b", "cells_b", "num_16"]}, {"id": "L4", "start": 9.0, "end": 12.0, "text": "Five by five makes twenty-five little squares.", "shows": ["sq_c", "cells_c", "num_25"]}, {"id": "L5", "start": 13.0, "end": 19.5, "text": "Nine plus sixteen little squares make twenty-five: a squared plus b squared equals c squared.", "shows": ["eq_numbers", "eq_letters"]}], "note": ""}
+SECOND OF EVERY WORD (word@second):
+L1 0.0 to 3.0 shows ['tri', 'right_angle', 'label_a', 'label_b', 'label_c']: right@0.0 triangle@0.44 sides@1.17 three@1.61 four@2.12 five@2.56
+L2 3.0 to 6.0 shows ['sq_a', 'cells_a', 'num_9']: side@3.0 as@3.39 square@3.71 nine@4.34 little@4.74 squares@5.29
+L3 6.0 to 9.0 shows ['sq_b', 'cells_b', 'num_16']: side@6.0 bs@6.37 square@6.66 sixteen@7.24 little@7.83 squares@8.34
+L4 9.0 to 12.0 shows ['sq_c', 'cells_c', 'num_25']: five@9.0 by@9.32 five@9.51 makes@9.83 twenty-five@10.21 little@10.98 squares@11.43
+L5 13.0 to 19.5 shows ['eq_numbers', 'eq_letters']: nine@13.0 plus@13.35 sixteen@13.69 little@14.24 squares@14.73 make@15.28 twenty-five@15.63 a@16.53 squared@16.66 plus@17.22 b@17.56 squared@17.7 equals@18.26 c@18.74 squared@18.88
+YOUR FILE as it is:
+{"rows": [{"item": "tri", "line": "L1", "word": "right", "at": null, "dur": 0.4}, {"item": "right_angle", "line": "L1", "word": "triangle", "at": null, "dur": 0.7}, {"item": "label_a", "line": "L1", "word": "three", "at": null, "dur": 0.4}, {"item": "label_b", "line": "L1", "word": "four", "at": null, "dur": 0.4}, {"item": "label_c", "line": "L1", "word": "five", "at": null, "dur": 0.4}, {"item": "sq_a", "line": "L2", "word": "side", "at": null, "dur": 0.35}, {"item": "cells_a", "line": "L2", "word": "as", "at": null, "dur": 0.8}, {"item": "num_9", "line": "L2", "word": "nine", "at": null, "dur": 0.5}, {"item": "sq_b", "line": "L3", "word": "side", "at": null, "dur": 0.35}, {"item": "cells_b", "line": "L3", "word": "bs", "at": null, "dur": 0.8}, {"item": "num_16", "line": "L3", "word": "sixteen", "at": null, "dur": 0.5}, {"item": "sq_c", "line": "L4", "word": "side", "at": null, "dur": 0.3}, {"item": "cells_c", "line": "L4", "word": "square", "at": null, "dur": 0.5}, {"item": "num_25", "line": "L4", "word": "twenty-five", "at": null, "dur": 0.5}, {"item": "eq_numbers", "line": "L5", "word": "nine", "at": null, "dur": 3.5}, {"item": "eq_letters", "line": "L5", "word": "a", "at": null, "dur": 1.5}], "note": ""}
+The narrator file changed (words.json above is the new one):
+L4 text: was "Side c's square: twenty-five little squares.", now 'Five by five makes twenty-five little squares.'
+L5 start: was 12.0, now 13.0
+FAULTS now in your file:
+sq_c: word 'side' is not in L4
+cells_c: word 'square' is not in L4
+Change only what this needs, answer with the whole file.

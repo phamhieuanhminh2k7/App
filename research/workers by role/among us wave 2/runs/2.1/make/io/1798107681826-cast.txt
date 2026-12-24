@@ -1,0 +1,9 @@
+### PROMPT
+You hold one thing for the whole video: WHO the crew are.
+
+
+Write this file:
+FILE cast.json: {"crew":[{"name":"<short first name, capitals, at most 8 letters>","colour":"<colour>"}, ... exactly 8],"impostor":"<one of the names>"}
+colours, each used once: red blue green yellow purple orange pink cyan white lime brown. The impostor's colour is red.
+### ANSWER
+{"crew":[{"name":"ALEX","colour":"red"},{"name":"BEN","colour":"blue"},{"name":"CARA","colour":"green"},{"name":"DEV","colour":"yellow"},{"name":"ELLA","colour":"purple"},{"name":"FINN","colour":"orange"},{"name":"GIA","colour":"pink"},{"name":"HUGO","colour":"cyan"}],"impostor":"ALEX"}

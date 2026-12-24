@@ -1,0 +1,62 @@
+You manage the direction job (roles: pace, pauses, stress). You judge the result from this; you see no pictures.
+Code faults left in this job: none
+--- pace.json
+{
+ "1": 0.92,
+ "2": 0.98,
+ "3": 1.0,
+ "4": 1.0,
+ "5": 0.98,
+ "6": 0.95,
+ "7": 1.12,
+ "8": 1.12,
+ "9": 1.12,
+ "10": 1.12,
+ "11": 0.95,
+ "12": 0.92
+}
+--- pauses.json
+{
+ "1": 0.5,
+ "2": 0.3,
+ "3": 0.3,
+ "4": 0.3,
+ "5": 0.4,
+ "6": 0.7,
+ "7": 0.2,
+ "8": 0.15,
+ "9": 0.15,
+ "10": 0.7,
+ "11": 0.4,
+ "12": 0.2
+}
+--- stress.json
+{
+ "1": "vanish",
+ "2": "100",
+ "3": "90",
+ "4": "few",
+ "5": "quickly",
+ "6": "rumour",
+ "7": "queue",
+ "8": "first",
+ "9": "join",
+ "10": "fail",
+ "11": "limit",
+ "12": "stay"
+}
+THE SCRIPT (line number, then the sentence):
+1. Mia's savings can vanish by tomorrow, taken by scared neighbours.
+2. Mia puts 100 in the bank, which keeps only 10 as cash.
+3. It lends the other 90 out to families and businesses.
+4. This works because normally few people ask for their money at once.
+5. A loan cannot be called back quickly; it sits in houses and shops.
+6. One day Mia hears a rumour that the bank may not have enough money.
+7. Fear spreads, and she joins a long queue outside.
+8. The first in line gets all; later ones may get nothing, so everyone hurries.
+9. Others see the queue, and they join it too.
+10. The bank runs out of cash, sells at a loss, and can fail though healthy.
+11. Deposit insurance repays savings up to a limit, and a central bank lends cash.
+12. Mia and her neighbours have no reason to run, so her savings stay.
+
+Is it good enough? Answer ONLY JSON {"ok": true|false, "role": "the ONE role that must change, or empty", "change": "one sentence, concrete"}

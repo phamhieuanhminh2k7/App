@@ -1,0 +1,14 @@
+{
+ "run": "1.2",
+ "faults_first": [
+  [
+   "camera",
+   "at least 2 tasks must be seen close while they are done (at the middle of the task)"
+  ]
+ ],
+ "faults_after_models": [],
+ "faults_left": [],
+ "forced": [],
+ "look_fault": "killFlash paints nothing for [500,900,1,1]",
+ "look_left": ""
+}

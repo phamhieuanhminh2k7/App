@@ -1,0 +1,56 @@
+[
+ [
+  "words",
+  "colour-untrue",
+  "1",
+  "line 1 \"Pip, in mustard yellow, brings Mara a rumour.\" says yellow, but ['pip', 'mara'] wear ['black', 'brown', 'gray', 'grey', 'orange', 'pink', 'purple', 'tan']"
+ ],
+ [
+  "move",
+  "nothing-happens",
+  "2",
+  "during line 2 (3.6-6.6) \"The bank, they say, has no money.\" nobody it speaks of (['pip']) moves, turns or acts"
+ ],
+ [
+  "move",
+  "beat1",
+  "pip",
+  "beat 1: Pip does not come up to Mara (within 1.8 blocks) in the first 6.5 seconds"
+ ],
+ [
+  "move",
+  "beat2",
+  "mara",
+  "beat 2: Mara must start away from the door (4+ blocks) and walk to just outside it (door middle is x=3000, z=8.5)"
+ ],
+ [
+  "move",
+  "beat3",
+  "jonas",
+  "beat 3: Jonas must start away (5+ blocks) and come to queue behind Mara: within 3 blocks of her, farther from the door than she"
+ ],
+ [
+  "camera",
+  "not-seen",
+  "line1 mara",
+  "line 1 speaks of mara, who is seen only 46% of that line: out of the picture (shot 1)"
+ ],
+ [
+  "camera",
+  "not-seen",
+  "line2 pip",
+  "line 2 speaks of pip, who is seen only 50% of that line: out of the picture (shot 2)"
+ ],
+ [
+  "camera",
+  "not-seen",
+  "line3 mara",
+  "line 3 speaks of mara, who is seen only 42% of that line: out of the picture (shot 3)"
+ ],
+ [
+  "camera",
+  "too-small",
+  "line6 hale",
+  "line 6: hale is too small in the picture (camera too far)"
+ ]
+]

@@ -1,0 +1,53 @@
+function draw(g, t) {
+  // bank building: visible from second 0, under threat shudder at ev_01
+  const shake = S.ev("ev_01") + 0.6 > t && t > S.ev("ev_01") ? Math.sin(t * 60) * 6 : 0;
+  g.at({ x: shake, y: 0 }, g => {
+    g.rect(360, 740, 600, 600, { fill: S.col.bank, round: 14 });
+    g.rect(360, 470, 640, 60, { fill: S.col.bankDark, round: 8 });
+    g.rect(360, 1045, 640, 20, { fill: S.col.bankDark, line: 0 });
+    g.rect(S.vault.x + 180, S.vault.y, S.vault.w, S.vault.h, { fill: S.col.paper, line: 4, color: S.col.bankDark });
+    for (let i = 0; i < 10; i++) {
+      const col = i % 5, row = Math.floor(i / 5);
+      const x = S.vault.x + 60 + col * 60, y = S.vault.y + 60 + row * 110;
+      g.rect(x, y, 44, 70, { fill: S.col.money, round: 4 });
+    }
+  });
+
+  g.at({ id: "ev_01" }, g => {
+    g.rect(360, 740, 600, 600, { fill: S.col.bank, round: 14 });
+  });
+
+  g.at({ id: "ev_04" }, g => {
+    const k = ease(t, S.ev("ev_04") - 0.25, S.ev("ev_04") + 0.6);
+    for (let i = 1; i < 10; i++) {
+      const col = i % 5, row = Math.floor(i / 5);
+      const x = S.vault.x + 60 + col * 60, y = S.vault.y + 60 + row * 110;
+      g.rect(x, y, 44, 70, { fill: k > 0 ? S.col.paper : null, line: 3, color: S.col.bankDark, round: 4 });
+    }
+  });
+
+  g.at({ id: "ev_13" }, g => {
+    const k = ease(t, S.ev("ev_13") - 0.25, S.ev("ev_13") + 0.6);
+    const flash = during(t, S.ev("ev_13"), S.ev("ev_13") + 0.4) ? 0.5 : 0;
+    g.rect(S.vault.x + 180, S.vault.y, S.vault.w, S.vault.h, { fill: flash ? S.col.paper : null, line: 0, round: 0 });
+    if (k > 0) {
+      g.rect(S.vault.x + 60, S.vault.y + 60, 44, 70, { fill: null, line: 3, color: S.col.bankDark, round: 4 });
+    }
+  });
+
+  g.at({ id: "ev_15" }, g => {
+    const k = ease(t, S.ev("ev_15") - 0.25, S.ev("ev_15") + 0.6);
+    g.line([[420, 760], [470, 880], [440, 960], [500, 1040]], { w: 10, color: S.col.bankDark, draw: k });
+    g.rect(360, 1000, 180, 130 * k, { fill: S.col.bankDark, round: 6 });
+  });
+
+  g.at({ id: "ev_19" }, g => {
+    const k = ease(t, S.ev("ev_19") - 0.25, S.ev("ev_19") + 0.6);
+    for (let i = 0; i < 10; i++) {
+      const col = i % 5, row = Math.floor(i / 5);
+      const x = S.vault.x + 60 + col * 60, y = S.vault.y + 60 + row * 110;
+      g.rect(x, y, 44, 70, { fill: S.col.money, round: 4, color: S.col.bankDark, line: 0, shade: false });
+    }
+    g.line([[420, 760], [470, 880], [440, 960], [500, 1040]], { w: 10, color: S.col.bankDark, draw: 1 - k });
+  });
+}

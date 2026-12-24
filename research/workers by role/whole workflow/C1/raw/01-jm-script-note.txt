@@ -1,0 +1,18 @@
+{"hook":"Why would a healthy bank run out of money?","mia":["deposits 100 dollars in the bank","hears a rumour and fears losing her savings","joins the queue as others rush to the bank"],"payoff":"Mia stays calm: a healthy bank fails only when everyone runs at once."}
+
+Why would a healthy bank run out of money?
+Mia deposits 100 dollars, and the bank keeps only 10.
+It lends the other 90 to a builder or a shop.
+This works because few people ask for money at once.
+A loan cannot be called back quickly; it sits in a house.
+Then a rumour says the bank may lack enough cash.
+Mia hears it and fears losing her savings.
+Those who come first get all, so everybody hurries.
+The queue itself becomes news, and Mia joins it.
+The bank runs out of cash and sells things fast at a loss.
+So even a healthy bank can fail.
+Deposit insurance: the state repays you up to a limit.
+A central bank can lend cash, so no one needs to run.
+Mia stays calm: a healthy bank fails only when everyone runs at once.
+
+Pace 0.94 with no extra pauses gives about 60 seconds. The script is 146 words in 14 lines. Put a stress on "healthy" in the first and last lines so the riddle closes. Mia appears in lines 2, 7 and 9, so the picture can follow her through the bank.

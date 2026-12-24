@@ -1,0 +1,30 @@
+```js
+function draw(g, t) {
+  const C = S.col.water;
+  const G = S.geo;
+
+  g.at({ id: "tankwater" }, g => {
+    level(g, G.tankPts, { k: S.tankK(t), color: C });
+  });
+
+  g.at({ id: "bowlwater" }, g => {
+    level(g, G.bowl, { k: S.bowlK(t), color: C });
+  });
+
+  g.at({ id: "pipewater" }, g => {
+    pipe(g, G.pipe.pts, { w: G.pipe.w, full: S.pipeK(t), moved: t * 120, color: C });
+  });
+
+  if (t >= 14.0 && t < 19.9) {
+    const surf = G.tank.y1 + 14 - S.tankK(t) * (G.tank.y1 - G.tank.y0 + 28);
+    const pts = [[G.tap.x, G.tap.y + 16], [G.tap.x, surf]];
+    g.at({ id: "tapflow" }, g => {
+      stream(g, pts, {
+        n: 9,
+        moved: t * 300,
+        draw: (g, i, k) => g.circle(0, 0, 9, { fill: C, line: 0 })
+      });
+    });
+  }
+}
+```

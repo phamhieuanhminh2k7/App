@@ -1,0 +1,32 @@
+{
+ "name": "H7",
+ "set": "parts",
+ "manager": "haiku",
+ "first": 10,
+ "first_types": [
+  "ACT:bowlwater",
+  "ACT:person",
+  "ACT:pipewater",
+  "ACT:tankwater",
+  "COPIED:role:water",
+  "FRAME:person",
+  "LOOK:tapflow",
+  "TOUCH:float"
+ ],
+ "after1": 8,
+ "repaired1": [
+  "actor",
+  "water",
+  "mechanism",
+  "state"
+ ],
+ "after2": 7,
+ "repaired2": [
+  "actor",
+  "mechanism",
+  "state"
+ ],
+ "final": 7,
+ "minutes": 2.762731436888377,
+ "roles": 5
+}

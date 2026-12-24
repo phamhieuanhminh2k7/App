@@ -1,0 +1,1 @@
+{"ok": false, "role": "pauses", "change": "Cut the pauses from 3.5 s to a total of about 0.7 s: 0.15 s after line 1, 0.1 s after lines 6 and 10, 0.05 s after lines 3, 5, 7, 8 and 9, 0.1 s after line 12, and 0 after lines 2, 4, 11 and 13."}

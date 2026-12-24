@@ -1,0 +1,1 @@
+{"ok":false,"role":"motion","what":"On screens 2, 6 and 8, replace the push entrance with \"cut\" so 'Tomorrow,', 'On' and 'Your' appear when spoken (frames 62, 256, 440), not 9 frames early."}

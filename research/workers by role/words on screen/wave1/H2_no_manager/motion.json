@@ -1,0 +1,175 @@
+{
+ "screens": {
+  "1": {
+   "enter": "clear",
+   "in": {
+    "one": "slam"
+   },
+   "acts": [],
+   "marks": [],
+   "camera": []
+  },
+  "2": {
+   "enter": {
+    "how": "push",
+    "to": "up"
+   },
+   "in": {
+    "two": "pop"
+   },
+   "acts": [
+    {
+     "do": "punch",
+     "of": "two"
+    }
+   ],
+   "marks": [],
+   "camera": []
+  },
+  "3": {
+   "enter": {
+    "how": "zoom",
+    "from": "two"
+   },
+   "in": {
+    "four": "pop"
+   },
+   "acts": [
+    {
+     "do": "repeat",
+     "of": "four",
+     "n": 3
+    }
+   ],
+   "marks": [],
+   "camera": []
+  },
+  "4": {
+   "enter": "clear",
+   "in": {
+    "nothing": "drop"
+   },
+   "acts": [],
+   "marks": [
+    {
+     "do": "strike",
+     "of": "nothing"
+    }
+   ],
+   "camera": []
+  },
+  "5": {
+   "enter": {
+    "how": "flood",
+    "from": "nothing"
+   },
+   "in": {
+    "doubling": "pop"
+   },
+   "acts": [
+    {
+     "do": "punch",
+     "of": "doubling"
+    }
+   ],
+   "marks": [],
+   "camera": []
+  },
+  "6": {
+   "enter": {
+    "how": "push",
+    "to": "left"
+   },
+   "in": {
+    "512": "pop"
+   },
+   "acts": [
+    {
+     "do": "shrink",
+     "of": "512"
+    }
+   ],
+   "marks": [],
+   "camera": []
+  },
+  "7": {
+   "enter": {
+    "how": "zoom",
+    "from": "512"
+   },
+   "in": {
+    "million": "pop"
+   },
+   "acts": [
+    {
+     "do": "colour",
+     "of": "million"
+    }
+   ],
+   "marks": [],
+   "camera": []
+  },
+  "8": {
+   "enter": {
+    "how": "flood",
+    "from": "million"
+   },
+   "in": {
+    "full": "slam"
+   },
+   "acts": [
+    {
+     "do": "punch",
+     "of": "full"
+    }
+   ],
+   "marks": [],
+   "camera": []
+  },
+  "9": {
+   "enter": {
+    "how": "push",
+    "to": "down"
+   },
+   "in": {
+    "Doubling": "pop"
+   },
+   "acts": [
+    {
+     "do": "shrink",
+     "of": "not"
+    }
+   ],
+   "marks": [],
+   "camera": []
+  },
+  "10": {
+   "enter": "clear",
+   "in": {
+    "slow": "pop"
+   },
+   "acts": [],
+   "marks": [
+    {
+     "do": "underline",
+     "of": "slow"
+    }
+   ],
+   "camera": []
+  },
+  "11": {
+   "enter": "cut",
+   "in": {
+    "explodes": "slam"
+   },
+   "acts": [
+    {
+     "do": "shake",
+     "of": "explodes"
+    }
+   ],
+   "marks": [],
+   "camera": []
+  }
+ }
+}

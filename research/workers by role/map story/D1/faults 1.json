@@ -1,0 +1,78 @@
+{
+ "faults": [
+  {
+   "kind": "tool: ONE OVER THE OTHER",
+   "owner": "distance",
+   "text": "ONE OVER THE OTHER: thing 10 (measure \"8,800 km\") and thing 2 (dot \"Lisbon\") at 3.3 s"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "names",
+   "text": "CUT OFF: thing 7 (label \"Atlantic\") at 9.8 s runs over the edge of the picture (x -71-159, y 610-662; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "stops",
+   "text": "CUT OFF: thing 2 (dot \"Lisbon\") at 10.7 s runs over the edge of the picture (x 385-539, y 111-163; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "stops",
+   "text": "CUT OFF: thing 3 (dot \"Cape of Good Hope\") at 12.3 s runs over the edge of the picture (x -1-437, y 730-782; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "stops",
+   "text": "CUT OFF: thing 4 (dot \"Malindi\") at 17.6 s runs over the edge of the picture (x 14-194, y 1088-1140; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: UNDER THE SUBTITLES",
+   "owner": "stops",
+   "text": "UNDER THE SUBTITLES: thing 5 (dot \"Calicut\") at 19.0 s (x 316-496, y 1190-1242; the subtitles take y 1180-1320)"
+  },
+  {
+   "kind": "tool: THE MAP IS EMPTY from 0.0 to 1.5 s",
+   "owner": "camera",
+   "text": "THE MAP IS EMPTY from 0.0 to 1.5 s: nothing you put on it (line, paint, dot, label) is in the picture; the camera looks at the wrong place"
+  },
+  {
+   "kind": "camera does not show what is spoken",
+   "owner": "camera",
+   "text": "at 6.4 s the narrator speaks of Calicut (S2, both ends of the straight line) at [75.78,11.25], but it is at x 1057, y 687, outside the picture's free area (x 60-1020, y 120-1150); the camera there is wide 9193 km"
+  },
+  {
+   "kind": "camera does not show what is spoken",
+   "owner": "camera",
+   "text": "at 19.8 s the narrator speaks of Calicut at [75.78,11.25], but it is at x 402, y 1272, outside the picture's free area (x 60-1020, y 120-1150); the camera there is wide 1347 km"
+  },
+  {
+   "kind": "ship runs over land",
+   "owner": "route",
+   "text": "the sea route crosses land: Cape Verde at [-25.1,17.1]; Mozambique at [38.7,-17.0]; thing 1 (line) runs 350 km over Mozambique, from [38.7,-17.0] to [40.8,-14.8]; put points at sea around it"
+  },
+  {
+   "kind": "words on the subtitles",
+   "owner": "stops",
+   "text": "thing 3 (dot \"Cape of Good Hope\") lies on the subtitles at 13.7 s (y 1137-1189)"
+  },
+  {
+   "kind": "words on the subtitles",
+   "owner": "stops",
+   "text": "thing 5 (dot \"Calicut\") lies on the subtitles at 19.0 s (y 1190-1242)"
+  }
+ ],
+ "fix": [
+  {
+   "t": 12.1,
+   "wide": 4985,
+   "x": 516,
+   "y": 789
+  },
+  {
+   "t": 13.1,
+   "wide": 4930,
+   "x": 248,
+   "y": 979
+  }
+ ]
+}

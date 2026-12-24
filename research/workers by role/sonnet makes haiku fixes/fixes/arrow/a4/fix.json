@@ -1,0 +1,24 @@
+{
+ "name": "a4",
+ "note": "arrow",
+ "who": "Sonnet, one new part",
+ "answers": [
+  "drawing"
+ ],
+ "retries": 0,
+ "needs": "an arrow running from the pump to the boiler's heating coil. No part in the catalogue draws a standalone arrow between two parts. The pump's `force` setting only shows push arrows at the pump itself, the `heat` part only shows waves at the boiler, and the `thermostat` wire runs to the coil from the ",
+ "dollars": 0.05179,
+ "seconds": 13.7,
+ "calls": 2,
+ "sonnet_dollars": 0.05091,
+ "new_faults": [],
+ "old_table_broke": false,
+ "unasked_parts": [],
+ "unasked_seconds": 0,
+ "seconds_words_differ": 0,
+ "looks": 59,
+ "did": {
+  "shapes_x": 1.001,
+  "seconds_with_more": 5
+ }
+}

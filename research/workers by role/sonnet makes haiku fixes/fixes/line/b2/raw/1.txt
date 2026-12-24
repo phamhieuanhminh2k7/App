@@ -1,0 +1,54 @@
+//== TABLE
+const TABLE = [
+  {"part": "fridge", "do": "warm_up", "from": ["13:stops", 0.6], "to": "14:starts", "coolFrom": ["14:starts", 0.3], "coolTo": ["14:starts", 3]},
+  {"part": "food", "do": "highlight", "from": "2", "to": "2.end"},
+  {"part": "food", "do": "cool", "from": "2:gives", "to": "2.end"},
+  {"part": "compressor", "do": "stop", "when": "13:stops"},
+  {"part": "compressor", "do": "start", "when": "14:starts"},
+  {"part": "compressor", "do": "squeeze", "from": ["6:squeezes", -0.2], "to": ["6:squeezes", 0.6]},
+  {"part": "thermostat", "do": "highlight", "from": "13", "to": "13.end"},
+  {"part": "thermostat", "do": "highlight", "from": "14", "to": "14.end"},
+  {"part": "thermostat", "do": "signal", "from": "13"},
+  {"part": "thermostat", "do": "needle", "keys": [["13", 0.9], ["13:stops", -0.9], ["14", -0.7], ["14:starts", 0.9]]},
+  {"part": "condenser", "do": "highlight", "from": "8", "to": "8.end"},
+  {"part": "condenser", "do": "highlight", "from": "9", "to": "9.end"},
+  {"part": "condenser", "do": "highlight", "from": "15", "to": "15.end"},
+  {"part": "valve", "do": "highlight", "from": "10", "to": "10.end"},
+  {"part": "valve", "do": "highlight", "from": "11", "to": "11.end"},
+  {"part": "valve", "do": "turn_cold", "from": "11:drops", "to": ["11:freezing", 0.5], "offFrom": "12", "offTo": ["12", 0.5]},
+
+  {"part": "heat", "do": "arrows", "set": "from_soup", "from": "2", "to": ["2.end", 0.3], "appear": "2:gives", "color": "heat"},
+  {"part": "heat", "do": "arrows_down_pipe", "from": "3", "to": "3.end", "appear": "3:carries", "color": "heat"},
+  {"part": "heat", "do": "arrows", "set": "into_coil", "from": "5", "to": "6", "appear": "5:drinks", "color": "heat"},
+  {"part": "heat", "do": "arrows_out", "set": "into_room", "to": "2", "appear": "1:moves", "color": "heat"},
+  {"part": "heat", "do": "arrows_out", "set": "into_room", "from": "8", "to": "10", "appear": "8:heat", "color": "heat"},
+  {"part": "heat", "do": "arrows_out", "set": "into_room", "from": "12", "to": "13:stops", "appear": null, "color": "heat"},
+  {"part": "heat", "do": "arrows_out", "set": "into_room", "from": "14:starts", "appear": "14:starts", "color": "heat"},
+  {"part": "heat", "do": "arrows", "set": "carried", "from": "12", "to": "13", "appear": "12:hauls", "color": "heat"},
+
+  {"part": "coolant", "do": "spray_out", "from": "4", "to": "5", "appear": "4:spray", "flakes": false, "color": "cold", "place": "spray_mouth"},
+  {"part": "coolant", "do": "spray_out", "from": "11", "to": "12", "appear": "11:freezing", "flakes": true, "color": "cold", "place": "spray_mouth"},
+  {"part": "compressor", "do": "press_arrows", "from": "6", "to": "7", "appear": "6:squeezes", "color": "ink"},
+  {"part": "compressor", "do": "crossed_out", "from": "13:stops", "to": "14:starts", "appear": "13:stops"},
+  {"part": "hand", "do": "touch_back", "from": "15", "to": ["end", 1], "appear": "15:back"},
+
+  {"part": "sign", "do": "no_cold", "to": "2", "appear": "1:make", "cross": "1:not", "leave": ["1:moves", -0.2], "gone": ["1:moves", 0.2], "place": "sign"},
+
+  {"part": "zoom", "do": "spray", "from": "4", "to": "5", "place": "zoom_spray", "size": "lens_spray", "target": "at_coil_inlet", "frost": false},
+  {"part": "zoom", "do": "boil", "from": "5", "to": "6", "place": "zoom_boil", "size": "lens_boil", "target": "at_coil_bottom"},
+  {"part": "zoom", "do": "squeeze", "from": "6", "to": "7", "place": "zoom_squeeze", "size": "lens_squeeze", "target": "at_compressor_top", "moveFrom": ["6:squeezes", -0.1], "moveTo": ["6:squeezes", 1.6]},
+  {"part": "zoom", "do": "condense", "from": "9", "to": "10", "place": "zoom_condense", "size": "lens_condense", "target": "at_condenser"},
+  {"part": "zoom", "do": "narrow", "from": "10", "to": "11", "place": "zoom_narrow", "size": "lens_narrow", "target": "at_valve_coil"},
+  {"part": "zoom", "do": "spray", "from": "11", "to": "12", "place": "zoom_frost", "size": "lens_frost", "target": "at_coil_inlet", "frost": true},
+
+  {"part": "card", "do": "compare_heat", "from": "7", "to": "8", "appear": ["7", 0.1], "place": "compare_card", "riseFrom": ["7:hot", -0.2], "riseTo": ["7:hot", 0.9], "hotFrom": 0.2, "hotTo": 0.95, "kitchenAppear": "7:kitchen", "kitchenLevel": 0.4},
+  {"part": "card", "do": "inside_temperature", "from": "13", "to": "15", "place": "level_card", "keys": [["13", 0.6], ["13:stops", 0.2], ["14", 0.22], ["14:starts", 0.75], ["15", 0.5]]},
+
+  {"part": "label", "do": "show", "text": "coolant", "target": "tag_coolant_on", "place": "tag_coolant", "from": "3:pipes", "to": "3.end"},
+  {"part": "label", "do": "show", "text": "evaporator", "target": "tag_evaporator_on", "place": "tag_evaporator", "from": "4:coil", "to": "5"},
+  {"part": "label", "do": "show", "text": "high pressure", "target": "tag_pressure_on", "place": "tag_pressure", "from": "6:squeezes", "to": "7"},
+  {"part": "label", "do": "show", "text": "condenser", "target": "tag_condenser_on", "place": "tag_condenser", "from": "8:coil", "to": "9"},
+  {"part": "label", "do": "show", "text": "valve", "target": "tag_valve_on", "place": "tag_valve", "from": "10:narrow", "to": "11"},
+  {"part": "label", "do": "show", "text": "thermostat", "target": "tag_thermostat_on", "place": "tag_thermostat", "from": ["12:round", 0.4], "to": "12:hauls"},
+  {"part": "label", "do": "show", "text": "compressor", "target": "tag_compressor_on", "place": "tag_compressor", "from": ["12:hauls", 0.1], "to": "13"}
+];

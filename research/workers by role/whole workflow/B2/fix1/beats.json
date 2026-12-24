@@ -1,0 +1,156 @@
+[
+ {
+  "id": "ev_01",
+  "line": 1,
+  "word": "bank",
+  "owner": "bank",
+  "what": "The bank building stands in the centre, with its cash store visible inside."
+ },
+ {
+  "id": "ev_02",
+  "line": 1,
+  "word": "isn't",
+  "owner": "money",
+  "what": "Most of the coins inside the bank fade out, leaving only a few."
+ },
+ {
+  "id": "ev_03",
+  "line": 2,
+  "word": "Mia",
+  "owner": "people",
+  "what": "Mia walks up to the bank door and hands over her coins."
+ },
+ {
+  "id": "ev_04",
+  "line": 2,
+  "word": "100",
+  "owner": "labels",
+  "what": "A label reading 100 appears over Mia's coins as they go in."
+ },
+ {
+  "id": "ev_05",
+  "line": 2,
+  "word": "keeps",
+  "owner": "money",
+  "what": "Only 10 coins stay in the cash store; the rest are set aside."
+ },
+ {
+  "id": "ev_06",
+  "line": 3,
+  "word": "house",
+  "owner": "money",
+  "what": "The other 90 coins travel across the street and settle into a house."
+ },
+ {
+  "id": "ev_07",
+  "line": 3,
+  "word": "pull",
+  "owner": "labels",
+  "what": "A label reading LOCKED rides on the coins inside the house."
+ },
+ {
+  "id": "ev_08",
+  "line": 4,
+  "word": "few",
+  "owner": "people",
+  "what": "Only a few people stand at the counter asking for cash."
+ },
+ {
+  "id": "ev_09",
+  "line": 5,
+  "word": "cannot",
+  "owner": "money",
+  "what": "The loaned coins sit locked inside the bakery and do not come back."
+ },
+ {
+  "id": "ev_10",
+  "line": 6,
+  "word": "rumour",
+  "owner": "labels",
+  "what": "A speech bubble spreads a rumour from one person to the next."
+ },
+ {
+  "id": "ev_11",
+  "line": 6,
+  "word": "lacks",
+  "owner": "bank",
+  "what": "The bank's cash store looks half empty."
+ },
+ {
+  "id": "ev_12",
+  "line": 7,
+  "word": "queue",
+  "owner": "people",
+  "what": "A queue grows on the left side of the bank as more people arrive, and Mia joins its back."
+ },
+ {
+  "id": "ev_13",
+  "line": 8,
+  "word": "nothing",
+  "owner": "people",
+  "what": "People at the front receive coins while those at the back get empty hands."
+ },
+ {
+  "id": "ev_14",
+  "line": 9,
+  "word": "hurries",
+  "owner": "people",
+  "what": "The whole crowd rushes forward, pushing to reach the counter first."
+ },
+ {
+  "id": "ev_15",
+  "line": 9,
+  "word": "news",
+  "owner": "labels",
+  "what": "A headline reading NEWS pops up and more people run toward the bank."
+ },
+ {
+  "id": "ev_16",
+  "line": 10,
+  "word": "runs",
+  "owner": "bank",
+  "what": "The cash store empties completely as the crowd takes every last coin."
+ },
+ {
+  "id": "ev_17",
+  "line": 10,
+  "word": "loss",
+  "owner": "money",
+  "what": "The bank's houses and bonds are sold off cheaply, with coins falling short."
+ },
+ {
+  "id": "ev_18",
+  "line": 10,
+  "word": "fail",
+  "owner": "bank",
+  "what": "The bank building cracks and its doors close, though it was healthy before."
+ },
+ {
+  "id": "ev_19",
+  "line": 11,
+  "word": "repays",
+  "owner": "money",
+  "what": "A state shield pays coins back to Mia, up to a marked limit."
+ },
+ {
+  "id": "ev_20",
+  "line": 12,
+  "word": "lend",
+  "owner": "money",
+  "what": "Coins from the central bank flow into the bank's cash store."
+ },
+ {
+  "id": "ev_21",
+  "line": 13,
+  "word": "home",
+  "owner": "people",
+  "what": "Mia sits calmly at home while the queue has disappeared."
+ },
+ {
+  "id": "ev_22",
+  "line": 13,
+  "word": "safe",
+  "owner": "bank",
+  "what": "A protective shield hovers over the bank building, and the queue is gone."
+ }
+]

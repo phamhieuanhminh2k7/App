@@ -1,0 +1,1 @@
+{"ok": false, "role": "person", "change": "In seconds 3.0–5.6 move the person's hand to touch the handle's outer end at about x 280–300, y 400–470 (the handle spans x 277–504 at second 4, the person currently reaches only x 336), keeping it on the handle as it turns."}

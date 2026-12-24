@@ -1,0 +1,87 @@
+{
+ "source": "Our World in Data, from IEA",
+ "hero": "nor",
+ "beats": [
+  {
+   "line": 1,
+   "paper": "night",
+   "title": "New cars in *Norway*\n2025",
+   "picture": {
+    "kind": "number",
+    "value": "nor.2025",
+    "unit": "%",
+    "note": "New cars sold with a plug",
+    "say": "97"
+   }
+  },
+  {
+   "line": 2,
+   "paper": "slate",
+   "title": "*Norway*, 2011:\nbarely any have a plug",
+   "picture": {
+    "kind": "line",
+    "hero": "nor",
+    "unit": "%",
+    "top": 100,
+    "ticks": [
+     50,
+     100
+    ],
+    "stops": [
+     {
+      "year": 2011
+     },
+     {
+      "year": 2019,
+      "on": "56",
+      "keep": true
+     },
+     {
+      "year": 2025,
+      "on": "nearly all",
+      "keep": true
+     }
+    ]
+   }
+  },
+  {
+   "line": 3,
+   "paper": "slate",
+   "title": "*Norway*: over half by 2019,\nthen nearly all",
+   "picture": "same"
+  },
+  {
+   "line": 4,
+   "paper": "cream",
+   "title": "*Norway* leads;\nChina is far behind",
+   "picture": {
+    "kind": "columns",
+    "unit": "%",
+    "bars": [
+     {
+      "name": "Norway",
+      "value": "nor.2025",
+      "on": "Norway",
+      "hero": true
+     },
+     {
+      "name": "China",
+      "value": "chn.2025",
+      "on": "53"
+     },
+     {
+      "name": "World",
+      "value": "wrl.2025",
+      "on": "25"
+     }
+    ]
+   }
+  },
+  {
+   "line": 5,
+   "paper": "ice",
+   "title": "The world is\nfurther behind still",
+   "picture": "same"
+  }
+ ]
+}

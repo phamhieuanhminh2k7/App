@@ -1,0 +1,1 @@
+{"ok": false, "role": "person", "change": "At 4s, raise the person's box top from y 565 to y 400 or less, so the hand reaches the handle box at x 608-697, y 366-432, while keeping the x 515-874 span and the 1241 bottom."}

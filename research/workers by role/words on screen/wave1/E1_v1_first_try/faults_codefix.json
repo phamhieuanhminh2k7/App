@@ -1,0 +1,12 @@
+[
+ {
+  "type": "unknown colour",
+  "screen": 7,
+  "text": "screen 7: a row uses the colour 'coral', which is not declared; there is: accent, blue, fixblack, fixgold, fixwhite, ink, night, paper, white, yellow"
+ },
+ {
+  "type": "unknown colour",
+  "screen": 8,
+  "text": "screen 8: a shape uses the colour 'coral', which is not declared; there is: accent, blue, fixblack, fixgold, fixwhite, ink, night, paper, white, yellow"
+ }
+]

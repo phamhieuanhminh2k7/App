@@ -1,0 +1,28 @@
+WHAT YOU WRITE: one JavaScript file that defines  function frame(t)  (t = seconds 0..60). No imports, no DOM, no Math.random.
+frame(t) returns {camera:{x,y,w}, items:[...]}. camera = the part of the world that fills the screen: centre x,y and width w (its height is w*16/9). Screen = 1080x1920.
+Items, in world units, drawn in list order:
+ {id,thing,type:"rect",x,y,w,h,fill,stroke}   (x,y = top left)
+ {id,thing,type:"circle",x,y,r,fill,stroke}
+ {id,thing,type:"poly",pts:[[x,y],...],fill,stroke}
+ {id,thing,type:"line",pts:[[x,y],...],width,stroke}
+ {id,type:"text",x,y,text,size,fill}   (x,y = centre of the words; size in world units; a letter is about 0.55*size wide)
+Colour names only: sky,white,black,grey,darkgrey,blue,lightblue,navy,green,darkgreen,brown,red,orange,yellow,beige.
+Names that must be exactly these:
+ field "thing" on every shape of a place: rain, hills, reservoir, works, tower, house1, house2, house3, factory, sewage, river (each at least 3 shapes; no "thing" on pipes, drops, gauges, labels, background).
+ pipes, type "line", id: p_stream (hills to reservoir), p_intake (reservoir to works), p_lift (works to tower), p_houses (tower to a house), p_factory (tower to factory), p_leak (starts on p_houses, p_factory or p_lift and ends in the open), p_drain (a house to sewage), p_waste (factory to sewage), p_out (sewage to river).
+ moving water: circles with id "drop-<pipe id>-<number>", present only while that pipe flows.
+ gauges: one "rect" with id gauge_res and one with id gauge_tower, each with a field level (0..1); the drawer fills it to that level.
+ number labels: texts with id lbl_in, lbl_houses, lbl_factory, lbl_lost; the only digits anywhere are 900,000 / 500,000 / 300,000 / 100,000.
+The narrator's subtitles are added for you: keep screen y 1580..1800 free of words and of the things the line speaks of.
+
+WHAT IS CHECKED BY CODE:
+- no error, no NaN; all 11 places and 9 pipes present at every second; places (except rain) never move or change their box.
+- the boxes around places never overlap each other (only rain and hills may).
+- each pipe starts and ends within 80 units of the two things it joins, and runs through no other place's box.
+- every drop is within 20 units of its pipe, and drops move.
+- flows: line 2 p_stream; lines 3,4 p_intake; line 5 p_lift; lines 6,7 p_houses; line 8 p_factory; line 9 p_leak; line 10 p_drain and p_waste; line 11 p_out; line 12 p_lift.
+- gauges: reservoir rises by 0.1 or more in line 2; tower rises by 0.2 or more in line 5 and in line 12; tower falls by 0.2 or more from second 23 to 42. A level never falls while only water comes in, never rises while only water goes out, and the tower changes only with drops flowing (p_lift in; p_houses, p_factory out).
+- each number appears no earlier than the voice says it, is on screen by the end of that line (lines 3,7,8,9), and all four are on screen in line 13.
+- in every line, at its middle and near its end, the places (and gauge) it speaks of are wholly on screen above y 1580 and at least 180 screen pixels wide or high.
+- words: at least 32 screen pixels, never on a place, a pipe or other words; a number is wholly on screen in its line.
+- something changes at least every 4 seconds.

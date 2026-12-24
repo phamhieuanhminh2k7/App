@@ -1,0 +1,1 @@
+{"ok": false, "role": "cameraman", "change": "Fix cues: @In#2 and @In#3 fire too early; cue S4 and S5 moves on November and April. Never overlap moves. Start on Lisbon with its dot in view. During S2 show Lisbon and Calicut, both on the visible globe, inside the edges. During S3 frame Africa and the Atlantic swing, moving slowly. Keep Cape, Malindi and line tip above y 1150."}

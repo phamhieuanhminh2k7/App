@@ -87,10 +87,16 @@ put("cards/sounds.json", [c("clock-tick", "sounds", "a clock ticks", ["time"], {
 t("a licence that may not lie here is found", 'clock-tick: rights "CC BY-SA 4.0" may not lie here' in B, B)
 t("rights without page and maker, a missing file, an id twice are found", "bell: rights need by, page, words and checked" in B and "bell: its file is not there" in B and "tired: twice" in B, B)
 
+put("sections.json", {s: {"what": s, "who": "all"} for s in ("poses", "marks", "fonts", "sounds", "music")}); put("cards/sounds.json", []); put("files/song.ogg", "s" * 900)
+put("cards/music.json", [c("music-home", "music", "calm music", ["explaining"], {"kind": "file", "file": "files/song.ogg"}, {**OFL, "kind": "CC0"}, picture=None)]); put("cards/poses.json", []); put("cards/marks.json", []); put("cards/fonts.json", [])
+t("music needs no still, and is found by its mood", D.faults() == [] and first("calm music", ["music"]) == "music-home", D.faults())
+
 # ---------- the real one, only read ----------
 D.HOME = os.path.join(APP, "resources"); D._KEPT.clear()
 if os.path.isdir(os.path.join(D.HOME, "cards")):
     C = D.cards(); B = D.faults(); t(f"the real database: {len(C)} items, no fault", len(C) > 100 and not B, "\n".join(B)[:800])
+    n = [c["section"] for c in C.values()]; t(f"real: there is music and sound to choose from ({n.count('music')} and {n.count('sounds')})", n.count("music") >= 20 and n.count("sounds") >= 40)
+    for w, s in (("tense music", "music"), ("sad piano music", "music"), ("calm music under an explanation", "music"), ("playful music", "music"), ("coins falling", "sounds"), ("a knock on a door", "sounds"), ("typing on a keyboard", "sounds"), ("rain falling", "sounds")): t(f"real: {w} -> something", D.find(w, [s]), D.find(w, [s]))
     L = [("a tired person sitting", "animation", ("tired-sitting",)), ("a small arrow that points left, hand drawn", "", ("arrow-bent",)), ("green meadow under the sun", "", ("meadow-day", "house-in-summer")), ("inside of a blood vessel", "", ("inside-blood-vessel",)), ("an alarm clock", "", ("clock",)), ("a brain", "", ("brain",)), ("a dog", "", ("dog-standing", "dog-sitting")), ("a line over years", "", ("line-over-years",)), ("a green tick", "", ("tick-green",)), ("a price crossed out", "", ("price-tag-paper",)), ("a kitchen room in early afternoon", "", ("kitchen", "kitchen-table")), ("a woman walking briskly, then joyful with arms raised", "", ("walk",)), ("a dog running happily beside a person", "", ("dog-standing", "dog-sitting")), ("red blood cells drifting along", "", ("inside-blood-vessel",))]
     for w in ("a stomach cut open, large, kneading food", "a person sitting at a desk with computer and lamp", "bites of food, such as bread and apple pieces", "a sugar cube"): t(f"real, not there and not made up: {w}", not D.find(w, None, 1, .62), D.find(w, None, 1, .62) and D.find(w)[0][1]["id"])
     for w, _, good in L: t(f"real: {w} -> {good[0]}", first(w) in good, [(s, x["id"]) for s, x in D.find(w)])

@@ -1,0 +1,17 @@
+{
+ "narrator": [
+  "line 1 has digits; numbers are written as words",
+  "line 2 has digits; numbers are written as words",
+  "line 3 has digits; numbers are written as words",
+  "line 4 has digits; numbers are written as words",
+  "line 4 has 1.9 words a second (2 to 3.5)",
+  "line 5 has digits; numbers are written as words"
+ ],
+ "charts": [
+  "the pen reaches 2019 on the words '56', which say neither the year nor Norway's value 56",
+  "the pen reaches 2025 on the words 'nearly all', which say neither the year nor Norway's value 97",
+  "the bar nor.2025 rises on 'Norway', which does not say 97",
+  "the bar chn.2025 rises on '53', which does not say 53",
+  "the bar wrl.2025 rises on '25', which does not say 25"
+ ]
+}

@@ -1,0 +1,1 @@
+C) NEEDS DRAWING: A free-standing arrow from the compressor (the "pump") to the coils (evaporator and condenser) can't be drawn. No catalogue part draws a directional arrow between two places. The `heat` part only shows orange arrows for heat movement, tied to its soup, inside, and out states, and the three row kinds are parts, big words, and text labels.

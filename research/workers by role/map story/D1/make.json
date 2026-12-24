@@ -1,0 +1,36 @@
+{
+ "run": "D1",
+ "manager_model": "sonnet",
+ "end_look": true,
+ "faults_first": 12,
+ "sent_back": {
+  "distance": 1,
+  "names": 1,
+  "stops": 6,
+  "camera": 3,
+  "route": 1
+ },
+ "faults_repaired": 9,
+ "manager": {
+  "ok": false,
+  "role": "camera",
+  "change": "Reframe so every dot and label stays inside x 40-1040, y 180-1150 while visible (Lisbon 10.9 s, Atlantic 11.0 s, Cape 13.2-13.8 s, Malindi 17.5-19.0 s, India paint 19.8 s). Keep the Lisbon dot clear of the km label at 4.0 s. Make something mapped visible from 0.0 s."
+ },
+ "faults_final": 8,
+ "seconds_making": 144.3,
+ "kinds_final": [
+  "tool: ONE OVER THE OTHER",
+  "tool: UNDER THE SUBTITLES",
+  "tool: CUT OFF",
+  "tool: CUT OFF",
+  "tool: THE MAP IS EMPTY from 0.0 to 1.5 s",
+  "tool: BEHIND THE SUBTITLES",
+  "camera does not show what is spoken",
+  "the moving ship is out of the picture"
+ ],
+ "calls": 13,
+ "dollars": 0.04306,
+ "manager_dollars": 0.02642,
+ "max_tokens_in": 4235,
+ "cache_read": 24480
+}

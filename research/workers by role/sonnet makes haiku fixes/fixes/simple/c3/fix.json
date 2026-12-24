@@ -1,0 +1,26 @@
+{
+ "name": "c3",
+ "note": "simple",
+ "who": "haiku table",
+ "answers": [
+  "ask",
+  "files"
+ ],
+ "retries": 0,
+ "question": "Which part of the video is the second scene: the tank-to-pump shot (line 2\u20133), the boiler and thermostat shot (lines 4\u20137), or something else?",
+ "dollars": 0.00308,
+ "seconds": 15.2,
+ "calls": 2,
+ "sonnet_dollars": 0,
+ "new_faults": [],
+ "old_table_broke": false,
+ "unasked_parts": [
+  "thermostat"
+ ],
+ "unasked_seconds": 8,
+ "seconds_words_differ": 0,
+ "looks": 59,
+ "did": {
+  "shapes_line2_x": 1.0
+ }
+}

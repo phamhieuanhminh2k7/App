@@ -1,0 +1,367 @@
+{
+ "look": {
+  "colours": {
+   "paper": "#F2EEE6",
+   "ink": "#16161A",
+   "accent": "#E5391C",
+   "night": "#12131A",
+   "light": "#F2EEE6",
+   "hot": "#FF5A36",
+   "blue": "#1E37D8",
+   "white": "#FFFFFF",
+   "sun": "#FFD84A"
+  },
+  "font": "impact",
+  "ground": "paper",
+  "text": "ink"
+ },
+ "screens": [
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "Save",
+     "weight": 0.35
+    },
+    {
+     "say": "*one*",
+     "weight": 2.3
+    },
+    {
+     "say": "coin today.",
+     "in": "slam",
+     "weight": 0.35
+    }
+   ],
+   "enter": "clear",
+   "ground": "paper",
+   "text": "ink"
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "Tomorrow,",
+     "weight": 0.35
+    },
+    {
+     "say": "*two.*",
+     "in": "pop",
+     "weight": 2.3
+    },
+    {
+     "row": "dots",
+     "n": 2,
+     "lit": 2,
+     "cols": 2,
+     "h": 80,
+     "colour": "accent",
+     "at": "two."
+    }
+   ],
+   "enter": "cut",
+   "acts": [
+    {
+     "do": "shake",
+     "of": "two."
+    }
+   ],
+   "ground": "paper",
+   "text": "ink",
+   "marks": []
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "Then",
+     "weight": 0.35
+    },
+    {
+     "say": "*four.*",
+     "in": "slam",
+     "weight": 2.3
+    },
+    {
+     "row": "dots",
+     "n": 4,
+     "lit": 4,
+     "cols": 4,
+     "h": 80,
+     "colour": "accent",
+     "at": "four."
+    }
+   ],
+   "enter": {
+    "how": "zoom",
+    "from": "two"
+   },
+   "acts": [
+    {
+     "do": "punch",
+     "of": "four",
+     "at": "four"
+    }
+   ],
+   "camera": [
+    {
+     "do": "punch",
+     "at": "four"
+    }
+   ],
+   "ground": "paper",
+   "text": "ink"
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "It feels like"
+    },
+    {
+     "say": "*nothing.*",
+     "in": "drop"
+    }
+   ],
+   "enter": "cut",
+   "acts": [
+    {
+     "do": "shrink",
+     "of": "nothing",
+     "at": "nothing"
+    }
+   ],
+   "ground": "paper",
+   "text": "ink"
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "But keep",
+     "weight": 0.35
+    },
+    {
+     "say": "*doubling.*",
+     "in": "pop",
+     "weight": 2.3
+    }
+   ],
+   "enter": "cut",
+   "marks": [
+    {
+     "do": "underline",
+     "of": "doubling"
+    }
+   ],
+   "ground": "paper",
+   "text": "ink"
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "On day ten",
+     "weight": 0.35
+    },
+    {
+     "say": "you add",
+     "weight": 0.35
+    },
+    {
+     "say": "*512*",
+     "in": "grow",
+     "weight": 2.3
+    },
+    {
+     "say": "coins.",
+     "weight": 0.35
+    }
+   ],
+   "enter": {
+    "how": "flood",
+    "from": "doubling"
+   },
+   "acts": [
+    {
+     "do": "punch",
+     "of": "512"
+    }
+   ],
+   "ground": "paper",
+   "text": "ink",
+   "marks": []
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "On day twenty,",
+     "weight": 0.35
+    },
+    {
+     "say": "over half",
+     "weight": 0.35
+    },
+    {
+     "say": "a",
+     "in": "rise",
+     "colour": "hot",
+     "weight": 0.35
+    },
+    {
+     "say": "*million.*",
+     "in": "rise",
+     "colour": "hot",
+     "weight": 2.3
+    }
+   ],
+   "enter": "cut",
+   "acts": [
+    {
+     "do": "shake",
+     "of": "million."
+    }
+   ],
+   "ground": "night",
+   "text": "light",
+   "marks": []
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "Your room",
+     "weight": 0.35
+    },
+    {
+     "row": "bar",
+     "from": 0,
+     "to": 1,
+     "h": 50,
+     "colour": "ink",
+     "at": "room"
+    },
+    {
+     "say": "is",
+     "in": "slam",
+     "colour": "hot",
+     "weight": 0.35
+    },
+    {
+     "say": "*full.*",
+     "in": "slam",
+     "colour": "hot",
+     "weight": 2.3
+    }
+   ],
+   "enter": {
+    "how": "zoom",
+    "from": "million"
+   },
+   "acts": [
+    {
+     "do": "punch",
+     "of": "full",
+     "at": "full"
+    }
+   ],
+   "ground": "night",
+   "text": "light"
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "*Doubling*",
+     "in": "pop",
+     "colour": "hot",
+     "weight": 2.3
+    },
+    {
+     "say": "is not slow.",
+     "weight": 0.35
+    }
+   ],
+   "enter": "clear",
+   "marks": [
+    {
+     "do": "ring",
+     "of": "doubling"
+    }
+   ],
+   "ground": "night",
+   "text": "light"
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "It only"
+    },
+    {
+     "say": "looks slow.",
+     "in": "pop"
+    }
+   ],
+   "enter": "cut",
+   "acts": [
+    {
+     "do": "dim",
+     "of": "only"
+    }
+   ],
+   "ground": "night",
+   "text": "light"
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "Until",
+     "weight": 0.35
+    },
+    {
+     "say": "it",
+     "in": "slam",
+     "colour": "sun",
+     "weight": 0.35
+    },
+    {
+     "say": "*explodes.*",
+     "in": "slam",
+     "colour": "sun",
+     "weight": 2.3
+    }
+   ],
+   "enter": "cut",
+   "acts": [
+    {
+     "do": "shake",
+     "of": "explodes",
+     "at": "explodes"
+    }
+   ],
+   "camera": [
+    {
+     "do": "punch",
+     "at": "explodes"
+    }
+   ],
+   "ground": "blue",
+   "text": "white",
+   "shapes": [
+    {
+     "kind": "circle",
+     "x": 540,
+     "y": 1560,
+     "r": 160,
+     "colour": "accent",
+     "at": "explodes."
+    }
+   ]
+  }
+ ],
+ "title": "coins",
+ "times": "times.json"
+}

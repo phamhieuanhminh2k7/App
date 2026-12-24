@@ -1,0 +1,1 @@
+{"stress":[{"sentence":"s01","word":"w04"},{"sentence":"s02","word":"w08"},{"sentence":"s03","word":"w10"},{"sentence":"s04","word":"w20"},{"sentence":"s05","word":"w25"},{"sentence":"s06","word":"w30"},{"sentence":"s07","word":"w35"},{"sentence":"s08","word":"w39"}]}

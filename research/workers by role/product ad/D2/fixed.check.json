@@ -1,0 +1,22 @@
+{
+ "n": 0,
+ "faults": [],
+ "summary": "hook 0-3 s, move pop: product[x300-780 y590-1310, 9 shapes] headline[x352-729 y195-325, 1 shapes, \"SIPPO\"] sub[x140-940 y434-496, 1 shapes, \"Forgot to water again?\"]\np1 3-6.5 s, move rise: product[x340-740 y430-1030, 9 shapes] headline[x100-980 y213-307, 1 shapes, \"30 days of water\"] pic1[x190-890 y1314-1586, 30 shapes]\np2 6.5-10 s, move slide_left: product[x340-740 y430-1030, 9 shapes] headline[x100-980 y222-298, 1 shapes, \"A window shows water\"] pic2[x430-712 y1220-1680, 5 shapes]\np3 10-13.5 s, move drop: product[x340-740 y430-1030, 9 shapes] headline[x100-980 y220-300, 1 shapes, \"No battery, no plug\"] pic3[x250-780 y1358-1520, 12 shapes]\nprice 13.5-16 s, move pop: product[x240-840 y220-1120, 9 shapes] price[x331-749 y1250-1490, 1 shapes, \"$24\"]\nend 16-20 s, move fade: product[x320-760 y450-1110, 9 shapes] headline[x352-729 y195-325, 1 shapes, \"SIPPO\"] price[x366-714 y1240-1440, 1 shapes, \"$24\"] button[x260-820 y1580-1740, 2 shapes, \"Get yours\"]\n",
+ "ratio": 1,
+ "more": [
+  {
+   "type": "PICTURE_TINY_pic3",
+   "msg": "pic3 is only 162 on its short side",
+   "at": 0,
+   "frames": 1
+  }
+ ],
+ "info2": {
+  "pic1Shapes": 30,
+  "picSize": {
+   "pic1": 272,
+   "pic2": 282,
+   "pic3": 162
+  }
+ }
+}

@@ -1,0 +1,80 @@
+[system]
+You are one worker in a team. You have no tools. Do exactly what the message asks and answer with only what it asks for, no preamble and no closing remarks.
+
+# The order: "The long way to India" (about 20 seconds, a vertical map story, silent, with subtitles)
+
+## The narrator (written text; seconds are fixed, do not change them)
+| # | from | to | sentence |
+|---|---|---|---|
+| S1 | 0.2 | 3.0 | In 1497, four ships leave Lisbon to look for India. |
+| S2 | 3.3 | 6.6 | India is 8,800 kilometres away in a straight line. |
+| S3 | 6.9 | 9.9 | But Africa is in the way, so they swing out into the Atlantic. |
+| S4 | 10.2 | 13.2 | In November, they round the Cape of Good Hope. |
+| S5 | 13.5 | 16.3 | In April, they reach Malindi and find a pilot. |
+| S6 | 16.6 | 19.5 | Twenty-six days later, they see Calicut, in India. |
+The film is 20.0 seconds long. The subtitles are made by the drawing program from the words; you do not make them.
+
+## The facts (given; nothing has to be looked up, and nothing may be added)
+| stop | place | [longitude, latitude] | date |
+|---|---|---|---|
+| 1 | Lisbon | [-9.14, 38.72] | leaves July 1497 |
+| 2 | Cape of Good Hope | [18.47, -34.36] | rounds it November 1497 |
+| 3 | Malindi | [40.12, -3.22] | arrives April 1498, finds a pilot |
+| 4 | Calicut | [75.78, 11.25] | arrives May 1498, 26 days after leaving Malindi |
+Lisbon to Calicut in a straight line over the globe: 8,800 km.
+
+## What the picture must do
+- One ship's route, drawn as a moving line with a ship at its tip, through the four stops in order. It is a SEA route: it never
+  runs over land (only near the four stops may it touch the coast). Between Lisbon and the Cape it swings far out west into the
+  Atlantic. It must go round the south of Africa.
+- The route's tip arrives at a stop on the narrator's word for it: Cape ("Cape", S4), Malindi ("Malindi", S5), Calicut ("Calicut", S6).
+- The globe with a moving camera (no flat map). The camera shows the place that is being spoken about at that second.
+- Each of the four stops has a mark (dot) and its name, at its true coordinates.
+- S2 has its own picture: the straight line from Lisbon to Calicut with its length in km.
+- Every sentence has its own picture: something new appears or the camera moves.
+- Labels never lie on each other or on the subtitles (the subtitles fill y 1180 to 1320).
+
+
+Words@seconds: In@0.2 | 1497,@0.39 | four@0.67 | ships@0.95 | leave@1.27 | Lisbon@1.6 | to@1.97 | look@2.16 | for@2.44 | India.@2.67 | India@3.3 | is@3.7 | 8,800@3.93 | kilometres@4.27 | away@4.95 | in@5.29 | a@5.52 | straight@5.69 | line.@6.26 | But@6.9 | Africa@7.1 | is@7.43 | in@7.59 | the@7.75 | way,@7.95 | so@8.16 | they@8.32 | swing@8.56 | out@8.85 | into@9.05 | the@9.29 | Atlantic.@9.49 | In@10.2 | November,@10.42 | they@10.98 | round@11.31 | the@11.7 | Cape@11.98 | of@12.31 | Good@12.53 | Hope.@12.87 | In@13.5 | April,@13.71 | they@14.07 | reach@14.38 | Malindi@14.74 | and@15.21 | find@15.47 | a@15.78 | pilot.@15.94 | Twenty-six@16.6 | days@17.18 | later,@17.5 | they@17.87 | see@18.18 | Calicut,@18.45 | in@18.92 | India.@19.13
+
+THE MANAGER'S SHEET (all roles read it):
+SHARED SHEET: "The long way to India" (20.0 s, vertical, silent, globe only)
+
+COLOURS
+Ocean #0B2A45. Land #D9C9A3. Route and ship #E8452C. Stop dots and names #FFFFFF with dark outline. Africa and Atlantic names #9FB6C8. India name and paint #F2A93B. Distance line and km #FFD84A, dashed.
+
+TIMING
+Lisbon@1.6: Lisbon mark on. leave@1.27: ship sets off.
+India@3.3: India name and Calicut mark on. Straight line starts; "8,800 km" on at 8,800@3.93. Line and km gone by 6.9.
+Africa@7.1: Africa name. swing@8.56: route heads far west. Atlantic@9.49: Atlantic name.
+Route arrives: Cape@11.98, Malindi@14.74, Calicut@18.45. Each new mark appears on its word and stays.
+
+OWNERSHIP
+route: points only, Lisbon, Cape, Malindi, Calicut in order. Sea only, land touched only near stops; far out into the Atlantic; round southern Africa. No labels.
+stops: four dots with names (Lisbon, Cape of Good Hope, Malindi, Calicut). Nothing else.
+names: Africa, Atlantic, India only. No dots, lines.
+distance: the S2 line and km only. No dots, names.
+camera: whole film. Show what is being spoken about; every sentence gets a move or something new. S2 keeps Lisbon and Calicut both visible. S3 shows Africa and the western swing. Ship tip stays in frame while sailing.
+
+AGREEMENT
+Stops: [-9.14,38.72], [18.47,-34.36], [40.12,-3.22], [75.78,11.25].
+Nothing important in y 1180–1320 (subtitles).
+Labels never overlap. Stop names have priority. Keep India clear of Calicut, Africa clear of route and stop names, Atlantic clear of the route, km clear of all names.
+
+THE FILM FILE (JSON). A drawing program draws a real globe, one camera, and things on the map, 1080 x 1920 picture, subtitles by itself (they take y 1180 to 1320; keep names and marks above y 1150; the camera's middle is at x 540, y 800).
+Points are always [longitude, latitude] (east and north plus).
+SECONDS: never write bare numbers (except "at": 0). Hang everything on words of the narration: "Lisbon" (when the word begins), "after Atlantic" (when it ends), "Cape-1.2" (1.2 s before it), "India#2" (the second time "India" is said; India is said at 2.67 = #1, 3.3 = #2, 19.13 = #3). Words with numbers: "1497", "8,800", "Twenty-six".
+Colours: red blue yellow green orange purple white black grey sand, or #rrggbb. Any field not listed here is an error.
+
+[message]
+YOUR ROLE: distance. You keep ONE thing for the whole film: sentence S2 only: the straight line from Lisbon to Calicut with its km (one measure), nothing else.
+THINGS: "things": [ {"do": ..., "at": word, "until": word (left out: stays to the end)}, ... ]
+- {"do":"dot","place":[lon,lat],"text":"Lisbon","side":"left","at":0}  a town mark with its name; "side" of the name: right left up down; "pulse": true makes it throb.
+- {"do":"label","text":"Africa","place":[lon,lat],"kind":"country"}  words on the map; kind: country (big capitals on land), sea (slanted, in water), tag (coloured sign), small.
+- {"do":"measure","a":[lon,lat],"b":[lon,lat],"text":"8,800 km","color":"black","at":"8,800","until":"after line"}  a ruler between two places; without "text" the real km is written.
+- {"do":"paint","who":["IN","PT"],"color":"orange","at":"India#3"}  colours whole countries (two-letter codes).
+- {"do":"icon","name":"flag","place":[lon,lat],"size":90,"color":"red"}  names: flag person question cross check ship anchor crown star.
+Rules: 1 to 3 words a label, at most 4 names at once, remove what is no longer spoken about ("until") so that names never lie on each other or on the subtitles. A sign never has the colour of the land under it.
+
+
+Answer with ONLY JSON: {"things":[ one measure ]}

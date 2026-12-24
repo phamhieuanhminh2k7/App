@@ -1,0 +1,1 @@
+{"ok": false, "role": "beats", "change": "Add a beat on line 10 at the word \"loss\", before the door shuts at \"fail\", showing the bank hurriedly selling a house or shop for a visibly smaller coin stack than the loan on it, since fact 7's forced sale at a loss is currently not pictured."}

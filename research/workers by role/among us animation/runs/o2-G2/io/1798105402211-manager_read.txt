@@ -1,0 +1,18 @@
+### PROMPT
+You are the manager. You see only this summary of the joined result, no picture.
+rooms: mess[800,1000 400x400] lab[1400,1000 400x400] power[150,1000 550x560] engine[1400,1900 400x400] store[800,1700 400x400]; corridors 5
+task green 3.3-6.5; kill 10.5; report 14.8; meeting 16; eject 18.5
+red: 0s mess; 2s corridor; 2.5s power; 12s engine; 16s mess;
+blue: 0s mess; 2s power;
+green: 0s mess; 2s corridor; 3s lab; 16s mess;
+yellow: 0s mess; 2s corridor; 3s store; 12s corridor; 13s mess; 13.5s corridor; 14s power; 16s mess;
+purple: 0s mess; 2.5s corridor; 3.5s store; 12s corridor; 12.5s mess; 13.5s power; 16s mess;
+camera: 0s(975,1650) z0.652 2.5s(975,1650) z0.652 4.9s(1600,1200) z1.2 6.5s(1600,1200) z1.2 8.5s(535,1280) z0.9 10.5s(480,1280) z0.95 11s(498,1259) z0.95 11.8s(275,1130) z0.9 11.9s(275,1130) z0.9 13.5s(1600,2100) z0.9 14.8s(395,1355) z0.95 16s(975,1650) z0.652 20s(975,1650) z0.652
+labels: 10.6-12.2 "BLUE IS DOWN" y300 | 14.9-16.3 "BODY FOUND" y150 | 18.6-20 "RED WAS THE IMPOSTOR" y150
+
+Faults code still finds:
+(none)
+
+Answer with one line: `OK`, or `ROLE <name>: <the one change it must make>` (roles: map, look, story, route, camera, words).
+### ANSWER
+OK

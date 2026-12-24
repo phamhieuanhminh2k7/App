@@ -1,0 +1,1 @@
+{"ok": false, "role": "shell", "change": "Make the `tank` group end at its floor, y 821, instead of y 971 (draw the connector between y 821 and the bowl at y 899 inside the `bowl` group, not `tank`), so the closed flap (bottom y 821) sits on the tank floor at 0.0 s and counts as closed again from 14.3 to 16.8 s."}

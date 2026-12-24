@@ -1,0 +1,25 @@
+//== NEWPART
+// PART pumpArrows: plain arrows from the compressor to the two coils; settings: list of {from, to} place names, start time
+Object.assign(P, { arrowPumpLeft: [468, 1100], arrowToEvaporator: [468, 692], arrowPumpRight: [610, 1112], arrowToCondenser: [786, 926] });
+function pumpArrows(g, t, row) {
+  const a = sec(row.start) + 0.7;
+  if (t < a) return;
+  const i = TABLE.findIndex(r => !r.arrows && r.when === row.when), v = viewAt(t, i);
+  g.at({ x: v.at[0] - v.zoom * v.focus[0], y: v.at[1] - v.zoom * v.focus[1], s: v.zoom }, g => {
+    g.at({ id: "pumpArrows" }, g => {
+      row.arrows.forEach(q => g.arrow(P[q.from], P[q.to], { bend: 0, draw: ease(t, a, a + 0.8), color: C.ink, w: 16 }));
+    });
+  });
+}
+const drawWithoutArrows = draw;
+draw = function (g, t, i) {
+  let k = i;
+  // an arrow row has no picture of its own: it shows the picture of the line being spoken
+  if (TABLE[i].arrows) TABLE.forEach((r, j) => { if (!r.arrows && from(Number(r.when)) <= t) k = j; });
+  drawWithoutArrows(g, t, k);
+  TABLE.forEach(r => { if (r.arrows && t >= from(Number(r.when)) && t < to(Number(r.when))) pumpArrows(g, t, r); });
+};
+//== ROWS
+[
+  { "when": "12", "start": "12", "arrows": [{ "from": "arrowPumpLeft", "to": "arrowToEvaporator" }, { "from": "arrowPumpRight", "to": "arrowToCondenser" }] }
+]

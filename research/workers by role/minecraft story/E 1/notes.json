@@ -1,0 +1,15 @@
+{
+ "kind": "E",
+ "repaired_by": [
+  "movement",
+  "cinema"
+ ],
+ "verdict": "no: movement: In 2.7-5.2, have Mara visibly turn to face Pip at (3004.5,2.5), about yaw -112, and hold it before she runs at 5.4; no turn is shown.",
+ "look_change_faults": [
+  2,
+  2
+ ],
+ "minutes": 2.28,
+ "job": "ok",
+ "fix_new_faults": 1
+}

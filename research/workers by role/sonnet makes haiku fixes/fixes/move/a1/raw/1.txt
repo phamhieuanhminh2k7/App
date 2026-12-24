@@ -1,0 +1,1 @@
+D) ASK: At second 23 the screen shows no words, and the compressor's labels ("compressor" at [240, 1160] and the ON/OFF switch at [220, 1150]) sit on the left, so moving the compressor left could bring it onto them. Which words is it covering, and at what time, and how far left should it go?

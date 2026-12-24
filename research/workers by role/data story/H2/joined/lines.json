@@ -1,0 +1,29 @@
+{
+ "lines": [
+  {
+   "text": "Ninety-seven percent of new cars sold in Norway last year were electric.",
+   "s": 0.3,
+   "e": 4.0
+  },
+  {
+   "text": "Back in twenty eleven, it started with almost none.",
+   "s": 4.4,
+   "e": 8.4
+  },
+  {
+   "text": "Then a steady climb: twenty fifteen, twenty nineteen, twenty twenty.",
+   "s": 8.8,
+   "e": 12.4
+  },
+  {
+   "text": "Last year: Norway, ninety-seven; China, fifty-three; the world, twenty-five.",
+   "s": 12.8,
+   "e": 16.4
+  },
+  {
+   "text": "Norway is far ahead of the rest.",
+   "s": 16.8,
+   "e": 19.4
+  }
+ ]
+}

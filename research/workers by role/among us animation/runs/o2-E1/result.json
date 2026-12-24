@@ -1,0 +1,66 @@
+{
+ "faults_draft": [],
+ "repairs_making": [],
+ "faults_after_code": [],
+ "verdict": "OK",
+ "faults_made": [],
+ "faults_fix_first": [
+  {
+   "file": "events.json",
+   "type": "task place",
+   "msg": "the task spot (1600,1250) is not inside the lab"
+  },
+  {
+   "file": "paths.json",
+   "type": "kill room",
+   "msg": "at the kill t=10 red and blue must both be in power (red (400,1250), blue (300,1250))"
+  },
+  {
+   "file": "paths.json",
+   "type": "witness",
+   "msg": "green is in power at the kill t=10"
+  },
+  {
+   "file": "paths.json",
+   "type": "report far",
+   "msg": "at the report t=14 yellow (450,1250) must be in power within 220 of the body (300,1250)"
+  },
+  {
+   "file": "paths.json",
+   "type": "vent",
+   "msg": "red must walk to the power vent (1750,1400) and after the kill, before the report, have a key with jump:true at the engine vent (300,2300)"
+  }
+ ],
+ "code_says_look_again": [
+  "movement",
+  "story"
+ ],
+ "fix_looked_again": [
+  "map",
+  "story",
+  "movement",
+  "camera"
+ ],
+ "faults_fixed": [
+  {
+   "file": "camera.json",
+   "type": "off screen",
+   "msg": "at the task t=6.2 someone at (450,1250) is off screen; the camera looks at (1025,1250) zoom 0.90"
+  }
+ ],
+ "make": {
+  "calls": 8,
+  "dollars": 0.14018,
+  "seconds": 302.2,
+  "manager_share": 0.84,
+  "max_input": 5019
+ },
+ "fix": {
+  "calls": 4,
+  "dollars": 0.02314,
+  "seconds": 251.0,
+  "manager_share": 0.0,
+  "max_input": 7108
+ },
+ "set": "E"
+}

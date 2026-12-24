@@ -1,0 +1,113 @@
+{
+ "lines": [
+  {
+   "id": "L1",
+   "from": 0.0,
+   "to": 3.5,
+   "text": "Fire broke out in Thomas Farriner's bakery in Pudding Lane."
+  },
+  {
+   "id": "L2",
+   "from": 3.5,
+   "to": 6.8,
+   "text": "Here, in London, the fire found a crowded city."
+  },
+  {
+   "id": "L3",
+   "from": 6.8,
+   "to": 10.2,
+   "text": "The fire spread through the city, burning for four days."
+  },
+  {
+   "id": "L4",
+   "from": 10.2,
+   "to": 13.5,
+   "text": "About 13,200 houses burned to the ground."
+  },
+  {
+   "id": "L5",
+   "from": 13.5,
+   "to": 16.5,
+   "text": "The old St Paul's Cathedral burned down in the flames."
+  },
+  {
+   "id": "L6",
+   "from": 16.5,
+   "to": 20.0,
+   "text": "Samuel Pepys wrote: 'It made me weep to see it.'"
+  }
+ ],
+ "cards": [
+  {
+   "id": "T1",
+   "shot": "S1",
+   "kind": "date",
+   "text": "2 September 1666",
+   "from": 0.4,
+   "to": 3.5,
+   "x": 540,
+   "y": 210,
+   "w": 900,
+   "h": 130,
+   "size": 90,
+   "font": "font-anton"
+  },
+  {
+   "id": "T2",
+   "shot": "S1",
+   "kind": "name",
+   "text": "Thomas Farriner, baker",
+   "from": 1.6,
+   "to": 3.5,
+   "x": 540,
+   "y": 380,
+   "w": 900,
+   "h": 130,
+   "size": 60,
+   "font": "font-patrick-hand"
+  },
+  {
+   "id": "T3",
+   "shot": "S4",
+   "kind": "number",
+   "text": "13,200 houses",
+   "from": 10.7,
+   "to": 13.5,
+   "x": 540,
+   "y": 300,
+   "w": 900,
+   "h": 200,
+   "size": 110,
+   "font": "font-anton"
+  },
+  {
+   "id": "T4",
+   "shot": "S5",
+   "kind": "place",
+   "text": "Old St Paul's Cathedral",
+   "from": 14.0,
+   "to": 16.5,
+   "x": 540,
+   "y": 300,
+   "w": 900,
+   "h": 130,
+   "size": 70,
+   "font": "font-patrick-hand"
+  },
+  {
+   "id": "T5",
+   "shot": "S6",
+   "kind": "quote",
+   "text": "It made me weep to see it.",
+   "by": "Samuel Pepys, diary",
+   "from": 16.9,
+   "to": 20.0,
+   "x": 540,
+   "y": 300,
+   "w": 900,
+   "h": 260,
+   "size": 60,
+   "font": "font-patrick-hand"
+  }
+ ]
+}

@@ -1,0 +1,326 @@
+{
+ "lines": [
+  {
+   "id": "L1",
+   "from": 0.0,
+   "to": 3.5,
+   "text": "A fire began in London on 2 September 1666."
+  },
+  {
+   "id": "L2",
+   "from": 3.5,
+   "to": 7.0,
+   "text": "It started in Thomas Farriner's bakery in Pudding Lane."
+  },
+  {
+   "id": "L3",
+   "from": 7.0,
+   "to": 10.0,
+   "text": "The fire spread and burned for four days."
+  },
+  {
+   "id": "L4",
+   "from": 10.0,
+   "to": 13.5,
+   "text": "Even old St Paul's Cathedral burned down."
+  },
+  {
+   "id": "L5",
+   "from": 13.5,
+   "to": 16.5,
+   "text": "Samuel Pepys wrote: \"It made me weep to see it.\""
+  },
+  {
+   "id": "L6",
+   "from": 16.5,
+   "to": 20.0,
+   "text": "Across the city, about 13,200 houses burned."
+  }
+ ],
+ "shots": {
+  "S1": {
+   "things": [
+    {
+     "res": "sign-star",
+     "again": false,
+     "x": 600,
+     "y": 1000,
+     "w": 120,
+     "h": 120
+    }
+   ],
+   "background": "school-map-flat",
+   "again": false,
+   "move": {
+    "from": {
+     "s": 1.0,
+     "x": 540,
+     "y": 960
+    },
+    "to": {
+     "s": 1.12,
+     "x": 560,
+     "y": 1000
+    }
+   }
+  },
+  "S2": {
+   "things": [
+    {
+     "res": "flame",
+     "again": false,
+     "x": 540,
+     "y": 1050,
+     "w": 320,
+     "h": 420
+    }
+   ],
+   "background": "house-at-night",
+   "again": false,
+   "move": {
+    "from": {
+     "s": 1.0,
+     "x": 540,
+     "y": 960
+    },
+    "to": {
+     "s": 1.1,
+     "x": 510,
+     "y": 940
+    }
+   }
+  },
+  "S3": {
+   "things": [
+    {
+     "res": "steam-puffs",
+     "again": false,
+     "x": 320,
+     "y": 900,
+     "w": 300,
+     "h": 240
+    },
+    {
+     "res": "heat-waves",
+     "again": false,
+     "x": 740,
+     "y": 1150,
+     "w": 320,
+     "h": 260
+    }
+   ],
+   "background": "city-street-night",
+   "again": false,
+   "move": {
+    "from": {
+     "s": 1.0,
+     "x": 540,
+     "y": 960
+    },
+    "to": {
+     "s": 1.15,
+     "x": 560,
+     "y": 1000
+    }
+   }
+  },
+  "S4": {
+   "things": [
+    {
+     "res": "flame",
+     "again": true,
+     "x": 540,
+     "y": 1000,
+     "w": 320,
+     "h": 420
+    }
+   ],
+   "background": "city-street-night",
+   "again": true,
+   "move": {
+    "from": {
+     "s": 1.0,
+     "x": 540,
+     "y": 960
+    },
+    "to": {
+     "s": 1.08,
+     "x": 530,
+     "y": 950
+    }
+   }
+  },
+  "S5": {
+   "things": [
+    {
+     "res": "notepad",
+     "again": false,
+     "x": 540,
+     "y": 1000,
+     "w": 420,
+     "h": 520
+    }
+   ],
+   "background": "living-room-lamp",
+   "again": false,
+   "move": {
+    "from": {
+     "s": 1.0,
+     "x": 540,
+     "y": 960
+    },
+    "to": {
+     "s": 1.1,
+     "x": 500,
+     "y": 920
+    }
+   }
+  },
+  "S6": {
+   "things": [
+    {
+     "res": "house",
+     "again": false,
+     "x": 540,
+     "y": 1000,
+     "w": 360,
+     "h": 380
+    }
+   ],
+   "background": "city-street",
+   "again": false,
+   "move": {
+    "from": {
+     "s": 1.0,
+     "x": 540,
+     "y": 960
+    },
+    "to": {
+     "s": 1.12,
+     "x": 520,
+     "y": 940
+    }
+   }
+  }
+ },
+ "cards": [
+  {
+   "id": "T1",
+   "shot": "S1",
+   "kind": "date",
+   "text": "2 September 1666",
+   "from": 0.5,
+   "to": 3.0,
+   "x": 540,
+   "y": 300,
+   "w": 900,
+   "h": 160,
+   "size": 90,
+   "font": "font-anton"
+  },
+  {
+   "id": "T2",
+   "shot": "S2",
+   "kind": "name",
+   "text": "Thomas Farriner, baker",
+   "from": 4.0,
+   "to": 6.5,
+   "x": 540,
+   "y": 300,
+   "w": 800,
+   "h": 120,
+   "size": 60,
+   "font": "font-patrick-hand"
+  },
+  {
+   "id": "T4",
+   "shot": "S6",
+   "kind": "number",
+   "text": "About 13,200 houses",
+   "from": 17.0,
+   "to": 19.5,
+   "x": 540,
+   "y": 300,
+   "w": 900,
+   "h": 150,
+   "size": 90,
+   "font": "font-anton"
+  },
+  {
+   "id": "T5",
+   "shot": "S4",
+   "kind": "place",
+   "text": "Old St Paul's Cathedral",
+   "from": 11.0,
+   "to": 13.0,
+   "x": 540,
+   "y": 300,
+   "w": 900,
+   "h": 140,
+   "size": 64,
+   "font": "font-patrick-hand"
+  },
+  {
+   "id": "T6",
+   "shot": "S5",
+   "kind": "quote",
+   "text": "It made me weep to see it.",
+   "by": "Samuel Pepys",
+   "from": 14.0,
+   "to": 16.0,
+   "x": 540,
+   "y": 300,
+   "w": 900,
+   "h": 200,
+   "size": 64,
+   "font": "font-patrick-hand"
+  }
+ ],
+ "sounds": [
+  {
+   "res": "sound-pencil-writing",
+   "at": 0.5,
+   "for": "T1"
+  },
+  {
+   "res": "sound-camera-shutter",
+   "at": 3.19,
+   "for": "S2"
+  },
+  {
+   "res": "sound-pencil-writing",
+   "at": 4.0,
+   "for": "T2"
+  },
+  {
+   "res": "sound-pencil-writing",
+   "at": 11.0,
+   "for": "T5"
+  },
+  {
+   "res": "sound-pencil-writing",
+   "at": 14.0,
+   "for": "T6"
+  },
+  {
+   "res": "sound-pencil-writing",
+   "at": 17.0,
+   "for": "T4"
+  }
+ ],
+ "music": null,
+ "missing": [
+  "S4: no cathedral or church background in the database; nothing fits old St Paul's burning. city-street-night is a night town stand-in, reused on purpose (again: true).",
+  "No allowed-rights burning-town or fire background: painting-fire-of-london is CC BY-NC 4.0 (not allowed) and photo-old-london-lane is all rights reserved (not allowed).",
+  "S2: no timber lane or bakery background with allowed rights; house-at-night is a stand-in.",
+  "S6: no night scene of many houses burning with allowed rights; city-street is a daytime stand-in, and its card warns against crowded cities.",
+  "S5: living-room-lamp is a stand-in for Pepys's diary; no allowed-rights 17th-century room exists in the database.",
+  "S1: school-map-flat shows London only as part of the whole map, so the town-dot thing must mark the spot.",
+  "S4: no cathedral thing in the database; the flame is a stand-in and is reused on purpose, and it has no background to sit on.",
+  "S5: no quill or diary thing in the database; the notepad stands in for Pepys's written diary.",
+  "S6: no embers or burnt-house thing; the house is a stand-in for many burned houses.",
+  "S1: no thing marks London by name; sign-star is a stand-in for the spot on the map.",
+  "music-baroque-strings: RIGHTS is 'licence not stated', which is not an allowed right, so no music was chosen",
+  "no database sound fits the spread of the fire at 7.0 s (S3); none was added"
+ ]
+}

@@ -1,0 +1,19 @@
+YOUR ROLE: music. You choose the music by card: one card for the whole video. JSON {"id": "card id", "from": 0, "why": "one sentence"}
+YOUR JOB MANAGER SAYS: One card for the whole video: a low, steady tension bed that eases into calm after line 11. Place sfx on the beats that carry weight: the rumour (line 5), the queue forming (line 8), the cash running out (line 9), and the insurance reassurance (line 11). Keep 3 to 8 cues, at least 0.6 s apart, using the same sound family throughout. Avoid sfx on lines 2 and 13, so the opening numbers and the closing resolution stay clean.
+
+THE SCRIPT (line number, then the sentence):
+1. Your savings are in a bank, and the bank does not have them all.
+2. Mia puts 100 in, and the bank keeps 10 and lends 90.
+3. This works because few people ask for their money at once.
+4. But a loan cannot be called back quickly, it sits in houses.
+5. Then a rumour spreads the bank may not have enough cash.
+6. Mia hears it and fears she will lose her savings.
+7. First comers get everything, later ones may get nothing.
+8. The queue becomes news, and others see it and join.
+9. The bank runs out of cash and must sell things fast at a loss.
+10. Even a healthy bank can fail in a panic.
+11. Deposit insurance repays up to a limit, so Mia stays calm.
+12. The central bank can lend cash whenever needed.
+13. Mia keeps her money, because no one has a reason to run.
+The video is 59.97 s long. THE MUSIC CARDS:
+[{"id": "standin-pulse", "what": "a slow pulse that tightens", "mood": ["tense", "serious"], "seconds": 90, "real": false}, {"id": "standin-strings-short", "what": "nervous strings", "mood": ["tense"], "seconds": 30, "real": false}, {"id": "standin-marimba", "what": "light curious marimba", "mood": ["curious", "playful"], "seconds": 75, "real": false}, {"id": "standin-sunny", "what": "happy ukulele", "mood": ["happy"], "seconds": 120, "real": false}, {"id": "standin-pad", "what": "calm soft pad", "mood": ["calm", "serious"], "seconds": 62, "real": false}, {"id": "standin-drums", "what": "loud action drums", "mood": ["epic"], "seconds": 100, "real": false}]

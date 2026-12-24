@@ -1,0 +1,43 @@
+{
+ "faults": [
+  {
+   "kind": "tool: ONE OVER THE OTHER",
+   "owner": "marks",
+   "text": "ONE OVER THE OTHER: thing 3 (measure \"8,800 km\") and thing 2 (dot \"Lisbon\") at 4.0 s"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "marks",
+   "text": "CUT OFF: thing 4 (dot \"Cape of Good Hope\") at 13.8 s runs over the edge of the picture (x -20-418, y 1045-1097; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: ONE OVER THE OTHER",
+   "owner": "marks",
+   "text": "ONE OVER THE OTHER: thing 5 (dot \"Malindi\") and thing 9 (label \"pilot\") at 16.2 s"
+  },
+  {
+   "kind": "tool: THE GLOBE IS SMALL",
+   "owner": "camera",
+   "text": "THE GLOBE IS SMALL: camera 3 shows 14369 km: a little ball on an empty ground; about 8200 fills the picture"
+  },
+  {
+   "kind": "words on the subtitles",
+   "owner": "marks",
+   "text": "thing 4 (dot \"Cape of Good Hope\") lies on the subtitles at 17.0 s (y 1142-1193)"
+  }
+ ],
+ "fix": [
+  {
+   "t": 12.1,
+   "wide": 13780,
+   "x": 517,
+   "y": 1090
+  },
+  {
+   "t": 13.1,
+   "wide": 13630,
+   "x": 519,
+   "y": 1093
+  }
+ ]
+}

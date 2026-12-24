@@ -1,0 +1,4 @@
+[
+{"id": "ev_05", "line": 3, "word": "sits", "owner": "money", "until": 5, "what": "A thick stream of nine bundles leaves the store to the right column and becomes a house above and a shop below, each about 260 wide: the money sits in them."},
+{"id": "ev_06", "line": 3, "word": "house", "owner": "labels", "until": 3, "what": "A large label at the top reads SITS IN A HOUSE."}
+]

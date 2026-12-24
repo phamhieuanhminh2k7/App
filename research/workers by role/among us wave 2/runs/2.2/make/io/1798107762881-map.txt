@@ -1,0 +1,11 @@
+### PROMPT
+You hold one thing for the whole video: the PLACE (rooms and corridors).
+
+
+Write this file:
+FILE map.json: {"rooms":[{"name":"<ROOM, capitals, at most 11 letters>","col":0|1|2,"row":0|1|2|3,"props":["<kind>","<kind>"]}],"links":[["<ROOM>","<ROOM>"],...],"meeting":"<ROOM>"}
+8 to 11 rooms on a grid 3 wide, 4 high (one room per cell). A link is a corridor between two rooms whose cells are side by side (same row,
+col differs by 1) or one above the other (same col, row differs by 1). Every room must be reachable. Give 2 or 3 props per room from:
+table console engine crate bed reactor screen tank plant wires (pick what suits the room). The meeting room is near the middle.
+### ANSWER
+{"rooms":[{"name":"ENGINE","col":0,"row":0,"props":["engine","wires"]},{"name":"NAVIGATION","col":1,"row":0,"props":["console","screen"]},{"name":"WEAPONS","col":2,"row":0,"props":["crate","console"]},{"name":"STORAGE","col":0,"row":1,"props":["crate","tank"]},{"name":"MEETING","col":1,"row":1,"props":["table","screen"]},{"name":"LIFT","col":2,"row":1,"props":["wires","console"]},{"name":"MEDBAY","col":0,"row":2,"props":["bed","plant"]},{"name":"REACTOR","col":1,"row":2,"props":["reactor","wires"]},{"name":"OXYGEN","col":2,"row":2,"props":["plant","tank"]}],"links":[["ENGINE","NAVIGATION"],["NAVIGATION","WEAPONS"],["ENGINE","STORAGE"],["NAVIGATION","MEETING"],["WEAPONS","LIFT"],["STORAGE","MEETING"],["MEETING","LIFT"],["STORAGE","MEDBAY"],["MEETING","REACTOR"],["REACTOR","OXYGEN"],["LIFT","OXYGEN"]],"meeting":"MEETING"}

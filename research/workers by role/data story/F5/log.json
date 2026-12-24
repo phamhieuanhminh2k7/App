@@ -1,0 +1,15 @@
+{
+ "set": "F",
+ "manager_model": "haiku",
+ "look": "onfault",
+ "first": 2,
+ "after1": 2,
+ "after2": 3,
+ "before_manager": 3,
+ "manager": {
+  "ok": false,
+  "role": "charts",
+  "change": "The line chart's pen must reach 2011 only when the narrator says 'one point four' (the value 1.4), not on 'point four', and the chart must show 1.4 at that moment. The columns chart and the line chart must also show the number being said within a second of the narrator saying it, including 'four' at 8.1 s."
+ },
+ "final": 2
+}

@@ -1,0 +1,53 @@
+{
+ "name": "F2_haiku_manager",
+ "cfg": {
+  "set": "E",
+  "mgr": "haiku"
+ },
+ "first_faults": 8,
+ "first_seconds": 57.6,
+ "made_faults": 5,
+ "made_types": {
+  "word not on its second": 3,
+  "big word not big": 2
+ },
+ "first_types": {
+  "word not on its second": 3,
+  "big word not big": 2,
+  "words on each other": 2,
+  "outside the frame": 1
+ },
+ "making_seconds": 161.0,
+ "making": {
+  "calls": 12,
+  "dollars": 0.019693210000000003,
+  "manager": 0.0019392,
+  "seconds_work": 218.49,
+  "max_in": 4117,
+  "cache_read": 18441
+ },
+ "review": "{\"ok\": false, \"role\": \"motion\", \"what\": \"Set each word's appear frame to its spoken frame (screens 2, 5, 7: 'Tomorrow,' at 62, 'But' at 206, 'On' at 348) so no word appears early, and enlarge 'doubling.' and 'explodes.' to at least 1.25 times the tallest other word on their screens.\"}",
+ "fix_seconds": 23.5,
+ "fix": {
+  "calls": 2,
+  "dollars": 0.0013581200000000002,
+  "manager": 0.0001812,
+  "seconds_work": 22.19,
+  "max_in": 3737,
+  "cache_read": 1862
+ },
+ "fix_faults": 5,
+ "fix_applied": true,
+ "fix_roles": [
+  "colour"
+ ],
+ "changed_elsewhere": 0,
+ "log": [
+  "first: 8 faults",
+  "make_repair1: 5 faults",
+  "make_repair2: 5 faults",
+  "after_look: 8 faults",
+  "after_look_repair1: 5 faults",
+  "fix: 5 faults"
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "n": 16,
+ "faults": [
+  {
+   "type": "RUN",
+   "id": "role:motion",
+   "msg": "the file of \"motion\" throws: at(\"1:full\"): that word is not said in line 1"
+  },
+  {
+   "type": "MISSING",
+   "id": "chain",
+   "msg": "the part \"chain\" is never drawn"
+  },
+  {
+   "type": "MISSING",
+   "id": "flap",
+   "msg": "the part \"flap\" is never drawn"
+  },
+  {
+   "type": "MISSING",
+   "id": "float",
+   "msg": "the part \"float\" is never drawn"
+  },
+  {
+   "type": "ACT",
+   "id": "handle",
+   "msg": "line 2 (3-5.6 s, \"The handle pulls a chain and lifts a rubber flap.\"): the handle does not move"
+  },
+  {
+   "type": "ACT",
+   "id": "person",
+   "msg": "line 2 (3-5.6 s, \"The handle pulls a chain and lifts a rubber flap.\"): the person's hand never reaches the handle"
+  },
+  {
+   "type": "ACT",
+   "id": "chain",
+   "msg": "line 2 (3-5.6 s, \"The handle pulls a chain and lifts a rubber flap.\"): the chain does not move"
+  },
+  {
+   "type": "ACT",
+   "id": "flap",
+   "msg": "line 2 (3-5.6 s, \"The handle pulls a chain and lifts a rubber flap.\"): the flap does not go up (by 30 or more)"
+  },
+  {
+   "type": "ACT",
+   "id": "tankwater",
+   "msg": "line 3 (6-8.4 s, \"Water from the tank pours down into the bowl.\"): the tank water does not go down (by 60 or more)"
+  },
+  {
+   "type": "ACT",
+   "id": "bowlwater",
+   "msg": "line 3 (6-8.4 s, \"Water from the tank pours down into the bowl.\"): the bowl water does not go up (by 20 or more)"
+  },
+  {
+   "type": "ACT",
+   "id": "pipewater",
+   "msg": "line 4 (8.8-11.4 s, \"The pipe behind the bowl fills and starts to suck.\"): no water climbs in the pipe"
+  },
+  {
+   "type": "ACT",
+   "id": "bowlwater",
+   "msg": "line 5 (11.8-13.9 s, \"Everything is pulled over the bend and away.\"): the bowl water does not go down (by 40 or more)"
+  },
+  {
+   "type": "ACT",
+   "id": "float",
+   "msg": "line 6 (14.3-16.8 s, \"The float drops and opens the tap.\"): the float is not lower than before the flush"
+  },
+  {
+   "type": "ACT",
+   "id": "flap",
+   "msg": "line 6 (14.3-16.8 s, \"The float drops and opens the tap.\"): the flap is not closed again"
+  },
+  {
+   "type": "ACT",
+   "id": "tankwater",
+   "msg": "line 7 (17.2-19.6 s, \"Water rises, lifts the float, and the tap closes.\"): the tank water does not go up (by 60 or more)"
+  },
+  {
+   "type": "ACT",
+   "id": "float",
+   "msg": "line 7 (17.2-19.6 s, \"Water rises, lifts the float, and the tap closes.\"): the float does not ride up"
+  }
+ ],
+ "summary": "Boxes of the named parts (x0 y0 x1 y1), per second:\ntank: 1s 117 257 564 624 | 4s 117 257 564 624 | 5.4s 117 257 564 624 | 8s 117 257 564 624 | 11s 117 257 564 624 | 13.5s 117 257 564 624 | 15s 117 257 564 624 | 17s 117 257 564 624 | 19.8s 117 257 564 624\ntankwater: 1s 115 255 565 625 | 4s 115 255 565 625 | 5.4s 115 255 565 625 | 8s 115 255 565 625 | 11s 115 255 565 625 | 13.5s 115 255 565 625 | 15s 115 255 565 625 | 17s 115 255 565 625 | 19.8s 115 255 565 625\nbowl: 1s 212 665 648 999 | 4s 212 665 648 999 | 5.4s 212 665 648 999 | 8s 212 665 648 999 | 11s 212 665 648 999 | 13.5s 212 665 648 999 | 15s 212 665 648 999 | 17s 212 665 648 999 | 19.8s 212 665 648 999\nbowlwater: 1s 235 685 625 985 | 4s 235 685 625 985 | 5.4s 235 685 625 985 | 8s 235 685 625 985 | 11s 235 685 625 985 | 13.5s 235 685 625 985 | 15s 235 685 625 985 | 17s 235 685 625 985 | 19.8s 235 685 625 985\npipe: 1s 425 843 732 1295 | 4s 425 843 732 1295 | 5.4s 425 843 732 1295 | 8s 425 843 732 1295 | 11s 425 843 732 1295 | 13.5s 425 843 732 1295 | 15s 425 843 732 1295 | 17s 425 843 732 1295 | 19.8s 425 843 732 1295\npipewater: 1s 407 825 750 1313 | 4s 407 825 750 1313 | 5.4s 407 825 750 1313 | 8s 407 825 750 1313 | 11s 407 825 750 1313 | 13.5s 407 825 750 1313 | 15s 407 825 750 1313 | 17s 407 825 750 1313 | 19.8s 407 825 750 1313\nhandle: 1s 541 369 671 440 | 4s 541 369 671 440 | 5.4s 541 369 671 440 | 8s 541 369 671 440 | 11s 541 369 671 440 | 13.5s 541 369 671 440 | 15s 541 369 671 440 | 17s 541 369 671 440 | 19.8s 541 369 671 440\nchain: 1s - | 4s - | 5.4s - | 8s - | 11s - | 13.5s - | 15s - | 17s - | 19.8s -\nflap: 1s - | 4s - | 5.4s - | 8s - | 11s - | 13.5s - | 15s - | 17s - | 19.8s -\nfloat: 1s - | 4s - | 5.4s - | 8s - | 11s - | 13.5s - | 15s - | 17s - | 19.8s -\ntap: 1s 57 277 139 324 | 4s 57 277 139 324 | 5.4s 57 277 139 324 | 8s 57 277 139 324 | 11s 57 277 139 324 | 13.5s 57 277 139 324 | 15s 57 277 139 324 | 17s 57 277 139 324 | 19.8s 57 277 139 324\ntapflow: 1s - | 4s - | 5.4s - | 8s - | 11s - | 13.5s - | 15s 127 313 137 591 | 17s 127 313 137 591 | 19.8s -\nperson: 1s 738 881 940 1369 | 4s 618 903 971 1369 | 5.4s 621 902 971 1369 | 8s 619 903 971 1369 | 11s 619 903 971 1369 | 13.5s 618 903 971 1369 | 15s 734 880 939 1369 | 17s 738 880 940 1369 | 19.8s 738 880 940 1369\nlabels: flap lifts (5s), tank water (7s), trap (9s), pulled away (14s), float (15s)"
+}

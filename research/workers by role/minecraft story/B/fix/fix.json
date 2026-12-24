@@ -1,0 +1,16 @@
+{
+ "looked": [
+  "alone"
+ ],
+ "seconds": 23.5,
+ "faults_before": 3,
+ "faults_after": 3,
+ "new_faults": [
+  "beat 3: Jonas must start away (5+ blocks) and come to queue behind Mara: within 3 blocks of her, farther from the door than she"
+ ],
+ "applied": true,
+ "keys_changed": [
+  "actors",
+  "shots"
+ ]
+}

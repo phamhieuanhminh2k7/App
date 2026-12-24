@@ -1,0 +1,24 @@
+{
+ "name": "b1",
+ "note": "arrow",
+ "who": "Sonnet, one new part",
+ "answers": [
+  "drawing"
+ ],
+ "retries": 0,
+ "needs": "a directed arrow from the compressor to the coils (evaporator and condenser). No catalogue part draws a free arrow between two points. The heat part only draws its fixed streams, and the pipes part only draws the pipe loop.",
+ "dollars": 0.05644,
+ "seconds": 15.5,
+ "calls": 2,
+ "sonnet_dollars": 0.05538,
+ "new_faults": [],
+ "old_table_broke": false,
+ "unasked_parts": [],
+ "unasked_seconds": 0,
+ "seconds_words_differ": 0,
+ "looks": 62,
+ "did": {
+  "shapes_x": 1.001,
+  "seconds_with_more": 7
+ }
+}

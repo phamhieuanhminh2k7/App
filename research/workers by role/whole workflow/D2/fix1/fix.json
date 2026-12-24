@@ -1,0 +1,37 @@
+{
+ "looked": [
+  "fix:stress",
+  "fix:breaks",
+  "fix:emph",
+  "fix:beats",
+  "fix:people",
+  "fix:money",
+  "fix-repair:pauses"
+ ],
+ "changed": [
+  "money",
+  "people"
+ ],
+ "named_by_code": [
+  "stress",
+  "emph",
+  "breaks",
+  "beats (events of line 3)",
+  "drawer money",
+  "drawer people"
+ ],
+ "new_before_repair": [
+  "pauses:LENGTH"
+ ],
+ "calls": 7,
+ "dollars": 0.0061,
+ "seconds": 105.0,
+ "length": 59.81,
+ "words_that_moved": 134,
+ "events_moved": 0,
+ "new_faults": [
+  "pauses:MARK:line 2: pause 0.1 must be 0.15 to 1.6 seconds"
+ ],
+ "faults_before": 0,
+ "faults_after": 2
+}

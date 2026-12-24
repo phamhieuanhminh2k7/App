@@ -1,0 +1,1 @@
+{"ok":false,"role":"charts","change":"The line chart's pen must reach 2011 only when the narrator says 'one point four' (the value 1.4), not on 'point four', and the chart must show 1.4 at that moment. The columns chart and the line chart must also show the number being said within a second of the narrator saying it, including 'four' at 8.1 s."}

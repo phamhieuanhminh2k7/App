@@ -1,0 +1,48 @@
+{
+ "faults": [
+  {
+   "kind": "tool: ONE OVER THE OTHER",
+   "owner": "marks",
+   "text": "ONE OVER THE OTHER: thing 3 (measure \"8,800 km\") and thing 2 (dot \"Lisbon\") at 4.3 s"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "marks",
+   "text": "CUT OFF: thing 4 (dot \"Calicut\") at 8.4 s runs over the edge of the picture (x 890-1071, y 696-747; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "marks",
+   "text": "CUT OFF: thing 6 (label \"Atlantic\") at 10.9 s runs over the edge of the picture (x 12-242, y 314-366; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: UNDER THE SUBTITLES",
+   "owner": "marks",
+   "text": "UNDER THE SUBTITLES: thing 7 (dot \"Cape\") at 17.2 s (x 123-226, y 1123-1175; the subtitles take y 1180-1320)"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "marks",
+   "text": "CUT OFF: thing 7 (dot \"Cape\") at 17.9 s runs over the edge of the picture (x 11-114, y 1278-1329; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "words on the subtitles",
+   "owner": "marks",
+   "text": "thing 7 (dot \"Cape\") lies on the subtitles at 17.3 s (y 1153-1204)"
+  }
+ ],
+ "fix": [
+  {
+   "t": 12.1,
+   "wide": 1993,
+   "x": 464,
+   "y": 702
+  },
+  {
+   "t": 13.1,
+   "wide": 2053,
+   "x": 460,
+   "y": 711
+  }
+ ]
+}

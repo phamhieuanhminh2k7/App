@@ -1,0 +1,18 @@
+YOUR ROLE: breaks. You cut each line into subtitle pieces of 2 to 5 words, the words exactly as written, in order, none left out. JSON {"1": ["piece", "piece"], ...} for every line.
+YOUR JOB MANAGER SAYS: Keep every line's words exactly as written, in order, with punctuation and capitals unchanged, so breaks and emph match the script and the narrator's timing. Use keys "1" to "14" in both files, with no gaps or extra lines. Each breaks piece must be 2 to 5 words, and no piece may split a word. Each emph value must be one word that appears verbatim in its line, ideally a key idea such as "rumour", "queue", "fail", or "insurance". Keep each line's emphasis consistent with the picture, where Mia and the money move.
+
+THE SCRIPT (line number, then the sentence):
+1. Why would a healthy bank run out of money?
+2. Mia deposits 100 dollars, and the bank keeps only 10.
+3. It lends the other 90 to a builder or a shop.
+4. This works because few people ask for money at once.
+5. But a loan cannot be called back quickly; it sits in a house.
+6. Then a rumour says the bank may lack cash.
+7. Mia hears it and fears losing her savings.
+8. First come, first paid; latecomers may get nothing, so everyone hurries.
+9. The queue itself becomes news, and Mia joins it.
+10. The bank runs out of cash and sells things fast at a loss.
+11. So even a healthy bank can fail.
+12. Deposit insurance: the state repays you up to a limit.
+13. A central bank can lend cash, so there is no reason to run.
+14. Mia stays calm: a healthy bank fails only when everyone runs at once.

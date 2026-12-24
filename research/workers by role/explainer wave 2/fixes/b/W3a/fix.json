@@ -1,0 +1,30 @@
+{
+ "name": "W3a",
+ "fix": "b",
+ "looked_again": [
+  "compressor"
+ ],
+ "named_by_code": [
+  "compressor"
+ ],
+ "changed": [
+  "compressor"
+ ],
+ "dollars": 0.00132,
+ "model_seconds": 7.6,
+ "calls": 1,
+ "faults_before": 3,
+ "faults_after": 3,
+ "types": [
+  "WORDS:Evaporator",
+  "WORDS:Thermostat",
+  "WORDS:Valve"
+ ],
+ "acts_lost": [],
+ "compressor_area_x": 1.69,
+ "main_colour_after": [
+  "216,106,91",
+  "240,166,58"
+ ],
+ "seconds_where_other_parts_changed": 0
+}

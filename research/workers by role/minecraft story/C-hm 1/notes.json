@@ -1,0 +1,15 @@
+{
+ "kind": "C-hm",
+ "repaired_by": [
+  "direction",
+  "direction"
+ ],
+ "verdict": "no: direction: Move Pip so he reaches within 1.8 blocks of Mara by 5 s, as step 1 requires, and keep him, Jonas, and Hale off each other's blocks and out of the bricks.",
+ "look_change_faults": [
+  4,
+  2
+ ],
+ "minutes": 4.17,
+ "job": "ok",
+ "fix_new_faults": 0
+}

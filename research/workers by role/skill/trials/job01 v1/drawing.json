@@ -1,0 +1,117 @@
+{
+ "rows": [
+  {
+   "item": "tri",
+   "line": "L1",
+   "word": "right",
+   "at": null,
+   "dur": 0.4
+  },
+  {
+   "item": "right_angle",
+   "line": "L1",
+   "word": "triangle",
+   "at": null,
+   "dur": 0.7
+  },
+  {
+   "item": "label_a",
+   "line": "L1",
+   "word": "three",
+   "at": null,
+   "dur": 0.4
+  },
+  {
+   "item": "label_b",
+   "line": "L1",
+   "word": "four",
+   "at": null,
+   "dur": 0.4
+  },
+  {
+   "item": "label_c",
+   "line": "L1",
+   "word": "five",
+   "at": null,
+   "dur": 0.4
+  },
+  {
+   "item": "sq_a",
+   "line": "L2",
+   "word": "side",
+   "at": null,
+   "dur": 0.35
+  },
+  {
+   "item": "cells_a",
+   "line": "L2",
+   "word": "as",
+   "at": null,
+   "dur": 0.8
+  },
+  {
+   "item": "num_9",
+   "line": "L2",
+   "word": "nine",
+   "at": null,
+   "dur": 0.5
+  },
+  {
+   "item": "sq_b",
+   "line": "L3",
+   "word": "side",
+   "at": null,
+   "dur": 0.35
+  },
+  {
+   "item": "cells_b",
+   "line": "L3",
+   "word": "bs",
+   "at": null,
+   "dur": 0.8
+  },
+  {
+   "item": "num_16",
+   "line": "L3",
+   "word": "sixteen",
+   "at": null,
+   "dur": 0.5
+  },
+  {
+   "item": "sq_c",
+   "line": "L4",
+   "word": "five",
+   "at": null,
+   "dur": 0.3
+  },
+  {
+   "item": "cells_c",
+   "line": "L4",
+   "word": "by",
+   "at": null,
+   "dur": 0.5
+  },
+  {
+   "item": "num_25",
+   "line": "L4",
+   "word": "twenty-five",
+   "at": null,
+   "dur": 0.5
+  },
+  {
+   "item": "eq_numbers",
+   "line": "L5",
+   "word": "nine",
+   "at": null,
+   "dur": 3.5
+  },
+  {
+   "item": "eq_letters",
+   "line": "L5",
+   "word": "a",
+   "at": null,
+   "dur": 1.5
+  }
+ ],
+ "note": ""
+}

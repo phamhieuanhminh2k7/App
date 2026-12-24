@@ -1,0 +1,99 @@
+{
+ "tasks": [
+  {
+   "who": "ALEX",
+   "room": "ENGINE",
+   "t0": 6.0,
+   "t1": 9.4
+  },
+  {
+   "who": "BEN",
+   "room": "NAV",
+   "t0": 7.2,
+   "t1": 10.4
+  },
+  {
+   "who": "CORA",
+   "room": "LAB",
+   "t0": 8.4,
+   "t1": 11.4
+  },
+  {
+   "who": "GIA",
+   "room": "GALLEY",
+   "t0": 9.6,
+   "t1": 12.4
+  },
+  {
+   "who": "HAL",
+   "room": "OXYGEN",
+   "t0": 10.8,
+   "t1": 13.4
+  }
+ ],
+ "lights": {
+  "off": 13.7,
+  "on": 17.9
+ },
+ "kill1": {
+  "t": 15.9,
+  "victim": "FINN",
+  "room": "STORAGE"
+ },
+ "found": {
+  "t": 20.5,
+  "by": "GIA"
+ },
+ "meeting": {
+  "t": 22.4
+ },
+ "votes": [
+  {
+   "t": 34.5,
+   "who": "ALEX",
+   "for": "BEN"
+  },
+  {
+   "t": 35.3,
+   "who": "BEN",
+   "for": "DAN"
+  },
+  {
+   "t": 36.1,
+   "who": "CORA",
+   "for": "BEN"
+  },
+  {
+   "t": 36.9,
+   "who": "DAN",
+   "for": "BEN"
+  },
+  {
+   "t": 37.7,
+   "who": "EVA",
+   "for": "BEN"
+  },
+  {
+   "t": 38.5,
+   "who": "GIA",
+   "for": "DAN"
+  },
+  {
+   "t": 39.3,
+   "who": "HAL",
+   "for": "DAN"
+  }
+ ],
+ "eject": {
+  "t": 41.5,
+  "who": "BEN"
+ },
+ "kill2": {
+  "t": 53.0,
+  "victim": "CORA",
+  "room": "LAB"
+ },
+ "end": {
+  "t": 56.0
+ }
+}

@@ -1,0 +1,21 @@
+```js
+function draw(g, t) {
+  const P = S.geo.person;
+  const x = mix(1040, P.x, ease(t, 0.3, 2.6));
+  const mood = t < 6.0 ? "calm" : t < 14.3 ? "worried" : "happy";
+  g.at({ id: "person" }, g => {
+    man(g, {
+      x: x,
+      y: 1320,
+      h: 720,
+      shirt: S.col.person.shirt,
+      skin: S.col.person.skin,
+      hair: S.col.person.hair,
+      style: "long",
+      turn: -1,
+      face: { mood: mood },
+      do: [t < 6.0 ? push(S.handleTurn(t), t) : startle(t, 6.0)]
+    });
+  });
+}
+```

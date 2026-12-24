@@ -1,0 +1,1 @@
+{"beats":[{"line":1,"title":"New cars in *Norway*\n2025","paper":"night"},{"line":2,"title":"*Norway*, 2011:\nbarely any have a plug","paper":"slate"},{"line":3,"title":"*Norway*: over half by 2019,\nthen nearly all","paper":"slate"},{"line":4,"title":"*Norway* leads;\nChina is far behind","paper":"cream"},{"line":5,"title":"The world is\nfurther behind still","paper":"ice"}]}

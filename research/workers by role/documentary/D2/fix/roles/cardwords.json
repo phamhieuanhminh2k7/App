@@ -1,0 +1,75 @@
+{
+ "cards": [
+  {
+   "id": "T1",
+   "shot": "S1",
+   "kind": "date",
+   "text": "2 September 1666",
+   "from": 0.4,
+   "to": 3.0,
+   "x": 540,
+   "y": 300,
+   "w": 900,
+   "h": 160,
+   "size": 90,
+   "font": "font-anton"
+  },
+  {
+   "id": "T2",
+   "shot": "S2",
+   "kind": "name",
+   "text": "Thomas Farriner",
+   "from": 3.8,
+   "to": 6.8,
+   "x": 540,
+   "y": 300,
+   "w": 800,
+   "h": 140,
+   "size": 80,
+   "font": "font-patrick-hand"
+  },
+  {
+   "id": "T3",
+   "shot": "S4",
+   "kind": "place",
+   "text": "Old St Paul's Cathedral",
+   "from": 10.4,
+   "to": 13.0,
+   "x": 540,
+   "y": 300,
+   "w": 900,
+   "h": 140,
+   "size": 70,
+   "font": "font-patrick-hand"
+  },
+  {
+   "id": "T4",
+   "shot": "S5",
+   "kind": "quote",
+   "text": "It made me weep to see it.",
+   "by": "Samuel Pepys",
+   "from": 13.8,
+   "to": 16.2,
+   "x": 540,
+   "y": 300,
+   "w": 900,
+   "h": 320,
+   "size": 70,
+   "font": "font-patrick-hand"
+  },
+  {
+   "id": "T5",
+   "shot": "S6",
+   "kind": "number",
+   "text": "About 13,200 houses",
+   "from": 17.0,
+   "to": 19.6,
+   "x": 540,
+   "y": 300,
+   "w": 900,
+   "h": 160,
+   "size": 90,
+   "font": "font-anton"
+  }
+ ]
+}

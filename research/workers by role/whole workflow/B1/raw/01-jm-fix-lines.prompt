@@ -1,0 +1,31 @@
+YOUR ROLE: lines. Write the script: one sentence a line, nothing else, no numbering. The facts in the given order. Count the words: 130 to 148 together.
+
+THE IDEA:
+{
+ "hook": "Your savings can vanish tomorrow, and the people who take them are your neighbours.",
+ "mia": [
+  "Mia deposits 100 at the bank, keeping 10 as cash and lending 90 out.",
+  "She hears a rumour that the bank may not have enough money, and joins a long queue.",
+  "Others see her queue, copy her, and she walks home with the state's insurance and central bank cash as proof that fear was the only danger."
+ ],
+ "payoff": "The real danger was fear itself, and insurance plus a central bank means Mia can walk home safe."
+}
+
+===== your file as it is now =====
+Mia's savings can vanish by tomorrow, taken by scared neighbours.
+Mia puts 100 in the bank, which keeps only 10 as cash.
+It lends the other 90 out to families and businesses.
+This works because normally few people ask for their money at once.
+A loan cannot be called back quickly, since the money sits in houses and shops.
+One day Mia hears a rumour that the bank may not have enough money.
+Fear spreads, and she joins a long queue outside.
+The first in line gets all; later ones may get nothing, so everyone hurries.
+Others see the queue, and they join it too.
+The bank runs out of cash, sells at a loss, and can fail though healthy.
+Deposit insurance repays savings up to a limit, and a central bank lends cash.
+Mia walks home safe, because the only real danger was fear itself.
+
+===== end =====
+The joined video was checked and these faults are in YOUR file:
+- YOUR JOB MANAGER: Rewrite line 12 to drop the unsupported claim that fear was the only danger and pay off the neighbour threat from line 1 using fact 8, for example "Now Mia and her neighbours have no reason to run, so her savings stay.", keeping the total within 130 to 148 words.
+Answer with your WHOLE corrected file, same form as asked.

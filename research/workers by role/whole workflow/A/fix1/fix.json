@@ -1,0 +1,24 @@
+{
+ "looked": [
+  "alone:fix1"
+ ],
+ "changed": [
+  "script.txt",
+  "pace.json",
+  "stress.json",
+  "emph.json",
+  "breaks.json",
+  "beats.json",
+  "code.js"
+ ],
+ "named_by_code": [],
+ "calls": 1,
+ "dollars": 0.1561,
+ "seconds": 122.1,
+ "length": 60.94,
+ "words_that_moved": 121,
+ "events_moved": 0,
+ "new_faults": [],
+ "faults_before": 0,
+ "faults_after": 1
+}

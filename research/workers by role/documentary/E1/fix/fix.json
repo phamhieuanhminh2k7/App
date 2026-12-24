@@ -1,0 +1,18 @@
+{
+ "changed_shots": [
+  "S1",
+  "S2",
+  "S4",
+  "S5",
+  "S6"
+ ],
+ "looked": [
+  "words",
+  "librarian",
+  "camera",
+  "sound",
+  "words(repair)"
+ ],
+ "faults": [],
+ "shots_changed": 3
+}

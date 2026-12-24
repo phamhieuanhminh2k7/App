@@ -1,0 +1,29 @@
+{
+ "n": 0,
+ "faults": [],
+ "cues": [],
+ "events": [
+  "ev_01 line 1 \"bank\" 2.3s bank: Dark cracks spread across the bank building's facade.",
+  "ev_02 line 1 \"savings\" 0.7s people: Mia stands at the bank door holding her savings book.",
+  "ev_03 line 2 \"100\" 7.0s labels: The label 100 appears over Mia's coins going into the bank.",
+  "ev_04 line 2 \"lends\" 10.0s money: Ninety coins slide out of the bank as a loan.",
+  "ev_05 line 3 \"few\" 12.3s people: Only two people wait at the bank counter.",
+  "ev_06 line 4 \"houses\" 19.7s money: Loaned coins turn into houses and stay locked in place.",
+  "ev_07 line 5 \"rumour\" 21.1s labels: A speech bubble reading rumour drifts toward the bank.",
+  "ev_08 line 6 \"fears\" 26.4s people: Mia's face tightens as she hears the rumour.",
+  "ev_09 line 7 \"First\" 29.0s people: The first people rush through the bank door with bags.",
+  "ev_10 line 7 \"nothing\" 32.2s money: A later person's money bag hangs empty.",
+  "ev_11 line 8 \"queue\" 33.3s people: A long line of people forms outside the bank.",
+  "ev_12 line 8 \"news\" 34.3s labels: A news headline flashes on a screen above the queue.",
+  "ev_13 line 9 \"sell\" 40.1s money: The bank sells a house and cash flows out at a loss.",
+  "ev_14 line 10 \"fail\" 45.0s bank: The bank building tilts and its doors slam shut.",
+  "ev_15 line 11 \"insurance\" 47.2s money: A shield of state money appears around the bank's cash.",
+  "ev_16 line 11 \"calm\" 50.5s people: Mia relaxes and stands calm by the door.",
+  "ev_17 line 12 \"central\" 51.4s money: Cash flows from a central bank vault into the bank.",
+  "ev_18 line 13 \"money\" 55.9s people: Mia keeps her money in her hands while calm people stay near the bank.",
+  "ev_19 line 13 \"reason\" 58.5s people: Mia stands calm, holding her money as the crowd thins."
+ ],
+ "colours": {},
+ "texts": [],
+ "stills": []
+}

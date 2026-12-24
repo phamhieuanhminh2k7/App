@@ -1,0 +1,22 @@
+```js
+function draw(g, t) {
+  g.at({ id: "bowlwater" }, g => {
+    level(g, S.geo.bowl, { k: S.bowlK(t), color: S.col.water });
+
+    const p = S.pouring(t);
+    if (p > 0) {
+      g.line(S.geo.flushDuct, { w: 54, color: S.col.water, line: 0, soft: false, draw: p });
+    }
+
+    const f = S.flowing(t);
+    if (f > 0) {
+      const off = (t * 220) % 170;
+      for (let i = 0; i < 3; i++) {
+        const x = 430 + ((off + i * 60) % 170);
+        const y = 960 + i * 60;
+        g.line([[x, y], [x + 60, y]], { w: 10, color: S.col.water, line: 0, soft: true, draw: f });
+      }
+    }
+  });
+}
+```

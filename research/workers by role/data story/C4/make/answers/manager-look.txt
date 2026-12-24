@@ -1,0 +1,1 @@
+{"ok":false,"role":"titles","change":"Remove the number from the line 2 title (for example \"*Norway*, 2011\"), because it shows 1.4% about two seconds before the voice says it. Do the same for the line 4 title (\"*Norway*, 2025\"), which shows 97% before that line says it."}

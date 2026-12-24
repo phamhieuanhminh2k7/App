@@ -1,0 +1,5 @@
+{
+ "ok": false,
+ "role": "camera",
+ "change": "Slow the swing into route-following (longer take, starting earlier, wider view) so it stays under 1.35 widths a second. Frame it so the Calicut, Africa and Atlantic words stay inside x 40-1040, y 180-1150 while visible, and the Cape dot and name stay above the subtitles or leave the picture quickly during the final move."
+}

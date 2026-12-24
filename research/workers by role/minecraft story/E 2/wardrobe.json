@@ -1,0 +1,64 @@
+{
+ "characters": [
+  {
+   "id": "pip",
+   "name": "Pip",
+   "skin": {
+    "skin_colour": "#e8b98a",
+    "hair_colour": "#5a3a1e",
+    "hair_style": "short messy hair, flopping over the forehead",
+    "eye_colour": "#3b5b7a",
+    "top_colour": "#f2d021",
+    "top_detail": "a small black newspaper emblem with the word PRESS in white letters on the left chest, and a thin black stripe along both sleeves near the cuffs",
+    "legs_colour": "#3a3f4b",
+    "shoes_colour": "#2b1d12",
+    "mark": "a bright yellow coat with a rolled newspaper tucked under one arm, visible from far"
+   }
+  },
+  {
+   "id": "mara",
+   "name": "Mara",
+   "skin": {
+    "skin_colour": "#e8b98a",
+    "hair_colour": "#2e2220",
+    "hair_style": "long hair tied back in a low bun, with a dark purple headscarf over it",
+    "eye_colour": "#4e3b2a",
+    "top_colour": "#6a2c91",
+    "top_detail": "a white lace collar at the neck and a small white button row down the front",
+    "legs_colour": "#2d1b3d",
+    "shoes_colour": "#1a1a1a",
+    "mark": "a long purple dress with a purple headscarf, walking with a black handbag held at the hip"
+   }
+  },
+  {
+   "id": "jonas",
+   "name": "Jonas",
+   "skin": {
+    "skin_colour": "#c68a5b",
+    "hair_colour": "#1c1410",
+    "hair_style": "short cropped hair, close to the scalp",
+    "eye_colour": "#3a2a1a",
+    "top_colour": "#1f5fbf",
+    "top_detail": "a thick white rope pattern across the chest and a dark blue leather belt at the waist",
+    "legs_colour": "#2a3550",
+    "shoes_colour": "#3b2a1a",
+    "mark": "a bright blue work jacket with a white rope across the chest, with a canvas sack over one shoulder"
+   }
+  },
+  {
+   "id": "hale",
+   "name": "Hale",
+   "skin": {
+    "skin_colour": "#e8b98a",
+    "hair_colour": "#c9c9c9",
+    "hair_style": "neatly combed grey hair, swept back, with a short grey beard",
+    "eye_colour": "#2a2a2a",
+    "top_colour": "#151515",
+    "top_detail": "a white shirt collar showing above the black coat, and a thin gold watch chain across the front",
+    "legs_colour": "#111111",
+    "shoes_colour": "#0a0a0a",
+    "mark": "a long black coat down to the knees with a tall black top hat"
+   }
+  }
+ ]
+}

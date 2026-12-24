@@ -1,0 +1,196 @@
+YOUR ROLE: labels. You draw ONLY written labels and numbers, at most 8 short ones, in drawTop(g, t), where nobody else draws (top of the picture, y 90 to 420). One at a time: take a label away before the next. Answer with ONLY the JavaScript of your file. It defines `function draw(g, t) {...}` (and may define `function drawTop(g, t)` for things over everybody). Do not call scene(). Each of YOUR events (owner = your role) is drawn inside its own group g.at({ id: "ev_05" }, g => {...}), with nothing in that group before S.ev("ev_05") - 0.25 and something shown from then on. Never write a second as a number: every moment is S.ev(id), line(n).s or line(n).e plus or minus a little. Never call at() yourself. Use the colours of S.col, never a colour code of your own for the bank. Stay in your zone S.zone; nothing on y 1385 to 1515. CODE OWNS THE TIME: each group g.at({ id: "ev_05" }, ...) is shown and hidden by code from its word to the end of its last line, so draw your thing inside it with NO condition on t. Use ease(t, S.ev("ev_05"), S.ev("ev_05") + 0.6) only to move or grow it.
+
+THE SCRIPT (line number, then the sentence):
+1. A healthy bank can die in a single day.
+2. Mia puts in 100, and her bank keeps only 10.
+3. It lends out the other 90.
+4. This works because normally only a few people want money together.
+5. Loans cannot be called back quickly; that money sits in houses and businesses.
+6. Then bad news makes some people fear the cash will run out.
+7. Whoever comes first gets everything, but later ones may get nothing.
+8. So Mia hurries, and so does everybody else.
+9. The queue itself becomes news, so others join it.
+10. The bank runs out of cash and must sell things fast, at a loss.
+11. Now it can fail, even if it was healthy before.
+12. But deposit insurance means the state promises to repay, up to a limit.
+13. A central bank can lend cash too.
+14. Then Mia has no reason to run, and the healthy bank lives.
+THE EVENT LIST:
+[
+{
+"id": "ev_01",
+"line": 1,
+"word": "die",
+"owner": "bank",
+"until": 1,
+"what": "The big blue bank, about 560 wide, standing bright on the left, suddenly shudders, goes dim and shows a crack, then recovers as the line ends, so the viewer fears it can die."
+},
+{
+"id": "ev_02",
+"line": 2,
+"word": "100",
+"owner": "money",
+"until": 2,
+"what": "A large bundle of notes, about 250 wide, flies from Mia at bottom left through the door into the cash store: her 100 goes into the bank."
+},
+{
+"id": "ev_03",
+"line": 2,
+"word": "keeps",
+"owner": "bank",
+"until": 3,
+"what": "The cash store window, 320 wide, shows ten slots with only one filled by a small stack: the bank keeps a tenth."
+},
+{
+"id": "ev_04",
+"line": 2,
+"word": "10",
+"owner": "labels",
+"until": 2,
+"what": "A large label at the top reads KEEPS 10."
+},
+{
+"id": "ev_05",
+"line": 3,
+"word": "lends",
+"owner": "money",
+"until": 5,
+"what": "A thick stream of nine bundles leaves the store to the right column and becomes a house above and a shop below, each about 260 wide: the rest is lent out."
+},
+{
+"id": "ev_06",
+"line": 3,
+"word": "90",
+"owner": "labels",
+"until": 3,
+"what": "A large label at the top reads LENDS 90."
+},
+{
+"id": "ev_07",
+"line": 4,
+"word": "few",
+"owner": "people",
+"until": 4,
+"what": "Only two calm people, about 270 tall, walk to the door on the pavement and leave content while Mia waits relaxed: only a few ask at once."
+},
+{
+"id": "ev_08",
+"line": 5,
+"word": "back",
+"owner": "money",
+"until": 5,
+"what": "A big padlock snaps onto the house and the shop in the right column, and a coin tugging toward the bank springs back: the money is stuck there."
+},
+{
+"id": "ev_09",
+"line": 6,
+"word": "bad",
+"owner": "people",
+"until": 6,
+"what": "A dark storm-like rumour bubble, about 300 wide, with a lightning shape and no words, passes over several people in the pavement zone; they and Mia turn worried."
+},
+{
+"id": "ev_10",
+"line": 7,
+"word": "first",
+"owner": "people",
+"until": 13,
+"what": "A queue of people forms from below the door to the right; the front one comes away happy and those at the back look anxious."
+},
+{
+"id": "ev_11",
+"line": 7,
+"word": "everything",
+"owner": "money",
+"until": 7,
+"what": "A fat bag of cash, about 250 wide, comes out of the door to the front person and leaves with them to the right: the first get all of it."
+},
+{
+"id": "ev_12",
+"line": 8,
+"word": "hurries",
+"owner": "people",
+"until": 13,
+"what": "Mia, alarmed, dashes from the left into the queue with speed lines and others run in behind her: everybody hurries."
+},
+{
+"id": "ev_13",
+"line": 9,
+"word": "queue",
+"owner": "people",
+"until": 13,
+"what": "Newcomers at the right edge point at the queue and join it until it fills the pavement width, packed in two rows: the queue itself draws more people."
+},
+{
+"id": "ev_14",
+"line": 9,
+"word": "news",
+"owner": "labels",
+"until": 10,
+"what": "A large label at the top reads BANK RUN."
+},
+{
+"id": "ev_15",
+"line": 10,
+"word": "cash",
+"owner": "bank",
+"until": 12,
+"what": "The stack in the cash store drains away and the store window stands empty and dark."
+},
+{
+"id": "ev_16",
+"line": 10,
+"word": "sell",
+"owner": "money",
+"until": 10,
+"what": "A house, about 300 wide, appears in the right column with a blank sale tag, shrinks sharply and drops only a few coins toward the store: sold fast at a loss."
+},
+{
+"id": "ev_17",
+"line": 11,
+"word": "fail",
+"owner": "bank",
+"until": 12,
+"what": "A big crack splits the whole bank from roof to door, it tilts and greys a little while staying recognisably blue: a healthy bank is failing."
+},
+{
+"id": "ev_18",
+"line": 12,
+"word": "insurance",
+"owner": "money",
+"until": 14,
+"what": "A large shield with a tick, about 300 wide, rises in the upper right column with a small coin stack inside under a limit line: savings are promised up to a limit."
+},
+{
+"id": "ev_19",
+"line": 12,
+"word": "limit",
+"owner": "labels",
+"until": 13,
+"what": "A label at the top reads INSURED UP TO A LIMIT."
+},
+{
+"id": "ev_20",
+"line": 13,
+"word": "lend",
+"owner": "money",
+"until": 13,
+"what": "A broad stream of big cash bundles, at least 260 wide, pours from the lower right column, below the shield, into the cash store: the central bank lends cash."
+},
+{
+"id": "ev_21",
+"line": 13,
+"word": "cash",
+"owner": "bank",
+"until": 14,
+"what": "The cash store fills up again, the crack closes and the bank stands upright and bright."
+},
+{
+"id": "ev_22",
+"line": 14,
+"word": "run",
+"owner": "people",
+"until": 14,
+"what": "The queue breaks up and people stroll away calm, while Mia returns to her place at bottom left, about 280 tall, smiling: no reason to run."
+}
+]

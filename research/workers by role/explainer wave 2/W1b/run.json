@@ -1,0 +1,15 @@
+{
+ "name": "W1b",
+ "faults": [
+  9,
+  8,
+  0
+ ],
+ "final": 0,
+ "dollars": 0.5150859999999999,
+ "own_dollars": 0.5150859999999999,
+ "kit_dollars": 0,
+ "calls": 3,
+ "minutes": 3.8488333344459535,
+ "types": []
+}

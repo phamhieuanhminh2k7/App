@@ -1,0 +1,19 @@
+{
+ "before": 0,
+ "after_owner": 1,
+ "after": 0,
+ "looked": [
+  "pot",
+  "sub",
+  "sub"
+ ],
+ "calls": 3,
+ "dollars": 0.00432984,
+ "seconds": 104.83119916915894,
+ "grew": [
+  1.4,
+  1.4,
+  1.4
+ ],
+ "faults": []
+}

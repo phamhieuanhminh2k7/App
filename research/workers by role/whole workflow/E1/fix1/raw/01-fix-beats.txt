@@ -1,0 +1,1 @@
+[{"id": "ev_06", "line": 3, "word": "house", "owner": "labels", "until": 4, "what": "A label 'LENT 90' appears over a house on the street."}, {"id": "ev_07", "line": 3, "word": "today", "owner": "money", "until": 3, "what": "A stack of coins sits inside the house behind a closed lock, while Mia waits relaxed at the left."}]

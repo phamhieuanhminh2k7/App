@@ -1,0 +1,12 @@
+{
+ "charts": [
+  "2 line charts (one, held with \"same\")",
+  "the line chart's pen stops on fewer than 2 words",
+  "the pen reaches 2025 on the words 'almost all', which say neither the year nor Norway's value 97",
+  "the bar nor.2025 rises on 'Norway', which does not say 97",
+  "the bar chn.2025 rises on 'China', which does not say 53",
+  "the bar wrl.2025 rises on 'the whole world', which does not say 25",
+  "beat 1: the number lights up on 'Nearly all', which does not say it",
+  "beat 4: \"on\": 'Norway' is said 2 times here: say \"line\" or \"nth\""
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "name": "L4_roles_code",
+ "first": {
+  "word not on its second": 3,
+  "big word not big": 4
+ },
+ "after_code": {},
+ "built": true,
+ "making": {
+  "calls": 4,
+  "dollars": 0.006301930000000001,
+  "manager": 0,
+  "seconds_work": 65.7,
+  "max_in": 2840,
+  "cache_read": 8863
+ },
+ "model_seconds": 36.5
+}

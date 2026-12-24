@@ -1,0 +1,56 @@
+{
+ "question": "How many new cars in Norway are electric?",
+ "sources": {
+  "s1": {
+   "name": "Our World in Data, from IEA Global EV Outlook",
+   "address": "https://ourworldindata.org/grapher/electric-car-sales-share.csv?tab=line&csvType=filtered&useColumnShortNames=true&country=NOR~OWID_WRL~CHN&time=2011..2025",
+   "read": "2026-12-23",
+   "says": "Share of new cars sold that are electric, %; includes fully battery-electric and plug-in hybrids"
+  }
+ },
+ "series": {
+  "nor": {
+   "name": "Norway",
+   "unit": "%",
+   "source": "s1",
+   "points": {
+    "2011": 1.4,
+    "2015": 22,
+    "2019": 56,
+    "2020": 75,
+    "2025": 97
+   }
+  },
+  "chn": {
+   "name": "China",
+   "unit": "%",
+   "source": "s1",
+   "points": {
+    "2011": 0.034,
+    "2015": 1.1,
+    "2019": 5,
+    "2020": 5.7,
+    "2025": 53
+   }
+  },
+  "wrl": {
+   "name": "World",
+   "unit": "%",
+   "source": "s1",
+   "points": {
+    "2011": 0.072,
+    "2015": 0.68,
+    "2019": 2.7,
+    "2020": 4.4,
+    "2025": 25
+   }
+  }
+ },
+ "facts": {},
+ "unsure": [
+  "'Electric' includes plug-in hybrids. Do not say 'fully electric' or 'no engine'.",
+  "This is share of new cars sold, not of cars on the road.",
+  "The page's own rounding is two digits.",
+  "The chart text names Global EV Outlook 2026, the column citation names 2025."
+ ]
+}

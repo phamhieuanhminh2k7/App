@@ -1,0 +1,41 @@
+{
+ "shots": [
+  {
+   "shot": "S1",
+   "background": "school-map-flat",
+   "again": false
+  },
+  {
+   "shot": "S2",
+   "background": "house-at-night",
+   "again": false
+  },
+  {
+   "shot": "S3",
+   "background": "city-street-night",
+   "again": false
+  },
+  {
+   "shot": "S4",
+   "background": "city-street",
+   "again": false
+  },
+  {
+   "shot": "S5",
+   "background": null,
+   "again": false
+  },
+  {
+   "shot": "S6",
+   "background": "living-room-lamp",
+   "again": false
+  }
+ ],
+ "missing": [
+  "S5: no cathedral or church background in the database; nothing fits old St Paul's burning.",
+  "No allowed-rights burning-town or fire background: painting-fire-of-london is CC BY-NC 4.0 (not allowed) and photo-old-london-lane is all rights reserved (not allowed).",
+  "S2: no timber lane or bakery background with allowed rights; house-at-night is a stand-in.",
+  "S4: no night scene of many houses; city-street is a daytime stand-in and its card warns against crowded cities.",
+  "S1: school-map-flat shows London only as part of the whole map, so the town-dot thing must mark the spot."
+ ]
+}

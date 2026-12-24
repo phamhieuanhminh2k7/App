@@ -1,0 +1,4 @@
+THE ROUTE LINE: {"do": "line", "name": "route", "points": [[lon,lat], ...], "curve": "smooth", "color": "red", "head": "ship", "at": "leave", "by": {"5": "Cape", "7": "Malindi", "10": "Calicut"}}
+- "points": the way, in order. The line goes smoothly through every point. A SHIP NEEDS A POINT AT EVERY CAPE AND CORNER OF THE COAST and every point must lie in the sea (except the four stops), well off the coast (a few hundred km), because the smooth curve bulges.
+- "by": point number (counted from 0) -> the word on which the ship's tip reaches that point. Give one for the Cape, for Malindi and for Calicut (the last point).
+- "at": when the line starts to draw.

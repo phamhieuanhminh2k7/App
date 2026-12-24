@@ -1,0 +1,61 @@
+{
+ "pictures": {
+  "1": {
+   "kind": "number",
+   "value": "nor.2025",
+   "unit": "%",
+   "note": "New cars sold with a plug",
+   "say": "ninety-seven"
+  },
+  "2": {
+   "kind": "line",
+   "hero": "nor",
+   "unit": "%",
+   "top": 100,
+   "ticks": [
+    50,
+    100
+   ],
+   "stops": [
+    {
+     "year": 2015
+    },
+    {
+     "year": 2019,
+     "on": "fifty-six",
+     "keep": true
+    },
+    {
+     "year": 2025,
+     "on": "twenty twenty-five",
+     "keep": true
+    }
+   ]
+  },
+  "3": "same",
+  "4": {
+   "kind": "columns",
+   "unit": "%",
+   "bars": [
+    {
+     "name": "Norway",
+     "value": "nor.2025",
+     "on": "Norway",
+     "hero": true
+    },
+    {
+     "name": "China",
+     "value": "chn.2025",
+     "on": "fifty-three"
+    },
+    {
+     "name": "World",
+     "value": "wrl.2025",
+     "on": "twenty-five percent"
+    }
+   ]
+  },
+  "5": "same"
+ },
+ "unresolved": "Line 4 and line 5 never say ninety-seven, so the Norway bar (nor.2025) has no exact words in its own lines to rise on. It is left on 'Norway' and fails the check until the narration gives the 97 value in line 4 or 5, or the Norway bar is shown already at full height."
+}

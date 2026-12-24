@@ -1,0 +1,14 @@
+{
+ "kind": "G",
+ "repaired_by": [
+  "camera"
+ ],
+ "verdict": "no: walker: Hale ends at yaw 0, facing into the bank with his back to the queue. After stepping out, turn him to face Mara and Jonas (about yaw 135).",
+ "look_change_faults": [
+  0,
+  0
+ ],
+ "minutes": 1.84,
+ "job": "ok",
+ "fix_new_faults": 0
+}

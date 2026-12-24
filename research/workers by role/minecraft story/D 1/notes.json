@@ -1,0 +1,15 @@
+{
+ "kind": "D",
+ "repaired_by": [
+  "walker",
+  "camera"
+ ],
+ "verdict": "no: walker: Pip must reach within 1.5 blocks of Mara by 5 s; Mara must stop at z=6.5, just outside the door; Jonas must queue behind her at z=5.0.",
+ "look_change_faults": [
+  7,
+  3
+ ],
+ "minutes": 1.43,
+ "job": "ok",
+ "fix_new_faults": 2
+}

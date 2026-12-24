@@ -1,0 +1,11 @@
+{
+ "charts": [
+  "2 line charts (one, held with \"same\")",
+  "the line chart's pen stops on fewer than 2 words",
+  "8.4 s: the voice says 'four' (line 2) and 4 is not on the screen within a second",
+  "0.8-5.2 s: nothing changes for 4.4 s"
+ ],
+ "titles": [
+  "13.9 s: the voice says 'twenty twenty five' (line 4) and 2025 is not on the screen within a second"
+ ]
+}

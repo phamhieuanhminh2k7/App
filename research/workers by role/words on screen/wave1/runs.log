@@ -1,0 +1,16 @@
+A2_sonnet first 3 made 0 $0.0675 mgr $0.0000 44.8s | fix 0 applied True $0.0285 16.1s 
+A_sonnet first 1 made 0 $0.0934 mgr $0.0000 57.1s | fix 0 applied True $0.0233 11.5s 
+B_haiku first 8 made 0 $0.0161 mgr $0.0000 143.8s | fix 0 applied True $0.0014 9.2s 
+C1 first 12 made 3 $0.0411 mgr $0.0241 111.4s | fix 3 applied True $0.0031 8.5s 
+B2_haiku first 1 made 2 $0.0149 mgr $0.0000 127.6s | fix 2 applied True $0.0026 22.4s 
+D1 first 7 made 1 $0.0405 mgr $0.0243 116.9s | fix 1 applied True $0.0030 16.7s 
+E1 first 12 made 1 $0.0416 mgr $0.0247 125.7s | fix 1 applied True $0.0027 16.2s 
+C2 first 12 made 5 $0.0488 mgr $0.0258 187.9s | fix 5 applied True $0.0037 24.5s 
+D2 first 10 made 2 $0.0417 mgr $0.0239 157.7s | fix 2 applied True $0.0033 15.4s 
+E2 first 8 made 0 $0.0326 mgr $0.0186 118.6s | fix 0 applied True $0.0027 15.8s 
+G1_no_last_look first 5 made 4 $0.0230 mgr $0.0126 87.9s | fix 4 applied True $0.0032 23.5s 
+F1_haiku_manager first 9 made 7 $0.0194 mgr $0.0015 169.4s | fix 7 applied True $0.0012 23.0s 
+F2_haiku_manager first 8 made 5 $0.0197 mgr $0.0019 161.0s | fix 5 applied True $0.0014 23.5s 
+G2_no_last_look first 7 made 9 $0.0263 mgr $0.0146 108.6s | fix 9 applied True $0.0032 24.3s 
+H1_no_manager first 9 made 4 $0.0135 mgr $0.0000 95.9s | fix 4 applied True $0.0010 22.8s 
+H2_no_manager first 10 made 3 $0.0123 mgr $0.0000 100.4s | fix 3 applied True $0.0012 20.4s 

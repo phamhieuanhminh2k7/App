@@ -1,0 +1,1 @@
+{"role": "walker", "model": "haiku", "model_ids": ["claude-haiku-5-5"], "in": 2, "out": 1023, "cache_written": 1737, "cache_read": 2519, "dollars": 0.00088429, "seconds": 12.34, "start": 1798104159.26, "try": 1, "ok": true, "error": "", "think": false, "effort": null, "plain": false}

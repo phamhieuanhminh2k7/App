@@ -1,0 +1,14 @@
+//== NEWPART
+// PART pumpArrow: directional arrow from the compressor to the black coil, then on to the cold coil
+PARTS.pumpArrow = (g, s) => {
+  const go = (a, b, bend, k) => {
+    if (k < 0.02) return;
+    g.arrow(a, b, { bend: bend, draw: k, color: "#ffffff", w: 34 });
+    g.arrow(a, b, { bend: bend, draw: k, color: "#23344d", w: 18 });
+  };
+  go([580, 1130], [765, 870], 40, ease(s.k, 0, 0.8));
+  go([765, 640], [650, 470], 40, ease(s.k, 0.8, 1.5));
+};
+
+//== ROWS
+[{"part": "pumpArrow", "from": "12", "to": "12.end"}]

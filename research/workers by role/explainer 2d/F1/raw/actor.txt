@@ -1,0 +1,19 @@
+```js
+function draw(g, t) {
+  const k = bump(t, 3.0, 2.6);
+  g.at({ id: "person" }, g => {
+    man(g, {
+      x: S.geo.person.x,
+      y: 1340,
+      h: S.geo.person.h,
+      turn: 0,
+      shirt: S.col.shirt,
+      hair: S.col.hair,
+      skin: S.col.skin,
+      style: "short",
+      face: { mood: t < 14 ? "calm" : "happy" },
+      do: [push(k, t)]
+    });
+  });
+}
+```

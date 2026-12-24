@@ -1,0 +1,17 @@
+{
+ "name": "W4a",
+ "fix": "c",
+ "looked_again": [],
+ "named_by_code": [],
+ "dollars": 0,
+ "model_seconds": 0,
+ "calls": 0,
+ "faults_before": 0,
+ "faults_after": 1,
+ "types": [
+  "ACT:thermostat"
+ ],
+ "acts_lost": [
+  "13:thermostat"
+ ]
+}

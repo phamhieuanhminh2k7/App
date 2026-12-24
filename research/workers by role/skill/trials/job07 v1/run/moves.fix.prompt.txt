@@ -1,0 +1,21 @@
+YOUR ROLE: moves. You own one thing: the four moves of the game and when each slide happens.
+
+File form (the example values cannot be used):
+{"moves":[{"n":N,"from":"XN","to":"XN","start":NN,"end":NN}],"note":""}
+
+Rules, all counted by code:
+- Exactly 4 rows in the order played: 1. f3, then ...e5, then 2. g4, then ...Qh4 (mate). "from" is the square the piece leaves.
+- Each slide lasts 0.4 to 1.6 seconds (end minus start).
+- One at a time: the first starts at 1.5 or later; each next one starts at least 1.0 after the one before ENDS.
+- The last slide ends by second 15.
+
+You read no other file.
+Do not: add coordinates, piece names, words or highlights.
+Answer with only the file.
+
+
+YOUR FILE NOW:
+{"moves": [{"n": 1, "from": "f2", "to": "f3", "start": 1.5, "end": 2.5}, {"n": 1, "from": "e7", "to": "e5", "start": 3.5, "end": 4.5}, {"n": 2, "from": "g2", "to": "g4", "start": 5.5, "end": 6.5}, {"n": 2, "from": "d8", "to": "h4", "start": 7.5, "end": 8.5}], "note": ""}
+
+THE USER ASKS: Make the mate breathe: the queen should not move before second 12, and then slide slowly, 1.5 seconds.
+Change only what this needs. Answer with the whole file.

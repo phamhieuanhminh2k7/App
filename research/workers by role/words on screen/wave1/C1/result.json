@@ -1,0 +1,50 @@
+{
+ "name": "C1",
+ "cfg": {
+  "set": "C"
+ },
+ "first_faults": 12,
+ "first_seconds": 53.9,
+ "made_faults": 3,
+ "made_types": {
+  "word not on its second": 3
+ },
+ "first_types": {
+  "contrast": 1,
+  "big word not big": 6,
+  "word not on its second": 3,
+  "words on each other": 1,
+  "outside the frame": 1
+ },
+ "making_seconds": 111.4,
+ "making": {
+  "calls": 10,
+  "dollars": 0.041075520000000004,
+  "manager": 0.0241,
+  "seconds_work": 160.14000000000001,
+  "max_in": 4334,
+  "cache_read": 11382
+ },
+ "review": "{\"ok\": true}",
+ "fix_seconds": 8.5,
+ "fix": {
+  "calls": 2,
+  "dollars": 0.00311186,
+  "manager": 0.001806,
+  "seconds_work": 8.290000000000001,
+  "max_in": 4515,
+  "cache_read": 1626
+ },
+ "fix_faults": 3,
+ "fix_applied": true,
+ "fix_roles": [
+  "stage"
+ ],
+ "changed_elsewhere": 0,
+ "log": [
+  "first: 12 faults",
+  "make_repair1: 9 faults",
+  "make_repair2: 3 faults",
+  "fix: 3 faults"
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "before": 0,
+ "after_owner": 3,
+ "after": 1,
+ "looked": [
+  "pot",
+  "sub",
+  "headline",
+  "pic2",
+  "sub"
+ ],
+ "calls": 5,
+ "dollars": 0.006778,
+ "seconds": 49.080079078674316,
+ "grew": [
+  1.4,
+  1.4,
+  1.4
+ ],
+ "faults": [
+  "OVERLAP product+sub: product (x 565..683 y 263..439) lies on sub (x 285..795 y 368..412)"
+ ]
+}

@@ -1,0 +1,109 @@
+{
+ "faults_draft": [
+  {
+   "file": "paths.json",
+   "type": "file",
+   "msg": "paths.json is not valid JSON: Unexpected non-whitespace character after JSON at position 1455 (line 9 column 1)"
+  }
+ ],
+ "repairs_making": [
+  "movement",
+  "movement",
+  "movement"
+ ],
+ "faults_after_code": [
+  {
+   "file": "paths.json",
+   "type": "report far",
+   "msg": "at the report t=13.2 yellow (340,947) must be in power within 220 of the body (380,1320)"
+  }
+ ],
+ "verdict": "ROLE movement: Change yellow's keys so that at t=13.2 yellow is already inside power within 220 of the body at (380,1320), for example at (380,1160). Move yellow's earlier keys sooner as needed (at most 500 units/s), and shift purple's keys to match so purple stays 80–300 from yellow from second 4 until the meeting.",
+ "faults_made": [
+  {
+   "file": "paths.json",
+   "type": "report far",
+   "msg": "at the report t=13.2 yellow (350,945) must be in power within 220 of the body (380,1320)"
+  }
+ ],
+ "faults_fix_first": [
+  {
+   "file": "paths.json",
+   "type": "through wall",
+   "msg": "red is in or through a wall at t=3.1 at (355,526) (centre closer than 40 to a wall of lab)"
+  },
+  {
+   "file": "paths.json",
+   "type": "through wall",
+   "msg": "blue is in or through a wall at t=3.5 at (355,529) (centre closer than 40 to a wall of lab)"
+  },
+  {
+   "file": "paths.json",
+   "type": "through wall",
+   "msg": "yellow is in or through a wall at t=6.5 at (261,530) (centre closer than 40 to a wall of lab)"
+  },
+  {
+   "file": "paths.json",
+   "type": "through wall",
+   "msg": "purple is in or through a wall at t=12.6 at (350,530) (centre closer than 40 to a wall of lab)"
+  },
+  {
+   "file": "events.json",
+   "type": "task place",
+   "msg": "the task spot (1600,300) is not inside the lab"
+  },
+  {
+   "file": "paths.json",
+   "type": "kill room",
+   "msg": "at the kill t=9.4 red and blue must both be in power (red (260,1320), blue (380,1320))"
+  },
+  {
+   "file": "paths.json",
+   "type": "killer stays",
+   "msg": "red is still in power at the report t=13.2"
+  },
+  {
+   "file": "paths.json",
+   "type": "report far",
+   "msg": "at the report t=13.2 yellow (350,945) must be in power within 220 of the body (380,1320)"
+  },
+  {
+   "file": "paths.json",
+   "type": "vent",
+   "msg": "red must walk to the power vent (1650,1450) and after the kill, before the report, have a key with jump:true at the engine vent (350,1350)"
+  }
+ ],
+ "code_says_look_again": [
+  "movement",
+  "story"
+ ],
+ "fix_looked_again": [
+  "map",
+  "story",
+  "movement",
+  "show",
+  "movement"
+ ],
+ "faults_fixed": [
+  {
+   "file": "paths.json",
+   "type": "report far",
+   "msg": "at the report t=13.2 yellow (1660,932) must be in power within 220 of the body (1655,1250)"
+  }
+ ],
+ "make": {
+  "calls": 10,
+  "dollars": 0.1528,
+  "seconds": 971.8,
+  "manager_share": 0.43,
+  "max_input": 6622
+ },
+ "fix": {
+  "calls": 5,
+  "dollars": 0.0622,
+  "seconds": 566.9,
+  "manager_share": 0.0,
+  "max_input": 9424
+ },
+ "set": "C"
+}

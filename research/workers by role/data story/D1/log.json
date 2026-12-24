@@ -1,0 +1,15 @@
+{
+ "set": "D",
+ "manager_model": "sonnet",
+ "look": "always",
+ "first": 5,
+ "after1": 3,
+ "after2": 3,
+ "before_manager": 3,
+ "manager": {
+  "ok": false,
+  "role": "narrator",
+  "change": "Replace \"nearly all\" in line 3 and \"Others\" in line 4 with wording that says Norway's \"ninety-seven\" as the pen reaches 2025 and as Norway's bar rises, keeping each line within 2 to 3.5 words a second. Delete \"No new numbers.\" from line 5, which sounds like a production note, and end on a plain closing sentence about Norway's lead."
+ },
+ "final": 5
+}

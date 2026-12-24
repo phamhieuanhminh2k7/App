@@ -1,0 +1,252 @@
+YOUR ROLE: bank. You draw ONLY the bank: the building (group id "bank", its biggest filled form in S.col.bank, visible from second 0), its door and its cash store, how the store empties or fills. Answer with ONLY the JavaScript of your file. It defines `function draw(g, t) {...}` (and may define `function drawTop(g, t)` for things over everybody). Do not call scene(). Each of YOUR events (owner = your role) is drawn inside its own group g.at({ id: "ev_05" }, g => {...}), with nothing in that group before S.ev("ev_05") - 0.25 and something shown from then on. Never write a second as a number: every moment is S.ev(id), line(n).s or line(n).e plus or minus a little. Never call at() yourself. Use the colours of S.col, never a colour code of your own for the bank. Stay in your zone S.zone; nothing on y 1385 to 1515.
+
+THE SCRIPT (line number, then the sentence):
+1. Why would a healthy bank run out of money?
+2. Mia deposits 100 dollars, and the bank keeps only 10.
+3. It lends the other 90 to a builder or a shop.
+4. This works because few people ask for money at once.
+5. But a loan cannot be called back quickly; it sits in a house.
+6. Then a rumour says the bank may lack cash.
+7. Mia hears it and fears losing her savings.
+8. First come, first paid; latecomers may get nothing, so everyone hurries.
+9. The queue itself becomes news, and Mia joins it.
+10. The bank runs out of cash and sells things fast at a loss.
+11. So even a healthy bank can fail.
+12. Deposit insurance: the state repays you up to a limit.
+13. A central bank can lend cash, so there is no reason to run.
+14. Mia stays calm: a healthy bank fails only when everyone runs at once.
+THE EVENT LIST:
+[
+{
+"id": "ev_01",
+"line": 1,
+"word": "healthy",
+"owner": "bank",
+"what": "The bank building stands solid, glowing in the morning light."
+},
+{
+"id": "ev_02",
+"line": 2,
+"word": "Mia",
+"owner": "people",
+"what": "Mia walks up to the bank and deposits a stack of 100 coins."
+},
+{
+"id": "ev_03",
+"line": 2,
+"word": "keeps",
+"owner": "money",
+"what": "Of the 100 coins, 10 slide into the bank's cash store."
+},
+{
+"id": "ev_04",
+"line": 3,
+"word": "lends",
+"owner": "money",
+"what": "The other 90 coins leave the cash store as a loan."
+},
+{
+"id": "ev_05",
+"line": 3,
+"word": "builder",
+"owner": "people",
+"what": "A builder and a shop owner appear and take the loan."
+},
+{
+"id": "ev_06",
+"line": 4,
+"word": "few",
+"owner": "people",
+"what": "Only two people stand at the counter asking for money."
+},
+{
+"id": "ev_07",
+"line": 5,
+"word": "cannot",
+"owner": "money",
+"what": "The loan coins turn into a house and stay locked there."
+},
+{
+"id": "ev_08",
+"line": 6,
+"word": "rumour",
+"owner": "labels",
+"what": "A speech bubble appears reading: the bank has no cash."
+},
+{
+"id": "ev_09",
+"line": 6,
+"word": "bank",
+"owner": "bank",
+"what": "The bank building gets a thin crack down its front."
+},
+{
+"id": "ev_10",
+"line": 7,
+"word": "Mia",
+"owner": "people",
+"what": "Mia turns, looks worried, and walks toward the door."
+},
+{
+"id": "ev_11",
+"line": 7,
+"word": "fears",
+"owner": "money",
+"what": "Mia's coins flicker and shake as she clutches them."
+},
+{
+"id": "ev_12",
+"line": 8,
+"word": "First",
+"owner": "people",
+"what": "The first person in line gets paid and walks away smiling."
+},
+{
+"id": "ev_13",
+"line": 8,
+"word": "nothing",
+"owner": "labels",
+"what": "A sign appears reading: NOTHING LEFT for late ones."
+},
+{
+"id": "ev_14",
+"line": 9,
+"word": "news",
+"owner": "labels",
+"what": "A headline flashes: BANK IN TROUBLE."
+},
+{
+"id": "ev_15",
+"line": 9,
+"word": "joins",
+"owner": "people",
+"what": "Mia joins a long queue stretching out the bank door."
+},
+{
+"id": "ev_16",
+"line": 10,
+"word": "runs",
+"owner": "bank",
+"what": "The cash store empties and the bank door slams shut."
+},
+{
+"id": "ev_17",
+"line": 10,
+"word": "loss",
+"owner": "money",
+"what": "Houses and coins are sold cheap, and the pile shrinks."
+},
+{
+"id": "ev_18",
+"line": 11,
+"word": "fail",
+"owner": "bank",
+"what": "The bank building cracks and sinks down into the ground."
+},
+{
+"id": "ev_19",
+"line": 12,
+"word": "repays",
+"owner": "money",
+"what": "A state shield appears and coins flow back to Mia."
+},
+{
+"id": "ev_20",
+"line": 12,
+"word": "limit",
+"owner": "labels",
+"what": "A line is drawn reading: SAFE UP TO THE LIMIT."
+},
+{
+"id": "ev_21",
+"line": 13,
+"word": "reason",
+"owner": "money",
+"what": "A central bank cash pile arrives and fills the bank's store."
+},
+{
+"id": "ev_22",
+"line": 14,
+"word": "calm",
+"owner": "people",
+"what": "Mia stands calm at the bank door as the queue quietly dissolves away."
+}
+]
+
+===== your file as it is now =====
+function draw(g, t) {
+  const Z = S.zone.bank;
+  const cx = (Z.x0 + Z.x1) / 2;
+  const cy = (Z.y0 + Z.y1) / 2;
+  const bw = Z.x1 - Z.x0;
+  const bh = Z.y1 - Z.y0;
+  const V = S.vault;
+  const D = S.door;
+
+  g.at({ id: "bank" }, g => {
+    g.rect(cx, cy, bw, bh, { fill: S.col.bank });
+    g.rect(cx, Z.y0 + 28, bw, 56, { fill: S.col.bankDark });
+    g.rect(470, cy + 40, 24, bh - 80, { fill: S.col.bankDark });
+    g.rect(1010, cy + 40, 24, bh - 80, { fill: S.col.bankDark });
+    g.rect(D.x, D.y - 90, 136, 180, { fill: S.col.bankDark });
+    g.rect(D.x, D.y - 90, 120, 180, { fill: S.col.paper });
+    g.rect(V.x + V.w / 2, V.y + V.h / 2, V.w + 12, V.h + 12, { fill: S.col.bankDark });
+    g.rect(V.x + V.w / 2, V.y + V.h / 2, V.w, V.h, { fill: S.col.paper });
+  });
+
+  const kept = ease(t, S.ev("ev_03"), S.ev("ev_03") + .5);
+  const emptied = ease(t, S.ev("ev_16"), S.ev("ev_16") + .8);
+  const refilled = ease(t, S.ev("ev_21"), S.ev("ev_21") + .9);
+  const coins = 2 * kept * (1 - emptied) + 10 * refilled;
+
+  g.at({ id: "cash" }, g => {
+    for (let i = 0; i < 12; i++) {
+      const f = Math.max(0, Math.min(1, coins - i));
+      if (f <= 0.02) continue;
+      const x = V.x + 30 + (i % 6) * 22;
+      const y = V.y + V.h - 24 - Math.floor(i / 6) * 22;
+      g.circle(x, y, 11 * f, { fill: S.col.money });
+    }
+  });
+
+  g.at({ id: "ev_01" }, g => {
+    if (t < S.ev("ev_01") - .25) return;
+    const k = pop(t, S.ev("ev_01"));
+    g.glow(cx, cy - 40, 520 * k, tint(S.col.bg, S.col.bank, .3));
+  });
+
+  g.at({ id: "ev_09" }, g => {
+    if (t < S.ev("ev_09") - .25) return;
+    const k = ease(t, S.ev("ev_09"), S.ev("ev_09") + .5);
+    g.line([[900, 520], [910, 600], [894, 660], [916, 740], [904, 820]],
+      { w: 6, color: S.col.ink, draw: k });
+  });
+
+  g.at({ id: "ev_16" }, g => {
+    if (t < S.ev("ev_16") - .25) return;
+    const k = ease(t, S.ev("ev_16"), S.ev("ev_16") + .3);
+    if (k <= 0) return;
+    g.rect(D.x - 60 + 60 * k, D.y - 90, 120 * k, 180, { fill: S.col.bankDark });
+  });
+
+  g.at({ id: "ev_18" }, g => {
+    if (t < S.ev("ev_18") - .25) return;
+    const k = ease(t, S.ev("ev_18"), S.ev("ev_18") + 1.2);
+    if (k <= 0) return;
+    const h = bh * k;
+    g.rect(cx, Z.y1 - h / 2, bw, h, { fill: S.col.ground, line: 0 });
+  });
+}
+
+===== end =====
+The joined video was checked and these faults are in YOUR file:
+- FRAME: "ev_01" leaves the picture (around second 1.6: x 180..1299, y 140..1259)
+- FRAME: "ev_01" leaves the picture (around second 1.8: x 215..1264, y 175..1224)
+- FRAME: "ev_01" leaves the picture (around second 2.0: x 220..1260, y 180..1220)
+- FRAME: "ev_01" leaves the picture (around second 2.2: x 220..1260, y 180..1220)
+- FRAME: "ev_01" leaves the picture (around second 2.4: x 220..1260, y 180..1220)
+- FRAME: "ev_01" leaves the picture (around second 2.6: x 220..1260, y 180..1220)
+- FRAME: "ev_01" leaves the picture (around second 2.8: x 220..1260, y 180..1220)
+- FRAME: "ev_01" leaves the picture (around second 3.0: x 220..1260, y 180..1220)
+- FRAME: "ev_01" leaves the picture (around second 3.2: x 220..1260, y 180..1220)
+Answer with your WHOLE corrected file, same form as asked.

@@ -1,0 +1,31 @@
+```js
+function draw(g, t) {
+  // Tank water: the rectangle of the tank; its surface is S.floatY(t), the same line the float rides on.
+  const tankPts = [[240, 260], [600, 260], [600, 620], [240, 620]];
+  // Bowl water: the glass shape of the bowl.
+  const bowlPts = [[330, 760], [510, 760], [580, 900], [540, 1010], [300, 1010], [260, 900]];
+  // Pipe water: the inside of the bent pipe (70 wide, legs at x 420 and x 760, bend at y 1140).
+  const tubePts = [[385, 1000], [455, 1000], [455, 1105], [725, 1105], [725, 1000], [795, 1000], [795, 1175], [385, 1175]];
+
+  g.at({ id: "tankwater" }, g => {
+    level(g, tankPts, { k: S.tankK(t), color: S.col.water });
+  });
+
+  g.at({ id: "bowlwater" }, g => {
+    level(g, bowlPts, { k: S.bowlK(t), color: S.col.water });
+  });
+
+  g.at({ id: "pipewater" }, g => {
+    level(g, tubePts, { k: S.pipeK(t), color: S.col.water });
+  });
+
+  // Tap stream: from the spout tip (tap at x 600, y 430, spout points left) down to the tank water surface.
+  const flow = S.tapOpen(t);
+  if (t >= 14.0 && t < 19.9 && flow > 0.01) {
+    const sy = S.floatY(t);
+    g.at({ id: "tapflow" }, g => {
+      g.line([[570, 444], [570, sy]], { w: 14, color: S.col.water, soft: true, draw: flow });
+    });
+  }
+}
+```

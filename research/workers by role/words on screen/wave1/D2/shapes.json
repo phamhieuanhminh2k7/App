@@ -1,0 +1,71 @@
+{
+ "screens": {
+  "1": {
+   "shapes": [
+    {
+     "kind": "circle",
+     "x": 540,
+     "y": 1600,
+     "r": 90,
+     "colour": "gold",
+     "at": "coin"
+    }
+   ]
+  },
+  "3": {
+   "shapes": [],
+   "rows": [
+    {
+     "row": "dots",
+     "n": 4,
+     "lit": 4,
+     "cols": 4,
+     "h": 120,
+     "colour": "gold",
+     "at": "Then",
+     "after": "four."
+    }
+   ]
+  },
+  "6": {
+   "shapes": [
+    {
+     "kind": "rect",
+     "x": 140,
+     "y": 1620,
+     "w": 70,
+     "h": 280,
+     "colour": "rust",
+     "at": "512"
+    }
+   ]
+  },
+  "8": {
+   "shapes": [
+    {
+     "kind": "rect",
+     "x": 540,
+     "y": 1660,
+     "w": 800,
+     "h": 360,
+     "colour": "rust",
+     "at": "full"
+    }
+   ]
+  },
+  "10": {
+   "shapes": [
+    {
+     "kind": "line",
+     "x": 200,
+     "y": 1600,
+     "x2": 880,
+     "y2": 1600,
+     "thick": 8,
+     "colour": "gold",
+     "at": "only"
+    }
+   ]
+  }
+ }
+}

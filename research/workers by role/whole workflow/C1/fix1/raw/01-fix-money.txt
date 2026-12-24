@@ -1,0 +1,3 @@
+// The only change: ev_04 now reads "sits" (the loan settles in a house), and ev_05 is "somebody's" (a house owner). My ev_04 already draws the coins settling into the house, and ev_07 already locks them there. The line-3 change does not alter the money events, so the file needs no edit.
+
+UNCHANGED

@@ -1,0 +1,88 @@
+{
+ "faults": [
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "marks",
+   "text": "CUT OFF: thing 2 (dot \"Lisbon\") at 2.7 s runs over the edge of the picture (x 3-157, y 641-693; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: ONE OVER THE OTHER",
+   "owner": "marks",
+   "text": "ONE OVER THE OTHER: thing 4 (measure) and thing 2 (dot \"Lisbon\") at 4.0 s"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "marks",
+   "text": "CUT OFF: thing 6 (label \"Atlantic\") at 9.8 s runs over the edge of the picture (x -6-224, y 620-672; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "marks",
+   "text": "CUT OFF: thing 5 (label \"Africa\") at 11.5 s runs over the edge of the picture (x 397-622, y 120-185; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: UNDER THE SUBTITLES",
+   "owner": "marks",
+   "text": "UNDER THE SUBTITLES: thing 7 (dot \"Cape of Good Hope\") at 13.6 s (x 417-855, y 1124-1175; the subtitles take y 1180-1320)"
+  },
+  {
+   "kind": "tool: TOO LOW",
+   "owner": "marks",
+   "text": "TOO LOW: thing 7 (dot \"Cape of Good Hope\") at 13.9 s (x 284-722, y 1349-1401): phones cover this part with buttons"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "marks",
+   "text": "CUT OFF: thing 8 (dot \"Malindi\") at 17.7 s runs over the edge of the picture (x -64-116, y 937-989; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "marks",
+   "text": "CUT OFF: thing 7 (dot \"Cape of Good Hope\") at 17.8 s runs over the edge of the picture (x -5-433, y 1386-1438; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: THE MAP IS EMPTY from 0.0 to 1.5 s",
+   "owner": "camera",
+   "text": "THE MAP IS EMPTY from 0.0 to 1.5 s: nothing you put on it (line, paint, dot, label) is in the picture; the camera looks at the wrong place"
+  },
+  {
+   "kind": "camera does not show what is spoken",
+   "owner": "camera",
+   "text": "at 6.4 s the narrator speaks of Calicut (S2, both ends of the straight line) at [75.78,11.25], but it is at x 1069, y 725, outside the picture's free area (x 60-1020, y 120-1150); the camera there is wide 9820 km"
+  },
+  {
+   "kind": "name at a wrong place",
+   "owner": "marks",
+   "text": "thing 10 (label \"Calicut\") stands at [76.50,12.20], the true place is [75.78,11.25]"
+  },
+  {
+   "kind": "ship runs over land",
+   "owner": "route",
+   "text": "the sea route crosses land: thing 1 (line) runs 100 km over South Africa, from [19.2,-34.4] to [20.0,-34.6]; put points at sea around it"
+  },
+  {
+   "kind": "the moving ship is out of the picture",
+   "owner": "camera",
+   "text": "the ship is outside the picture for 3.25 s of its way, first at 8.75 s"
+  },
+  {
+   "kind": "words on the subtitles",
+   "owner": "marks",
+   "text": "thing 7 (dot \"Cape of Good Hope\") lies on the subtitles at 13.7 s (y 1188-1240)"
+  }
+ ],
+ "fix": [
+  {
+   "t": 12.1,
+   "wide": 4484,
+   "x": 462,
+   "y": 1048
+  },
+  {
+   "t": 13.1,
+   "wide": 4435,
+   "x": 460,
+   "y": 1050
+  }
+ ]
+}

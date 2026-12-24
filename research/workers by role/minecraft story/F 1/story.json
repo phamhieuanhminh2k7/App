@@ -1,0 +1,60 @@
+{
+ "lines": [
+  {
+   "t0": 0.3,
+   "t1": 3.6,
+   "text": "Pip, in the green top, brings bad news.",
+   "about": [
+    "pip"
+   ]
+  },
+  {
+   "t0": 3.8,
+   "t1": 5.6,
+   "text": "The bank is broke.",
+   "about": [
+    "pip",
+    "mara"
+   ]
+  },
+  {
+   "t0": 5.8,
+   "t1": 8.8,
+   "text": "Mara, in black, hurries to the bank.",
+   "about": [
+    "mara"
+   ]
+  },
+  {
+   "t0": 9.2,
+   "t1": 12.6,
+   "text": "Jonas, in blue, queues behind her.",
+   "about": [
+    "jonas",
+    "mara"
+   ]
+  },
+  {
+   "t0": 13.4,
+   "t1": 16.6,
+   "text": "Hale, the banker, steps out to face them.",
+   "about": [
+    "hale"
+   ]
+  },
+  {
+   "t0": 17.2,
+   "t1": 18.9,
+   "text": "Hale goes back in.",
+   "about": [
+    "hale"
+   ]
+  }
+ ],
+ "events": [
+  {
+   "t": 19.0,
+   "cmd": "fill 2999 -60 8 3000 -59 8 minecraft:bricks"
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "name": "C2",
+ "set": "screen",
+ "manager": "sonnet",
+ "look_mode": "always",
+ "first": 0,
+ "first_faults": [],
+ "look": {
+  "ok": true,
+  "role": "",
+  "change": ""
+ },
+ "final": 0,
+ "minutes": 2.110892872015635,
+ "faults": []
+}

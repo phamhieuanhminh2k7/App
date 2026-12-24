@@ -1,0 +1,98 @@
+// Each row says: from this moment on, this part does this. A row stays until the next row with the same "part".
+// when : "start", "end", "6" (line 6 begins), "6:end" (line 6 ends), "6:squeezes" (that word in line 6). Keep rows in time order.
+// part : camera, fridge, food, thermostat, evaporator, compressor, condenser, valve, coolant, heat, inset, card, icon, hand, label.
+// do   : camera: look. fridge: show. food: steam. thermostat: sense. evaporator: idle | frost. compressor: hum | squeeze | off.
+//        condenser: idle | hot. valve: idle | spray. coolant: hidden | fill (pipes fill up, then flow) | run | stop.
+//        heat: show. inset (big round close-up): spray | boil | condense | hide. card: thermos | gauge | hide.
+//        icon: noFlake (crossed-out snowflake) | hide. hand: touch | hide. label: show | hide.
+// state: fridge: "cold" or "warm" air. thermostat: {"level": 0..1 (inside temperature), "on": true|false}.
+//        heat: list of any of "bigout" (big arrow out), "soup" (soup to air), "air" (air into cold coil), "condenser" (back coil to room), "carry" (heat riding in the pipes).
+//        label: the name of the place in LOOK_SHEET.places that the label points at.
+// size : 1 is normal (scales that part; for coolant it is the flow speed).
+// color: a name from LOOK_SHEET.colors.
+// place: a name from LOOK_SHEET.places (camera: a view; label: where the word stands).
+// text : label: 1 to 3 words. card thermos: [hot reading, room reading].
+// Keep compressor "off" and coolant "stop" at the same moment, and also the restart.
+const TABLE = [
+  {"when": "start", "part": "camera", "do": "look", "place": "viewWide"},
+  {"when": "start", "part": "fridge", "do": "show", "state": "cold", "color": "shell"},
+  {"when": "start", "part": "food", "do": "steam", "size": 1, "color": "soup", "place": "soup"},
+  {"when": "start", "part": "thermostat", "do": "sense", "state": {"level": 0.45, "on": true}, "size": 1, "color": "white", "place": "thermostat"},
+  {"when": "start", "part": "evaporator", "do": "idle", "color": "cold"},
+  {"when": "start", "part": "compressor", "do": "hum", "size": 1, "color": "metal", "place": "compressor"},
+  {"when": "start", "part": "condenser", "do": "idle", "color": "coilBlack"},
+  {"when": "start", "part": "valve", "do": "idle", "color": "warm"},
+  {"when": "start", "part": "coolant", "do": "hidden", "size": 1},
+  {"when": "start", "part": "heat", "do": "show", "state": [], "color": "heat"},
+  {"when": "1:make", "part": "icon", "do": "noFlake", "size": 1, "color": "cold", "place": "flakeIcon"},
+  {"when": "1:moves", "part": "icon", "do": "hide"},
+  {"when": "1:moves", "part": "heat", "do": "show", "state": ["bigout"], "color": "heat"},
+  {"when": "2", "part": "camera", "do": "look", "place": "viewSoup"},
+  {"when": "2", "part": "heat", "do": "show", "state": [], "color": "heat"},
+  {"when": "2:gives", "part": "heat", "do": "show", "state": ["soup"], "color": "heat"},
+  {"when": "3", "part": "camera", "do": "look", "place": "viewWide"},
+  {"when": "3:coolant", "part": "coolant", "do": "fill", "size": 1},
+  {"when": "3:carries", "part": "heat", "do": "show", "state": ["soup", "carry"], "color": "heat"},
+  {"when": "4", "part": "camera", "do": "look", "place": "viewCoil"},
+  {"when": "4", "part": "heat", "do": "show", "state": [], "color": "heat"},
+  {"when": "4", "part": "evaporator", "do": "frost", "color": "cold"},
+  {"when": "4", "part": "inset", "do": "spray", "size": 1, "color": "cold", "place": "insetLow"},
+  {"when": "4:coil", "part": "label", "do": "show", "state": "onCoil", "place": "textCoil", "color": "cold", "text": "evaporator"},
+  {"when": "5:drinks", "part": "inset", "do": "boil", "size": 1, "color": "cold", "place": "insetLow"},
+  {"when": "5:drinks", "part": "heat", "do": "show", "state": ["air"], "color": "heat"},
+  {"when": "6", "part": "label", "do": "hide"},
+  {"when": "6", "part": "inset", "do": "hide"},
+  {"when": "6", "part": "heat", "do": "show", "state": [], "color": "heat"},
+  {"when": "6", "part": "camera", "do": "look", "place": "viewCompressor"},
+  {"when": "6:squeezes", "part": "compressor", "do": "squeeze", "size": 1, "color": "metal", "place": "compressor"},
+  {"when": "7", "part": "camera", "do": "look", "place": "viewHotGas"},
+  {"when": "7:hot", "part": "card", "do": "thermos", "color": "hot", "place": "card", "text": ["60 °C", "20 °C"]},
+  {"when": "8", "part": "card", "do": "hide"},
+  {"when": "8", "part": "camera", "do": "look", "place": "viewBack"},
+  {"when": "8", "part": "condenser", "do": "hot", "color": "coilBlack"},
+  {"when": "8:black", "part": "label", "do": "show", "state": "onBack", "place": "textBack", "color": "hot", "text": "condenser"},
+  {"when": "8:heat", "part": "heat", "do": "show", "state": ["condenser"], "color": "heat"},
+  {"when": "9", "part": "label", "do": "hide"},
+  {"when": "9", "part": "inset", "do": "condense", "size": 0.92, "color": "hot", "place": "insetLeft"},
+  {"when": "10", "part": "inset", "do": "hide"},
+  {"when": "10", "part": "heat", "do": "show", "state": [], "color": "heat"},
+  {"when": "10", "part": "camera", "do": "look", "place": "viewValve"},
+  {"when": "10:narrow", "part": "label", "do": "show", "state": "onValve", "place": "textValve", "color": "ink", "text": "valve"},
+  {"when": "11", "part": "label", "do": "hide"},
+  {"when": "11", "part": "card", "do": "gauge", "color": "cold", "place": "gauge"},
+  {"when": "11:drops", "part": "valve", "do": "spray", "color": "warm"},
+  {"when": "12", "part": "card", "do": "hide"},
+  {"when": "12", "part": "camera", "do": "look", "place": "viewWide"},
+  {"when": "12", "part": "coolant", "do": "run", "size": 1.7},
+  {"when": "12", "part": "heat", "do": "show", "state": ["air", "carry", "condenser"], "color": "heat"},
+  {"when": "12", "part": "label", "do": "show", "state": "onCompressor", "place": "textWideCompressor", "color": "ink", "text": "compressor"},
+  {"when": "12:carrying", "part": "label", "do": "show", "state": "onThermostat", "place": "textWideThermostat", "color": "ink", "text": "thermostat"},
+  {"when": "13", "part": "label", "do": "hide"},
+  {"when": "13", "part": "camera", "do": "look", "place": "viewControl"},
+  {"when": "13", "part": "thermostat", "do": "sense", "state": {"level": 0.15, "on": true}, "size": 1.25, "color": "white", "place": "thermostat"},
+  {"when": "13", "part": "coolant", "do": "run", "size": 1},
+  {"when": "13", "part": "heat", "do": "show", "state": ["condenser"], "color": "heat"},
+  {"when": "13:stops", "part": "thermostat", "do": "sense", "state": {"level": 0.15, "on": false}, "size": 1.25, "color": "white", "place": "thermostat"},
+  {"when": "13:stops", "part": "compressor", "do": "off", "size": 1, "color": "metal", "place": "compressor"},
+  {"when": "13:stops", "part": "coolant", "do": "stop", "size": 1},
+  {"when": "13:stops", "part": "heat", "do": "show", "state": [], "color": "heat"},
+  {"when": "13:stops", "part": "condenser", "do": "idle", "color": "coilBlack"},
+  {"when": "13:stops", "part": "label", "do": "show", "state": "onCompressor", "place": "textSwitch", "color": "off", "text": "OFF"},
+  {"when": "14", "part": "label", "do": "hide"},
+  {"when": "14:warms", "part": "thermostat", "do": "sense", "state": {"level": 0.85, "on": false}, "size": 1.25, "color": "white", "place": "thermostat"},
+  {"when": "14:warms", "part": "fridge", "do": "show", "state": "warm", "color": "shell"},
+  {"when": "14:starts", "part": "thermostat", "do": "sense", "state": {"level": 0.85, "on": true}, "size": 1.25, "color": "white", "place": "thermostat"},
+  {"when": "14:starts", "part": "compressor", "do": "squeeze", "size": 1, "color": "metal", "place": "compressor"},
+  {"when": "14:starts", "part": "coolant", "do": "run", "size": 1},
+  {"when": "14:starts", "part": "condenser", "do": "hot", "color": "coilBlack"},
+  {"when": "14:starts", "part": "label", "do": "show", "state": "onCompressor", "place": "textSwitch", "color": "on", "text": "ON"},
+  {"when": "15", "part": "label", "do": "hide"},
+  {"when": "15", "part": "camera", "do": "look", "place": "viewTouch"},
+  {"when": "15", "part": "fridge", "do": "show", "state": "cold", "color": "shell"},
+  {"when": "15", "part": "thermostat", "do": "sense", "state": {"level": 0.45, "on": true}, "size": 1, "color": "white", "place": "thermostat"},
+  {"when": "15", "part": "heat", "do": "show", "state": ["condenser"], "color": "heat"},
+  {"when": "15:back", "part": "hand", "do": "touch", "size": 1, "color": "skin", "place": "hand"},
+  {"when": "15:end", "part": "hand", "do": "hide"},
+  {"when": "15:end", "part": "heat", "do": "show", "state": [], "color": "heat"},
+  {"when": "15:end", "part": "camera", "do": "look", "place": "viewWide"}
+];

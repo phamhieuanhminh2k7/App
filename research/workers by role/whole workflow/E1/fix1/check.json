@@ -1,0 +1,280 @@
+{
+ "n": 12,
+ "faults": [
+  {
+   "job": "script",
+   "role": "lines",
+   "type": "SCRIPT",
+   "msg": "149 words together, 130 to 148 wanted: cut 9 words"
+  },
+  {
+   "job": "script",
+   "role": "lines",
+   "type": "SCRIPT",
+   "msg": "fact 2 is missing or comes too early (looked for few|same (time|day|moment)|at once|all at|together from line 2 on)"
+  },
+  {
+   "job": "direction",
+   "role": "pauses",
+   "type": "MARK",
+   "msg": "line 1: pause 0.02 must be 0.15 to 1.6 seconds"
+  },
+  {
+   "job": "picture",
+   "role": "people",
+   "type": "SUBTITLE",
+   "msg": "\"people\" lies on the subtitles (y 1385..1515; around second 19.8 its y is 1031..1447)"
+  },
+  {
+   "job": "picture",
+   "role": "people",
+   "type": "SUBTITLE",
+   "msg": "\"ev_09\" lies on the subtitles (y 1385..1515; around second 19.8 its y is 1031..1447)"
+  },
+  {
+   "job": "picture",
+   "role": "people",
+   "type": "WORDS",
+   "msg": "the text \"?\" lies on the subtitles"
+  },
+  {
+   "job": "picture",
+   "role": "people",
+   "type": "WORDS",
+   "msg": "the text \"?\" is too small (10, at least 44)"
+  },
+  {
+   "job": "picture",
+   "role": "people",
+   "type": "FRAME",
+   "msg": "\"people\" leaves the picture (around second 20.0: x 433..1303, y 1031..2336)"
+  },
+  {
+   "job": "picture",
+   "role": "people",
+   "type": "FRAME",
+   "msg": "\"ev_09\" leaves the picture (around second 20.0: x 433..1303, y 1031..2336)"
+  },
+  {
+   "job": "picture",
+   "role": "people",
+   "type": "WORDS",
+   "msg": "the text \"?\" is cut or at the edge (x 1272..1303)"
+  },
+  {
+   "job": "picture",
+   "role": "money",
+   "type": "WORDS",
+   "msg": "the text \"SOLD LOW\" is too small (2, at least 44)"
+  },
+  {
+   "job": "picture",
+   "role": "labels",
+   "type": "OVERLAP",
+   "msg": "the text \"CENTRAL BANK\" lies over the text \"DEPOSIT INSURANCE\" (second 49.8)"
+  }
+ ],
+ "cues": [
+  {
+   "event": "ev_03",
+   "sound": "standin-coin-clink",
+   "at": 4.96
+  },
+  {
+   "event": "ev_09",
+   "sound": "standin-murmur",
+   "at": 19.68
+  },
+  {
+   "event": "ev_11",
+   "sound": "standin-footsteps",
+   "at": 28.54
+  },
+  {
+   "event": "ev_15",
+   "sound": "standin-door-shut",
+   "at": 41.45
+  },
+  {
+   "event": "ev_16",
+   "sound": "standin-soft-chime",
+   "at": 45.22
+  }
+ ],
+ "events": [
+  "ev_01 line 1 \"bank\" 0.7s bank: The blue bank, about 600 wide and 600 high, stands from second 0 with its cash store window showing ten equal stacks of cash, and it shudders once to show it is under threat. -> drawn 0.6s x 178..542 y 658..892",
+  "ev_02 line 1 \"fail\" 1.5s labels: A large label 'CAN IT FAIL?' at the top poses the threat. -> drawn 1.4s x 127..952 y 169..350",
+  "ev_03 line 2 \"puts\" 5.0s money: A note marked 100, about 250 wide, flies from Mia at the lower left into the cash store, showing her money goes into the bank. -> drawn 4.8s x 161..418 y 1126..1253",
+  "ev_04 line 2 \"keeps\" 7.2s bank: In the store window only one of ten stack places stays filled and nine are empty outlines, showing how little is kept. -> drawn 7.0s x 186..473 y 663..846",
+  "ev_05 line 2 \"lends\" 8.4s money: Nine stacks of notes stream from the store to the right side, showing that 90 is lent out. -> drawn 8.2s x 251..348 y 676..771",
+  "ev_06 line 3 \"house\" 11.6s labels: A label 'LENT 90' appears over a house on the street. -> drawn 11.4s x 255..825 y 161..358",
+  "ev_07 line 3 \"today\" 14.2s money: A stack of coins sits inside the house behind a closed lock, while Mia waits relaxed at the left. -> drawn 14.0s x 706..893 y 666..934",
+  "ev_08 line 4 \"houses\" 15.6s money: In the right zone a house and a shop, together about 340 wide and 500 high, take the lent cash inside and a lock closes on them, showing it cannot come back quickly. -> drawn 15.4s x 706..993 y 666..963",
+  "ev_09 line 5 \"rumour\" 19.7s people: A whisper bubble passes between people on the street, and their faces and Mia's turn worried. -> drawn 19.6s x 418..914 y 1031..1334",
+  "ev_10 line 6 \"First\" 23.7s people: At the door the first person walks off with a full money bag while the last one, at the right, holds an empty bag about 250 high with its mouth open, showing late comers may get nothing. -> drawn 23.6s x 226..1058 y 1031..1361",
+  "ev_11 line 7 \"hurries\" 28.5s people: Mia, anxious, runs toward the door and several others rush after her, forming a queue along the street to the right. -> drawn 28.4s x 132..486 y 1031..1334",
+  "ev_12 line 8 \"queue\" 31.2s people: More people with phones see the queue and join until it fills the whole street width, showing the queue itself spreads the panic. -> drawn 31.0s x 189..945 y 1031..1334",
+  "ev_13 line 9 \"cash\" 35.5s bank: The last stack in the store window vanishes and the store flashes empty. -> drawn 35.4s x 178..541 y 658..891",
+  "ev_14 line 9 \"sells\" 37.8s money: The house and shop get a slashed price tag and shrink away, giving back only a small pile of cash about 250 wide, showing a sale at a loss. -> drawn 37.6s x 676..993 y 636..960",
+  "ev_15 line 10 \"fail\" 41.5s bank: A big crack splits the bank front and a shutter drops over its door, showing even a healthy bank can fail. -> drawn 41.4s x 266..453 y 755..929",
+  "ev_16 line 11 \"insurance\" 45.2s money: A large protective shield with a tick, about 320 wide and 400 high, appears in the right zone holding coins up to a marked limit line, showing the state's promise to repay. -> drawn 45.4s x 834..885 y 817..882",
+  "ev_17 line 11 \"insurance\" 45.2s labels: A label 'DEPOSIT INSURANCE' appears at the top. -> drawn 45.0s x 129..950 y 194..325",
+  "ev_18 line 12 \"central\" 49.9s money: The shield gives way to a central bank cash case, about 320 wide, in the right zone, which sends a thick stream of notes into the bank's store. -> drawn 49.8s x 536..863 y 626..853",
+  "ev_19 line 12 \"lend\" 51.7s bank: The store window fills with stacks, the crack closes and the shutter lifts, showing the loan of cash rescues the bank. -> drawn 51.6s x 12..496 y 590..1054",
+  "ev_20 line 12 \"central\" 49.9s labels: A label 'CENTRAL BANK' appears at the top. -> drawn 49.8s x 89..990 y 161..358",
+  "ev_21 line 13 \"Mia\" 54.8s people: Mia, smiling and about 270 high, steps out of the queue to her starting spot while the others calmly walk away, showing nobody needs to run. -> drawn 54.6s x 317..1075 y 1031..1334",
+  "ev_22 line 13 \"reason\" 55.8s labels: A label 'NO REASON TO RUN' appears at the top, answering the opening threat. -> drawn 55.6s x 103..976 y 186..333"
+ ],
+ "colours": {
+  "bank": [
+   47,
+   93,
+   168
+  ],
+  "mia": [
+   74,
+   168,
+   234
+  ],
+  "people": [
+   74,
+   168,
+   234
+  ],
+  "ev_01": [
+   255,
+   253,
+   247
+  ],
+  "ev_02": [
+   255,
+   253,
+   247
+  ],
+  "ev_03": [
+   46,
+   158,
+   91
+  ],
+  "ev_04": [
+   255,
+   253,
+   247
+  ],
+  "ev_05": [
+   46,
+   158,
+   91
+  ],
+  "ev_06": [
+   255,
+   253,
+   247
+  ],
+  "ev_07": [
+   107,
+   111,
+   123
+  ],
+  "ev_08": [
+   107,
+   111,
+   123
+  ],
+  "ev_09": [
+   74,
+   168,
+   234
+  ],
+  "ev_10": [
+   74,
+   168,
+   234
+  ],
+  "ev_11": [
+   74,
+   168,
+   234
+  ],
+  "ev_12": [
+   74,
+   168,
+   234
+  ],
+  "ev_13": [
+   255,
+   253,
+   247
+  ],
+  "ev_14": [
+   107,
+   111,
+   123
+  ],
+  "ev_15": [
+   29,
+   59,
+   110
+  ],
+  "ev_16": [
+   29,
+   59,
+   110
+  ],
+  "ev_17": [
+   255,
+   253,
+   247
+  ],
+  "ev_18": [
+   29,
+   59,
+   110
+  ],
+  "ev_19": [
+   29,
+   59,
+   110
+  ],
+  "ev_20": [
+   255,
+   253,
+   247
+  ],
+  "ev_21": [
+   74,
+   168,
+   234
+  ],
+  "ev_22": [
+   255,
+   253,
+   247
+  ]
+ },
+ "texts": [
+  "CAN IT FAIL?",
+  "100",
+  "LENT 90",
+  "?",
+  "SOLD LOW",
+  "DEPOSIT INSURANCE",
+  "CENTRAL BANK",
+  "NO REASON TO RUN"
+ ],
+ "stills": [
+  20,
+  23,
+  27,
+  22,
+  23,
+  22,
+  14,
+  21,
+  26,
+  22,
+  25,
+  23,
+  27
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "looked": [
+  "fix:breaks",
+  "fix:stress",
+  "fix:emph",
+  "fix:beats",
+  "fix:people",
+  "fix:money",
+  "fix-repair:pauses"
+ ],
+ "changed": [
+  "money",
+  "people"
+ ],
+ "named_by_code": [
+  "stress",
+  "emph",
+  "breaks",
+  "beats (events of line 3)",
+  "drawer money",
+  "drawer people"
+ ],
+ "new_before_repair": [
+  "pauses:LENGTH"
+ ],
+ "calls": 7,
+ "dollars": 0.0064,
+ "seconds": 107.8,
+ "length": 60.07,
+ "words_that_moved": 115,
+ "events_moved": 0,
+ "new_faults": [
+  "labels:WORDS:the text \"100\" is too small (5, at least 44)",
+  "labels:WORDS:the text \"rumour\" is too small (7, at least 44)"
+ ],
+ "faults_before": 3,
+ "faults_after": 6
+}

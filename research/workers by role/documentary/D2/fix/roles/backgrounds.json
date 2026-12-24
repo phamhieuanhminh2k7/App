@@ -1,0 +1,42 @@
+{
+ "shots": [
+  {
+   "shot": "S1",
+   "background": "globe",
+   "again": false
+  },
+  {
+   "shot": "S2",
+   "background": "house-at-night",
+   "again": false
+  },
+  {
+   "shot": "S3",
+   "background": "city-street-night",
+   "again": false
+  },
+  {
+   "shot": "S4",
+   "background": "city-street",
+   "again": false
+  },
+  {
+   "shot": "S5",
+   "background": "living-room-lamp",
+   "again": false
+  },
+  {
+   "shot": "S6",
+   "background": "meadow-evening",
+   "again": false
+  }
+ ],
+ "missing": [
+  "S2: no bakery card in the 2d kit; house-at-night is used as the nearest fit (night, lit windows, a house).",
+  "S3: no 2d card showing fire spreading through a city; city-street-night is a stand-in.",
+  "S4: no 2d card of old St Paul's Cathedral or of a burning cathedral; city-street is a stand-in and is ordinary-day, not burning.",
+  "S5: no 2d card of Samuel Pepys or of his diary; living-room-lamp is a stand-in for a man writing alone late in the evening, and shows no fire.",
+  "S6: no 2d card of burnt or burning houses; meadow-evening is a stand-in for a sad aftermath and shows no houses. The house count is for the code card to show.",
+  "Rights: painting-fire-of-london (CC BY-NC 4.0) and photo-old-london-lane (all rights reserved) are the best fits for the fire and old London but are not allowed by the RIGHTS rule."
+ ]
+}

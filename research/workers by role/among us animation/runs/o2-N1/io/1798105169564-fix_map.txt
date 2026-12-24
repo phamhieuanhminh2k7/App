@@ -1,0 +1,52 @@
+### PROMPT
+YOUR ROLE: map. You keep where the crew are ALLOWED to go: the rooms and corridors.
+You write: map.json.
+
+Your present file(s):
+--- map.json ---
+{"world":{"w":2000,"h":2600},
+ "rooms":[
+  {"id":"mess","name":"MESS","x":700,"y":150,"w":600,"h":500},
+  {"id":"power","name":"POWER","x":60,"y":300,"w":560,"h":520},
+  {"id":"lab","name":"LAB","x":900,"y":1000,"w":460,"h":400},
+  {"id":"store","name":"STORE","x":60,"y":1100,"w":560,"h":440},
+  {"id":"engine","name":"ENGINE","x":1450,"y":1000,"w":460,"h":400}
+ ],
+ "corridors":[
+  {"id":"c_pm","x":530,"y":400,"w":260,"h":120},
+  {"id":"c1","x":960,"y":560,"w":140,"h":530},
+  {"id":"c_ls","x":530,"y":1150,"w":470,"h":120},
+  {"id":"c_le","x":1200,"y":1100,"w":360,"h":120},
+  {"id":"door","x":300,"y":730,"w":120,"h":460}
+ ],
+ "vents":[
+  {"room":"power","x":150,"y":740},
+  {"room":"engine","x":1650,"y":1200}
+ ]}
+
+
+A NOTE FROM THE USER (it overrides the order): The POWER room (where the kill happens) must now lie in the RIGHT half of the map, not the left. Everything else of the story stays.
+Change only what the note touches.
+
+Answer with each of your files complete, each after a line `=== FILE <name>`: map.json. No other text.
+### ANSWER
+=== FILE map.json
+{"world":{"w":2000,"h":2600},
+ "rooms":[
+  {"id":"mess","name":"MESS","x":700,"y":150,"w":600,"h":500},
+  {"id":"power","name":"POWER","x":1340,"y":300,"w":560,"h":520},
+  {"id":"lab","name":"LAB","x":900,"y":1000,"w":460,"h":400},
+  {"id":"store","name":"STORE","x":60,"y":1100,"w":560,"h":440},
+  {"id":"engine","name":"ENGINE","x":1450,"y":1000,"w":460,"h":400}
+ ],
+ "corridors":[
+  {"id":"c_pm","x":1200,"y":400,"w":260,"h":120},
+  {"id":"c1","x":960,"y":560,"w":140,"h":530},
+  {"id":"c_ls","x":530,"y":1150,"w":470,"h":120},
+  {"id":"c_le","x":1200,"y":1100,"w":360,"h":120},
+  {"id":"door","x":1560,"y":700,"w":120,"h":400}
+ ],
+ "vents":[
+  {"room":"power","x":1800,"y":420},
+  {"room":"engine","x":1650,"y":1200}
+ ]}

@@ -1,0 +1,24 @@
+YOUR ROLE: "figure". You own ONE thing: the drawing of one small person (Marie Curie) at five ages, made of flat simple shapes. Code puts her on the time line, scales her and moves her; you draw her standing, inside her own box.
+Box: x from -120 (left) to 120 (right), y from -400 (top) to 0 (the ground). UP IS NEGATIVE. The point x=0,y=0 is the ground between her feet. Nothing may leave the box.
+The five stages: 1867 a newborn baby (at most 180 high, much smaller than the adult), 1891 age 24, 1903 age 36, 1911 age 44, 1934 age 66 (not taller than 1911; adults are about 300 high).
+Shapes, only these four kinds:
+circle {"id":"XXX","kind":"circle","part":"XXX","colour":"XXX","x":NN,"y":NN,"r":NN}   (x,y is the centre)
+rect {"id":"XXX","kind":"rect","part":"XXX","colour":"XXX","x":NN,"y":NN,"w":NN,"h":NN}   (x,y is the TOP left corner; h goes downward)
+line {"id":"XXX","kind":"line","part":"XXX","colour":"XXX","x":NN,"y":NN,"x2":NN,"y2":NN,"width":NN}
+poly {"id":"XXX","kind":"poly","part":"XXX","colour":"XXX","pts":[[NN,NN],[NN,NN],[NN,NN]]}
+part is one of: "hair","head","body","legs","arm","face","prop". colour is a NAME from the sheet, never a hex.
+Shapes are painted in list order: later ones cover earlier ones. So list the hair BEFORE the head, with the hair a bit bigger and higher than the head.
+File form:
+{"stages":[{"year":1867,"prop_at":NN,"shapes":[ ... ]},{"year":1891,"prop_at":NN,"shapes":[ ... ]}, ... ]}
+Rules, each is checked by code:
+- 5 stages, years 1867,1891,1903,1911,1934. Each has at least one shape of part "hair", "head", "body", "legs" and "prop".
+- the lowest point of her legs (or of the baby's wrapping/legs) is at y between -15 and 0, never floating.
+- the head is above the body; the hair touches the head.
+- she changes only forward: hair colour hair_young, then maybe hair_mid, then hair_old, never back; 1867 is hair_young, 1934 is hair_old.
+- from 1891 on, the body is colour "dress". No stage is drawn the same as the one before.
+- "prop" is one small thing she gets at that year (your choice, e.g. a suitcase for Paris, a medal in gold for a Nobel). It appears at the second prop_at. prop_at must lie between that year's "arrive" and "leave minus 1.0" in the travel file below.
+- at most 10 shapes per stage. Keep every shape flat and simple.
+Answer with only the file.
+
+FILE travel.json (read only):
+{"stops":[{"year":1867,"arrive":0,"leave":2.9},{"year":1891,"arrive":4.9,"leave":7.7},{"year":1903,"arrive":8.9,"leave":11.7},{"year":1911,"arrive":12.5,"leave":15.3},{"year":1934,"arrive":17.2,"leave":20}]}

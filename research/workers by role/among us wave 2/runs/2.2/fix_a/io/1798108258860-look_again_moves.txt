@@ -1,0 +1,29 @@
+### PROMPT
+You hold one thing for the whole video: WHERE EVERYBODY GOES.
+=== FILE map.json (given, do not repeat)
+{"rooms":[{"name":"ENGINE","col":0,"row":0,"props":["engine","wires"]},{"name":"NAVIGATION","col":1,"row":0,"props":["console","screen"]},{"name":"WEAPONS","col":2,"row":0,"props":["crate","console"]},{"name":"STORAGE","col":0,"row":1,"props":["crate","tank"]},{"name":"MEETING","col":1,"row":1,"props":["table","screen"]},{"name":"LIFT","col":2,"row":1,"props":["wires","console"]},{"name":"MEDBAY","col":0,"row":2,"props":["bed","plant"]},{"name":"REACTOR","col":1,"row":2,"props":["reactor","wires"]},{"name":"OXYGEN","col":2,"row":2,"props":["plant","tank"]}],"links":[["ENGINE","NAVIGATION"],["NAVIGATION","WEAPONS"],["ENGINE","STORAGE"],["NAVIGATION","MEETING"],["WEAPONS","LIFT"],["STORAGE","MEETING"],["MEETING","LIFT"],["STORAGE","MEDBAY"],["MEETING","REACTOR"],["REACTOR","OXYGEN"],["LIFT","OXYGEN"]],"meeting":"MEETING"}
+=== FILE cast.json (given, do not repeat)
+{"crew":[{"name":"MARA","colour":"blue"},{"name":"KOJI","colour":"green"},{"name":"IVAN","colour":"yellow"},{"name":"NADIA","colour":"purple"},{"name":"LENO","colour":"orange"},{"name":"SORA","colour":"pink"},{"name":"TOBI","colour":"red"},{"name":"EMMA","colour":"cyan"}],"impostor":"TOBI"}
+=== FILE story.json (given, do not repeat)
+{"tasks":[{"who":"MARA","room":"ENGINE","t0":5,"t1":9},{"who":"IVAN","room":"STORAGE","t0":6,"t1":11},{"who":"NADIA","room":"REACTOR","t0":6,"t1":10},{"who":"LENO","room":"OXYGEN","t0":7,"t1":12}],"lights":{"off":14,"on":19},"kill1":{"t":17,"victim":"KOJI","room":"MEDBAY"},"found":{"t":22,"by":"EMMA"},"meeting":{"t":24},"votes":[{"t":29,"who":"MARA","for":"IVAN"},{"t":30,"who":"IVAN","for":"TOBI"},{"t":31,"who":"NADIA","for":"IVAN"},{"t":32,"who":"LENO","for":"SORA"},{"t":33,"who":"SORA","for":"IVAN"},{"t":34,"who":"TOBI","for":"EMMA"},{"t":35,"who":"EMMA","for":"TOBI"}],"eject":{"t":37,"who":"IVAN"},"kill2":{"t":45,"victim":"LENO","room":"LIFT"},"end":{"t":50}}
+
+Write this file:
+FILE moves.json: WHO GOES WHERE, by room name. {"moves":[{"who":"<name>","t":<second he SETS OFF>,"room":"<ROOM>"}, ...]}
+All 8 start in the meeting room at second 0. A walk to a neighbour room takes about 1.7 s, each further room about 1.5 s more. He stays until his next move.
+Code seats everyone for the meeting and puts the living back in the meeting room 4 s after the ejection: give no moves for that.
+The story (given) must come true: each task-doer is in his room at t0 and stays to t1; impostor AND victim are in the kill room at the kill
+(set off early enough); nobody else is in that room from 1 s before to 1.5 s after a kill; the impostor leaves after kill1; the finder arrives
+in the kill1 room at found.t and not before. Also move the others around so the station feels alive (2 to 3 moves per person, before and after the meeting).
+
+Your file now:
+{"moves": [{"who": "EMMA", "t": 1.0, "room": "NAVIGATION"}, {"who": "MARA", "t": 1.5, "room": "ENGINE"}, {"who": "SORA", "t": 2.0, "room": "NAVIGATION"}, {"who": "KOJI", "t": 3.0, "room": "NAVIGATION"}, {"who": "LENO", "t": 3.5, "room": "OXYGEN"}, {"who": "IVAN", "t": 4.0, "room": "STORAGE"}, {"who": "NADIA", "t": 4.0, "room": "REACTOR"}, {"who": "SORA", "t": 9.0, "room": "REACTOR"}, {"who": "MARA", "t": 10.0, "room": "NAVIGATION"}, {"who": "NADIA", "t": 11.0, "room": "OXYGEN"}, {"who": "IVAN", "t": 11.5, "room": "MEDBAY"}, {"who": "TOBI", "t": 12.0, "room": "WEAPONS"}, {"who": "KOJI", "t": 12.5, "room": "WEAPONS"}, {"who": "TOBI", "t": 17.5, "room": "LIFT"}, {"who": "EMMA", "t": 20.4, "room": "WEAPONS"}, {"who": "MARA", "t": 42.0, "room": "STORAGE"}, {"who": "NADIA", "t": 42.0, "room": "STORAGE"}, {"who": "SORA", "t": 42.0, "room": "NAVIGATION"}, {"who": "EMMA", "t": 42.0, "room": "REACTOR"}, {"who": "LENO", "t": 43.3, "room": "LIFT"}, {"who": "TOBI", "t": 43.3, "room": "LIFT"}]}
+
+The owner watched the video and says: "the kill should happen in another room".
+Another file was changed for this. Code now finds in yours:
+- KOJI must be in MEDBAY at 16.4 s (kill1); by the moves he is in WEAPONS
+- TOBI must be in MEDBAY at 16.7 s (kill1); by the moves he is in WEAPONS
+- EMMA must be in MEDBAY at 22.0 s (found) and not before that; by the moves he is in WEAPONS
+- IVAN is in MEDBAY at the time of kill1 (17 s); nobody else may be there from 1 s before to 1.5 s after
+Change only what these need. Answer with the whole file.
+### ANSWER
+{"moves": [{"who": "EMMA", "t": 1.0, "room": "NAVIGATION"}, {"who": "MARA", "t": 1.5, "room": "ENGINE"}, {"who": "SORA", "t": 2.0, "room": "NAVIGATION"}, {"who": "KOJI", "t": 3.0, "room": "NAVIGATION"}, {"who": "LENO", "t": 3.5, "room": "OXYGEN"}, {"who": "IVAN", "t": 4.0, "room": "STORAGE"}, {"who": "NADIA", "t": 4.0, "room": "REACTOR"}, {"who": "SORA", "t": 9.0, "room": "REACTOR"}, {"who": "MARA", "t": 10.0, "room": "NAVIGATION"}, {"who": "KOJI", "t": 10.5, "room": "MEDBAY"}, {"who": "NADIA", "t": 11.0, "room": "OXYGEN"}, {"who": "IVAN", "t": 11.5, "room": "REACTOR"}, {"who": "TOBI", "t": 12.0, "room": "MEDBAY"}, {"who": "EMMA", "t": 17.3, "room": "MEDBAY"}, {"who": "TOBI", "t": 17.5, "room": "LIFT"}, {"who": "MARA", "t": 42.0, "room": "STORAGE"}, {"who": "NADIA", "t": 42.0, "room": "STORAGE"}, {"who": "SORA", "t": 42.0, "room": "NAVIGATION"}, {"who": "EMMA", "t": 42.0, "room": "REACTOR"}, {"who": "LENO", "t": 43.3, "room": "LIFT"}, {"who": "TOBI", "t": 43.3, "room": "LIFT"}]}

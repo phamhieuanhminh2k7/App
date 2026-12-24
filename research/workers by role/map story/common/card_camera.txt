@@ -1,0 +1,7 @@
+CAMERA: "camera": [ {"at": 0, "look": [lon,lat], "wide": 3000}, {"at": "Africa-1", "look": [20,0], "wide": 9000, "take": 1.4}, ... ] in order of time; the first has "at": 0.
+- "look": a point [lon,lat] or a LIST of points (all are fitted into the picture; then you may leave "wide" out).
+- "wide": kilometres across the picture: 8200 = the globe fills the picture, 10500 = whole globe with air (never more), 4000 a continent, 2000 a region, 1200 a big country.
+- "take": seconds the move lasts, it BEGINS at "at". A move must end before the next begins, and should end about 0.2 s before the word it is for. Too fast is a fault: a long jump needs take 1.4 to 2.0. Rest at least a second between two moves.
+- "tilt": 0 to 45, only when near. "cut": true jumps at once. "follow": "route" instead of "look": the camera rides with the tip of the line whose "name" is "route" (give "wide", 4000 to 6000 for an ocean).
+- A place is seen only if it is on the near half of the globe and inside the picture's free area (x 60-1020, y 120-1150). Seen from the side, places far from "look" fall off; look from above the middle of what must be seen.
+- Something new should happen every 2 to 3 seconds; far, near, far.

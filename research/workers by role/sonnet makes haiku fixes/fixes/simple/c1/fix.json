@@ -1,0 +1,28 @@
+{
+ "name": "c1",
+ "note": "simple",
+ "who": "haiku table",
+ "answers": [
+  "ask",
+  "files"
+ ],
+ "retries": 0,
+ "question": "Which is the second scene: the coolant and freezing spray (lines 3-4), or the lens sequence from the spray to the condenser (lines 4-8)?",
+ "dollars": 0.00223,
+ "seconds": 12.8,
+ "calls": 2,
+ "sonnet_dollars": 0,
+ "new_faults": [],
+ "old_table_broke": false,
+ "unasked_parts": [
+  "compressor",
+  "coolant",
+  "evaporator"
+ ],
+ "unasked_seconds": 18,
+ "seconds_words_differ": 0,
+ "looks": 62,
+ "did": {
+  "shapes_line2_x": 1.0
+ }
+}

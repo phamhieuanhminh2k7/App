@@ -1,0 +1,91 @@
+{
+ "n": 12,
+ "faults": [
+  {
+   "type": "CODE",
+   "id": "role:look",
+   "msg": "does not parse: Unexpected token ':'",
+   "at": 0,
+   "frames": 201
+  },
+  {
+   "type": "CODE",
+   "id": "role:motion",
+   "msg": "Cannot read properties of undefined (reading 'pot')",
+   "at": 0,
+   "frames": 200
+  },
+  {
+   "type": "PRODUCT",
+   "id": "product",
+   "msg": "no product (no shape in product/body) in hook",
+   "at": 0.5,
+   "frames": 170
+  },
+  {
+   "type": "WORDS",
+   "id": "headline",
+   "msg": "the name SIPPO is not in the hook",
+   "at": 0,
+   "frames": 5
+  },
+  {
+   "type": "MOVE",
+   "id": "headline",
+   "msg": "hook: no headline words in the first 0.5 s",
+   "at": 0,
+   "frames": 4
+  },
+  {
+   "type": "PICTURE",
+   "id": "pic1",
+   "msg": "pic1 is not on screen for 2 s in p1",
+   "at": 3,
+   "frames": 1
+  },
+  {
+   "type": "PICTURE",
+   "id": "pic2",
+   "msg": "pic2 is not on screen for 2 s in p2",
+   "at": 6.5,
+   "frames": 1
+  },
+  {
+   "type": "PICTURE",
+   "id": "pic3",
+   "msg": "pic3 is not on screen for 2 s in p3",
+   "at": 10,
+   "frames": 1
+  },
+  {
+   "type": "WORDS",
+   "id": "price",
+   "msg": "$24 is not in the price moment",
+   "at": 13.5,
+   "frames": 2
+  },
+  {
+   "type": "MOVE",
+   "id": "price",
+   "msg": "price: no price words in the first 0.5 s",
+   "at": 13.5,
+   "frames": 1
+  },
+  {
+   "type": "WORDS",
+   "id": "button",
+   "msg": "no button with words in the end",
+   "at": 16,
+   "frames": 2
+  },
+  {
+   "type": "MOVE",
+   "id": "button",
+   "msg": "end: no button words in the first 0.5 s",
+   "at": 16,
+   "frames": 1
+  }
+ ],
+ "summary": "hook 0-3 s, move pop: \np1 3-6.5 s, move slide_left: \np2 6.5-10 s, move rise: \np3 10-13.5 s, move slide_right: \nprice 13.5-16 s, move drop: \nend 16-20 s, move fade: \n",
+ "ratio": null
+}

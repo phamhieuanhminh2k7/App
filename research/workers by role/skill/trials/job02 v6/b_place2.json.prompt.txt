@@ -1,0 +1,39 @@
+THE ONE THING: the cat gets the milk only by looking sad. The fridge stays shut while it waits, tries and fails; only after the sad face does the door open and the milk come.
+THE SHEET: panel 1000x1400, floor y=1250. Ready drawings (made already, do not draw), with the box each covers around its own 0,0 [left, top, right, bottom] at scale 1: {"cat_body": [-192, -654, 246, 4], "face_wait": [-88, -504, 88, -371], "face_try": [-100, -545, 145, -351], "face_fail": [-104, -486, 104, -352], "face_sad": [-120, -553, 120, -363], "fridge_closed": [-185, -865, 185, 5], "fridge_open": [-185, -865, 335, 25], "milk": [-64, -208, 64, 4]}. A part placed at x,y,scale covers x+left*scale .. x+right*scale sideways and y+top*scale .. y+bottom*scale upwards. Code places the speech bubbles itself; give no bubble position.
+Backgrounds: #f7d9a8 (panel 1), #f3c9b0 (2), #c9c6e0 (3), #bfe0c5 (4).
+
+You write where the cat, fridge and milk are in each panel, when things happen and what the cat says. ORDER: A 20 second comic in four panels: a cat waits for the fridge to open, tries to open it, fails, gets the milk by looking sad. One panel at a time, speech bubbles, the camera moves panel to panel.
+
+What each panel MEANS to happen:
+1 wait: the cat sits well left of the fridge, looks at it, shifts or hops a little once, says it is waiting.
+2 try: the cat walks up until its box touches the fridge's box (but overlaps it by less than 35%), then jumps or tugs; straining.
+3 fail: the cat drops back away from the fridge, slumps; defeated.
+4 sad: the cat looks sad at once (face "sad" from second 0), then the door opens, then the milk appears beside the cat, within 150 of it, not hidden in front of or behind the cat.
+The cat is always with the fridge: both are in every panel. The fridge stays at the same x in every panel.
+
+THE FILE:
+{"panels": [ four of: {"seconds":5, "background":"#rrggbb",
+  "cat": {"x":300, "y":1250, "scale":1.0, "face":[[0,"wait"]], "move":[[2.0,300,1200],[2.5,300,1250]]},
+  "fridge": {"x":740, "y":1250, "scale":1.0, "door":[[0,"closed"]]},
+  "milk": null or {"x":500,"y":1250,"scale":1.0,"appears":3.0},
+  "bubbles": [{"text":"...", "start":0.5, "end":3.0}] } ]
+A panel is 1000 wide and 1400 high, its floor is y=1250. Times are seconds counted from the start of that panel. "face" is a list of [second, "wait"|"try"|"fail"|"sad"]; "door" a list of [second, "closed"|"open"]; "move" a list of [second, x, y] the cat slides to (empty if it stays).,
+"note": ""}
+Only these keys and these face and door names exist.
+
+RULES:
+- Exactly four panels; their seconds add to 20; each 3 to 8.
+- Panel 1 has the face "wait", panel 2 "try", panel 3 "fail", panel 4 "sad".
+- The cat's scale is the same in all panels (within 10%), so is the fridge's. The fridge stands at y=1250. The cat's feet are at y=1250 at the start and end of each panel.
+- Cat and fridge stay wholly inside the panel. The cat overlaps the fridge by at most 35% of the cat's own box.
+- Panel 2: the cat moves, and reaches the fridge (their boxes come within 30).
+- Panels 1 to 3: the fridge door stays closed and there is no milk. Panel 4: the door opens and the milk appears, each 1 s or more after the sad face starts; the milk appears at least 1.5 s before the end, wholly inside the panel, and within 150 sideways of the cat.
+- In a panel nothing stays unchanged for more than 3 s.
+- Each panel has 1 or 2 speech bubbles, at least 4 in all, never two at the same time. A bubble has 1 to 6 words, at most 32 letters, inside its panel's seconds, shown for at least 1.5 s and at least 0.4 s per word plus 0.6 s.
+Check every rule before you answer. Answer with only the JSON.
+
+YOUR FILE:
+{"panels":[{"seconds":5,"background":"#f7d9a8","cat":{"x":200,"y":1250,"scale":1.0,"face":[[0,"wait"]],"move":[[2.0,200,1200],[2.5,200,1250]]},"fridge":{"x":640,"y":1250,"scale":1.0,"door":[[0,"closed"]]},"milk":null,"bubbles":[{"text":"I am waiting here.","start":0.5,"end":3.0}],"note":""},{"seconds":5,"background":"#f3c9b0","cat":{"x":200,"y":1250,"scale":1.0,"face":[[0,"try"]],"move":[[1.0,320,1250],[2.5,320,1200],[3.5,320,1250]]},"fridge":{"x":640,"y":1250,"scale":1.0,"door":[[0,"closed"]]},"milk":null,"bubbles":[{"text":"Open up, please!","start":0.5,"end":2.5}],"note":""},{"seconds":5,"background":"#c9c6e0","cat":{"x":320,"y":1250,"scale":1.0,"face":[[0,"fail"]],"move":[[1.0,200,1250],[3.5,210,1250]]},"fridge":{"x":640,"y":1250,"scale":1.0,"door":[[0,"closed"]]},"milk":null,"bubbles":[{"text":"It won't open.","start":0.5,"end":2.5}],"note":""},{"seconds":5,"background":"#bfe0c5","cat":{"x":210,"y":1250,"scale":1.0,"face":[[0,"sad"]],"move":[]},"fridge":{"x":640,"y":1250,"scale":1.0,"door":[[0,"closed"],[1.5,"open"]]},"milk":{"x":340,"y":1250,"scale":1.0,"appears":2.5},"bubbles":[{"text":"Please...I'm hungry.","start":0.3,"end":2.3},{"text":"Milk, finally!","start":3.0,"end":4.6}],"note":""}]}
+
+Change only this, every other row stays letter for letter, answer with the whole file:
+- The milk is drawn over the cat's right side and foot, so it looks pasted onto the belly. Move the cat from x=210 to x=200 and the milk from x=340 to x=350. The milk then sits beside the body, toward the open fridge, and is still within 150 of the cat.

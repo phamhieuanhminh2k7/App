@@ -1,0 +1,99 @@
+{
+ "beats": [
+  {
+   "sentence": "S1",
+   "camera_moves_on": "In",
+   "appears": [
+    {
+     "what": "dot Lisbon",
+     "at": "Lisbon",
+     "until": null
+    },
+    {
+     "what": "name Lisbon",
+     "at": "Lisbon",
+     "until": null
+    },
+    {
+     "what": "ship",
+     "at": "Lisbon",
+     "until": null
+    }
+   ]
+  },
+  {
+   "sentence": "S2",
+   "camera_moves_on": "India#2",
+   "appears": [
+    {
+     "what": "dot Calicut",
+     "at": "India#2",
+     "until": null
+    },
+    {
+     "what": "name Calicut",
+     "at": "India#2",
+     "until": null
+    },
+    {
+     "what": "straight line Lisbon to Calicut",
+     "at": "is",
+     "until": "But"
+    },
+    {
+     "what": "label 8,800 km",
+     "at": "8,800",
+     "until": "But"
+    }
+   ]
+  },
+  {
+   "sentence": "S3",
+   "camera_moves_on": "Africa",
+   "appears": [
+    {
+     "what": "sea route",
+     "at": "But",
+     "until": null
+    }
+   ]
+  },
+  {
+   "sentence": "S4",
+   "camera_moves_on": "November",
+   "appears": [
+    {
+     "what": "dot Cape of Good Hope",
+     "at": "Cape",
+     "until": null
+    },
+    {
+     "what": "name Cape of Good Hope",
+     "at": "Cape",
+     "until": null
+    }
+   ]
+  },
+  {
+   "sentence": "S5",
+   "camera_moves_on": "April",
+   "appears": [
+    {
+     "what": "dot Malindi",
+     "at": "Malindi",
+     "until": null
+    },
+    {
+     "what": "name Malindi",
+     "at": "Malindi",
+     "until": null
+    }
+   ]
+  },
+  {
+   "sentence": "S6",
+   "camera_moves_on": "Twenty-six",
+   "appears": []
+  }
+ ]
+}

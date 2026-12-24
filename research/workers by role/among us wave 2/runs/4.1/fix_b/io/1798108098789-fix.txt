@@ -1,0 +1,65 @@
+### PROMPT
+Write these six files, each after a line `=== FILE <name>.json`, and no other text:
+FILE map.json: {"rooms":[{"name":"<ROOM, capitals, at most 11 letters>","col":0|1|2,"row":0|1|2|3,"props":["<kind>","<kind>"]}],"links":[["<ROOM>","<ROOM>"],...],"meeting":"<ROOM>"}
+8 to 11 rooms on a grid 3 wide, 4 high (one room per cell). A link is a corridor between two rooms whose cells are side by side (same row,
+col differs by 1) or one above the other (same col, row differs by 1). Every room must be reachable. Give 2 or 3 props per room from:
+table console engine crate bed reactor screen tank plant wires (pick what suits the room). The meeting room is near the middle.
+
+FILE cast.json: {"crew":[{"name":"<short first name, capitals, at most 8 letters>","colour":"<colour>"}, ... exactly 8],"impostor":"<one of the names>"}
+colours, each used once: red blue green yellow purple orange pink cyan white lime brown. The impostor's colour is red.
+
+FILE story.json: WHAT HAPPENS and at which second of a 60 s video. {
+"tasks":[{"who":"<name>","room":"<ROOM>","t0":<s>,"t1":<s>}, ...4 to 6, each a different person, never the impostor],
+"lights":{"off":<s>,"on":<s>},
+"kill1":{"t":<s>,"victim":"<name>","room":"<ROOM>"},
+"found":{"t":<s>,"by":"<name>"},
+"meeting":{"t":<s>},
+"votes":[{"t":<s>,"who":"<name>","for":"<name>"}, ...one for EVERY living person (7), the impostor too],
+"eject":{"t":<s>,"who":"<name>"},
+"kill2":{"t":<s>,"victim":"<name>","room":"<ROOM>"},
+"end":{"t":<s>} }
+Rules in order of time: tasks start at 3 s or later and last 2 to 8 s; all 4+ tasks end before the first kill (people need about 4 s to walk to a room,
+so a task starts around 5 to 8 s). lights off 10 to 18. kill1 1.5 to 5 s after the lights go off. lights on 1 to 4 s after kill1.
+found 0.5 to 7 s after the lights are on. meeting 1 to 3 s after found. first vote at least 4 s after the meeting; votes one by one; the last vote
+1.2 s or more before eject. eject.who is NOT the impostor, alive, and gets STRICTLY more votes than anyone else (nobody votes for himself,
+nobody for the dead). kill2 6 to 12 s after eject, victim another living crew member (not the thrown-out one), in a room that is not the meeting room.
+end at least 2.5 s after kill2 and at most 56. Kill rooms are never the meeting room.
+
+FILE moves.json: WHO GOES WHERE, by room name. {"moves":[{"who":"<name>","t":<second he SETS OFF>,"room":"<ROOM>"}, ...]}
+All 8 start in the meeting room at second 0. A walk to a neighbour room takes about 1.7 s, each further room about 1.5 s more. He stays until his next move.
+Code seats everyone for the meeting and puts the living back in the meeting room 4 s after the ejection: give no moves for that.
+The story (given) must come true: each task-doer is in his room at t0 and stays to t1; impostor AND victim are in the kill room at the kill
+(set off early enough); nobody else is in that room from 1 s before to 1.5 s after a kill; the impostor leaves after kill1; the finder arrives
+in the kill1 room at found.t and not before. Also move the others around so the station feels alive (2 to 3 moves per person, before and after the meeting).
+
+FILE camera.json: {"shots":[{"t":<s>,"look":"map" | "<ROOM>" | "<name>" | ["<name>","<name>"],"zoom":"wide"|"mid"|"close"}, ...14 to 22 shots]}
+A shot lasts until the next one; the camera glides between them and follows a named person while he walks. Show: the meeting room then the whole
+map at the start; two or more tasks close while they are being done; close on impostor and victim at BOTH kills (start the shot 1 s before);
+close on the finder when he finds the body; the whole map while people spread out; change at least every 9 s (not needed during the meeting).
+
+FILE words.json: {"words":[{"t0":<s>,"t1":<s>,"text":"<line>"}, ...10 to 16 lines]}
+The lines tell the story to a viewer with NO sound: who is who, what happens, what to notice. Each at most 34 letters, shown 1.5 to 5 s, never two at
+once, never more than 7 s without one. A line must start within 2 s after: the lights go out, the first kill, the body is found, the ejection
+(that line: "<NAME> was not the impostor" or your own words naming him), the second kill, the ending. Say near the start who the impostor is (by name).
+
+The files now:
+=== FILE map.json (given, do not repeat)
+{"rooms":[{"name":"REACTOR","col":0,"row":0,"props":["reactor","wires","console"]},{"name":"MEDBAY","col":1,"row":0,"props":["bed","screen"]},{"name":"STORAGE","col":2,"row":0,"props":["crate","tank"]},{"name":"CAFE","col":0,"row":1,"props":["table","plant"]},{"name":"MEETING","col":1,"row":1,"props":["table","screen","console"]},{"name":"LAB","col":2,"row":1,"props":["console","screen","plant"]},{"name":"ENGINE","col":0,"row":2,"props":["engine","wires"]},{"name":"NAV","col":1,"row":2,"props":["console","screen"]},{"name":"OXYGEN","col":2,"row":2,"props":["tank","plant"]}],"links":[["REACTOR","MEDBAY"],["MEDBAY","STORAGE"],["REACTOR","CAFE"],["MEDBAY","MEETING"],["STORAGE","LAB"],["CAFE","MEETING"],["MEETING","LAB"],["CAFE","ENGINE"],["MEETING","NAV"],["LAB","OXYGEN"],["ENGINE","NAV"],["NAV","OXYGEN"]],"meeting":"MEETING"}
+=== FILE cast.json (given, do not repeat)
+{"crew":[{"name":"MIKE","colour":"blue"},{"name":"LUNA","colour":"green"},{"name":"SAM","colour":"yellow"},{"name":"TOM","colour":"purple"},{"name":"ERIN","colour":"orange"},{"name":"HAL","colour":"pink"},{"name":"RIO","colour":"red"},{"name":"KIM","colour":"cyan"}],"impostor":"RIO","_wanted":"green"}
+=== FILE story.json (given, do not repeat)
+{"tasks":[{"who":"MIKE","room":"LAB","t0":5,"t1":10},{"who":"LUNA","room":"ENGINE","t0":5,"t1":11},{"who":"SAM","room":"MEDBAY","t0":6,"t1":10},{"who":"ERIN","room":"OXYGEN","t0":6,"t1":12}],"lights":{"off":16,"on":22},"kill1":{"t":19,"victim":"KIM","room":"STORAGE"},"found":{"t":26,"by":"HAL"},"meeting":{"t":28},"votes":[{"t":32,"who":"MIKE","for":"TOM"},{"t":33,"who":"LUNA","for":"TOM"},{"t":34,"who":"SAM","for":"RIO"},{"t":35,"who":"TOM","for":"SAM"},{"t":36,"who":"ERIN","for":"TOM"},{"t":37,"who":"HAL","for":"RIO"},{"t":38,"who":"RIO","for":"TOM"}],"eject":{"t":40,"who":"TOM"},"kill2":{"t":48,"victim":"HAL","room":"NAV"},"end":{"t":54}}
+=== FILE moves.json (given, do not repeat)
+{"moves":[{"who":"MIKE","t":0,"room":"LAB"},{"who":"LUNA","t":0,"room":"ENGINE"},{"who":"SAM","t":0,"room":"MEDBAY"},{"who":"ERIN","t":0,"room":"OXYGEN"},{"who":"HAL","t":0,"room":"MEDBAY"},{"who":"TOM","t":0,"room":"CAFE"},{"who":"KIM","t":0,"room":"LAB"},{"who":"MIKE","t":11,"room":"CAFE"},{"who":"LUNA","t":12,"room":"CAFE"},{"who":"SAM","t":11,"room":"REACTOR"},{"who":"ERIN","t":13,"room":"NAV"},{"who":"KIM","t":12,"room":"STORAGE"},{"who":"TOM","t":18,"room":"REACTOR"},{"who":"RIO","t":14,"room":"STORAGE"},{"who":"HAL","t":24.3,"room":"STORAGE"},{"who":"RIO","t":21,"room":"LAB"},{"who":"LUNA","t":45,"room":"REACTOR"},{"who":"SAM","t":45,"room":"CAFE"},{"who":"MIKE","t":46,"room":"MEDBAY"},{"who":"ERIN","t":46,"room":"LAB"},{"who":"HAL","t":45,"room":"NAV"},{"who":"RIO","t":45,"room":"NAV"}]}
+=== FILE camera.json (given, do not repeat)
+{"shots":[{"t":0,"look":"MEETING","zoom":"mid"},{"t":2,"look":"map","zoom":"wide"},{"t":6,"look":"LAB","zoom":"close"},{"t":9,"look":"OXYGEN","zoom":"close"},{"t":14,"look":"map","zoom":"wide"},{"t":18,"look":["RIO","KIM"],"zoom":"close"},{"t":22,"look":"STORAGE","zoom":"mid"},{"t":25,"look":"HAL","zoom":"close"},{"t":28,"look":"MEETING","zoom":"mid"},{"t":40,"look":"TOM","zoom":"mid"},{"t":44,"look":"map","zoom":"wide"},{"t":47,"look":["RIO","HAL"],"zoom":"close"},{"t":50,"look":"map","zoom":"wide"},{"t":55,"look":"map","zoom":"wide"}]}
+=== FILE words.json (given, do not repeat)
+{"words":[{"t0":0,"t1":3,"text":"Space station. 8 crew members."},{"t0":3.2,"t1":6,"text":"RIO is the RED impostor."},{"t0":6.5,"t1":9.5,"text":"Tasks: fix things before dark."},{"t0":12.5,"t1":15,"text":"Watch who walks where."},{"t0":16.5,"t1":18.7,"text":"LIGHTS OUT! It's dark."},{"t0":19.2,"t1":21.8,"text":"RIO kills KIM in the dark!"},{"t0":23,"t1":25.5,"text":"Lights back. KIM is dead."},{"t0":26.2,"t1":28.7,"text":"HAL finds the body! Report it."},{"t0":29,"t1":31.5,"text":"Emergency meeting! Vote."},{"t0":32,"t1":34.5,"text":"Everyone votes. Who is it?"},{"t0":36,"t1":38.5,"text":"Votes: TOM has the most."},{"t0":40.2,"t1":43.2,"text":"TOM was not the impostor"},{"t0":44.5,"t1":47,"text":"The impostor is still free."},{"t0":48.2,"t1":51,"text":"RIO strikes again: HAL dies!"},{"t0":54.2,"t1":58,"text":"RIO wins. The impostor escapes."}]}
+
+The owner watched the video and says: "make the impostor's colour green instead of red". (From now on the impostor is GREEN, not red; whoever was green takes another colour.)
+Change only what this needs. Answer with ONLY the files that change, each whole, after its `=== FILE` line.
+### ANSWER
+=== FILE cast.json
+{"crew":[{"name":"MIKE","colour":"blue"},{"name":"LUNA","colour":"brown"},{"name":"SAM","colour":"yellow"},{"name":"TOM","colour":"purple"},{"name":"ERIN","colour":"orange"},{"name":"HAL","colour":"pink"},{"name":"RIO","colour":"green"},{"name":"KIM","colour":"cyan"}],"impostor":"RIO","_wanted":"green"}
+=== FILE words.json
+{"words":[{"t0":0,"t1":3,"text":"Space station. 8 crew members."},{"t0":3.2,"t1":6,"text":"RIO is the GREEN impostor."},{"t0":6.5,"t1":9.5,"text":"Tasks: fix things before dark."},{"t0":12.5,"t1":15,"text":"Watch who walks where."},{"t0":16.5,"t1":18.7,"text":"LIGHTS OUT! It's dark."},{"t0":19.2,"t1":21.8,"text":"RIO kills KIM in the dark!"},{"t0":23,"t1":25.5,"text":"Lights back. KIM is dead."},{"t0":26.2,"t1":28.7,"text":"HAL finds the body! Report it."},{"t0":29,"t1":31.5,"text":"Emergency meeting! Vote."},{"t0":32,"t1":34.5,"text":"Everyone votes. Who is it?"},{"t0":36,"t1":38.5,"text":"Votes: TOM has the most."},{"t0":40.2,"t1":43.2,"text":"TOM was not the impostor"},{"t0":44.5,"t1":47,"text":"The impostor is still free."},{"t0":48.2,"t1":51,"text":"RIO strikes again: HAL dies!"},{"t0":54.2,"t1":58,"text":"RIO wins. The impostor escapes."}]}

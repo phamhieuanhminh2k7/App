@@ -1,0 +1,29 @@
+{
+ "lines": [
+  {
+   "text": "Ninety-seven percent of Norway's new cars sold plug in.",
+   "s": 0.3,
+   "e": 3.8
+  },
+  {
+   "text": "It started tiny: one-point-four percent in 2011. By 2015, twenty-two percent.",
+   "s": 4.2,
+   "e": 8.4
+  },
+  {
+   "text": "It raced to the top: seventy-five by 2020, ninety-seven by 2025.",
+   "s": 8.8,
+   "e": 13.0
+  },
+  {
+   "text": "China is at fifty-three percent, well behind Norway's ninety-seven.",
+   "s": 13.4,
+   "e": 16.4
+  },
+  {
+   "text": "The world is twenty-five percent, further behind.",
+   "s": 16.8,
+   "e": 19.4
+  }
+ ]
+}

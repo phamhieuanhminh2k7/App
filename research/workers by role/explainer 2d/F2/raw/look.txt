@@ -1,0 +1,1 @@
+{"ok": false, "role": "actor", "change": "At 4s and 5.4s, raise the person box top from y 573 and y 560 to about y 265 so the hand overlaps the handle box (x 626-688, y 265-344) during the 3-5.6s push line."}

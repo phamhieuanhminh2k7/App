@@ -1,0 +1,68 @@
+{
+ "faults": [
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "marks",
+   "text": "CUT OFF: thing 2 (dot \"Lisbon\") at 2.8 s runs over the edge of the picture (x 11-165, y 640-692; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: ONE OVER THE OTHER",
+   "owner": "marks",
+   "text": "ONE OVER THE OTHER: thing 3 (measure \"8,800 km\") and thing 2 (dot \"Lisbon\") at 4.0 s"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "marks",
+   "text": "CUT OFF: thing 6 (dot \"Calicut\") at 6.7 s runs over the edge of the picture (x 885-1065, y 651-703; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "marks",
+   "text": "CUT OFF: thing 8 (label \"Atlantic Ocean\") at 9.8 s runs over the edge of the picture (x -145-258, y 845-896; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "marks",
+   "text": "CUT OFF: thing 4 (dot \"Cape of Good Hope\") at 12.2 s runs over the edge of the picture (x 1-439, y 874-925; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "marks",
+   "text": "CUT OFF: thing 5 (dot \"Malindi\") at 17.6 s runs over the edge of the picture (x 15-196, y 903-954; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: TOO SHORT TO READ",
+   "owner": "marks",
+   "text": "TOO SHORT TO READ: thing 9 (label \"pilot\") is there for 0.7 s (0.7 s at least)"
+  },
+  {
+   "kind": "camera does not show what is spoken",
+   "owner": "camera",
+   "text": "at 6.4 s the narrator speaks of Calicut (S2, both ends of the straight line) at [75.78,11.25], but it is at x 1056, y 721, outside the picture's free area (x 60-1020, y 120-1150); the camera there is wide 9762 km"
+  },
+  {
+   "kind": "the moving ship is out of the picture",
+   "owner": "camera",
+   "text": "the ship is outside the picture for 2.25 s of its way, first at 9.25 s"
+  },
+  {
+   "kind": "words on the subtitles",
+   "owner": "marks",
+   "text": "thing 4 (dot \"Cape of Good Hope\") lies on the subtitles at 13.6 s (y 1186-1237)"
+  }
+ ],
+ "fix": [
+  {
+   "t": 12.1,
+   "wide": 4982,
+   "x": 470,
+   "y": 906
+  },
+  {
+   "t": 13.1,
+   "wide": 4991,
+   "x": 455,
+   "y": 927
+  }
+ ]
+}

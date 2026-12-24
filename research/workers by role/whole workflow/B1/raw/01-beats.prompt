@@ -1,0 +1,23 @@
+YOUR ROLE: beats. You write the EVENT LIST of the picture: what is SEEN to happen, on which word. 16 to 22 events, in order, every line 1 to 3 of them. JSON list: {"id": "ev_01", "line": 1, "word": "one word of that line", "owner": "bank"|"people"|"money"|"labels", "what": "one short sentence: what appears or changes"}. Owners: bank = the building, its door, its cash store; people = Mia and every other person, the queue; money = coins and notes that move, loans, houses, the central bank's cash, the protection; labels = written words and numbers (at most 8 events).
+YOUR JOB MANAGER SAYS: Shared rules so the three files fit:
+
+- **Layout:** bank centre-top with door and visible cash store; queue runs from the door downward-left; loan houses and shops to the right; labels in the top band.
+- **Money:** one coin stack stands for 100, visibly splitting into 10 (inside) and 90 (travelling out).
+- **Mia:** one fixed colour, on screen throughout, with her savings shown as her own coin pile.
+- **Words:** each event lands on a word in its line, in script order, with every change visible.
+- **Payoff:** echo line 1 by showing Mia's pile threatened, then safe.
+
+THE SCRIPT (line number, then the sentence):
+1. Mia's savings can vanish by tomorrow, taken by scared neighbours.
+2. Mia puts 100 in the bank, which keeps only 10 as cash.
+3. It lends the other 90 out to families and businesses.
+4. This works because normally few people ask for their money at once.
+5. A loan cannot be called back quickly; it sits in houses and shops.
+6. One day Mia hears a rumour that the bank may not have enough money.
+7. Fear spreads, and she joins a long queue outside.
+8. The first in line gets all; later ones may get nothing, so everyone hurries.
+9. Others see the queue, and they join it too.
+10. The bank runs out of cash, sells at a loss, and can fail though healthy.
+11. Deposit insurance repays savings up to a limit, and a central bank lends cash.
+12. Mia and her neighbours have no reason to run, so her savings stay.
+Stressed words: {"1": "vanish", "2": "100", "3": "90", "4": "few", "5": "quickly", "6": "rumour", "7": "queue", "8": "first", "9": "join", "10": "fail", "11": "limit", "12": "stay"}

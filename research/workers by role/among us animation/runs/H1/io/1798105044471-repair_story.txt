@@ -1,0 +1,56 @@
+### PROMPT
+YOUR ROLE: story. You keep WHAT HAPPENS and at which second: task, kill, report, meeting, votes, ejection.
+You write: events.json.
+
+The files of others you build on:
+--- map.json ---
+{"world":{"w":2000,"h":2600},
+ "rooms":[
+  {"id":"mess","name":"MESS","x":700,"y":900,"w":600,"h":500},
+  {"id":"lab","name":"LAB","x":100,"y":300,"w":500,"h":400},
+  {"id":"power","name":"POWER","x":100,"y":900,"w":500,"h":400},
+  {"id":"engine","name":"ENGINE","x":1200,"y":300,"w":500,"h":400},
+  {"id":"store","name":"STORE","x":1200,"y":1700,"w":500,"h":400}
+ ],
+ "corridors":[
+  {"id":"c1","x":500,"y":1000,"w":300,"h":200},
+  {"id":"c2","x":200,"y":600,"w":200,"h":400},
+  {"id":"c3","x":1100,"y":500,"w":200,"h":500},
+  {"id":"c4","x":1150,"y":1300,"w":200,"h":500}
+ ]}
+
+
+Your present file(s):
+--- events.json ---
+{"impostor":"red",
+ "tasks":[{"who":"green","t0":4.0,"t1":8.0,"x":350,"y":1100}],
+ "kill":{"t":10.0,"killer":"red","victim":"blue"},
+ "report":{"t":13.0,"by":"yellow"},
+ "meeting":{"t":15.0,"room":"mess"},
+ "votes":[
+  {"t":16.0,"who":"yellow","for":"red"},
+  {"t":16.5,"who":"purple","for":"red"},
+  {"t":17.0,"who":"green","for":"red"},
+  {"t":17.5,"who":"red","for":"green"}
+ ],
+ "eject":{"t":18.5,"who":"red"}}
+
+
+A CODE CHECK FOUND these faults in your file(s). Repair every one and keep the rest as it is:
+- [events.json] the task spot (350,1100) is not inside the lab
+
+Answer with each of your files complete, each after a line `=== FILE <name>`: events.json. No other text.
+### ANSWER
+=== FILE events.json
+{"impostor":"red",
+ "tasks":[{"who":"green","t0":4.0,"t1":8.0,"x":350,"y":500}],
+ "kill":{"t":10.0,"killer":"red","victim":"blue"},
+ "report":{"t":13.0,"by":"yellow"},
+ "meeting":{"t":15.0,"room":"mess"},
+ "votes":[
+  {"t":16.0,"who":"yellow","for":"red"},
+  {"t":16.5,"who":"purple","for":"red"},
+  {"t":17.0,"who":"green","for":"red"},
+  {"t":17.5,"who":"red","for":"green"}
+ ],
+ "eject":{"t":18.5,"who":"red"}}

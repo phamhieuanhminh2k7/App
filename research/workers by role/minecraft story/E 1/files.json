@@ -1,0 +1,339 @@
+{
+ "timing": {
+  "lines": [
+   {
+    "t0": 0.2,
+    "t1": 2.6,
+    "text": "A boy in green brings news.",
+    "about": [
+     "pip"
+    ]
+   },
+   {
+    "t0": 2.7,
+    "t1": 5.2,
+    "text": "Pip says the bank is broke.",
+    "about": [
+     "pip"
+    ]
+   },
+   {
+    "t0": 5.4,
+    "t1": 7.6,
+    "text": "The woman in purple runs.",
+    "about": [
+     "mara"
+    ]
+   },
+   {
+    "t0": 8.2,
+    "t1": 11.4,
+    "text": "A man in blue queues behind her.",
+    "about": [
+     "jonas",
+     "mara"
+    ]
+   },
+   {
+    "t0": 12.2,
+    "t1": 16.4,
+    "text": "Hale, the banker in black, steps out to face them.",
+    "about": [
+     "hale",
+     "mara",
+     "jonas"
+    ]
+   },
+   {
+    "t0": 16.7,
+    "t1": 18.4,
+    "text": "Then the doors shut.",
+    "about": [
+     "hale"
+    ]
+   },
+   {
+    "t0": 18.6,
+    "t1": 19.9,
+    "text": "Hale is alone.",
+    "about": [
+     "hale"
+    ]
+   }
+  ]
+ },
+ "map": {
+  "door": {
+   "x": [
+    2999,
+    3000
+   ],
+   "z": 8
+  },
+  "sets": [
+   "fill 2995 -60 8 3005 -55 8 minecraft:bricks",
+   "fill 2999 -60 8 3000 -59 8 minecraft:air",
+   "summon text_display 3000.000 -57.000 7.900 {text:{text:\"HALE BANK\",color:\"#ffe14d\"},billboard:\"center\"}"
+  ],
+  "events": [
+   {
+    "t": 18.5,
+    "cmd": "fill 2999 -60 8 3000 -59 8 minecraft:bricks"
+   }
+  ]
+ },
+ "wardrobe": {
+  "characters": [
+   {
+    "id": "pip",
+    "name": "Pip",
+    "skin": {
+     "skin_colour": "#e8b98a",
+     "hair_colour": "#5a3a1e",
+     "hair_style": "short messy hair, flopped over the forehead",
+     "eye_colour": "#3b2f2f",
+     "top_colour": "#2e9e44",
+     "top_detail": "a small white newspaper logo on the chest, upper left of the green shirt, drawn in white",
+     "legs_colour": "#3a3a5c",
+     "shoes_colour": "#2b1d12",
+     "mark": "a bright green cap with a white band, and a newspaper bag slung across one shoulder"
+    }
+   },
+   {
+    "id": "mara",
+    "name": "Mara",
+    "skin": {
+     "skin_colour": "#f1c9a5",
+     "hair_colour": "#8a5a2b",
+     "hair_style": "long hair pinned up in a bun at the back of the head",
+     "eye_colour": "#4a3b2a",
+     "top_colour": "#7b3fa0",
+     "top_detail": "a thin white lace collar at the neck and a small white button down the front, both white",
+     "legs_colour": "#2d2d2d",
+     "shoes_colour": "#1a1a1a",
+     "mark": "a long purple dress with a full skirt, and a black widow's veil pinned at the back of her bun"
+    }
+   },
+   {
+    "id": "jonas",
+    "name": "Jonas",
+    "skin": {
+     "skin_colour": "#c68642",
+     "hair_colour": "#1a1a1a",
+     "hair_style": "short cropped hair with no fringe",
+     "eye_colour": "#3b2a1a",
+     "top_colour": "#2a5db0",
+     "top_detail": "a horizontal band of yellow stripes across the chest and both sleeves, in yellow",
+     "legs_colour": "#4b3621",
+     "shoes_colour": "#3a2a1a",
+     "mark": "a thick brown leather dockworker's apron over the blue shirt, and a rolled canvas sack over his shoulder"
+    }
+   },
+   {
+    "id": "hale",
+    "name": "Hale",
+    "skin": {
+     "skin_colour": "#e0b08a",
+     "hair_colour": "#d9d9d9",
+     "hair_style": "neat grey side-parted hair, short at the sides",
+     "eye_colour": "#2a2a2a",
+     "top_colour": "#1c1c1c",
+     "top_detail": "a thin silver watch chain across the front of the waistcoat, drawn in silver, and a small gold bank pin on the left lapel",
+     "legs_colour": "#1c1c1c",
+     "shoes_colour": "#0d0d0d",
+     "mark": "a black long coat with a tall black top hat and a short grey beard"
+    }
+   }
+  ]
+ },
+ "movement": {
+  "actors": [
+   {
+    "id": "pip",
+    "at": [
+     3009.5,
+     2.5
+    ],
+    "yaw": 90,
+    "moves": [
+     {
+      "t0": 0.5,
+      "t1": 2.5,
+      "to": [
+       3004.5,
+       2.5
+      ]
+     }
+    ],
+    "looks": [
+     {
+      "t": 2.6,
+      "at": "mara"
+     }
+    ],
+    "acts": [
+     {
+      "t": 3.2,
+      "do": "swing"
+     }
+    ]
+   },
+   {
+    "id": "mara",
+    "at": [
+     3003.5,
+     2.5
+    ],
+    "yaw": 68,
+    "moves": [
+     {
+      "t0": 5.4,
+      "t1": 7.6,
+      "to": [
+       3000.5,
+       6.5
+      ]
+     }
+    ],
+    "looks": [
+     {
+      "t": 2.7,
+      "t1": 5.2,
+      "yaw": -112
+     }
+    ],
+    "acts": []
+   },
+   {
+    "id": "jonas",
+    "at": [
+     2990.5,
+     3.5
+    ],
+    "yaw": 90,
+    "moves": [
+     {
+      "t0": 8.0,
+      "t1": 11.5,
+      "to": [
+       3000.5,
+       4.5
+      ]
+     }
+    ],
+    "looks": [
+     {
+      "t": 11.6,
+      "at": "mara"
+     }
+    ],
+    "acts": []
+   },
+   {
+    "id": "hale",
+    "at": [
+     2999.5,
+     11.5
+    ],
+    "yaw": 180,
+    "moves": [
+     {
+      "t0": 12.0,
+      "t1": 14.0,
+      "to": [
+       2999.5,
+       7.5
+      ]
+     },
+     {
+      "t0": 16.5,
+      "t1": 18.0,
+      "to": [
+       2999.5,
+       11.5
+      ]
+     }
+    ],
+    "looks": [
+     {
+      "t": 14.0,
+      "at": "mara"
+     }
+    ],
+    "acts": []
+   }
+  ]
+ },
+ "cinema": {
+  "shots": [
+   {
+    "t0": 0.0,
+    "t1": 5.0,
+    "from": [
+     3006.5,
+     -57,
+     -4.5
+    ],
+    "to": null,
+    "look": "pip",
+    "fov": 55
+   },
+   {
+    "t0": 5.0,
+    "t1": 7.8,
+    "from": [
+     3002.5,
+     -57,
+     -4.5
+    ],
+    "to": null,
+    "look": "mara",
+    "fov": 55
+   },
+   {
+    "t0": 7.8,
+    "t1": 12.0,
+    "from": [
+     2995.5,
+     -57,
+     -6.0
+    ],
+    "to": null,
+    "look": [
+     2997.5,
+     -59.5,
+     4.5
+    ],
+    "fov": 90
+   },
+   {
+    "t0": 12.0,
+    "t1": 16.6,
+    "from": [
+     2999.5,
+     -57,
+     -3.5
+    ],
+    "to": null,
+    "look": [
+     2999.5,
+     -58.5,
+     6.5
+    ],
+    "fov": 60
+   },
+   {
+    "t0": 16.6,
+    "t1": 20.0,
+    "from": [
+     2997.5,
+     -57,
+     12.5
+    ],
+    "to": null,
+    "look": "hale",
+    "fov": 60
+   }
+  ]
+ }
+}

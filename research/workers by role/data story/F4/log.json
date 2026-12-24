@@ -1,0 +1,15 @@
+{
+ "set": "F",
+ "manager_model": "haiku",
+ "look": "onfault",
+ "first": 5,
+ "after1": 3,
+ "after2": 3,
+ "before_manager": 3,
+ "manager": {
+  "ok": false,
+  "role": "charts",
+  "change": "The line chart must show the value 1.4 for 2011 on screen when the voice says 'four' at 8.4 s, and the columns chart must show the year 2025 as a visible label when the voice says 'twenty twenty-five' at 13.9 s. The line-1 number picture also needs a visible change during 0.8 to 5.2 s so the screen is not static for 4.4 s."
+ },
+ "final": 4
+}

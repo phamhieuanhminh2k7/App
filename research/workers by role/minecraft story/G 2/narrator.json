@@ -1,0 +1,46 @@
+{
+ "lines": [
+  {
+   "t0": 0.3,
+   "t1": 4.8,
+   "text": "Pip, the boy in the green top, brings Mara a rumour.",
+   "about": [
+    "pip",
+    "mara"
+   ]
+  },
+  {
+   "t0": 5.2,
+   "t1": 8.0,
+   "text": "Mara in purple hurries to the bank.",
+   "about": [
+    "mara"
+   ]
+  },
+  {
+   "t0": 8.4,
+   "t1": 12.0,
+   "text": "Jonas, the dockworker, joins the queue behind her.",
+   "about": [
+    "jonas",
+    "mara"
+   ]
+  },
+  {
+   "t0": 12.6,
+   "t1": 16.0,
+   "text": "Hale, the banker, steps out and faces them.",
+   "about": [
+    "hale"
+   ]
+  },
+  {
+   "t0": 16.6,
+   "t1": 19.0,
+   "text": "Hale goes back inside the bank.",
+   "about": [
+    "hale"
+   ]
+  }
+ ]
+}

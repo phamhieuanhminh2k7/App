@@ -1,0 +1,1 @@
+no: walker: Mara already faces Pip from the start; begin her facing the bank (yaw 0) and turn her to yaw -90 as Pip reaches her.

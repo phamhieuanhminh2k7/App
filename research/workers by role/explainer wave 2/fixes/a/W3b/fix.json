@@ -1,0 +1,30 @@
+{
+ "name": "W3b",
+ "fix": "a",
+ "looked_again": [
+  "coolant",
+  "heat",
+  "labels"
+ ],
+ "named_by_code": [
+  "coolant",
+  "heat",
+  "labels"
+ ],
+ "changed": [],
+ "dollars": 0.00144,
+ "model_seconds": 4.6,
+ "calls": 3,
+ "faults_before": 9,
+ "faults_after": 9,
+ "types": [
+  "ACT:compressor",
+  "MISSING:compressor",
+  "RUN:compressor",
+  "RUN:coolant",
+  "RUN:labels",
+  "WORDS:hot coil"
+ ],
+ "acts_lost": [],
+ "seconds_before_line12_changed": 0
+}

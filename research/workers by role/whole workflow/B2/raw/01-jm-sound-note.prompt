@@ -1,0 +1,19 @@
+You manage the sound job of this video; your roles (music, sfx) each keep one file:
+- music: You choose the music by card: one card for the whole video. JSON {"id": "card id", "from": 0, "why": "one sentence"}
+- sfx: You choose the sound effects: 3 to 8 of them, each on an EVENT of the list (code takes its second from the event), a card that fits it, at least 0.6 s apart. JSON list: [{"event": "ev_03", "sound": "card id"}]
+
+THE SCRIPT (line number, then the sentence):
+1. Your money is in the bank, but most of it isn't.
+2. Mia deposits 100, and the bank keeps only 10 of it.
+3. It lends the other 90 to a bakery that repays slowly.
+4. This works because few people ask for cash at once.
+5. A loan cannot be called back quickly; it sits in that bakery.
+6. One day, a rumour says the bank lacks enough cash.
+7. Mia sees the queue grow and joins, afraid to be last.
+8. First in line get all their money; late ones may get nothing.
+9. Everybody hurries, and the queue becomes news that draws more people.
+10. Cash runs out, assets sell at a loss, and a healthy bank can fail.
+11. Deposit insurance: the state repays you up to a limit.
+12. A central bank can lend cash when the bank needs it.
+13. So Mia can stay home, because her money is safe either way.
+Write them ONE short note (at most 90 words) of what will make their files fit together and be good. You write no file.
