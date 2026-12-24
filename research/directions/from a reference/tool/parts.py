@@ -58,7 +58,7 @@ SURFACE = """resource "surface", a JSON object that code reads (pictures are 108
 {"captions": false OR {"font": "narrow | clean | clean thin | black | arial | round | serif | serif bold | hand | marker | impact", "size": 52, "case": "as said | upper | lower", "text": "#RRGGBB", "ground": "#RRGGBB" or null, "alpha": 1, "corner": 6, "edge": "#RRGGBB" or null, "words": 4, "at": [0.5, 0.12]},
  "signs": [{"say": "{topic}", "font": "clean", "size": 46, "text": "#FFFFFF", "ground": "#D93A3A", "corner": 10, "at": [0.5, 0.07], "from": 0, "to": null}],
  "cutaways": {"share": 0.6, "shortest": 1.2, "longest": 5}}
-Measure sizes on the stills: a letter's height as a part of the picture's height, times 1920, times 1.4. "words" = the most words at once. "captions": false = no subtitles at all. "signs": only what stands there nearly always; what changes from video to video is written as {topic} and is asked for each time; [] when there are none. "cutaways": how much of the short other clips cover (0 to 0.8), and how long one stays."""
+Measure sizes on the stills: a letter's height as a part of the picture's height, times 1920, times 1.4. "words" = the most words at once. "captions": false = no subtitles at all. "signs": only what stands there nearly always; what changes from video to video is written as {topic} and is asked for each time; [] when there are none; emoji cannot be drawn. "cutaways": how much of the short other clips cover (0 to 0.8), and how long one stays."""
 SKIN = """resource "person", a text in two parts. First the rules, one a line, each beginning with its name: A1.. (always), N1.. (never), P1.. (prefers), at most 5 each, each something an editor DOES or leaves, with the second that shows it; then "WRITTEN VOICE:" two or three lines on how the written lines sound (length, capitals, whose thought), never one of the shown sentences as a sample to copy; then "LIMITS:" lines a minute, how long a picture stays. Then a JSON block that code reads:
 ```json
 {"name": "...", "colours": {"text": "#FFFFFF", "edge": "#101010", "box": "#RRGGBB", "ink": "#RRGGBB", "accent": "#RRGGBB", "ground": "#0C0D0D"}, "font": "clean | black | round | narrow | hand | serif | marker | impact", "case": "as said | upper", "line": "plain | box | tag", "line_size": 54, "box_alpha": 1, "line_colour": "text", "edge": 0.09, "title": {"size": 96, "colour": "accent", "thick": 8}, "limits": {"lines_a_minute": 9, "closest": 1.35, "shortest_piece": 1.2, "events_a_minute": 24}, "never": []}
@@ -66,3 +66,13 @@ SKIN = """resource "person", a text in two parts. First the rules, one a line, e
 "line": "box" = letters in the colour "ink" on a plate in the colour "box"; "plain" = bare letters in "line_colour" with an edge. "shortest_piece" = the shortest picture allowed, in seconds: read it from the cuts of the video; the pieces need not be long. "never" = words that must not be written."""
 SETTINGS = """resource "settings", one line: "pace: tight | natural | breaths; subtitles: <font clean, hand, serif, heavy or typewriter> <size small, medium, big or huge> <colour name or #RRGGBB> <top, middle or bottom> <box or nothing>; length: <seconds>; picture: fill | whole". Nothing else is understood. When the part own_surface is there, only pace, length and picture count here."""
 READS = {"raw_pack": SETTINGS, "raw_watch": SKIN, "raw_body": SKIN, "own_surface": SURFACE}
+INSIDE = {"cutaways": ["clips_look", "clip_eyes", "picker"], "words_part": ["measure", "alloc", "ground", "wordsmith", "lay", "wordeyes", "joiner", "last", "w_last"], "sound_part": ["sound", "mixer"]}
+def unplug(f, id):
+    """a part goes out as a whole: its agents, what they gave, what only they were given, and the wires to it"""
+    if id not in INSIDE: return "it takes the place of an agent of the base: give it other values instead"
+    A = [a for a in f["agents"] if a["id"] in INSIDE[id]]
+    if not A: return "it is not plugged in"
+    G = {g for a in A for s in a["steps"] for g in s["gives"]}; f["agents"][:] = [a for a in f["agents"] if a not in A]
+    for a in f["agents"]: a["reads"] = [x for x in a["reads"] if x not in G]
+    left = {x for a in f["agents"] for x in a["reads"]}; f["resources"][:] = [r for r in f["resources"] if r["id"] not in G and not (r["type"] == "variable" and r["id"] in {x for a in A for x in a["reads"]} - left)]
+    return None

@@ -1,0 +1,19 @@
+# What went wrong while a reference became a workflow, and what holds against it now?
+
+**The answer.** Nothing broke in the choosing itself. What broke lay round it: a card that called a habit a limit, a wish that no joint existed for, and tools of the base that stop where they should cope. Each is repaired in the cards, the parts or the test copy; no result was corrected by hand.
+
+**How sure.** Every line happened in the runs of 24 December; "repaired" means it ran again afterwards, unless it says otherwise.
+
+| Type | How it showed itself | What holds against it now | Still open |
+|---|---|---|---|
+| **A card says a habit as if it were a limit** | The card of "Just watch" said "it wants 3 to 5 long pieces". The builder believed it and told the user that quick cuts "cannot be made". In truth only one sentence of an agent's text wanted that; the code cuts any length | The card now parts the two: what the CODE cannot, and what the TEXT is used to (a rule may change that). Built again: 15 quick pieces instead of 5 long ones | Every other card was written by hand and may hold the same mistake |
+| **A part exists, but has no plug** | "Laid-in things" was chosen three times (a formula card, a study page) and refused each time by code: it lives inside another workflow | The code says so, and the user is told "cannot be added yet" | The plug itself is not built. It is the most wanted missing joint |
+| **The best base does nothing, the added parts do everything** | Before the parts "clips over the voice" and "subtitles as in the shown video" existed, the fast talker went to two different bases with 1 to 5 new things. After they were built, all three models chose the same base and the same two parts | Two new parts, about 200 lines | It shows how much hangs on the shelf, not on the chooser |
+| **An agent removed from the middle** | "I never want my face covered": the model dropped three agents one by one; code refused two of them (the film step would have read nothing). Half a part stayed plugged in | A part goes out as a whole: code sees that a dropped agent belongs to a part and takes all of it | |
+| **The answer says more than was done** | In the same test it told the user "your clips are no longer laid over" while two agents of it still stood in the workflow | "What moved" is written by code, by comparing old and new to the letter, never taken from the agent's words | The sentence to the user still comes from the agent |
+| **A tool stops the whole run for one line** | Two written lines had no room and one was too short by a rounding ("2.2 s is too short; at least 2.2 s"). The editor had used its one correction. The run stood still after 508 credits | In the test copy such a line is laid low or left out, and named. The run went on, nothing paid again | The repair belongs into "Just watch" itself (`engine/flow_tools_watch.py`), which another lead is building; it was not touched |
+| **A rule of the style that the tool overrules** | "Title about 80% down" became 20% down: the tool puts words where the dog is not. The judge saw it twice, sent it back twice, then gave up | nothing | A rule and a tool can pull against each other, and nobody owns that quarrel |
+| **Several videos of one person are not one kind** | One maker's six videos fell into three groups | The step names the groups and builds for the largest; the rest is said | Whether the user wants the largest is a guess |
+| **Colour signs** | The shown video had fish and berry emoji in its notes, another a warning sign: the letters came out as empty boxes | Left out, and told | No tool draws them |
+| **"Numbers bigger" where there are no numbers** | The sentence was tried on a workflow that shows no numbers. It changed nothing and asked whether the subtitles were meant | This is right behaviour, found by luck | |
+| **Everybody waits for one PC** | see `HOW FAST.md`: the waiting was far longer than the work | measured apart from the work | |

@@ -43,14 +43,26 @@ FITTER = """A workflow of the app is to make videos in the style of ONE video so
 - "ask": at most 3 questions whose answers one video cannot tell and that would change the result; with what you assume if nobody answers.
 Answer with one JSON object and nothing else:
 {"rules": [{"agent": "id", "text": "...", "because": "seen at 4 to 21 s"}], "give": [{"resource": "id", "text": "..."}], "cannot": ["..."], "ask": [{"question": "...", "why": "...", "assumed": "..."}]}"""
+COMMON = """Somebody gives several of their OWN finished videos and wants a workflow that makes the next ones the same way. Each was taken apart by itself (the breakdowns, by the name of the video). You find what they have in common and what changes from one to the next. You judge nothing and you add nothing of your own.
+1. Do they all belong to one kind? The same thing the picture is made of, the same way of speaking. If not, part them into groups, the largest first; go on with the largest only.
+2. Go through everything a breakdown holds: picture, speaking, each layer with its letters, colours, place and behaviour, rhythm, sound, opening, ending, and what is missing. For each finding write one row and name EVERY video of the group in which it is so. Two layers are the same when they do the same job, also when words differ in the breakdowns. When the job is the same and only the colour or place differs, write one row for the job, and one row for each colour or place.
+3. Be exact where they agree (a colour as #RRGGBB, a place as a share of the height, seconds) and say the span where they differ ("17 to 44 cuts").
+4. What stands in none of them, and one would expect it, is a finding too: it is so in all.
+5. Then write ONE breakdown for the kind, in the usual form, from what most of them share; "share" and numbers are the middle values; "seen_at" may be left out. What differs from video to video goes into "user_gives" when only the maker can know it, else into "not_sure" as "differs: ...".
+Code counts afterwards in how many videos each finding stands; you do not count.
+Answer with one JSON object and nothing else:
+{"groups": [{"videos": ["v1", "v2"], "what": "..."}], "findings": [{"what": "one exact sentence", "about": "picture | speaking | layer | look | rhythm | sound | opening | ending | missing", "in": ["v1", "v3"]}], "breakdown": {the usual form}}
+
+The usual form:
+""" + FORM
 CHANGER = """A user has a workflow that makes their videos, and says in their own words what should be different from now on. You change the workflow, as little as possible: everything the sentence does not touch stays. You read the workflow (every agent with its text and its rules, what each reads and gives) and the sentence.
 You have only these changes:
 - "rules": add {"agent", "text", "because": their words}; "take_back": the number of a rule that now says the opposite (R1, R2 ...);
 - "give": a new text for a thing that is given in advance, WHOLE, in its form, changed only where the sentence says;
-- "drop": {"agent"} that is no longer needed at all; "parts": {"id"} from the list, when they want something that no agent here makes.
+- "unplug": {"id"}: a whole PART that was added goes out again, with all its agents (never do that by dropping its agents one by one); "drop": {"agent"} of the workflow itself that is no longer needed at all; "parts": {"id"} from the list, when they want something that no agent here makes.
 Read the sentence exactly: "my pauses" is about the cut, not about letters. For every part of the sentence say what you did, or why nothing had to be done (it is so already), or that the app cannot do it. Never add a change they did not ask for, however good. If a wish can be meant in two ways that give different videos, do the likelier one and say the other in "meant".
 Answer with one JSON object and nothing else:
-{"take_back": ["R3"], "rules": [{"agent": "id", "text": "...", "because": "..."}], "give": [{"resource": "id", "text": "..."}], "drop": [{"agent": "id", "why": "..."}], "parts": [{"id": "...", "why": "..."}], "told": [{"wish": "their words", "done": "one plain sentence"}], "meant": "..."}"""
+{"take_back": ["R3"], "rules": [{"agent": "id", "text": "...", "because": "..."}], "give": [{"resource": "id", "text": "..."}], "unplug": [{"id": "...", "why": "..."}], "drop": [{"agent": "id", "why": "..."}], "parts": [{"id": "...", "why": "..."}], "told": [{"wish": "their words", "done": "one plain sentence"}], "meant": "..."}"""
 def ask(what, model, system, text, pics=(), effort="medium"):
     """-> (the JSON of the answer, credits, seconds, the raw answer). An answer without JSON is asked for once more"""
     import skills as S, chat
@@ -64,6 +76,14 @@ def watch(folder, model="sonnet"):
     import glob
     P = sorted(glob.glob(folder + "/sheet *.jpg")) + [f for f in [folder + "/moves.jpg"] if os.path.isfile(f)]
     return ask("watcher", model, WATCHER, "THE VIDEO IN NUMBERS\n" + read(folder, "evidence.txt") + f"\nThe pictures: {len(P) - os.path.isfile(folder + '/moves.jpg')} sheets of stills in order" + (", then one sheet of the moments where something changes." if os.path.isfile(folder + "/moves.jpg") else "."), P)
+def fits(x): return "\n".join(f"{k.upper()}:\n" + "\n".join(f"- ({q['count']}) {q['what']}" for q in x[k]) for k in ("always", "mostly", "changes"))
 def choose(breakdown, model, effort="medium"):
     import make_catalogue as M
     return ask("chooser", model, CHOOSER, "WHAT THE VIDEO IS MADE OF\n" + json.dumps(breakdown, ensure_ascii=False, indent=1) + "\n\nTHE CATALOGUE\n" + M.short(json.loads(read(D, "catalogue.json"))), effort=effort)
+
+def common(B, model="sonnet"):
+    """several breakdowns of one person's own videos -> what is always so, what is mostly so, what changes; the counting is done by code"""
+    d, c, s, _ = ask("common", model, COMMON, "THE BREAKDOWNS\n" + "\n\n".join(f"[{k}]\n" + json.dumps(b, ensure_ascii=False) for k, b in B.items()), effort="medium"); g = [v for v in d["groups"][0]["videos"] if v in B] or list(B); R = {"always": [], "mostly": [], "changes": []}
+    for x in d["findings"]:
+        n = len({v for v in x.get("in") or [] if v in g}); x["count"] = f"{n} of {len(g)}"; n and R["always" if n == len(g) else "mostly" if n >= .6 * len(g) else "changes"].append(x)
+    return {"groups": d["groups"], "of": g, **R, "breakdown": d["breakdown"]}, c, s

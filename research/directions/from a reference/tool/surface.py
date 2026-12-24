@@ -54,6 +54,7 @@ def face_(name, size):
     return f
 def plate(t, o):
     """one row or two of letters, each on its own box or bare -> RGBA"""
+    t = re.sub(r"[\u2190-\u2bff\ufe0f\U0001F000-\U0001FAFF]", "", t).strip()      # colour signs cannot be drawn with letters: left out, and the builder is told so
     t = t.upper() if o.get("case") == "upper" else t.lower() if o.get("case") == "lower" else t; f = face_(o.get("font", "clean"), o["size"]); s = 0 if not o.get("edge") else max(2, round(o["size"] * .08)); rows = [""]
     for w in t.split():
         if text_size((rows[-1] + " " + w).strip(), f, s)[0] > 920 and rows[-1]: rows.append("")

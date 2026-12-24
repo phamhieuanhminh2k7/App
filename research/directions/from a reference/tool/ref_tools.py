@@ -54,3 +54,24 @@ def ref_film(job, maker):
     if not os.path.isfile(to[:-4] + ".check.txt"):
         with safe.heavy("making the short in its own surface"): job.tell("Makes the short"); prog("film", f, to, minutes=120); PK.run("pack", "loud", to)
     t = text_of(to[:-4] + ".check.txt"); return out(job, t, [to[:-4] + ".sheet.jpg"], {"film": to, "base": b}, t.splitlines()[0], video=content(t, [to], {"film": to, "base": b}))
+# ---------- the base "Just watch" stops for good when one written line still has no room after the editor's single correction. Here such a line is laid low, or left out, and NAMED (the run goes on).
+import flow_tools_watch as WA
+_edit_file = WA.edit_file
+def coping(job):
+    e = WA.last_json(WA.read_all(job), "cuts")
+    if not e: return _edit_file(job)
+    whole = WA.whole(job, e); low, gone = set(), []
+    for _ in range(12):
+        try: WA.prog("quiet", "check", WA.written(job, "tried", whole), minutes=10); break
+        except Broke as x:
+            bad = sorted({int(n) for n in re.findall(r"line (\d+) ", str(x))}, reverse=True)
+            if not bad: raise
+            L = whole["lines"]
+            for n in bad:
+                if n > len(L): continue
+                l = L[n - 1]; k = l["say"]
+                if k not in low: low.add(k); l["place"] = "low"; l["to"] = round(l["to"] + .1, 2)
+                else: gone.append(k); del L[n - 1]
+    if low: job.tell(f"{len(low) - len(gone)} lines laid low" + (f"; left out, no room: {', '.join(gone)}" if gone else ""))
+    return WA.written(job, "watch edit", whole)
+WA.edit_file = coping
