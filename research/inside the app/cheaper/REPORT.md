@@ -1,6 +1,6 @@
 # How a workflow gets cheaper from video to video (lead 2, 25 December 2026)
 
-State 13:15. The whole road runs in the engine with real models: store, shadow, switch, way back. For lead 1's real agents read `FOR THE USER RUN.md`.
+State 16:05. The whole road runs in the engine with real models: store, shadow, switch, way back. For lead 1's real agents read `FOR THE USER RUN.md`.
 
 ## The answer
 1. **The saving that is proven is the store, not the cheaper model.** The user's notes fall from 5 or 6 a video to mostly 0 or 1, because rules, numbers and approved works are there before the work begins. In two of three roads the price fell with them to about half (`learn` 181 to about 100 credits, `real2` 152 to about 85) and the time from 2 minutes to under 1. In the third (`real`) notes fell to 1 to 3 and the price did not. Without a store nothing fell in ten videos.
@@ -71,7 +71,9 @@ Ten a box: 5 against 8 may be chance. Two and four makers, a thinker first, a ch
 **One agent for everything:** without a store 123 to 224 credits and no fall; with one notes 5, 4, 2, 2, 1, 3 (`onelearn`, 6 videos). Memory helps both; only the split lets one job go over alone.
 
 ## Lead 1's real agents (`runs/mc shadow.txt`, `mc shadow animator.txt`, `mc video 3.jsonl`)
-Shadow of video 2 against Sonnet's whole price there: Music 3 / 22 (nothing found), Set builder 4 / 215, Voice 6 / 8 (half the script missing), Planner 20 / 201, Effects 31 / 298, Animator 98 / 2,448 (at least 6 shots break his checks). After the mending the cheap Planner passes his code checks in video 3 (20, 36 and 40 credits against 184), but shows labels instead of things; the Set builder passes too (8 to 23 against 187). Neither has been seen built. The line to switch it on, and what is missing for eyes: `FOR THE USER RUN.md`.
+Shadow of video 2 against Sonnet's whole price there: Music 3 / 22 (nothing found), Set builder 4 / 215, Voice 6 / 8 (half the script missing), Planner 20 / 201, Effects 31 / 298, Animator 98 / 2,448 (at least 6 shots break his checks). After the mending the cheap Planner passes his code checks in video 3 (20, 36 and 40 credits against 184), but shows labels instead of things; the Set builder passes too (8 to 23 against 187).
+
+**Then the places were built and looked at** (`pictures/places 2.png`, `3.png`, `4.png`; my own game, the same three cameras; prices of the cheap ones 6 to 29 credits). Flat places are as good as Sonnet's or nearly. Rock is smooth slabs, planks or a pyramid. In video 4 both cheap versions miss the point: the hillside that must be sliced open is a closed wall with a small hole, the machine a plate or a box on legs. **So the Set builder stays on Sonnet, against what the code checks and the judge who only reads had said: what is a picture has to be seen.** The function for that is built (`stills_of`). It also filmed three shots of the cheap Animator (`shots 2, cheap animator.png`): two close to Sonnet's, one broken. The cheap Effects (`effects 3.png`, `effects 4.png`; 23 and 36 credits, 288 by Sonnet in video 3) are readable, but drop jokes and once cover the picture; they had been made without the stills, a fault of mine that is repaired. The line to switch it on, and what is missing for eyes: `FOR THE USER RUN.md`.
 
 ## What broke, and the repair
 - The first stand-in user wrote 6 notes whatever he got: the roads were begun again (`runs/picky user/`).
@@ -84,4 +86,4 @@ Shadow of video 2 against Sonnet's whole price there: Music 3 / 22 (nothing foun
 ## Not proven
 - The user is a stand-in: Opus with twelve hidden likes. The owner has judged nothing.
 - That the switch pays: it happened once and lasted one video.
-- Only texts and tables were judged: no film, place or sound of a shadow.
+- No moving film and no sound of a shadow. The Haiku watcher that judges from a shadow's stills has run only with played workers.

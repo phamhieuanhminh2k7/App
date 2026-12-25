@@ -1,0 +1,33 @@
+{
+ "what": "a grey cat curled up asleep, tail wrapped round",
+ "hash": "4824d9fff9",
+ "views": {
+  "front": {
+   "picture": [
+    1024,
+    546
+   ],
+   "object": [
+    107,
+    24,
+    889,
+    503
+   ],
+   "file": "sleeping-cat.png"
+  },
+  "turned": {
+   "picture": [
+    1024,
+    572
+   ],
+   "object": [
+    97,
+    24,
+    874,
+    518
+   ],
+   "file": "sleeping-cat-turned.png"
+  }
+ },
+ "video": "projects/your_cat_is_the_boss"
+}

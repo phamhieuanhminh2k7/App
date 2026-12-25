@@ -101,7 +101,7 @@ def questions(f):
     if writer(f, {}): Q.append({"id": "words", "text": "Who gives the words of each video?", "choices": ["I give a topic, the app writes", "I give the finished words"], "guess": "I give a topic, the app writes"})
     if f["facts"] == "yes" and writer(f, {}): Q.append({"id": "facts", "text": "It states facts. Where do they come from?", "choices": ["I give them each time", "The app may use what is commonly known"], "guess": "I give them each time"})
     if f["footage"] == "a game" and f["spoken"] == "unseen narrator": import build_split; Q.append({"id": "footage", "text": "Who films the game?", "choices": [build_split.FILMS, "My own clips, new for each video"], "guess": build_split.FILMS})
-    elif f["footage"] != "none": Q.append({"id": "footage", "text": "What do you give of the filmed part?", "choices": ["My own clips, new for each video", "One long recording for each video"], "guess": "My own clips, new for each video"})
+    elif f["footage"] != "none": import build_studio; Q.append({"id": "footage", "text": "What do you give of the filmed part?", "choices": ["My own clips, new for each video", "One long recording for each video"] + [build_studio.EMPTY] * bool(f["footage"] == "one person talking" and f["drawn"]), "guess": "My own clips, new for each video"})
     Q.append({"id": "look", "text": "Colours and letters:", "choices": ["The same in every video, like this one", "New ones for every subject"], "guess": "The same in every video, like this one"})
     if len(Q) < 4: Q.append({"id": "length", "text": "How long shall they be?", "choices": [f"Like this one, about {f['seconds']} seconds", "About 30 seconds"], "guess": f"Like this one, about {f['seconds']} seconds"})
     return Q[:4]
@@ -124,14 +124,17 @@ def props_text(p): return "\n".join(f"{TELLS[k]}: {v}" for k, v in p.items())
 def writer(f, A): return (f["spoken"] == "unseen narrator" or (f["silent_text"] == "yes" and f["footage"] == "none")) and A.get("words") != "I give the finished words"
 def spoken_lines(f): return f["spoken"] == "unseen narrator" or (f["silent_text"] == "yes" and f["footage"] == "none")
 def filmed_here(f, A): import build_split; return f["footage"] == "a game" and f["spoken"] == "unseen narrator" and A.get("footage") == build_split.FILMS
+def studio_here(f, A): import build_studio; return f["footage"] == "one person talking" and bool(f["drawn"]) and A.get("footage") == build_studio.EMPTY
+def learners(f, A, names): import build_split, build_studio; L = build_split.LEARNS if filmed_here(f, A) else build_studio.LEARNS if studio_here(f, A) else names; return [n for n in names if n in L]
 def long_of(f, A): return 30 if A.get("length") == "About 30 seconds" else f["seconds"]
 def frame_of(f): return [1080, 1920] if f["shape"] == "upright" else [1920, 1080]
 def look_of(f, A):
     """the numbers of the look, for the code that films: one resource he can change"""
     return {"frame": frame_of(f), "ground": f["colours"][0] if f["colours"] else "#101014", "colours": f["colours"], "captions": f["captions"], "caption_size": 0.05, "caption_place": 0.8, "caption_colour": "#FFFFFF", "seconds": long_of(f, A)}
-def shape(f, A, texts=None):
+def shape(f, A, texts=None, folder=None):
     """-> (skill, layers): which resource holds which layer. Nothing here is asked of a model"""
     if filmed_here(f, A): import build_split; return build_split.shape(f, A, texts or {}, long_of(f, A))
+    if studio_here(f, A): import build_studio; return build_studio.shape(f, A, texts or {}, long_of(f, A), folder)
     W, given, C, D = writer(f, A), spoken_lines(f) and not writer(f, A), f["footage"] != "none", bool(f["drawn"]); R, G, x, L = [], [], 0, {}; texts = texts or {}
     def res(i, name, type="made", kind="text", gate=False, about=""): R.append({"id": i, "name": name, "type": type, "kind": kind, "gate": gate, "about": about, "x": 60 + 200 * len(R), "y": 90})
     def agent(i, name, reads, gives, works, **k): G.append({"id": i, "name": name, "reads": reads, "steps": [{"works": [works], "gives": gives, "after": None, **({"check": k.pop("check")} if "check" in k else {})}], "x": 160 + 230 * len(G), "y": 280, "breaks": "retry_once", **k})
@@ -187,9 +190,9 @@ def signature(d):
 def build(name, folder, ask, answers=None, form=None, write=True):
     """-> {name, form, say_back, questions, answers, layers, unowned}. ask(model, prompt, role) -> text"""
     t = tables(folder); f = form or read_form(t, ask); A = answered(f, answers); names = [a["id"] for a in shape(f, A)[0]["agents"] if a["kind"] != "tool"]
-    if filmed_here(f, A): import build_split; names = [n for n in names if n in build_split.LEARNS]
+    names = learners(f, A, names)
     if t["spoken"] and t["info"]["seconds"]: f.setdefault("pace", round(t["spoken"] / t["info"]["seconds"] * 60))
-    d, L = shape(f, A, {**texts(t, f, names, ask), "_reference": head(t["text"], 12000)} if write else None); un = [{"layer": i, "what": w} for i, w, by in layers(f) if by == "nobody"]; sh = d.pop("shape")
+    d, L = shape(f, A, {**texts(t, f, names, ask), "_reference": head(t["text"], 12000)} if write else None, folder); un = [{"layer": i, "what": w} for i, w, by in layers(f) if by == "nobody"]; sh = d.pop("shape")
     d["built"] = {"reference": os.path.abspath(folder).replace("\\", "/"), "form": f, "answers": A, "layers": L, "properties": {n: PROPERTIES[n] for n in names if n in PROPERTIES}, "unowned_from_the_start": un}
     n = FS.new(name, d); FS.apply(n, None, [{"op": "shape", "to": sh}]); return {"name": n, "form": f, "say_back": say_back(f), "questions": questions(f), "answers": A, "layers": L, "unowned": un, "agents": names}
 def asker(folder):

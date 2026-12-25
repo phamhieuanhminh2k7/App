@@ -1,0 +1,43 @@
+{
+ "rows": [
+  73,
+  79
+ ],
+ "changes": 63,
+ "subtitles": 64,
+ "exactly_or_one_off": 63,
+ "others": [
+  [
+   "This guy",
+   1,
+   16
+  ]
+ ],
+ "shortest": [
+  [
+   6,
+   "Put him"
+  ],
+  [
+   6,
+   "Then he"
+  ],
+  [
+   6,
+   "one"
+  ],
+  [
+   6,
+   "the gold"
+  ],
+  [
+   6,
+   "weighs"
+  ],
+  [
+   7,
+   "and he"
+  ]
+ ],
+ "under_8_pictures": 11
+}

@@ -1,0 +1,33 @@
+{
+ "what": "square milk carton, flat top, screw cap, drop label",
+ "hash": "45ba86dc72",
+ "views": {
+  "front": {
+   "picture": [
+    1024,
+    1012
+   ],
+   "object": [
+    121,
+    24,
+    808,
+    955
+   ],
+   "file": "milk-carton.png"
+  },
+  "turned": {
+   "picture": [
+    1024,
+    940
+   ],
+   "object": [
+    107,
+    24,
+    795,
+    875
+   ],
+   "file": "milk-carton-turned.png"
+  }
+ },
+ "video": "projects/the_fridge_at_midnight"
+}

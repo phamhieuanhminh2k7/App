@@ -1,0 +1,33 @@
+{
+ "what": "a company org chart, cat boss on top, one empty place",
+ "hash": "079b75c188",
+ "views": {
+  "front": {
+   "picture": [
+    1024,
+    942
+   ],
+   "object": [
+    116,
+    24,
+    799,
+    887
+   ],
+   "file": "org-chart.png"
+  },
+  "turned": {
+   "picture": [
+    1012,
+    1024
+   ],
+   "object": [
+    121,
+    24,
+    729,
+    954
+   ],
+   "file": "org-chart-turned.png"
+  }
+ },
+ "video": "projects/your_cat_is_the_boss"
+}

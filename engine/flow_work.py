@@ -8,7 +8,7 @@
 # FLOW_STAND_IN (a JSON file, free checks only): no model is called, the answers come from the file or are made up from the names.
 import os, re, sys, io, json, glob, time, types, difflib, threading, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); sys.path.insert(0, HERE)
-import safe, diary, flow_skill as FS
+import safe, diary, supplier, flow_skill as FS
 from flow import Broke, Stopped, Paused, content, clock, own_words
 ROOM = threading.Semaphore(int(os.environ.get("FLOW_AT_ONCE") or 4))                                                 # models at the same time on this PC (each takes about 300 MB)
 BY_CODE = ("change", "log", "video", "sound")                                 # kinds an agent never writes as text
@@ -133,7 +133,7 @@ def message(job, seen, tools):
     """-> (text, pictures). seen: {resource id: version} this very agent knows already from its open conversation; None = a new one"""
     import flow_tools as T
     run, a, Q = job.run, job.agent, job.run.Q; text, pics = [], []; skip = {g["instead"] for g in a["gets"] if g.get("instead")} | set(x for g in a["gets"] for x in g.get("instead_of") or []); fresh = seen is None; seen = seen or {}
-    if fresh: text += own_things(a, skip); import flow_grow; text += flow_grow.told(job)      # what the finished videos of the project taught for this job
+    if fresh: text += own_things(a, skip) + T.shelf_told(job); import flow_grow; text += flow_grow.told(job)      # what the finished videos of the project taught for this job
     mine = [g for s in a["steps"][:job.n] for g in s["gives"]]; few = T.trimmed(job) or {}; cut = lambda x, c: {**c, "text": few[x]} if x in few else c
     for x in job.used:
         c = job.read(x); new = seen.get(x) != job.used[x]
@@ -491,7 +491,7 @@ class Maker:
                 if job.mode and old and k != "video" and (old.get("data") or {}).get("edits") == n: out.pop(g)      # it changed nothing this time
         return out
     # ---------- one model ----------
-    def worker(self, job, tools, turns=None, prompt=None, who=None, piece=""):
+    def worker(self, job, tools, turns=None, prompt=None, who=None, piece="", model=None):
         """-> a conversation with a model; the run can end it at once"""
         a = job.agent; job.check(); at = {"job": job, "w": None}                # it may go on in the agent's next step: then that one is told, and pays
         if self.spec is not None: return StandIn(job, self.spec, piece)
@@ -504,8 +504,8 @@ class Maker:
                 if c.get("type") == "tool_use":
                     try: job.tell(in_words(c["name"], c.get("input") or {}) or "Works")
                     except Stopped: return
-        d = {"id": a["id"], "title": a["name"], "model": a["model"] or "sonnet", "effort": a.get("effort") or "high", "tools": tools, "turns": turns or (60 if "edit" in tools else 12), "few": not tools, "think": a.get("think"), "prompt": prompt or system(a, job.run.d.get("skill"), notes_here(job.run))}
-        w = at["w"] = self.host.worker(who or f"Flow {json.dumps([job.run.name, a['id'], *([piece] if piece else [])], ensure_ascii=False)}", d, heard); w.at = at; return w
+        d = {"id": a["id"], "title": a["name"], "model": model or a["model"] or "sonnet", "effort": a.get("effort") or "high", "tools": tools, "turns": turns or (60 if "edit" in tools else 12), "few": not tools, "prompt": prompt or system(a, job.run.d.get("skill"), notes_here(job.run))}
+        w = at["w"] = self.host.worker(who or f"Flow {json.dumps([job.run.name, a['id'], *([piece] if piece else [])], ensure_ascii=False)}", d, heard); w.at = at; w.by = d["model"]; return w
     def plain(self, job, model, prompt, who, why, effort=None):
         """a small worker of a block (engine/flow_block.py): the stripped call, on a model of its own, one question and no tools. In a free check the answers are those of "<agent>.<n>/<who>[:<why>]" """
         job.check()
@@ -516,6 +516,7 @@ class Maker:
         """what it used since it was last asked goes to the step"""
         d = w.worth - getattr(w, "paid", 0.0); w.paid = w.worth
         if d: job.spend(d, getattr(w, "by", None))
+        supplier.noted(job, w)
     def talk(self, job, w, text, pics=()):
         """one question -> the answer; paid at once, kept beside the run"""
         if hasattr(w, "at"): w.at["job"] = job
@@ -531,7 +532,9 @@ class Maker:
             try: job.check(); return w.ask(text, pics)
             finally: ROOM.release()
         except RuntimeError as e:
-            job.check(); lim = safe.limit_in(str(e)) if safe.LIMIT.search(str(e)) else None
+            job.check()
+            if isinstance(e, safe.LimitReached): raise                         # the other supplier's: it knows whose plan it is
+            lim = safe.limit_in(str(e)) if safe.LIMIT.search(str(e)) else None
             if lim: raise lim
             raise
         finally:
@@ -553,7 +556,7 @@ class Maker:
         if not s:
             prompt = None
             if long > 24000: prompt = "Your instructions are the first part of the first message." + FRAME.format(name=a["name"], skill=run.d.get("skill")); text = "YOUR INSTRUCTIONS\n" + mine + "\n\n" + text      # Windows: a command line has an end
-            s = {"w": self.worker(job, tools, prompt=prompt), "seen": {}, "tools": tools, "prompt": mine}
+            small_ = self.mender(job); run.S[job.key]["by_mender"] = bool(small_); s = {"w": self.worker(job, tools, prompt=prompt, **({"model": small_} if small_ else {})), "seen": {}, "tools": tools, "prompt": mine}
             with self.guard: self.open[a["id"]] = s
         if isinstance(s["w"], StandIn): s["w"].job = job
         try:
@@ -566,6 +569,10 @@ class Maker:
         res["said"] = said or ("" if texts_of(job) else answer)
         if judging(job): res["issues"] = issues
         return {**res, **besides}
+    def mender(self, job):
+        """the cheaper model that may do this small correction, or None: the agent itself. Not when the last one was the cheaper model's and it came back"""
+        import flow_tools as T
+        m = job.agent.get("mender"); s = job.run.S.get(job.key) or {}; return m if m and (job.problems or job.notes) and not s.get("by_mender") and not self.tools_of(job) and T.trimmed(job) else None
     def alive(self, w): return isinstance(w, StandIn) or not hasattr(w, "p") or w.p.poll() is None
     def asks_nothing(self, run, g, t):
         from flow import is_none
@@ -593,9 +600,15 @@ class Maker:
             try:
                 job.problems = [{"problem": x} for x in wrong[:20]]
                 if T.trimmed(job):                                             # only the pieces code found fault with, before a fresh pair of eyes: asked in the old talk, all of it is read and paid again
-                    text, _ = message(job, None, []); new_ = self.worker(job, []); w = new_
+                    text, _ = message(job, None, []); new_ = self.worker(job, [], **({"model": job.agent["mender"]} if job.agent.get("mender") else {})); w = new_
                     if isinstance(w, StandIn): w.job = job
                     answer = self.talk(job, w, text)
+                    if job.agent.get("mender"):                                # the cheaper model's try is looked at by code; what it leaves goes to the agent itself, once
+                        try: now = {**full, **T.merged(job, read(job, doors(job, answer)[0])[0])}
+                        except BadAnswer: now = full
+                        rest_ = T.check(job, now)
+                        if rest_ and len(rest_) > max(1, len(wrong) // 4):
+                            full = now; job.earlier = lambda g, o=was[1]: content(full[g]) if g in full else o(g); job.problems = [{"problem": x} for x in rest_[:20]]; new_.close(); text, _ = message(job, None, []); w = new_ = self.worker(job, []); answer = self.talk(job, w, text)
                 else: job.problems = asked; answer = self.talk(job, w, "Code looked at your answer. Correct exactly these:\n" + "\n".join(f"- {x}" for x in wrong[:20]) + "\n\n" + form(job, whom(job)))
                 try: rest, _, r2, u2 = doors(job, answer); reply, used = r2 or reply, u2 or used; new, i2, s2 = read(job, rest); out = {**full, **new}; issues, said = (i2, s2) if i2 or s2 else (issues, said); out = {**full, **T.merged(job, new)}
                 except BadAnswer as e: print("flow: the correction could not be read", e, flush=True); out = full

@@ -1,0 +1,33 @@
+{
+ "what": "a grey cat sitting up, tail curled behind",
+ "hash": "f71eb25f53",
+ "views": {
+  "front": {
+   "picture": [
+    1024,
+    900
+   ],
+   "object": [
+    109,
+    24,
+    824,
+    846
+   ],
+   "file": "cat.png"
+  },
+  "turned": {
+   "picture": [
+    1024,
+    920
+   ],
+   "object": [
+    104,
+    24,
+    792,
+    856
+   ],
+   "file": "cat-turned.png"
+  }
+ },
+ "video": "projects/the_cat_is_your_boss"
+}

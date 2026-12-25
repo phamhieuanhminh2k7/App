@@ -1,0 +1,33 @@
+{
+ "what": "half onion, pointed tip, thick layers, crumpled foil below",
+ "hash": "07022777c8",
+ "views": {
+  "front": {
+   "picture": [
+    1024,
+    822
+   ],
+   "object": [
+    100,
+    24,
+    845,
+    772
+   ],
+   "file": "onion-in-foil.png"
+  },
+  "turned": {
+   "picture": [
+    1024,
+    852
+   ],
+   "object": [
+    95,
+    24,
+    815,
+    792
+   ],
+   "file": "onion-in-foil-turned.png"
+  }
+ },
+ "video": "projects/the_fridge_at_midnight"
+}

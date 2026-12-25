@@ -1,0 +1,33 @@
+{
+ "what": "tall white fridge, both doors shut, two handles",
+ "hash": "ed81f9abdf",
+ "views": {
+  "front": {
+   "picture": [
+    944,
+    1024
+   ],
+   "object": [
+    125,
+    24,
+    715,
+    966
+   ],
+   "file": "fridge-closed.png"
+  },
+  "turned": {
+   "picture": [
+    1010,
+    1024
+   ],
+   "object": [
+    120,
+    24,
+    748,
+    954
+   ],
+   "file": "fridge-closed-turned.png"
+  }
+ },
+ "video": "projects/the_fridge_at_midnight"
+}

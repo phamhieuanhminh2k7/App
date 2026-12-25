@@ -451,6 +451,7 @@ def nothing(job):
     """is there nothing to do for this agent? -> why, or ''"""
     m = job.run.maker
     if m.spec is not None and not m.spec.get("hooks") or job.notes or job.problems or job.requests or job.answers or job.decided: return ""
+    if job.step.get("check") == "st_objects" or "object_pics" in job.used and "object_pics" in (job.agent.get("sees") or []): import flow_tools_studio; return flow_tools_studio.no_new_things(job)
     if "animation_slots" in (job.step.get("before") or []):
         b = bench(job)
         if b.data.get("slots") is not None and not any(s["kind"] == "animation" for s in b.data["slots"]) and not any(x["todo"] for x in crew.Run.shots(b)): return "There is nothing to animate."
@@ -479,6 +480,16 @@ def around(job, table, *a):
     if m.spec is not None and not m.spec.get("hooks"): return None
     for h in [c] if isinstance(c, str) else c or []:
         if h in table: return table[h](job, *a)
+def finished(run):
+    """a video is finished: what its shots built goes onto the project's shelf"""
+    if any("ms_anim" in str(s.get("check") or "") for a in run.skill["agents"] for s in a["steps"]):
+        import shot_shelf
+        try: shot_shelf.harvest(run)
+        except Exception as e: print("flow: shelf", repr(e), flush=True)
+def shelf_told(job):
+    """to who films the shots: the things earlier videos of the project built already (engine/shot_shelf.py)"""
+    if job.step.get("check") != "ms_anim" or job.run.maker.spec is not None: return []
+    import shot_shelf; t = shot_shelf.told(job.run.d.get("skill") or ""); return ["THINGS THAT ARE BUILT ALREADY. Call them like your own helpers, without writing them again (at = the middle of their underside, s first, f = the picture's number; give every one its own name where it takes one). Use one whenever the plan needs that thing: so it looks the same in every video\n" + t] if t else []
 def trimmed(job): return around(job, TRIM) if job.mode in ("adjust", "note", "request") else None
 def merged(job, out): return (around(job, MERGE, out) or out) if out else out
 FINISH = {}                                                                   # beside a check of the same name: code's last hand on an answer (the numbers of a change log, engine/flow_tools_short.py): fn(job, out) -> out
@@ -567,6 +578,7 @@ def seen_words(files):
 import flow_tools_talk                                                        # the tools of a cut from one long talk: they add themselves to TOOLS and CHECKS
 import flow_tools_mc                                                          # the tools of a video filmed in Minecraft (research/minecraft film/app run)
 import flow_tools_short                                                       # a Minecraft short split by role: change logs between the agents, voice, effects, subtitles, the cut, the reviewer's moments (research/inside the app/user)
+import flow_tools_studio                                                      # a talking video without the person: clay things and words on light pages, his place left free (research/inside the app/style)
 import flow_tools_map                                                         # the tools of a story told on a map (research/kinds by skill/map story/app run)
 import flow_tools_words                                                       # the tools of a "words on screen" short (research/kinds by skill/words on screen/app run)
 import flow_tools_data                                                        # the tools of a data story: charts drawn by code, a narrator (research/kinds by skill/data story/app run)

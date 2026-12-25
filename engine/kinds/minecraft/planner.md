@@ -7,7 +7,8 @@ Then the shots, without a hole, each beginning on the first picture of a word (o
 - ONE thing to see and ONE thing that HAPPENS, on the picture number of the word that says it. "This big", "this many" and every number are answered by the picture on that very word.
 - The figure (grey, a stone slab for a head, 1.8 blocks tall) is in nearly every shot and acts: carries, runs, jumps back, looks up, is hit, falls over, shrugs. Say its feeling.
 - The upright picture is filled: stack things in height or depth, low camera, near. Two things side by side on the ground leave it empty.
-- Neighbouring shots differ in distance or side, so that the cut is seen: near after far, low after high. At least one shot is seen through his eyes.
+- At EVERY cut the distance or the side changes clearly (near after far, low after high, from the left after from the right): two neighbours with nearly the same view look like a stutter. The first picture of the video already shows its thing large.
+- What is looked at stands before another colour: no grey figure, elephant or stone before grey rock. The figure is light grey: green, blue sky, wood, sand or dark behind him. At least one shot is seen through his eyes.
 - Only what the game has: blocks, items, animals and monsters, the figure, a boat, tools, a cake, splinters, dust, a measure line, a label. No crafting screen, no moving water, no crowd over 40.
 
 Answer form, exactly these headings:

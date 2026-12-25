@@ -1,0 +1,44 @@
+{
+ "film": "research/inside the app/one time/v2/film.mp4",
+ "pictures": 1032,
+ "cuts": [
+  128,
+  170,
+  204,
+  257,
+  302,
+  354,
+  412,
+  459,
+  514,
+  597,
+  668,
+  705,
+  767,
+  803,
+  888,
+  922,
+  980
+ ],
+ "shot_middle_s": 1.77,
+ "shortest_s": 1.13,
+ "still_runs": [
+  [
+   875,
+   887,
+   0.43
+  ]
+ ],
+ "still_total_s": 0.4,
+ "doubled_pictures": [],
+ "one_picture_flash": [],
+ "camera_jerks": [
+  [
+   782,
+   1.7
+  ]
+ ],
+ "pops": [],
+ "cuts_to_the_same_view": [],
+ "camera_pct_width_a_s": 8.3
+}

@@ -96,10 +96,26 @@ The engine makes the choice by itself: a job says what it is like (`about`), the
 | still being built | the line, first table by Sonnet | measured on both jobs |
 | steady, the parts share nothing (words, cuts, colours) | side by side | measured on subtitles |
 | steady, one thing depends on another (camera on things) | the line, all Haiku | measured on shots |
-**For another agent, one line:** `"block": block_design.block_for(block_jobs.JOBS["minecraft shots"], "steady")` in the step of the Animator (`"building"` while the kind is new). It gives `shots` and `anim_log` in the form of lead 1's workflow.
-Tried for real twice in that form, with his check: it works and his log is filled in. But with my safety ladder on it cost 443 and 534 credits, because Sonnet did the whole job anew over small faults.
-That is taken out (steady: no Sonnet at all; building: it may repair one table, never the whole job). **After this repair it was not run again**, and it has not yet been put into his workflow.
-In a shot with only a group of things (the 85 buttons) his check does not find the name "many" and will say so.
+**For lead 1's Animator, one line in its step:** `"block": block_design.block_for(block_jobs.JOBS["minecraft shots"], "building")`. It gives `shots` and `anim_log` in his form. No worker redoes the whole job any more (that had cost 443 and 534 credits).
+## Video 3 of "Minecraft Short": things of many pieces (afternoon)
+Lead 1's own try with this block fell ("the car is a red slab, the elephant a grey plate, no water anywhere"). Three holes were mine: the tables had no word for a thing of many pieces, none for water in the ground or "through his eyes", and the worker who places things never read the places.
+**The road now:** plan -> *list* (Haiku) names the things of many pieces the plan needs -> code looks on the project's shelf (`engine/shot_shelf.py`) -> *build* (Sonnet) makes only what is missing, one piece each, 14 to 41 credits -> code measures it and puts it on the shelf
+-> *things*, *acts*, *cameras* place, time and move it by its name and never see how it is made -> code joins. Filmed on video 3's real plan, 25 shots, 11 runs (2,455 credits), beside lead 1's finished stills:
+
+| way | credits, new things to build | credits, things on the shelf | shots right / weak / wrong (one film each, my eyes) |
+|---|---|---|---|
+| Sonnet writes all the code (lead 1, first write) | 507 | not measured | his Stills checker named 8 shots; the stills beside mine are the later, corrected ones |
+| the line, first table by Sonnet | 434 to 529 | 329 to 373 (worked out: the run without its building) | 15 / 9 / 1 |
+| the line, all Haiku | 186 and 203 | **48** (the only one that finished; two broken off by the usage limit at 52 and 61) | 11 / 6 / 8 |
+| all Haiku, first table three times | 126 to 277 | 82 to 95 (worked out) | not filmed |
+
+- **Both** now show the car, three cars on one hand, the elephant, the bucket and its water, the tower of ten blocks, water in the hole.
+- **All Haiku, wrong:** 3 (no block on the stone), 12 (the hand cannot be read), 14 (he is out of the picture), 16 (water not seen), 19 (water stands above the ground), 20 (the spider stays small), 21 (the camera is inside the water), 23 (drinking cannot be read).
+- **First table by Sonnet, wrong:** 7 (the car comes down over him). Weak: 8, 11 (the elephant hardly glows), 12, 13 (no cloth), 16 (the corner does not refill), 18, 20, 21, 24.
+- **Can the Animator go to the line now?** Not yet on Haiku alone. With the first table by Sonnet: yes as a trial, on ONE condition: the project's shelf already holds its things. Then it should save about a third (329 to 373 against 507; worked out, no such run was made with a filled shelf). For a video full of new things it saves nothing.
+- Joined a last time by code after repairs, before filming: the credits are of the runs, the pictures of the same tables with the repaired join. The last repairs (shelf lock, things check) were not run with models.
+- Found on the way and repaired: two videos of one project at work at once lost each other's things on the shelf. For lead 1: `flow_tools_mc.py` needs nothing; the things built here carry `states` on the shelf, his own do not.
+- Pictures: `pictures/video 3, all Haiku (48 credits) beside lead 1.jpg`, `pictures/video 3, first table by Sonnet beside lead 1.jpg`.
 ## What the pictures show
 `pictures/shot 11 from every way.png`, `shot 14 from every way.png` (eight ways, contract 3), `shot 11, fourth contract.png`, `shot 8, fourth contract.png`. One run a way, stills only.
 - **Shot 14 (the cake):** the contract films show the plan as well as Sonnet alone. With one Haiku, sheet and chain the held cake hides his face.
@@ -114,5 +130,5 @@ In a shot with only a group of things (the 85 buttons) his check does not find t
 - One plan, one kind of video. The subtitles were never laid on a film. Whether a warmer pose or a better picture came from a way or from chance: one film a way cannot say.
 ## Where things are
 `engine/flow_block.py` (the block: beside, hears, into, sends, patch, follow; the talk written down) | `engine/block_design.py` (`WAYS`, `way()`, `CHOICE`, `block_for()`) | `engine/block_jobs.py` (the jobs as data) |
-`engine/flow_block_mc.py`, `flow_block_subs.py` (joins and checks by code) | `python tools/test_block.py` (60, free) | beside this: `run.py`, `measure.py`, `measure_subs.py`, `follow.py`, `notes.py`, `sheet.py` |
-every film, its ledger and its talk: `cache/talking/videos/`. 197 films, 1,605 calls, 15,220 credits with the notes; the two tries for lead 1: 977 more.
+`engine/flow_block_mc.py`, `flow_block_subs.py` (joins and checks by code) | `python tools/test_block.py` (64, free) | beside this: `run.py`, `measure.py`, `measure_subs.py`, `follow.py`, `notes.py`, `sheet.py` |
+every film, its ledger and its talk: `cache/talking/videos/`. 197 films, 1,605 calls, 15,220 credits with the notes; the two tries for lead 1: 977 more; video 3: 2,455 more.

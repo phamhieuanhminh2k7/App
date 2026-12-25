@@ -306,14 +306,14 @@ class Block:
         v = self.ctx.get(e["of"], "")
         if e.get("table"):
             L = rows(v if isinstance(v, dict) else read(v)[0], e); n = max(1, int(e.get("at_once") or 1)); G = [L[i:i + n] for i in range(0, len(L), n)]
-            return [Piece(s, "+".join(name_of(r) or str(k * n + i + 1) for i, r in enumerate(g)) if n < 3 else f"{name_of(g[0]) or k * n + 1} to {name_of(g[-1]) or k * n + len(g)}", shown({e["table"]: g})) for k, g in enumerate(G)] or [Piece(s)]
+            return [Piece(s, "+".join(name_of(r) or str(k * n + i + 1) for i, r in enumerate(g)) if n < 3 else f"{name_of(g[0]) or k * n + 1} to {name_of(g[-1]) or k * n + len(g)}", shown({e["table"]: g})) for k, g in enumerate(G)] or ([] if e.get("none") == "skip" else [Piece(s)])      # none: "skip" = no rows, no worker
         before, L = {"part": FW.in_parts, "row": FW.in_rows, "line": FW.in_lines}[e["by"]](shown(v))
         return [Piece(s, f"{e['by']} {k}", (before + "\n\n" if before else "") + t) for k, t in enumerate(L, 1)] if len(L) > 1 else [Piece(s)]
     def look(self, checks, v, ctx):
         out = []
         for c in checks or []:
             c = {"check": c} if isinstance(c, str) else c
-            try: L = CHECKS[c["check"]](v, ctx, c) or []
+            try: L = CHECKS[c["check"]](v, {**ctx, "_job": self.job}, c) or []
             except Exception as e: L = []; self.tell(f"The check \"{c['check']}\" itself broke, so it says nothing ({type(e).__name__}: {str(e)[:120]}).")
             out += [f if isinstance(f, dict) else {"text": str(f)} for f in L]
         return out
@@ -357,7 +357,7 @@ class Block:
             if had and had.get("done") == self.round and self.round: return had["out"]      # it has worked for this very note already, before it was broken off
             if had and had["in"] == self.mark(p) and not wish: return had["out"]
             if s.get("code"):
-                try: v = CODE[s["code"]]({**self.ctx, "piece": {"name": p.name, "text": p.text}}); F = self.faults(p, v, "")
+                try: v = CODE[s["code"]]({**self.ctx, "piece": {"name": p.name, "text": p.text}, "_job": self.job}); F = self.faults(p, v, "")
                 except ValueError as e: v, F = {}, [str(e) or "code could not make it"]
             elif self.job.leave: return had["out"] if had else {}
             elif had and self.wishes and not wish and had["outer"] == self.outer(s):      # only something inside the block was changed for a note: its work stands, code looks whether it still fits

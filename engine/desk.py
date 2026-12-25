@@ -33,6 +33,12 @@ def short_id(x): return os.path.basename(str(x or "").replace("\\", "/").rstrip(
 # every reason a step can stop with (flow.py, flow_work.py, flow_tools*.py, crew.py, voice.py) -> what stands after "<agent> stopped: ", the action, its button, where it opens
 # do: go_on (the agent tries again), project (its drawing or its texts have to change), video (something in this video), voice (the settings)
 WHY = [(re.compile(p, re.I | re.S), *x) for p, *x in (
+    (r"ChatGPT plan is reached; it is free again at (?P<a>\d\d:\d\d(?: on \d+ \w+)?)", "the limit of your ChatGPT plan is reached. It is free again at {a}.", "go_on", "Go on"),
+    (r"ChatGPT plan is reached", "the limit of your ChatGPT plan is reached.", "go_on", "Go on"),
+    (r"Codex is not installed|Codex could not be started", "Codex is not installed on this PC.", "go_on", "Go on"),
+    (r"Codex is not signed in", "Codex is not signed in with your ChatGPT plan on this PC. Sign in there first.", "go_on", "Go on"),
+    (r"cannot see pictures, and this agent needs eyes", "its model cannot see pictures, and it needs eyes. Give it another model.", "project", "Open the project"),
+    (r"the model (?P<a>\S+) is not in the list of GPT models", "its model {a} is not in the app's list.", "project", "Open the project"),
     (r"usage limit.*free again at (?P<a>[\d:]+)", "the limit of your Claude plan is reached. It is free again at {a}.", "go_on", "Go on"),
     (r"usage limit|hit your .{0,20}limit|limit reached.*reset|out of (extra )?usage", "the limit of your Claude plan is reached.", "go_on", "Go on"),
     (r"no space left|errno 28|winerror 112|disk .{0,60}full|out of memory or disk|not enough free space", "the disk is full. Make some room first.", "go_on", "Go on"),
@@ -675,7 +681,7 @@ class Desk:
                         had = [*(x.pop("files", None) or []), *([x["file"]] if "file" in x else [])]; one = "file" in x; x.pop("file", None); F = [self.written(os.path.join(home, q[len(PACK) + 1:])) for q in had if self.inside(q, H)]
                         if len(F) < len(had): lack.append(x["name"])
                         if F: x.update({"file": F[0]} if one and len(had) == 1 else {"files": F})
-                    lack += [f"the tool {t}" for t in [g.get("tool"), *(s.get("tool") for s in g.get("steps") or [])] if t and t not in flow_tools.TOOLS] + [f"the code {t}" for k, there in (("before", flow_tools.BEFORE), ("check", flow_tools.CHECKS)) for s in g.get("steps") or [] for t in s.get(k) or [] if t not in there]
+                    lack += [f"the tool {t}" for t in [g.get("tool"), *(s.get("tool") for s in g.get("steps") or [])] if t and t not in flow_tools.TOOLS] + [f"the code {t}" for k, there in (("before", flow_tools.BEFORE), ("check", flow_tools.CHECKS)) for s in g.get("steps") or [] for t in self.listed(s.get(k)) if t not in there]
                 d["branches"] = {b: {"made": FS.now(), "changes": FS.diff({k: d[k] for k in ("resources", "agents")}, o)} for b, o in B.items()}
                 if size > (safe.free_bytes(APP) or 0) - 2e9: raise Refused("There is not enough free space on the disk for this project.")
                 try:

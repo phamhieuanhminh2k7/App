@@ -64,6 +64,8 @@ if os.environ.get("EDITOR_WHO") == "Lead":                                     #
         {"name": "note", "description": "Passes his words as a note to the agent that made the thing. text: his words, copied exactly out of his message, without the part that only says whom to tell. thing: the name of what it is about, only when the agent makes several. pieces: when his words name pieces of a crew's work (Shot 3, part 2), those names; left out otherwise. reach: video (the usual one) | kind | always; the last two only with reach_words: his own words that say so. when: for kind, his words for which videos. reason: his words for why, if he gave a reason.", "inputSchema": obj(["video", "agent", "text"], video=s_, agent=s_, text=s_, thing=s_, pieces={"type": "array", "items": s_}, reach={"enum": ["video", "kind", "always"]}, reach_words=s_, when=s_, reason=s_)},
         {"name": "settle", "description": "One thing that waits for him, by its item id, when his latest message settles it and names it. do: approve (his yes to something that waits for his approval) | answer (choice: one of its choices, or text: his own words) | not_now (he wants to leave it for later).", "inputSchema": obj(["item", "do", "his_words"], item=s_, do={"enum": ["approve", "answer", "not_now"]}, choice=s_, text=s_, his_words=HIS)},
         {"name": "ask", "description": "One short question to him when you cannot go on, with two to four choices he can tap; each is sent as his message, so it must be a full sentence that names the thing. Then end your turn.", "inputSchema": obj(["question"], question=s_, choices={"type": "array", "maxItems": 4, "items": s_})}]
+BENCH = os.environ.get("EDITOR_TOOLS", "").split(",")[0] == "reference"      # an agent that makes a whole picture by itself: its workbench (engine/bench.py), done here, beside the agent
+if BENCH: import bench; TOOLS = list(bench.TOOLS)
 ONLY = [x for x in os.environ.get("EDITOR_TOOLS", "").split(",") if x]          # an agent of the crew gets only what its job needs
 if ONLY: TOOLS = [t for t in TOOLS if t["name"] in ONLY]
 HOW = 'How they are written: send {"do": "how"} alone for the rules of every call and the list, {"do": "how", "what": "add"} for one call, or "what": a kind of thing or a property (text, image, cutout, style, place, enter, changes, effect, reveal...) for all it can have. Read that before your first change.'
@@ -159,6 +161,7 @@ def main():
         m, p = q.get("method"), q.get("params") or {}; out = {"jsonrpc": "2.0", "id": q["id"]}
         if m == "initialize": out["result"] = {"protocolVersion": p.get("protocolVersion", "2025-06-18"), "capabilities": {"tools": {}}, "serverInfo": {"name": "editor", "version": "1"}}
         elif m == "tools/list": out["result"] = {"tools": TOOLS}
+        elif m == "tools/call" and BENCH: out["result"] = bench.do(p.get("name"), p.get("arguments") or {}, os.environ.get("EDITOR_WHO", "")) if p.get("name") in bench.NAMES else _say("there is no such tool", True)
         elif m == "tools/call": out["result"] = {"edit": edited, "find": found, "fetch": fetched, "voice": voiced}.get(p.get("name"), lambda x, n=p.get("name"): app(n, x))(p.get("arguments") or {})
         elif m == "ping": out["result"] = {}
         else: out["error"] = {"code": -32601, "message": f"unknown: {m}"}

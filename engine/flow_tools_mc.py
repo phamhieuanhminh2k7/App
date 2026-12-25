@@ -16,7 +16,7 @@ for p in (os.path.join(APP, "tools"), os.path.join(MF, "tests", "sets")): p in s
 RUNS_CODE = True                                                              # guard() below is no wall: whoever writes the code of a shot can do on this PC what its user can
 GAME, PLOT_X, PLOT_Z, STEP, G, TAG = os.environ.get("MC_GAME") or "mod", 6000, 0, 150, -60, "app_mc"      # the game that films, the plot, blocks between two places
 HOME = os.path.join(os.path.expanduser("~"), "mc-film"); LOG = os.path.join(HOME, GAME, "run", "logs", "latest.log"); RAW = os.path.join(HOME, "out", "app run stills")
-W, H, BAND, KIT = 720, 1280, (720, 830), "4"
+W, H, BAND, KIT = 720, 1280, (720, 830), "7"
 SKIN = os.environ.get("MC_SKIN", "1") != "0"                                    # the figure in its own skin (tests/skin/make_pack.py puts it into the game); 0: the grey boxes of before
 LAST, QUICK = int(os.environ.get("MC_LAST") or 0), bool(os.environ.get("MC_QUICK"))      # a run with little time: only the shots up to this picture; filmed at the size of the video instead of larger                                   # the picture, where the subtitles lie, the number of this kit (another one films anew)
 TIMES = {"morning": 1000, "noon": 6000, "afternoon": 10500, "sunset": 12600, "dusk": 13200, "night": 18000}
@@ -55,6 +55,7 @@ def nbt(v): return "[" + ",".join(f"{q:.4f}f" for q in v) + "]"
 px = 1 / 16; TINY = .0005
 SHAPE = {"cake": ((1/16, 0, 1/16), (15/16, .5, 15/16)), "slab": ((0, 0, 0), (1, .5, 1)), "oak_button": ((5/16, 0, 6/16), (11/16, 2/16, 10/16))}      # what part of its cell a block fills
 def middle(i): row, i = divmod(i, 100); return PLOT_X + (i - 2) * STEP, PLOT_Z + row * STEP + max(0, row - 3) * 400      # row: the video's own strip of land (slot_of); from the fourth on far apart: the snow of video 2 stood on the hills of video 1
+LIQUID = {"water": "blue_stained_glass", "flowing_water": "blue_stained_glass", "lava": "magma_block", "fire": "shroomlight"}      # a loose block of these shows NOTHING in the game, without a word: whole water towers were missing in the work of the cheap workers
 CORNERS = np.array([[a, b, c] for a in (-.5, .5) for b in (-.5, .5) for c in (-.5, .5)]); MOBS = {"cow": (.9, 1.4, 1.5), "pig": (.9, .9, 1.4), "chicken": (.5, .8, .6), "villager": (.6, 1.95, .6), "zombie": (.8, 1.95, .6), "creeper": (.6, 1.7, .6), "spider": (1.8, .9, 1.8), "bee": (.7, .6, .7), "iron_golem": (1.6, 2.7, 1.2), "enderman": (.7, 2.9, .7), "sheep": (.9, 1.3, 1.4), "horse": (1.4, 1.9, 2.2), "warden": (1.6, 2.9, 1.2), "slime": (1, 1, 1), "wolf": (.6, .85, 1.1), "cat": (.6, .7, 1.1), "fox": (.6, .7, 1.2)}
 def about_itself(kind):
     """what a method of the kit draws belongs to the name the agent gave it: for the log of what is where on the picture"""
@@ -92,6 +93,11 @@ class Shot:
             if not P: continue
             x0, x1, y0, y1 = min(p[0] for p in P) / W * 100, max(p[0] for p in P) / W * 100, min(p[1] for p in P) / H * 100, max(p[1] for p in P) / H * 100
             if x1 > 1 and x0 < 99 and y1 > 1 and y0 < 99: out[name + part] = [kind, *(round(max(0, min(100, v))) for v in (x0, y0, x1, y1)), round((x1 - x0) * (y1 - y0) / 100)]
+        G = {}                                                                 # steak0 ... steak24 are together one thing, "steak"
+        for n, v in out.items():
+            if v[0] == "thing" and (m := re.fullmatch(r"([a-z_]+?)_?\d+", n)): G.setdefault(m[1], []).append(v)
+        for n, L in G.items():
+            if len(L) > 2 and n not in out: b = [min(v[1] for v in L), min(v[2] for v in L), max(v[3] for v in L), max(v[4] for v in L)]; out[n] = ["thing", *b, round((b[2] - b[0]) * (b[3] - b[1]) / 100)]
         for name, words, box in self.said: out[name] = [f"label \"{words}\"", *box, round((box[2] - box[0]) * (box[3] - box[1]) / 100)]
         return out
     def light(self, name): self.tod = TIMES[name] if name in TIMES else int(name)
@@ -113,12 +119,22 @@ class Shot:
     def end(self):
         """the things that were there and are not any more go; the labels get their size from the camera"""
         if self.view is None: raise ValueError("the shot has no camera in this picture: call s.shoot(...) or s.cam(...) once in every picture")
-        pose, fov = self.view; self.said = []
+        pose, fov = self.view; self.said, laid = [], []
         for name, words, at, height, on, color in self.labels:
-            p = self.w(at); x, y, k = project(pose, fov, p); tall = max(20, min(height, 640 / max(1, len(words) * .78))); size = max(TINY, tall / k / .175 * on) if k > 0 else TINY
+            p = self.w(at); x, y, k = project(pose, fov, p); tall = max(20, min(height, 660 / max(1, len(words) * .96)))
+            if k > 0 and -.3 * W < x < 1.3 * W and -.2 * H < y < 1.2 * H:      # a label is never cut and never lies on the subtitles' row: code moves it, nobody has to be asked again (19 of 118 remarks to the Animator of three videos were about this)
+                q = tall * .47 * len(words) + 14; nx = max(q, min(W - q, x)) if 2 * q < W else W / 2; ny = max(tall * 1.4 + 24, min(H - 40, y))
+                if BAND[0] - tall * .35 < ny < BAND[1] + tall * 1.4: ny = BAND[0] - tall * .35 if ROW[0] or ny < (BAND[0] + BAND[1]) / 2 + tall * .6 else BAND[1] + tall * 1.4
+                for _ in range(4):                                             # two labels never lie on each other: which one was meant higher stays the higher one
+                    o = next((b for b in laid if abs(b[0] - nx) < b[2] + q - 24 and abs(b[1] - ny) < (b[3] + tall) * .8), None)
+                    if not o: break
+                    up_y = o[1] - (o[3] + tall) * .82; ny = up_y if up_y > tall * 1.4 + 24 and y <= o[4] + 2 else o[1] + (o[3] + tall) * .82
+                laid.append((nx, ny, q, tall, y))
+                if (nx, ny) != (x, y): a_, b_ = math.radians(pose[3]), math.radians(pose[4]); rt = np.array([-math.cos(a_), 0, -math.sin(a_)]); up_ = np.cross(rt, np.array([-math.sin(a_) * math.cos(b_), -math.sin(b_), math.cos(a_) * math.cos(b_)])); p = p + rt * (nx - x) / k - up_ * (ny - y) / k; x, y, k = project(pose, fov, p)
+            size = max(TINY, tall / k / .175 * on) if k > 0 else TINY
             t = self._new(name, "text_display", f"view_range:6f,brightness:{{sky:15,block:15}},billboard:\"center\",background:-1442840576,see_through:1b,shadow:1b,text:{{text:\"\"}},{self._hidden()}")
             self._send(t, f"data merge entity @e[tag={t},limit=1] {{{self._tr([0, 0, 0], [size] * 3, np.eye(3))},text:{{text:\"{words}\",color:\"{color}\",bold:true}}}}", f"tp @e[tag={t},limit=1] {p[0]:.3f} {p[1]:.3f} {p[2]:.3f}")
-            if on > .3 and k > 0: q = tall * .33 * len(words); self.said.append((name, words, [round(max(0, min(100, v))) for v in ((x - q) / W * 100, (y - tall * 1.3) / H * 100, (x + q) / W * 100, (y + tall * .2) / H * 100)]))
+            if on > .3 and k > 0: q = tall * .42 * len(words); self.said.append((name, words, [round(max(0, min(100, v))) for v in ((x - q) / W * 100, (y - tall * 1.3) / H * 100, (x + q) / W * 100, (y + tall * .2) / H * 100)]))
             if on > .9:
                 wide = tall * .39 * len(words)
                 if not (wide * .8 < x < W - wide * .8 and 40 < y < H - 40): self.notes.append(f"the label \"{words}\" is cut by the edge of the picture or outside it")
@@ -130,7 +146,7 @@ class Shot:
         c, self.cmds = self.cmds, []; return c
     # boxes and things
     def _box(self, name, block, mid, size, R, shape=None, props=None):
-        b, st = plain_id(block); st = props if props is not None else st; key = shape or ("slab" if b.endswith("_slab") else b); a, e = (np.array(q) for q in SHAPE.get(key, ((0, 0, 0), (1, 1, 1)))); size = np.maximum(np.array(size, float), TINY)
+        b, st = plain_id(block); b = LIQUID.get(b, b); st = props if props is not None else st; key = shape or ("slab" if b.endswith("_slab") else b); a, e = (np.array(q) for q in SHAPE.get(key, ((0, 0, 0), (1, 1, 1)))); size = np.maximum(np.array(size, float), TINY)
         self._ext(mid, size, R); sc = size / (e - a); st = f",properties:{{{','.join(k + ':' + chr(34) + v + chr(34) for k, v in (x.split('=') for x in st.split(',') if '=' in x))}}}" if st else ""
         self._show(name, "block_display", f"block_state:{{id:\"minecraft:{b}\"{st}}}", mid - self.o - R @ (sc * (a + e) / 2), sc, R)
     @about_itself("thing")
@@ -236,7 +252,7 @@ class Shot:
     def _pose(self, e, yaw, pitch, fov, shake):
         self.aim = self.aim if self.aim is not None else np.array(e) + 5 * np.array([-math.sin(math.radians(yaw)), 0, math.cos(math.radians(yaw))])
         if self.view is not None: raise ValueError("two cameras in one picture: call s.shoot or s.cam once")
-        fov = int(round(clamp(fov, 30, 100))); y = math.radians(yaw); e = np.array(e) + np.array([-math.cos(y), 0, -math.sin(y)]) * shake[0] + np.array([0, shake[1], 0]); self.view = ([round(float(e[0]), 4), round(float(e[1]) - 1.62, 4), round(float(e[2]), 4), round(yaw, 3), round(pitch, 3)], fov)
+        fov = int(round(clamp(fov, 30, 100))); y = math.radians(yaw); e = np.array(e) + np.array([-math.cos(y), 0, -math.sin(y)]) * shake[0] + np.array([0, shake[1], 0]); e = e + (self.aim - e) * getattr(self, "creep", 0); self.view = ([round(float(e[0]), 4), round(float(e[1]) - 1.62, 4), round(float(e[2]), 4), round(yaw, 3), round(pitch, 3)], fov)
         if e[1] < G + .1: self.notes.append("the camera stands under the ground")
     def shoot(self, fit, side=0, up=8, fov=45, zoom=1.0, top=110, bottom=1215, shake=(0, 0)):
         """the camera that shows all points of fit as large as the picture allows, between the lines top and bottom (pixels of 1280)"""
@@ -329,15 +345,17 @@ def run_place(code, name, i):
     if len(p.c) > 9000: raise Bad(f"place_{name} is too much: {len(p.c)} commands")
     return {"cmds": p.c}
 ROW = [None]                                                                  # the row (in % from the top) that belongs to the subtitles, when the kind has a fixed one: what a camera shows as a whole ends above it
-def run_shot(code, n, i, first, last, nums, row=None):
+def run_shot(code, n, i, first, last, nums, row=None, creep=0, shelf=""):
     global BAND
     ROW[0] = row
     if row: BAND = (round((row - 4) / 100 * H), round((row + 4) / 100 * H))
-    g = dict(NAMES); exec(guard(code), g); f = next((g[k] for k in (f"shot_{n:02d}", f"shot_{n}") if callable(g.get(k))), None)
+    g = dict(NAMES)
+    if shelf: exec(guard(shelf), g)
+    exec(guard(code), g); f = next((g[k] for k in (f"shot_{n:02d}", f"shot_{n}") if callable(g.get(k))), None)
     if not f: raise Bad(f"there is no function shot_{n:02d}(f, s)")
     s = Shot(i); out = []; poses = []; seen = {}; pace = []; was = None
     for k in nums or range(first, last + 1):
-        s.begin(k)
+        s.begin(k); s.creep = creep * (k - first) / max(1, last - first)
         try: f(k, s); c = s.end()
         except Exception as e: raise Bad(f"picture {k}, {why(e)}")
         if any(not math.isfinite(x) for x in s.view[0]): raise Bad(f"picture {k}: the camera's numbers are not finite")
@@ -347,15 +365,40 @@ def run_shot(code, n, i, first, last, nums, row=None):
         if was and k == was[0] + 1:                                            # how fast the picture moves: where the point looked at goes, and how much nearer it comes, in pictures a second
             a, b = project(*was[1], was[2]), project(*s.view, was[2]); pace.append(30 * (math.hypot((a[0] - b[0]) / W, (a[1] - b[1]) / H) + abs(b[2] / a[2] - 1)) if a[2] and b[2] else 0)
         was = (k, s.view, s.aim)
+    if len(pace) > 5 and out[0]["f"] + 1 == out[1]["f"] and pace[0] > 3 and pace[0] > 5 * float(np.median(pace[1:6])): out[0]["cam"], out[0]["fov"] = out[1]["cam"], out[1]["fov"]; pace[0] = pace[1]      # a first picture with a view of its own is a flash (film 4, second 22.9): it takes the view of the second
+    if not creep and row and pace and float(np.median(pace)) < .03 and not nums: return {**run_shot(code, n, i, first, last, nums, row, .07, shelf), "creep": .07}      # a camera that stands still goes slowly nearer by itself: 13 of 66 faults of three videos were this, each asked and paid
     if len(poses) > 4 and all(p == poses[0] for p in poses): s.notes.append("the camera stands quite still through the whole shot")
     return {"made": list(s.made.values()), "frames": out, "tod": s.tod, "notes": list(dict.fromkeys(s.notes))[:6], "seen": seen, "pace": pace}
+def size_of(code, i):
+    """how large a thing of the shelf is, and of what blocks: it is drawn once with plain values (engine/shot_shelf.py)"""
+    g = dict(NAMES); exec(guard(code), g); s = Shot(i); s.begin(9000); g["shot_01"](9000, s); P = np.concatenate([p for (n, k, part), L in s.ext.items() if k != "dust" for p in L]) if s.ext else None
+    if P is None: return {"error": "it draws nothing"}
+    d = P.max(0) - P.min(0); n = count(re.findall(r'block_state:\{id:"minecraft:([a-z_0-9]+)"', " ".join(s.made.values()))); return {"size": [round(float(d[0]), 1), round(float(d[1]), 1), round(float(d[2]), 1)], "blocks": sorted(n, key=n.get, reverse=True)}
+THIN = re.compile(r"^(air|cave_air|void_air|water|light|.*(grass|fern|flower|dandelion|poppy|tulip|orchid|daisy|allium|bluet|cornflower|torch|rail|carpet|vine|web|lantern|sapling|bush|button|sign|chain|snow|crop|wheat|carrots|potatoes|sugar_cane|lily|kelp|lever))$")
+def inside(code, name, i, P):
+    """at which of these places of the camera does it stand in a block of the place (or under the ground)? -> [number]. The place's commands are gone through in their order, as the game does"""
+    X = np.floor(np.array(P, float)).astype(int); solid = X[:, 1] < G; n3 = lambda v: [int(q) for q in v]
+    for c in run_place(code, name, i)["cmds"]:
+        m = re.match(r"fill (-?\d+) (-?\d+) (-?\d+) (-?\d+) (-?\d+) (-?\d+) (?:minecraft:)?([a-z0-9_]+)\S*(?: (\w+))?", c); s = None if m else re.match(r"setblock (-?\d+) (-?\d+) (-?\d+) (?:minecraft:)?([a-z0-9_]+)", c)
+        if m: a, b = n3(m.group(1, 2, 3)), n3(m.group(4, 5, 6)); block, how = m[7], m[8]
+        elif s: a = b = n3(s.group(1, 2, 3)); block, how = s[4], None
+        else: continue
+        lo, hi = np.minimum(a, b), np.maximum(a, b); hit = ((X >= lo) & (X <= hi)).all(1)
+        if not hit.any(): continue
+        if how in ("hollow", "outline"):
+            edge = ((X == lo) | (X == hi)).any(1); solid[hit & edge] = not THIN.match(block)
+            if how == "hollow": solid[hit & ~edge] = False
+        elif how == "keep": solid[hit & ~solid] = not THIN.match(block)
+        else: solid[hit] = not THIN.match(block)
+    return {"in": [int(k) for k in np.flatnonzero(solid)]}
 def child():
     q = json.load(open(sys.argv[2], encoding="utf-8")); out = []
     for j in q:
-        try: out.append(run_place(j["code"], j["name"], j["i"]) if j["do"] == "place" else run_shot(j["code"], j["n"], j["i"], j["first"], j["last"], j.get("nums"), j.get("row")))
+        try: out.append(inside(j["code"], j["name"], j["i"], j["points"]) if j["do"] == "inside" else size_of(j["code"], j["i"]) if j["do"] == "size" else run_place(j["code"], j["name"], j["i"]) if j["do"] == "place" else run_shot(j["code"], j["n"], j["i"], j["first"], j["last"], j.get("nums"), j.get("row"), j.get("creep") or 0, j.get("shelf") or ""))
         except RecursionError: out.append({"error": "it calls itself without end"})
         except Exception as e: out.append({"error": why(e)[:600]})
     json.dump(out, open(sys.argv[3], "w", encoding="utf-8"))
+def count(L): out = {}; [out.__setitem__(x, out.get(x, 0) + 1) for x in L]; return out
 if __name__ == "__main__": child(); sys.exit()
 
 # ======================================== from here on: the tools of the engine ========================================
@@ -541,16 +584,17 @@ def rows_of(job, code=None):
         if len(D) > 1: by.update(D); continue
         for m in re.finditer(r"^def shot_0*(\d+)\(", c, re.M): by.setdefault(int(m[1]), c)
     if LAST: S = [s for s in S if s["last"] <= LAST]
-    row = fixed_row(job)
+    row = fixed_row(job); import shot_shelf; kept = shot_shelf.read((getattr(job.run, "d", None) or {}).get("skill") or "")
     if not S: raise Broke("there is no shot plan to work from", True)
-    for s in S: s["i"] = slot_of(job) * 100 + (P.index(s["place"]) if s["place"] in P else 0); s["row"] = row; s["code"] = by.get(s["n"], ""); s["h"] = hashed(KIT + (f"r{row}" if row else "") + "b" * bool(re.search(r"sunset|dusk|night", s["code"])), s["i"],      # b: in the evening things carry light of their own, else gold is brown
+    for s in S: s["i"] = slot_of(job) * 100 + (P.index(s["place"]) if s["place"] in P else 0); s["row"] = row; s["code"] = by.get(s["n"], ""); s["shelf"] = "\n".join(x["code"] for k, x in kept.items() if re.search(rf"\b{re.escape(k)}\(", s["code"])); s["h"] = hashed(KIT + (f"r{row}" if row else "") + (hashed(s["shelf"]) if s["shelf"] else "") + "b" * bool(re.search(r"sunset|dusk|night", s["code"])), s["i"],      # b: in the evening things carry light of their own, else gold is brown
                                                                                                      built.get(s["place"]), s["first"], s["last"], s["code"])
     return S
 def run_all(S, stills=0):
-    J = [{"do": "shot", "code": s["code"], "n": s["n"], "i": s["i"], "first": s["first"], "last": s["last"], "row": s.get("row")} for s in S]; R = compiled(J) if J else []
+    J = [{"do": "shot", "code": s["code"], "n": s["n"], "i": s["i"], "first": s["first"], "last": s["last"], "row": s.get("row"), "shelf": s.get("shelf")} for s in S]; R = compiled(J) if J else []
     if stills:                                                                 # every picture is worked out first, so an error anywhere is found; then only the stills
         K = [k for k, r in enumerate(R) if "error" not in r]
         for k in K: a, b = S[k]["first"], S[k]["last"]; J[k]["nums"] = sorted({round(a + (b - a) * q / (stills - 1)) for q in range(stills)})
+        for k in K: J[k]["creep"] = R[k].get("creep")
         for k, r in zip(K, compiled([J[k] for k in K]) if K else []): R[k] = {**r, "notes": R[k]["notes"]}
     return R
 @tool("mc_draft", "Films six stills of every shot that changed and lays them on a sheet with the plan's words, or the error of its code")
@@ -592,7 +636,6 @@ def mc_shoot(job, maker):
     lines += [f"Pictures that repeat the one before them, by shot: " + (", ".join(f"Shot {n}: {c}" for n, c in count(at(k) for k in same).items()) or "none"), "Sudden changes inside a shot (a wanted hit, or a jump), at picture: " + (", ".join(f"{k} (Shot {at(k)})" for k in jumps[:25]) or "none")]
     T = "\n".join(lines); data = {"frames": out.replace("\\", "/"), "shots": {str(s["n"]): s["h"] for s in S}}
     return {g: content(T, files if job.run.Q[g]["kind"] == "list" else [], data) for g in job.gives} | {"said": f"{len(todo)} shots filmed, {len(same)} repeated pictures, {len(jumps)} sudden changes"}
-def count(L): out = {}; [out.__setitem__(x, out.get(x, 0) + 1) for x in L]; return out
 def measured(out, whole, cuts):
     """-> pictures equal to the one before, pictures that change much more than their neighbours (no cut)"""
     from PIL import Image

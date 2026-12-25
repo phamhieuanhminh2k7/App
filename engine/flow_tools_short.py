@@ -97,7 +97,7 @@ def ms_voice(job, maker):
     Q = job.run.Q; return {**{g: content(note, [wav], {"voice": wav.replace("\\", "/"), "wpm": round(real), "length": length}) if Q[g]["kind"] == "sound" else content(T, [], {"wpm": round(real)}) for g in job.gives}, "said": note}
 
 # ---------- the plan ----------
-CHECKS["ms_plan"] = M.mc_plan
+CHECKS["ms_plan"] = lambda job, out: [x for x in M.mc_plan(job, out) if "is not shorter than the first" not in x]      # that rule was a guess about the reference's music; it sent the Planner back in two of three videos, 60 to 70 credits each
 
 # ---------- the Animator: its code tried, its log measured ----------
 RUNS = {}
@@ -116,7 +116,7 @@ def declared(t):
         if not m: continue
         a = re.search(r"main: *([^|]+)", l) or re.search(r"\| *([^|]+?) \(main\)", l); b = re.search(r"look: *([^|]+)", l); d = out.setdefault(int(m[1]), {}); a and d.setdefault("main", a[1].strip().strip('"')); b and d.setdefault("look", b[1].strip())
     return out
-def main_of(name, names): return next((x for x in names if key(x) == key(name)), None)
+def main_of(name, names): stem = re.sub(r"_?\d+$", "", str(name or "")); return next((x for k in ([stem] if stem != str(name) else []) + [name] for x in names if key(x) == key(k)), None)      # one of many ("steak22"): all of them together
 def pieces_of(s, r):
     """a shot in pieces of time in which things stay about where they are -> [(from, to, {name: (kind, box)})]"""
     at = {int(k): v for k, v in r["seen"].items()}; F = sorted(at); out, i = [], 0
@@ -142,6 +142,18 @@ def anim_text(job, code, log):
 def ms_anim_done(job, out):
     if not {"shots", "anim_log"} & set(out): return out
     return {**out, "anim_log": anim_text(job, one_of(job, out, "shots"), one_of(job, out, "anim_log"))}
+def word_of(s):
+    """the picture on which the thing of a shot happens, as the plan says; without one, its middle"""
+    m = re.search(r"^Happens:.*?\b(?:at )?picture (\d+)", s["text"], re.M | re.I) or re.search(r"\bat picture (\d+)", s["text"], re.I); w = int(m[1]) if m else (s["first"] + s["last"]) // 2; return w if s["first"] <= w <= s["last"] else (s["first"] + s["last"]) // 2
+def in_rock(job, code=None):
+    """shots whose camera stands in a block of the place -> what is wrong, in plain words"""
+    places_ = M.fenced(M.read_of(job, r"^def place_")); SR = [(s, r) for s, r in shots_run(job, code) if r.get("frames")]
+    if not places_.strip() or not SR: return []
+    J = [{"do": "inside", "code": places_, "name": s["place"], "i": s["i"], "points": [[f["cam"][0], f["cam"][1] + 1.62, f["cam"][2]] for f in r["frames"]]} for s, r in SR]; out = []
+    for (s, r), x in zip(SR, M.compiled(J)):
+        H_ = [r["frames"][k]["f"] for k in x.get("in") or []]
+        if H_: out.append(f"Shot {s['n']}: the camera stands inside a block of the place in {len(H_)} pictures ({H_[0]} to {H_[-1]}): the viewer sees only rock. Nearer to what is filmed, from another side, or higher")
+    return out
 @check("ms_anim")
 def ms_anim(job, out):
     if not {"shots", "anim_log"} & set(out): return []
@@ -156,17 +168,22 @@ def ms_anim(job, out):
         if not m: bad.append(f"Shot {n}: the log says the main thing is \"{d['main']}\", but no thing of that name is on the picture; there are: {', '.join(names[:12]) or 'none'}"); continue
         B = [f[m] for f in r["seen"].values() if m in f]; wide, tall = max(b[3] - b[1] for b in B), max(b[4] - b[2] for b in B)
         if wide < 26 and tall < 20: bad.append(f"Shot {n}: the main thing \"{m}\" is never larger than {wide}% of the width and {tall}% of the height: bring the camera nearer (fit only round it) or make more of it")
+        w = word_of(s); near = [(v[m], v) for f, v in r["seen"].items() if m in v and w - 3 <= int(f) <= w + 15]      # it comes on its word and has a third of a second and a bit to be there
+        if near and not (wide < 26 and tall < 20):
+            x, q = max(near, key=lambda z: z[0][4] - z[0][2]); share = max(area(z[0][1:5]) / 100 / max(1, z[0][5]) for z in near)
+            if x[4] - x[2] < 20 and x[3] - x[1] < 45: bad.append(f"Shot {n}: on its word (picture {w}) the main thing \"{m}\" is only {x[4] - x[2]}% of the height: a dot on a phone. At least 20%, from its word on")
+            elif share < .75 and x[5] < 80 and m + "'s face" not in q: bad.append(f"Shot {n}: on its word (picture {w}) {100 - share * 100:.0f}% of the main thing \"{m}\" lies outside the picture: put all of it into fit")
         if len(B) < .4 * len(r["seen"]): bad.append(f"Shot {n}: the main thing \"{m}\" is on the picture only {len(B) * 100 // len(r['seen'])}% of the time")
         p = float(np.median(r["pace"])) if r.get("pace") else 0
         if p < K["camera"][0]: bad.append(f"Shot {n}: the camera stands still ({p:.2f} pictures a second); it always moves a little: {K['camera'][0] * 2:.2f} to {K['camera'][1] / 3:.2f}")
-        if p > K["camera"][1]: bad.append(f"Shot {n}: the camera is too fast ({p:.2f} pictures a second, at most {K['camera'][1]})")
+        if p > max(2.2, K["camera"][1]): bad.append(f"Shot {n}: the camera is too fast ({p:.2f} pictures a second, at most 2.2; quiet is under 0.3)")
         y0, y1 = K["sub_y"] - 3, K["sub_y"] + 3; F = [v for f in r["seen"].values() for x, v in f.items() if x == m + "'s face" or x.endswith("'s face") and r["seen"] and m == x[:-7]]; on = sum(v[2] < y1 and v[4] > y0 for v in F)
         if F and on > .4 * len(r["seen"]): bad.append(f"Shot {n}: his face lies on the subtitles' row ({y0}% to {y1}% from the top): higher or lower in the picture (bottom=720 in s.shoot keeps what is in fit above it)")
         for a, b, N in pieces_of(s, r):
             hit = [(x, y) for x, (k, bx) in N.items() if k.startswith("label") for y, (_, by) in N.items() if y.endswith("'s face") and cross(bx, by) > .3 * max(1, area(by))]
             if hit: bad.append(f"Shot {n}, pictures {a}-{b}: the label \"{hit[0][0]}\" lies on {hit[0][1]}"); break
         bad += [f"Shot {n}: {x}" for x in r["notes"] if "stands quite still" not in x]
-    return bad[:18]
+    return (bad + in_rock(job, code))[:20]
 def shots_meant(job, S):
     """which shots the words are about that ask the Animator again -> {numbers}, or None: it cannot be told"""
     N = {s["n"] for s in S}; out = set()
@@ -193,7 +210,7 @@ def ms_anim_few(job):
     try: D = M.apart(M.fenced(old["text"]))
     except SyntaxError: return None
     N = shots_meant(job, S)
-    if not N or len(N) > .6 * len(S) or len(D) < 2: return None
+    if not N or len(N) > .85 * len(S) or len(D) < 2: return None
     P = {s["place"] for s in S if s["n"] in N}; out = {}; first = plan[:plan.index("## Shot")]
     for x in job.used:
         t = job.read(x)["text"]
@@ -216,7 +233,11 @@ def put_back(old, new):
     return "\n\n".join([v for k, v in O if num(k) is None] + rest + [mine.pop(num(k), v) for k, v in O if num(k) is not None] + list(mine.values()))
 def ms_anim_back(job, out):
     old = job.earlier("shots")
-    if not old or "shots" not in out: return out
+    if not old: return out
+    if "shots" not in out:                                                     # only lines of the log: the others stay
+        now = declared(out.get("anim_log") or ""); was = declared((job.earlier("anim_log") or {"text": ""})["text"])
+        if now and set(was) - set(now): out = {**out, "anim_log": "\n".join([received(out["anim_log"])] + [f"Shot {n} | main: {d.get('main', '?')} | look: {d.get('look', '')}" for n, d in sorted({**was, **{n: {**was.get(n, {}), **d} for n, d in now.items()}}.items())])}
+        return out
     try: a, b = M.fenced(old["text"]), M.fenced(out["shots"]); A, B = M.apart(a), M.apart(b)
     except SyntaxError: return out
     if not B or not set(A) - set(B): return out                                # all of it is there: it was written whole
@@ -238,6 +259,14 @@ def ms_stills(job, maker):
         with M.FILMING: bad = M.filmed(mc, r, s["i"], raw, (W, H), "app-still", True)
         M.panel([(os.path.join(raw, f"f{x['f']:05d}.png"), x["f"]) for x in r["frames"]], 4, 270, foot + "".join(f"\nCODE: {b}" for b in r["notes"]) + "".join(f"\nGAME: {b}" for b in bad), s["png"], Wd); s["note"] = "; ".join(r["notes"] + bad)
     for s in S: rows.append(f"- Shot {s['n']} ({s['first']}-{s['last']}, {s['place']}): " + (f"ERROR {s['bad']}" if s.get("bad") else ("new stills" if s in todo else "as it was") + (f"; {s['note']}" if s.get("note") else "")))
+    if "overview" in job.gives:                                                # all shots small on one page, for who only has to know what is where: a tenth of the price of the strips
+        from PIL import Image
+        P = []
+        for s in S:
+            im = Image.open(s["png"]).convert("RGB")
+            for k in (1, 3): f = os.path.join(d, f"small {s['n']:02d} {k}.png"); im.crop((k * 270, 0, (k + 1) * 270, 480)).save(f); P.append((f, f"S{s['n']} {round(s['first'] + (s['last'] - s['first']) * k / 3)}"))
+        page = os.path.join(d, f"overview {M.hashed(*[s['png'] for s in S])}.png"); sheet(P, 10, 150, page); [os.remove(f) for f, _ in P]
+        return {"stills": content("\n".join(rows), [s["png"] for s in S], {"shots": {str(s["n"]): s["h"] for s in S}}), "overview": content("Two pictures of every shot: S = the shot, then the picture's number.\n" + "\n".join(rows), [page]), "said": f"{len(todo)} shots filmed as stills, {len(S) - len(todo)} as they were"}
     return give(job, "\n".join(rows), [s["png"] for s in S], {"shots": {str(s["n"]): s["h"] for s in S}}, f"{len(todo)} shots filmed as stills, {len(S) - len(todo)} as they were")
 
 # ---------- Effects ----------
@@ -263,6 +292,26 @@ def fx_place(x, L):
         if d == "ring": return [max(0, b[0] - 3), max(0, b[1] - 2), min(100, b[2] + 3), min(100, b[3] + 2)]
         cx, cy = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2; S = {"above": (cx - 7, b[1] - 13, cx + 7, b[1] - 1), "left": (b[0] - 22, cy - 5, b[0] - 1, cy + 5), "right": (b[2] + 1, cy - 5, b[2] + 22, cy + 5), "below": (cx - 7, b[3] + 1, cx + 7, b[3] + 13)}; return [round(v) for v in S.get(x.get("side"), S["above"])]
     return None
+def ms_fx_right(job, out):
+    """what code can put right by itself is not sent back: a sign that is on for too short a time stays longer"""
+    if "effects" not in out: return out
+    _, whole = words_of(job); L = []
+    for l in out["effects"].splitlines():
+        try: x = json.loads(l.strip().rstrip(",")) if l.strip().startswith("{") else None
+        except ValueError: x = None
+        if isinstance(x, dict) and x.get("do") in FX and "to" in FX[x["do"]] and all(isinstance(x.get(k), (int, float)) for k in ("from", "to")) and x["to"] - x["from"] < 20 and whole: x["to"] = min(whole, int(x["from"]) + 22); x["from"] = max(1, min(int(x["from"]), x["to"] - 20)); l = json.dumps(x, ensure_ascii=False)
+        if isinstance(x, dict) and x.get("do") == "counter" and all(isinstance(x.get(k), (int, float)) for k in ("from", "to")):      # a number that is counted stands on its last value for 20 pictures at least (in three of four films it stood for 3 to 8)
+            h = int(x["hold"]) if isinstance(x.get("hold"), (int, float)) else int(x["to"]) - 12; to = min(whole, max(int(x["to"]), h + 22)) if whole else int(x["to"]); h = min(h, to - 21)
+            if (to, h) != (x["to"], x.get("hold")): x["to"], x["hold"] = to, max(int(x["from"]) + 1, h); l = json.dumps(x, ensure_ascii=False)
+        L.append(l)
+    return {**out, "effects": "\n".join(L)}
+MERGE["ms_fx"] = ms_fx_right
+@trim("ms_fx")
+def ms_fx_few(job):
+    """a correction of the effects: the rows as they are, and where things lie; not the plan and the stills once more"""
+    old = job.earlier("effects")
+    if not old or not job.problems and not job.notes: return None
+    return {**{x: "(as you read it before)" for x in job.used if x in ("plan", "overview", "stills", "still_check")}, "effects": old["text"], "?say": "Give the changed list WHOLE under === effects ===, every row that stays word for word, without the rows that go."}
 @check("ms_fx")
 def ms_fx(job, out):
     if "effects" not in out: return []
@@ -285,6 +334,7 @@ def ms_fx(job, out):
             if d != "ring" and (box[0] < 1 or box[2] > 99 or box[1] < 2 or box[3] > 97): bad.append(f"{me} would lie outside the picture ({where(box)}): another place or a smaller size")
             hit = [q for q in L if q["a"] <= b and q["b"] >= a and must_be_free(q) and d != "ring" and cross(box, q["box"]) > (.25 if q["main"] else .1) * max(1, min(area(q["box"]), area(box)))]
             if hit: bad.append(f"{me} at {where(box)} would cover {hit[0]['name']} of {hit[0]['who']} ({where(hit[0]['box'])}, pictures {hit[0]['a']}-{hit[0]['b']}): free rows there are {free_rows(L, a, b)}")
+            if d == "counter" and (same := [q for q in L if q["name"].startswith("label") and re.sub(r"\D", "", q["name"]) == str(int(float(x["end"]))) and len(str(int(float(x["end"])))) > 1 and q["a"] <= b + 45 and q["b"] >= a - 45]): bad.append(f"{me}: the Animator's {same[0]['name']} says the same number in {same[0]['who']}: a count and a label of one number never stand together or follow each other. Leave the count out")
             y = look(job.run)["sub_y"]
             if d in ("caption", "counter") and box[1] < y + 4 and box[3] > y - 4: bad.append(f"{me} at {where(box)} lies on the usual row of the subtitles ({y - 4}-{y + 4}): higher or lower")
     if n > max(4, whole / 75): bad.append(f"{n} effects on the picture are too many for {whole / 30:.0f} s; at most {max(4, whole // 75)}: keep those that make a joke or a number land")
@@ -308,7 +358,7 @@ def ms_fx_done(job, out):
     return {**out, "fx_log": "\n".join(R)}
 
 # ---------- Subtitles ----------
-SUB = re.compile(r"^(.+?) *\| *(\d+) *(?:\| *(.*?))? *$")
+SUB = re.compile(r"^(.+?) *\| *(\d+) *%? *(?:\| *(.*?))? *$")   # "76%" for the row is read as 76 (Haiku wrote it so in video 6, and the film was cut with no subtitle)
 def subs_of(t, Wd, whole):
     """the lines of the Subtitles agent, laid on the words -> ([{text, a, b, y, stress}], what is wrong)"""
     bare = lambda w: re.sub(r"[^a-z0-9%]", "", w.lower()); out, bad, i = [], [], 0; rows = [m for l in (t or "").splitlines() if not l.startswith(("Received", "#", "CHANGE")) and (m := SUB.match(l.strip()))]
@@ -445,16 +495,55 @@ def painted(im, f, X, S, L, K):
 def level(f, a=0, t=None):
     """how loud a piece of a sound file is -> (on average, at its loudest) in dB"""
     r = programs.run(["ffmpeg", "-v", "info", "-nostdin", "-ss", str(a), *(["-t", str(t)] if t else []), "-i", f, "-af", "volumedetect", "-f", "null", "-"], 120, "measuring a sound"); g = lambda n: float((re.search(n + r": (-?[\d.]+) dB", r.stderr or "") or [0, "-91"])[1]); return g("mean_volume"), g("max_volume")
+def heard_as(f, voice=False):
+    """how loud a sound is to the ear: its loudest tenth of a second, all its tones (48,000 a second: at 16,000 a spray is half unheard) -> (dB, seconds it stays within 12 dB of that, seconds until then).
+    Of a voice: the middle of the tenths in which it speaks. Measured in the finished film of 25 December: by 0.3 s a thud came out 4 dB over the voice"""
+    if (f, voice) not in SOUND:
+        R = 48000; r = programs.run(["ffmpeg", "-v", "error", "-nostdin", "-i", f, "-f", "f32le", "-ac", "1", "-ar", str(R), "-"], 120, "listening to a sound", binary=True); x = np.frombuffer(r.stdout or b"", np.float32).astype(float); n = R // 10
+        if len(x) < n: x = np.pad(x, (0, n - len(x)))
+        E = np.array([(x[k:k + n] ** 2).mean() for k in range(0, len(x) - n + 1, n if voice else n // 4)]); top = float(E.max()) + 1e-12; near = np.flatnonzero(E > top / 16)
+        SOUND[f, voice] = (10 * math.log10(float(np.median(E[E > np.median(E) * .1])) + 1e-12) if voice else 10 * math.log10(top), float((near[-1] - near[0]) * .025 + .1), float(near[0] * .025))
+    return SOUND[f, voice]
+SOUND = {}
+def sound_plan(f, at, length, voice, softer=0):
+    """how one sound of the shelf is laid: a blow lies a little under the voice, a tone that lasts lies far under it and is short; nothing is ever cut off, everything fades before the film ends"""
+    db, lasts, _ = heard_as(f); tone = lasts > .45; want = voice - (10 if tone else 3) - max(0, softer); keep = min(1.1 if tone else 1.8, max(0.0, length - .05 - at)); fade = min(.35 if tone else .25, keep / 2)
+    return {"gain": round(want - db, 1), "keep": round(keep, 3), "fade": round(fade, 3), "tone": tone, "under": round(voice - want, 1)}
 def with_sound(job, silent, out, voice, music, X, length, K):
     """the voice, and what the app owns under it: chosen by the agents, its loudness worked out here"""
-    snd, mus = cards("sounds"), cards("music"); v_db, _ = level(voice); In, fc, tags, told = ["-i", silent, "-i", voice], ["[1:a]aresample=48000,aformat=channel_layouts=stereo,apad[v]"], ["[v]"], []; n = 2
+    snd, mus = cards("sounds"), cards("music"); v_db, _ = level(voice); v_ear = heard_as(voice, True)[0]; In, fc, tags, told = ["-i", silent, "-i", voice], ["[1:a]aresample=48000,aformat=channel_layouts=stereo,apad[v]"], ["[v]"], []; n = 2
     if music.get("card") in mus:
-        c = mus[music["card"]]; f = os.path.join(APP, "resources", c["use"]["file"]); at = float(music.get("from") or 0); db, _ = level(f, at, length); In += ["-ss", str(at), "-i", f]; fc.append(f"[{n}:a]aresample=48000,aformat=channel_layouts=stereo,volume={v_db - K['music_under'] - db:.1f}dB,afade=t=in:d=0.15,afade=t=out:st={max(0, length - .9):.2f}:d=0.9[m]"); tags.append("[m]"); n += 1; told.append(f"{c['what'][:50]}, {K['music_under']} dB under the voice")
+        c = mus[music["card"]]; f = os.path.join(APP, "resources", c["use"]["file"]); at = float(music.get("from") or 0); db, _ = level(f, at, length); In += ["-ss", str(at), "-i", f]; fc.append(f"[{n}:a]aresample=48000,aformat=channel_layouts=stereo,volume={v_db - K['music_under'] - db:.1f}dB,afade=t=in:d=0.15,afade=t=out:st={max(0, length - .9):.2f}:d=0.85[m]"); tags.append("[m]"); n += 1; told.append(f"{c['what'][:50]}, {K['music_under']} dB under the voice")
     for i, x in enumerate(q for q in X if q["do"] == "sound" and q.get("card") in snd):
-        f = os.path.join(APP, "resources", snd[x["card"]]["use"]["file"]); _, top = level(f); ms = int((int(x["at"]) - 1) / FPS * 1000); In += ["-i", f]; fc.append(f"[{n}:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:2.5,afade=t=out:st=2.1:d=0.4,volume={v_db + 6 - top - float(x.get('under') or 0):.1f}dB,adelay={ms}|{ms}[s{i}]"); tags.append(f"[s{i}]"); n += 1; told.append(f"{x['card']} at {ms / 1000:.1f} s")
+        f = os.path.join(APP, "resources", snd[x["card"]]["use"]["file"]); at = (int(x["at"]) - 1) / FPS; p = sound_plan(f, at, length, v_ear, float(x.get("under") or 0)); ms = int(at * 1000)
+        if p["keep"] < .3: told.append(f"{x['card']} at {at:.1f} s left out: the film ends there"); continue
+        In += ["-i", f]; fc.append(f"[{n}:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{p['keep']},afade=t=out:st={p['keep'] - p['fade']:.3f}:d={p['fade']},volume={p['gain']}dB,adelay={ms}|{ms}[s{i}]"); tags.append(f"[s{i}]"); n += 1; told.append(f"{x['card']} at {at:.1f} s ({'a lasting tone' if p['tone'] else 'a blow'}, {p['under']:.0f} dB under the voice)")
     r = programs.run(["ffmpeg", "-y", "-v", "error", "-nostdin", *In, "-filter_complex", ";".join(fc + ["".join(tags) + f"amix=inputs={len(tags)}:duration=longest:normalize=0,alimiter=limit=0.89[a]"]), "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", f"{length:.3f}", out], 300, "laying the sound")
     if r.returncode: raise Broke("the sound could not be laid: " + (r.stderr or "")[-300:])
     return told
+def every_picture(small, whole, SR, mains, X, out, told):
+    """what nobody sees at two pictures a second, and nobody hears: found by code in every picture and in the sound -> lines for the final reviewer"""
+    from PIL import Image
+    A = [np.asarray(Image.open(os.path.join(small, f"f{f:05d}.jpg")).convert("L").resize((90, 160), Image.BOX), np.float32) for f in range(1, whole + 1)]; keep = np.ones(160, bool); keep[112:132] = False; d = [0.0] + [float(np.abs(a - b)[keep].mean()) for a, b in zip(A, A[1:])]; cuts = {s["first"] for s, _ in SR if s["first"] > 1}; at = lambda f: next((s["n"] for s, _ in SR if s["first"] <= f <= s["last"]), 0); L = []
+    odd = [k + 1 for k in range(1, whole - 1) if d[k] > 6 and d[k + 1] > 6 and float(np.abs(A[k + 1] - A[k - 1])[keep].mean()) < .35 * min(d[k], d[k + 1])]; L += [f"one single other picture at {f} (Shot {at(f)}): a flash" for f in odd[:6]]
+    first = [s["first"] for s, _ in SR if s["first"] > 1 and s["first"] < whole and d[s["first"]] > 8 and d[s["first"]] > 6 * float(np.median(d[s["first"] + 1:s["first"] + 6] or [1]))]; L += [f"the first picture of Shot {at(f)} ({f}) does not fit the second" for f in first[:6]]
+    k = 1
+    while k < whole:
+        j = k
+        while j < whole and d[j] < .25: j += 1
+        if j - k >= 15: L.append(f"nothing moves from picture {k} to {j} ({(j - k) / 30:.1f} s, Shot {at(k + 1)})")
+        k = max(j, k) + 1
+    for c in sorted(cuts):
+        if c <= whole and float(np.corrcoef(A[c - 2].ravel(), A[c - 1].ravel())[0, 1]) > .8: L.append(f"the cut at {c} (Shot {at(c - 1)} to {at(c)}) lands on nearly the same view: it looks like a stutter")
+    for s, r in SR:
+        m = mains.get(s["n"], {}).get("main"); w = word_of(s); F = [(-(v[q][4] - v[q][2]), int(f), v[q]) for f, v in (r.get("seen") or {}).items() for q in v if m and w - 3 <= int(f) <= w + 15 and key(q) == key(main_of(m, v) or "")]
+        if F and (b := min(F)[2]) and b[4] - b[2] < 20 and b[3] - b[1] < 45: L.append(f"Shot {s['n']}: its main thing \"{m}\" is {b[4] - b[2]}% of the height on its word (picture {w}): a dot on a phone")
+    for x in X:
+        if x["do"] == "counter": h = int(x.get("hold") or int(x["to"]) - 12); int(x["to"]) - h < 18 and L.append(f"the count to {x['end']} stands on its last value for only {int(x['to']) - h} pictures")
+    import measure
+    y = measure.samples(out); R = measure.RATE; q = lambda a, b: 10 * math.log10(float((y[int(a * R):int(b * R)] ** 2).mean()) + 1e-12) if int(b * R) > int(a * R) else -99; end = len(y) / R; last, before = q(end - .06, end), q(end - .5, end - .1)
+    S_ = ["the sound is cut off by the end of the film" if last > before - 6 and last > -40 else f"the sound fades out before the end ({last:.0f} dB in the last moment, {before:.0f} dB just before)"]
+    return ["WHAT CODE SAW IN EVERY PICTURE (you see only every 15th):"] + [f"- {x}" for x in L[:24]] + (["- nothing"] if not L else []) + ["WHAT CODE MEASURED IN THE SOUND (you hear nothing):"] + [f"- {x}" for x in told + S_]
 def measures(S, R, X, Q, F, K, length, wpm):
     """what makes a video feel like the others of its kind, in numbers"""
     import watch_reference as WR
@@ -509,6 +598,7 @@ def ms_cut(job, maker):
     for k in range(0, len(P), 24): f = os.path.join(d, f"sheet v{v} part {k // 24 + 1}.png"); files.append(f); sheet([(os.path.join(small, f"f{q:05d}.jpg"), f"{q}  S{at(q)}") for q in P[k:k + 24]], 8, 190, f)
     text = [f"Version {v}: {length:.1f} s, {len(shots)} shots, {len(S)} subtitles, {len(X)} effects and sounds. Under the voice: {'; '.join(told) or 'nothing'}"] + ([f"Subtitles: {bad[0]}"] if bad else []) + ["MEASURED: " + ", ".join(f"{k} {v_}" for k, v_ in m.items() if k != "colours")]
     text += [f"AGAINST THE {len(old)} EARLIER VIDEO{'S' if len(old) > 1 else ''} OF THIS PROJECT (the same feeling, not better or worse): {share * 100:.0f}% of the numbers are the same"] + [f"- {k}: {a} here, {b} there" + ("" if ok else "   <- OTHER") for k, a, b, ok in rows] if rows else ["This is the first video of the project: nothing to compare with yet"]
+    text += every_picture(small, whole, SR, mains, X, out, told)
     vid = out.replace("\\", "/"); res = {}
     for g in job.gives:
         k = job.run.Q[g]["kind"]; res[g] = content(text[0], [vid], {"film": vid, "version": v}) if k == "video" else content("Two pictures a second of the finished video. Above each stands its picture number and its shot (S).", files, {"version": v}) if k == "list" else content("\n".join(text), [], {"measures": m, "same": share})

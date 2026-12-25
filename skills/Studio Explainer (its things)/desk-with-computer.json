@@ -1,0 +1,33 @@
+{
+ "what": "a wooden desk with an open laptop, screen facing out",
+ "hash": "787e3af9cd",
+ "views": {
+  "front": {
+   "picture": [
+    1024,
+    684
+   ],
+   "object": [
+    104,
+    24,
+    861,
+    634
+   ],
+   "file": "desk-with-computer.png"
+  },
+  "turned": {
+   "picture": [
+    1024,
+    740
+   ],
+   "object": [
+    101,
+    24,
+    830,
+    678
+   ],
+   "file": "desk-with-computer-turned.png"
+  }
+ },
+ "video": "projects/the_cat_is_your_boss"
+}

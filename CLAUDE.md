@@ -152,6 +152,12 @@ The owner's app for making videos with agents, on this PC (a Python server and p
 - From outside only through a relay (`relay\`), off until an address is set. An Android project exists, no app was built from it.
 - Proven: by the checks, in a headless Chrome on this PC. NOT proven: a real phone, a real relay host, a real notification.
 
+## Minecraft shorts as a split workflow (25 December 2026, made inside the app)
+- Start with `research/inside the app/user/REPORT.md`; every video in `VIDEOS.md`. Four videos through one project, 11 -> 3.76 dollars a minute. The owner has judged none; one note of his (one fixed subtitle row) is in.
+- `engine/build_split.py` builds it from a reference (route `skill/build`), the agents' orders are `engine/kinds/minecraft/*.md`, tools, change logs and checks `engine/flow_tools_short.py`, the kit `flow_tools_mc.py`, the shelf of built things `engine/shot_shelf.py`.
+- New in a skill: an agent's `sees` (resources it gets as pictures) and `mender` (a cheaper model for small corrections). Tools: `research/inside the app/user/run.py` (a user's hands on a test copy), `cost.py` (what one change saves), `minute.py`. Check: `python tools/test_short.py` (42, free).
+- The film game `mod` needs the pack `half_slab_pack` and the film mod of `tools/mc_film_mod/`.
+
 ## Cheap workers inside one job (2026-12-24, tests outside the engine)
 - The owner wants the work mainly on Haiku 5.5 with Sonnet 5.6 above it, Opus 5.6 at most as last judge; the app runs on these three only.
 - Start with `research\workers by role\RESULTS 24 December.md` (ten lines and where everything is). About 300 runs, 8 kinds, a
@@ -163,6 +169,10 @@ The owner's app for making videos with agents, on this PC (a Python server and p
   (`research\workers by role\THE TOOL.md`). The skill `.claude\skills\role-workflow\SKILL.md` (version 12) says how to give one job to cheap workers.
 - The owner's example of the level he wants: `..\premium-intro.mp4` (other people's video: never into this folder); taken apart in `example\ANALYSIS.md`.
 - NOT proven: the owner has judged none of it; looks were judged by helpers on stills; only Opus (on stills) reviewed the one rendered video.
+
+## "Studio Explainer" (25 December 2026): REJECTED by the owner
+- A project in the real app that copies the surface of `..\premium-intro.mp4` (clay things on light pages, the speaker's place left green or black), mostly on Haiku. He called the video "not even close": topic and feeling come first
+  there, and the level of animation is far higher. Do not build on its design. What it cost, why it failed, which engine pieces can be reused: `research\inside the app\style\REPORT.md`. Check: `python tools\test_studio.py` (30).
 
 ## Where things are
 | Place | What |

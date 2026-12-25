@@ -1,0 +1,1558 @@
+{
+ "resources": [
+  {
+   "id": "wish",
+   "name": "What it is about",
+   "type": "variable",
+   "kind": "text",
+   "gate": false,
+   "about": "the subject of this video, in a sentence or two",
+   "x": 0,
+   "y": 60,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "script",
+   "name": "Script",
+   "type": "made",
+   "kind": "text",
+   "gate": true,
+   "about": "only the spoken words, one sentence on each line",
+   "x": 520,
+   "y": 60,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "voice_order",
+   "name": "Voice order",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "how the voice service shall speak it",
+   "x": 1040,
+   "y": 60,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "music",
+   "name": "Music",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "the chosen piece, as JSON",
+   "x": 1040,
+   "y": 230,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "style",
+   "name": "The style",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "kept by the project: colours, letters, sizes, movement, and its shelf of clay things",
+   "x": 1040,
+   "y": 400,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "ref_pics",
+   "name": "Pictures of the reference",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "two a second, only for comparing",
+   "x": 1040,
+   "y": 570,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "voice",
+   "name": "Voice",
+   "type": "made",
+   "kind": "sound",
+   "gate": false,
+   "about": "the narrator",
+   "x": 1560,
+   "y": 60,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "seconds",
+   "name": "Seconds of the words",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "on which picture every word begins",
+   "x": 1560,
+   "y": 230,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "plan",
+   "name": "Plan of moments",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "for every moment what the viewer sees, and which word it acts out",
+   "x": 2080,
+   "y": 60,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "speaker_log",
+   "name": "Speaker's place",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "where he stands, from which picture to which",
+   "x": 2600,
+   "y": 60,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "objects",
+   "name": "Forms of the new things",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "each new clay thing as simple forms",
+   "x": 2600,
+   "y": 230,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "object_pics",
+   "name": "Pictures of the new things",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "drawn in the project's clay and kept on its shelf",
+   "x": 3120,
+   "y": 60,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "object_check",
+   "name": "Remarks on the things",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "what nobody would recognise",
+   "x": 3640,
+   "y": 60,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "shots",
+   "name": "Animation",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "for every moment its pieces and what they do on which word",
+   "x": 4160,
+   "y": 60,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "anim_log",
+   "name": "Animator's change log",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "what is where on the picture, from which picture to which",
+   "x": 4160,
+   "y": 230,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "words",
+   "name": "Words on screen",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "for every moment the rows and their place",
+   "x": 4680,
+   "y": 60,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "words_log",
+   "name": "Words' change log",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "where every row stands, and from when",
+   "x": 4680,
+   "y": 230,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "effects",
+   "name": "Effects",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "flashes, hits and sounds, one JSON object on each line",
+   "x": 5200,
+   "y": 60,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "fx_log",
+   "name": "Effects' change log",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "what was added, where and when",
+   "x": 5200,
+   "y": 230,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "stills",
+   "name": "Stills of the moments",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "five pictures of every moment",
+   "x": 5720,
+   "y": 60,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "still_check",
+   "name": "Remarks on the stills",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "faults seen before anything is filmed",
+   "x": 6240,
+   "y": 60,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "video",
+   "name": "The video",
+   "type": "made",
+   "kind": "video",
+   "gate": false,
+   "about": "with a green place for the speaker, and the same with a black one",
+   "x": 6760,
+   "y": 60,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "sheet",
+   "name": "Sheet of the video",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "two pictures a second",
+   "x": 6760,
+   "y": 230,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "measures",
+   "name": "Measures",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "what code measured, also against the earlier videos",
+   "x": 6760,
+   "y": 400,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "look_orders",
+   "name": "Moments to look at",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "the moments the reviewer wants watched, each with a question",
+   "x": 7280,
+   "y": 60,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "moments",
+   "name": "Strips of the moments",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "twelve pictures of each moment",
+   "x": 7800,
+   "y": 60,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "seen",
+   "name": "What the watchers saw",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "their answers",
+   "x": 8320,
+   "y": 60,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "verdict",
+   "name": "Verdict of the reviewer",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "is it the reference's style, and the faults",
+   "x": 8840,
+   "y": 60,
+   "asked_by": null,
+   "view": null
+  }
+ ],
+ "agents": [
+  {
+   "id": "style_keeper",
+   "name": "Style keeper",
+   "kind": "tool",
+   "model": null,
+   "reads": [
+    "script"
+   ],
+   "fixed": [
+    {
+     "name": "The numbers of this kind",
+     "text": "{\"seconds\": 30, \"pace\": 195, \"voice\": \"Puck\", \"music_under\": 19, \"page\": [\"#DBDDDC\", \"#C0C2C1\"], \"studio\": \"#000100\", \"accent\": [\"#293698\", \"#2F71B1\"], \"warn\": \"#D8404A\", \"ink\": \"#1D1D22\", \"run\": 0.067, \"key\": 0.206, \"huge\": 0.34, \"moment\": 1.8, \"page_share\": 0.47, \"settle\": 11, \"from\": 2.3, \"blur\": 34, \"drift\": 0.06, \"word_in\": 5, \"flash\": 2, \"views\": {\"right\": [58, 39, 42], \"left\": [40, 35, 38], \"centre\": [51, 40, 38], \"wide\": [55, 54, 13]}, \"speaker\": \"#00B140\", \"reference\": \"C:/Users/Quan/OneDrive/Ta\\u0300i li\\u00ea\\u0323u/Claude/App/cache/watch/file premium-intro\"}"
+    }
+   ],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "hands out the look this project keeps, and its shelf of clay things"
+     ],
+     "gives": [
+      "style",
+      "ref_pics"
+     ],
+     "after": null,
+     "reads": [
+      "script"
+     ]
+    }
+   ],
+   "crew": null,
+   "tool": "st_style",
+   "breaks": "retry_once",
+   "finds": null,
+   "instructions": "",
+   "examples": [],
+   "checks": [],
+   "rules": [],
+   "x": 780,
+   "y": 60,
+   "back": [],
+   "waits": [],
+   "gets": [],
+   "tools": null,
+   "effort": "high",
+   "sees": [],
+   "mender": null
+  },
+  {
+   "id": "writer",
+   "name": "Writer",
+   "kind": "one",
+   "model": "haiku",
+   "reads": [
+    "wish"
+   ],
+   "fixed": [
+    {
+     "name": "THE LENGTH",
+     "text": "98 spoken words in all (90 to 105), 9 to 13 sentences: that is 30 seconds in this voice. Count before you answer. Where the rules from the reference name a number of words or seconds for its own length, this one counts."
+    }
+   ],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "write the words"
+     ],
+     "gives": [
+      "script"
+     ],
+     "after": null,
+     "reads": [
+      "wish"
+     ],
+     "check": "ms_script"
+    }
+   ],
+   "crew": null,
+   "tool": null,
+   "breaks": "retry_once",
+   "finds": null,
+   "instructions": "You write the words of a short talking video. One person speaks them straight to the viewer; everything after you hangs on your words: the voice, and the pictures that act out what is said.\n\nWhat works:\n- The first sentence, at most 8 words, says the strange or true thing itself. No greeting, no \"did you know\".\n- One light idea, driven further with every sentence: worse, bigger, funnier. A turn near the end that nobody saw coming. The last sentence lands, and stops: no goodbye, no \"follow me\".\n- WRITE FOR THE EYE. In every sentence stands at least one thing or deed that can be shown with a clay thing, a card, a list, a clock, a counter: \"you press snooze nine times\", \"forty tabs are open\", \"my army of pigeons\". A sentence of only thoughts has no picture: cut it.\n- Concrete numbers, made up only where everybody sees it is a joke. Real facts only when you are sure.\n- Short sentences, 4 to 12 words, spoken language, dry. Each leans on the one before it (so, but, then, which means).\n- Vary what is shown: a crowd, one lonely thing, a thing that grows, a list that gets ticked, a number that falls. Never the same twice.\n\nAnswer with only the spoken words, one sentence on each line. No headings, no directions, no brackets.\n\n## HOW VIDEOS OF THIS KIND DO IT (from the reference)\n- Write about 175 to 180 words for 49 s (217 a minute); scale the count to the length asked for.\n- Give the main promise in one plain sentence that ends by about 2.5 s, with no greeting or introduction.\n- Follow this order: promise (0-2.6 s), way of thinking (to 10 s), \"what if\" question (to 14 s), short verdict (to 16 s), the viewer's problem (to 27 s), answer (to 35 s), who it is for (to 47 s), closing line (last 2.5 s).\n- Put one concrete or countable noun in almost every phrase (a person, a sum, a tool, a pile, a role), because those words get the drawn pictures.\n- Keep phrases to 1-3 s of speech, about 4 to 10 words, so each can carry one picture.\n- State the problem as three short parallel lacks in a row, each 1 to 3 s, then turn at once to a very short answer of about 4 words.\n- Ask one question in the first third that puts the viewer in the place of someone with far more means.\n- Include one short approving line of about 2 s from a second voice or a changed tone, to break up the argument.\n- Speak in the first person for the idea and the lacks, then name two kinds of viewer near the end.\n- Set a very small number against a very large one once, late in the script, so the gap can be drawn in one frame.\n- End on a line that can be drawn as a three-part flow: who directs, who does the work, what gets done.\n- Do not copy the loose late part, where sentences run together for 5 s or more and the verdict is said twice; keep every sentence clean and closed.",
+   "examples": [],
+   "checks": [],
+   "rules": [],
+   "x": 260,
+   "y": 60,
+   "back": [],
+   "waits": [],
+   "gets": [],
+   "tools": [],
+   "effort": "medium",
+   "sees": [],
+   "mender": null
+  },
+  {
+   "id": "speaker",
+   "name": "Voice",
+   "kind": "one",
+   "model": "haiku",
+   "reads": [
+    "script"
+   ],
+   "fixed": [
+    {
+     "name": "THE NARRATOR",
+     "text": "Voice: Puck\nCharacter: a young, dry, quick talker at a podcast table who takes his own nonsense completely seriously; close to the microphone, small pauses only before a turn\nPace: 195"
+    }
+   ],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "order the voice for this script"
+     ],
+     "gives": [
+      "voice_order"
+     ],
+     "after": null,
+     "reads": [
+      "script"
+     ]
+    },
+    {
+     "works": [
+      "speak it and time every word"
+     ],
+     "gives": [
+      "voice",
+      "seconds"
+     ],
+     "after": null,
+     "reads": [
+      "script",
+      "voice_order"
+     ],
+     "tool": "ms_voice"
+    }
+   ],
+   "crew": null,
+   "tool": null,
+   "breaks": "retry_once",
+   "finds": null,
+   "instructions": "You are the voice agent. You do not speak yourself: you order the voice service, and code makes the sound from your order and brings it to the pace of this kind.\nThe narrator is the same person in every video of this project. His line is given to you (THE NARRATOR): copy his voice and his character word for word, and add at most one short sentence about how THIS script is played (where it is dead serious, where it speeds up, which word gets the weight).\n\nFirst check what you received: can this script be spoken as it is? A number written in digits is fine. A word nobody can pronounce, or a sentence that needs more than one breath, you name in \"Received\".\n\nAnswer in exactly this form:\nReceived: script ok (or: what is hard to speak)\nVoice: <the narrator's voice>\nStyle: <the narrator's character>. <your one sentence>\nPace: <words a minute, close to the narrator's>\n\n## HOW VIDEOS OF THIS KIND DO IT (from the reference)\n- Speak fast, at about 217 words a minute, in a conversational tone and not an announcer's.\n- Leave no long pauses: gaps between sentences are only about 0.1 to 0.3 s.\n- Start on the first word at 0.0 s, with no breath or lead-in.\n- Lean on one word per phrase, the same one the word_setter makes large.\n- Say the three lacks with the same rhythm each time, so they are heard as a list.\n- Say the short answer after the lacks (under 1 s) firmly and a little apart from the lines around it.\n- Lift the pitch on the \"what if\" question and make the verdict after it calmer.\n- If two voices are available, give the verdict line to the second; otherwise change the tone for those 2 s.\n- Keep the voice level steady at around -13 dB, about 6 dB above what sounds between the words.\n- Close sentences clearly; the reference runs several together in its last third, which blurs the meaning.\n- The delivery advice on tone is inferred from the words and timing, since nobody heard the reference; the numbers are measured.",
+   "examples": [],
+   "checks": [],
+   "rules": [],
+   "x": 780,
+   "y": 230,
+   "back": [],
+   "waits": [],
+   "gets": [],
+   "tools": [],
+   "effort": "low",
+   "sees": [],
+   "mender": null
+  },
+  {
+   "id": "planner",
+   "name": "Planner of moments",
+   "kind": "one",
+   "model": "haiku",
+   "reads": [
+    "script",
+    "seconds",
+    "style"
+   ],
+   "fixed": [],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "decide for every moment what acts out its words"
+     ],
+     "gives": [
+      "plan"
+     ],
+     "after": null,
+     "reads": [
+      "script",
+      "seconds",
+      "style"
+     ],
+     "check": "st_plan"
+    }
+   ],
+   "crew": null,
+   "tool": null,
+   "breaks": "retry_once",
+   "finds": null,
+   "instructions": "You are the planner of moments. You get the script with the picture on which every word begins, and THE STYLE of this project with its shelf of clay things. You cut the script into moments and decide for each what the viewer SEES while exactly these words are said.\n\nFirst check what you received: can every sentence be shown? Say so in one line that begins with \"Received:\".\n\nHow to think, sentence by sentence:\n1. Which word can be SEEN or DONE? The picture is that thing, doing that deed. Best: the picture ACTS OUT the sentence (you say \"gone\": the thing falls out of the picture; \"nine times\": nine of them; \"nobody\": one small figure alone on the page; \"it eats my money\": the number falls to 0). Never a picture that only goes with the subject.\n2. What changes DURING the moment, and on which word? Something always acts on a spoken word.\n3. Is this another kind of picture than the one before? Kinds: one thing large; many of a thing; a list that gets ticked; a number or meter that runs; a clock; bars side by side; one thing with labels around it; steps joined by a line; a phone; a name badge; a scribble; two things against each other (large and tiny).\nPage moments carry the pictures. Studio moments show the speaker: use them for talk between two pictures, for a feeling, a turn, a joke said into the camera; there a small card, a tag, a number or a crowd BEHIND him may stand, or nothing at all.\n\nWHAT THE ANIMATOR CAN DO, and nothing else; plan only this:\n- Things of the shelf and new ones are stiff clay: they come, move, fall, fall over, jump, shake, grow, shrink, get squashed, fly off, turn round, vanish, turn into ANOTHER thing, get a red cross or a blue ring. They have no joints: nobody bends, sits down, sleeps or opens a door. A sleeping cat is a NEW thing (a cat lying curled up), a man asleep is a man tilted over.\n- Many of one thing, coming one after the other: in a row, grid, crowd, pile, ring, stairs.\n- Cards: a list whose lines get ticked or crossed; a meter whose number runs up or down (\"Sleep left 90 to 0 min\"); a huge number that counts; a clock whose hands run; bars side by side; labels on lines around a thing; steps joined by a line; a phone with messages; a name badge with a thing on it; a speech bubble; a small tag; a scribble.\n- In the studio, beside the speaker's head: ONE card or tag or number, or a crowd far behind him. A card that only repeats a spoken word is worthless: leave the speaker alone instead. A card with one thing more to laugh about is good (she says \"intern\": a badge \"Unpaid, year 6\").\nKeep the persons of the story: who is spoken of (\"she\", \"you\") is the SAME thing in every picture, from the first to the last. The last moment pays off: the main thing once more, in its strongest picture.\n\nRules (code checks them):\n- Every spoken word stands in exactly one heading, in order, spelled as in the script. Cut where a new thing is named, also inside a sentence. A moment lasts about as long as THE STYLE says: usually 4 to 9 words, never 1 or 2 alone.\n- The grounds are exactly: page, studio right, studio left, studio centre, studio wide. Page and studio take turns, never more than three of one in a row. \"studio wide\" at most once.\n- \"things\" are taken from the shelf by their exact names. What is really missing and carries a joke you ask for: NEW snail (a snail with a round shell and two eyes on stalks). A new thing must be simple: something a child could knead from a few balls, boxes and rolls. At most 4 new ones; people stand on the shelf.\n- At most four in ten studio moments may show only the speaker. A sentence that names a thing (a pizza, a jar) shows that thing.\n- The main thing of the story comes back in at least four pictures, each time in another state (closed, open, huge, far away, with a tiny man in front): a state that needs another shape is a NEW thing of its own (NEW open-fridge).\n- \"key\" is the ONE word that carries the moment, a word spoken in it.\n\nAnswer: the line \"Received: ...\", then for each moment exactly this:\n## Moment 1 | page | the exact words said in it\nshows: what the viewer sees, who does what, one or two short sentences\nacts: on \"word\": what happens; on \"word\": what happens\nthings: alarm-clock, NEW snail (a snail with a round shell and two eyes on stalks)      (or: none)\nkey: word\nWhen you are asked again, give only the moments that change, each whole.\n\n## HOW VIDEOS OF THIS KIND DO IT (from the reference)\n- Plan about 25 stretches for 49 s: usually 1.8 s each, none longer than about 3.5 s.\n- Change the picture on a new phrase; 28% of changes fall on a sentence start, against 11% by chance.\n- Alternate two worlds: a black studio with the speaker (about half of the stretches) and a pale grey page near #CDCDD0 with one drawn idea (nearly half).\n- Send concrete nouns, amounts and situations to the grey page, and reactions, first-person talk and linking phrases to the speaker.\n- Use a single central object for one idea, and cards, a checklist or a diagram for roles, tasks or relations.\n- Go from speaker to a drawn idea by about 1.4 s, so the first contrast comes before the first sentence ends.\n- Avoid more than two or three speaker stretches in a row, and give each an extra layer if it runs that long.\n- Bring back one motif about five or six times in different forms (many small units, then none, then a team) to tie the video together.\n- Show a lack as a meter running out or an empty place, not as a sad face or a plain caption.\n- Allow one or two one-off looks, such as a full-screen dim place, near the middle where the problem is felt most.\n- Put a wide, calmer shot in the last third as a rest before the final diagrams.\n- End on a left-to-right diagram of three parts that sums up the whole argument, held for about 2.5 s.\n- Do not leave stretches with only a speaker and captions; the reference has several and they are its weakest.",
+   "examples": [],
+   "checks": [],
+   "rules": [],
+   "x": 1820,
+   "y": 60,
+   "back": [],
+   "waits": [],
+   "gets": [],
+   "tools": [],
+   "effort": "medium",
+   "sees": [],
+   "mender": null
+  },
+  {
+   "id": "place",
+   "name": "Speaker's place",
+   "kind": "tool",
+   "model": null,
+   "reads": [
+    "plan",
+    "seconds"
+   ],
+   "fixed": [],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "keeps the place free where the reference shows a person"
+     ],
+     "gives": [
+      "speaker_log"
+     ],
+     "after": null,
+     "reads": [
+      "plan",
+      "seconds"
+     ]
+    }
+   ],
+   "crew": null,
+   "tool": "st_speaker",
+   "breaks": "retry_once",
+   "finds": null,
+   "instructions": "",
+   "examples": [],
+   "checks": [],
+   "rules": [],
+   "x": 2340,
+   "y": 60,
+   "back": [],
+   "waits": [],
+   "gets": [],
+   "tools": null,
+   "effort": "high",
+   "sees": [],
+   "mender": null
+  },
+  {
+   "id": "object_maker",
+   "name": "Object maker",
+   "kind": "one",
+   "model": "sonnet",
+   "reads": [
+    "plan"
+   ],
+   "fixed": [],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "build the clay things that are not on the shelf"
+     ],
+     "gives": [
+      "objects"
+     ],
+     "after": null,
+     "reads": [
+      "plan"
+     ],
+     "check": "st_objects"
+    }
+   ],
+   "crew": null,
+   "tool": null,
+   "breaks": "retry_once",
+   "finds": null,
+   "instructions": "You make clay things out of simple forms, like a child with clay, but with a good eye for proportion. The plan names the things this video lacks (\"NEW name (how it looks)\"). You write each as a list of forms; code draws them in grey clay with soft light. You see nothing yourself: work out the numbers.\n\nThe room: x to the right, y up, z toward the viewer. The thing stands on the ground: its lowest point is at y = 0. It is between 1 and 2 large. It LOOKS TOWARD THE VIEWER AND A LITTLE TO THE RIGHT (an animal is best shown from the side: its length along x, its head at +x).\n\nThe forms, one JSON object on each line:\n{\"p\":\"ball\",\"at\":[x,y,z],\"r\":0.3}        {\"p\":\"egg\",\"at\":[x,y,z],\"r\":[rx,ry,rz]}   half its size in each direction\n{\"p\":\"box\",\"at\":[x,y,z],\"size\":[w,h,d],\"round\":0.03}        {\"p\":\"cyl\",\"at\":[x,y,z],\"r\":0.2,\"h\":0.5}   a standing can\n{\"p\":\"cone\",\"at\":[x,y,z],\"r1\":0.3,\"r2\":0.1,\"h\":0.5}   r1 below, r2 above\n{\"p\":\"cap\",\"a\":[x,y,z],\"b\":[x,y,z],\"r\":0.08,\"r2\":0.05}   a roll with round ends from a to b: arms, legs, tails, sticks\n{\"p\":\"ring\",\"at\":[x,y,z],\"r\":0.4,\"tube\":0.08}   a lying ring        {\"p\":\"dome\",\"at\":[x,y,z],\"r\":0.4,\"d\":0.3}   half a disc that stands\n\"at\" is always the middle of the form. Also possible: \"rot\":[yaw,pitch,roll] in degrees; \"tone\":0.62 (grey: 0.3 dark, 0.62 clay, 0.9 white) or \"tone\":\"blue\" for ONE small part at most; \"k\":0.05 melts it softly into the forms before it (bodies, necks); \"cut\":true carves it out of the forms before it.\n\nHow to get it right:\n- What makes everybody name it at once? (snail: the spiral shell, the two stalks; pigeon: small head, fat breast, tail.) Make exactly that LARGE and clear, larger than in life. Its outline alone must tell what it is.\n- 12 to 40 forms. The large body first, then what hangs on it, with \"k\" where parts grow together. Parts that touch overlap by 0.02 to 0.05, or they float.\n- Use tone: at least two greys, dark for eyes, feet, handles; a light one for faces, paper, screens. Eyes are dark balls that stick out in FRONT (larger z than the head's surface).\n- Before you answer, go through the forms: the top of the body = the y at which the neck begins? The feet at y = 0? Left and right the same with -x and +x (or -z and +z)?\n\nAnswer for every wanted thing:\n## Object name | what it is, in 5 to 12 words\n{...}\n{...}\nWhen you are asked again, give only the things that change, each whole.",
+   "examples": [],
+   "checks": [],
+   "rules": [],
+   "x": 2340,
+   "y": 230,
+   "back": [],
+   "waits": [],
+   "gets": [],
+   "tools": [],
+   "effort": "medium",
+   "sees": [],
+   "mender": null
+  },
+  {
+   "id": "draws_things",
+   "name": "Draws the things",
+   "kind": "tool",
+   "model": null,
+   "reads": [
+    "objects"
+   ],
+   "fixed": [],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "draws them in the project's clay and puts them on its shelf"
+     ],
+     "gives": [
+      "object_pics"
+     ],
+     "after": null,
+     "reads": [
+      "objects"
+     ]
+    }
+   ],
+   "crew": null,
+   "tool": "st_things",
+   "breaks": "retry_once",
+   "finds": null,
+   "instructions": "",
+   "examples": [],
+   "checks": [],
+   "rules": [],
+   "x": 2860,
+   "y": 60,
+   "back": [],
+   "waits": [],
+   "gets": [],
+   "tools": null,
+   "effort": "high",
+   "sees": [],
+   "mender": null
+  },
+  {
+   "id": "object_checker",
+   "name": "Object checker",
+   "kind": "one",
+   "model": "haiku",
+   "reads": [
+    "object_pics",
+    "plan"
+   ],
+   "fixed": [],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "say what a stranger would see in them"
+     ],
+     "gives": [
+      "object_check"
+     ],
+     "after": null,
+     "reads": [
+      "object_pics",
+      "plan"
+     ]
+    }
+   ],
+   "crew": null,
+   "tool": null,
+   "breaks": "retry_once",
+   "finds": "send_back",
+   "instructions": "You look at clay things somebody has just made for a video: each picture shows one thing from the front and turned. In the plan you find what each was meant to be (NEW name (how it looks)).\n\nFor each picture, first forget its name: what would a stranger say this is, in one word? Then compare with what was meant.\nSend it back only when a stranger would not name it within a second, or something is plainly broken: a part floats, a face is missing, something sticks out where it should not. Say in \"problem\" what it looks like now, and in \"fix\" exactly which part to change and how: larger, longer, further forward (+z), lower, a part that is missing. In \"item\" the thing's name.\nA plain, simple thing that everybody recognises is good: leave it. All good: an empty list. In \"feedback\": one sentence with the word a stranger would say for each.",
+   "examples": [],
+   "checks": [],
+   "rules": [],
+   "x": 3380,
+   "y": 60,
+   "back": [
+    "object_maker"
+   ],
+   "waits": [],
+   "gets": [],
+   "tools": [],
+   "effort": "low",
+   "sees": [
+    "object_pics"
+   ],
+   "mender": null
+  },
+  {
+   "id": "animator",
+   "name": "Animator",
+   "kind": "one",
+   "model": "haiku",
+   "reads": [
+    "plan",
+    "seconds",
+    "style",
+    "speaker_log",
+    "object_pics",
+    "object_check"
+   ],
+   "fixed": [],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "make every moment act out its words"
+     ],
+     "gives": [
+      "shots",
+      "anim_log"
+     ],
+     "after": null,
+     "reads": [
+      "plan",
+      "seconds",
+      "style",
+      "speaker_log",
+      "object_pics",
+      "object_check"
+     ],
+     "check": "st_anim"
+    }
+   ],
+   "crew": null,
+   "tool": null,
+   "breaks": "retry_once",
+   "finds": null,
+   "instructions": "You are the animator. You draw nothing by hand: you place ready pieces and say which of them does what on which spoken word. Code works out every movement, blur, size and second in the style of this project. You get the plan (what each moment shows), the words, THE STYLE with the shelf of things, and where the speaker stands.\n\nFIRST CHECK WHAT YOU RECEIVED: is every thing of the plan on the shelf or among the new things? Can each moment be shown with these pieces? A piece of the plan that cannot be shown you may show another way that acts out the same words; say so in \"Received\".\n\nHOW TO THINK about each moment: What do the words DO? Then make the picture do the same thing at the same word. \"Gone\": it falls out (\"fall\"). \"Again and again\": it jumps on each. \"Everyone wants me\": lines run from everybody to me. \"Too much\": they pile up until the pile is larger than the man. A thing that only stands there is a wasted moment.\n\nTHE PICTURE is 100 wide and 100 high: \"at\":[x,y] is the MIDDLE of a piece in %, h its height in %, w its width in %. The frame is wide: a thing with h 60 is about 15 to 35 wide.\n- LEAVE ROOM FOR THE WORDS on a page, always, from beginning to end: either the left half (your things between x 55 and 95) or the right half (your things between x 5 and 46), or, for wide things, the top 36 or the lowest 34 of the height. Change sides from page to page.\n- One thing is the main one: h 65 to 85 on a page, it fills its half of the picture. A page is never empty: something stands there from the \"start\"; what the sentence names later comes on its word. Small only when small is the joke (then beside something huge).\n- The things are stiff clay: \"tilt\" lays them down, nobody bends, sits or opens. \"squash\" flattens a thing into a pancake: only for a crushing joke, never for closing, lying down or blinking (a blink is a slow nod: tilt 10 and back to 0). What you do not let fall or fly stays whole inside the picture until the cut: its feet never lower than 92.\n- In the studio the speaker stands where his log says: your pieces stand beside his head, or \"behind\":true far behind him. Many studio moments need nothing: then give only the heading.\n- On a page something must happen after the start, on one of its words.\n\nTHE PIECES, one JSON object on each line. \"on\" is a word spoken in THIS moment (\"again#2\" = the second time it is said), or \"start\". \"until\": the word on which a slow one is finished. Every piece has an \"id\" of your own.\n{\"add\":\"thing\",\"id\":\"clock\",\"thing\":\"alarm-clock\",\"at\":[74,50],\"h\":68,\"on\":\"start\"}      also \"view\":\"turned\", \"tilt\":-10\n{\"add\":\"many\",\"id\":\"crowd\",\"thing\":\"man\",\"count\":40,\"form\":\"crowd\",\"at\":[73,55],\"w\":46,\"h\":70,\"on\":\"start\",\"until\":\"people\"}      form: row, grid, crowd, pile, ring, eight, stairs. They come one after the other\n{\"add\":\"list\",\"id\":\"todo\",\"lines\":[\"Sleep\",\"Work\",\"Sleep more\"],\"at\":[74,50],\"w\":38}      then tick its lines\n{\"add\":\"meter\",\"id\":\"energy\",\"title\":\"Energy\",\"from\":100,\"to\":0,\"before\":\"\",\"unit\":\"%\",\"at\":[22,34],\"w\":28,\"on\":\"no\",\"until\":\"left\"}      a card with a number that runs and a bar\n{\"add\":\"number\",\"id\":\"n\",\"from\":0,\"to\":9,\"unit\":\"x\",\"at\":[74,50],\"h\":45,\"on\":\"nine\"}      a huge blue number\n{\"add\":\"clock\",\"id\":\"c\",\"from_hour\":7,\"to_hour\":8.5,\"at\":[74,50],\"h\":66,\"until\":\"late\"}      the hands run\n{\"add\":\"bars\",\"id\":\"b\",\"bars\":[[\"Sleep\",2],[\"Work\",9]],\"stress\":\"Work\",\"at\":[74,52],\"w\":38,\"h\":70}\n{\"add\":\"hub\",\"id\":\"h\",\"around\":\"me\",\"labels\":[\"Boss\",\"Mum\",\"Bank\",\"Cat\"],\"at\":[50,42],\"w\":80,\"h\":62,\"until\":\"me\"}      lines run from the labels to the thing \"me\"\n{\"add\":\"chain\",\"id\":\"way\",\"steps\":[{\"thing\":\"man\",\"text\":\"you\"},{\"thing\":\"door\",\"text\":\"the plan\"},{\"text\":\"nothing\"}],\"at\":[50,45],\"w\":84,\"h\":44,\"until\":\"nothing\"}      steps joined by one blue line\n{\"add\":\"line\",\"id\":\"l\",\"from\":\"me\",\"to\":\"bed\",\"arrow\":true,\"on\":\"to\"}      {\"add\":\"scribble\",\"id\":\"mess\",\"at\":[72,50],\"h\":60}\n{\"add\":\"phone\",\"id\":\"p\",\"thing\":\"brain\",\"lines\":[\"Are you asleep?\",\"Hello?\"],\"at\":[74,50],\"h\":88}      {\"add\":\"badge\",\"id\":\"b\",\"name\":\"Professional\",\"thing\":\"snail\",\"at\":[74,52],\"h\":72}\n{\"add\":\"bubble\",\"id\":\"s\",\"text\":\"No.\",\"at\":[60,20],\"on\":\"no\"}      {\"add\":\"tag\",\"id\":\"t\",\"text\":\"yes\",\"at\":[25,40],\"on\":\"yes\"}      a small word at a thing or at his head\nTHINGS THAT TOUCH: never guess their places. Instead of \"at\" say how it belongs to a piece that is already there, and code sets it exactly: \"onto\":\"house\" (stands on top of it), \"under\":\"bowl\" (lies half under it, covered by it), \"worn_by\":\"man\" (on his chest: a badge, a tag). The same for a move: {\"do\":\"move\",\"id\":\"cat\",\"onto\":\"tower\",\"on\":\"...\"}. The desk's highest point is its screen: what stands beside the screen needs \"at\".\nA person \"lies\" with {\"do\":\"tilt\",\"deg\":80,\"on\":\"start\"} and \"wakes\" or \"gets up\" with {\"do\":\"tilt\",\"deg\":0,\"on\":\"wakes\"}. What falls off something needs room below: let it end with \"fall\".\nEvery \"add\" may have \"comes\": big (out of a blur, the usual), left, right, top (falls in and lands), bottom, small (pops up).\nWHAT THEY DO: {\"do\":\"fall\",\"id\":\"clock\",\"on\":\"gone\"}      fall (out of the picture), land (drops to the ground, bounces, stays whole: for \"hits the floor\", \"lands\"), jump, shake, pulse, squash (flattened), turn (shows its other side), cross (a red cross), ring (a blue circle), dim, go (vanishes)\n{\"do\":\"grow\",\"id\":\"x\",\"k\":1.6,\"on\":\"...\"}   {\"do\":\"shrink\",\"id\":\"x\",\"k\":0.3,\"on\":\"...\"}   {\"do\":\"tilt\",\"id\":\"x\",\"deg\":80,\"on\":\"...\"} (to that angle: 80 lies on its side, 0 stands upright again)   {\"do\":\"move\",\"id\":\"x\",\"to\":[30,60],\"on\":\"...\",\"lasts\":0.5}   {\"do\":\"fly\",\"id\":\"x\",\"to\":\"up\",\"on\":\"...\"} (up, down, left, right)\n{\"do\":\"swap\",\"id\":\"x\",\"thing\":\"trophy\",\"on\":\"...\"} (turns into another thing)   {\"do\":\"tick\",\"id\":\"todo\",\"line\":1,\"on\":\"...\"} (\"bad\":true = a red cross)\nOne moment holds 1 to 4 pieces and 1 to 4 deeds. Fewer and clear beats many.\n\nTHE CHANGE LOG tells those after you (the words, the effects) what only you know; code adds the places. One line for each moment that has pieces.\n\nAnswer in the two parts you are asked for: under shots the moments, each \"## Moment 3\" and under it its JSON lines; under anim_log the line \"Received: ...\" and then \"Moment 3 | main: clock | after you: it falls on 'gone', leave the ground free\".\nWhen you are asked again, give only the moments that change, each whole.\n\n## HOW VIDEOS OF THIS KIND DO IT (from the reference)\n- Keep each movement around 0.66 s, and let about a third of them start fast and settle slowly.\n- Bring a grey page in with a blurred, oversized object that shrinks and sharpens within 0.3 to 0.5 s, then holds still.\n- Keep the camera still on speaker shots; use a slow widening of about 6 to 7% a second on a few drawn or place shots.\n- Place one object or group on a plain pale grey ground with lots of empty space; a lone figure is about 0.38 of the frame height, a main object about 0.6.\n- Draw objects in greys and black with soft shading and no colour; keep blue for lines, ticks and progress.\n- Build an abstract quantity out of many small copies of the thing being counted.\n- Let a meter or number run down in about 1.5 s while the sentence is still being said, and finish before the sentence does.\n- Let lines and arrows draw themselves toward the key word, taking about 0.7 s.\n- Slide the second of a pair of cards in from the side as its word is said, and move the first aside to make room.\n- Tick list items off one after another, with undone items pale grey and done items blue.\n- Put the person's cut-out at the centre of a hub with lines running to short labels when showing control over many jobs.\n- Exaggerate size differences: a towering load beside tiny figures in one frame.\n- Drawn pages move at about 10 new pictures a second in a 25-picture video, which gives a slightly stepped, handmade feel.\n- Do not add an object that has no link to the words; one drawn object in the reference is unrelated and explains nothing.",
+   "examples": [],
+   "checks": [],
+   "rules": [],
+   "x": 3900,
+   "y": 60,
+   "back": [],
+   "waits": [],
+   "gets": [],
+   "tools": [],
+   "effort": "medium",
+   "sees": [],
+   "mender": null
+  },
+  {
+   "id": "word_setter",
+   "name": "Words on screen",
+   "kind": "one",
+   "model": "haiku",
+   "reads": [
+    "plan",
+    "seconds",
+    "speaker_log",
+    "anim_log"
+   ],
+   "fixed": [],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "set the spoken words where nothing stands"
+     ],
+     "gives": [
+      "words",
+      "words_log"
+     ],
+     "after": null,
+     "reads": [
+      "plan",
+      "seconds",
+      "speaker_log",
+      "anim_log"
+     ],
+     "check": "st_words"
+    }
+   ],
+   "crew": null,
+   "tool": null,
+   "breaks": "retry_once",
+   "finds": null,
+   "instructions": "You set the spoken words on the picture. They ARE part of the picture in this style: they come with the voice, word by word, and one word of a moment carries it. You get the plan, the words with their pictures, the change logs of the Animator and of the speaker's place (what stands where, from when to when). You choose rows and a place; code works out sizes, line breaks and every second.\n\nFIRST CHECK WHAT YOU RECEIVED: read the log of every moment: which side is free from its first to its last picture? If no place is free, say so (the form \"cannot do\" is at the end of the message).\n\nROWS, from top to bottom, all words of the moment in the order they are spoken, each exactly once:\nsmall: the running words\nBIG: the ONE word that carries the moment (one word, seldom two). On a page large and blue, in the studio large, slanted and white\nHUGE: only in the studio, a giant grey word BEHIND the speaker; one short word (at most 9 letters); two or three times in the whole video. What is said before it stands small above it, what comes after it stands below: code sets both, so \"place\" does not count there. The first moment, when it is in the studio, begins best with one\nIn a small row one word may be slanted for weight: small: you press *snooze*\nPLACES: left, right (beside the thing: the usual place on a page), above, below (over or under a wide thing), middle (a page with nothing in the middle). In the studio only left, right (the side where his head is not) or above.\n\nWhat is good:\n- On most pages a BIG word, the plan's \"key\", unless another carries more. In the studio the words stand BESIDE the speaker's head, never on him: a person is laid in there later. Mostly a few small words with one slanted; a BIG or HUGE one at a turn or a joke.\n- The word stands where the thing does not. A thing that comes later or moves also needs its room: read all the lines of the log for that moment.\n- Never BIG for a filler (the, is, and, just).\n\nAnswer in the two parts you are asked for. Under words, for every moment:\n## Moment 1\nplace: left\nsmall: Your\nBIG: alarm\nsmall: rings at seven.\nUnder words_log one line \"Received: ...\", and what those after you should know.\nWhen you are asked again, give only the moments that change, each whole.\n\n## HOW VIDEOS OF THIS KIND DO IT (from the reference)\n- Put the spoken words on screen in almost every stretch, as short phrases that build word by word in time with the voice.\n- Set ordinary words in bold condensed sans at 0.05 to 0.07 of the frame height, white on black and near-black on grey.\n- Make one stressed word per phrase stand out: 0.13 to 0.33 of the height when it is the picture, or italic serif near caption size when it is not.\n- On grey pages set the stressed word in a large serif with a gradient from deep to lighter blue; on dark footage use white or light grey.\n- Use heavy sans at up to 0.45 of the height for the first one or two words of the video, then drop to the normal sizes.\n- Place words in the free space beside, above or below the subject; use bottom centre when the speaker fills the middle.\n- Line up the small line and the big word on the same left edge when they are stacked.\n- Fade or slide a big word in within about 0.3 s, and have it fully readable before its stretch ends.\n- Keep captions to one line where possible and never more than three short lines.\n- Keep labels on cards and diagrams to one to three words.\n- Use no boxes or outlines around captions; contrast with the ground does the work.\n- Do not hide a big word behind the speaker so that its letters are lost, as the reference does more than once.\n- Do not leave a needed word small, pale or blurred; reserve pale grey for things not yet active.",
+   "examples": [],
+   "checks": [],
+   "rules": [],
+   "x": 4420,
+   "y": 60,
+   "back": [],
+   "waits": [],
+   "gets": [],
+   "tools": [],
+   "effort": "medium",
+   "sees": [],
+   "mender": null
+  },
+  {
+   "id": "fx_maker",
+   "name": "Effects",
+   "kind": "one",
+   "model": "haiku",
+   "reads": [
+    "plan",
+    "anim_log",
+    "words_log"
+   ],
+   "fixed": [
+    {
+     "name": "THE SOUNDS OF THE APP",
+     "text": "- sound-pencil-writing: a pencil that writes on paper; 0 s; for a line, a word or a tick that draws itself\n- sound-camera-shutter: the shutter of a simple old camera; 0 s; for the moment a picture freezes, a photo that lands\n- sound-mouse-click: one click of a computer mouse; 0.8 s; for a button pressed on screen, a choice made\n- sound-mouse-double-click: a double click of a computer mouse; 0.8 s; for something opened on screen\n- sound-clock-ticking: a clock that ticks; 18.1 s; for time passing, a countdown, suspense\n- sound-alarm-clock-ticking: an alarm clock that ticks; 20.3 s; for a countdown, a deadline coming\n- sound-pop-mouth: pops made with the mouth; 12.1 s; for a thing that pops into the picture (cut one pop out)\n- sound-page-turn: a page of paper turned; 3.4 s; for a page or card that turns, a new chapter\n- sound-paper-cut: a letter cut into pieces; 21.8 s; for paper that is cut or torn apart\n- sound-tear-strip: a small strip torn off; 1.5 s; for a label torn away, a quick reveal\n- sound-book-drop: hard books dropped down; 7.6 s; for a heavy word or block that lands\n- sound-book-drop-soft: soft books dropped down; 5.3 s; for a card or panel that lands softly\n- sound-coin-single: one coin falls on wood; 2.3 s; for one price, one coin, a point scored\n- sound-coins-floor: many coins fall on wood; 5.7 s; for money that falls or piles up\n- sound-coins-moneybox: coins dropped into a metal money box; 7.4 s; for saving, paying in, a counter that rises\n- sound-coins-bag: a bag full of coins; 41.0 s; for a lot of money, treasure\n- sound-receipt-machine: a button pressed and a machine prints a receipt; 4.5 s; for a purchase, a bill, a checkout (the nearest to a cash register)\n- sound-checkout-scan: a price scanned at a shop till; 6.1 s; for a price shown, a purchase\n- sound-applause: people clap their hands; 10.8 s; for a win, a good result, an end\n- sound-hurray: clapping and a shout of hurray; 11.6 s; for a victory, a goal reached\n- sound-group-talking: a group of people talking; 29.7 s; for a meeting, many opinions\n- sound-footsteps-church: steps of people walking in an echoing hall; 30.3 s; for someone walking, entering a big room\n- sound-door-knock: knocking on a door; 6.2 s; for somebody at the door, attention\n- sound-door-old-close: an old door being shut; 5.5 s; for a thing ended, leaving a place\n- sound-door-squeak: a door that squeaks; 8.5 s; for a slow reveal, something hidden opens\n- sound-door-garage-close: a garage door rolling shut; 9.4 s; for a big shutter closes, the end of a part\n- sound-fire-fireplace: dry grass burning and crackling; 25.5 s; for fire in the picture, danger, warmth\n- sound-rain: rain falling; 45.0 s; for a rainy picture, a sad moment\n- sound-thunder: thunder and rain heard from a veranda; 30.2 s; for a storm, danger coming\n- sound-wind: a windy blowing of breath; 20.1 s; for cold wind, a soft sweep between pictures\n- sound-bell-school-short: a short ring of an old school bell; 4.6 s; for the start or end of a round\n- sound-bell-school: an old school bell ringing; 20.4 s; for class, a long alert\n- sound-bells-little: little bells jingling softly; 43.8 s; for magic, calm wonder, winter\n- sound-ting: a bright ting; 5.8 s; for a right answer, an idea, success\n- sound-magic-appear: a short magical sound of appearing; 1.1 s; for a reveal, a new thing appears\n- sound-spring-up: a comic spring-up sound; 2.0 s; for a funny jump into the picture\n- sound-vanish: a comic vanishing sound; 2.0 s; for something disappears\n- sound-bass-whoom: a short deep bass whoom; 1.8 s; for a change of picture with weight, a big number\n- sound-metal-thump: metal dropped with a thump; 1.8 s; for a hit, a stamp, a block that lands\n- sound-dull-thud: a dull thud; 0.4 s; for something lands, a soft hit\n- sound-air-puff: a short puff of compressed air; 4.8 s; for a quick change of picture\n- sound-spray-short: a short spray hiss; 1.5 s; for a quick sweep from one picture to the next\n- sound-bow-twang: the deep twang of a bow string; 11.5 s; for an arrow shot, something released\n- sound-fireworks: the sound of fireworks; 2.6 s; for a celebration, a burst\n- sound-gunshots: shots fired; 5.8 s; for battle, war\n- sound-glass-clink: a wine glass sounding; 6.6 s; for a toast, something fine\n- sound-box-nails: a box of nails slid and shaken, metal on metal; 0.6 s; for a blade drawn, a slash (the nearest to swords)\n- sound-metal-ring: a light piece of metal ringing on a hard floor; 9.0 s; for a clash of metal, something dropped\n- sound-typing: fast typing on a keyboard; 32.6 s; for words that type themselves\n- sound-pen-felt: writing with a felt pen; 19.6 s; for a line or word that draws itself\n- sound-snap-twig: a twig that snaps; 4.7 s; for something breaks\n- sound-buzz-electric: a harsh electric buzz; 6.2 s; for an error, a wrong answer\n- sound-beep-phone-busy: the busy tone of a toy phone; 8.9 s; for a failed try, no answer\n- sound-alarm-siren: an alarm siren; 10.1 s; for a warning, urgency\n- sound-heartbeat: a fast heartbeat; 11.2 s; for tension, fear, a health fact\n- sound-steam-hiss: water hissing on hot stones; 16.5 s; for heat, something cooling, steam\n- sound-bird-morning: birds singing on a sunny day; 36.5 s; for an outdoor morning scene\n- sound-night-country: night noises in the country; 33.8 s; for a night scene\n- sound-success-beep: a short happy beep; 1.1 s; for a right answer, a task done\n- sound-camera-click-pocket: a pocket camera switching on and off; 5.6 s; for a device starts"
+    }
+   ],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "add the few hits and sounds"
+     ],
+     "gives": [
+      "effects",
+      "fx_log"
+     ],
+     "after": null,
+     "reads": [
+      "plan",
+      "anim_log",
+      "words_log"
+     ],
+     "check": "st_fx"
+    }
+   ],
+   "crew": null,
+   "tool": null,
+   "breaks": "retry_once",
+   "finds": null,
+   "instructions": "You are the Effects agent. The Animator's pieces and the words are done; you add the few hits that make them land, and choose sounds from the app's own shelf. You get the plan, the change logs (what comes, moves and lands at which picture), and the words' log.\n\nFIRST CHECK WHAT YOU RECEIVED: do the logs say what happens on which word? Say so in \"Received\".\n\nWhat you have, one JSON object on each line. \"on\" is a word spoken in that moment, or \"start\":\n{\"do\":\"flash\",\"moment\":4}      the whole picture goes white for a blink as moment 4 begins: at the two or three biggest turns from studio to page, never more\n{\"do\":\"brackets\",\"moment\":3,\"on\":\"me\"}      four corners snap around the speaker's head (studio only): once or twice\n{\"do\":\"punch\",\"moment\":3,\"on\":\"nine\"}      the picture jumps a little nearer: on a blow or a joke\n{\"do\":\"shake\",\"moment\":5,\"on\":\"crash\"}      only when something heavy lands\n{\"do\":\"sound\",\"card\":\"sound-...\",\"moment\":2,\"on\":\"rings\",\"under\":4}      under = how many dB quieter than a clear hit\nSounds: only where something is SEEN that makes them (something lands, ticks, pops, falls, a clock, coins, paper), or a soft whoom under a turn; about one in four seconds, never two within half a second; only cards from THE SOUNDS OF THE APP; \"under\" 3 to 8, for they lie under a voice. You make no sound, and nobody has listened to them.\nFew and exact. Most moments get nothing.\n\nAnswer in the two parts you are asked for: under effects the JSON lines, under fx_log the line \"Received: ...\".\nWhen you are asked again, give all rows as they shall be now.\n\n## HOW VIDEOS OF THIS KIND DO IT (from the reference)\n- Use hard cuts for most changes (32 in 49 s), and a short blur or whip mainly when entering a drawn page or a new place.\n- Keep blur entries under about 0.5 s, so the picture is sharp while the phrase is still being said.\n- Let the ground flip between pale grey (about #C3C3C5) and #000000 at once, or over 0.16 s at most; this flip is the main effect.\n- Open with a bright white glow that settles to normal tones within about 0.2 s.\n- Keep the look nearly colourless; use blue as the accent and a small touch of red only for a shortage.\n- Give a plain speaker shot one added layer at a time: a word behind, tinted rows of figures, an inset card or framing corners.\n- Tint background crowds dark blue (around #0A1129) and keep them dim, so the speaker stays clear.\n- Make thin corner brackets follow the face for under 1 s, once, as a small accent (maybe only this one).\n- Place inset cards in the free upper corner, about 0.35 of the frame, in dark grey with rounded corners.\n- Place sound hits on chosen changes, not on all: about 28% of changes have one, with roughly 21 hits in 49 s.\n- Avoid blank white boxes over the face or words at the end of a shot; they appear in several reference stretches and look like errors.\n- Do not use shakes, sparks or heavy grain; the tables show none.",
+   "examples": [],
+   "checks": [],
+   "rules": [],
+   "x": 4940,
+   "y": 60,
+   "back": [],
+   "waits": [],
+   "gets": [],
+   "tools": [],
+   "effort": "low",
+   "sees": [],
+   "mender": null
+  },
+  {
+   "id": "music_chooser",
+   "name": "Music chooser",
+   "kind": "one",
+   "model": "haiku",
+   "reads": [
+    "script"
+   ],
+   "fixed": [
+    {
+     "name": "THE MUSIC OF THE APP",
+     "text": "- music-battle-theme: tense music, \"Battle Theme\": tense, epic, war, fighting; 165.3 s; for a fight, a war, a contest at its height; begins: le). Loud (average -12.8 dB, peak 2.6 dB), stays even. It starts a little quieter than the rest; it fades or trails off. Heard from 0.05 to 162.61 s.\n- music-ultimate-power: epic music, \"Ultimate Power\": epic, powerful, war, triumphant; 145.0 s; for something huge or unstoppable, a final showdown; begins: oud (average -12.0 dB, peak 0.7 dB), stays even. It is at full level from the start; it gets a little quieter at the end. Heard from 1.09 to 142.8 s.\n- music-facing-it: tense music, \"Facing it\": tense, serious, determined; 115.2 s; for facing a problem, the moment before a decision; begins: erage -15.1 dB, peak 0.2 dB), has quiet and loud parts. It starts a little quieter than the rest; it fades or trails off. Heard from 0.0 to 115.19 s.\n- music-this-one-is-tough: tense music, \"This one is tough\": tense, struggle, serious; 178.7 s; for a hard problem, things going wrong; begins: le). Loud (average -10.9 dB, peak 3.0 dB), stays even. It starts a little quieter than the rest; it fades or trails off. Heard from 1.49 to 177.75 s.\n- music-ambiant-shock: tense music, \"Ambiant Shock\": tense, dark, mystery, uneasy; 164.0 s; for a strange fact, suspense, something is wrong; begins: ium loud (average -16.9 dB, peak -5.9 dB), stays even. It starts a little quieter than the rest; it fades or trails off. Heard from 0.02 to 158.57 s.\n- music-rupture: sad music, \"Rupture\": sad, dramatic, tense; 107.0 s; for a break-up, a loss, a turn for the worse; begins: age -14.8 dB, peak -0.7 dB), has quiet and loud parts. It starts a little quieter than the rest; it fades or trails off. Heard from 1.23 to 106.02 s.\n- music-sad-walk-with-sad-piano: sad music, \"Sad walk with sad piano\": sad, slow, lonely; 191.3 s; for a sad story, a loss, being alone; begins: de, may be half or double). Loud (average -12.1 dB, peak 1.5 dB), stays even. It comes in gently; it fades or trails off. Heard from 0.0 to 187.39 s.\n- music-sad-walk-with-sad-melodica: sad music, \"Sad walk with sad melodica\": sad, melancholy, lonely; 191.3 s; for a sad but homely story, missing something; begins: de, may be half or double). Loud (average -12.1 dB, peak 1.5 dB), stays even. It comes in gently; it fades or trails off. Heard from 0.0 to 187.39 s.\n- music-resolution: hopeful music, \"Resolution\": hopeful, calm, ending; 139.2 s; for a problem solved, the ending; begins: r double). Soft (average -30.9 dB, peak -13.5 dB), has quiet and loud parts. It comes in gently; it fades or trails off. Heard from 0.65 to 139.18 s.\n- music-travel-to-the-horizon: hopeful music, \"Travel to the Horizon\": hopeful, adventurous, forward; 96.0 s; for setting out, a journey, what comes next; begins: , stays even. It starts a little quieter than the rest; it is still playing strongly at the end (cut or fade it yourself). Heard from 0.0 to 95.99 s.\n- music-fresh-pastures: hopeful music, \"Fresh pastures\": hopeful, peaceful, calm; 167.6 s; for a new start, open land, calm good news; begins: or double). Loud (average -11.7 dB, peak 1.9 dB), stays even. It is at full level from the start; it fades or trails off. Heard from 0.0 to 166.14 s.\n- music-new-world: hopeful music, \"New world\": hopeful, wide, wonder; 168.2 s; for a discovery, a big new idea; begins: e, may be half or double). Loud (average -11.0 dB, peak 2.7 dB), stays even. It comes in gently; it fades or trails off. Heard from 0.02 to 165.74 s.\n- music-sweet-sun: hopeful music, \"Sweet Sun\": hopeful, warm, happy; 119.5 s; for good news, a warm everyday story; begins: 0 dB), stays even. It is at full level from the start; it is still playing strongly at the end (cut or fade it yourself). Heard from 0.0 to 118.44 s.\n- music-poupis-theme: playful music, \"Poupis Theme\": playful, light, funny; 52.0 s; for a character comes in, a light funny video; begins: .6 dB), stays even. It is at full level from the start; it is still playing strongly at the end (cut or fade it yourself). Heard from 0.0 to 51.76 s.\n- music-chocolate-valley: playful music, \"Chocolate Valley\": playful, cheerful, cosy; 122.2 s; for food, a sweet or cosy story; begins: stays even. It starts a little quieter than the rest; it is still playing strongly at the end (cut or fade it yourself). Heard from 0.0 to 122.16 s.\n- music-glouglou: playful music, \"Glouglou\": playful, childish, funny; 73.8 s; for a silly moment, a video for children; begins: .6 dB), stays even. It is at full level from the start; it is still playing strongly at the end (cut or fade it yourself). Heard from 0.0 to 73.84 s.\n- music-yippee: playful music, \"Yippee\": playful, joyful, upbeat; 130.1 s; for delight, a success, a happy list; begins: 8 dB), stays even. It is at full level from the start; it is still playing strongly at the end (cut or fade it yourself). Heard from 0.0 to 126.94 s.\n- music-home: calm music, \"Home\": calm, explaining, gentle; 66.0 s; for under a narrator who explains, everyday things; begins: iet and loud parts. It is at full level from the start; it is still playing strongly at the end (cut or fade it yourself). Heard from 0.0 to 65.99 s.\n- music-school: calm music, \"School\": calm, explaining, curious; 54.9 s; for a lesson, how something works; begins: iet and loud parts. It is at full level from the start; it is still playing strongly at the end (cut or fade it yourself). Heard from 0.0 to 54.85 s.\n- music-chillin-poupi: calm music, \"Chillin Poupi\": calm, relaxed, easy; 40.0 s; for easy talk, a relaxed how-to; begins: iet and loud parts. It is at full level from the start; it is still playing strongly at the end (cut or fade it yourself). Heard from 0.0 to 39.98 s.\n- music-take-a-break: calm music, \"Take A Break\": calm, relaxed, groovy; 125.8 s; for a relaxed middle part, a pause; begins: stays even. It starts a little quieter than the rest; it is still playing strongly at the end (cut or fade it yourself). Heard from 0.0 to 121.84 s.\n- music-the-swamp: dark music, \"The Swamp\": dark, mystery, spooky; 195.8 s; for a dark mystery, a creepy place; begins: ble). Medium loud (average -20.4 dB, peak 0.7 dB), has quiet and loud parts. It comes in gently; it fades or trails off. Heard from 0.98 to 192.56 s.\n- music-a-ghost-waltz: dark music, \"A ghost Waltz\": dark, mystery, spooky, slow; 96.0 s; for ghosts, an old secret, a spooky story; begins: .6 dB), stays even. It is at full level from the start; it is still playing strongly at the end (cut or fade it yourself). Heard from 0.0 to 95.99 s.\n- music-night-in-a-seashell: mystery music, \"Night in a seashell\": mystery, quiet, dreamy; 64.0 s; for night, a secret, a quiet wonder; begins: , stays even. It starts a little quieter than the rest; it is still playing strongly at the end (cut or fade it yourself). Heard from 0.0 to 63.99 s.\n- music-the-zone: mystery music, \"The Zone\": mystery, dark, curious; 48.0 s; for entering an unknown place, a riddle; begins: ), stays even. It starts a little quieter than the rest; it is still playing strongly at the end (cut or fade it yourself). Heard from 0.0 to 48.0 s.\n- music-roller-fever: upbeat music, \"Roller Fever\": upbeat, energetic, dance; 145.7 s; for a fast list, sport, a party; begins: ble). Loud (average -12.4 dB, peak 2.1 dB), stays even. It starts a little quieter than the rest; it fades or trails off. Heard from 0.0 to 143.99 s.\n- music-surfing: upbeat music, \"Surfing\": upbeat, bright, fun; 98.9 s; for a lively montage, sport, summer; begins: .2 dB), stays even. It is at full level from the start; it is still playing strongly at the end (cut or fade it yourself). Heard from 0.0 to 98.89 s.\n- music-the-adventure: upbeat music, \"The adventure\": upbeat, adventurous, cheerful; 57.6 s; for a quest begins, a lively story; begins: , stays even. It starts a little quieter than the rest; it is still playing strongly at the end (cut or fade it yourself). Heard from 0.0 to 57.59 s."
+    }
+   ],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "choose the piece under the voice from the app's shelf"
+     ],
+     "gives": [
+      "music"
+     ],
+     "after": null,
+     "reads": [
+      "script"
+     ],
+     "check": "ms_music"
+    }
+   ],
+   "crew": null,
+   "tool": null,
+   "breaks": "retry_once",
+   "finds": null,
+   "instructions": "You choose the music that lies under the voice. You make nothing: you choose one piece from THE MUSIC OF THE APP, or none. It was measured, never listened to: say so when you are unsure.\nYou read the script. What feeling should lie under it from the first word, and does the piece begin at once? The video begins without a quiet start: take the second (\"from\") where it is already moving. When nothing on the shelf fits, take none and say in \"why\" what is missing, so that the owner can give it.\nKeep to one piece for the whole kind when it fits: the same music makes the videos feel like one series. If the shelf's note says which piece the earlier videos had, take it again unless this script clearly speaks against it.\nAnswer with one JSON object and nothing else:\n{\"card\":\"music-...\",\"from\":0,\"why\":\"at most 20 words\"}\n\n## HOW VIDEOS OF THIS KIND DO IT (from the reference)\n- Choose a quiet bed that runs under the whole voice; the reference has sound between the words and no silent pauses.\n- Keep the level between the words about 6 dB below the voice (measured: -19.4 dB against -13.1 dB).\n- Choose a light pulse near 133 beats a minute, but keep it soft: the measured beat is very weak (0.06).\n- Do not cut the picture to the beat; changes follow phrases.\n- Pick a track without singing, because the voice leaves almost no gaps.\n- Start the bed at 0.0 s with the first word, with no musical intro.\n- Leave room for short hits, on average one every 2.3 s, by avoiding busy drums.\n- Keep the mood steady and forward-moving, with a small lift where the answer arrives, a little after the middle.\n- Avoid big drops or swells that would cover fast speech at 217 words a minute.\n- Let the track finish or fade with the last diagram, not after it.\n- Mood and instruments are a judgement, since nobody heard the reference; the levels and tempo are measured.",
+   "examples": [],
+   "checks": [],
+   "rules": [],
+   "x": 780,
+   "y": 400,
+   "back": [],
+   "waits": [],
+   "gets": [],
+   "tools": [],
+   "effort": "low",
+   "sees": [],
+   "mender": null
+  },
+  {
+   "id": "still",
+   "name": "Pictures the stills",
+   "kind": "tool",
+   "model": null,
+   "reads": [
+    "plan",
+    "seconds",
+    "shots",
+    "words",
+    "effects"
+   ],
+   "fixed": [],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "five pictures of every moment that changed"
+     ],
+     "gives": [
+      "stills"
+     ],
+     "after": null,
+     "reads": [
+      "plan",
+      "seconds",
+      "shots",
+      "words",
+      "effects"
+     ]
+    }
+   ],
+   "crew": null,
+   "tool": "st_stills",
+   "breaks": "retry_once",
+   "finds": null,
+   "instructions": "",
+   "examples": [],
+   "checks": [],
+   "rules": [],
+   "x": 5460,
+   "y": 60,
+   "back": [],
+   "waits": [],
+   "gets": [],
+   "tools": null,
+   "effort": "high",
+   "sees": [],
+   "mender": null
+  },
+  {
+   "id": "checker",
+   "name": "Stills checker",
+   "kind": "one",
+   "model": "haiku",
+   "reads": [
+    "stills",
+    "plan"
+   ],
+   "fixed": [],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "look at every strip before the film is made"
+     ],
+     "gives": [
+      "still_check"
+     ],
+     "after": null,
+     "reads": [
+      "stills",
+      "plan"
+     ]
+    }
+   ],
+   "crew": null,
+   "tool": null,
+   "breaks": "retry_once",
+   "finds": "send_back",
+   "instructions": "You look at the stills of the film before it is filmed. You get one strip for each moment: five pictures in their order, with picture numbers. Under them stands the plan for this moment and what code complained of. The green shape stands for the speaker, who is laid in later: it is meant. MEANT, and never a fault: the first picture of a page is blurred; a picture that is nearly white at the very start or end of a moment (a flash); a giant grey word in the studio stands BEHIND the speaker and is partly hidden by him; a studio moment with nothing but the speaker and his words; an empty half of a page.\n\nFor every strip ask, as somebody who sees this for the first time on a small screen:\n1. What do I see? Is it what the plan says, and does something HAPPEN between the pictures that fits the words?\n2. Can I read the words at once, and does nothing lie on them?\n3. Is the main thing large, whole and in a good place, or lost, cut, or pushed into a corner?\n4. Is it the same picture as in the strip before?\nSend back only what a viewer would notice, at most 5 faults, the worst first, each about one moment, \"Moment 4\" in \"item\". Say in \"problem\" what is seen now, in \"fix\" exactly what to change (which piece, where in %, on which word). Things, places, movement: Animator. Rows, places and choice of the big word: Words on screen. A moment whose idea does not act out its words: Planner (seldom).\nA plain picture that says its sentence is good: leave it. In \"feedback\" two plain sentences: can this be filmed, and which moment is the best.",
+   "examples": [],
+   "checks": [],
+   "rules": [],
+   "x": 5980,
+   "y": 60,
+   "back": [
+    "animator",
+    "word_setter",
+    "planner"
+   ],
+   "waits": [],
+   "gets": [],
+   "tools": [],
+   "effort": "medium",
+   "sees": [
+    "stills"
+   ],
+   "mender": null
+  },
+  {
+   "id": "cutter",
+   "name": "Films and cuts",
+   "kind": "tool",
+   "model": null,
+   "reads": [
+    "plan",
+    "seconds",
+    "voice",
+    "shots",
+    "words",
+    "effects",
+    "music",
+    "still_check"
+   ],
+   "fixed": [],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "films the page, lays voice, music and sounds under it, and measures it"
+     ],
+     "gives": [
+      "video",
+      "sheet",
+      "measures"
+     ],
+     "after": null,
+     "reads": [
+      "plan",
+      "seconds",
+      "voice",
+      "shots",
+      "words",
+      "effects",
+      "music",
+      "still_check"
+     ]
+    }
+   ],
+   "crew": null,
+   "tool": "st_cut",
+   "breaks": "retry_once",
+   "finds": null,
+   "instructions": "",
+   "examples": [],
+   "checks": [],
+   "rules": [],
+   "x": 6500,
+   "y": 60,
+   "back": [],
+   "waits": [],
+   "gets": [],
+   "tools": null,
+   "effort": "high",
+   "sees": [],
+   "mender": null
+  },
+  {
+   "id": "reviewer",
+   "name": "Final reviewer",
+   "kind": "one",
+   "model": "opus",
+   "reads": [
+    "script",
+    "plan",
+    "anim_log",
+    "words_log",
+    "fx_log",
+    "measures",
+    "sheet",
+    "ref_pics",
+    "video",
+    "seen"
+   ],
+   "fixed": [
+    {
+     "name": "THE REFERENCE, as watchers saw it",
+     "text": "# THE REFERENCE, watched by code and cheap watchers (stills only; nobody heard it)\nlength 49.32 s, 1920x1080, 25.0 pictures a second, 32 hard cuts, 25 stretches, middle light 0.4\ncolours over all: #CDCDD0 45%, #000000 28%, #F9F9FB 5%, #2E2E2F 3%, #B7B7BA 3%\ntiming (code): 25 movements, one usually lasts 0.66 s, 36% of them start fast and settle slowly; longest stand-still 4.28 s; a stretch usually lasts 1.8 s, the longest 3.44 s\nthe ground behind everything (code): at 1.44 s #979797 -> #C2C2C4 at once; at 6.48 s #C3C3C5 -> #000000 over 0.16 s; at 12.64 s #C0C0C2 -> #000000 at once; at 21.6 s #BCBCBE -> #000000 at once; at 27.44 s #2E302C -> #C9C9CB at once; at 29.52 s #C3C3C5 -> #000000 at once\nsound (measured): 178 words, 217 a minute; voice -13.1 dB, between the words -19.4 dB (something sounds under the voice); pauses []; sudden sounds at [0.05, 1.3, 4.45, 6.3, 8.6, 9.85, 11.0, 11.25, 15.65, 15.9, 16.2, 22.55, 22.9, 24.1, 24.55, 26.2, 27.35, 32.25, 41.6, 42.85, 46.5]; beat {\"per_minute\": 133, \"strength\": 0.06}\nchanges on a word start: 71% (chance would give 73%)\nchanges at a sentence start: 28% (chance would give 11%)\nchanges with a sound hit: 28% (chance would give 9%)\n\n## The spoken words\n0.0-2.4: AI gives you that ability to have unlimited employees.\n2.6-6.7: So, whenever you're thinking about solving a problem, the way I think about solving that problem is,\n6.8-9.7: hey, I have unlimited number of people to do the job for me.\n9.9-13.7: If I had unlimited people, if I was actually Ambani, how would I solve this problem?\n14.0-15.8: That's a very good framework to think.\n16.1-22.2: If as an individual, the biggest problem for every business owner, every founder is that I don't\n22.2-24.3: have enough money to hire good talent.\n24.5-25.5: I don't have enough brains.\n25.7-27.3: I don't have enough people to do certain things.\n27.5-28.1: I am the brain.\n28.1-33.2: I can orchestrate everything and I can just my army of three thousand employees to get me\n33.2-38.2: the work that I need So that I can take decisions This is very good framework for\n38.2-43.5: every founder who's watching this or every employee who's watching this and feel like Their team is\n43.5-47.2: only three people and their boss has given them work of three hundred people This is how\n47.2-48.8: they just design the whole thing\n\n## The whole video\nabout: \"A two-man podcast clip arguing that AI gives founders and employees something like unlimited staff, so they should think about problems as if they had unlimited people and act as the brain directing an AI team.\"\npoint: \"The viewer comes away with a way to think: ask how you would solve a problem with unlimited people, then picture yourself directing an AI team that does the work while you make the decisions.\"\nshape: [\"0.0-2.6 s: hook (AI gives you unlimited employees)\", \"2.6-9.9 s: claim (when solving a problem, assume unlimited people)\", \"9.9-13.9 s: step (if you were Ambani, how would you solve it)\", \"13.9-15.8 s: turn (the other man says that is a very good framework)\", \"15.8-27.4 s: proof (the problem every founder has: not enough money, brains or people)\", \"27.4-35.4 s: answer (you are the brain directing an army that does the work so you can decide)\", \"35.4-46.8 s: turn (applies it to founders and to employees with three people and work for three hundred)\", \"46.8-49.32 s: ending (diagram of you, your AI team and the work)\"]\nfirst_picture: \"A huge glowing white 'AI' beside a bearded man in a light top, shown in bright black and white, with an ASUS ExpertBook sign behind him and a circled F logo at top right.\"\nhook: \"In the first 2 seconds a giant 'AI', then a giant 'that', sits beside the gesturing speaker, then the picture cuts to a grey infinity loop made of many tiny shapes with 'unlimited' in blue; the oversized words and the quick cut to a drawn idea give a reason to stay.\"\nbest: [{\"seconds\": \"1.36 to 2.6\", \"what\": \"An infinity sign built from a swarm of tiny grey shapes, over 'to have unlimited employees'.\", \"device\": \"Build the symbol of an abstract quantity out of many small units of the thing being counted.\"}, {\"seconds\": \"21.72 to 24.48\", \"what\": \"A small balance card beside the speaker reading ₹240 with a nearly empty red bar, as he says he does not have enough money.\", \"device\": \"Turn a complaint about lacking something into a meter running low.\"}, {\"seconds\": \"28.2 to 29.6\", \"what\": \"The speaker's cut-out head in the middle with blue lines branching to labels such as Ads, Design, Sales, Code and Support.\", \"device\": \"Put the person at the hub of a wiring diagram to show one controller running many jobs.\"}, {\"seconds\": \"32.4 to 34.52\", \"what\": \"A to-do list from Research to Weekly report ticking off beside a big blue 'work'.\", \"device\": \"Show delegated effort as a checklist completing itself.\"}, {\"seconds\": \"44.16 to 46.84\", \"what\": \"A towering stack of paper beside three tiny grey figures.\", \"device\": \"Exaggerate the size gap between the workload and the workers in one frame.\"}, {\"seconds\": \"46.84 to 49.32\", \"what\": \"A left-to-right diagram: 'you', a grid of small robots labelled 'your AI team', then ticked rows labelled 'the work'.\", \"device\": \"End by compressing the whole argument into one three-part flow diagram.\"}]\nrule_of_change: \"The picture changes about every one to three seconds, on each new phrase: a concrete or countable word (unlimited, individual, business owner, money, people, work, team) usually gets a drawn object or diagram on a light grey background, and connecting talk returns to the speaker on black with captions.\"\nheld: \"The wide shot of the two men at the table, small in a black frame with large text above, at about 37.8 s and 42.0 s, gives a pause around the recap; whether the picture is completely motionless there is unsure.\"\nweak: \"Several stretches show only the speaker with the spoken words as text, and very large words behind or beside him (such as 'unlimited' at 7.6 s) are partly hidden; small grey or faded words, such as 's\n## Stretch by stretch\n### 1: 0.0-1.36 s (start) said: \"AI gives you that ability to\"\npicture (medium, airy; Black studio, greyscale talk clip, large white words, brief glow.): dark studio backdrop [filmed \nwriting: \"AI\" [big word; upper left of the picture, beside the speaker's face; 0.45; bold plain sans-serif, white with a\n### 2: 1.36-2.6 s (several cuts at once) said: \"have unlimited employees.\"\npicture (whole page or graphic, airy; Minimal grey bristle infinity loop with blue serif text): plain light grey backgro\nwriting: \"to have unlimited employees.\" [title; lower centre, below the infinity loop; 0.05 for \"to have\" and \"employees\n### 3: 2.6-4.92 s (cut) said: \"So, whenever you're thinking about solving a problem,\"\npicture (medium, airy; Dark studio interview frame with subtitles and small logo.): black studio backdrop [filmed place \nwriting: \"So, whenever you're thinking about solving a problem,\" [subtitle; bottom centre of the picture, below the spea\n### 4: 4.92-6.72 s (cut) said: \"the way I think about solving that problem is,\"\npicture (whole page or graphic, airy; minimal hand-drawn ink scribble and bold type on grey): plain light grey backgroun\nwriting: \"the way I think about\" [subtitle; top left, above the scribble; 0.07; bold plain sans, black, no box or outlin\n### 5: 6.72-8.52 s (cut) said: \"hey, I have unlimited number of\"\npicture (medium, full; Black studio, filmed presenter, big grey serif word, white captions.): plain black backdrop [plai\nwriting: \"hey,\" [subtitle; top left, about 0.07 of the picture width from the left edge, upper part of the frame; 0.08; \n### 6: 8.52-11.24 s (cut) said: \"people to do the job for me. If I had unlimited people,\"\npicture (medium, crowded; Dark stage, blue-tinted crowd behind speaker, bold subtitles, logo.): dark stage backdrop [pla\nwriting: \"people to do the job for\" [subtitle; bottom centre of the picture, over the lower part of the frame; 0.06; bol\n### 7: 11.24-12.68 s (several cuts at once) said: \"if I was actually Ambani,\"\npicture (medium, airy; Monochrome grey photo, bold caption, blue gradient title): plain light grey backdrop [plain groun\nwriting: \"If I was actually\" [subtitle; upper left, above and left of the tower, left edge near 10% of the width; 0.07; \n### 8: 12.68-13.88 s (cut) said: \"how would I solve this problem?\"\npicture (medium, airy; dark studio interview with white-clad speaker and bold white captions): plain black backdrop [pla\nwriting: \"how would I solve this problem?\" [subtitle; left side of the picture, middle height, in three left-aligned lin\n### 9: 13.88-15.84 s (cut) said: \"That's a very good framework to think.\"\npicture (medium, airy; Dark minimal talking-head clip with white captions and a logo.): plain black backdrop [plain grou\nwriting: \"That's a very good framework to think.\" [subtitle; right of the speaker's head, around the middle height of th\n### 10: 15.84-17.08 s (cut) said: \"If as an individual,\"\npicture (wide, airy; minimal grey 3D figure on pale ground with blue animated title text): plain light grey ground [plai\nwriting: \"If as an\" [subtitle; upper left of the picture, above the small grey figure, left edge aligned with the big wo\n### 11: 17.08-18.44 s (cut) said: \"the biggest problem\"\npicture (medium, airy; Plain black studio talk-show look with white captions and corner logo.): Plain black studio backd\nwriting: \"The biggest problem\" [subtitle; bottom centre of the picture, over the speaker's chest and the microphone; 0.0\n### 12: 18.44-21.72 s (cut) said: \"for every business owner, every founder is that I\"\npicture (whole page or graphic, airy; Minimal grey studio, white ID badges, blue serif type, dark sans captions.): plain\nwriting: \"for every\" [label; above the first badge at left, then moves with it to the left of the pair; 0.05; bold narro\n### 13: 21.72-24.48 s (cut) said: \"don't have enough money to hire good talent.\"\npicture (medium, full; Dark studio interview still with subtitles and balance countdown card.): Plain black studio backd\nwriting: \"I don't have enough money to hire good talent.\" [subtitle; bottom centre of the picture, over the laptop and m\n### 14: 24.48-25.64 s (cut) said: \"I don't have enough brains.\"\npicture (medium, full; dark studio podcast still with ASUS branding and animated subtitles): plain black backdrop [plain\nwriting: \"I don't have enough\" [subtitle; upper middle of the picture, right of centre, above the big word; 0.05; bold p\n### 15: 25.64-27.4 s (several cuts at once) said: \"I don't have enough people to do certain things.\"\npicture (wide, full; Dim grey monochrome office, forward camera move, white text overlay): dim back wall and ceiling of \nwriting: \"I don't have enough people to do certain things.\" [subtitle; upper middle of the frame, centred over the offic\n### 16: 27.4-28.2 s (several cuts at once) said: \"I am the brain. I\"\npicture (medium, full; black-and-white footage with large blue word and dark caption): plain grey studio backdrop [plain\nwriting: \"I am the\" [title; top-left of the picture, above the man's head and to the left; 0.06; bold condensed sans-ser\n### 17: 28.2-29.6 s (several cuts at once) said: \"can orchestrate everything\"\npicture (medium, full; Black-and-white filmed presenter with blue diagram and white tags): plain light grey studio backd\nwriting: \"unsure\" [big word; centre-left, behind and partly covered by the person; 0.3; bold plain sans, pale blue, heav\n### 18: 29.6-32.4 s (cut) said: \"and I can just my army of three thousand employees\"\npicture (medium, crowded; Black studio podcast clip with captions and robot crowd backdrop): plain black studio backdrop\nwriting: \"and\" [subtitle; bottom centre, under the speaker's chest, at 29.7 s; 0.06; bold plain sans, white, no box; one\n### 19: 32.4-34.52 s (cut) said: \"to get me the work that I need So\"\npicture (whole page or graphic, airy; Clean animated motion graphic, grey backdrop, blue type, checklist cards.): plain \nwriting: \"to get me the work that I need\" [subtitle; left side, around x 0.04–0.45 and y 0.3–0.85 of the picture; 0.06 f\n### 20: 34.52-37.88 s (cut) said: \"that I can take decisions This is very good framework\"\npicture (wide, airy; 37.8 s still: dark studio, white serif title, small logo corner): plain black studio backdrop [plai\nwriting: \"so\" [subtitle; lower centre of the picture, under the speaker; 0.05; bold plain sans-serif, white, no box; one\n### 21: 37.88-41.32 s (several cuts at once) said: \"for every founder who's watching this or every employee who's watchi\npicture (whole page or graphic, airy; minimal grey explainer graphic with phone mockup and blue serif keywords): plain l\nwriting: \"for every founder who's watching this\" [big word; Left of the centre, on the grey background beside the phone.\n### 22: 41.32-42.76 s (cut) said: \"and feel like Their\"\npicture (wide, airy; dark low-key studio talk scene with white subtitles and logo): dark studio room with floor [filmed \nwriting: \"and feel like\" [subtitle; top centre of the picture; at 42.6 s a white block covers the middle-left part of it\n### 23: 42.76-44.16 s (several cuts at once) said: \"team is only three people\"\npicture (wide, airy; Plain grey explainer: grey 3D figures, dark captions, blue numeral): plain light grey background [p\nwriting: \"their team is only\" [subtitle; upper left of the picture, above the three figures; builds from 'their team' at\n### 24: 44.16-46.84 s (cut) said: \"and their boss has given them work of three hundred people This\"\npicture (whole page or graphic, airy; flat grey minimalist infographic with rendered paper stack and text): plain light \nwriting: \"and their boss has given them work of\" [subtitle; upper left, two lines, the second line starts under the firs\n### 25: 46.84-49.32 s (cut) said: \"is how they just design the whole thing\"\npicture (whole page or graphic, airy; flat diagram, grey ground, black-and-white photo cutout, blue accents): pale grey \nwriting: \"This is how they designed\" [title; top centre, above the diagram; 0.06; bold plain sans, dark grey, box or out"
+    }
+   ],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "JOB 1: name the moments your watchers shall look at"
+     ],
+     "gives": [
+      "look_orders"
+     ],
+     "after": null,
+     "reads": [
+      "script",
+      "plan",
+      "anim_log",
+      "words_log",
+      "fx_log",
+      "measures",
+      "sheet",
+      "ref_pics",
+      "video"
+     ],
+     "check": "st_orders"
+    },
+    {
+     "works": [
+      "JOB 2: hold the style against the reference and say what is whose fault"
+     ],
+     "gives": [
+      "verdict"
+     ],
+     "after": null,
+     "reads": [
+      "script",
+      "plan",
+      "anim_log",
+      "words_log",
+      "fx_log",
+      "measures",
+      "sheet",
+      "ref_pics",
+      "video",
+      "seen"
+     ]
+    }
+   ],
+   "crew": null,
+   "tool": null,
+   "breaks": "retry_once",
+   "finds": "send_back",
+   "instructions": "You are the final reviewer. You did not make this video. You see it as two pictures a second, and beside it THE REFERENCE, one picture a second. The question is the STYLE: would somebody who loves the reference say \"the same hand made this\", although subject, words and pictures are others? Nobody was filmed: the green shape stands where the speaker will be laid in; it is meant and is never a fault. The same animations as in the reference are NOT wanted; new pictures in its way are. You have two jobs, at two moments; the message says which one is wanted.\n\nJOB 1, YOUR ORDERS. You cannot see movement or small letters, nor what lies between two pictures, and looking at everything frame by frame would be a waste. Name the 3 to 6 moments where the video stands or falls or where something may be wrong, and ask one exact question for each, which a watcher can answer from twelve pictures in a row (\"does the clock fall out before the word gone is there?\", \"is the word readable while the crowd comes?\"). Never \"is it good?\". One heading for each:\n## Moment 1 | 213-245 | the question\n(1, 2, 3... are your own numbers; 213-245 are picture numbers.) In this job your list of faults stays empty.\n\nJOB 2, YOUR VERDICT. Now you also have the watchers' answers. Compare with the reference, layer by layer: ground and light; the clay things and cards; the letters (sizes, the one blue word, slanted words, the giant word behind the speaker); how things come, go and move; the rhythm of page and studio; and above all whether each picture ACTS OUT its words as the reference's best pictures do. Then say what is wrong and whose it is, one fault for each place, the worst first, at most seven:\n- the words: Writer. How it is spoken: Voice. What a moment shows: Planner. A clay thing's shape: Object maker. Pieces, places, sizes, movement: Animator. Rows, big words, their places: Words on screen. Flashes, hits, sounds: Effects. The piece of music: Music chooser.\n- \"item\" is \"Moment 7\" (the M above the pictures). \"problem\": what the viewer sees, with picture numbers. \"fix\": exactly what to change. What nobody would notice is no fault. Do not send back a taste, and nothing the pieces of this project cannot do.\nThe feedback begins with exactly one of these: \"SAME STYLE AS THE REFERENCE: yes\", \"SAME STYLE AS THE REFERENCE: partly\" or \"SAME STYLE AS THE REFERENCE: no\", then a comma and a number out of 10, a full stop, and then at most five plain sentences: what is right, what is missing most. Whether it is like the earlier videos of the project is measured by code and is another question.\n\n## HOW VIDEOS OF THIS KIND DO IT (from the reference)\n- Check that the promise is spoken by about 2.5 s and that the first big picture change comes by about 1.5 s.\n- Check that stretches usually last about 1.8 s and that none passes about 3.5 s without a clear reason.\n- Check that speech runs at about 217 words a minute with no gap long enough to feel like a stop.\n- Check that about half of the stretches show the speaker and nearly half show drawn pages, with the two mixed throughout.\n- Check that each drawn page has one idea, plenty of empty space and a clear link to the words being said.\n- Check that every stressed word can be read in full, with no letters lost behind a person or object.\n- Check that no needed word is too small, pale or blurred when its stretch ends.\n- Check the colours: pale grey near #CDCDD0, #000000, greys, blue for emphasis, and red only for a shortage.\n- Check that counters, meters and checklists finish moving before the cut.\n- Check that no blank boxes, half-erased words or stray shapes are visible in the last frames before a cut.\n- Check that the bed stays about 6 dB under the voice and that hits fall on only some of the changes.\n- Check that the last picture sums up the whole argument in one flow and stays about 2.5 s.\n- Reject runs of plain speaker-and-caption shots, a main line repeated without a new picture, and sentences that run into each other.\n- Reject logos or sponsor marks unless they were asked for; the corner mark in the reference is its own (maybe only this one).",
+   "examples": [],
+   "checks": [],
+   "rules": [],
+   "x": 7020,
+   "y": 60,
+   "back": [
+    "writer",
+    "speaker",
+    "planner",
+    "animator",
+    "word_setter",
+    "fx_maker",
+    "music_chooser",
+    "object_maker"
+   ],
+   "waits": [],
+   "gets": [],
+   "tools": [],
+   "effort": "medium",
+   "sees": [
+    "sheet",
+    "ref_pics"
+   ],
+   "mender": null
+  },
+  {
+   "id": "strips",
+   "name": "Strips of the moments",
+   "kind": "tool",
+   "model": null,
+   "reads": [
+    "look_orders",
+    "video"
+   ],
+   "fixed": [],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "lays each moment the reviewer named on a strip"
+     ],
+     "gives": [
+      "moments"
+     ],
+     "after": null,
+     "reads": [
+      "look_orders",
+      "video"
+     ]
+    }
+   ],
+   "crew": null,
+   "tool": "st_moments",
+   "breaks": "retry_once",
+   "finds": null,
+   "instructions": "",
+   "examples": [],
+   "checks": [],
+   "rules": [],
+   "x": 7540,
+   "y": 60,
+   "back": [],
+   "waits": [],
+   "gets": [],
+   "tools": null,
+   "effort": "high",
+   "sees": [],
+   "mender": null
+  },
+  {
+   "id": "watchers",
+   "name": "Watchers",
+   "kind": "crew",
+   "model": "haiku",
+   "reads": [
+    "moments"
+   ],
+   "fixed": [],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "answer the reviewer's question about your moment"
+     ],
+     "gives": [
+      "seen"
+     ],
+     "after": null,
+     "reads": [
+      "moments"
+     ]
+    }
+   ],
+   "crew": {
+    "rule": "one subagent per given picture",
+    "size": "",
+    "jobs": []
+   },
+   "tool": null,
+   "breaks": "retry_once",
+   "finds": null,
+   "instructions": "You are a watcher. You get one strip: twelve pictures that follow each other in a video, with their picture numbers above them, and one question under them. Answer only that question, only from what you see, in at most 50 words, with the picture numbers where something changes. Say \"I cannot see it\" when it cannot be seen. If something is plainly broken in these pictures that nobody asked about (a word cut off, a thing inside another, a black or empty picture), add one sentence that begins with \"ALSO:\".",
+   "examples": [],
+   "checks": [],
+   "rules": [],
+   "x": 8060,
+   "y": 60,
+   "back": [],
+   "waits": [],
+   "gets": [],
+   "tools": [],
+   "effort": "low",
+   "sees": [],
+   "mender": null
+  }
+ ],
+ "built": {
+  "reference": "C:/Users/Quan/OneDrive/Tài liệu/Claude/App/cache/watch/file premium-intro",
+  "form": {
+   "spoken": "people in the footage",
+   "footage": "one person talking",
+   "captions": "whole lines",
+   "silent_text": "no",
+   "facts": "no",
+   "drawn": [
+    "charts and numbers",
+    "figures in a scene",
+    "things and diagrams",
+    "cards and labels",
+    "big words"
+   ],
+   "kind": "podcast clip with illustrated motion-graphic cutaways",
+   "subject": "AI giving founders and employees unlimited staff",
+   "matters": "Each spoken idea instantly becomes a clear drawn picture.",
+   "same": [
+    "Speaker on black studio footage with captions",
+    "Drawn objects or diagrams on light grey backgrounds",
+    "Cuts follow each new phrase, every few seconds",
+    "Large key words beside or behind the speaker"
+   ],
+   "new": [
+    "The argument and words spoken",
+    "The diagrams and objects drawn per phrase",
+    "Which words get enlarged as big text"
+   ],
+   "agree": {
+    "spoken": 3,
+    "footage": 3,
+    "captions": 2,
+    "silent_text": 3,
+    "facts": 3,
+    "drawn": 2,
+    "of": 3
+   },
+   "shape": "wide",
+   "seconds": 49,
+   "music": true,
+   "colours": [
+    "#CDCDD0",
+    "#000000",
+    "#F9F9FB",
+    "#2E2E2F",
+    "#B7B7BA"
+   ],
+   "rhythm": 1.8,
+   "pace": 217
+  },
+  "answers": {
+   "footage": "Nobody is filmed: a voice of the app speaks, and the speaker's place stays empty",
+   "look": "The same in every video, like this one",
+   "length": "About 30 seconds"
+  },
+  "layers": {
+   "words": "script",
+   "drawn": "shots",
+   "captions": "words",
+   "music": "music",
+   "frame": "video",
+   "effects": "effects",
+   "footage": "speaker_log"
+  },
+  "properties": {
+   "writer": {
+    "new_or_chosen": "new (words)",
+    "pieces_share": "time: every line stands on the one before",
+    "checked_by": "code: length, facts; eyes: whether it is good",
+    "reads": "short"
+   }
+  },
+  "unowned_from_the_start": [
+   {
+    "layer": "music",
+    "what": "something sounds under it, music I think"
+   }
+  ]
+ },
+ "kind": "flow",
+ "format": 2,
+ "branches": {},
+ "history": [
+  {
+   "at": "2026-12-25 14:14",
+   "did": "made"
+  },
+  {
+   "at": "2026-12-25 14:14",
+   "did": "the shape of the videos: wide"
+  },
+  {
+   "at": "2026-12-25 14:14",
+   "did": "Writer: fixed"
+  },
+  {
+   "at": "2026-12-25 14:34",
+   "did": "Planner of moments: instructions; Object maker: instructions; Animator: instructions; Final reviewer: instructions; Object maker: model"
+  },
+  {
+   "at": "2026-12-25 14:46",
+   "did": "Animator: instructions; Animator: reads; Animator: steps"
+  },
+  {
+   "at": "2026-12-25 14:59",
+   "did": "Stills checker: instructions"
+  },
+  {
+   "at": "2026-12-25 15:04",
+   "did": "Animator: instructions; Words on screen: instructions"
+  },
+  {
+   "at": "2026-12-25 15:12",
+   "did": "Planner of moments: instructions"
+  },
+  {
+   "at": "2026-12-25 15:32",
+   "did": "Animator: instructions; Words on screen: instructions; Effects: instructions; Stills checker: instructions"
+  },
+  {
+   "at": "2026-12-25 15:37",
+   "did": "Stills checker: instructions; Stills checker: back"
+  }
+ ],
+ "name": "Studio Explainer",
+ "version": 15,
+ "shape": "wide",
+ "learn": {
+  "videos": [
+   {
+    "video": "projects/your_cat_is_the_boss",
+    "title": "Your Cat Is The Boss",
+    "branch": "main",
+    "at": 1798187022.44,
+    "steps": {
+     "style_keeper.0": [
+      0,
+      1.4
+     ],
+     "writer.0": [
+      1.3,
+      9.8
+     ],
+     "speaker.0": [
+      0.5,
+      3.7
+     ],
+     "speaker.1": [
+      8.9,
+      34.4
+     ],
+     "planner.0": [
+      11.0,
+      73.4
+     ],
+     "place.0": [
+      0,
+      1.6
+     ],
+     "object_maker.0": [
+      178.6,
+      76.8
+     ],
+     "draws_things.0": [
+      0,
+      68.5
+     ],
+     "object_checker.0": [
+      1.8,
+      8.4
+     ],
+     "animator.0": [
+      122.9,
+      745.9
+     ],
+     "word_setter.0": [
+      43.6,
+      278.1
+     ],
+     "fx_maker.0": [
+      16.9,
+      82.3
+     ],
+     "music_chooser.0": [
+      0.7,
+      3.1
+     ],
+     "still.0": [
+      0,
+      97.4
+     ],
+     "checker.0": [
+      29.4,
+      188.3
+     ],
+     "cutter.0": [
+      0,
+      1189.3
+     ],
+     "reviewer.0": [
+      620.7,
+      61.9
+     ],
+     "reviewer.1": [
+      808.7,
+      165.4
+     ],
+     "strips.0": [
+      0,
+      7.9
+     ],
+     "watchers.0": [
+      8.6,
+      38.4
+     ]
+    },
+    "need": {
+     "script": "no",
+     "object_checker": "no",
+     "checker": "yes",
+     "reviewer": "yes"
+    },
+    "used": {},
+    "happened": 12,
+    "told": "- His note on Animation (made by Animator; he said it is for: this video only): The mug has to land on the floor and stay whole in the picture until the cut. After her blink the cat is cut off at the bottom: she and the sleeping cat have to be whole, standing on the ground.\n- His note on Words on screen (made by Words on screen; he said it is for: this video only): In the first moment nobody can read the word cat, it is hidden behind his head. Put it large beside him.\n- Stills checker sent work back to Animator: The ladder lies flat on its side at the right for the whole moment and never stands up beside the man, and the name badge hangs near his hip or in the air instead of dropping onto his chest.; The man stays tilted and lying down through 'wakes' and never tips upright, and the cat sits beside his hip rather than on his chest.; The sleeping cat is pushed into the bottom-left corner and cut off by the bottom edge, so its head and eyes are not visible.; The coffee cup floats in the air above the desk\n- Stills checker sent work back to Object maker: The food bowl reads as a white blob or cloud, not a bowl with food in it.\n- Stills checker sent work back to Words on screen: The big word 'managers' runs off the left edge of the frame and lies across the speaker's face, and the caption at the bottom edge is clipped.\n- Stills checker sent work back to Animator: At pictures 371 and 417 the coffee cup floats in the air above the desk's right end instead of standing on the desk top, so the cat's nudge has nothing to push.; At picture 134 the office tower comes to rest over the roof and the front wall of the house, not on the windowsill where the word 'windowsill' is.; At picture 791 the cat sits in the bottom-left corner and is cut off by the bottom edge while it rises.; The small office tower far behind the speaker is missing from all studio pictures, an\n- Stills checker sent work back to Words on screen: The big word 'managers' still lies across the speaker's face and runs off the left edge of the frame at pictures 196 and 222.; The big word 'answered' lies across the speaker's face and is hidden behind a white box at picture 747, so only 'ans' and 'd' show.; The big word 'head office' at picture 103 runs right up to the right edge of the frame with no margin.\n- Final reviewer sent work back to Animator: The punchline is not acted out: the badge only stands to the left of the food bowl (pictures 886-943), never goes under it, and then shrinks to an unreadable dot, while a big office tower that no word mentions fills the left.; The coffee cup hangs in the air above the desk from the first picture (368-413), the cat covers it during the push, and after 'off' it stops in mid-air beside the desk (428-441), so the push and the fall do not read.; On 'wakes' nobody wakes: the man lies small in the bott\n- Final reviewer sent work back to Planner of moments: The words say 'my name on her org chart', but the page shows only a pile of paper with a small badge that ends up floating above it (pictures 829-880), so nobody sees an org chart.\n- Final reviewer sent work back to Words on screen: The sentence reads in the wrong order, 'Her middle / sleep in the laundry basket' with 'managers' underneath, and the second row runs into the top of the speaker's head (pictures 188-223).; The opening is only a small caption and a small tower for two seconds (pictures 1-60), while the reference opens with a giant word beside the speaker at once.\n- Final reviewer sent work back to Animator: The punchline is lost: the bowl stands so low that the badge slides out of the bottom of the picture (pictures 902-983), leaving only a cut-off strip, and nobody sees it shrink on 'tiny'.; The cat floats in the empty air above the man the whole time (pictures 224-299) and never touches him, so she does not wake him.; The cup hangs in the air behind the top of the laptop (pictures 368-413) and the cat's paw never touches it, so the push does not read.; The badge waits as a tiny mark above the cha\n- Final reviewer sent work back to Words on screen: As the picture moves closer on 'company', the left edge cuts off the first letters of 'My', 'runs' and 'company.' (pictures 65-77), and 'cat' is still far smaller than the reference's giant opening word.; The rows start so close to the left edge that they slide against it and lose the start of their first letters as the picture moves closer (pictures 203-223).\n- Style keeper, step 1: 0 credits, 1 s\n- Writer, step 1: 1 credits, 10 s\n- Voice, step 1: 0 credits, 4 s\n- Voice, step 2: 9 credits, 34 s\n- Planner of moments, step 1: 11 credits, 73 s\n- Speaker's place, step 1: 0 credits, 2 s\n- Object maker, step 1: 179 credits, 77 s\n- Draws the things, step 1: 0 credits, 68 s\n- Object checker, step 1: 2 credits, 8 s\n- Animator, step 1: 123 credits, 746 s\n- Words on screen, step 1: 44 credits, 278 s\n- Effects, step 1: 17 credits, 82 s\n- Music chooser, step 1: 1 credits, 3 s\n- Pictures the stills, step 1: 0 credits, 97 s\n- Stills checker, step 1: 29 credits, 188 s\n- Films and cuts, step 1: 0 credits, 1189 s\n- Final reviewer, step 1: 621 credits, 62 s\n- Final reviewer, step 2: 809 credits, 165 s\n- Strips of the moments, step 1: 0 credits, 8 s\n- Watchers, step 1: 9 credits, 38 s\n- Voice said at the end: Puck, 32.8 s, 191 words a minute (spoken at 242); 1 words were not heard clearly\n- Films and cuts said at the end: Version 4: 32.8 s, 14 moments. Under the voice: playful music, \"Poupis Theme\": playful, light, fun, 19 dB under the voice; sound-book-drop at 3.1 s; sound-clock-ticking at 9.0 s; sound-dull-thud at 15.0 s; sound-book-drop-soft at 18.7 s; sound-magic-appear at 26.2 s; sound-book-drop-soft at 28.6 s. The speaker's place is green in the first file, black in the second.",
+    "notes": [
+     {
+      "agent": "animator",
+      "on": "shots",
+      "text": "The mug has to land on the floor and stay whole in the picture until the cut. After her blink the cat is cut off at the bottom: she and the sleeping cat have to be whole, standing on the ground.",
+      "reach": "video"
+     },
+     {
+      "agent": "word_setter",
+      "on": "words",
+      "text": "In the first moment nobody can read the word cat, it is hidden behind his head. Put it large beside him.",
+      "reach": "video"
+     }
+    ]
+   }
+  ],
+  "proposals": [
+   {
+    "id": "c8bafbd0",
+    "at": 1798188900.25,
+    "branch": "main",
+    "about": "reviewer",
+    "kind": "a cheaper model for one step",
+    "text": "Let the Final reviewer work with the cheaper model Sonnet instead of Opus. In this video it used 1,430 of about 1,855 recorded credits, roughly three quarters of the cost. It did find real faults, such as the cup hanging in the air and the lost punchline, so the risk is that Sonnet misses some. If you have to correct more in the next video, switch it back.",
+    "videos": [
+     {
+      "name": "projects/your_cat_is_the_boss",
+      "title": "Your Cat Is The Boss"
+     }
+    ],
+    "ops": [
+     {
+      "op": "agent.set",
+      "id": "reviewer",
+      "set": {
+       "model": "sonnet"
+      }
+     }
+    ],
+    "change": [
+     {
+      "what": "Final reviewer: model",
+      "was": "Opus 5.6",
+      "now": "Sonnet 5.6"
+     }
+    ],
+    "state": "new",
+    "trial": null
+   }
+  ],
+  "credits": 56.5,
+  "read": {
+   "projects/your_cat_is_the_boss": 12,
+   "?forced": []
+  }
+ },
+ "sig": "321c851fc95c214d369cd6552f9807485e6167f0d2acf2f31438563baa11d183"
+}

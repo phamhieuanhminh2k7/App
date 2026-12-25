@@ -1,0 +1,3 @@
+15:16 | first version of the skill /test-domain, its outline and its hands (one script that clicks in the app) | .claude/skills/test-domain/ | hands.py tried on the running app: serve, row, agents, state; the ways that start or change something were not tried
+15:16 | first version of the domain skill for Minecraft shorts, by the outline | .claude/skills/minecraft-shorts-domain/ | not tested yet on a fresh helper
+15:20 | both skills tested on three fresh helpers (Sonnet, on paper), repaired after each round | TESTS.md | the last four repairs are not tested again; no real run of /test-domain yet

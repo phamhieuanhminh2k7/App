@@ -28,19 +28,21 @@ class Program(subprocess.Popen):
         if job is not None: belongs(job, self)
 if not issubclass(subprocess.Popen, Program): subprocess.Popen = Program       # subprocess.run and check_output go through it too
 
-def run(cmd, seconds, what="the program", job=None, cwd=APP, env=None, merged=False, binary=False):
-    """-> what subprocess.run gives: returncode, stdout, stderr. merged: both in stdout. job: the step (else the one this thread works for).
+def run(cmd, seconds, what="the program", job=None, cwd=APP, env=None, merged=False, binary=False, given=None):
+    """-> what subprocess.run gives: returncode, stdout, stderr. merged: both in stdout. given: what it reads (its stdin). env: added to ours; None takes one away. job: the step (else the one this thread works for).
     Raises Stopped when the step was stopped, TooLong in plain words after so many seconds"""
     job = job if job is not None else safe.job_here(); form = {} if binary else {"text": True, "encoding": "utf-8", "errors": "replace"}
-    with safe.working_for(job): p = subprocess.Popen([str(x) for x in cmd], cwd=cwd, env={**os.environ, "PYTHONIOENCODING": "utf-8", **(env or {})}, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT if merged else subprocess.PIPE, creationflags=NO_WINDOW, **form)
+    with safe.working_for(job): p = subprocess.Popen([str(x) for x in cmd], cwd=cwd, env={k: v for k, v in {**os.environ, "PYTHONIOENCODING": "utf-8", **(env or {})}.items() if v is not None}, stdin=subprocess.DEVNULL if given is None else subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT if merged else subprocess.PIPE, creationflags=NO_WINDOW, **form)
+    if given is not None and not binary: p.stdin.reconfigure(newline="\n")      # word for word, not with the line ends of Windows
     def ended():
         end(p)
         try: p.communicate(timeout=10)
         except (subprocess.TimeoutExpired, ValueError, OSError): pass
     till = time.monotonic() + seconds
     while True:
-        try: out, err = p.communicate(timeout=1); break
+        try: out, err = p.communicate(given, timeout=1); break
         except subprocess.TimeoutExpired:
+            given = None                                                       # it is handed over once
             if halted(job): ended(); job.check()
             if time.monotonic() > till: ended(); raise TooLong(f"{what} did not finish in {f'{round(seconds / 60)} minutes' if seconds >= 120 else f'{seconds} seconds'}, so it was ended") from None
         except BaseException: ended(); raise

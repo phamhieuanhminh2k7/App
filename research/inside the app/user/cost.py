@@ -14,20 +14,38 @@ class Host:
         w = crew.Worker(who, a, ("", ""), Host.program(), heard); ask = w.ask
         def f(text, pics=()): t0 = time.time(); r = ask(text, pics); calls.append({"model": a["model"], "effort": a.get("effort"), "pictures": len(pics), "s": round(time.time() - t0), "thought": getattr(w, "thought", None), "answer_letters": len(r), "worth": w.worth, **w.use}); return r
         w.ask = f; return w
-to = os.path.join(BOX, name); shutil.rmtree(to, ignore_errors=True); shutil.copytree(os.path.join(src, "flow"), os.path.join(to, "flow"), ignore=lambda d, F: [f for f in F if os.path.basename(d) == "mc" and f in ("final", "cut", "moments")] + (["asked"] if os.path.basename(d) == "flow" else [])); shutil.copyfile(os.path.join(src, "project.json"), os.path.join(to, "project.json"))
+if do == "refilm":                                                             # the same code of an earlier try filmed again (the kit changed), and the Stills checker looks: no Animator
+    to = os.path.join(BOX, name); slot = json.load(open(os.path.join(M.HOME, "out", "plots.json"), encoding="utf-8")).get(os.path.normcase(os.path.abspath(src))); M.slot_of = lambda job: slot; m = flow_work.Maker(Host()); r = flow.FlowRun(to, m, name="cost/" + name); res = {"name": name, "job": do, **O}
+    def job(aid):
+        a = r.A[aid]; key = f"{aid}.0"; j = flow.Job(r, a, 0, "", {x: r.R[x]["v"] for x in r.needs(key)}, {"before": {}}, 1); j.asks_left = j.questions_left = 0; s = r.S[key]; s.update(state="working", job=j.id, t0=None, credits=0); r.jobs[key] = j
+        with safe.working_for(j): out = m(j)
+        r.jobs.pop(key, None); s["state"] = "done"; [r.store(g, out[g]) for g in j.gives if out.get(g)]; return out, s["credits"]
+    r.R["still_check"]["v"] = 0; job("still"); o, c = job("checker"); res.update(checker=round(c), found=[x["problem"][:160] for x in o.get("issues") or []]); m.shut(); open(os.path.join(HERE, "cost results.jsonl"), "a", encoding="utf-8").write(json.dumps(res) + "\n"); print(json.dumps(res, indent=0)); sys.exit()
+to = os.path.join(BOX, name); shutil.rmtree(to, ignore_errors=True); shutil.copytree(os.path.join(src, "flow"), os.path.join(to, "flow"), ignore=lambda d, F: [f for f in F if os.path.basename(d) == "mc" and f in (("cut", "moments") if do == "after" else ("final", "cut", "moments"))] + (["asked"] if os.path.basename(d) == "flow" else [])); shutil.copyfile(os.path.join(src, "project.json"), os.path.join(to, "project.json"))
+if O.get("stills"): [shutil.copyfile(os.path.join(BOX, O["stills"], "flow", "mc", "stills", f), os.path.join(to, "flow", "mc", "stills", f)) for f in os.listdir(os.path.join(BOX, O["stills"], "flow", "mc", "stills"))]
 A = {a["id"]: a for a in real["agents"]}; an = A["animator"]; an.update(effort=O.get("effort", an.get("effort")), model=O.get("model", an["model"]))
 if O.get("think"): an["think"] = int(O["think"])
+if O.get("mender"): an["mender"] = O["mender"]
 if O.get("cheffort"): A["checker"]["effort"] = O["cheffort"]
 if O.get("block"): import block_design, block_jobs; an["steps"][0]["block"] = block_design.block_for(block_jobs.JOBS["minecraft shots"], O["block"])
 if O.get("trim") == "0": T.TRIM.clear()
 skill = "c " + name; f = FS.path(skill); os.path.isfile(f) and os.remove(f); FS.new(skill, {"resources": real["resources"], "agents": real["agents"]}); FS.apply(skill, None, [{"op": "shape", "to": "upright"}]); slot = json.load(open(os.path.join(M.HOME, "out", "plots.json"), encoding="utf-8")).get(os.path.normcase(os.path.abspath(src))); M.slot_of = lambda job: slot
-V = {k: r["v"] for k, r in D["run"]["resources"].items()}; ask = open(os.path.join(src, "flow", "asked", O.get("asked", "animator.0 005 adjust.txt")), encoding="utf-8").read(); st = json.loads(json.dumps(D)); st.update(skill=skill, branch="main", testing=[skill, "x"]); st["run"].update(requests=[], hold=None, notes=[], questions=[], went_back=[], sent={}); W = {"first": {}, "repair": {"shots": int(O.get("shots", 2)), "anim_log": int(O.get("shots", 2))}}[do]
+V = {k: r["v"] for k, r in D["run"]["resources"].items()}; ask = open(os.path.join(src, "flow", "asked", O.get("asked", "animator.0 005 adjust.txt")), encoding="utf-8").read(); st = json.loads(json.dumps(D)); st.update(skill=skill, branch="main", testing=[skill, "x"]); st["run"].update(requests=[], hold=None, notes=[], questions=[], went_back=[], sent={}); W = {"first": {}, "repair": {"shots": int(O.get("shots", 2)), "anim_log": int(O.get("shots", 2))}, "after": {}}[do]
 for k, v in W.items(): st["run"]["resources"][k]["v"] = v
 safe.write_json(os.path.join(to, "flow.json"), st); m = flow_work.Maker(Host()); r = flow.FlowRun(to, m, name="cost/" + name); t0 = time.time()
 def job(aid, step=0, mode="", pend=None, before=None):
     a = r.A[aid]; key = f"{aid}.{step}"; used = {x: r.R[x]["v"] for x in r.needs(key)}; j = flow.Job(r, a, step, mode, used, {**(pend or {}), "before": before if before is not None else dict(used)}, 1); j.asks_left = j.questions_left = 0; s = r.S[key]; s.update(state="working", job=j.id, t0=None, credits=0); r.jobs[key] = j
     with safe.working_for(j): out = m(j)
     r.jobs.pop(key, None); s["state"] = "done"; [r.store(g, out[g]) for g in j.gives if out.get(g)]; return out, s["credits"], j
+if do == "after":                                                              # what comes behind the Animator, on the finished shots of video 3: Effects, Subtitles, Music, the final reviewer with its watchers
+    each = {}
+    for aid, step in (("still", 0), ("fx_maker", 0), ("subtitles", 0), ("music_chooser", 0), ("reviewer", 0), ("strips", 0), ("watchers", 0), ("reviewer", 1)):
+        if O.get("only") and aid not in O["only"].split(","): continue
+        n0 = len(calls); o, c, _ = job(aid, step, "", {}, {}); each[f"{aid}.{step}"] = {"credits": round(c, 1), "calls": len(calls) - n0, "in": sum(x["new"] + x["read"] for x in calls[n0:]), "out": sum(x["out"] for x in calls[n0:])}
+        print(aid, step, each[f"{aid}.{step}"], flush=True)
+        if o.get("issues"): each[f"{aid}.{step}"]["found"] = [f"{x.get('agent')}: {x['problem'][:140]}" for x in o["issues"]]
+    get = lambda g: (r.load_content(g, r.R[g]["v"]) or {}).get("text", ""); res = {"name": name, "job": do, **O, "credits": round(sum(x["credits"] for x in each.values())), "each": each, "effects": get("fx_log")[:1500], "verdict": get("verdict")[:500]}
+    m.shut(); open(os.path.join(HERE, "cost results.jsonl"), "a", encoding="utf-8").write(json.dumps(res) + "\n"); print(json.dumps(res, indent=0)[:6000]); sys.exit()
 P = [{"problem": l[2:].strip()} for l in re.search(r"A REVIEWER SENT YOUR WORK BACK.*?\n(.*?)\n\n", ask, re.S)[1].splitlines() if l.startswith("- ")] if do == "repair" else []
 P = P[:int(O["few"])] if O.get("few") else P
 for p in P:

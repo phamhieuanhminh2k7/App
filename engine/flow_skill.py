@@ -4,7 +4,7 @@
 #   agent:    {id, name, kind one|crew|tool, model, reads, fixed [{name, files, text}], always, steps [{works, gives, after, ...}], crew {rule, size, jobs},
 #              tool, breaks, finds, instructions, examples [{name, file|text}], checks, rules, x, y, back [agent ids], waits [resource ids], gets, tools, effort}
 #   a step may carry block: a whole workflow of cheap workers inside this one agent, as data (engine/flow_block.py). Without it the agent works as it always did.
-#   an agent with think: N thinks at most N tokens before it answers (0: it answers at once); empty: as much as it likes.
+#   an agent with mender: "haiku" has small corrections of its work (a few pieces, engine/flow_tools.py TRIM) done by that model first; when they come back, or code still finds fault, the agent does them itself.
 #   an agent with sees: [resource ids] gets the files of those it reads as pictures, not only their words (engine/flow_work.py seen_by).
 #   an agent with fresh: true reads everything as if for the first time, every time: it is never told what changed, nor what it said before.
 #   a step may have reads of its own (reads); without them the agent's count. A resource, an agent or a kind of question may carry off_after: N.
@@ -13,7 +13,7 @@
 # A branch holds only what differs from main, per item and field; "up to main" writes it into main. Every write is whole, under the skill's lock.
 import os, re, sys, json, glob, uuid, copy, time, hashlib, threading
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); sys.path.insert(0, HERE)
-import places, skills as OLD
+import places, supplier, skills as OLD
 from skills import SkillError, clean_name, clean_branch, slug, now, MAIN, _sig, trusted
 ONE = threading.RLock()
 class _locked(OLD._locked):
@@ -29,7 +29,7 @@ TYPES, KINDS = ("variable", "made"), ("text", "list", "video", "sound", "change"
 WHO, MODELS, BREAKS, FINDS = ("one", "crew", "tool"), ("opus", "sonnet", "haiku"), ("retry_once", "stop"), ("send_back", "tell_me")
 R_KEYS = {"name": "", "type": "variable", "kind": "text", "gate": False, "about": "", "x": 0, "y": 0, "asked_by": None, "view": None, "off_after": None}
 A_KEYS = {"name": "", "kind": "one", "model": "opus", "reads": [], "fixed": [], "always": [], "steps": [], "crew": None, "tool": None, "breaks": "retry_once", "finds": None, "instructions": "",
-          "examples": [], "checks": [], "rules": [], "x": 0, "y": 0, "back": [], "waits": [], "gets": [], "tools": None, "effort": "high", "off_after": None, "questions": [], "fresh": False, "sees": [], "think": None}
+          "examples": [], "checks": [], "rules": [], "x": 0, "y": 0, "back": [], "waits": [], "gets": [], "tools": None, "effort": "high", "off_after": None, "questions": [], "fresh": False, "sees": [], "mender": None}
 HIDDEN = ("tool", "before", "check", "block")                                          # of a step: the pages do not know them, so a new list of steps keeps them
 S_KEYS, C_KEYS = ("works", "gives", "after", "reads", *HIDDEN), ("rule", "size", "jobs")
 NUMBERS = {"asks": 2, "warn": 2, "stop": 5, "video": None}                    # requests a step may make; times the expected credits: a warning, the ceiling; the sum for a whole video
@@ -138,8 +138,7 @@ def agent(a, old=None):
             if not isinstance(v, list): bad("rules is a list")
             v = [rule(x) for x in v]
         elif k == "questions": v = kinds_of_question(v or [])
-        elif k == "think" and v is not None:
-            if isinstance(v, bool) or not isinstance(v, int) or not 0 <= v <= 64000: bad("think is a number of tokens an agent may think, 0 for none, or empty")
+        elif k == "mender": v = v or None; v is None or v in MODELS or supplier.is_gpt(v) or bad(f"mender is one of {', '.join(MODELS)}")
         elif k == "crew" and v is not None:
             if isinstance(v, str): v = {"rule": v}
             if not isinstance(v, dict): bad("crew is {rule, size, jobs}")
@@ -152,7 +151,7 @@ def agent(a, old=None):
     if base["kind"] not in WHO: bad(f"an agent's kind is one of {', '.join(WHO)}")
     if base["kind"] == "tool": base["model"] = None
     elif base["model"] is None: base["model"] = "opus"
-    if base["model"] is not None and base["model"] not in MODELS: bad(f"the model is one of {', '.join(MODELS)}")
+    if base["model"] is not None and base["model"] not in MODELS and not supplier.is_gpt(base["model"]): bad(f"the model is one of {', '.join([*MODELS, *supplier.models()])}")
     if base["kind"] == "crew" and not base["crew"]: base["crew"] = {"rule": "", "size": "", "jobs": []}
     if base["breaks"] not in BREAKS: bad(f"breaks is one of {', '.join(BREAKS)}")
     base["finds"] = base["finds"] or None

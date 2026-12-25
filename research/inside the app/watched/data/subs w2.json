@@ -1,0 +1,43 @@
+{
+ "rows": [
+  73,
+  79
+ ],
+ "changes": 61,
+ "subtitles": 62,
+ "exactly_or_one_off": 61,
+ "others": [
+  [
+   "This wooden",
+   1,
+   17
+  ]
+ ],
+ "shortest": [
+  [
+   4,
+   "would"
+  ],
+  [
+   5,
+   "When he"
+  ],
+  [
+   6,
+   "about"
+  ],
+  [
+   6,
+   "and the"
+  ],
+  [
+   6,
+   "in the"
+  ],
+  [
+   7,
+   "Now"
+  ]
+ ],
+ "under_8_pictures": 7
+}

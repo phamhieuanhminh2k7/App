@@ -1,0 +1,33 @@
+{
+ "what": "a round pet bowl with a rim, full of kibble",
+ "hash": "110b1798d4",
+ "views": {
+  "front": {
+   "picture": [
+    1024,
+    546
+   ],
+   "object": [
+    106,
+    24,
+    892,
+    498
+   ],
+   "file": "food-bowl.png"
+  },
+  "turned": {
+   "picture": [
+    1024,
+    558
+   ],
+   "object": [
+    94,
+    24,
+    881,
+    504
+   ],
+   "file": "food-bowl-turned.png"
+  }
+ },
+ "video": "projects/your_cat_is_the_boss"
+}

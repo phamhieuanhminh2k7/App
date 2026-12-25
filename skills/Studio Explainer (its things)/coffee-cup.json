@@ -1,0 +1,33 @@
+{
+ "what": "a mug with a ball body, handle, and flat saucer",
+ "hash": "0a82e99f3d",
+ "views": {
+  "front": {
+   "picture": [
+    1024,
+    602
+   ],
+   "object": [
+    105,
+    24,
+    882,
+    555
+   ],
+   "file": "coffee-cup.png"
+  },
+  "turned": {
+   "picture": [
+    1024,
+    616
+   ],
+   "object": [
+    94,
+    24,
+    869,
+    560
+   ],
+   "file": "coffee-cup-turned.png"
+  }
+ },
+ "video": "projects/the_cat_is_your_boss"
+}

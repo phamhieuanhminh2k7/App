@@ -23,7 +23,7 @@ from flow import Broke, Stopped, Paused, content
 #   need: videos in a row before a switch (2: see far). far: how many times as far from the approved work as a second Sonnet the cheap way may be: a judge who knows
 #   only the store found nothing in 9 of 10 cheap subtitles of which the user refused 9; this number sees it (3.4 times as far; the shot plan he accepted: 1.6). Measured with need: research/inside the app/cheaper/switch rule.py. near: for one column of a table, how far below the yardstick is still as near. feel: how alike videos must be
 #   (0.85 keeps 30 of 30 works of a series and lets in 2 of 21 of a stranger; 0.75 let in all: feel cut.py)
-SET = {"on": False, "need": 2, "far": 1.75, "near": 0.05, "feel": 0.85, "works": 3, "rules": 10, "maker": "haiku", "split": "one", "checker": False, "above": "table", "shown": 3, "shows": "both", "keeper": "haiku", "numbers": True, "habits": True, "thinks": False, "parts": False, "yards": 3, "tries": 6, "rest": 3, "models": ["sonnet"], "manager": "needed", "agents": None, "shadows": None}
+SET = {"on": False, "need": 2, "far": 1.75, "near": 0.05, "feel": 0.85, "works": 3, "rules": 10, "maker": "haiku", "split": "one", "checker": False, "above": "table", "shown": 3, "shows": "both", "keeper": "haiku", "numbers": True, "habits": True, "thinks": False, "parts": False, "yards": 3, "tries": 6, "rest": 3, "models": ["sonnet"], "manager": "needed", "agents": None, "shadows": None, "eyes": False}
 MOST, KEEP, SHORT = 30_000, 40, 1_500                                         # letters kept of one work; videos kept in the book; letters of what was read that are kept beside a work
 #   maker: who writes the first version: haiku | sonnet (the stripped Sonnet: one call without tools and without thinking; the checking and mending is Haiku's in both)
 #   split: how the makers are divided: one | two (code picks) | four (a Haiku chooser picks) | outline (a thinker first, then two). above: what the Sonnet above does:
@@ -33,7 +33,7 @@ MOST, KEEP, SHORT = 30_000, 40, 1_500                                         # 
 #   parts: may single columns of a table go over alone? Off: with two of four columns filled by Haiku the subtitles cost as much as before (32 credits, then 38 to 45: runs/real.json)
 #   works: approved works kept; shown: how many of them a worker reads; shows: both | rules | works; keeper: who turns notes into rules; numbers: code counts the work before and after the notes for him;
 #   habits: numbers in which his approved videos are alike (how many words, rows, how fast) are told to the workers and held by code, without any note
-EYES, FEELS = {}, {}                                                          # {"agent.n": fn(run, {resource: text}) -> [JPEG]}   {"agent.n", or the name of the step's check: fn(run, "agent.n", {resource: text}) -> {name: number}, e.g. camera speed}
+EYES, FEELS = {}, {}                                                          # {"agent.n": fn(run, "agent.n", {resource: text}) -> [JPEG]; also by the name of the step's check. Only used when the project says "eyes": true, because a game has to film}   {"agent.n", or the name of the step's check: fn(run, "agent.n", {resource: text}) -> {name: number}, e.g. camera speed}
 def eyes(key): return lambda fn: EYES.setdefault(key, fn)
 def feels(key): return lambda fn: FEELS.setdefault(key, fn)
 
@@ -149,6 +149,53 @@ def filmed(run, k, out):
     import flow_tools_short as S
     R = S.shots_run(base(run, k, threading.Event()), out["shots"]); p = [statistics.median(r["pace"]) for _, r in R if r.get("pace")]; d = [(s["last"] - s["first"] + 1) / S.FPS for s, _ in R]
     return {"camera speed": round(mean(p) or 0, 3), "spread of the camera speed": round(statistics.pstdev(p), 3) if p else 0, "shots": len(R), "seconds a shot": round(mean(d) or 0, 2), "spread of the seconds": round(statistics.pstdev(d), 2) if d else 0}
+
+class Beside:
+    """the video as the film tools see it when they film somebody's OTHER work: a folder and a plot of land of its own, nothing of the video itself is read as the newest or written"""
+    def __init__(self, run, folder): self.real, self.folder, self.name, self.R = run, folder, run.name, {}; self.Q = {**run.Q, "pics": {"kind": "list", "name": "Pictures"}, "stills": {"kind": "list", "name": "Stills"}}
+    def __getattr__(self, x): return getattr(self.real, x)
+class FilmJob:
+    """a film tool's job on given texts: reads {resource: content}; what it gives is only handed back"""
+    def __init__(self, run, a, reads, gives, tell=None, halt=None): self.run, self.agent, self.reads, self.used, self.gives, self.told, self.halt = run, a, list(reads), dict.fromkeys(reads, 1), gives, tell, halt; self.given, self.mode, self.step, self.key, self.notes, self.problems = reads, "", {"works": [], "gives": gives}, "beside", [], []; self.id, self.procs = "beside", []
+    def read(self, x): return self.given.get(x) or content(none=True)
+    def tell(self, now=None, progress=None): self.check(); self.told and self.told(now)
+    def check(self):
+        if self.halt and self.halt.is_set(): raise Stopped("stopped")
+    def waits(self, line): self.check()
+def stills_of(run, k, out, name="shadow", places=None, only=None, tell=None, halt=None):
+    """THE EYES OF A SHADOW: a work that is not the video's own is filmed in the game as stills, in flow/grow/<name>/, on ground of its own, so the places and stills of the video stay as they are.
+    out: code of places ("def place_"), or of shots ("def shot_"; then it stands in `places`, else in the video's own places, built once more on that ground). only: the numbers of the shots.
+    -> {"places": [PNG a place: far, near, from above], "shots": [PNG a shot: four stills]}. The tools are the film's own (mc_places, ms_stills); the game has to run"""
+    import flow_tools_mc as M, flow_tools_short as S
+    a, n = run.split(k); used = run.S[k].get("used") or {x: run.R[x]["v"] for x in run.needs(k)}; own = {x: run.load_content(x, v) for x, v in used.items() if v}; text = "\n\n".join(out.values()); has = lambda t, w: re.search(rf"^def {w}_", t or "", re.M)
+    plan = next((c for c in own.values() if c and re.search(r"^## Shot \d+", c["text"], re.M)), None) or Broke_("there is no shot plan to film by"); secs = next((c for c in own.values() if c and M.WORD.search(c["text"])), None) or next((c for x in run.R if (c := run.load_content(x, run.R[x]["v"])) and run.Q[x]["kind"] == "text" and M.WORD.search(c["text"])), content(none=True))
+    P = text if has(text, "place") else places or next((c["text"] for x in run.R if (c := run.load_content(x, run.R[x]["v"])) and has(c["text"], "place")), ""); b = Beside(run, os.path.join(run.folder, "flow", "grow", name)); os.makedirs(b.folder, exist_ok=True); got = {}
+    j = FilmJob(b, a, {"plan": plan, "places": content(P)}, ["pics"], tell, halt); built = twice(lambda: M.mc_places(j, None))["pics"]; got["places"] = built["files"]
+    if not has(text, "shot"): return got
+    if only: H = {q["n"]: q for q in M.shots_of(plan["text"])}; plan = content("\n\n".join([plan["text"][:plan["text"].index(H[min(H)]["text"][:20])], *(H[q]["text"] for q in only if q in H)]))
+    j = FilmJob(b, a, {"plan": plan, "seconds": secs, "pics": built, "shots": content(text)}, ["stills"], tell, halt); got["shots"] = twice(lambda: S.ms_stills(j, None))["stills"]["files"]; return got
+def twice(fn):
+    """new ground takes the game long now and then, and it gives up; what it has built is kept, so the second time it goes on from there"""
+    try: return fn()
+    except Broke as e: print("grow: film, once more:", str(e)[:160], flush=True); return fn()
+def Broke_(why): raise Broke(why)
+def jpeg(f, wide=1200):
+    import io
+    from PIL import Image
+    im = Image.open(f).convert("RGB"); im.thumbnail((wide, wide * 2)); b = io.BytesIO(); im.save(b, "JPEG", quality=85); return b.getvalue()
+def filmable():
+    """is there a game to film with? Its status file stays behind when it is closed, but its log is held open only while it runs"""
+    import flow_tools_mc as M
+    try: M.awake()
+    except Broke: return False
+    if os.name != "nt": return True
+    try: os.rename(M.LOG, M.LOG); return False                                 # nobody holds it
+    except PermissionError: return True
+    except OSError: return False
+@eyes("mc_sets")
+def see_places(run, k, out): return [jpeg(f) for f in stills_of(run, k, out, FW.safe_hash("".join(out.values())))["places"]] if filmable() else []
+@eyes("ms_anim")
+def see_shots(run, k, out): return [jpeg(f) for f in stills_of(run, k, {x: t for x, t in out.items() if "def shot_" in t}, FW.safe_hash("".join(out.values())))["shots"]][:20] if filmable() else []
 
 # ---------- a rule's check, in a closed form, so one program runs all of them ----------
 WORDS = {"most_words": lambda x, v: len(words_in(x)) <= v, "least_words": lambda x, v: len(words_in(x)) >= v}
@@ -375,10 +422,10 @@ def fixed(j, m, sys_, body, out, F, why):
 def cheap(j, m, b, S, manage=True):
     """the job by Haiku in roles with Sonnet above -> {out, stages: [(name, the work then)], left: faults of code, caught: what the manager named}"""
     import flow_tools as T
-    run = j.run; sys_ = FW.system(j.agent, run.d.get("skill"), FW.notes_here(run)); body = FW.message(j, None, [])[0]; R = [r for r in b.get("rules") or [] if r["from"] != [run.name]]; G = FW.texts_of(j)
+    run = j.run; sys_ = FW.system(j.agent, run.d.get("skill"), FW.notes_here(run)); body, pics = FW.message(j, None, []); R = [r for r in b.get("rules") or [] if r["from"] != [run.name]]; G = FW.texts_of(j)
     look = lambda out: [*T.check(j, out), *by_rules(R, out)]; H = habits(b.get("works") or []) if S["habits"] else {}; off = lambda out: out_of_habit(H, out)      # off: is mended, but is no fault that stops anything
     def make(n):
-        who = S["maker"]; still = "still" if who != "haiku" else None; a = ask(j, m, who, sys_, body, "maker", f"first {n}", effort=still)
+        who = S["maker"]; still = "still" if who != "haiku" else None; a = ask(j, m, who, sys_, body, "maker", f"first {n}", pics, effort=still)      # it sees the pictures its agent is given
         try: return FW.parse(j, a)
         except FW.BadAnswer as e: return FW.parse(j, ask(j, m, who, sys_, body + f"\n\nYour answer could not be read: {e}. Give it again in the form that was asked for.", "maker", f"form {n}", effort=still))
     j.tell("Small workers make it"); old = {g: c["text"] for g in G if (c := j.earlier(g)) and c.get("text")} if j.mode else {}
@@ -508,7 +555,7 @@ def judged(j, m, b, V, notes):
     run, k = j.run, j.key.split("~")[0]; H = habits(b.get("works") or []); R = "\n".join(f"- {r['text']}" for r in b.get("rules") or []); old = "\n\n".join(listed(w["out"])[:3000] for w in (b.get("works") or [])[-2:])
     head = f"THE JOB: {'; '.join(j.step['works'])}\n\nHIS RULES\n{R or '(none yet)'}\n\nHIS LAST APPROVED VIDEOS\n{old}\n\nWHAT HE WROTE ABOUT THIS VIDEO\n" + ("\n".join(f"- {n}" for n in notes) or "(nothing)") + "\n\nIT WAS MADE FROM\n" + "\n\n".join(FW.told(run.Q[x], j.read(x)) for x in j.reads if x in run.Q)[:4000]
     def one(w):
-        F = out_of_habit(H, V[w]) + by_rules(b.get("rules") or [], V[w]); pics = EYES[k](run, V[w]) if k in EYES else []      # something to be seen: stills, and cheap eyes
+        F = out_of_habit(H, V[w]) + by_rules(b.get("rules") or [], V[w]); eye = (EYES.get(k) or of_check(EYES, j.step)) if settings(skill(run))["eyes"] else None; pics = eye(run, k, V[w]) if eye else []      # something to be seen: stills, and cheap eyes
         p = parsed(ask(j, m, "haiku" if pics else "sonnet", JUDGE, head + f"\n\nCOUNTED BY CODE: {'; '.join(F[:12]) or 'nothing is out of the usual'}\n\n" + (f"THE WORK: the {len(pics)} pictures" if pics else f"THE WORK\n{listed(V[w])}"), "watcher" if pics else "judge", w, pics, effort=None if pics else "still")); L = p[0].get("notes") if p and isinstance(p[0], dict) else None
         return w, [str(x)[:300] for x in L] if isinstance(L, list) else None
     return {w: L for w, L in side([lambda w=w: one(w) for w in V]) if L is not None}
@@ -525,7 +572,7 @@ def shadow(run, k, m, d, final, notes, halt):
         with safe.working_for(q):
             w = None; t1 = time.time()
             try:
-                q.key = f"{k}~again"; w = m.worker(q, [], prompt=FW.system(q.agent, run.d.get("skill"), FW.notes_here(run))); w.names = [f"{k}~again"]; V["again"] = T.finishing(q, FW.parse(q, m.talk(q, w, FW.message(q, None, [])[0]))); yard = near(V["again"])
+                q.key = f"{k}~again"; w = m.worker(q, [], prompt=FW.system(q.agent, run.d.get("skill"), FW.notes_here(run))); w.names = [f"{k}~again"]; V["again"] = T.finishing(q, FW.parse(q, m.talk(q, w, *FW.message(q, None, [])))); yard = near(V["again"])
             except FW.BadAnswer as e: print("grow: yardstick", e, flush=True)
             finally:
                 if w: w.close(); line(q, "second sonnet", "sonnet", "yardstick", w, time.time() - t1, True)

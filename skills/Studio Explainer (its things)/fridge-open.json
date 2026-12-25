@@ -1,0 +1,33 @@
+{
+ "what": "tall white fridge, lower door open, shelves and light inside",
+ "hash": "3c1e4acb7e",
+ "views": {
+  "front": {
+   "picture": [
+    974,
+    1024
+   ],
+   "object": [
+    122,
+    24,
+    761,
+    968
+   ],
+   "file": "fridge-open.png"
+  },
+  "turned": {
+   "picture": [
+    1024,
+    918
+   ],
+   "object": [
+    104,
+    24,
+    809,
+    855
+   ],
+   "file": "fridge-open-turned.png"
+  }
+ },
+ "video": "projects/the_fridge_at_midnight"
+}

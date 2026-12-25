@@ -18,7 +18,7 @@ RES = {  # id: (name, kind, what it is)
     "wish": ("What it is about", "text", "the subject of this video, in a sentence or two"), "facts": ("The facts", "text", "numbers and facts it may use, one a line"),
     "script": ("Script", "text", "only the spoken words, one sentence on each line"), "voice_order": ("Voice order", "text", "how the voice service shall speak it"), "voice": ("Voice", "sound", "the narrator"), "seconds": ("Seconds of the words", "text", "on which picture every word begins"),
     "plan": ("Shot plan", "list", "the sums, the places, and shot by shot what is seen, with wishes for Effects"), "places": ("Places", "text", "the code of each place, and what stands where"), "place_pics": ("Pictures of the places", "list", "three pictures of each place"),
-    "shots": ("Shots", "text", "for every shot the function that films it"), "anim_log": ("Animator's change log", "text", "what is where on the picture, from which picture to which; what others must not cover"), "stills": ("Stills of the shots", "list", "four pictures of every shot"), "still_check": ("Remarks on the stills", "list", "faults in the stills"),
+    "shots": ("Shots", "text", "for every shot the function that films it"), "anim_log": ("Animator's change log", "text", "what is where on the picture, from which picture to which; what others must not cover"), "stills": ("Stills of the shots", "list", "four pictures of every shot"), "overview": ("All shots on one page", "list", "two small pictures of every shot"), "still_check": ("Remarks on the stills", "list", "faults in the stills"),
     "film": ("Filmed pictures", "list", "every picture as the game gave it"), "effects": ("Effects", "text", "the line \"Received: ...\", then one JSON object for each effect and sound"), "fx_log": ("Effects' change log", "text", "what was laid over the picture, where and when"),
     "subs": ("Subtitles", "text", "the line \"Received: ...\", then the words | row | stressed word"), "subs_log": ("Subtitles' change log", "text", "where every subtitle stands"), "music": ("Music", "text", "the chosen piece, as JSON"),
     "video": ("The video", "video", "with voice, music, sounds and subtitles"), "sheet": ("Sheet of the video", "list", "two pictures a second"), "measures": ("Measures", "text", "what code measured, also against the earlier videos"),
@@ -28,8 +28,8 @@ code = lambda i, name, tool, reads, gives, works: {"id": i, "name": name, "kind"
 yes = lambda f, A: True
 def PARTS(A):
     """(when it is needed, the part). reads: everything it would use if it is there; what is not there is left out"""
-    voice = {"id": "speaker", "name": "Voice", "kind": "one", "model": "sonnet", "effort": "low", "steps": [{"works": ["order the voice for this script"], "gives": ["voice_order"], "reads": ["script"]}, {"works": ["speak it and time every word"], "gives": ["voice", "seconds"], "reads": ["script", "voice_order"], "tool": "ms_voice"}]}
-    rev = ["script", "plan", "anim_log", "fx_log", "subs_log", "measures", "sheet", "video"]
+    voice = {"id": "speaker", "name": "Voice", "kind": "one", "model": "haiku", "effort": "low", "steps": [{"works": ["order the voice for this script"], "gives": ["voice_order"], "reads": ["script"]}, {"works": ["speak it and time every word"], "gives": ["voice", "seconds"], "reads": ["script", "voice_order"], "tool": "ms_voice"}]}
+    rev = ["script", "fx_log", "measures", "sheet", "video"]      # not the plan and the long logs: they were 60% of what it read, and it judges what is seen
     reviewer = {"id": "reviewer", "name": "Final reviewer", "kind": "one", "model": "opus", "effort": "medium", "finds": "send_back", "sees": ["sheet"], "steps": [{"works": ["JOB 1: name the moments your watchers shall look at"], "gives": ["look_orders"], "reads": rev, "check": "ms_orders"}, {"works": ["JOB 2: hold the video against the reference and say what is whose fault"], "gives": ["verdict"], "reads": [*rev, "seen"]}]}
     return [
         (lambda f, A: f["spoken"] != "nobody" and A.get("words") != "I give the finished words", one("writer", "Writer", "opus", ["wish", "facts"], ["script"], "write the words", check="ms_script", effort="medium")),
@@ -37,13 +37,13 @@ def PARTS(A):
         (yes, one("planner", "Planner", "sonnet", ["script", "seconds"], ["plan"], "plan every shot on its words", check="ms_plan", effort="medium")),
         (yes, one("set_builder", "Set builder", "sonnet", ["plan"], ["places"], "write the code of every place", check="mc_sets", effort="medium")),
         (yes, code("build", "Builds the places", "mc_places", ["plan", "places"], ["place_pics"], "builds the places in the game and pictures them")),
-        (yes, one("animator", "Animator", "sonnet", ["plan", "seconds", "places", "place_pics"], ["shots", "anim_log"], "film every shot: camera and action", check="ms_anim", sees=["place_pics"], effort="medium")),
-        (yes, code("still", "Films the stills", "ms_stills", ["plan", "seconds", "place_pics", "shots", "anim_log"], ["stills"], "films four stills of every shot that changed")),
+        (yes, one("animator", "Animator", "sonnet", ["plan", "seconds", "places", "place_pics"], ["shots", "anim_log"], "film every shot: camera and action", check="ms_anim", mender="haiku", sees=["place_pics"], effort="medium")),
+        (yes, code("still", "Films the stills", "ms_stills", ["plan", "seconds", "place_pics", "shots", "anim_log"], ["stills", "overview"], "films four stills of every shot that changed")),
         (yes, one("checker", "Stills checker", "sonnet", ["stills", "plan"], ["still_check"], "look at every strip before the others build on it", sees=["stills"], finds="send_back", back=["animator", "set_builder", "planner"], effort="medium")),
         (yes, code("filmer", "Films the shots", "mc_shoot", ["plan", "seconds", "place_pics", "shots", "still_check"], ["film"], "films every picture of the shots that changed")),
-        (yes, one("fx_maker", "Effects", "sonnet", ["plan", "seconds", "anim_log", "stills", "still_check"], ["effects", "fx_log"], "lay jokes, counts, signs and sounds where they land and cover nothing", check="ms_fx", sees=["stills"], effort="medium")),
-        (lambda f, A: f["captions"] != "none", one("subtitles", "Subtitles", "sonnet", ["seconds", "anim_log", "fx_log"], ["subs", "subs_log"], "lay the spoken words so that they cover nothing the others made", check="ms_subs", effort="low")),
-        (lambda f, A: f["music"], one("music_chooser", "Music chooser", "sonnet", ["script"], ["music"], "choose the piece under the voice from the app's shelf", check="ms_music", effort="low")),
+        (yes, one("fx_maker", "Effects", "sonnet", ["plan", "seconds", "anim_log", "overview", "still_check"], ["effects", "fx_log"], "lay jokes, counts, signs and sounds where they land and cover nothing", check="ms_fx", sees=["overview"], effort="medium")),
+        (lambda f, A: f["captions"] != "none", one("subtitles", "Subtitles", "haiku", ["seconds", "anim_log", "fx_log"], ["subs", "subs_log"], "lay the spoken words so that they cover nothing the others made", check="ms_subs", effort="low")),
+        (lambda f, A: f["music"], one("music_chooser", "Music chooser", "haiku", ["script"], ["music"], "choose the piece under the voice from the app's shelf", check="ms_music", effort="low")),
         (yes, code("cutter", "Cut", "ms_cut", ["plan", "seconds", "voice", "place_pics", "shots", "film", "anim_log", "effects", "subs", "music"], ["video", "sheet", "measures"], "lays everything into one video and measures it")),
         (yes, reviewer),
         (yes, code("strips", "Strips of the moments", "ms_moments", ["look_orders", "video"], ["moments"], "lays each moment the reviewer named on a strip")),

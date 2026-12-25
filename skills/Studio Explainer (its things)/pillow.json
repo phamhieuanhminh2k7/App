@@ -1,0 +1,33 @@
+{
+ "what": "a soft puffy cushion, wider than tall, with a dent in the middle",
+ "hash": "7a8a9eae54",
+ "views": {
+  "front": {
+   "picture": [
+    1024,
+    404
+   ],
+   "object": [
+    114,
+    24,
+    898,
+    356
+   ],
+   "file": "pillow.png"
+  },
+  "turned": {
+   "picture": [
+    1024,
+    472
+   ],
+   "object": [
+    109,
+    24,
+    876,
+    414
+   ],
+   "file": "pillow-turned.png"
+  }
+ },
+ "video": "projects/the_cat_is_your_boss"
+}

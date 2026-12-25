@@ -1,0 +1,43 @@
+{
+ "rows": [
+  73,
+  79
+ ],
+ "changes": 55,
+ "subtitles": 56,
+ "exactly_or_one_off": 55,
+ "others": [
+  [
+   "This bucket",
+   1,
+   17
+  ]
+ ],
+ "shortest": [
+  [
+   4,
+   "bucket"
+  ],
+  [
+   6,
+   "I need"
+  ],
+  [
+   7,
+   "buckets"
+  ],
+  [
+   7,
+   "it's"
+  ],
+  [
+   7,
+   "so he"
+  ],
+  [
+   8,
+   "Then a"
+  ]
+ ],
+ "under_8_pictures": 5
+}

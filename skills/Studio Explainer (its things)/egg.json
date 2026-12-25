@@ -1,0 +1,33 @@
+{
+ "what": "plain smooth white egg, wider below, narrower on top",
+ "hash": "c25a0b8045",
+ "views": {
+  "front": {
+   "picture": [
+    1024,
+    962
+   ],
+   "object": [
+    115,
+    24,
+    821,
+    906
+   ],
+   "file": "egg.png"
+  },
+  "turned": {
+   "picture": [
+    1024,
+    902
+   ],
+   "object": [
+    101,
+    24,
+    808,
+    838
+   ],
+   "file": "egg-turned.png"
+  }
+ },
+ "video": "projects/the_fridge_at_midnight"
+}

@@ -1,0 +1,199 @@
+{
+ "tower": {
+  "code": "def tower(s, t, base, k=1):\n    bx, by, bz = base\n    iron = \"polished_blackstone\"\n    def box(name, x, y, z, w, h, d):\n        s.block(f\"{t}{name}\", iron, (bx + x*k, by + y*k, bz + z*k), size=(w*k, h*k, d*k))\n    i = 0\n    for y0, hh, r in ((0, 3, 4), (3, 3, 3), (6, 3, 2), (9, 6, 1)):\n        for sx in (-r, r):\n            for sz in (-r, r):\n                box(f\"l{i}\", sx, y0, sz, 1, hh, 1)\n                i += 1\n    for j, (y, r) in enumerate(((5, 4), (10, 2), (14, 1))):\n        box(f\"a{j}\", 0, y, -r, 2*r+1, 1, 1)\n        box(f\"b{j}\", 0, y, r, 2*r+1, 1, 1)\n        box(f\"c{j}\", -r, y, 0, 1, 0.98, 2*r-1)\n        box(f\"d{j}\", r, y, 0, 1, 0.98, 2*r-1)\n    box(\"sp\", 0, 15, 0, 1, 5, 1)",
+  "sig": "tower(s, t, base, k=1)",
+  "size": [
+   9.0,
+   20.0,
+   9.0
+  ],
+  "blocks": [
+   "polished_blackstone"
+  ],
+  "from": "what_your_inventory_really_weighs"
+ },
+ "elephants": {
+  "code": "def elephants(s, dy=0):\n    skin = \"light_gray_concrete\"\n    for n in range(3):\n        b = n*3 + dy\n        ox = 0.3 if n == 1 else 0\n        def box(name, x, y, z, w, h, d, block=skin, roll=0):\n            s.block(f\"{name}{n}\", block, (x + ox, b + y, z), size=(w, h, d), roll=roll)\n        for q, (x, z) in enumerate(((-0.65, 9.0), (1.45, 9.0), (0.15, 10.0), (2.25, 10.0))):\n            box(f\"el{q}_\", x, 0, z, 0.5, 1.1, 0.5)\n        box(\"eb\", 0.8, 1.0, 9.5, 3.0, 1.5, 1.6)\n        box(\"es\", 0.8, 2.5, 9.5, 2.2, 0.25, 1.2)\n        box(\"eh\", -1.25, 1.4, 9.5, 1.1, 1.3, 1.2)\n        box(\"ec\", -1.25, 2.7, 9.5, 0.75, 0.15, 0.9)\n        box(\"eu\", -2.05, 1.1, 9.5, 0.45, 0.9, 0.45)\n        box(\"ev\", -2.07, 0.3, 9.5, 0.43, 0.8, 0.43)\n        box(\"ew\", -2.35, 0.3, 9.5, 0.3, 0.25, 0.4)\n        box(\"ea\", -0.65, 1.2, 8.62, 0.9, 1.3, 0.15, \"gray_concrete\")\n        box(\"ey\", -1.5, 2.25, 8.88, 0.17, 0.17, 0.08, \"black_concrete\")\n        for m, z in enumerate((9.05, 9.95)):\n            box(f\"ka{m}_\", -1.55, 1.12, z, 0.14, 0.34, 0.14, \"smooth_quartz\", 20)\n            box(f\"kb{m}_\", -1.75, 1.04, z, 0.34, 0.13, 0.13, \"smooth_quartz\")\n            box(f\"kc{m}_\", -1.99, 1.1, z, 0.3, 0.13, 0.13, \"smooth_quartz\", 35)",
+  "sig": "elephants(s, dy=0)",
+  "size": [
+   5.3,
+   8.9,
+   1.8
+  ],
+  "blocks": [
+   "light_gray_concrete",
+   "smooth_quartz",
+   "gray_concrete",
+   "black_concrete"
+  ],
+  "from": "what_your_inventory_really_weighs"
+ },
+ "jets": {
+  "code": "def jets(s, dy=0, dz=0, bases=(10, 35, 60), k=1, place=None):\n    white, z0 = \"white_concrete\", -11 + dz\n    for n, b0 in enumerate(bases):\n        b = b0 + dy\n        def box(name, block, x, y, z, w, h, d):\n            if place is None:\n                s.block(f\"j{n}{name}\", block, (x, b+y, z0+z), size=(w, h, d))\n            else:\n                at, tip = place(n, x, y, z)\n                s.block(f\"j{n}/{name}\", block, at, size=(w*k, h*k, d*k), tip=tip)\n        box(\"f1\", white, 0, 3, 32.5, 7, 3, 55)\n        box(\"f2\", white, 0, 2, 32.5, 5, 5, 55.2)\n        box(\"f3\", white, 0, 1, 32.5, 3, 7, 54.8)\n        box(\"n1\", white, 0, 2, 3.5, 5, 5, 3)\n        box(\"n2\", white, 0, 3, 0.8, 3, 3, 2.4)\n        box(\"t1\", white, 0, 2, 62, 5, 5, 4)\n        box(\"t2\", white, 0, 3, 66.5, 3, 3, 5)\n        box(\"hu\", white, 0, 8, 14, 3, 1, 17)\n        box(\"wi\", \"black_concrete\", 0, 5.4, 1.8, 4, 1.4, 0.7)\n        box(\"wg\", white, 0, 3, 31, 26, 1.02, 13)\n        for m, sd in enumerate((-1, 1)):\n            box(f\"s{m}\", \"blue_concrete\", sd*3.55, 4, 32.5, 0.2, 1, 47)\n            box(f\"wb{m}\", white, sd*18, 3.02, 37, 10, 0.95, 10)\n            box(f\"wc{m}\", white, sd*28, 3.04, 43, 10, 0.9, 6)\n            box(f\"tp{m}\", white, sd*6.5, 5, 63, 10, 1, 5)\n            for q, (ax, lead) in enumerate(((11, 25), (21, 32))):\n                box(f\"e{m}{q}\", \"light_gray_concrete\", sd*ax, 0, lead+2.5, 3, 3, 6)\n                box(f\"r{m}{q}\", \"gray_concrete\", sd*ax, 0, lead-1, 3, 3, 1)\n                box(f\"k{m}{q}\", \"black_concrete\", sd*ax, 1, lead-1.6, 1, 1, 0.2)\n        box(\"v1\", \"blue_concrete\", 0, 8, 60, 1, 4, 15)\n        box(\"v2\", \"blue_concrete\", 0, 12, 62, 1, 4, 11)\n        box(\"v3\", \"blue_concrete\", 0, 16, 64, 1, 3, 7)",
+  "sig": "jets(s, dy=0, dz=0, bases=(10, 35, 60), k=1, place=None)",
+  "size": [
+   66.0,
+   69.0,
+   69.4
+  ],
+  "blocks": [
+   "white_concrete",
+   "black_concrete",
+   "blue_concrete",
+   "light_gray_concrete",
+   "gray_concrete"
+  ],
+  "from": "what_your_inventory_really_weighs"
+ },
+ "goldwall": {
+  "code": "def goldwall(s, t, z, dy=0, f=9999, start=None):\n    rows = 9 if start is None else max(0, min(9, int((f - start - 1)//2)))\n    if rows:\n        s.block(f\"{t}core\", \"gold_block\", (0, 1+dy, z+0.8), size=(19.8, 5*rows-1.1, 1.0))\n    for i in range(4):\n        for j in range(9):\n            k = 1\n            if start is not None:\n                a = start + 2*j\n                if f < a:\n                    continue\n                k = pop(f, a, a+3)\n            size = max(0.05, 4*k)\n            s.block(f\"{t}{i}_{j}\", \"gold_block\", (-7.5+5*i, 3+5*j-size/2+dy, z), size=size)",
+  "sig": "goldwall(s, t, z, dy=0, f=9999, start=None)",
+  "size": [
+   19.8,
+   44.0,
+   4.0
+  ],
+  "blocks": [
+   "gold_block"
+  ],
+  "from": "what_your_inventory_really_weighs"
+ },
+ "cart": {
+  "code": "def cart(s, z):\n    s.block(\"cart/floor\", \"gray_concrete\", (0, 0.12, z), size=(0.95, 0.12, 1.2))\n    for i, x in enumerate((-0.48, 0.48)):\n        s.block(f\"cart/side{i}\", \"gray_concrete\", (x, 0.2, z), size=(0.1, 0.45, 1.2))\n        for j, dz in enumerate((-0.4, 0.4)):\n            s.block(f\"cart/wheel{i}{j}\", \"black_concrete\", (x, 0.02, z + dz), size=(0.12, 0.2, 0.22))\n    for i, dz in enumerate((-0.6, 0.6)):\n        s.block(f\"cart/end{i}\", \"gray_concrete\", (0, 0.2, z + dz), size=(1.06, 0.45, 0.1))",
+  "sig": "cart(s, z)",
+  "size": [
+   1.1,
+   0.6,
+   1.3
+  ],
+  "blocks": [
+   "gray_concrete",
+   "black_concrete"
+  ],
+  "from": "the_fastest_thing_is_a_rowing_boat"
+ },
+ "bolt": {
+  "code": "def bolt(s, f, x, z, d, head=0, lean=10):\n    w = math.sin(f * 0.75)\n    sl = math.sin(math.radians(lean))\n\n    def shift(y):\n        return d * (y - 0.71) * sl\n\n    for side, sign in ((\"r\", 1), (\"l\", -1)):\n        leg = math.radians(48 * w * sign)\n        arm = math.radians(-58 * w * sign)\n        for i in range(4):\n            r = 0.09 + 0.18 * i\n            s.block(f\"bolt/leg{side}{i}\", \"white_concrete\" if i == 3 else \"green_concrete\", (x + d * sign * 0.13, max(0, 0.71 - r * math.cos(leg) - 0.1), z + d * r * math.sin(leg)), size=(0.25, 0.21, 0.26))\n            y = 1.42 - r * math.cos(arm) - 0.1\n            s.block(f\"bolt/arm{side}{i}\", \"yellow_concrete\" if i < 2 else \"light_gray_concrete\", (x + d * sign * 0.37, y, z + d * r * math.sin(arm) + shift(y)), size=(0.21, 0.21, 0.22))\n    s.block(\"bolt/body\", \"yellow_concrete\", (x, 0.71, z + shift(1.05)), size=(0.52, 0.76, 0.3), tip=d * lean)\n    a = (0 if d == 1 else 180) + head\n    ar = math.radians(a)\n    hz = z + shift(1.62)\n    s.block(\"bolt/head\", \"smooth_stone\", (x, 1.48, hz), size=(0.78, 0.32, 0.5), turn=a)\n    for i, side in enumerate((-0.18, 0.18)):\n        ex = x + math.sin(ar) * 0.26 + math.cos(ar) * side\n        ez = hz + math.cos(ar) * 0.26 - math.sin(ar) * side\n        s.block(f\"bolt/eye{i}\", \"black_concrete\", (ex, 1.62, ez), size=(0.13, 0.09, 0.05), turn=a)",
+  "sig": "bolt(s, f, x, z, d, head=0, lean=10)",
+  "size": [
+   0.9,
+   1.6,
+   1.3
+  ],
+  "blocks": [
+   "green_concrete",
+   "yellow_concrete",
+   "light_gray_concrete",
+   "white_concrete",
+   "black_concrete",
+   "smooth_stone"
+  ],
+  "from": "the_fastest_thing_is_a_rowing_boat"
+ },
+ "car": {
+  "code": "def car(s, name, at, k=1):\n    x, y, z = at\n    def part(i, mat, dx, dy, dz, size):\n        s.block(f\"{name}/{i}\", mat, (x + dx * k, y + dy * k, z + dz * k), size=(size[0] * k, size[1] * k, size[2] * k))\n    part(0, \"red_concrete\", 0, 0.25, 0, (3.0, 0.6, 1.4))\n    part(1, \"light_blue_stained_glass\", -0.2, 0.85, 0, (1.6, 0.45, 1.3))\n    part(2, \"red_concrete\", -0.2, 1.3, 0, (1.7, 0.1, 1.38))\n    part(3, \"red_concrete\", -0.2, 0.85, 0, (0.14, 0.45, 1.36))\n    part(4, \"black_concrete\", -0.95, 0, -0.68, (0.6, 0.6, 0.18))\n    part(5, \"black_concrete\", 0.95, 0, -0.68, (0.6, 0.6, 0.18))\n    part(6, \"black_concrete\", -0.95, 0, 0.68, (0.6, 0.6, 0.18))\n    part(7, \"black_concrete\", 0.95, 0, 0.68, (0.6, 0.6, 0.18))\n    part(8, \"iron_block\", -0.95, 0.18, -0.79, (0.24, 0.24, 0.06))\n    part(9, \"iron_block\", 0.95, 0.18, -0.79, (0.24, 0.24, 0.06))\n    part(10, \"glowstone\", 1.51, 0.5, -0.4, (0.06, 0.2, 0.3))",
+  "sig": "car(s, name, at, k=1)",
+  "size": [
+   3.0,
+   1.4,
+   1.6
+  ],
+  "blocks": [
+   "black_concrete",
+   "red_concrete",
+   "iron_block",
+   "light_blue_stained_glass",
+   "glowstone"
+  ],
+  "from": "buckets_are_the_strongest_item"
+ },
+ "elephant": {
+  "code": "def elephant(s, at, mat=\"light_gray_concrete\", flap=0.0, name=\"elephant\", second=None):\n    x, y, z = at\n    other = mat if second is None else second\n    def part(i, m, dx, dy, dz, size, turn=0):\n        s.block(f\"{name}/{i}\", m, (x + dx, y + dy, z + dz), size=size, turn=turn)\n    part(0, mat, -0.3, 0.95, 0, (2.0, 1.55, 1.2))\n    part(1, mat, 1.05, 1.35, 0, (0.75, 1.0, 0.9))\n    part(2, other, -1.0, 0, -0.34, (0.4, 0.95, 0.4))\n    part(3, mat, -1.0, 0, 0.34, (0.4, 0.95, 0.4))\n    part(4, mat, 0.4, 0, -0.34, (0.4, 0.95, 0.4))\n    part(5, other, 0.4, 0, 0.34, (0.4, 0.95, 0.4))\n    part(6, other, 1.5, 1.15, 0, (0.32, 0.65, 0.34))\n    part(7, mat, 1.6, 0.6, 0, (0.26, 0.6, 0.28))\n    part(8, mat, 1.75, 0.5, 0, (0.3, 0.18, 0.24))\n    ear = \"light_gray_wool\" if second is None else second\n    part(9, ear, 0.72, 1.35, -0.66 - 0.18 * flap, (0.6, 0.95, 0.1), 30 * flap)\n    part(10, ear, 0.72, 1.35, 0.66 + 0.18 * flap, (0.6, 0.95, 0.1), -30 * flap)\n    part(11, \"smooth_quartz\", 1.62, 1.3, -0.3, (0.55, 0.11, 0.11))\n    part(12, \"smooth_quartz\", 1.62, 1.3, 0.3, (0.55, 0.11, 0.11))\n    part(13, \"black_concrete\", 1.3, 1.95, -0.46, (0.12, 0.12, 0.04))\n    part(14, mat, -1.36, 1.4, 0, (0.1, 0.8, 0.1))",
+  "sig": "elephant(s, at, mat=\"light_gray_concrete\", flap=0.0, name=\"elephant\", second=None)",
+  "size": [
+   3.3,
+   2.5,
+   1.4
+  ],
+  "blocks": [
+   "light_gray_concrete",
+   "light_gray_wool",
+   "smooth_quartz",
+   "black_concrete"
+  ],
+  "from": "buckets_are_the_strongest_item"
+ },
+ "block_spider": {
+  "code": "def block_spider(s, f, at, spread=1.0):\n    x, y, z = at\n    def part(i, mat, dx, dy, dz, w, h, d):\n        s.block(f\"spider/{i}\", mat, (x + dx, y + dy - h / 2, z + dz), size=(w, h, d))\n    part(0, \"dark_prismarine\", 0, 0, -0.2, 0.42, 0.36, 0.34)\n    part(1, \"warped_hyphae\", 0, -0.01, 0.08, 0.3, 0.26, 0.28)\n    part(2, \"warped_hyphae\", 0, 0.04, 0.42, 0.52, 0.44, 0.48)\n    part(3, \"redstone_block\", -0.1, 0.04, -0.375, 0.11, 0.11, 0.03)\n    part(4, \"redstone_block\", 0.1, 0.04, -0.375, 0.11, 0.11, 0.03)\n    part(5, \"red_concrete\", -0.16, 0.13, -0.375, 0.05, 0.05, 0.03)\n    part(6, \"red_concrete\", 0.16, 0.13, -0.375, 0.05, 0.05, 0.03)\n    part(7, \"smooth_quartz\", -0.07, -0.19, -0.35, 0.05, 0.1, 0.05)\n    part(8, \"smooth_quartz\", 0.07, -0.19, -0.35, 0.05, 0.1, 0.05)\n    n = 9\n    for side in (-1, 1):\n        for j, lz in enumerate([-0.2, -0.07, 0.06, 0.19]):\n            step = 0.06 * math.sin(f * 1.6 + j * 1.9 + side)\n            hip = (side * 0.17, -0.02, lz * 0.8)\n            knee = (side * 0.42 * spread, 0.24 + step, lz * 1.4)\n            foot = (side * 0.6 * spread, -0.28 + step, lz * 2.0)\n            for a, b, first in [(hip, knee, 0), (knee, foot, 1)]:\n                for i in range(first, 6):\n                    p = mix(a, b, i / 5)\n                    part(n, \"cyan_terracotta\", p[0], p[1], p[2], 0.085, 0.085, 0.085)\n                    n += 1",
+  "sig": "block_spider(s, f, at, spread=1.0)",
+  "size": [
+   1.3,
+   0.7,
+   1.1
+  ],
+  "blocks": [
+   "cyan_terracotta",
+   "warped_hyphae",
+   "redstone_block",
+   "red_concrete",
+   "smooth_quartz",
+   "dark_prismarine"
+  ],
+  "from": "buckets_are_the_strongest_item"
+ },
+ "pile": {
+  "code": "def pile(s, f, side=True, start=None):\n    n = 0\n    for j in range(12):\n        t = 1.0\n        if start is not None:\n            a = start + 2 * j\n            if f < a:\n                continue\n            t = pop(f, a, a + 4)\n        lift = (t - 1) * 0.6\n        for i in range(12):\n            if not (j == 11 and 4 <= i <= 8):\n                s.block(f\"pile/f{n}\", \"cobblestone\", (9 + i, j + lift, 4))\n                n += 1\n        if side:\n            for k in range(1, 12):\n                if not (j == 11 and 5 <= k <= 7):\n                    s.block(f\"pile/s{n}\", \"cobblestone\", (9, j + lift, 4 + k))\n                    n += 1",
+  "sig": "pile(s, f, side=True, start=None)",
+  "size": [
+   12.0,
+   12.0,
+   12.0
+  ],
+  "blocks": [
+   "cobblestone"
+  ],
+  "from": "this_guy_digs_faster_than_a_tunnel_machi"
+ },
+ "crater": {
+  "code": "def crater(s, k=1):\n    s.block(\"crater/floor\", \"coarse_dirt\", (1.5, 0.0, 0), size=(2.3, 0.025, 1.8))\n    for i in range(18):\n        a = i * math.pi * 2 / 18\n        x = 1.5 + 1.55 * math.cos(a)\n        z = 1.2 * math.sin(a)\n        high = 0.16 if z < -0.5 else 0.3 + 0.12 * (i % 3)\n        mat = \"grass_block\" if i % 3 == 0 else \"dirt\"\n        s.block(f\"crater/{i}\", mat, (x, -0.04, z), size=(0.45 * k, high * k, 0.4 * k), turn=i * 37 % 60 - 30, roll=i * 23 % 20 - 10)",
+  "sig": "crater(s, k=1)",
+  "size": [
+   3.7,
+   0.6,
+   2.9
+  ],
+  "blocks": [
+   "dirt",
+   "grass_block",
+   "coarse_dirt"
+  ],
+  "from": "This Guy Eats 16 Kilos Of Steak"
+ },
+ "wounds": {
+  "code": "def wounds(s, x, y):\n    spots = [(-0.14, 0.7), (0.13, 0.5), (0.02, 0.3), (-0.15, 0.98), (0.16, 1.02)]\n    for i, (dx, dy) in enumerate(spots):\n        z = -0.27 if dy > 0.9 else -0.16\n        s.block(f\"soot/{i}\", \"black_concrete\", (x + dx, y + dy, z), size=(0.11, 0.08, 0.02), roll=i * 31)\n    for i, (dx, dy) in enumerate([(-0.04, 0.55), (0.04, 0.63), (0.12, 0.72)]):\n        s.block(f\"crack/{i}\", \"red_concrete\", (x + dx, y + dy, -0.17), size=(0.13, 0.03, 0.02), roll=-40 if i != 1 else 30)",
+  "sig": "wounds(s, x, y)",
+  "size": [
+   0.4,
+   0.9,
+   0.1
+  ],
+  "blocks": [
+   "black_concrete",
+   "red_concrete"
+  ],
+  "from": "This Guy Eats 16 Kilos Of Steak"
+ },
+ "snow": {
+  "code": "def snow(s, f, start=None):\n    n = 0\n    for i in range(-4, 5):\n        for j in range(-3, 7):\n            if i == 0 and j == 0:\n                continue\n            n += 1\n            if start is None or f >= start + (n * 7) % 10:\n                s.block(f\"snow/{n}\", \"snow_block\", (i * 7, 0, j * 7), size=(7, 0.04, 7))\n    m = 0\n    for x in range(-3, 4):\n        for z in range(-3, 4):\n            if (x == 0 and z == 0) or (x == 0 and z == 2):\n                continue\n            m += 1\n            if start is None or f >= start + (m * 3) % 10:\n                s.block(f\"snow/c{m}\", \"snow_block\", (x, 0, z), size=(1, 0.045, 1))",
+  "sig": "snow(s, f, start=None)",
+  "size": [
+   63.0,
+   0.0,
+   70.0
+  ],
+  "blocks": [
+   "snow_block"
+  ],
+  "from": "He Survives Any Fall"
+ }
+}

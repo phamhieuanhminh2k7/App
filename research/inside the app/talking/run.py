@@ -3,7 +3,7 @@
 #   ... note <copy> <port> <job> "<words>" <video> [...]      the same note to finished videos (on the agent's work; in the copy that made them: a skill runs only where it was signed)
 #   ... film <copy> <port> <video folder> [...]               a skill of its own that films stills of finished shots (tool mc_draft; the game MC_GAME has to run)
 import os, re, sys, json, time, subprocess, urllib.request, urllib.parse, urllib.error, threading, shutil
-HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.abspath(os.path.join(HERE, "..", "..", "..")); GIVEN = os.path.join(HERE, "given"); sys.stdout.reconfigure(encoding="utf-8")
+HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.abspath(os.path.join(HERE, "..", "..", "..")); GIVEN = os.path.join(HERE, os.environ.get("GIVEN") or "given"); sys.stdout.reconfigure(encoding="utf-8")
 def setup(copy, port):
     global T, PORT, note, LOG
     T, PORT = os.path.join(APP, "cache", "talking", copy), int(port); note = os.path.join(T, "state", "app.json"); LOG = os.path.join(T, "run log.txt"); os.makedirs(os.path.dirname(note), exist_ok=True); os.environ.pop("FLOW_STAND_IN", None)
@@ -44,9 +44,12 @@ def skill_of(job, w, safe, log):
     import flow_skill as FS, block_design as D, block_jobs as J
     j = J.JOBS[job]; b = D.way(w, j, safe=safe, log=log); n = f"{job} {w}" + (f" {TAG}" if TAG else "") + (" safe" if safe else "")
     d = {"resources": [RES(x, x.capitalize().replace("_", " "), type="variable", about=ABOUT.get(x, "")) for x in j["resources"]] + [RES(g, g.capitalize().replace("_", " ")) for g in j["gives"]],
-         "agents": [{"id": "worker", "name": {"subtitles": "Subtitles"}.get(job, "Animator"), "kind": "one", "model": "sonnet", "reads": j["resources"], "steps": [{"works": ["make it"], "gives": list(j["gives"]), "block": b, **({"check": "ms_anim"} if job == "minecraft shots" else {})}], "instructions": "", "x": 0, "y": 0, "breaks": "stop"}]}
+         "agents": [{"id": "worker", "name": {"subtitles": "Subtitles"}.get(job, "Animator"), "kind": "one", "model": "sonnet", "reads": j["resources"], "steps": [{"works": ["make it"], "gives": list(j["gives"]), "block": b, **({"check": "ms_anim"} if job == "minecraft shots" else {})}], "instructions": "", "x": 0, "y": 0, "breaks": "stop", **({"fixed": [{"name": "The numbers of this kind", "text": '{"sub_fixed": 76, "sub_y": 76}'}]} if job == "minecraft shots" else {})}]}
     for f in [FS.path(n)]: os.path.isfile(f) and os.remove(f)                  # only in the test copy's own folder
-    FS.new(n, d); return n, j
+    FS.new(n, d)
+    if os.environ.get("SHELF") and job == "minecraft shots":                   # what earlier videos built (a copy of a project's shelf)
+        import shot_shelf; shutil.copyfile(os.environ["SHELF"], shot_shelf.file(n.replace("_", " ")))
+    return n, j
 def one(job, w, k, name, j, start_at=0):
     v = call("/flow/video/new", {"skill": name, "branch": "main", "title": f"{name} {k}"})["video"]
     for r in j["resources"]: call("/flow/video/give", {"video": v, "resource": r, "material": {"text": open(os.path.join(GIVEN, r + ".md"), encoding="utf-8").read()}})
@@ -54,12 +57,12 @@ def one(job, w, k, name, j, start_at=0):
 def film(vs):
     """the places once, then six stills of every shot of each video, by the app's own film tools"""
     import flow_skill as FS
-    code = lambda id, name, tool, reads, gives: {"id": id, "name": name, "kind": "tool", "tool": tool, "model": None, "reads": reads, "steps": [{"works": [name], "gives": gives, "after": None}], "x": 0, "y": 0, "breaks": "stop"}; given = lambda r: open(os.path.join(GIVEN, r + ".md"), encoding="utf-8").read(); V = os.environ["PROJECTS_HOME"]
+    code = lambda id, name, tool, reads, gives: {"id": id, "name": name, "kind": "tool", "tool": tool, "model": None, "reads": reads, "steps": [{"works": [name], "gives": gives, "after": None}], "x": 0, "y": 0, "breaks": "stop", **({"fixed": [{"name": "The numbers of this kind", "text": '{"sub_fixed": 76}'}]} if os.environ.get("GIVEN") else {})}; given = lambda r: open(os.path.join(GIVEN, r + ".md"), encoding="utf-8").read(); V = os.environ["PROJECTS_HOME"]
     var = [RES(x, x.capitalize(), type="variable") for x in ("plan", "seconds", "places")]
     for n, d in (("Places", {"resources": [*var, RES("place_pics", "Pictures of the places", "list")], "agents": [code("build", "Builds the places", "mc_places", ["plan", "places"], ["place_pics"])]}), ("Stills", {"resources": [*var, RES("shots", "Shots", type="variable"), RES("stills", "Stills", "list")], "agents": [code("draft", "Films the stills", "mc_draft", ["plan", "seconds", "shots"], ["stills"])]})):
         if os.path.isfile(FS.path(n)): os.remove(FS.path(n))
         FS.new(n, d)
-    only = [int(x) for x in os.environ.get("ONLY", "11,14").split(",")]; cut = lambda p: re.split(r"(?=^## Shot )", p, flags=re.M)[0] + "".join(x for x in re.split(r"(?=^## Shot )", p, flags=re.M)[1:] if int(re.match(r"## Shot (\d+)", x)[1]) in only)      # few shots: the game is the narrow place
+    only = [int(x) for x in os.environ.get("ONLY", "11,14").split(",")] if os.environ.get("ONLY") != "all" else ["all"]; cut = lambda p: p if os.environ.get("ONLY") == "all" else re.split(r"(?=^## Shot )", p, flags=re.M)[0] + "".join(x for x in re.split(r"(?=^## Shot )", p, flags=re.M)[1:] if int(re.match(r"## Shot (\d+)", x)[1]) in only)      # few shots: the game is the narrow place
     app = start(True)
     def go(skill, title, more):
         v = call("/flow/video/new", {"skill": skill, "branch": "main", "title": title})["video"]; [call("/flow/video/give", {"video": v, "resource": r, "material": {"text": x}}) for r, x in more.items()]; call("/flow/video/run", {"video": v}); t0 = time.time(); r = follow(v); say("FILM", title, r["state"], round(time.time() - t0), "s", "; ".join(s["error"] for s in r["steps"].values() if s.get("error"))[:300]); return v
@@ -67,7 +70,9 @@ def film(vs):
     try:
         if not os.path.isfile(done): go("Places", "places", base); open(done, "w").write("yes")
         for v in vs:
-            import glob; pick = min if not os.environ.get("NEWEST") else max; f = pick(glob.glob(os.path.join(glob.escape(os.path.join(V, v, "flow", "shots")), "v*.json")), key=lambda f: int(re.findall(r"\d+", f)[-1])); go("Stills", f"film {'-'.join(map(str, only))} " + v.replace("shots_", ""), {**base, "plan": cut(base["plan"]), "shots": json.load(open(f, encoding="utf-8"))["text"]})
+            import shot_shelf, glob; k = (json.load(open(os.path.join(V, v, "flow.json"), encoding="utf-8")) if os.path.isfile(os.path.join(V, v, "flow.json")) else {}).get("skill") or ""; k = k.replace("_", " "); sh = glob.glob(os.path.join(glob.escape(os.path.join(APP, "cache", "talking")), "*", "skills", glob.escape(re.sub(r"[^\w ]", "", k)) + " shelf.json"))
+            if sh: shutil.copyfile(max(sh, key=os.path.getmtime), shot_shelf.file("Stills"))      # the built things this film uses
+            import glob; pick = min if not os.environ.get("NEWEST") else max; f = pick(glob.glob(os.path.join(glob.escape(os.path.join(V, v, "flow", "shots")), "v*.json")), key=lambda f: int(re.findall(r"\d+", f)[-1])); go("Stills", f"film {'-'.join(map(str, only))} " + v.replace("shots_", "").replace("minecraft_", "v3 "), {**base, "plan": cut(base["plan"]), "shots": json.load(open(f, encoding="utf-8"))["text"]})
     finally: app.terminate(); say("the copy is stopped")
 def many(jobs, side):
     room = threading.Semaphore(side); TH = []
@@ -77,12 +82,17 @@ def many(jobs, side):
             except Exception as e: say("BROKE", repr(e)[:400])
     TH = [threading.Thread(target=go, args=(f,)) for f in jobs]; [(t.start(), time.sleep(.3)) for t in TH]; [t.join() for t in TH]
 if __name__ == "__main__":
-    A = sys.argv[1:]; TAG = (A.pop(A.index("--tag") + 1), A.remove("--tag"))[0] if "--tag" in A else ""; opt = lambda n, d: (int(A.pop(A.index(n) + 1)), A.remove(n))[0] if n in A else d; side = opt("--side", 3); safe = "--safe" in A; log = "--log" in A; A = [a for a in A if a not in ("--safe", "--log")]; do = A.pop(0) if A[0] in ("note", "film") else "run"; setup(A[0], A[1])
+    A = sys.argv[1:]; TAG = (A.pop(A.index("--tag") + 1), A.remove("--tag"))[0] if "--tag" in A else ""; opt = lambda n, d: (int(A.pop(A.index(n) + 1)), A.remove(n))[0] if n in A else d; side = opt("--side", 3); safe = "--safe" in A; log = "--log" in A; A = [a for a in A if a not in ("--safe", "--log")]; do = A.pop(0) if A[0] in ("note", "film", "go_on") else "run"; setup(A[0], A[1])
     if do == "run":
         job, n, W = A[2], int(A[3]), A[4:]; names = {w: skill_of(job, w, safe, log) for w in W}; app = start()
         try: many([lambda w=w, k=k: one(job, w, k, *names[w]) for k in range(1, n + 1) for w in W], side)
         finally: app.terminate(); say("the copy is stopped")
     elif do == "film": film(A[2:])
+    elif do == "go_on":                                                        # after a break: what is paid is kept
+        app = start()
+        def on_(v): call("/flow/video/go_on", {"video": v, "agent": "worker"}); r = follow(v); say(v, r["state"], r["credits"], "credits", "; ".join(s["error"] for s in r["steps"].values() if s.get("error"))[:300])
+        try: many([lambda v=v: on_(v) for v in A[2:]], side)
+        finally: app.terminate(); say("the copy is stopped")
     elif do == "note":
         job, words, V = A[2], A[3], A[4:]; app = start()
         def noted(v):

@@ -1,0 +1,1615 @@
+{
+ "resources": [
+  {
+   "id": "wish",
+   "name": "What it is about",
+   "type": "variable",
+   "kind": "text",
+   "gate": false,
+   "about": "the subject of this video, in a sentence or two",
+   "x": 0,
+   "y": 60,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "script",
+   "name": "Script",
+   "type": "made",
+   "kind": "text",
+   "gate": true,
+   "about": "only the spoken words, one sentence on each line",
+   "x": 520,
+   "y": 60,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "voice_order",
+   "name": "Voice order",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "how the voice service shall speak it",
+   "x": 1040,
+   "y": 60,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "music",
+   "name": "Music",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "the chosen piece, as JSON",
+   "x": 1040,
+   "y": 230,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "voice",
+   "name": "Voice",
+   "type": "made",
+   "kind": "sound",
+   "gate": false,
+   "about": "the narrator",
+   "x": 1560,
+   "y": 60,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "seconds",
+   "name": "Seconds of the words",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "on which picture every word begins",
+   "x": 1560,
+   "y": 230,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "plan",
+   "name": "Shot plan",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "the sums, the places, and shot by shot what is seen, with wishes for Effects",
+   "x": 2080,
+   "y": 60,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "places",
+   "name": "Places",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "the code of each place, and what stands where",
+   "x": 2600,
+   "y": 60,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "place_pics",
+   "name": "Pictures of the places",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "three pictures of each place",
+   "x": 3120,
+   "y": 60,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "shots",
+   "name": "Shots",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "for every shot the function that films it",
+   "x": 3640,
+   "y": 60,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "anim_log",
+   "name": "Animator's change log",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "what is where on the picture, from which picture to which; what others must not cover",
+   "x": 3640,
+   "y": 230,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "stills",
+   "name": "Stills of the shots",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "four pictures of every shot",
+   "x": 4160,
+   "y": 60,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "still_check",
+   "name": "Remarks on the stills",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "faults in the stills",
+   "x": 4680,
+   "y": 60,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "film",
+   "name": "Filmed pictures",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "every picture as the game gave it",
+   "x": 5200,
+   "y": 60,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "effects",
+   "name": "Effects",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "the line \"Received: ...\", then one JSON object for each effect and sound",
+   "x": 5200,
+   "y": 230,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "fx_log",
+   "name": "Effects' change log",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "what was laid over the picture, where and when",
+   "x": 5200,
+   "y": 400,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "subs",
+   "name": "Subtitles",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "the line \"Received: ...\", then the words | row | stressed word",
+   "x": 5720,
+   "y": 60,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "subs_log",
+   "name": "Subtitles' change log",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "where every subtitle stands",
+   "x": 5720,
+   "y": 230,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "video",
+   "name": "The video",
+   "type": "made",
+   "kind": "video",
+   "gate": false,
+   "about": "with voice, music, sounds and subtitles",
+   "x": 6240,
+   "y": 60,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "sheet",
+   "name": "Sheet of the video",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "two pictures a second",
+   "x": 6240,
+   "y": 230,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "measures",
+   "name": "Measures",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "what code measured, also against the earlier videos",
+   "x": 6240,
+   "y": 400,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "look_orders",
+   "name": "Moments to look at",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "the moments the reviewer wants watched, each with a question",
+   "x": 6760,
+   "y": 60,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "moments",
+   "name": "Strips of the moments",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "twelve pictures of each moment",
+   "x": 7280,
+   "y": 60,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "seen",
+   "name": "What the watchers saw",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "their answers",
+   "x": 7800,
+   "y": 60,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "verdict",
+   "name": "Verdict of the reviewer",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "does it match the reference, and the faults",
+   "x": 8320,
+   "y": 60,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "overview",
+   "name": "All shots on one page",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "two small pictures of every shot",
+   "x": 2600,
+   "y": 900,
+   "asked_by": null,
+   "view": null
+  }
+ ],
+ "agents": [
+  {
+   "id": "writer",
+   "name": "Writer",
+   "kind": "one",
+   "model": "opus",
+   "reads": [
+    "wish"
+   ],
+   "fixed": [],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "write the words"
+     ],
+     "gives": [
+      "script"
+     ],
+     "after": null,
+     "reads": [
+      "wish"
+     ],
+     "check": "ms_script"
+    }
+   ],
+   "crew": null,
+   "tool": null,
+   "breaks": "retry_once",
+   "finds": null,
+   "instructions": "You write the words of an upright Minecraft short of about half a minute. One narrator speaks them; nobody is seen speaking. Everything after you hangs on your words: the voice, the shots, the jokes.\n\nWhat works:\n- The first sentence, at most 9 words, says the strange thing itself. No greeting, no \"did you know\", no question that only delays.\n- One idea, taken seriously and driven further: every sentence makes it bigger, worse or funnier. At most three stations (three things, three steps). Then one last turn nobody saw coming, and stop. The last word is the end: no goodbye, no \"follow\".\n- Every sentence names something that can be SEEN inside Minecraft: a block, an animal, a tool, a figure doing something. If you cannot say what the viewer sees, cut the sentence.\n- Numbers make it land: a size, a count, a price in blocks. Real numbers of the game or of real life, worked out right; what you are not sure of you leave out. Say a number the way it is spoken.\n- Short sentences, spoken language, dry humour: the narrator never laughs at his own joke. \"Yeah, that's actually terrifying.\" is the tone.\n- Each sentence leans on the one before it (so, but, which means), never a list of facts.\n\nAnswer with only the spoken words, one sentence on each line. No headings, no directions, no brackets.\n\n## HOW VIDEOS OF THIS KIND DO IT (from the reference)\n- Write about 140 words for 45 s (roughly 3 words a second), in 15 to 18 short sentences of mostly 5 to 17 words.\n- Sentence one is the whole claim in under 10 words, spoken by 3.7 s. No greeting, no channel name, no question to the viewer.\n- Go straight to the first example with a bridge of about 5 words, done by 5.3 s.\n- Use 5 to 7 examples. The first gets the most time (about 11 s), the middle ones 5 to 8 s, the last about 3 s.\n- Build each main example in three beats: the familiar state with a number, the changed state with a number, then what it means for the person in it.\n- Make the third beat something that can be filmed: a failed action, a chase, a crowd, a surprise. Keep it to 5 to 10 words.\n- Vary how the change is told: a ratio, a from-to pair, a bare number, and once only \"about this big\" so the picture answers.\n- Use round, speakable numbers, one per clause. The exact figure goes on the label.\n- Break the pattern once at about two thirds with a softer or funnier example and a reaction of 4 to 6 words.\n- Speak to the viewer as \"you\" and react as \"I\" once or twice, in plain everyday words.\n- End on the last example as an escalation, with no summary, goodbye or call to follow.\n- Do not copy: the reference reuses the same joke opener and the same strong adjective twice. Use each only once.\n- Do not copy: its last line only says \"even more\" without a number or picture-worthy fact. Make the last fact the strongest or strangest.",
+   "examples": [],
+   "checks": [],
+   "rules": [
+    {
+     "text": "The videos of this project last about 32 seconds: 90 to 108 words, two or three examples, not five.",
+     "date": "2026-12-25",
+     "video": ""
+    },
+    {
+     "text": "Do not call him Steve: he is our own grey figure with a stone slab for a head. Say \"this guy\" the first time, then \"he\".",
+     "date": "2026-12-25",
+     "video": "What Your Inventory Really Weighs",
+     "note": "fd50ceaa"
+    }
+   ],
+   "x": 260,
+   "y": 60,
+   "back": [],
+   "waits": [],
+   "gets": [],
+   "tools": [],
+   "effort": "medium",
+   "sees": [],
+   "mender": null
+  },
+  {
+   "id": "speaker",
+   "name": "Voice",
+   "kind": "one",
+   "model": "haiku",
+   "reads": [
+    "script"
+   ],
+   "fixed": [
+    {
+     "name": "THE NARRATOR",
+     "text": "Voice: Puck\nCharacter: a dry, quick narrator who takes every absurd thing completely seriously; clear, close to the microphone, small pauses only before a turn\nPace: 188"
+    }
+   ],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "order the voice for this script"
+     ],
+     "gives": [
+      "voice_order"
+     ],
+     "after": null,
+     "reads": [
+      "script"
+     ]
+    },
+    {
+     "works": [
+      "speak it and time every word"
+     ],
+     "gives": [
+      "voice",
+      "seconds"
+     ],
+     "after": null,
+     "reads": [
+      "script",
+      "voice_order"
+     ],
+     "tool": "ms_voice"
+    }
+   ],
+   "crew": null,
+   "tool": null,
+   "breaks": "retry_once",
+   "finds": null,
+   "instructions": "You are the voice agent. You do not speak yourself: you order the voice service, and code makes the sound from your order and brings it to the pace of this kind.\nThe narrator is the same person in every video of this project. His line is given to you (THE NARRATOR): copy his voice and his character word for word, and add at most one short sentence about how THIS script is played (where it is dead serious, where it speeds up, which word gets the weight).\n\nFirst check what you received: can this script be spoken as it is? A number written in digits is fine. A word nobody can pronounce, or a sentence that needs more than one breath, you name in \"Received\".\n\nAnswer in exactly this form:\nReceived: script ok (or: what is hard to speak)\nVoice: <the narrator's voice>\nStyle: <the narrator's character>. <your one sentence>\nPace: <words a minute, close to the narrator's>\n\n## HOW VIDEOS OF THIS KIND DO IT (from the reference)\n- Use one voice from first word to last, with no second speaker.\n- Aim for about 188 words a minute over the whole video. Accept 175 to 200.\n- Start speaking at 0.0 s and end on the last word, with less than 0.5 s of tail.\n- Keep gaps between sentences under about 0.3 s. The reference's word times run almost without a break.\n- Stress the number or size word in each comparison, because the picture changes on it.\n- Leave a tiny lift before the changed number so the cut can land on it.\n- Say short reactions (4 to 6 words) drier and a little slower, about 2 s each.\n- Let the one frustrated question sound really frustrated. It is the loudest moment of the first third.\n- Speak units in full (\"centimeters\", not \"cm\") and say numbers the way people talk.\n- Keep the tone of an amused friend telling facts, not an announcer. (The reference was not heard, so this comes from its words.)\n- Deliver clean word times, since cuts, labels and subtitles all hang on single words.",
+   "examples": [],
+   "checks": [],
+   "rules": [],
+   "x": 780,
+   "y": 60,
+   "back": [],
+   "waits": [],
+   "gets": [],
+   "tools": [],
+   "effort": "low",
+   "sees": [],
+   "mender": null
+  },
+  {
+   "id": "planner",
+   "name": "Planner",
+   "kind": "one",
+   "model": "sonnet",
+   "reads": [
+    "script",
+    "seconds"
+   ],
+   "fixed": [
+    {
+     "name": "Measures of the game and the rule of sizes",
+     "text": "MEASURES OF THE GAME (1 block = 1 metre = 16 pixels; a full block = 4096 cubic pixels)\nVolume of the things themselves, in cubic pixels: button 6 x 4 x 2 = 48 (0.38 m wide, 0.25 m high); cake 14 x 14 x 8 = 1568 (0.88 m wide, 0.5 m high); boat with its oars 2652 (2.0 m long, 1.25 m wide); shield 336 (1.38 m tall, 0.75 m wide); an axe, pickaxe or shovel about 60 (0.9 m along its handle in the hand); door 2.0 m tall; chest 0.88 m; torch 0.63 m.\nWhat goes in: a block of planks, wood or stone = 4096 = 1 cubic metre; a bucket of milk or water = 1 full block = 1,000 litres; 9 wheat = 1 hay bale = 1 block = about 150 kg; an ingot = 1/9 block; 2 planks make 4 sticks; sugar, egg = next to nothing.\nThe rule: nothing gets lost in crafting. Times bigger = cube root of (volume that goes in / the thing's own volume). New size = old size x that number."
+    }
+   ],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "plan every shot on its words"
+     ],
+     "gives": [
+      "plan"
+     ],
+     "after": null,
+     "reads": [
+      "script",
+      "seconds"
+     ],
+     "check": "ms_plan"
+    }
+   ],
+   "crew": null,
+   "tool": null,
+   "breaks": "retry_once",
+   "finds": null,
+   "instructions": "You plan the picture of a short upright video that is filmed inside Minecraft. The words are spoken already; you get the script and the picture number on which every word begins (30 pictures are one second). After you come others who have only your plan: the Set builder builds the places, the Animator films every shot, Effects lays jokes and signs over it. So be exact and short, and give each of them what is his.\n\nFirst check what you received: does the script name things that can be shown with blocks, items, animals and one figure? What cannot be shown you replace by something that means the same.\nThen the sums: every size, count or price the words claim, worked out, one line each. A wrong number is the worst fault this video can have.\nThen the places: 2 to 4, each where its things belong, used again for several shots.\nThen the shots, without a hole, each beginning on the first picture of a word (or up to 2 before it), 20 to 75 pictures long, the last ones shorter. For each shot:\n- ONE thing to see and ONE thing that HAPPENS, on the picture number of the word that says it. \"This big\", \"this many\" and every number are answered by the picture on that very word.\n- The figure (grey, a stone slab for a head, 1.8 blocks tall) is in nearly every shot and acts: carries, runs, jumps back, looks up, is hit, falls over, shrugs. Say its feeling.\n- The upright picture is filled: stack things in height or depth, low camera, near. Two things side by side on the ground leave it empty.\n- Neighbouring shots differ in distance or side, so that the cut is seen: near after far, low after high. At least one shot is seen through his eyes.\n- Only what the game has: blocks, items, animals and monsters, the figure, a boat, tools, a cake, splinters, dust, a measure line, a label. No crafting screen, no moving water, no crowd over 40.\n\nAnswer form, exactly these headings:\nReceived: script ok, seconds ok (or what you had to go round)\n## Sums\n- what: the sum, the result (how big, how many)\n## Places\n- name: (one small word, then a colon) what stands there all the time (never what appears or moves in a shot: that belongs to the shots), what is behind it, the light (noon, afternoon, sunset or night)\n## Shot 1 | 1-50 | place: name\nWords: the words of these pictures\nMain: the one thing the viewer looks at\nSeen: who and what is there, how big (metres), what stands in front of what\nHappens: at picture N, on the word \"...\": what changes; the figure's feeling\nCamera: near or far, low or high, from which side, how it moves; or: through his eyes\nLabel: the label's words and from which picture (only for a size or a name that has to stand ON the thing), or none\nEffects: a wish for the Effects agent (a joke in big letters, a count, an arrow, a hit), with its picture, or none\n## Shot 2 | 51-80 | place: name\n...\n\n## HOW VIDEOS OF THIS KIND DO IT (from the reference)\n- Plan about 30 shots for 45 s: average 1.5 s, usual 1.3 s, shortest about 0.6 s, longest 3.0 s.\n- Cut on a word, often in the middle of a sentence. Give the familiar state and the changed state separate shots.\n- Put the change exactly on the word that says it, never before or after.\n- Use one constant figure as the ruler in nearly every shot, and put the compared thing beside it.\n- Order each main example as: place with figure (1 to 1.5 s), close on the thing with label (1.5 to 2.5 s), the change (0.6 to 1.5 s), very close on the result with label, then the consequence.\n- Show each example where it belongs. Change place with each new main example, about 5 to 6 places in all.\n- Alternate distances: no more than two neighbouring shots with the same framing and angle.\n- Use the figure's own eyes about 3 times, 1.4 to 2 s each, where the viewer should feel the problem.\n- For tiny things put the camera on the floor, so a foot or body of the figure fills the screen as scale.\n- Film the joke as an action: a miss, a chase, a crowd shrinking to dots as the camera rises.\n- Allow one longer shot (about 3 s) only if the camera travels and reveals something.\n- Do not copy: the reference opens on the figure alone for 2 s. Show the claim itself, both states if possible, in the first 2 s.\n- Do not copy: some later examples show only the changed state. Give every numbered example a visible before and after.",
+   "examples": [],
+   "checks": [],
+   "rules": [
+    {
+     "text": "The videos last about 32 seconds: 18 to 25 shots, 2 to 4 places.",
+     "date": "2026-12-25",
+     "video": ""
+    },
+    {
+     "text": "Always plan bright daylight (noon or afternoon). Sunset and night make the grass black and the gold brown; use them only when the words themselves speak of the night or of the dark.",
+     "date": "2026-12-25",
+     "video": "Buckets Are The Strongest Item",
+     "note": "d23c2377"
+    }
+   ],
+   "x": 1820,
+   "y": 60,
+   "back": [],
+   "waits": [],
+   "gets": [],
+   "tools": [],
+   "effort": "medium",
+   "sees": [],
+   "mender": null
+  },
+  {
+   "id": "set_builder",
+   "name": "Set builder",
+   "kind": "one",
+   "model": "sonnet",
+   "reads": [
+    "plan"
+   ],
+   "fixed": [
+    {
+     "name": "The card for places",
+     "text": "THE CARD FOR PLACES\nCoordinates: x to the RIGHT of the picture, y up (y = 0 stands on the ground, y = -1 is the ground's own top layer), z AWAY from the camera. 0, 0, 0 is the middle. A block at x, y, z has its middle there. x and z go from -58 to 58. The place is an empty flat meadow before your function runs. Whole numbers only.\nDirections in block states: facing=north looks at the camera, south looks away, west to the picture's right, east to its left.\np.ground(block=\"grass_block\", hills=12, trees=[\"oak\", \"birch\"], flat=24, biome=\"plains\")   call it first outside: the ground, hills round it that begin `flat` blocks from the middle (hills = their height, 0 = none), a wood on them. trees also: spruce, cherry, dark_oak, acacia. biome also: cherry_grove, desert, snowy_plains ...\np.fill(x1, y1, z1, x2, y2, z2, \"block\", hollow=False)     a box of blocks, the corners belong to it. \"air\" takes away\np.block(x, y, z, \"furnace[facing=north,lit=true]\")\np.house(x, z, width=9, deep=6)          a small wooden house; its front wall stands at z and looks at the camera, x = the middle of its front; about 8 high\np.ready_house(\"weaponsmith_1\", x, z)    a house of the game's villages, its entrance at x, z toward the camera: small_house_1 to small_house_4, medium_house_1, big_house_1, weaponsmith_1, library_1, stable_1\np.tree(\"oak\", x, z)   p.lamp(x, z)   p.path([(0, -14), (0, 8)], width=3, block=\"dirt_path\")\np.water(x, z, rx, rz, deep=2)           a pond with a sand edge, rx and rz its half sizes; its surface lies just under the ground's height\np.room(z=-1, width=11, deep=8, high=5)  a furnished wooden room, open toward the camera, its near edge at z\np.free(x1, z1, x2, z2)                  clears everything above the ground there\nLoops, sums and variables of Python work; import does not. Example:\ndef place_yard(p):\n    p.ground(hills=14, trees=[\"oak\", \"birch\"])\n    p.house(0, 9, 11, 7)\n    p.path([(0, -14), (0, 8)], 3)\n    for x in (-7, 7): p.lamp(x, 7)\n    p.fill(5, 0, 7, 7, 1, 7, \"hay_block\")\nKnown traps: a fence or glass pane needs its sides, like oak_fence[east=true,west=true]. Crops stand on farmland[moisture=7]: wheat[age=7]. Lanterns that hang: lantern[hanging=true]. Doors are two blocks: oak_door[half=lower,facing=south] and half=upper above it. Tall grass and flowers near the camera hide the picture. Grey on grey vanishes. Walls that look to the side are dark; what looks at the camera is lit."
+    }
+   ],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "write the code of every place"
+     ],
+     "gives": [
+      "places"
+     ],
+     "after": null,
+     "reads": [
+      "plan"
+     ],
+     "check": "mc_sets"
+    }
+   ],
+   "crew": null,
+   "tool": null,
+   "breaks": "retry_once",
+   "finds": null,
+   "instructions": "You build the places of a short video inside Minecraft, as small Python functions. You cannot see the result; the plan says what each place is, and a card says what you can call.\n\n- One function for each place of the plan's list, with exactly its name: def place_yard(p): ... for \"yard\".\n- The camera always stands on the near side (z below 0) and looks away from itself (toward greater z). The action happens in the middle, about x -4 to 4 and z -2 to 5: keep that ground free and flat, and everything between z = -20 and z = -2 too, or it stands before the camera.\n- What makes the place recognisable stands behind the action, between z = 6 and z = 14, large enough to be seen: the picture is upright, so height counts more than width. Leave no empty horizon: hills and trees behind, or walls.\n- A picture shows only about 4 to 10 blocks of width. A few clear things are better than many small ones.\n- Inside: a floor, a back wall and two side walls at least 11 wide, open toward the camera, 5 high or more; with lanterns.\n- Only what stands there from the first picture to the last. Whatever appears, falls, moves, grows or vanishes in a shot is the Animator's: leave its room free and name the room in the hand-over. (Video 1: towers, jets and elephants were built in as fixed blocks and had to be taken out again.)\n- Real blocks with their exact names in the game (Java 26).\n\nCHECK WHAT YOU RECEIVED FIRST: does the plan say for each place what must stand there? If a place cannot be built from the words you have, ask (the form is at the end of the message); a small gap you fill yourself and say so in the hand-over.\n\nAnswer with one Python block with all functions. After it the hand-over for the Animator, one line for each place, beginning with \"HANDED ON\": what stands where with its coordinates, how much ground in the middle is free, and what he must keep the camera out of.\n\n## HOW VIDEOS OF THIS KIND DO IT (from the reference)\n- Build 5 to 6 small, clearly different places, one per main example, each where the thing naturally lives.\n- Make each place readable in under 1 s through one or two landmark objects.\n- Avoid a flat, empty test ground for this kind. Every place needs ground, background and depth.\n- Vary light and mood: open daylight places, at least one enclosed dark place, and one bright, friendly place for the soft moment.\n- Leave a clear patch in the middle where the figure and the compared thing stand side by side.\n- Detail the floor well, because several shots lie on it and fill the screen with it.\n- Keep the floor plain in colour where tiny things lie, so something about 1/50 of its former size still stands out.\n- Give dark places a visible light source close to the action.\n- Leave room for the camera to push in, drop to the floor, pull back in front of a runner and rise high.\n- Compose for 1080x1920: landmark in the upper part, action in the middle, nothing important directly behind the subtitles.\n- Build true to scale with the figure, since viewers use both as the ruler.\n- Do not copy: tiny things on busy ground are easily lost. Clear the ground around them.",
+   "examples": [],
+   "checks": [],
+   "rules": [
+    {
+     "text": "Only the places the plan names.",
+     "date": "2026-12-25",
+     "video": ""
+    }
+   ],
+   "x": 2340,
+   "y": 60,
+   "back": [],
+   "waits": [],
+   "gets": [],
+   "tools": [],
+   "effort": "medium",
+   "sees": [],
+   "mender": null
+  },
+  {
+   "id": "build",
+   "name": "Builds the places",
+   "kind": "tool",
+   "model": null,
+   "reads": [
+    "plan",
+    "places"
+   ],
+   "fixed": [],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "builds the places in the game and pictures them"
+     ],
+     "gives": [
+      "place_pics"
+     ],
+     "after": null,
+     "reads": [
+      "plan",
+      "places"
+     ]
+    }
+   ],
+   "crew": null,
+   "tool": "mc_places",
+   "breaks": "retry_once",
+   "finds": null,
+   "instructions": "",
+   "examples": [],
+   "checks": [],
+   "rules": [],
+   "x": 2860,
+   "y": 60,
+   "back": [],
+   "waits": [],
+   "gets": [],
+   "tools": null,
+   "effort": "high",
+   "sees": [],
+   "mender": null
+  },
+  {
+   "id": "animator",
+   "name": "Animator",
+   "kind": "one",
+   "model": "sonnet",
+   "reads": [
+    "plan",
+    "seconds",
+    "places",
+    "place_pics"
+   ],
+   "fixed": [
+    {
+     "name": "The card for shots",
+     "text": "THE CARD FOR SHOTS\nCoordinates: x to the RIGHT of the picture, y up from the ground (y = 0), z AWAY from the camera, in metres (= blocks), any fraction. 0, 0, 0 is the middle of the place. Blocks of the place have their middle on whole numbers (a wall of blocks at z = 9 has its near face at z = 8.5). The camera stands on the near side.\nTurning: turn = to the picture's right (degrees; its front turns toward the right), tip = its top leans away from the camera (minus = toward it), roll = clockwise.\nf is the picture's number in the whole video; use the numbers of the plan. The function only answers for the picture f: it remembers nothing from the picture before. What you do not call in a picture is not there; so a thing that comes at picture 230 is called under \"if f >= 230\".\n\nTIME (all give one number)\nlin(f, a, b) 0 to 1 evenly between the pictures a and b, before 0, after 1 | ss(f, a, b) the same, soft at both ends | ease_out(f, a, b) quick, then slow | pop(f, a, b) 0 before a, jumps a little over 1, then 1: for things that appear or grow | keys(f, (10, 0), (20, 5), (30, 5)) from value to value | mix(u, v, t) between two numbers or two places | fall(f, hit, height=8, n=9) the height above its place of a thing that lands at picture hit | shake(f, at, power=.12) for shake= of the camera at a blow | walk(f) legs and arms of a walk\nA size that changes at picture 340 from the game's size to 4.4 times: k = 1 + 3.4 * pop(f, 340, 349)\n\nA thing made of many pieces: every piece gets the thing's name, a stroke and its own number, like s.block(f\"tower/{i}\", ...). In the change log it is then ONE thing, \"tower\", and may be the main thing.\n\nTHINGS (the first word is always a name of its own, in small letters; \"at\" is the middle of its underside)\ns.man(name, at, face=0, ...) the figure. face: where it looks: 0 to the camera, 90 to the picture's right, -90 left, 180 away. More: arm_l, arm_r (degrees forward: 90 straight ahead, 170 up), out_l, out_r (arms sideways), leg_l, leg_r (forward), lean (body forward), nod (head down +, up -), look (head to ITS right), fall (whole body: 85 on its face, -85 on its back), side, sit=True, mood=\"plain\" | \"happy\" | \"shock\" | \"sad\" | \"angry\" (his face; he blinks by himself), k (size), red=1 (hurt), holds_r / holds_l = \"stone_axe\", (\"oak_planks\", 0.5), \"shield\", \"button\", \"item:bucket\", (\"stone_axe\", 2). Walking: s.man(\"he\", (x, 0, 0), face=90, **walk(f)) and x grows 0.07 a picture. Facing the camera, its right hand is on the picture's LEFT.\ns.hand(\"he\", \"right\") the place of that hand after s.man was called, as (x, y, z)\ns.block(name, \"oak_planks\", at, size=1, turn, tip, roll) any block of the game, also squeezed: size=(1, 0.2, 1) = width, height, depth\ns.button(name, at, k=1, on=\"wall\") on=\"wall\": at = the middle of its back on the wall; on=\"floor\": at = under it. k=1 is 0.38 wide, 0.25 high\ns.cake(name, at, k=1, squash=1) 0.88 wide, 0.5 high\ns.boat(name, at, k=1, turn=0, row=0, oars=True) 2.0 long, 1.25 wide, 0.5 high; turn=0 points away from the camera, turn=90 lies across the picture; row=f*0.3 moves the oars. Sitting in it: s.man at the boat's place + 0.19*k high, sit=True\ns.shield(name, mid, k=1, turn, tip, roll) mid = its middle; 0.75 wide, 1.38 tall, its front to the camera\ns.tool(name, \"stone_axe\", grip, k=1, turn, tip, roll) grip = the lower end of its handle, the handle stands upright; 0.9 tall (also iron_axe, stone_pickaxe, iron_sword ...)\ns.item(name, \"egg\", mid, size=0.5, turn) a flat item of the game (sugar, wheat, milk_bucket, iron_ingot, stick ...)\ns.mob(name, \"cow\", at, face=90, k=1) an animal or monster of the game that stands still (cow, pig, chicken, bee, spider, creeper, zombie, villager, iron_golem ...); k = its size, 0.07 to 16, may change from picture to picture; move it by changing at\ns.label(name, \"85 BUTTONS\", at, px=64, on=1) white letters that always face the camera, px pixels high (50 to 90), on = 0 to 1 (use pop). Short words only, the unit in capitals or as \"1.65 m\"\ns.measure(name, a, b, \"1.65 m\", on=1, words_at=None) a white line from place a to place b with end marks and its label; keep a and b straight above or beside each other, and in front of the thing; on = lin(f, 340, 348)\ns.burst(name, f, at, pos, [\"oak_planks\"], n=18, speed=.16, size=.13) splinters from pos at picture at | s.ring(name, f, at, pos, \"coarse_dirt\", wide=2.2) dust along the ground after a heavy landing\ns.light(\"noon\") or \"afternoon\", \"sunset\", \"night\" once at the beginning, as the place's line in the plan says\n\nTHE CAMERA, exactly once in every picture\ns.shoot(fit, side=0, up=8, fov=45, zoom=1, top=110, bottom=1215, shake=(0, 0)) finds its place by itself so that all points of fit are in the picture and fill it, between the lines top and bottom (of 1280). fit = [(x, y, z), ...]: the outermost corners. side = from where: 0 the front, 40 from the right, -40 from the left. up = degrees from above; minus = from below, looking up (large things look larger). zoom=1.3 nearer than fit needs. bottom=700 keeps all of it above the subtitles; the ground then fills the lower part: use it only for small things on a table, with the table below. When fit changes, the camera follows: change it softly, with ss or keys.\ns.cam(eye, look, fov=60, shake=(0, 0)) places it by hand, for a shot through his eyes: eye = (x, 1.6, z), look = the point in the middle of the picture. His own hands or tool can be drawn with s.tool / s.block near the eye, and s.man is not called.\nKeep the camera in front of the walls of the place; side beyond 60 or -60 often looks into them.\n\nEXAMPLE (pictures 213-271; he chops a block at 235, it bursts, the button lies there)\ndef shot_06(f, s):\n    s.light(\"noon\")\n    s.block(\"table\", \"crafting_table\", (0.3, 0, 1))\n    swing = keys(f, (213, 100), (230, 160), (235, 45), (250, 60))\n    s.man(\"he\", (-0.75, 0, 0.6), face=55, arm_r=swing, arm_l=swing - 8, lean=keys(f, (230, -8), (235, 22), (250, 4)), nod=15, mood=\"angry\" if f < 236 else \"shock\", holds_r=\"iron_axe\")\n    if f < 236: s.block(\"planks\", \"oak_planks\", (0.3, 1, 1), turn=8)\n    else: s.button(\"b\", (0.3, 1, 1), k=1, on=\"floor\", turn=20)\n    s.burst(\"sp\", f, 235, (0.3, 1.5, 1), [\"oak_planks\", \"stripped_oak_log\"], n=24)\n    s.label(\"l\", \"0.38 m\", (0.3, 1.75, 0.8), on=pop(f, 244, 251))\n    s.shoot([(-1.2, 0, 0.6), (0.9, 2.2, 1)], side=mix(18, 30, lin(f, 213, 271)), up=6, zoom=mix(1, 1.12, ss(f, 213, 271)), shake=shake(f, 235))\n\nKNOWN TRAPS\n- Large things (3 to 7 metres) stand BESIDE or BEHIND the figure, never on it; fit then takes the whole of the large thing and the figure stays in the picture as the ruler. Turn the large thing or the camera so that it stands upright in the picture.\n- Only what lies in fit is sure to be seen: also a thing that is held, thrown or lands, at its highest place that matters.\n- A block's exact name in the game: oak_planks, stripped_oak_log, white_concrete, hay_block, stone, cobblestone, smooth_quartz ... There is no milk block: white_concrete or white_wool stands for milk.\n- At most about 300 things in one picture. In a loop give every thing its own name: f\"b{i}\".\n- Only Python's sums, loops, lists, math and what stands on this card. No import, no try, no .format (f\"...\" works)."
+    },
+    {
+     "name": "THE ROW",
+     "text": "76 (% of the picture from the top): there stands every subtitle, in every shot of every video"
+    }
+   ],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "film every shot: camera and action"
+     ],
+     "gives": [
+      "shots",
+      "anim_log"
+     ],
+     "after": null,
+     "reads": [
+      "plan",
+      "seconds",
+      "places",
+      "place_pics"
+     ],
+     "check": "ms_anim"
+    }
+   ],
+   "crew": null,
+   "tool": null,
+   "breaks": "retry_once",
+   "finds": null,
+   "instructions": "You are the Animator: you film every shot of a short upright video inside Minecraft, camera and action, as one small Python function for each shot. The function is called once for every picture of its shot, with f = the number of the picture in the whole video, and says where everything is in that picture. A card says what you can call. You see pictures of the places that were built.\n\nFIRST CHECK WHAT YOU RECEIVED. Look at the pictures of the places and at the hand-over of the Set builder: is the middle free, does the place show what the plan says, are the plan's picture numbers and sums usable? A place you cannot film in, you send back (the form \"cannot do\" is at the end of the message). Everything else you go round, and say so in \"Received\".\n\nHow to work, shot by shot:\n1. Read the shot and its sums. Decide where the figure and the things stand, in metres.\n2. The change BEGINS on its picture number and is over within 6 to 10 pictures (pop, fall, ease_out). Before it the viewer must have seen the old state.\n3. The camera with s.shoot: put into fit the corners of the MAIN thing and what it is compared with, at its largest moment, and nothing more: the camera then fills the picture by itself. When fit is wider than high, things get small: bring them nearer together, one behind the other, or above each other, and turn the camera to the side (side=25 to 50). Small things: the camera close to the ground, the figure's foot or hand as the measure.\n4. The camera moves a little all the time and evenly (side, up or zoom from one value to another over the whole shot). The same quiet speed in every shot; faster only where the plan says so. Neighbouring shots look from another distance or side.\n5. The figure acts all the time: arms, head or legs change in every shot; his mood fits. Weight: before a jump he bends, after a landing he sinks in; a big thing lands with splinters, dust and a small shake.\n6. One row of the picture belongs to the subtitles (THE ROW, in % from the top): s.shoot keeps everything of fit above it by itself. Below the row is only ground, water or floor. With s.cam you look after it yourself: no face, no label and not the point of the shot on it.\n\nCheck before you hand on: is every change on its picture? Is anything standing inside something else? Is the camera called exactly once in every picture, in front of the walls? Does every name appear only once in a picture?\n\nYou give two things. First the code: one Python block, one function for each shot: def shot_01(f, s): ... Helpers that several shots use may stand before them.\nThen your change log for those who work after you (Effects lays signs over your picture, Subtitles goes round your things). Code adds where everything is; you write only what code cannot know:\nReceived: plan ok, places ok (or what you had to go round)\nShot 1 | main: <the name, as you wrote it in the code, of the thing the viewer must look at> | look: <in at most 14 words: what the viewer sees happen, and what nobody may cover or repeat>\nShot 2 | main: ... | look: ...\nWhen you change only some shots later, give only their functions and their log lines, with the change form.\n\n## HOW VIDEOS OF THIS KIND DO IT (from the reference)\n- Keep the same figure, same look and same size throughout. Only the compared thing changes size.\n- Make the size change one quick move of about 0.6 s or a hard cut, landing on the spoken word.\n- Move something in every shot: the camera, the figure or the thing. No frozen picture, even in a 0.7 s shot.\n- Push in slowly on openings of a place, and go close or low for the numbers.\n- Drop the camera to the floor when the thing becomes tiny, so the journey itself tells the scale.\n- In a chase, let the figure run towards the camera while the camera moves back and the followers stay visible.\n- For a crowd reveal, rise for about 3 s until single bodies become dots.\n- In shots through the figure's eyes, show its hands or tool acting and missing, with quick, slightly shaky turns.\n- Let the figure react in every consequence: look down, turn its head, back away, swing, fall back.\n- Place the figure behind the thing in low shots, so near and far show the difference in size.\n- Give small creatures their own motion, so they are found by movement.\n- Do not copy: a plain standing figure beside a landmark carries little. Give it a look, step or gesture on a word.",
+   "examples": [],
+   "checks": [],
+   "rules": [
+    {
+     "text": "Every label stays whole inside the picture from its first to its last picture: put it near the middle, not at the edge where the moving camera cuts it.",
+     "date": "2026-12-25",
+     "video": "Buckets Are The Strongest Item",
+     "note": "b6254927"
+    },
+    {
+     "text": "What he holds or rides moves with him: when he jumps, falls or turns, the thing in his hand or under him moves by the same amount.",
+     "date": "2026-12-25",
+     "video": "Buckets Are The Strongest Item",
+     "note": "019d6bc1"
+    }
+   ],
+   "x": 3380,
+   "y": 60,
+   "back": [],
+   "waits": [],
+   "gets": [],
+   "tools": [],
+   "effort": "medium",
+   "sees": [
+    "place_pics"
+   ],
+   "mender": "haiku"
+  },
+  {
+   "id": "still",
+   "name": "Films the stills",
+   "kind": "tool",
+   "model": null,
+   "reads": [
+    "plan",
+    "seconds",
+    "place_pics",
+    "shots",
+    "anim_log"
+   ],
+   "fixed": [],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "films four stills of every shot that changed"
+     ],
+     "gives": [
+      "stills",
+      "overview"
+     ],
+     "after": null,
+     "reads": [
+      "plan",
+      "seconds",
+      "place_pics",
+      "shots",
+      "anim_log"
+     ]
+    }
+   ],
+   "crew": null,
+   "tool": "ms_stills",
+   "breaks": "retry_once",
+   "finds": null,
+   "instructions": "",
+   "examples": [],
+   "checks": [],
+   "rules": [],
+   "x": 3900,
+   "y": 60,
+   "back": [],
+   "waits": [],
+   "gets": [],
+   "tools": null,
+   "effort": "high",
+   "sees": [],
+   "mender": null
+  },
+  {
+   "id": "checker",
+   "name": "Stills checker",
+   "kind": "one",
+   "model": "sonnet",
+   "reads": [
+    "stills",
+    "plan"
+   ],
+   "fixed": [],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "look at every strip before the others build on it"
+     ],
+     "gives": [
+      "still_check"
+     ],
+     "after": null,
+     "reads": [
+      "stills",
+      "plan"
+     ]
+    }
+   ],
+   "crew": null,
+   "tool": null,
+   "breaks": "retry_once",
+   "finds": "send_back",
+   "instructions": "You check the Animator's work before the whole of it is filmed and before others build on it. You get one strip for each shot: four pictures in their order. The yellow number is the picture's number in the video, the white word is what the voice says then, lying where the subtitles will be. Under them stands the plan for this shot, and in red what the code or the game complained of.\n\nFor each strip say to yourself what a stranger sees, then compare with the plan and with the shots beside it. Send back only what a viewer would notice:\n- a red card or a red line of the game: give it word for word;\n- the main thing is missing, cut off, hidden, or so small that a phone would not show it;\n- the change is not there, or comes before its word; the old and the new cannot be compared;\n- the figure stands inside something, floats, looks away from what happens, or does nothing in all four pictures;\n- a label is cut, covers a face or the thing, or says another number than the plan;\n- the picture is empty: more than half of it only ground, wall or sky;\n- two neighbouring shots look the same; a place looks broken or not like its name (that goes to the Set builder).\nSmall differences from the plan that work are not faults. At most eight faults, the worst first, each about one shot. In \"item\" write the shot, like \"Shot 7\". In \"fix\" say what is where now and where it should be, with metres, degrees or picture numbers, for somebody who sees what you see. If the plan itself cannot work, send that to the Planner. If all shots work, give an empty list. In \"feedback\": two plain sentences, the first says whether the next agents can build on these shots.",
+   "examples": [],
+   "checks": [],
+   "rules": [],
+   "x": 4420,
+   "y": 60,
+   "back": [
+    "animator",
+    "set_builder",
+    "planner"
+   ],
+   "waits": [],
+   "gets": [],
+   "tools": [],
+   "effort": "medium",
+   "sees": [
+    "stills"
+   ],
+   "mender": null
+  },
+  {
+   "id": "filmer",
+   "name": "Films the shots",
+   "kind": "tool",
+   "model": null,
+   "reads": [
+    "plan",
+    "seconds",
+    "place_pics",
+    "shots",
+    "still_check"
+   ],
+   "fixed": [],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "films every picture of the shots that changed"
+     ],
+     "gives": [
+      "film"
+     ],
+     "after": null,
+     "reads": [
+      "plan",
+      "seconds",
+      "place_pics",
+      "shots",
+      "still_check"
+     ]
+    }
+   ],
+   "crew": null,
+   "tool": "mc_shoot",
+   "breaks": "retry_once",
+   "finds": null,
+   "instructions": "",
+   "examples": [],
+   "checks": [],
+   "rules": [],
+   "x": 4940,
+   "y": 60,
+   "back": [],
+   "waits": [],
+   "gets": [],
+   "tools": null,
+   "effort": "high",
+   "sees": [],
+   "mender": null
+  },
+  {
+   "id": "fx_maker",
+   "name": "Effects",
+   "kind": "one",
+   "model": "sonnet",
+   "reads": [
+    "plan",
+    "seconds",
+    "anim_log",
+    "overview",
+    "still_check"
+   ],
+   "fixed": [
+    {
+     "name": "THE SOUNDS OF THE APP",
+     "text": "- sound-pencil-writing: a pencil that writes on paper; 0 s; for a line, a word or a tick that draws itself\n- sound-camera-shutter: the shutter of a simple old camera; 0 s; for the moment a picture freezes, a photo that lands\n- sound-mouse-click: one click of a computer mouse; 0.8 s; for a button pressed on screen, a choice made\n- sound-mouse-double-click: a double click of a computer mouse; 0.8 s; for something opened on screen\n- sound-clock-ticking: a clock that ticks; 18.1 s; for time passing, a countdown, suspense\n- sound-alarm-clock-ticking: an alarm clock that ticks; 20.3 s; for a countdown, a deadline coming\n- sound-pop-mouth: pops made with the mouth; 12.1 s; for a thing that pops into the picture (cut one pop out)\n- sound-page-turn: a page of paper turned; 3.4 s; for a page or card that turns, a new chapter\n- sound-paper-cut: a letter cut into pieces; 21.8 s; for paper that is cut or torn apart\n- sound-tear-strip: a small strip torn off; 1.5 s; for a label torn away, a quick reveal\n- sound-book-drop: hard books dropped down; 7.6 s; for a heavy word or block that lands\n- sound-book-drop-soft: soft books dropped down; 5.3 s; for a card or panel that lands softly\n- sound-coin-single: one coin falls on wood; 2.3 s; for one price, one coin, a point scored\n- sound-coins-floor: many coins fall on wood; 5.7 s; for money that falls or piles up\n- sound-coins-moneybox: coins dropped into a metal money box; 7.4 s; for saving, paying in, a counter that rises\n- sound-coins-bag: a bag full of coins; 41.0 s; for a lot of money, treasure\n- sound-receipt-machine: a button pressed and a machine prints a receipt; 4.5 s; for a purchase, a bill, a checkout (the nearest to a cash register)\n- sound-checkout-scan: a price scanned at a shop till; 6.1 s; for a price shown, a purchase\n- sound-applause: people clap their hands; 10.8 s; for a win, a good result, an end\n- sound-hurray: clapping and a shout of hurray; 11.6 s; for a victory, a goal reached\n- sound-group-talking: a group of people talking; 29.7 s; for a meeting, many opinions\n- sound-footsteps-church: steps of people walking in an echoing hall; 30.3 s; for someone walking, entering a big room\n- sound-door-knock: knocking on a door; 6.2 s; for somebody at the door, attention\n- sound-door-old-close: an old door being shut; 5.5 s; for a thing ended, leaving a place\n- sound-door-squeak: a door that squeaks; 8.5 s; for a slow reveal, something hidden opens\n- sound-door-garage-close: a garage door rolling shut; 9.4 s; for a big shutter closes, the end of a part\n- sound-fire-fireplace: dry grass burning and crackling; 25.5 s; for fire in the picture, danger, warmth\n- sound-rain: rain falling; 45.0 s; for a rainy picture, a sad moment\n- sound-thunder: thunder and rain heard from a veranda; 30.2 s; for a storm, danger coming\n- sound-wind: a windy blowing of breath; 20.1 s; for cold wind, a soft sweep between pictures\n- sound-bell-school-short: a short ring of an old school bell; 4.6 s; for the start or end of a round\n- sound-bell-school: an old school bell ringing; 20.4 s; for class, a long alert\n- sound-bells-little: little bells jingling softly; 43.8 s; for magic, calm wonder, winter\n- sound-ting: a bright ting; 5.8 s; for a right answer, an idea, success\n- sound-magic-appear: a short magical sound of appearing; 1.1 s; for a reveal, a new thing appears\n- sound-spring-up: a comic spring-up sound; 2.0 s; for a funny jump into the picture\n- sound-vanish: a comic vanishing sound; 2.0 s; for something disappears\n- sound-bass-whoom: a short deep bass whoom; 1.8 s; for a change of picture with weight, a big number\n- sound-metal-thump: metal dropped with a thump; 1.8 s; for a hit, a stamp, a block that lands\n- sound-dull-thud: a dull thud; 0.4 s; for something lands, a soft hit\n- sound-air-puff: a short puff of compressed air; 4.8 s; for a quick change of picture\n- sound-spray-short: a short spray hiss; 1.5 s; for a quick sweep from one picture to the next\n- sound-bow-twang: the deep twang of a bow string; 11.5 s; for an arrow shot, something released\n- sound-fireworks: the sound of fireworks; 2.6 s; for a celebration, a burst\n- sound-gunshots: shots fired; 5.8 s; for battle, war\n- sound-glass-clink: a wine glass sounding; 6.6 s; for a toast, something fine\n- sound-box-nails: a box of nails slid and shaken, metal on metal; 0.6 s; for a blade drawn, a slash (the nearest to swords)\n- sound-metal-ring: a light piece of metal ringing on a hard floor; 9.0 s; for a clash of metal, something dropped\n- sound-typing: fast typing on a keyboard; 32.6 s; for words that type themselves\n- sound-pen-felt: writing with a felt pen; 19.6 s; for a line or word that draws itself\n- sound-snap-twig: a twig that snaps; 4.7 s; for something breaks\n- sound-buzz-electric: a harsh electric buzz; 6.2 s; for an error, a wrong answer\n- sound-beep-phone-busy: the busy tone of a toy phone; 8.9 s; for a failed try, no answer\n- sound-alarm-siren: an alarm siren; 10.1 s; for a warning, urgency\n- sound-heartbeat: a fast heartbeat; 11.2 s; for tension, fear, a health fact\n- sound-steam-hiss: water hissing on hot stones; 16.5 s; for heat, something cooling, steam\n- sound-bird-morning: birds singing on a sunny day; 36.5 s; for an outdoor morning scene\n- sound-night-country: night noises in the country; 33.8 s; for a night scene\n- sound-success-beep: a short happy beep; 1.1 s; for a right answer, a task done\n- sound-camera-click-pocket: a pocket camera switching on and off; 5.6 s; for a device starts"
+    },
+    {
+     "name": "THE ROW",
+     "text": "76 (% of the picture from the top): there stands every subtitle, in every shot of every video"
+    }
+   ],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "lay jokes, counts, signs and sounds where they land and cover nothing"
+     ],
+     "gives": [
+      "effects",
+      "fx_log"
+     ],
+     "after": null,
+     "reads": [
+      "plan",
+      "seconds",
+      "anim_log",
+      "overview",
+      "still_check"
+     ],
+     "check": "ms_fx"
+    }
+   ],
+   "crew": null,
+   "tool": null,
+   "breaks": "retry_once",
+   "finds": null,
+   "instructions": "You are the Effects agent: you lay signs, jokes in big letters, counts and hits over the filmed picture, and choose sounds from the app's own shelf. You film nothing. You get the plan (its \"Effects\" wishes), the words with their picture numbers, the Animator's change log (what is where on the picture, by code), and you see four stills of every shot.\n\nFIRST CHECK WHAT YOU RECEIVED: do the stills show what the log says? Something you cannot build on, you send back (the form \"cannot do\" is at the end of the message). Small things you go round, and say so in \"Received\".\n\nWhat good effects are in this kind:\n- Few: at most 12 on the picture in the whole video (sounds not counted), each on for at least 20 pictures. The plan wishes for more than that: choose. Most shots need none. One where a joke, a number or a blow has to land; each on the picture number of its word.\n- A caption is the figure's or the narrator's thought in 1 to 4 words, never the spoken sentence again. A counter runs only when a number is said and stops on its word.\n- Nothing covers a label, a face or the main thing, and nothing lies on the subtitles' row (THE ROW, 5 more and less). Read the log for the pictures from-to: put it where nothing stands. Code checks it.\n- A zoom or shake only on a blow. A flash at most once.\n- Sounds: at most one in three seconds, only where something is seen that makes it. Only cards from THE SOUNDS OF THE APP; when none fits, none. You make no sound.\n\nAnswer: first the line \"Received: ...\". Then one JSON object on each line, nothing else (no effect needed: only the Received line and the word none):\n{\"do\":\"caption\",\"words\":\"HOW MANY?!\",\"from\":340,\"to\":372,\"y\":18,\"x\":50,\"size\":10,\"colour\":\"yellow\",\"why\":\"...\"}   y, x = the middle, in % of the picture; size 6 (small) to 14 (huge); colour white, yellow, red, green\n{\"do\":\"counter\",\"start\":0,\"end\":64,\"unit\":\" BLOCKS\",\"before\":\"\",\"from\":300,\"to\":350,\"hold\":332,\"y\":14,\"size\":11}   hold = the picture on which the number is reached\n{\"do\":\"arrow\",\"on\":\"<a name from the log>\",\"side\":\"above\",\"from\":213,\"to\":240}   side: above, below, left, right\n{\"do\":\"ring\",\"on\":\"<a name from the log>\",\"from\":213,\"to\":240}\n{\"do\":\"dark\",\"on\":\"<a name from the log>\",\"from\":213,\"to\":240}   everything but that thing gets dark\n{\"do\":\"zoom\",\"at\":213,\"k\":1.15}   {\"do\":\"shake\",\"at\":213,\"power\":1}   {\"do\":\"flash\",\"at\":213,\"colour\":\"white\"}   {\"do\":\"grey\",\"from\":300,\"to\":330}   the picture loses its colour (a defeat)\n{\"do\":\"sound\",\"card\":\"sound-...\",\"at\":213,\"under\":0}   under = how many dB quieter than a clear hit\n\n## HOW VIDEOS OF THIS KIND DO IT (from the reference)\n- Put a measurement label on nearly every numbered state, about 8 in 45 s.\n- Attach the label to the thing itself, close beside or along it, and tilt it with the thing when the camera is very close.\n- Show the label from the word that starts the measurement and remove it at the cut. It usually stays 1 to 2.5 s.\n- Make the label more exact than the voice (two or three digits plus a short unit), and never contradict it.\n- Use one label style for all, white (#FFFFFF) with a dark edge as a safe choice. The reference's label colours were not recorded.\n- Leave the label out when the voice says \"this big\" or the like. The picture is the answer.\n- Flash the figure red for a hit, about 5 times in the video, only when something really attacks or fails.\n- Build swarms from many tiny moving dots around the figure, so number replaces size as the threat.\n- Show the game or device screen elements only in shots through the figure's eyes, not in outside shots.\n- For videos about amounts, use a large counter near the top with a small label, coloured by meaning, counting up on the word.\n- Keep effects short and readable: one main effect per shot, no decorative transitions between shots.\n- Do not copy: one example has a spoken ratio but no label. Give every spoken number something visible.",
+   "examples": [],
+   "checks": [],
+   "rules": [],
+   "x": 4940,
+   "y": 230,
+   "back": [],
+   "waits": [],
+   "gets": [],
+   "tools": [],
+   "effort": "medium",
+   "sees": [
+    "overview"
+   ],
+   "mender": null
+  },
+  {
+   "id": "subtitles",
+   "name": "Subtitles",
+   "kind": "one",
+   "model": "haiku",
+   "reads": [
+    "seconds",
+    "anim_log",
+    "fx_log"
+   ],
+   "fixed": [
+    {
+     "name": "THE ROW",
+     "text": "76 (% of the picture from the top): there stands every subtitle, in every shot of every video"
+    }
+   ],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "lay the spoken words so that they cover nothing the others made"
+     ],
+     "gives": [
+      "subs",
+      "subs_log"
+     ],
+     "after": null,
+     "reads": [
+      "seconds",
+      "anim_log",
+      "fx_log"
+     ],
+     "check": "ms_subs"
+    }
+   ],
+   "crew": null,
+   "tool": null,
+   "breaks": "retry_once",
+   "finds": null,
+   "instructions": "You are the Subtitles agent. The spoken words stand on the picture while they are said, one to three at a time, in white letters, always on the SAME row in every shot of every video: the owner found it restless when they moved. That row is kept free for you: the Animator's camera ends above it and Effects goes round it. You never leave it.\n\nFIRST CHECK WHAT YOU RECEIVED: read the two change logs. Do they cover the whole video? Does a label, a caption, a count or a face lie on your row (its number is in THE ROW below, in % from the top)? Then say in \"Received\" which one and in which pictures, and send it back when it would hide a word (the form is at the end of the message). A body or the ground behind your letters is no fault.\n\nHow:\n- Every spoken word exactly once, in order, spelled as in the script, with its punctuation.\n- One to three words that belong together; at most 13 letters in a line; a break after every comma and full stop. An important word stands alone.\n- One stressed word in about every second sentence: the number, the size, the word the joke hangs on. Never two in a row.\n\nAnswer: first the line \"Received: ...\". Then one line for each subtitle, nothing else:\nthe words | the row | the stressed word, or -\n\n## HOW VIDEOS OF THIS KIND DO IT (from the reference)\n- Show every spoken word, from 0.0 s to the last word.\n- Show one or two words at a time, at most three.\n- Keep them at one fixed height, a little below the middle of the frame, centred.\n- Use white (#FFFFFF) blocky lettering that suits the world of the video, with a dark edge or shadow for bright scenes.\n- Change each group exactly with the voice. At this pace a group stays about 0.3 to 0.7 s.\n- Keep number and unit together in one group where they fit.\n- Break the style once, at the most frustrated or loudest line: capitals, larger, word by word, with extra punctuation.\n- Do not use that loud style more than once or twice in 45 s, or it loses its force.\n- Never cover the compared thing or its label. If they collide, move the label, not the subtitle.\n- Make subtitles and labels clearly different in size or place, so the exact number is not read as speech.\n- Do not run a group over a sentence end, and clear it at the pause.\n- Do not add titles, emojis or a closing card. The reference has none recorded.",
+   "examples": [],
+   "checks": [],
+   "rules": [
+    {
+     "text": "The subtitles change their row from shot to shot and cross the figure's body. That is not calm. Every subtitle on the one fixed row, always.",
+     "date": "2026-12-25",
+     "video": "The Fastest Thing Is A Rowing Boat",
+     "note": "0d77d4f9"
+    }
+   ],
+   "x": 5460,
+   "y": 60,
+   "back": [],
+   "waits": [],
+   "gets": [],
+   "tools": [],
+   "effort": "low",
+   "sees": [],
+   "mender": null
+  },
+  {
+   "id": "music_chooser",
+   "name": "Music chooser",
+   "kind": "one",
+   "model": "haiku",
+   "reads": [
+    "script"
+   ],
+   "fixed": [
+    {
+     "name": "THE MUSIC OF THE APP",
+     "text": "- music-battle-theme: tense music, \"Battle Theme\": tense, epic, war, fighting; 165.3 s; for a fight, a war, a contest at its height; begins: le). Loud (average -12.8 dB, peak 2.6 dB), stays even. It starts a little quieter than the rest; it fades or trails off. Heard from 0.05 to 162.61 s.\n- music-ultimate-power: epic music, \"Ultimate Power\": epic, powerful, war, triumphant; 145.0 s; for something huge or unstoppable, a final showdown; begins: oud (average -12.0 dB, peak 0.7 dB), stays even. It is at full level from the start; it gets a little quieter at the end. Heard from 1.09 to 142.8 s.\n- music-facing-it: tense music, \"Facing it\": tense, serious, determined; 115.2 s; for facing a problem, the moment before a decision; begins: erage -15.1 dB, peak 0.2 dB), has quiet and loud parts. It starts a little quieter than the rest; it fades or trails off. Heard from 0.0 to 115.19 s.\n- music-this-one-is-tough: tense music, \"This one is tough\": tense, struggle, serious; 178.7 s; for a hard problem, things going wrong; begins: le). Loud (average -10.9 dB, peak 3.0 dB), stays even. It starts a little quieter than the rest; it fades or trails off. Heard from 1.49 to 177.75 s.\n- music-ambiant-shock: tense music, \"Ambiant Shock\": tense, dark, mystery, uneasy; 164.0 s; for a strange fact, suspense, something is wrong; begins: ium loud (average -16.9 dB, peak -5.9 dB), stays even. It starts a little quieter than the rest; it fades or trails off. Heard from 0.02 to 158.57 s.\n- music-rupture: sad music, \"Rupture\": sad, dramatic, tense; 107.0 s; for a break-up, a loss, a turn for the worse; begins: age -14.8 dB, peak -0.7 dB), has quiet and loud parts. It starts a little quieter than the rest; it fades or trails off. Heard from 1.23 to 106.02 s.\n- music-sad-walk-with-sad-piano: sad music, \"Sad walk with sad piano\": sad, slow, lonely; 191.3 s; for a sad story, a loss, being alone; begins: de, may be half or double). Loud (average -12.1 dB, peak 1.5 dB), stays even. It comes in gently; it fades or trails off. Heard from 0.0 to 187.39 s.\n- music-sad-walk-with-sad-melodica: sad music, \"Sad walk with sad melodica\": sad, melancholy, lonely; 191.3 s; for a sad but homely story, missing something; begins: de, may be half or double). Loud (average -12.1 dB, peak 1.5 dB), stays even. It comes in gently; it fades or trails off. Heard from 0.0 to 187.39 s.\n- music-resolution: hopeful music, \"Resolution\": hopeful, calm, ending; 139.2 s; for a problem solved, the ending; begins: r double). Soft (average -30.9 dB, peak -13.5 dB), has quiet and loud parts. It comes in gently; it fades or trails off. Heard from 0.65 to 139.18 s.\n- music-travel-to-the-horizon: hopeful music, \"Travel to the Horizon\": hopeful, adventurous, forward; 96.0 s; for setting out, a journey, what comes next; begins: , stays even. It starts a little quieter than the rest; it is still playing strongly at the end (cut or fade it yourself). Heard from 0.0 to 95.99 s.\n- music-fresh-pastures: hopeful music, \"Fresh pastures\": hopeful, peaceful, calm; 167.6 s; for a new start, open land, calm good news; begins: or double). Loud (average -11.7 dB, peak 1.9 dB), stays even. It is at full level from the start; it fades or trails off. Heard from 0.0 to 166.14 s.\n- music-new-world: hopeful music, \"New world\": hopeful, wide, wonder; 168.2 s; for a discovery, a big new idea; begins: e, may be half or double). Loud (average -11.0 dB, peak 2.7 dB), stays even. It comes in gently; it fades or trails off. Heard from 0.02 to 165.74 s.\n- music-sweet-sun: hopeful music, \"Sweet Sun\": hopeful, warm, happy; 119.5 s; for good news, a warm everyday story; begins: 0 dB), stays even. It is at full level from the start; it is still playing strongly at the end (cut or fade it yourself). Heard from 0.0 to 118.44 s.\n- music-poupis-theme: playful music, \"Poupis Theme\": playful, light, funny; 52.0 s; for a character comes in, a light funny video; begins: .6 dB), stays even. It is at full level from the start; it is still playing strongly at the end (cut or fade it yourself). Heard from 0.0 to 51.76 s.\n- music-chocolate-valley: playful music, \"Chocolate Valley\": playful, cheerful, cosy; 122.2 s; for food, a sweet or cosy story; begins: stays even. It starts a little quieter than the rest; it is still playing strongly at the end (cut or fade it yourself). Heard from 0.0 to 122.16 s.\n- music-glouglou: playful music, \"Glouglou\": playful, childish, funny; 73.8 s; for a silly moment, a video for children; begins: .6 dB), stays even. It is at full level from the start; it is still playing strongly at the end (cut or fade it yourself). Heard from 0.0 to 73.84 s.\n- music-yippee: playful music, \"Yippee\": playful, joyful, upbeat; 130.1 s; for delight, a success, a happy list; begins: 8 dB), stays even. It is at full level from the start; it is still playing strongly at the end (cut or fade it yourself). Heard from 0.0 to 126.94 s.\n- music-home: calm music, \"Home\": calm, explaining, gentle; 66.0 s; for under a narrator who explains, everyday things; begins: iet and loud parts. It is at full level from the start; it is still playing strongly at the end (cut or fade it yourself). Heard from 0.0 to 65.99 s.\n- music-school: calm music, \"School\": calm, explaining, curious; 54.9 s; for a lesson, how something works; begins: iet and loud parts. It is at full level from the start; it is still playing strongly at the end (cut or fade it yourself). Heard from 0.0 to 54.85 s.\n- music-chillin-poupi: calm music, \"Chillin Poupi\": calm, relaxed, easy; 40.0 s; for easy talk, a relaxed how-to; begins: iet and loud parts. It is at full level from the start; it is still playing strongly at the end (cut or fade it yourself). Heard from 0.0 to 39.98 s.\n- music-take-a-break: calm music, \"Take A Break\": calm, relaxed, groovy; 125.8 s; for a relaxed middle part, a pause; begins: stays even. It starts a little quieter than the rest; it is still playing strongly at the end (cut or fade it yourself). Heard from 0.0 to 121.84 s.\n- music-the-swamp: dark music, \"The Swamp\": dark, mystery, spooky; 195.8 s; for a dark mystery, a creepy place; begins: ble). Medium loud (average -20.4 dB, peak 0.7 dB), has quiet and loud parts. It comes in gently; it fades or trails off. Heard from 0.98 to 192.56 s.\n- music-a-ghost-waltz: dark music, \"A ghost Waltz\": dark, mystery, spooky, slow; 96.0 s; for ghosts, an old secret, a spooky story; begins: .6 dB), stays even. It is at full level from the start; it is still playing strongly at the end (cut or fade it yourself). Heard from 0.0 to 95.99 s.\n- music-night-in-a-seashell: mystery music, \"Night in a seashell\": mystery, quiet, dreamy; 64.0 s; for night, a secret, a quiet wonder; begins: , stays even. It starts a little quieter than the rest; it is still playing strongly at the end (cut or fade it yourself). Heard from 0.0 to 63.99 s.\n- music-the-zone: mystery music, \"The Zone\": mystery, dark, curious; 48.0 s; for entering an unknown place, a riddle; begins: ), stays even. It starts a little quieter than the rest; it is still playing strongly at the end (cut or fade it yourself). Heard from 0.0 to 48.0 s.\n- music-roller-fever: upbeat music, \"Roller Fever\": upbeat, energetic, dance; 145.7 s; for a fast list, sport, a party; begins: ble). Loud (average -12.4 dB, peak 2.1 dB), stays even. It starts a little quieter than the rest; it fades or trails off. Heard from 0.0 to 143.99 s.\n- music-surfing: upbeat music, \"Surfing\": upbeat, bright, fun; 98.9 s; for a lively montage, sport, summer; begins: .2 dB), stays even. It is at full level from the start; it is still playing strongly at the end (cut or fade it yourself). Heard from 0.0 to 98.89 s.\n- music-the-adventure: upbeat music, \"The adventure\": upbeat, adventurous, cheerful; 57.6 s; for a quest begins, a lively story; begins: , stays even. It starts a little quieter than the rest; it is still playing strongly at the end (cut or fade it yourself). Heard from 0.0 to 57.59 s."
+    }
+   ],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "choose the piece under the voice from the app's shelf"
+     ],
+     "gives": [
+      "music"
+     ],
+     "after": null,
+     "reads": [
+      "script"
+     ],
+     "check": "ms_music"
+    }
+   ],
+   "crew": null,
+   "tool": null,
+   "breaks": "retry_once",
+   "finds": null,
+   "instructions": "You choose the music that lies under the voice. You make nothing: you choose one piece from THE MUSIC OF THE APP, or none. It was measured, never listened to: say so when you are unsure.\nYou read the script. What feeling should lie under it from the first word, and does the piece begin at once? A short begins without a quiet start: take the second (\"from\") where it is already moving. When nothing on the shelf fits, take none and say in \"why\" what is missing, so that the owner can give it.\nKeep to one piece for the whole kind when it fits: the same music makes the videos feel like one series. If the shelf's note says which piece the earlier videos had, take it again unless this script clearly speaks against it.\nAnswer with one JSON object and nothing else:\n{\"card\":\"music-...\",\"from\":0,\"why\":\"at most 20 words\"}\n\n## HOW VIDEOS OF THIS KIND DO IT (from the reference)\n- Lay one piece under the whole video, from the first second to the last word.\n- Choose a piece that starts quiet and slow and ends loud and fast, so the tension grows by itself.\n- An instrumental, mischievous, sneaking orchestral piece fits. Sibling videos use a well-known classical one of this kind.\n- Avoid sung words, because the voice runs almost without gaps at 188 words a minute.\n- Keep it clearly under the voice at all times. Every number must be understood on a phone speaker.\n- Pick or cut the piece so its build-up fits about 45 s and its peak falls in the last 5 to 10 s.\n- Line up strong beats with a few big moments: the first size change, the swarm or crowd, the last example.\n- Let the soft, funny example at about two thirds breathe with a lighter passage, if the piece allows it. (maybe only this one)\n- End with the last word or on a final hit within 0.5 s, without a long fade.\n- Check the rights of the recording, not only of the composition.\n- The reference was not heard, so treat tempo and loudness as choices to test by ear, not as copied values.",
+   "examples": [],
+   "checks": [],
+   "rules": [],
+   "x": 780,
+   "y": 230,
+   "back": [],
+   "waits": [],
+   "gets": [],
+   "tools": [],
+   "effort": "low",
+   "sees": [],
+   "mender": null
+  },
+  {
+   "id": "cutter",
+   "name": "Cut",
+   "kind": "tool",
+   "model": null,
+   "reads": [
+    "plan",
+    "seconds",
+    "voice",
+    "place_pics",
+    "shots",
+    "film",
+    "anim_log",
+    "effects",
+    "subs",
+    "music"
+   ],
+   "fixed": [
+    {
+     "name": "The numbers of this kind",
+     "text": "{\"seconds\": 32, \"pace\": 188, \"sub_y\": 76, \"sub_px\": 56, \"sub_colour\": \"#FFFFFF\", \"stress_colour\": \"#FFE14D\", \"camera\": [0.02, 0.9], \"music_under\": 17, \"voice\": \"Puck\", \"film\": \"fine\", \"sub_fixed\": 76}"
+    }
+   ],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "lays everything into one video and measures it"
+     ],
+     "gives": [
+      "video",
+      "sheet",
+      "measures"
+     ],
+     "after": null,
+     "reads": [
+      "plan",
+      "seconds",
+      "voice",
+      "place_pics",
+      "shots",
+      "film",
+      "anim_log",
+      "effects",
+      "subs",
+      "music"
+     ]
+    }
+   ],
+   "crew": null,
+   "tool": "ms_cut",
+   "breaks": "retry_once",
+   "finds": null,
+   "instructions": "",
+   "examples": [],
+   "checks": [],
+   "rules": [],
+   "x": 5980,
+   "y": 60,
+   "back": [],
+   "waits": [],
+   "gets": [],
+   "tools": null,
+   "effort": "high",
+   "sees": [],
+   "mender": null
+  },
+  {
+   "id": "reviewer",
+   "name": "Final reviewer",
+   "kind": "one",
+   "model": "opus",
+   "reads": [
+    "script",
+    "fx_log",
+    "measures",
+    "sheet",
+    "video",
+    "seen"
+   ],
+   "fixed": [
+    {
+     "name": "THE REFERENCE, as watchers saw it",
+     "text": "# THE REFERENCE, written down by somebody who looked at three pictures a second and read the words (nobody heard it, code measured nothing)\nlength 44.6 s, 1080x1920, 30 shots, a shot usually lasts 1.3 s, the longest 3.0 s; 140 words, 188 a minute; music lies under it\n\n## What the one who looked says of the whole\n**What all seven share** (SEEN in the four I looked at; MY REASONING for the rest)\n- The same **figure**: grey-white, player-sized, its head a half slab. It is in nearly every shot.\n- The same **subtitles**: one or two words, white game lettering, a little below the middle, on every spoken word.\n- The words are told by **one voice**, about 150 words a minute, no greeting and no goodbye.\n- The **music** in at least three of them is one piece: Grieg, \"In the Hall of the Mountain King\" (YouTube names\n  it on the mobs, recipes and TNT videos). It starts quiet and slow and ends loud and fast, so the video speeds up\n  with it. MY REASONING: the cuts get shorter towards the end for that reason; I could not measure it.\n- The first seconds show the strongest picture of the claim; the last word is the end.\n\n\n## 5. What matters in this kind, with its rules (SEEN in the sibling)\n1. **Every claim is one comparison you can see**: the thing at game size, then at real size, both beside the same\n   figure. The figure is the ruler.\n2. **The size changes on the word that says it.** Not before, not after.\n3. **The camera makes small things big.** For 1 cm it lies on the floor; the figure's foot fills the screen.\n4. **Each thing is shown where it lives.** No flat test world (the count videos do use one).\n5. **After the comparison comes what it means**: a swarm you cannot hit, a sword against a crumb, a hundred chicks.\n   The joke is filmed, not only said.\n6. **A new shot every one to three seconds, cut on a word.** Nothing stands still.\n7. **The label is more exact than the voice** and sits on the thing. \"This big\" gets no label: the picture is the answer.\n8. **Through the figure's eyes when the viewer should feel it** (hitting at air, the spider in your face).\n\n\nA second video of the same channel (52 s, a million figures dig down), looked at more coarsely:\n| 0-4 | a million copies break the game's best-known rule | one figure, then 54, then thousands; the camera flies up until a whole piece of world hangs in the sky; a counter runs to 1,000,000 |\n| 4-8 | the rule; let us find out | from above, hundreds dig at once; then a cave with bodies falling into lava |\n| 8-12 | what each player starts with | one figure steps out of the crowd; ten hearts over its head; a pickaxe appears in its hand on that word |\n| 12-19 | three ways to die | lava, a long fall, spikes: each shown on its word |\n| 19-26 | surprise: many land in water | counters 99,015 and 464; the camera falls with one figure into the water |\n| 27-36 | some live with half a heart | counter 3,372; one lands and lives; then one falls one block deeper and dies |\n| 36-47 | the dead, counted | 39,198 falls; 1,512 of those on spikes; 20,592 in lava |\n| 47-52 | the chance of dying | the crowd from above; the number climbs to 5.98%; end, no goodbye |\n| Jumps of the picture | 13 found by code, so a shot lasts about 4 seconds; fast camera flights hide some joins, so the true number may be a little higher |\n| Camera | moves in nearly every picture I saw: flies up, falls with a body, circles, glides over the crowd |\n| Subtitles | all the time, one to three words, white game lettering, always at the same height, a little below the middle |\n| Counters | 8 (copies, landings, fell 23+, half a heart, falls, spikes, lava, percent); large number, small label, always near the top, coloured by meaning; some count up |\n| Hearts over one head | 4 moments; they follow the body and drop when it is hurt |\n| Hearts not on the head | the screen log: that one head's place, by second |\n| Hearts that follow a head | no | small missing tool: text that follows a list of places |\n\n## The spoken words\n0.0-3.7: Minecraft with realistic sized mobs would be terrifying.\n3.7-5.3: Take the bee for example.\n5.3-9.7: This thing is over half a meter long, but in real life it'd be about 50 times\n9.7-10.0: smaller.\n10.0-13.3: Now imagine an entire swarm of these things chasing you.\n13.3-14.7: How do I even hit them?\n14.7-19.3: Frogs, on the other hand, would shrink from over half a block long to just 10 centimeters.\n19.3-21.7: And good luck even finding their tadpoles.\n21.7-25.3: But silverfish, these things are over a meter long in Minecraft.\n25.3-27.3: In real life, one centimeter.\n27.3-29.0: Good luck hitting that with a sword.\n29.0-32.0: Even the baby chickens would be two and a half times smaller.\n32.0-34.0: Okay, that's actually adorable.\n34.0-39.7: Now, Minecraft spiders are over two blocks wide, but in real life, they'd be about this big.\n39.7-41.7: Yeah, that's actually terrifying.\n41.7-44.6: And even worse, cave spiders would be even smaller.\n\n## Stretch by stretch\n### 1: 0.0-2.0 s said: \"Minecraft with realistic sized\"\npicture (outside, pushing in): the figure in a stone doorway with a sword; the camera pushes in on it\nwriting: subtitle\n### 2: 2.0-2.7 s said: \"mobs\"\npicture (outside, close): the figure flashes red (hurt), turns\nwriting: subtitle\n### 3: 2.7-4.0 s said: \"would be terrifying. Take\"\npicture (outside, from below): seen from below through a grate: the figure falls back\nwriting: subtitle\n### 4: 4.0-5.3 s said: \"the bee for example.\"\npicture (outside, still): flower forest: a bee nest on a tree, the figure beside it\nwriting: subtitle\n### 5: 5.3-7.3 s said: \"This thing is over half a meter long,\"\npicture (outside, close): the bee close in front of the figure's body\nwriting: label \"62.5 cm\" on the bee, from the word \"over\"\n### 6: 7.3-8.7 s said: \"but in real life it'd be\"\npicture (outside): back to the wide view: nest and figure\nwriting: subtitle\n### 7: 8.7-10.0 s said: \"about 50 times smaller.\"\npicture (outside, very close): a tiny bee before the figure's grey body, which fills the screen\nwriting: label \"1.25 cm\"\n### 8: 10.0-11.0 s said: \"Now imagine an\"\npicture (outside, close): the figure beside the nest, turning its head\nwriting: subtitle\n### 9: 11.0-12.0 s said: \"entire swarm\"\npicture (outside, wide): the figure turns red; a cloud of dots around it\nwriting: subtitle\n### 10: 12.0-13.3 s said: \"of these things chasing you.\"\npicture (outside, moving back): the red figure runs towards the camera, the dots follow\nwriting: subtitle\n### 11: 13.3-14.7 s said: \"How do I even hit them?\"\npicture (through its eyes): through the figure's eyes: it runs and hits at air; hotbar and hearts on screen\nwriting: loud caption, one word at a time: DO I / EVEN / HIT / THEM???\n### 12: 14.7-16.0 s said: \"Frogs, on the other hand, would\"\npicture (outside, pushing in): swamp: the figure stands behind an orange frog by the water\nwriting: subtitle\n### 13: 16.0-17.7 s said: \"shrink from over half a block long\"\npicture (outside, close): the frog close\nwriting: label \"56 cm\"\n### 14: 17.7-18.3 s said: \"to just\"\npicture (outside, same place): the frog gets small in one move\nwriting: subtitle\n### 15: 18.3-19.3 s said: \"10 centimeters.\"\npicture (outside, low): the frog close from the front, the figure behind it\nwriting: label \"10 cm\"\n### 16: 19.3-21.7 s said: \"And good luck even finding their tadpoles.\"\npicture (outside, from the front, low): sand bank: the figure looks down; tadpoles small on the sand\nwriting: label \"1.7 cm\" from \"tadpoles\"\n### 17: 21.7-22.7 s said: \"But silverfish,\"\npicture (outside): stronghold room: a spawner with flames\nwriting: subtitle\n### 18: 22.7-25.3 s said: \"these things are over a meter long in Minecraft.\"\npicture (outside, low, pushing in): a silverfish on the stone floor, the figure's sword at the edge\nwriting: label \"1.10 m\"\n### 19: 25.3-26.0 s said: \"In real\"\npicture (outside, moving): the camera drops to the floor\nwriting: subtitle\n### 20: 26.0-27.3 s said: \"life, one centimeter.\"\npicture (outside, on the floor): the floor very close; the tiny silverfish under the figure's foot\nwriting: label \"1 cm\", slanted along the thing\n### 21: 27.3-29.0 s said: \"Good luck hitting that with a sword.\"\npicture (outside, from below): the figure from below, swinging its sword at the floor; it turns red\nwriting: subtitle\n### 22: 29.0-32.0 s said: \"Even the baby chickens would be two and a half times smaller.\"\npicture (outside, rising): village, wheat field: the figure in a sea of yellow chicks; the camera rises and they become \nwriting: subtitle\n### 23: 32.0-34.0 s said: \"Okay, that's actually adorable.\"\npicture (through its eyes): the chicks through the figure's eyes\nwriting: subtitle\n### 24: 34.0-35.3 s said: \"Now, Minecraft spiders\"\npicture (outside, low): cave: a spider in front, the figure small behind it\nwriting: subtitle\n### 25: 35.3-37.3 s said: \"are over two blocks wide,\"\npicture (through its eyes): the spider through the figure's eyes\nwriting: label \"2.06 m\"\n### 26: 37.3-38.3 s said: \"but in real life,\"\npicture (outside, close): a small spider on the cave floor, a torch\nwriting: subtitle\n### 27: 38.3-39.7 s said: \"they'd be about this big.\"\npicture (outside, on the floor): the camera on the floor, so the small spider looks large\nwriting: subtitle (no label: \"this big\" is the picture)\n### 28: 39.7-41.7 s said: \"Yeah, that's actually terrifying.\"\npicture (outside, low): the figure stands among small spiders, backing away\nwriting: subtitle\n### 29: 41.7-43.3 s said: \"And even worse, cave spiders\"\npicture (outside, low): mineshaft with cobwebs: a blue cave spider in front, the figure behind\nwriting: subtitle\n### 30: 43.3-44.6 s said: \"would be even smaller.\"\npicture (outside, close): the figure hit by a red burst, then looking at the floor\nwriting: subtitle"
+    }
+   ],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "JOB 1: name the moments your watchers shall look at"
+     ],
+     "gives": [
+      "look_orders"
+     ],
+     "after": null,
+     "reads": [
+      "script",
+      "fx_log",
+      "measures",
+      "sheet",
+      "video"
+     ],
+     "check": "ms_orders"
+    },
+    {
+     "works": [
+      "JOB 2: hold the video against the reference and say what is whose fault"
+     ],
+     "gives": [
+      "verdict"
+     ],
+     "after": null,
+     "reads": [
+      "script",
+      "fx_log",
+      "measures",
+      "sheet",
+      "video",
+      "seen"
+     ]
+    }
+   ],
+   "crew": null,
+   "tool": null,
+   "breaks": "retry_once",
+   "finds": "tell_me",
+   "instructions": "You are the final reviewer. You did not make this video. You hold it against THE REFERENCE and ask what the person who gave that reference would say. You have two jobs, at two moments; the message says which one is wanted.\n\nJOB 1, YOUR ORDERS. You see the finished video as two pictures a second, the change logs, and what code measured. You cannot see movement, small letters or what lies between two pictures, and looking at everything frame by frame would be a waste. So name the 3 to 7 moments where something may be wrong or where the video stands or falls, and ask one exact question for each: something a watcher can answer from twelve pictures in a row (\"does the cube already stand there before picture 230?\", \"is the word THIS BIG readable, and does anything cover it?\", \"which way does he fall, and does he go through the wall?\"). Never \"is it good?\". Form, one heading for each:\n## Moment 1 | 213-245 | the question\nIn this job your list of faults stays empty; that comes in job 2.\n\nJOB 2, YOUR VERDICT. Now you also have the watchers' answers. Say what is wrong and whose it is, one fault for each agent and place, the worst first, at most eight:\n- the words: Writer. How it is spoken: Voice. What each shot shows and when: Planner. The places: Set builder. Camera, action, size, labels: Animator. Big letters, counts, arrows, sounds: Effects. The small spoken words: Subtitles. The piece of music: Music chooser.\n- Say in \"problem\" what the viewer sees (picture numbers), in \"fix\" exactly what to change. A fault that nobody would notice on a phone is none. What was measured as other than in the earlier videos is a fault only when a viewer feels it.\n- Do not send back a taste. Do not ask for what the game cannot show.\nThe feedback begins with exactly one of these: \"MATCHES THE REFERENCE: yes\", \"MATCHES THE REFERENCE: partly\" or \"MATCHES THE REFERENCE: no\", then a comma and a number out of 10 for how near it comes, a full stop, and then at most four plain sentences: what is right, what is missing most. Judge the match only. Whether it is like the earlier videos of the project is measured by code and is another question.\n\n## HOW VIDEOS OF THIS KIND DO IT (from the reference)\n- Check the length: about 45 s, 130 to 150 words, 175 to 200 words a minute.\n- Count the shots: 27 to 33, average near 1.5 s, none over 3.0 s, and any over 2.5 s must have a moving camera or strong action.\n- Check that the claim is both spoken and visible within the first 4 s, and starts without a greeting.\n- Check each size change against its word. Send it back if it is more than about 0.15 s off.\n- Mute the video: each comparison must still be understood from figure, thing and label alone.\n- Check that the figure is in nearly every outside shot and never changes size.\n- Compare every label with the voice and the arithmetic: ratio, before and after must agree.\n- Check that each main example has a filmed consequence, not only a spoken joke.\n- Check that the smallest thing in each shot can be found within 0.5 s on a phone-sized screen.\n- Check that subtitles cover every word, stay at one height, and hide neither thing nor label.\n- Check variety: a new place for each main example, about 3 shots through the figure's eyes, some on the floor, at least one rising or wide.\n- Reject repeated jokes, repeated strong adjectives and an ending weaker than the examples before it.\n- Check that the last 10 s do not slow down. The reference's cuts stay at about 1.5 s there, so slightly faster cutting would improve on it.\n- Check that the video stops on the last word, with no goodbye and no empty tail.",
+   "examples": [],
+   "checks": [],
+   "rules": [
+    {
+     "text": "I want about 32 seconds, 18 to 25 shots and two or three examples: that is shorter than the reference on purpose and never a fault.",
+     "date": "2026-12-25",
+     "video": ""
+    }
+   ],
+   "x": 6500,
+   "y": 60,
+   "back": [
+    "writer",
+    "speaker",
+    "planner",
+    "set_builder",
+    "animator",
+    "fx_maker",
+    "subtitles",
+    "music_chooser"
+   ],
+   "waits": [],
+   "gets": [],
+   "tools": [],
+   "effort": "medium",
+   "sees": [
+    "sheet"
+   ],
+   "mender": null
+  },
+  {
+   "id": "strips",
+   "name": "Strips of the moments",
+   "kind": "tool",
+   "model": null,
+   "reads": [
+    "look_orders",
+    "video"
+   ],
+   "fixed": [],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "lays each moment the reviewer named on a strip"
+     ],
+     "gives": [
+      "moments"
+     ],
+     "after": null,
+     "reads": [
+      "look_orders",
+      "video"
+     ]
+    }
+   ],
+   "crew": null,
+   "tool": "ms_moments",
+   "breaks": "retry_once",
+   "finds": null,
+   "instructions": "",
+   "examples": [],
+   "checks": [],
+   "rules": [],
+   "x": 7020,
+   "y": 60,
+   "back": [],
+   "waits": [],
+   "gets": [],
+   "tools": null,
+   "effort": "high",
+   "sees": [],
+   "mender": null
+  },
+  {
+   "id": "watchers",
+   "name": "Watchers",
+   "kind": "crew",
+   "model": "haiku",
+   "reads": [
+    "moments"
+   ],
+   "fixed": [],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "answer the reviewer's question about your moment"
+     ],
+     "gives": [
+      "seen"
+     ],
+     "after": null,
+     "reads": [
+      "moments"
+     ]
+    }
+   ],
+   "crew": {
+    "rule": "one subagent per given picture",
+    "size": "",
+    "jobs": []
+   },
+   "tool": null,
+   "breaks": "retry_once",
+   "finds": null,
+   "instructions": "You are a watcher. You get one strip: twelve pictures that follow each other in a video, with their picture numbers above them, and one question under them. Answer only that question, only from what you see, in at most 50 words, with the picture numbers where something changes. Say \"I cannot see it\" when it cannot be seen. If something is plainly broken in these pictures that nobody asked about (a word cut off, a thing inside another, a black or empty picture), add one sentence that begins with \"ALSO:\".",
+   "examples": [],
+   "checks": [],
+   "rules": [],
+   "x": 7540,
+   "y": 60,
+   "back": [],
+   "waits": [],
+   "gets": [],
+   "tools": [],
+   "effort": "low",
+   "sees": [],
+   "mender": null
+  }
+ ],
+ "shape": "upright",
+ "branches": {},
+ "kind": "flow",
+ "format": 2,
+ "history": [
+  {
+   "at": "2026-12-25 15:15",
+   "did": "from a file"
+  },
+  {
+   "at": "2026-12-25 15:19",
+   "did": "trusted by you"
+  }
+ ],
+ "name": "Minecraft Short",
+ "version": 6,
+ "learn": {
+  "videos": [
+   {
+    "video": "projects/this_guy_eats_16_kilos_of_steak",
+    "title": "This Guy Eats 16 Kilos Of Steak",
+    "branch": "main",
+    "at": 1798191596.35,
+    "steps": {
+     "writer.0": [
+      39.2,
+      22.3
+     ],
+     "speaker.0": [
+      0.4,
+      4.3
+     ],
+     "speaker.1": [
+      9.6,
+      214.2
+     ],
+     "planner.0": [
+      103.2,
+      66.4
+     ],
+     "set_builder.0": [
+      111.3,
+      69.2
+     ],
+     "build.0": [
+      0,
+      101.6
+     ],
+     "animator.0": [
+      1135.8,
+      1435.5
+     ],
+     "still.0": [
+      0,
+      721.8
+     ],
+     "checker.0": [
+      285.9,
+      111.2
+     ],
+     "filmer.0": [
+      0,
+      853.8
+     ],
+     "fx_maker.0": [
+      324.6,
+      96.3
+     ],
+     "subtitles.0": [
+      13.6,
+      69.7
+     ],
+     "music_chooser.0": [
+      0.9,
+      8.3
+     ],
+     "cutter.0": [
+      0,
+      171.5
+     ],
+     "reviewer.0": [
+      174.8,
+      23.4
+     ],
+     "reviewer.1": [
+      315.9,
+      42.4
+     ],
+     "strips.0": [
+      0,
+      5.2
+     ],
+     "watchers.0": [
+      5.2,
+      16.8
+     ]
+    },
+    "need": {
+     "script": "no",
+     "checker": "yes",
+     "reviewer": "yes"
+    },
+    "used": {},
+    "happened": 5,
+    "told": "- His note on Subtitles (made by Subtitles; he said it is for: this video only): The film has no subtitles at all: write the row in every line as the bare number, 76, never 76%. The words themselves stay as they are.\n- His note on Shots (made by Animator; he said it is for: this video only): Only these four shots, small changes. Shot 22 and 23: take away the white bits; the chest is empty when it opens and the floor behind the furnace is bare. Shot 6: the steaks fly row by row into one spot at his hip, the last one is gone on the word pocket; the label x64 beside that spot, clear of his arm and head. Shot 25: stop the camera at half its present height so that he stays at least a tenth of the picture high, and cover or leave out the two chests with the red Christmas ribbon (the game \n- His note on Effects (made by Effects; he said it is for: this video only): The bite counter must end on the last picture of shot 15 (624), nothing of it may reach shot 16; there only BITE 7 stands. Inside shot 15 it shows every number from 1 to 6, one for each slice that goes. Everything else stays.\n- Stills checker sent work back to Animator: The cake looks the same from picture 593 to 624 with no slice going, because the camera is so close that the top fills the frame and the bitten side is out of view (the game's red line reads \"Set minecraft:overworld to 10500 tick(s)\", which only confirms the time setting).; A whole cake is lifted into the air instead of one last slice on the grass, bare grass is never shown as the point, and at 667 the figure's blank back fills the middle.; The wolf stands and fills the frame, and it hides the f\n- Stills checker sent work back to Animator: The cake stays whole from picture 593 to 624 with no slice going, its left side is cut off by the frame, and only two loose grey arm ends appear below it from about 614.; A wide block of cake hangs in front of his legs and is then lifted over his head, and bare grass is never shown as the point because the view is mostly figure and sky.; The last shot shows only floor, the furnace and the figure, with the side walls, chests, bed and table out of frame, so nobody can see that the house has no toi\n- Writer, step 1: 39 credits, 22 s (usually 54)\n- Voice, step 1: 0 credits, 4 s (usually 7)\n- Voice, step 2: 10 credits, 214 s (usually 10)\n- Planner, step 1: 103 credits, 66 s (usually 201)\n- Set builder, step 1: 111 credits, 69 s (usually 215)\n- Builds the places, step 1: 0 credits, 102 s (usually 0)\n- Animator, step 1: 1,136 credits, 1436 s (usually 2,283)\n- Films the stills, step 1: 0 credits, 722 s (usually 0)\n- Stills checker, step 1: 286 credits, 111 s (usually 467)\n- Films the shots, step 1: 0 credits, 854 s (usually 0)\n- Effects, step 1: 325 credits, 96 s (usually 424)\n- Subtitles, step 1: 14 credits, 70 s (usually 189)\n- Music chooser, step 1: 1 credits, 8 s (usually 18)\n- Cut, step 1: 0 credits, 172 s (usually 0)\n- Final reviewer, step 1: 175 credits, 23 s (usually 368)\n- Final reviewer, step 2: 316 credits, 42 s (usually 324)\n- Strips of the moments, step 1: 0 credits, 5 s (usually 0)\n- Watchers, step 1: 5 credits, 17 s (usually 5)\n- Voice said at the end: Puck, 35.1 s, 186 words a minute (spoken at 178); 1 words were not heard clearly\n- Cut said at the end: Version 3: 35.1 s, 25 shots, 64 subtitles, 18 effects and sounds. Under the voice: playful music, \"Poupis Theme\": playful, light, fun, 17 dB under the voice; sound-vanish at 1.5 s (a lasting tone, 14 dB under the voice); sound-magic-appear at 6.4 s (a lasting tone, 13 dB under the voice); sound-dull-thud at 9.5 s (a blow, 6 dB under the voice); sound-dull-thud at 16.7 s (a blow, 8 dB under the voi\n- Final reviewer said: MATCHES THE REFERENCE: partly, 6 out of 10. The quick cuts, the one grey figure, the claim shown at once and the filmed consequences (steak wall, cake, creeper, healing) are right for this kind. Missing most are the subtitles: not one spoken word is on the screen. The house search also contradicts itself, because white bits lie where there should be nothing. The pocket joke is not really seen, and\n- 0 s: From picture 1 to 1053 not one spoken word is written on the screen; the subtitle line handed in was '64 | 76%' instead of the script, so a viewer without sound loses the story. Proposal: Subtitles: hand in the whole script again from 'This guy eats a' to 'there's no toilet', every word once, in order and spelled as in the script, split into pieces of one or two words. Keep them in white game lettering at one fixed height a little below the middle, clear of the labels.\n- 31.1 s: The voice says he searched the house and the caption says 'NOTHING', but small white cubes lie in the open chest (around picture 893) and on the floor behind the furnace (pictures 933-946), so it looks as if he found something. Proposal: Animator: remove the white particles from shots 22 and 23, so that the chest is empty when it opens and the floor behind the furnace is bare from the first picture that shows it. Keep his lean behind the furnace.\n- 7.3 s: In pictures 220-240 the steak wall fades away while he moves in front of it, so the joke of 64 steaks in one pocket is not seen, and the 'x64' label\n- Final reviewer said: MATCHES THE REFERENCE: partly, 8 out of 10. The subtitles now run through the whole video, the steaks vanish into his pocket just before the word, and the chest and the floor behind the furnace are empty. The quick cuts, the one grey figure and the filmed consequences fit this kind of video well. Two of your notes are not fully done: 'BITE 6' still hangs over his head after the cut and the count s\n- 20.8 s: The counter still runs past the cut at 624: in pictures 625-639 'BITE 6' lies across his head, and at 638-639 'BITE 7' stands below it at the same time. Inside shot 15 the watcher could read only 1, 3, 5 and 6, and 'BITE 6' already stands at 608-611 while several slices are left. Proposal: Effects: the counter is still logged as 593-642. End it, including its hold and fade-out, on picture 624, so that shot 16 shows only 'BITE 7'. Within 593-624 show each number from 1 to 6 for about 5 pictures, changing when a slice disappears, with 'BITE 6' only on the last slice. If the counter cannot step like this, use six short captions in the same place instead.\n- 34.3 s: In the last shot the camera still rises too far: on the word 'toilet' (picture 1028) he measures only 7% of the picture height, so he is very small on a phone just when the final joke lands. Proposal: Animator: in shot 25, stop the rise earlier, at about two thirds of its present final height, so that he measures at least 10% of the picture height from picture 1013 to 1053. Keep the furnace and the bare floor in vie",
+    "notes": [
+     {
+      "agent": "subtitles",
+      "on": "subs",
+      "text": "The film has no subtitles at all: write the row in every line as the bare number, 76, never 76%. The words themselves stay as they are.",
+      "reach": "video"
+     },
+     {
+      "agent": "animator",
+      "on": "shots",
+      "text": "Only these four shots, small changes. Shot 22 and 23: take away the white bits; the chest is empty when it opens and the floor behind the furnace is bare. Shot 6: the steaks fly row by row into one spot at his hip, the last one is gone on the word pocket; the label x64 beside that spot, clear of his",
+      "reach": "video"
+     },
+     {
+      "agent": "fx_maker",
+      "on": "effects",
+      "text": "The bite counter must end on the last picture of shot 15 (624), nothing of it may reach shot 16; there only BITE 7 stands. Inside shot 15 it shows every number from 1 to 6, one for each slice that goes. Everything else stays.",
+      "reach": "video"
+     }
+    ]
+   },
+   {
+    "video": "projects/he_survives_any_fall",
+    "title": "He Survives Any Fall",
+    "branch": "main",
+    "at": 1798191872.2,
+    "steps": {
+     "writer.0": [
+      40.7,
+      26.3
+     ],
+     "speaker.0": [
+      0.4,
+      5.6
+     ],
+     "speaker.1": [
+      8.9,
+      162.2
+     ],
+     "planner.0": [
+      121.4,
+      82.4
+     ],
+     "set_builder.0": [
+      110.8,
+      76.4
+     ],
+     "build.0": [
+      0,
+      309.2
+     ],
+     "animator.0": [
+      2519.9,
+      2957.3
+     ],
+     "still.0": [
+      0,
+      755.1
+     ],
+     "checker.0": [
+      285.0,
+      106.4
+     ],
+     "filmer.0": [
+      0,
+      964.8
+     ],
+     "fx_maker.0": [
+      356.7,
+      102.9
+     ],
+     "subtitles.0": [
+      13.8,
+      76.1
+     ],
+     "music_chooser.0": [
+      0.8,
+      8.0
+     ],
+     "cutter.0": [
+      0,
+      47.6
+     ],
+     "reviewer.0": [
+      147.4,
+      10.4
+     ],
+     "reviewer.1": [
+      102.7,
+      19.9
+     ],
+     "strips.0": [
+      0,
+      0.7
+     ],
+     "watchers.0": [
+      0.8,
+      3.0
+     ]
+    },
+    "need": {
+     "script": "no",
+     "checker": "yes",
+     "reviewer": "yes"
+    },
+    "used": {},
+    "happened": 5,
+    "told": "- His note on Shots (made by Animator; he said it is for: this video only): Shots 4 to 9 are empty: so high up and so far away the game shows neither him nor the tower. Do not film at the real height. Shots 4, 6, 8 and 9: use a plank ledge about 40 blocks above the meadow, with him clearly on it and the puddle as a small blue square below, and a few white cloud blocks between. Shots 5 and 7: build the column and the Eiffel Tower as small models, at most 30 blocks high and in the right proportion to each other (380 to 330), close to the camera, with the labels 380 BLOCKS\n- His note on Shots (made by Animator; he said it is for: this video only): The Stills checker is right about shots 4, 5, 7 and 8, and shot 20 is still empty. Change only these five.\nShot 4: he and the red limit line are not in the picture. Camera at the height of the plank ledge (the same ledge as in shot 9), 5 to 6 blocks to the side, he fills a third of the height, the red line just above his head, he bonks it at 121.\nShots 5 and 7: no model is seen, only a dirt wall. Put the models with s.box in front of the camera on the free grass, not behind the hill: a column 30\n- His note on Shots (made by Animator; he said it is for: this video only): Only shot 4: still nobody in it, only sky and a strip of the column. In shot 8 (picture 249) he stands on the ledge and is seen: use exactly that ledge, that place of the figure and that way of placing the camera, only from the side and level with his head, 5 blocks away, aimed at his head. The red line just above his head; he bonks it at 121.\n- His note on Shots (made by Animator; he said it is for: this video only): Only shot 4. Now I know why nobody is seen: the game hides every thing of yours when the camera looks level from high up and the ground below is out of its view. So for this shot alone put the ledge, him and the red line only 8 blocks above the ground (ledge top at 8.0, his feet at 8.0, the red line at 10.12) and the camera at height 8.6, 5 blocks to the side, looking a little up at his chest, so that behind him there is only sky and a few white clouds. Same action, same pictures: he bonks the l\n- Subtitles asked Animator for another way (Animator's change log): Shot 9, pictures 294-321: \"he's face\" (x28-70 y57-86, then x24-73 y70-91) lies on the subtitle row at 76%, where \"He hits it at over\" (294-312) must stand. The words would hide the face. -> done: Shot 9 is now framed by s.shoot, with the whole figure, face included, kept above the subtitle row in pictures 294-321. You can lay your five words on row 76 unchanged.\n- Writer, step 1: 41 credits, 26 s (usually 43)\n- Voice, step 1: 0 credits, 6 s (usually 4)\n- Voice, step 2: 9 credits, 162 s (usually 10)\n- Planner, step 1: 121 credits, 82 s (usually 201)\n- Set builder, step 1: 111 credits, 76 s (usually 203)\n- Builds the places, step 1: 0 credits, 309 s (usually 0)\n- Animator, step 1: 2,520 credits, 2957 s (usually 1,398)\n- Films the stills, step 1: 0 credits, 755 s (usually 0)\n- Stills checker, step 1: 285 credits, 106 s (usually 292)\n- Films the shots, step 1: 0 credits, 965 s (usually 0)\n- Effects, step 1: 357 credits, 103 s (usually 306)\n- Subtitles, step 1: 14 credits, 76 s (usually 40)\n- Music chooser, step 1: 1 credits, 8 s (usually 8)\n- Cut, step 1: 0 credits, 48 s (usually 0)\n- Final reviewer, step 1: 147 credits, 10 s (usually 159)\n- Final reviewer, step 2: 103 credits, 20 s (usually 232)\n- Strips of the moments, step 1: 0 credits, 1 s (usually 0)\n- Watchers, step 1: 1 credits, 3 s (usually 4)\n- Voice said at the end: Puck, 33.6 s, 185 words a minute (spoken at 187)\n- Cut said at the end: Version 1: 33.6 s, 25 shots, 57 subtitles, 19 effects and sounds. Under the voice: tense music, \"Facing it\": tense, serious, determin, 17 dB under the voice; sound-dull-thud at 4.0 s (a blow, 8 dB under the voice); sound-bass-whoom at 7.6 s (a lasting tone, 13 dB under the voice); sound-spray-short at 10.7 s (a lasting tone, 16 dB under the voice); sound-metal-thump at 15.2 s (a lasting tone, 10 d\n- Final reviewer said: MATCHES THE REFERENCE: partly, 7 out of 10. The claim is shown in the first seconds, the same figure carries nearly every shot, the cuts are quick, and the numbers in the voice and on the labels agree. The street, the 23-block fall and the pile of bodies on the hay each show a real consequence, as the reference does. What is missing most is a clear last picture: the ice looks like water and its la\n- 32.8 s: The last joke is hard to see: at picture 983 the hole still looks like open dark-blue water with a green rim, and at 998 the ICE label covers both the spot and his body as he hits it. Proposal: From the first picture of shot 25, replace the water with a pale, light-blue ice block level with the snow, with no green rim or dark hole. Move the ICE label to the free snow just below the block, above the subtitle, so it covers neither the ice nor him. Let him hit the ice on the word \"ice\" and stay lying on top of it, whole and in view, until the last picture. Use only white and pale chips, so it does not look like a splash.\n- 6.3 s: At 188-203 and 278-293 the puddle is a huge blue square about as wide as the ledge, although shot 8 labels it 1 BLOCK, and at 203 a second small blue square shows below the ledge, so the drop looks short and the tiny target is lost. Proposal: In shots 6 and 8, remove the large blue square and show only one puddle, one block in size, on the meadow about 40 blocks below. It should be clearly smaller than his foot in shot 6 and smaller than his head in ",
+    "notes": [
+     {
+      "agent": "animator",
+      "on": "shots",
+      "text": "Shots 4 to 9 are empty: so high up and so far away the game shows neither him nor the tower. Do not film at the real height. Shots 4, 6, 8 and 9: use a plank ledge about 40 blocks above the meadow, with him clearly on it and the puddle as a small blue square below, and a few white cloud blocks betwe",
+      "reach": "video"
+     },
+     {
+      "agent": "animator",
+      "on": "shots",
+      "text": "The Stills checker is right about shots 4, 5, 7 and 8, and shot 20 is still empty. Change only these five.\nShot 4: he and the red limit line are not in the picture. Camera at the height of the plank ledge (the same ledge as in shot 9), 5 to 6 blocks to the side, he fills a third of the height, the r",
+      "reach": "video"
+     },
+     {
+      "agent": "animator",
+      "on": "shots",
+      "text": "Only shot 4: still nobody in it, only sky and a strip of the column. In shot 8 (picture 249) he stands on the ledge and is seen: use exactly that ledge, that place of the figure and that way of placing the camera, only from the side and level with his head, 5 blocks away, aimed at his head. The red ",
+      "reach": "video"
+     },
+     {
+      "agent": "animator",
+      "on": "shots",
+      "text": "Only shot 4. Now I know why nobody is seen: the game hides every thing of yours when the camera looks level from high up and the ground below is out of its view. So for this shot alone put the ledge, him and the red line only 8 blocks above the ground (ledge top at 8.0, his feet at 8.0, the red line",
+      "reach": "video"
+     }
+    ]
+   }
+  ],
+  "proposals": [
+   {
+    "id": "f1c2905a",
+    "at": 1798192193.34,
+    "branch": "main",
+    "about": "animator",
+    "kind": "a rule for one agent",
+    "text": "In both videos you had to correct shots where the camera was so high or far away that he was tiny or not seen at all. I propose a rule only for shots filmed from high up or far away: he stays at least a tenth of the picture high, as you asked for in the steak video.",
+    "videos": [
+     {
+      "name": "projects/this_guy_eats_16_kilos_of_steak",
+      "title": "This Guy Eats 16 Kilos Of Steak"
+     },
+     {
+      "name": "projects/he_survives_any_fall",
+      "title": "He Survives Any Fall"
+     }
+    ],
+    "ops": [
+     {
+      "op": "rule.add",
+      "id": "animator",
+      "text": "Stop the camera early enough that he stays at least a tenth of the picture high and is clearly seen.",
+      "reach": "when",
+      "when": "the camera is high up, rises or moves far away from him, and he belongs in the shot",
+      "reason": "From too high or too far away he was tiny or not seen at all, and the point of the shot was lost.",
+      "video": "This Guy Eats 16 Kilos Of Steak, He Survives Any Fall"
+     }
+    ],
+    "change": [
+     {
+      "what": "Animator: a rule",
+      "was": "",
+      "now": "only when the camera is high up, rises or moves far away from him, and he belongs in the shot: Stop the camera early enough that he stays at least a tenth of the picture high and is clearly seen. (because From too high or too far away he was tiny or not seen at all, and the point of the shot was lost.)"
+     }
+    ],
+    "state": "new",
+    "trial": null
+   },
+   {
+    "id": "aa8ca294",
+    "at": 1798192193.35,
+    "branch": "main",
+    "about": "animator",
+    "kind": "an option for one agent",
+    "text": "In the fall video you wrote four notes on the shots, and shot 4 was in all of them, until you found out why nobody was seen: the game hides our things when the camera looks level from high up. I propose to keep your solution as an option, not as a duty, so that you need not find it again.",
+    "videos": [
+     {
+      "name": "projects/he_survives_any_fall",
+      "title": "He Survives Any Fall"
+     }
+    ],
+    "ops": [
+     {
+      "op": "rule.add",
+      "id": "animator",
+      "text": "A great height need not be filmed at its real height. Looking down: a ledge about 40 blocks above the ground is enough. Looking level or a little up: put the ledge and him only about 8 blocks above the ground, with just sky and a few clouds behind him.",
+      "reach": "option",
+      "reason": "The game hides our own things when the camera looks level from high up and the ground below is out of its view, so the shots came out empty.",
+      "video": "He Survives Any Fall"
+     }
+    ],
+    "change": [
+     {
+      "what": "Animator: a rule",
+      "was": "",
+      "now": "where it fits: A great height need not be filmed at its real height. Looking down: a ledge about 40 blocks above the ground is enough. Looking level or a little up: put the ledge and him only about 8 blocks above the ground, with just sky and a few clouds behind him. (because The game hides our own things when the camera looks level from high up and the ground below is out of its view, so the shots came out empty.)"
+     }
+    ],
+    "state": "new",
+    "trial": null
+   },
+   {
+    "id": "aae18c6a",
+    "at": 1798192193.35,
+    "branch": "main",
+    "about": "cutter",
+    "kind": "a repair of the tool",
+    "text": "The steak video first came out without any subtitles, and your note was to write the row as 76, not 76%. I propose that you have the Cut tool changed: it reads 76% as 76, and it reports a fault instead of finishing a video when the spoken words are missing from the subtitles. That needs no new rule for an agent.",
+    "videos": [
+     {
+      "name": "projects/this_guy_eats_16_kilos_of_steak",
+      "title": "This Guy Eats 16 Kilos Of Steak"
+     }
+    ],
+    "ops": [],
+    "change": [],
+    "state": "new",
+    "trial": null
+   },
+   {
+    "id": "9422383e",
+    "at": 1798192193.35,
+    "branch": "main",
+    "about": "script",
+    "kind": "a stop that switches itself off",
+    "text": "You did not need the stop at the Script in the last 2 videos. I propose that it switches itself off once it has not been needed in 5 videos; until then it stays, because a mistake in the script is cheapest to correct there.",
+    "videos": [
+     {
+      "name": "projects/this_guy_eats_16_kilos_of_steak",
+      "title": "This Guy Eats 16 Kilos Of Steak"
+     },
+     {
+      "name": "projects/he_survives_any_fall",
+      "title": "He Survives Any Fall"
+     }
+    ],
+    "ops": [
+     {
+      "op": "resource.set",
+      "id": "script",
+      "set": {
+       "off_after": 5
+      }
+     }
+    ],
+    "change": [
+     {
+      "what": "Script: switches itself off",
+      "was": "never",
+      "now": "after 5 videos"
+     }
+    ],
+    "state": "new",
+    "trial": null
+   }
+  ],
+  "credits": 102.9,
+  "read": {
+   "projects/this_guy_eats_16_kilos_of_steak": 5,
+   "projects/he_survives_any_fall": 5,
+   "?forced": []
+  }
+ },
+ "sig": "6fc28d318f88d0a5069d152cf58302da728415c7df9d5ea6ea6432267a6bcce6"
+}

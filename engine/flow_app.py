@@ -2,7 +2,7 @@
 # what the runs need of the app (a project that need not be the open one, a model at work, the tools of an agent), and the chat with one agent.
 import os, re, sys, json, glob, time, uuid, shutil, threading, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); sys.path.insert(0, HERE)
-import check, crew, diary, library, safe, flow, flow_skill as FS, flow_work, flow_tools, flow_learn as FL, flow_grow, standing
+import check, crew, diary, library, safe, supplier, flow, flow_skill as FS, flow_work, flow_tools, flow_learn as FL, flow_grow, standing
 from chat import program
 from edit import Edit
 from preview import Show
@@ -16,7 +16,7 @@ class Flows:
     def __init__(self, app): self.app, self.runs, self.shows, self.guard, self.chats, self.tests = app, {}, {}, threading.RLock(), {}, {}; self.learners, self.trials = {}, set(); self.grower = flow_grow.Grower(self); self.saved, self.saving = {}, threading.Lock()
     address = property(lambda s: s.app.address); key = property(lambda s: s.app.key)
     # ---------- what a run needs of the app ----------
-    def worker(self, who, a, heard): return crew.Worker(who, a, (self.app.address, self.app.key), program(), heard)
+    def worker(self, who, a, heard): return supplier.Worker(who, a, (self.app.address, self.app.key), heard) if supplier.is_gpt(a["model"]) else crew.Worker(who, a, (self.app.address, self.app.key), program(), heard)
     def show(self, run):
         """the run's own project, read as it is now: the open one, or one of its own beside it"""
         path = os.path.join(run.folder, "project.json"); s = self.app.show
@@ -61,7 +61,7 @@ class Flows:
             if not r:
                 f = os.path.join(d, "flow.json"); old = None if os.path.isfile(f) else safe.read_json(os.path.join(d, "skill.json"))
                 if not os.path.isfile(f) and not (isinstance(old, dict) and old.get("skill")): raise check.Refused("this video was not made in a project")
-                m = flow_work.Maker(self); r = flow.FlowRun(d, m, lambda o: self.moves(d, o), "projects/" + os.path.basename(d), {"skill": old["skill"], "branch": old.get("branch") or FS.MAIN, "old": True} if old else None); r.closed += [m.shut, lambda: self.close_show(r)]; r.finished += [lambda: self.learner(r.d["skill"]).soon(), lambda: self.grower.soon(r)]; self.runs[same(d)] = r
+                m = flow_work.Maker(self); r = flow.FlowRun(d, m, lambda o: self.moves(d, o), "projects/" + os.path.basename(d), {"skill": old["skill"], "branch": old.get("branch") or FS.MAIN, "old": True} if old else None); r.closed += [m.shut, lambda: self.close_show(r)]; r.finished += [lambda: self.learner(r.d["skill"]).soon(), lambda: self.grower.soon(r), lambda: flow_tools.finished(r)]; self.runs[same(d)] = r
             return r
     def moves(self, d, o):
         """every event of a run goes out with how the video stands (engine/standing.py), so no page has to work it out"""
@@ -346,6 +346,10 @@ class Flows:
         """a project from a watched reference (engine/build_from_reference.py), in two steps like the talk with him: do "read" -> what the app sees in it and its questions; do "make" with his answers -> the project"""
         import build_from_reference as B
         folder = str(a.get("reference") or ""); kept = os.path.join(folder, "form.json"); guard = threading.Lock()
+        if a.get("do") == "watch":                                             # the video itself, by its place on this PC -> the tables; its stills lie in the app's cache only
+            import watch_reference as W; video = os.path.abspath(str(a.get("video") or "")); folder = folder or os.path.join(APP, "cache", "watch", "file " + re.sub(r"\W+", "-", os.path.splitext(os.path.basename(video))[0])[:40])
+            if not os.path.isfile(video): raise check.Refused("there is no video at that place")
+            os.makedirs(folder, exist_ok=True); d = W.watch(video, folder, at_once=2); led = [json.loads(l) for l in open(os.path.join(folder, "ledger.jsonl"), encoding="utf-8")]; diary.note("flow build", role="watchers", model="haiku", worth=round(sum(x["dollars"] for x in led), 6), tokens={}); return {"ok": True, "reference": folder.replace("\\", "/"), "stretches": len(d["rows"]), "clock": d["clock"]}
         if not os.path.isfile(os.path.join(folder, "tables.json")): raise check.Refused("this reference was not watched yet")
         def ask(model, prompt, role):
             t0 = time.time(); w = self.worker(f"Builder {role}", {"id": "builder", "title": "Builder", "model": model, "effort": "low" if model == "haiku" else "medium", "tools": [], "turns": 1, "prompt": "You read tables that watchers made of a finished video, for an app that builds workflows. Answer exactly in the form asked for.", "lean": True}, lambda o: None)
@@ -369,12 +373,14 @@ class Flows:
             if what == "grow":
                 if a.get("do") == "now": r = self.run(str(a.get("video") or "")); self.grower.soon(r); return {"ok": True}      # a video that was finished before it was switched on
                 v = flow_grow.switch(name, a); self.told(v["name"]); return {"ok": True, **v}
+            if what == "tools/fresh":                                          # the code of the studio's tools as it is on the disk now, without closing the app: other videos may be at work in it. What runs at this moment ends with the old code
+                import importlib, flow_tools_studio; importlib.reload(flow_tools_studio); return {"ok": True}
             if what == "skill/build": return self.build(name, a)
             if what == "proposal": return self.proposal(name, str(a.get("id") or ""), a.get("do"))
             if what == "skill/chat": self.chat(name, branch, a.get("agent")).tell_it(str(text or "")); return {"ok": True}
             if what == "skill/pick": return self.pick(name, branch, str(a.get("id") or ""), a.get("to"))
             if what == "skill/test": self.test(name, branch or FS.MAIN, str(a.get("agent") or ""), a.get("video")); return {"ok": True}
-            if what == "video/new": return self.new_video(a)
+            if what == "video/new": return self.new_video(a, show=a.get("open") is not False)      # open: false = it is made and run, and what is open on the PC stays open (as from the phone); then no folder has to be chosen first
             if not what.startswith("video/"): return None
             r = self.run(a.get("video") or a.get("name") or ""); do = what[6:]
             if do == "pick": self.add(r, self.app.pick("files")); return {"materials": self.materials(r)}

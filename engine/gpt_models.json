@@ -1,0 +1,11 @@
+{
+ "how": "The GPT models an agent may name. To add one, copy a line and write the name exactly as Codex takes it (it starts with gpt-). sees: may it be given pictures. price: dollars for a million tokens (new, read again, written), only to compare with Claude: a ChatGPT plan is not billed by it. No price: its tokens are counted and its credits stand as plan.",
+ "read_on": "2026-12-25, learn.chatgpt.com/docs/models.md and pricing.md. Luna, Terra, 6.1 Sol: worked out from the page's credits (25 credits are 1 dollar in its own two examples). sees is said by the page only for Terra; for the others it is assumed.",
+ "models": [
+  {"name": "gpt-6-luna", "title": "GPT-6 Luna", "sees": true, "price": {"new": 0.1, "read": 0.01, "out": 0.5}},
+  {"name": "gpt-6.1-terra", "title": "GPT-6.1 Terra", "sees": true, "price": {"new": 1, "read": 0.05, "out": 5}},
+  {"name": "gpt-6.1-sol", "title": "GPT-6.1 Sol", "sees": true, "price": {"new": 2, "read": 0.1, "out": 10}},
+  {"name": "gpt-6.2-sol", "title": "GPT-6.2 Sol", "sees": true, "price": {"new": 2, "read": 0.1, "out": 10}},
+  {"name": "gpt-6.3-astra", "title": "GPT-6.3 Astra", "sees": true, "price": {"new": 8, "read": 0.4, "out": 40}}
+ ]
+}

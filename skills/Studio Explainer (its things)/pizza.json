@@ -1,0 +1,33 @@
+{
+ "what": "round pizza, puffy crust, pepperoni, one slice pulled out",
+ "hash": "acbad2a42d",
+ "views": {
+  "front": {
+   "picture": [
+    1024,
+    776
+   ],
+   "object": [
+    101,
+    24,
+    851,
+    726
+   ],
+   "file": "pizza.png"
+  },
+  "turned": {
+   "picture": [
+    1024,
+    814
+   ],
+   "object": [
+    96,
+    24,
+    821,
+    754
+   ],
+   "file": "pizza-turned.png"
+  }
+ },
+ "video": "projects/the_fridge_at_midnight"
+}

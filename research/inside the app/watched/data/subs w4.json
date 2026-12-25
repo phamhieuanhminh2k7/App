@@ -1,0 +1,43 @@
+{
+ "rows": [
+  73,
+  79
+ ],
+ "changes": 67,
+ "subtitles": 68,
+ "exactly_or_one_off": 67,
+ "others": [
+  [
+   "This guy",
+   1,
+   11
+  ]
+ ],
+ "shortest": [
+  [
+   5,
+   "furnace"
+  ],
+  [
+   5,
+   "still"
+  ],
+  [
+   5,
+   "weighs"
+  ],
+  [
+   6,
+   "He does"
+  ],
+  [
+   6,
+   "I checked"
+  ],
+  [
+   6,
+   "So his"
+  ]
+ ],
+ "under_8_pictures": 13
+}
