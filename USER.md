@@ -31,6 +31,14 @@ Taken apart, so that nothing is left to choice:
 - So: the finer works of an agent (camera, big word, labels, passages...) are its WORKERS, never new agents on the drawing.
 - On 25 December, by his own count: "You did the second form, and now it is time to try the third form." And: "Go back to everything you did. Go with this way, for the final form workflow."
 
+**THE FINAL WORKFLOW, AS HE SEES IT (his words of 25 December, 22:45: "I will explain this one plainly. This is how the app should be."):**
+"One opus will assign the job. Assigning it to 3 out of 10 agent boxes (sonnet as the manager). And inside the box, sonnet will assign the job to 3 out of 10 haiku agent only. The reason why is that for example with animation alone, it can be a lot different, and vary in types, in style, or with different part of the video needs different feelings. We are naming, and doing work based on the work like animation, effects, etcs. so I would like them to sit on top of each other. This is a design suggestion. For example, there can be multiple agents for animation, and the one for the style that got assigned opus do the work only. Same logic with haiku. Also, the 3 out of 10 are examples. Not a fix ratios."
+- **CHOOSING happens at both levels.** Opus does not send the job to every agent: it assigns it to the few boxes this video (or this part of it) needs. Inside a box, the Sonnet manager does not use every worker: it assigns the job to the few Haiku workers needed. The rest are not called.
+- **Why there are many:** one kind of work (animation alone) differs a lot in type, in style, and in the feeling a part of the video needs. So one WORK has SEVERAL agents, one for each type or style, and only the one for the assigned style works. The same inside a box: several Haiku workers of one work, only the fitting ones work.
+- **Agents are named by their work** (animation, effects...). **Agents of the same work sit on top of each other on the page** (a stack, not a row of separate boxes). He calls this a design suggestion; the choosing itself is not a suggestion.
+- "3 out of 10" is an example, never a fixed number.
+- This is what "10% or less of the agents will be activated" meant: many exist, few are chosen.
+
 **What is NOT this structure, though Claude reported each as progress:** roles split and whole agents moved to a cheaper model; one agent that does everything; an orchestrator tested alone one night and a block tested alone the next morning; a "shadow" of cheap workers beside an agent; a price that fell.
 
 **How to work with this from now on:**
