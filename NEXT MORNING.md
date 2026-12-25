@@ -1,3 +1,39 @@
+# State at 20:30 on 25 December 2026 (read this first)
+Read `CLAUDE.md`, its section "25 December 2026: inside the app"; then the reports named here, all under `research/inside the app/`.
+
+**The method he set today, in his words:** "you can try assigning opus for that job. It will itself handle the job 100%. Then, based on decisions or the process of thinking of opus or something alike. We break it down to our workflow which is sonnet. Try to reach the same quality, and the break it down again to haiku."
+So: one Opus does the whole job; the split into agents with one work each is made from its process, on Sonnet; then Haiku. And: "We can go down in cost by a lot, but the more complicated the workflow is, the more time/money in general it takes to bring the cost down." The price of breaking down is counted too.
+
+## Finished
+- Two talk shorts by two Opus agents (`talk/REPORT.md`; `projects/two_astronauts`, `projects/daniel_speaks`): 11,713 and 10,229 credits. His word on the first cuts: "both video looks good. It is just how optimize can go down in cost right now."
+- "Level Test (Opus alone)" (`level/`): stopped on his word; it reaches the example's level but planned nothing itself.
+- "Minecraft Short" in his own app with six finished videos (`own app/`, `user/`, `watched/`).
+- "Studio Explainer" (`style/`): he rejected it. Do not go on with it.
+- Store, shadow and switch (`cheaper/`), the ways of talking inside a block (`talking/`), films built once by one Opus (`one time/`), GPT through Codex with a stand-in (`gpt/`), the skills `test-domain` and `minecraft-shorts-domain` (`test command/`).
+- Four repairs of the engine this evening (`repairs/REPORT.md`).
+
+## Running when this was written (look at each PROGRESS.md: the last line says where it stopped)
+- `breakdown/`: "Talk Short" (Sonnet agents) and "Talk Short (few)" make the same two talks again, to be compared in price and quality with Opus. Videos: `two_astronauts_again`, `one_person_again`, `two_astronauts_few`, `daniel_speaks_few`.
+- `talk/`: two more shorts by Opus: `black_holes_are_not_a_funnel`, `xiaolu_guo`.
+- `talk yardstick/`: the Opus films looked at picture by picture, as the measure for the cheaper ones.
+Then, as he ordered: test again with a price comparison, write down what both taught, and break down once more (Haiku).
+
+## Waiting for the owner
+1. His judgement of the films. Talk shorts: the finished ones, after the note. Minecraft: **do the films feel like one channel? Is 7 of 10 for 2 dollars better for him than 9 of 10 for 6?**
+2. Should ONE note of his send an agent back from the cheap way to Sonnet at once? (Today it does.)
+3. Codex: he installs it (`npm install -g @openai/codex`), signs in himself, and reads the terms named in `gpt/REPORT.md`; then the real GPT test.
+4. The questions at the top of `.claude/skills/test-domain/SKILL.md`, first four: how big a domain is; what he hands in; who reads the domain skill; how large a run is.
+5. The licences of the talks before anything is shown to others: "Daniel speaks" needs the name and the same licence (`talk/REPORT.md`).
+
+## Owed by Claude
+- Start the app again when nothing in it is at work: a running app still has the engine from before the repairs.
+- `python tools/check_all.py` on a quiet PC (not run on 25 December). `tools/test_bench.py` broke off at 20:20 and `tools/test_bench_split.py` had one wrong, both in files other leads were changing.
+- One still in the film game of a thing 40 blocks up (memory was too full tonight): `repairs/REPORT.md` says how.
+- Commit and push the evening's work; merge `build-2` into `main` when every check is green.
+
+---
+# OLDER STATES, 24 December and before (history: nothing below is an order; "read this first" there is out of date)
+
 # State at 22:25 on 24 December 2026 (written at 89% of the 5-hour limit; it resets at 00:40)
 Read first: `research/night of roles/OVERALL DESIGN.md` (the design in one page) and `research/night of roles/BRIEF.md` (the owner's words of the night; tonight's goal: the general skills and the overall design, a video is evidence).
 The owner's rules of tonight are in `USER.md` (sections of 24 December): a few stills are fine, overall speed and quality count; a new or inconsistent kind goes to Opus every time and the higher price of building is accepted; cheaper only once results are consistent; the PC is his brother's (never full load; he complained about disk space and graphics memory: 22.8 GB were deleted at 22:00).

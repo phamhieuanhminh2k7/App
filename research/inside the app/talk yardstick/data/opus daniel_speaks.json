@@ -1,0 +1,642 @@
+{
+ "film": "cache\\talk short\\daniel_speaks\\maker\\films\\film v1.mp4",
+ "movement": {
+  "film": "cache\\talk short\\daniel_speaks\\maker\\films\\film v1.mp4",
+  "pictures": 1579,
+  "cuts": [
+   112,
+   191,
+   192,
+   193,
+   260,
+   261,
+   262,
+   263,
+   329,
+   330,
+   331,
+   409,
+   483,
+   484,
+   485,
+   644,
+   711,
+   712,
+   713,
+   714,
+   715,
+   716,
+   757,
+   858,
+   905,
+   1010,
+   1011,
+   1128,
+   1129,
+   1130,
+   1131,
+   1132,
+   1135,
+   1174,
+   1206,
+   1207,
+   1208,
+   1209,
+   1228,
+   1229,
+   1245,
+   1285,
+   1286,
+   1287,
+   1288,
+   1289,
+   1327,
+   1445,
+   1539,
+   1540,
+   1541,
+   1542,
+   1543
+  ],
+  "shot_middle_s": 0.03,
+  "shortest_s": 0.03,
+  "still_runs": [
+   [
+    379,
+    406,
+    0.93
+   ]
+  ],
+  "still_total_s": 0.9,
+  "doubled_pictures": [],
+  "one_picture_flash": [],
+  "camera_jerks": [
+   [
+    1086,
+    1.7
+   ]
+  ],
+  "pops": [
+   [
+    1090,
+    4.9,
+    "x16-100 y0-12"
+   ]
+  ],
+  "cuts_to_the_same_view": [
+   [
+    112,
+    0.86
+   ],
+   [
+    191,
+    0.92
+   ],
+   [
+    192,
+    0.91
+   ],
+   [
+    193,
+    0.91
+   ],
+   [
+    260,
+    0.92
+   ],
+   [
+    261,
+    0.91
+   ],
+   [
+    262,
+    0.94
+   ],
+   [
+    263,
+    0.85
+   ],
+   [
+    329,
+    0.83
+   ],
+   [
+    483,
+    0.91
+   ],
+   [
+    716,
+    0.9
+   ],
+   [
+    1128,
+    0.87
+   ],
+   [
+    1132,
+    0.91
+   ],
+   [
+    1135,
+    0.92
+   ],
+   [
+    1206,
+    0.99
+   ],
+   [
+    1207,
+    0.99
+   ],
+   [
+    1209,
+    0.96
+   ],
+   [
+    1228,
+    0.93
+   ],
+   [
+    1229,
+    0.95
+   ],
+   [
+    1285,
+    1.0
+   ],
+   [
+    1286,
+    0.98
+   ],
+   [
+    1287,
+    0.94
+   ],
+   [
+    1288,
+    0.88
+   ],
+   [
+    1289,
+    0.93
+   ],
+   [
+    1445,
+    0.82
+   ],
+   [
+    1539,
+    0.99
+   ],
+   [
+    1540,
+    0.99
+   ],
+   [
+    1541,
+    0.97
+   ],
+   [
+    1542,
+    0.93
+   ],
+   [
+    1543,
+    0.91
+   ]
+  ],
+  "camera_pct_width_a_s": 0.0
+ },
+ "speaker": {
+  "on_screen_pct": 78,
+  "away_stretches": [
+   [
+    10.87,
+    13.6
+   ],
+   [
+    19.07,
+    21.53
+   ],
+   [
+    33.53,
+    36.07
+   ],
+   [
+    40.23,
+    41.47
+   ],
+   [
+    42.9,
+    44.2
+   ],
+   [
+    51.4,
+    52.63
+   ]
+  ],
+  "away_times": 6,
+  "away_middle_s": 1.88,
+  "away_longest_s": 2.73,
+  "face_height_middle_pct": 47.66,
+  "face_height_smallest_largest_pct": [
+   32.6,
+   57.8
+  ],
+  "two_faces": []
+ },
+ "outline": {
+  "tremble_middle": 1.68,
+  "tremble_worst": [
+   [
+    26.8,
+    5.43
+   ],
+   [
+    5.7,
+    4.17
+   ],
+   [
+    5.5,
+    4.08
+   ],
+   [
+    2.0,
+    3.79
+   ]
+  ],
+  "jumps_over_30pct": [],
+  "ring_lighter_than_behind_middle": -3.15,
+  "lightest_ring": [
+   [
+    6.7,
+    4.94
+   ],
+   [
+    26.3,
+    1.4
+   ],
+   [
+    6.9,
+    1.12
+   ]
+  ]
+ },
+ "words": {
+  "spoken": 69,
+  "read_by_code_pct": 93,
+  "stressed_height_pct": 8.24,
+  "stressed_tallest_pct": 13.7,
+  "running_height_pct": 4.22,
+  "running_smallest_pct": 1.8,
+  "seen_after_voice_middle_s": 0.05,
+  "late_over_a_third_second": 5,
+  "comes_in_pictures": 3.0,
+  "over_face": [],
+  "over_body_s": 18.7,
+  "touching_the_edge": [
+   [
+    11.87,
+    "fruit"
+   ],
+   [
+    11.93,
+    "-fruit"
+   ],
+   [
+    12.07,
+    "\"fruit"
+   ],
+   [
+    12.2,
+    "-fruit"
+   ],
+   [
+    12.4,
+    "-fruit"
+   ],
+   [
+    22.0,
+    "parents"
+   ],
+   [
+    22.07,
+    "parents"
+   ]
+  ]
+ },
+ "feeling": {
+  "length_s": 52.63,
+  "moments": 23,
+  "moment_middle_s": 2.28,
+  "moment_shortest_longest_s": [
+   1.13,
+   3.93
+  ],
+  "joins_pictures_middle": 6.5,
+  "joins_pictures": [
+   1,
+   5,
+   5,
+   7,
+   9,
+   12,
+   12,
+   8,
+   7,
+   1,
+   1,
+   20,
+   11,
+   8,
+   8,
+   5,
+   5,
+   1,
+   5,
+   1,
+   6,
+   16
+  ],
+  "change_per_picture_middle": 2.64,
+  "change_per_picture_top10": 8.09,
+  "calm_pictures_pct": 9,
+  "brightness": 131,
+  "light_pictures_pct": 21,
+  "dark_pictures_pct": 1,
+  "colour_strength_pct": 20,
+  "common_colours": [
+   [
+    "rgb 224,224,224",
+    21
+   ],
+   [
+    "rgb 32,32,32",
+    20
+   ],
+   [
+    "rgb 160,160,160",
+    17
+   ],
+   [
+    "rgb 160,96,96",
+    9
+   ],
+   [
+    "rgb 224,160,160",
+    9
+   ]
+  ],
+  "blank_pictures": [
+   [
+    11.0,
+    11.1
+   ]
+  ]
+ },
+ "cuts_in_the_talk": [
+  {
+   "second": 8.73,
+   "click": 0.0,
+   "edge_before_db": -23.7,
+   "edge_after_db": -47.7,
+   "room_before_db": -55.9,
+   "room_after_db": -63.1,
+   "room_step_db": -7.2
+  },
+  {
+   "second": 16.17,
+   "click": 0.43,
+   "edge_before_db": -16.0,
+   "edge_after_db": -36.6,
+   "room_before_db": -31.4,
+   "room_after_db": -47.7,
+   "room_step_db": -16.3
+  },
+  {
+   "second": 23.73,
+   "click": 0.01,
+   "edge_before_db": -40.6,
+   "edge_after_db": -31.4,
+   "room_before_db": -57.6,
+   "room_after_db": -51.8,
+   "room_step_db": 5.8
+  },
+  {
+   "second": 28.57,
+   "click": 0.05,
+   "edge_before_db": -104.3,
+   "edge_after_db": -29.3,
+   "room_before_db": -120.0,
+   "room_after_db": -37.9,
+   "room_step_db": 82.1
+  },
+  {
+   "second": 30.13,
+   "click": 0.02,
+   "edge_before_db": -19.3,
+   "edge_after_db": -48.7,
+   "room_before_db": -27.9,
+   "room_after_db": -62.9,
+   "room_step_db": -35.0
+  },
+  {
+   "second": 33.67,
+   "click": 0.01,
+   "edge_before_db": -41.8,
+   "edge_after_db": -27.3,
+   "room_before_db": -53.9,
+   "room_after_db": -50.7,
+   "room_step_db": 3.2
+  },
+  {
+   "second": 35.93,
+   "click": 0.0,
+   "edge_before_db": -43.9,
+   "edge_after_db": -36.3,
+   "room_before_db": -55.1,
+   "room_after_db": -58.4,
+   "room_step_db": -3.3
+  },
+  {
+   "second": 37.8,
+   "click": 0.02,
+   "edge_before_db": -49.6,
+   "edge_after_db": -35.7,
+   "room_before_db": -58.3,
+   "room_after_db": -45.7,
+   "room_step_db": 12.5
+  },
+  {
+   "second": 39.1,
+   "click": 0.01,
+   "edge_before_db": -44.5,
+   "edge_after_db": -47.4,
+   "room_before_db": -58.1,
+   "room_after_db": -57.6,
+   "room_step_db": 0.5
+  },
+  {
+   "second": 40.23,
+   "click": 0.02,
+   "edge_before_db": -48.2,
+   "edge_after_db": -29.4,
+   "room_before_db": -58.6,
+   "room_after_db": -57.1,
+   "room_step_db": 1.6
+  },
+  {
+   "second": 41.47,
+   "click": 0.19,
+   "edge_before_db": -26.3,
+   "edge_after_db": -25.3,
+   "room_before_db": -37.1,
+   "room_after_db": -42.6,
+   "room_step_db": -5.5
+  },
+  {
+   "second": 48.13,
+   "click": 0.05,
+   "edge_before_db": -57.9,
+   "edge_after_db": -34.4,
+   "room_before_db": -120.0,
+   "room_after_db": -57.0,
+   "room_step_db": 63.0
+  }
+ ],
+ "sound": {
+  "film": "cache\\talk short\\daniel_speaks\\maker\\films\\film v1.mp4",
+  "lufs": -16.0,
+  "range_lu": 8.0,
+  "true_peak": -1.6,
+  "clipped": 0,
+  "moment_low": -41.3,
+  "moment_high": -9.1,
+  "silent_over_quarter_s": [],
+  "voice_shift_ms": 7.0,
+  "voice_gain_db": -0.2,
+  "voice_db": -18.0,
+  "under_db": -36.6,
+  "voice_over_rest_middle": 18.1,
+  "voice_over_rest_worst10": 7.5,
+  "voice_less_than_6db_over_rest": [
+   [
+    0.2,
+    5.6
+   ],
+   [
+    5.1,
+    5.3
+   ],
+   [
+    7.7,
+    5.5
+   ],
+   [
+    11.9,
+    2.4
+   ],
+   [
+    12.4,
+    5.0
+   ],
+   [
+    14.0,
+    5.9
+   ],
+   [
+    15.1,
+    4.3
+   ],
+   [
+    28.0,
+    4.6
+   ],
+   [
+    28.6,
+    2.8
+   ],
+   [
+    32.7,
+    5.7
+   ],
+   [
+    37.9,
+    5.3
+   ],
+   [
+    40.6,
+    3.9
+   ],
+   [
+    41.2,
+    -4.0
+   ],
+   [
+    41.3,
+    2.4
+   ],
+   [
+    41.7,
+    4.3
+   ],
+   [
+    42.9,
+    4.9
+   ],
+   [
+    43.0,
+    5.4
+   ],
+   [
+    43.1,
+    3.1
+   ],
+   [
+    43.3,
+    3.5
+   ],
+   [
+    44.5,
+    3.6
+   ],
+   [
+    45.0,
+    4.8
+   ],
+   [
+    45.4,
+    4.0
+   ],
+   [
+    46.7,
+    4.8
+   ],
+   [
+    47.5,
+    5.6
+   ]
+  ],
+  "sudden_under": [
+   [
+    11.9,
+    -26.9,
+    10.3
+   ],
+   [
+    12.0,
+    -23.2,
+    14.0
+   ],
+   [
+    41.2,
+    -20.9,
+    15.9
+   ]
+  ]
+ },
+ "heard": {
+  "heard": "My favorite word in English is cherries, which means a small fruit that is delicious. I learned this language from my parents, my family, and my neighbors and at school. I will teach you some words and phrases in this language. Hello. My name is Daniel. What is your name? Nice to meet you. How are you? Thank you. Good luck. I miss you. There's more. I love you.",
+  "differences": []
+ }
+}

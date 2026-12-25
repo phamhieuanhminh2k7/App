@@ -1,0 +1,7 @@
+HH:MM | what is done | number or file | what broke
+20:10 | the plan of the breakdown | PLAN.md: 5 model agents, the rest code | nothing
+20:09 | the stage (one out of both Opus stages, any size), 19 things in the store, the boxes, the project Talk Short (11 agents, 5 models, all Sonnet), compare tool and Opus prices by work; both Editors started | tools/test_bench_split.py 14 ok; OPUS PRICES.md | the row player (play.js) is still being written
+20:13 | both plans of Sonnet stand and are approved as they came: A 50.1 s, 21 rows, leading picture a blank flagstone that becomes a way (Opus: eight chairs); B 52.0 s, 24 rows, cherry that ripens, twig, tags | 408 and 478 credits, 2.7 min each (Opus 1,365 and 1,617) | nothing
+20:32 | the row player stands (play.js): tables become pictures with the things, live 3D light, passages, words; tried on both formats | 13 stills in 4.9 s | faces were looked for in six turns of the heavy line, each waiting for everybody: one turn now (face.py); a job without a sort stopped the line for minutes
+20:32 | RUNNING TOTAL | 1,172 credits | A 589 (Editor 408, thing: flagstone 181), B 583 (Editor 478, thing: cherry stone 104); 15 of the 24 minutes since the start were waiting in the line for heavy work (another lead and the last one share the PC)
+20:37 | both red checks repaired (the bench wrote a time over a list of the stand-in; the split check counted the other split's boxes) | test_bench_split 14 ok, 0 wrong; test_bench 20 ok, 0 wrong; test_bench_talk 18 ok, 0 wrong | nothing

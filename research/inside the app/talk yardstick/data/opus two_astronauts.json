@@ -1,0 +1,379 @@
+{
+ "film": "cache\\talk short\\two_astronauts\\maker\\films\\film v2.mp4",
+ "movement": {
+  "film": "cache\\talk short\\two_astronauts\\maker\\films\\film v2.mp4",
+  "pictures": 1572,
+  "cuts": [
+   75,
+   119,
+   122,
+   301,
+   302,
+   307,
+   380,
+   569,
+   570,
+   571,
+   572,
+   573,
+   601,
+   639,
+   640,
+   641,
+   685,
+   733,
+   734,
+   735,
+   737,
+   738,
+   817,
+   910,
+   911,
+   912,
+   913,
+   914,
+   1050,
+   1130,
+   1170,
+   1270,
+   1440,
+   1465,
+   1518
+  ],
+  "shot_middle_s": 0.88,
+  "shortest_s": 0.03,
+  "still_runs": [],
+  "still_total_s": 0.0,
+  "doubled_pictures": [],
+  "one_picture_flash": [],
+  "camera_jerks": [
+   [
+    630,
+    1.4
+   ],
+   [
+    1370,
+    1.8
+   ],
+   [
+    1516,
+    0.9
+   ]
+  ],
+  "pops": [
+   [
+    823,
+    1.9,
+    "x40-59 y83-94"
+   ],
+   [
+    1351,
+    2.4,
+    "x25-100 y0-5"
+   ],
+   [
+    1361,
+    1.4,
+    "x31-100 y77-83"
+   ],
+   [
+    1555,
+    1.4,
+    "x59-81 y33-61"
+   ]
+  ],
+  "cuts_to_the_same_view": [
+   [
+    307,
+    0.86
+   ],
+   [
+    573,
+    0.95
+   ],
+   [
+    738,
+    1.0
+   ],
+   [
+    817,
+    0.83
+   ],
+   [
+    1465,
+    0.82
+   ],
+   [
+    1518,
+    0.8
+   ]
+  ],
+  "camera_pct_width_a_s": 0.0
+ },
+ "speaker": {
+  "on_screen_pct": 71,
+  "away_stretches": [
+   [
+    8.1,
+    10.17
+   ],
+   [
+    19.0,
+    21.3
+   ],
+   [
+    22.8,
+    24.53
+   ],
+   [
+    30.33,
+    34.97
+   ],
+   [
+    37.63,
+    38.97
+   ],
+   [
+    45.23,
+    45.6
+   ],
+   [
+    47.97,
+    50.87
+   ]
+  ],
+  "away_times": 7,
+  "away_middle_s": 2.07,
+  "away_longest_s": 4.63,
+  "face_height_middle_pct": 25.28,
+  "face_height_smallest_largest_pct": [
+   14.2,
+   43.1
+  ],
+  "two_faces": []
+ },
+ "outline": {
+  "tremble_middle": 0.94,
+  "tremble_worst": [
+   [
+    26.3,
+    3.82
+   ],
+   [
+    26.2,
+    3.36
+   ],
+   [
+    26.4,
+    3.34
+   ],
+   [
+    26.5,
+    3.1
+   ]
+  ],
+  "jumps_over_30pct": [],
+  "ring_lighter_than_behind_middle": 0.3,
+  "lightest_ring": [
+   [
+    25.8,
+    9.18
+   ],
+   [
+    26.3,
+    8.4
+   ],
+   [
+    2.3,
+    7.94
+   ]
+  ]
+ },
+ "words": {
+  "spoken": 206,
+  "read_by_code_pct": 85,
+  "stressed_height_pct": 10.14,
+  "stressed_tallest_pct": 32.8,
+  "running_height_pct": 5.69,
+  "running_smallest_pct": 4.0,
+  "seen_after_voice_middle_s": 0.03,
+  "late_over_a_third_second": 7,
+  "comes_in_pictures": 3.0,
+  "over_face": [],
+  "over_body_s": 0.0,
+  "touching_the_edge": []
+ },
+ "feeling": {
+  "length_s": 52.4,
+  "moments": 20,
+  "moment_middle_s": 2.53,
+  "moment_shortest_longest_s": [
+   1.33,
+   4.53
+  ],
+  "joins_pictures_middle": 10.0,
+  "joins_pictures": [
+   1,
+   10,
+   12,
+   18,
+   1,
+   0,
+   8,
+   5,
+   12,
+   16,
+   15,
+   10,
+   5,
+   1,
+   16,
+   5,
+   23,
+   16,
+   17
+  ],
+  "change_per_picture_middle": 1.97,
+  "change_per_picture_top10": 8.02,
+  "calm_pictures_pct": 13,
+  "brightness": 112,
+  "light_pictures_pct": 12,
+  "dark_pictures_pct": 3,
+  "colour_strength_pct": 29,
+  "common_colours": [
+   [
+    "rgb 32,32,32",
+    21
+   ],
+   [
+    "rgb 224,224,224",
+    18
+   ],
+   [
+    "rgb 160,160,160",
+    15
+   ],
+   [
+    "rgb 96,96,96",
+    13
+   ],
+   [
+    "rgb 32,32,96",
+    8
+   ]
+  ],
+  "blank_pictures": []
+ },
+ "cuts_in_the_talk": [
+  {
+   "second": 2.47,
+   "click": 0.04,
+   "edge_before_db": -19.0,
+   "edge_after_db": -6.0,
+   "room_before_db": -43.2,
+   "room_after_db": -43.0,
+   "room_step_db": 0.2
+  },
+  {
+   "second": 7.97,
+   "click": 0.04,
+   "edge_before_db": -32.9,
+   "edge_after_db": -37.2,
+   "room_before_db": -43.7,
+   "room_after_db": -47.3,
+   "room_step_db": -3.5
+  },
+  {
+   "second": 12.63,
+   "click": 0.5,
+   "edge_before_db": -46.2,
+   "edge_after_db": -25.6,
+   "room_before_db": -49.4,
+   "room_after_db": -46.2,
+   "room_step_db": 3.2
+  },
+  {
+   "second": 24.53,
+   "click": 0.06,
+   "edge_before_db": -27.8,
+   "edge_after_db": -28.0,
+   "room_before_db": -41.9,
+   "room_after_db": -38.8,
+   "room_step_db": 3.1
+  },
+  {
+   "second": 42.3,
+   "click": 0.02,
+   "edge_before_db": -14.9,
+   "edge_after_db": -27.3,
+   "room_before_db": -34.8,
+   "room_after_db": -39.9,
+   "room_step_db": -5.2
+  },
+  {
+   "second": 45.43,
+   "click": 0.09,
+   "edge_before_db": -3.4,
+   "edge_after_db": -10.1,
+   "room_before_db": -44.6,
+   "room_after_db": -39.3,
+   "room_step_db": 5.3
+  }
+ ],
+ "sound": {
+  "film": "cache\\talk short\\two_astronauts\\maker\\films\\film v2.mp4",
+  "lufs": -15.3,
+  "range_lu": 3.0,
+  "true_peak": -1.6,
+  "clipped": 0,
+  "moment_low": -34.9,
+  "moment_high": -10.8,
+  "silent_over_quarter_s": [],
+  "voice_shift_ms": 7.0,
+  "voice_gain_db": -0.2,
+  "voice_db": -15.3,
+  "under_db": -36.7,
+  "voice_over_rest_middle": 21.5,
+  "voice_over_rest_worst10": 14.2,
+  "voice_less_than_6db_over_rest": [
+   [
+    8.0,
+    5.9
+   ],
+   [
+    14.8,
+    5.7
+   ],
+   [
+    19.0,
+    5.8
+   ],
+   [
+    25.1,
+    5.6
+   ],
+   [
+    41.8,
+    5.4
+   ]
+  ],
+  "sudden_under": []
+ },
+ "heard": {
+  "heard": "This Is Something That We Never Dreamed Could Happen When We First Started Training Together All Eight Of Us We Sat There And There Was Actually A Joke Made One Day Of Talking About If We Could Actually End Up Flying Together And Usually You Don't Have Many Rookies In The Same Flight As We Couldn't Believe That This Would Actually Be Happening It's Still I Still Kind Of Can't Believe That We'll All Be Up There Together But For Us It Is Really The Dream Behind That Dream Come True Because We All Know Each Other So Well And We Truly Are Like A Family Jessica Said It Really Well And In Particular I'm Just Really Excited For Jessica To Join us. She and I trained together almost all of last year going back and forth to Russia and as you can imagine going through an experience like that you truly bond and so I'm ready for her to get up here and for us to have a good time. And I'm so looking forward to joining all of them up there. I think my main thing for her would just be to enjoy the ride. It's going to come fast and I can't wait to see you.",
+  "differences": [
+   {
+    "what": "insert",
+    "script": "",
+    "heard": "as",
+    "second": 12.77
+   },
+   {
+    "what": "insert",
+    "script": "",
+    "heard": "its still",
+    "second": 14.97
+   }
+  ]
+ }
+}

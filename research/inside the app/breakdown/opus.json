@@ -1,0 +1,220 @@
+{
+ "A": {
+  "editor": {
+   "step_credits": 1364.89,
+   "step_minutes": 4.3,
+   "clock_to_first_done_min": 2.6,
+   "works": {
+    "before": {
+     "Choose the passages, plan the rows": {
+      "credits": 1351.4,
+      "new": 95727,
+      "read": 441272,
+      "out": 24870,
+      "messages": 9,
+      "calls": 29,
+      "tool_s": 21.6
+     }
+    }
+   }
+  },
+  "maker": {
+   "step_credits": 10348.19,
+   "step_minutes": 61.9,
+   "clock_to_first_done_min": 51.0,
+   "works": {
+    "before": {
+     "Look at the footage, measure, cut-outs": {
+      "credits": 1021.7,
+      "new": 87052,
+      "read": 113950,
+      "out": 15128,
+      "messages": 3,
+      "calls": 17,
+      "tool_s": 791.2
+     },
+     "Read the store and the style": {
+      "credits": 114.1,
+      "new": 13726,
+      "read": 14306,
+      "out": 71,
+      "messages": 1,
+      "calls": 9,
+      "tool_s": 0.0
+     },
+     "Stage": {
+      "credits": 1042.2,
+      "new": 44837.3,
+      "read": 286562.8,
+      "out": 31310.4,
+      "messages": 2.1,
+      "calls": 6.7,
+      "tool_s": 101.1
+     },
+     "Things": {
+      "credits": 748.5,
+      "new": 29240.2,
+      "read": 277045.5,
+      "out": 22958.6,
+      "messages": 1.9,
+      "calls": 6.4,
+      "tool_s": 73.3
+     },
+     "Rows (with words and passages)": {
+      "credits": 546.0,
+      "new": 16484.5,
+      "read": 171727.7,
+      "out": 18991.0,
+      "messages": 1.0,
+      "calls": 3.0,
+      "tool_s": 9.9
+     },
+     "Look at it and correct": {
+      "credits": 4792.8,
+      "new": 322595,
+      "read": 3816579,
+      "out": 72446,
+      "messages": 19,
+      "calls": 85,
+      "tool_s": 792.7
+     },
+     "Last words, list of works": {
+      "credits": 295.0,
+      "new": 3263,
+      "read": 700805,
+      "out": 6787,
+      "messages": 2,
+      "calls": 0,
+      "tool_s": 0
+     }
+    },
+    "note": {
+     "The user's note": {
+      "credits": 1754.0,
+      "new": 135078,
+      "read": 894814,
+      "out": 24726,
+      "messages": 11,
+      "calls": 37,
+      "tool_s": 390.7
+     }
+    }
+   }
+  },
+  "code": {
+   "listen": 8.1,
+   "lay": 7.8,
+   "edge": 74.2,
+   "film": 6.4
+  }
+ },
+ "B": {
+  "editor": {
+   "step_credits": 1616.9,
+   "step_minutes": 4.9,
+   "clock_to_first_done_min": 2.6,
+   "works": {
+    "before": {
+     "Choose the passages, plan the rows": {
+      "credits": 1599.5,
+      "new": 117470,
+      "read": 462480,
+      "out": 28367,
+      "messages": 8,
+      "calls": 34,
+      "tool_s": 33.9
+     }
+    }
+   }
+  },
+  "maker": {
+   "step_credits": 8612.13,
+   "step_minutes": 66.2,
+   "clock_to_first_done_min": 41.4,
+   "works": {
+    "before": {
+     "Look at the footage, measure, cut-outs": {
+      "credits": 580.6,
+      "new": 58943,
+      "read": 32794,
+      "out": 5125,
+      "messages": 2,
+      "calls": 10,
+      "tool_s": 279.9
+     },
+     "Read the store and the style": {
+      "credits": 134.0,
+      "new": 16325,
+      "read": 11857,
+      "out": 53,
+      "messages": 1,
+      "calls": 9,
+      "tool_s": 0.0
+     },
+     "Things": {
+      "credits": 1827.3,
+      "new": 94064.4,
+      "read": 513152.7,
+      "out": 48607.4,
+      "messages": 4.4,
+      "calls": 31.4,
+      "tool_s": 639.2
+     },
+     "Stage": {
+      "credits": 267.7,
+      "new": 5475.5,
+      "read": 103998.4,
+      "out": 10154.9,
+      "messages": 0.7,
+      "calls": 2.3,
+      "tool_s": 95.3
+     },
+     "Rows (with words and passages)": {
+      "credits": 418.4,
+      "new": 14058.1,
+      "read": 163436.0,
+      "out": 13663.6,
+      "messages": 0.9,
+      "calls": 7.3,
+      "tool_s": 37.6
+     },
+     "Look at it and correct": {
+      "credits": 2500.1,
+      "new": 154662,
+      "read": 2538631,
+      "out": 37756,
+      "messages": 9,
+      "calls": 48,
+      "tool_s": 557.5
+     },
+     "Last words, list of works": {
+      "credits": 221.1,
+      "new": 1694,
+      "read": 696799,
+      "out": 3410,
+      "messages": 2,
+      "calls": 0,
+      "tool_s": 0
+     }
+    },
+    "note": {
+     "The user's note": {
+      "credits": 2630.9,
+      "new": 175750,
+      "read": 1662535,
+      "out": 44628,
+      "messages": 15,
+      "calls": 57,
+      "tool_s": 994.6
+     }
+    }
+   }
+  },
+  "code": {
+   "listen": 9.6,
+   "lay": 9.6,
+   "edge": 73.6,
+   "film": 0.0
+  }
+ }
+}
