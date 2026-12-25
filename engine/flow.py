@@ -364,6 +364,7 @@ class FlowRun:
             reach = reach or "video"; when, reason = (" ".join(str(x or "").split())[:500] for x in (when, reason))
             if reach not in REACH: raise Refused(f"a note reaches one of: {', '.join(REACH)}")
             if on in self.A: on = next((g for s in self.A[on]["steps"] for g in s["gives"] if self.R[g]["v"]), on)
+            if on in self.A and REACH[reach]: self.teach(on, text, reach, when, reason); return None      # it has made nothing in this video yet, and his words are for the videos to come
             if on not in self.R: raise Refused("click what your note is about: a resource, an agent or a moment on the timeline")
             if self.loose(on): raise Refused(f"{self.Q[on]['name']} is yours: give another one instead of a note")
             if not self.R[on]["v"]: raise Refused(f"{self.Q[on]['name']} is not made yet, so there is nothing to change")
@@ -379,6 +380,7 @@ class FlowRun:
             self.say("you", (f"{clock(at)} · " if at is not None else "") + text, note=x["id"], to=i); self.answered("approve", on)
             if about != on: self.say("Video", f"{self.Q[about]['name']} is made by code, which cannot read a note. It is made from {self.Q[on]['name']}, so your note went there, to {self.A[i]['name']}.", to=self.maker_of[about][0])
             self.S[k].setdefault("pend", {}).setdefault("notes", []).append({k2: x[k2] for k2 in ("id", "on", "at", "text", "pieces") if k2 in x})
+            import flow_grow; flow_grow.noted(self, k, text)                       # work of the small workers that he is not pleased with goes back to Sonnet
             if not self.A[i]["finds"] or own_words(self.Q[on]): self.keep_rule(i, x)      # a note on a reviewer's remarks is about somebody else: there it is written
             self.wake(); return x["id"]
     def teach(self, aid, text, reach, when=None, reason=None):
@@ -812,6 +814,10 @@ class FlowRun:
                 if r.pop("wait", None) or (self.stops(g) and job.mode == ""): r["state"] = "approval"; asks.append((g, f"{self.Q[g]['name']}{' v' + str(r['v']) if r['v'] > 1 else ''} is ready. I stop here until you approve it."))
                 else: r["state"] = "ready"
             for g, t in asks: self.answered("approve", g); self.say(job.agent["name"], t, {"kind": "approve", "resource": g})
+            if job.mode == "note":                                             # what an earlier note had changed beside its own thing was let through while this note was being done: nobody else would give it free again
+                kept = {y for x in job.gives if self.R[x]["state"] == "approval" for y in self.R[x].get("with") or []}
+                for g in job.gives:
+                    if self.R[g]["state"] == "check" and g not in kept: self.R[g]["state"] = "ready"
             s["mode"] = ""
             if out.get("tell") and not any(x["text"] == out["tell"] for x in self.r["says"]): self.say(job.agent["name"], out["tell"], news="told")
             if job.requests: self.fulfil(k, job, new, grew, " ".join(str(out.get("reply") or "").split())[:1500], said)

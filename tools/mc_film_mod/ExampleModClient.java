@@ -34,7 +34,10 @@ public class ExampleModClient implements ClientModInitializer {
 	int waited, drawnAt;
 	volatile int drawn;
 	final java.util.concurrent.atomic.AtomicInteger open = new java.util.concurrent.atomic.AtomicInteger();
-	volatile boolean shotBusy;
+	/** Pictures are written to the disk beside the filming: the next one is set up while the last ones are saved. */
+	final java.util.concurrent.ExecutorService savers = java.util.concurrent.Executors.newFixedThreadPool(4);
+	final java.util.concurrent.atomic.AtomicInteger saving = new java.util.concurrent.atomic.AtomicInteger();
+	boolean more;
 	volatile String shotError;
 	double cx, cy, cz;
 	float cyaw, cpitch;
@@ -90,6 +93,8 @@ public class ExampleModClient implements ClientModInitializer {
 		}
 		if (hasCam) pose(mc);
 		ticks++;
+		do {
+		more = false;
 		switch (phase) {
 			case "idle" -> {
 				if (ticks % 10 != 0) return;
@@ -107,10 +112,13 @@ public class ExampleModClient implements ClientModInitializer {
 					mc.getWindow().setWindowed(s.get(0).getAsInt(), s.get(1).getAsInt());
 				}
 				index = 0;
+				shotError = null;
 				phase = "next";
 			}
 			case "next" -> {
+				if (shotError != null) throw new RuntimeException(shotError);
 				if (index >= frames.size()) {
+					if (saving.get() > 0) return;
 					finish(mc, "done " + frames.size());
 					return;
 				}
@@ -167,32 +175,28 @@ public class ExampleModClient implements ClientModInitializer {
 				phase = "draw";
 			}
 			case "draw" -> {
-				if (drawn - drawnAt < 2) return;
+				if (drawn - drawnAt < 2 || saving.get() > 10) return;
 				JsonObject f = frames.get(index).getAsJsonObject();
 				File out = new File(outDir, f.get("file").getAsString());
-				shotBusy = true;
-				shotError = null;
-				Screenshot.takeScreenshot(mc.gameRenderer.mainRenderTarget(), img -> {
+				saving.incrementAndGet();
+				Screenshot.takeScreenshot(mc.gameRenderer.mainRenderTarget(), img -> savers.submit(() -> {
 					try {
 						img.writeToFile(out);
 					} catch (Exception e) {
 						shotError = e.toString();
 					} finally {
 						img.close();
-						shotBusy = false;
+						saving.decrementAndGet();
 					}
-				});
-				phase = "shot";
-			}
-			case "shot" -> {
-				if (shotBusy) return;
-				if (shotError != null) throw new RuntimeException(shotError);
+				}));
 				index++;
 				if (index % 10 == 0) status(mc, jobFile.getName() + ": frame " + index + " of " + frames.size());
 				phase = "next";
+				more = true;
 			}
 			default -> phase = "idle";
 		}
+		} while (more);
 	}
 
 	/** The job leaves the line: its file goes to film/done, with one line saying how it ended. */

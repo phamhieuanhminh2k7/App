@@ -1,0 +1,12 @@
+The video has 1032 pictures, 30 a second. Every word with the number of the picture on which it begins (word@picture):
+Line 1, pictures 1-115: This@1 wooden@7 rowing@18 boat@28 does@37 262@45 kilometres@80 an@96 hour.@108
+Line 2, pictures 130-190: To@130 see@134 how@138 wrong@143 that@151 is,@157 start@171 on@178 foot.@186
+Line 3, pictures 206-289: This@206 guy@212 walks@216 at@224 about@230 fifteen,@236 which@258 is@263 already@269 a@278 jog.@285
+Line 4, pictures 304-391: When@304 he@306 sprints,@309 he@327 hits@330 twenty,@337 wearing@355 a@360 full@369 suit@374 of@381 iron.@387
+Line 5, pictures 414-498: So@414 he@418 builds@423 a@428 whole@432 railway,@437 and@459 the@462 minecart@465 does@476 twenty-nine.@489
+Line 6, pictures 516-575: Usain@516 Bolt@527 would@538 overtake@542 it@554 on@560 foot.@573
+Line 7, pictures 599-691: Then@599 he@603 drops@606 a@614 five-plank@621 boat@634 on@645 blue@650 ice@657 and@668 starts@671 rowing.@683
+Line 8, pictures 707-788: Now@707 seventy-three@714 blocks@733 fly@743 past@753 every@768 second.@777
+Line 9, pictures 805-882: But@805 each@811 block@818 of@823 blue@828 ice@831 takes@840 eighty-one@850 normal@862 ice.@872
+Line 10, pictures 890-961: So@890 one@894 second@902 of@910 track@913 eats@923 almost@929 six@938 thousand.@946
+Line 11, pictures 982-1018: And@982 there's@987 a@993 pig@999 in@1004 the@1008 back@1010 seat.@1014

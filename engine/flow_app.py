@@ -2,7 +2,7 @@
 # what the runs need of the app (a project that need not be the open one, a model at work, the tools of an agent), and the chat with one agent.
 import os, re, sys, json, glob, time, uuid, shutil, threading, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); sys.path.insert(0, HERE)
-import check, crew, diary, library, safe, flow, flow_skill as FS, flow_work, flow_tools, flow_learn as FL, standing
+import check, crew, diary, library, safe, flow, flow_skill as FS, flow_work, flow_tools, flow_learn as FL, flow_grow, standing
 from chat import program
 from edit import Edit
 from preview import Show
@@ -13,7 +13,7 @@ def raw_items(p): return {x["id"]: json.dumps({k: v for k, v in x.items() if k !
 
 class Flows:
     program = staticmethod(program)
-    def __init__(self, app): self.app, self.runs, self.shows, self.guard, self.chats, self.tests = app, {}, {}, threading.RLock(), {}, {}; self.learners, self.trials = {}, set(); self.saved, self.saving = {}, threading.Lock()
+    def __init__(self, app): self.app, self.runs, self.shows, self.guard, self.chats, self.tests = app, {}, {}, threading.RLock(), {}, {}; self.learners, self.trials = {}, set(); self.grower = flow_grow.Grower(self); self.saved, self.saving = {}, threading.Lock()
     address = property(lambda s: s.app.address); key = property(lambda s: s.app.key)
     # ---------- what a run needs of the app ----------
     def worker(self, who, a, heard): return crew.Worker(who, a, (self.app.address, self.app.key), program(), heard)
@@ -61,7 +61,7 @@ class Flows:
             if not r:
                 f = os.path.join(d, "flow.json"); old = None if os.path.isfile(f) else safe.read_json(os.path.join(d, "skill.json"))
                 if not os.path.isfile(f) and not (isinstance(old, dict) and old.get("skill")): raise check.Refused("this video was not made in a project")
-                m = flow_work.Maker(self); r = flow.FlowRun(d, m, lambda o: self.moves(d, o), "projects/" + os.path.basename(d), {"skill": old["skill"], "branch": old.get("branch") or FS.MAIN, "old": True} if old else None); r.closed += [m.shut, lambda: self.close_show(r)]; r.finished.append(lambda: self.learner(r.d["skill"]).soon()); self.runs[same(d)] = r
+                m = flow_work.Maker(self); r = flow.FlowRun(d, m, lambda o: self.moves(d, o), "projects/" + os.path.basename(d), {"skill": old["skill"], "branch": old.get("branch") or FS.MAIN, "old": True} if old else None); r.closed += [m.shut, lambda: self.close_show(r)]; r.finished += [lambda: self.learner(r.d["skill"]).soon(), lambda: self.grower.soon(r)]; self.runs[same(d)] = r
             return r
     def moves(self, d, o):
         """every event of a run goes out with how the video stands (engine/standing.py), so no page has to work it out"""
@@ -331,6 +331,8 @@ class Flows:
             if what == "skills": return self.skills()
             if what == "skill": return {"skill": FS.view(q.get("name", ""), q.get("branch"))}
             if what == "project": return self.project(q.get("name", ""))
+            if what == "grow": return {**flow_grow.view(q.get("name", "")), "works": self.grower.works, "wrong": self.grower.wrong}
+            if what == "grow/store": return {"text": flow_grow.readable(q.get("name", ""))}
             if what == "tools": return {"tools": flow_tools.listing()}
             if what == "skill/chat": c = self.chat(q.get("name", ""), q.get("branch"), q.get("agent")); return {"lines": c.lines()}
             if what == "video": return self.video(q.get("name", ""))
@@ -340,6 +342,19 @@ class Flows:
                 v = int(q.get("v") or x["v"]); c = r.load_content(i, v) if 0 < v <= x["v"] else None; return {"kind": r.Q[i]["kind"], "v": v if c else 0, "text": flow_tools.view(r, i, c) + ("\n\n" + more if v == x["v"] and (more := flow_work.closing(r, i)) else "") if c else ""}
         except (FS.SkillError, flow.Refused, TimeoutError) as e: raise check.Refused(str(e))
         return None
+    def build(self, name, a):
+        """a project from a watched reference (engine/build_from_reference.py), in two steps like the talk with him: do "read" -> what the app sees in it and its questions; do "make" with his answers -> the project"""
+        import build_from_reference as B
+        folder = str(a.get("reference") or ""); kept = os.path.join(folder, "form.json"); guard = threading.Lock()
+        if not os.path.isfile(os.path.join(folder, "tables.json")): raise check.Refused("this reference was not watched yet")
+        def ask(model, prompt, role):
+            t0 = time.time(); w = self.worker(f"Builder {role}", {"id": "builder", "title": "Builder", "model": model, "effort": "low" if model == "haiku" else "medium", "tools": [], "turns": 1, "prompt": "You read tables that watchers made of a finished video, for an app that builds workflows. Answer exactly in the form asked for.", "lean": True}, lambda o: None)
+            try: return w.ask(prompt)
+            finally:
+                w.close(); diary.note("flow build", role=role, model=model, worth=round(w.worth, 6), tokens=w.use)
+                with guard, open(os.path.join(folder, "ledger.jsonl"), "a", encoding="utf-8") as h: h.write(json.dumps({"role": role, "model": model, "dollars": round(w.worth, 6), "seconds": round(time.time() - t0, 1), **w.use}) + "\n")
+        if a.get("do") == "read": f = B.read_form(B.tables(folder), ask); safe.write_json(kept, f); return {"ok": True, "form": f, "say_back": B.say_back(f), "questions": B.questions(f)}
+        r = B.build(name, folder, ask, a.get("answers"), form=safe.read_json(kept)); self.app.tell({"type": "flow_skill", "name": r["name"]}); return {"ok": True, **r}
     def post(self, what, a):
         name, branch, text = str(a.get("name") or ""), a.get("branch") or None, a.get("text")
         try:
@@ -351,6 +366,10 @@ class Flows:
                 do, b = a.get("do"), str(a.get("branch") or ""); B = FS.branch(name, do, b, a.get("from"))
                 if do in ("up", "delete"): self.moved(lambda v: v["skill"] == name and v["branch"] == b, {"branch": FS.MAIN}); self.drop_chats(name, b)
                 self.told(name); return {"ok": True, "branches": B}
+            if what == "grow":
+                if a.get("do") == "now": r = self.run(str(a.get("video") or "")); self.grower.soon(r); return {"ok": True}      # a video that was finished before it was switched on
+                v = flow_grow.switch(name, a); self.told(v["name"]); return {"ok": True, **v}
+            if what == "skill/build": return self.build(name, a)
             if what == "proposal": return self.proposal(name, str(a.get("id") or ""), a.get("do"))
             if what == "skill/chat": self.chat(name, branch, a.get("agent")).tell_it(str(text or "")); return {"ok": True}
             if what == "skill/pick": return self.pick(name, branch, str(a.get("id") or ""), a.get("to"))
@@ -376,11 +395,12 @@ class Flows:
             diary.note("flow", video=r.name, do=do, on=a.get("resource") or a.get("on") or a.get("agent") or a.get("id"), text=text, moment=a.get("at"), reach=a.get("reach"), choice=a.get("choice")); return {"ok": True}
         except (FS.SkillError, flow.Refused, TimeoutError) as e: raise check.Refused(str(e))
     # ---------- the app closes, or a video goes ----------
-    def at_work(self): return any(r.at_work() for r in list(self.runs.values())) or bool(self.tests) or any(l.works for l in list(self.learners.values())) or any(c.at_work() for c in list(self.chats.values()))
+    def at_work(self): return any(r.at_work() for r in list(self.runs.values())) or bool(self.tests) or bool(self.grower.works) or any(l.works for l in list(self.learners.values())) or any(c.at_work() for c in list(self.chats.values()))
     def forget(self, folder):
         with self.guard: r = self.runs.pop(same(folder), None)
         if r: r.stop(); r.rest()
     def end(self):
+        self.grower.close()
         for l in list(self.learners.values()): l.close()
         for r in list(self.runs.values()):
             try: r.stop("The app on the PC was closed in the middle of the work.") if r.at_work() else r.rest()

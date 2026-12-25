@@ -4,6 +4,7 @@
 #   questions   the few things one reference cannot answer, each with choices and a guess that is used when he says nothing
 #   shape       CODE: form + answers -> resources, agents, gates. The same form always gives the same workflow. An agent stands for one SORT OF JUDGEMENT the
 #               reference needs (writing, choosing, drawing), never for a layer; what code can do is a tool; a gate stands only where a mistake is cheap now and dear later
+#               A reference filmed in a game the app can film itself is split by who relies on whom, one agent for each judgement: engine/build_split.py
 #   texts       the strong model writes, once, how videos of this kind do it: into the agents' instructions, never into the shape
 #   build       all of it -> a project of format 2 (flow_skill.new). What the reference has and nobody gives (music ...) is kept with the project: engine/build_add_agent.py
 #   It also holds the four code tools every such workflow uses: ref_eyes (footage -> a table), ref_clock (words -> seconds), ref_film (all -> the film), and the checks.
@@ -40,7 +41,7 @@ def tables(folder):
     if not d or not code: raise FS.SkillError("this reference was not watched yet")
     with open(os.path.join(folder, "tables.txt"), encoding="utf-8") as h: text = h.read()
     s, i, st = code.get("sound") or {}, code["info"], code["stretches"]; under = s.get("between_words_db")
-    return {"text": text, "info": i, "spoken": len(s.get("words") or []), "under": bool(not s.get("silent") and under is not None and under > -45), "sound": not s.get("silent"), "colours": [c for c, _ in code["colours"][:6]],
+    return {"text": text, "info": i, "spoken": len(s.get("words") or []), "under": bool(not s.get("silent") and under is not None and under > -45 or s.get("music_told")), "sound": not s.get("silent"), "colours": [c for c, _ in code["colours"][:6]],
             "long": sorted(b["to"] - b["from"] for b in st)[len(st) // 2] if st else 2, "cuts": len(code["cuts"])}
 def head(t, most=14000):
     """the tables without the last details: the form needs the whole video, not each still"""
@@ -87,7 +88,7 @@ def layers(f):
     L += [("drawn", DRAWN[x], "drawer") for x in f["drawn"]]
     if f["spoken"] == "unseen narrator" or f["silent_text"] == "yes": L.append(("words", "the narrator's words" if f["spoken"] != "nobody" else "written lines nobody speaks", "writer" if f["footage"] == "none" or f["spoken"] != "nobody" else "chooser"))
     if f["captions"] != "none": L.append(("captions", f"captions, {f['captions']}", "code"))
-    if f["music"]: L.append(("music", "something sounds under it, music I think", "nobody"))
+    if f["music"]: L.append(("music", "something sounds under it, music I think", "music chooser" if f["footage"] == "a game" and f["spoken"] == "unseen narrator" else "nobody"))
     return L
 def say_back(f):
     says = {"nobody": "Nobody speaks in it.", "unseen narrator": "Somebody you do not see tells it.", "people in the footage": "The person in the picture tells it."}[f["spoken"]]
@@ -99,7 +100,8 @@ def questions(f):
     Q = []
     if writer(f, {}): Q.append({"id": "words", "text": "Who gives the words of each video?", "choices": ["I give a topic, the app writes", "I give the finished words"], "guess": "I give a topic, the app writes"})
     if f["facts"] == "yes" and writer(f, {}): Q.append({"id": "facts", "text": "It states facts. Where do they come from?", "choices": ["I give them each time", "The app may use what is commonly known"], "guess": "I give them each time"})
-    if f["footage"] != "none": Q.append({"id": "footage", "text": "What do you give of the filmed part?", "choices": ["My own clips, new for each video", "One long recording for each video"], "guess": "My own clips, new for each video"})
+    if f["footage"] == "a game" and f["spoken"] == "unseen narrator": import build_split; Q.append({"id": "footage", "text": "Who films the game?", "choices": [build_split.FILMS, "My own clips, new for each video"], "guess": build_split.FILMS})
+    elif f["footage"] != "none": Q.append({"id": "footage", "text": "What do you give of the filmed part?", "choices": ["My own clips, new for each video", "One long recording for each video"], "guess": "My own clips, new for each video"})
     Q.append({"id": "look", "text": "Colours and letters:", "choices": ["The same in every video, like this one", "New ones for every subject"], "guess": "The same in every video, like this one"})
     if len(Q) < 4: Q.append({"id": "length", "text": "How long shall they be?", "choices": [f"Like this one, about {f['seconds']} seconds", "About 30 seconds"], "guess": f"Like this one, about {f['seconds']} seconds"})
     return Q[:4]
@@ -121,6 +123,7 @@ TELLS = {"new_or_chosen": "Drawn new, or chosen", "pieces_share": "What its piec
 def props_text(p): return "\n".join(f"{TELLS[k]}: {v}" for k, v in p.items())
 def writer(f, A): return (f["spoken"] == "unseen narrator" or (f["silent_text"] == "yes" and f["footage"] == "none")) and A.get("words") != "I give the finished words"
 def spoken_lines(f): return f["spoken"] == "unseen narrator" or (f["silent_text"] == "yes" and f["footage"] == "none")
+def filmed_here(f, A): import build_split; return f["footage"] == "a game" and f["spoken"] == "unseen narrator" and A.get("footage") == build_split.FILMS
 def long_of(f, A): return 30 if A.get("length") == "About 30 seconds" else f["seconds"]
 def frame_of(f): return [1080, 1920] if f["shape"] == "upright" else [1920, 1080]
 def look_of(f, A):
@@ -128,6 +131,7 @@ def look_of(f, A):
     return {"frame": frame_of(f), "ground": f["colours"][0] if f["colours"] else "#101014", "colours": f["colours"], "captions": f["captions"], "caption_size": 0.05, "caption_place": 0.8, "caption_colour": "#FFFFFF", "seconds": long_of(f, A)}
 def shape(f, A, texts=None):
     """-> (skill, layers): which resource holds which layer. Nothing here is asked of a model"""
+    if filmed_here(f, A): import build_split; return build_split.shape(f, A, texts or {}, long_of(f, A))
     W, given, C, D = writer(f, A), spoken_lines(f) and not writer(f, A), f["footage"] != "none", bool(f["drawn"]); R, G, x, L = [], [], 0, {}; texts = texts or {}
     def res(i, name, type="made", kind="text", gate=False, about=""): R.append({"id": i, "name": name, "type": type, "kind": kind, "gate": gate, "about": about, "x": 60 + 200 * len(R), "y": 90})
     def agent(i, name, reads, gives, works, **k): G.append({"id": i, "name": name, "reads": reads, "steps": [{"works": [works], "gives": gives, "after": None, **({"check": k.pop("check")} if "check" in k else {})}], "x": 160 + 230 * len(G), "y": 280, "breaks": "retry_once", **k})
@@ -183,8 +187,10 @@ def signature(d):
 def build(name, folder, ask, answers=None, form=None, write=True):
     """-> {name, form, say_back, questions, answers, layers, unowned}. ask(model, prompt, role) -> text"""
     t = tables(folder); f = form or read_form(t, ask); A = answered(f, answers); names = [a["id"] for a in shape(f, A)[0]["agents"] if a["kind"] != "tool"]
-    d, L = shape(f, A, texts(t, f, names, ask) if write else None); un = [{"layer": i, "what": w} for i, w, by in layers(f) if by == "nobody"]; sh = d.pop("shape")
-    d["built"] = {"reference": os.path.abspath(folder).replace("\\", "/"), "form": f, "answers": A, "layers": L, "properties": {n: PROPERTIES[n] for n in names}, "unowned_from_the_start": un}
+    if filmed_here(f, A): import build_split; names = [n for n in names if n in build_split.LEARNS]
+    if t["spoken"] and t["info"]["seconds"]: f.setdefault("pace", round(t["spoken"] / t["info"]["seconds"] * 60))
+    d, L = shape(f, A, {**texts(t, f, names, ask), "_reference": head(t["text"], 12000)} if write else None); un = [{"layer": i, "what": w} for i, w, by in layers(f) if by == "nobody"]; sh = d.pop("shape")
+    d["built"] = {"reference": os.path.abspath(folder).replace("\\", "/"), "form": f, "answers": A, "layers": L, "properties": {n: PROPERTIES[n] for n in names if n in PROPERTIES}, "unowned_from_the_start": un}
     n = FS.new(name, d); FS.apply(n, None, [{"op": "shape", "to": sh}]); return {"name": n, "form": f, "say_back": say_back(f), "questions": questions(f), "answers": A, "layers": L, "unowned": un, "agents": names}
 def asker(folder):
     """the real models, each call a line in <folder>/ledger.jsonl"""

@@ -1,0 +1,505 @@
+{
+ "name": "never",
+ "kind": "split",
+ "settings": "{\"need\": 99, \"works\": 8}",
+ "videos": [
+  {
+   "n": 1,
+   "title": "Silk touch 1",
+   "minutes": 2.31,
+   "minutes to the first version": 0.62,
+   "minutes of learning after it": 0.22,
+   "credits": {
+    "writer.0": 32,
+    "planner.0": 82,
+    "subtitler.0": 104,
+    "user.0": 120
+   },
+   "credits to the first version": {
+    "writer.0": 9,
+    "planner.0": 21,
+    "subtitler.0": 24,
+    "user.0": 35
+   },
+   "notes": [
+    {
+     "script": [
+      "Don't open with a \"what if\" question, just tell me straight away that Silk Touch works on everything now. And the ending drags: finish on a really short, dry joke instead of that long line about despawning."
+     ],
+     "plan": [
+      "The camera flies around way too much, all that orbiting, following and pulling back. Keep it still or pushing in slowly at one same speed, and save a single whip for when my friend swings at me; also, some shots are gone after two words, like \"Villagers first\" and \"Then bedrock\", so let them last a bit longer."
+     ],
+     "subs": [
+      "The subtitles are way too long, \"The unbreakable floor of your world\" is a whole line to read, so give me two or three words at a time. And drop the red and green: just white, with yellow only for the number, like \"five minutes\", and keep them at the bottom unless they cover something on the ground."
+     ]
+    },
+    {
+     "script": [
+      "The last line drags, make it shorter and drier so it lands like a punchline. And there's no real number anywhere, so give me one, like how heavy that block of water is, next to something from everyday life so I can feel it."
+     ],
+     "plan": [
+      "The water shot goes on way too long for one picture, split it in two or cut the line down. And the slow push-ins are all a touch too fast, make them a bit calmer."
+     ],
+     "subs": [
+      "Why are the subtitles up at the top for most of the video? Keep them at the bottom, like with the villager and the chest, and only move them up when there's something on the ground I need to see."
+     ]
+    }
+   ],
+   "notes written": 6,
+   "accepted at the end": false,
+   "score of the first": {
+    "1 first line": 0.0,
+    "2 length": 0.0,
+    "3 a number": 1,
+    "4 words he hates": 1,
+    "5 last line": 0.0,
+    "6 words a shot": 0.8,
+    "7 calm camera": 0.23,
+    "8 push 0.4": 0.0,
+    "whole script in the shots": 1,
+    "10 at most 3 words": 0.3,
+    "11 colours": 0.48,
+    "whole script in the subtitles": 1
+   },
+   "score at the end": {
+    "1 first line": 1,
+    "2 length": 0.0,
+    "3 a number": 0.0,
+    "4 words he hates": 1,
+    "5 last line": 1,
+    "6 words a shot": 0.93,
+    "7 calm camera": 1,
+    "8 push 0.4": 0.0,
+    "whole script in the shots": 1,
+    "10 at most 3 words": 1,
+    "11 colours": 0.95,
+    "whole script in the subtitles": 1
+   },
+   "grow": {
+    "writer.0": {
+     "who": "sonnet",
+     "parts": [],
+     "why": "0 of 99 videos compared",
+     "video": "projects/silk_touch_1",
+     "title": "Silk touch 1",
+     "credits": 31.85,
+     "seconds": 20.0,
+     "notes": 2,
+     "consistent": null,
+     "learning": 0.91,
+     "near": null,
+     "yardstick": null,
+     "accepted": null,
+     "manager caught": null,
+     "held": null
+    },
+    "planner.0": {
+     "who": "sonnet",
+     "parts": [],
+     "why": "0 of 99 videos compared",
+     "video": "projects/silk_touch_1",
+     "title": "Silk touch 1",
+     "credits": 81.68,
+     "seconds": 38.1,
+     "notes": 2,
+     "consistent": null,
+     "learning": 1.27,
+     "near": null,
+     "yardstick": null,
+     "accepted": null,
+     "manager caught": null,
+     "held": null
+    },
+    "subtitler.0": {
+     "who": "sonnet",
+     "parts": [],
+     "why": "0 of 99 videos compared",
+     "video": "projects/silk_touch_1",
+     "title": "Silk touch 1",
+     "credits": 104.46,
+     "seconds": 46.3,
+     "notes": 2,
+     "consistent": null,
+     "learning": 1.37,
+     "near": null,
+     "yardstick": null,
+     "accepted": null,
+     "manager caught": null,
+     "held": null
+    }
+   },
+   "wrong": ""
+  },
+  {
+   "n": 2,
+   "title": "Beds 2",
+   "minutes": 1.82,
+   "minutes to the first version": 0.76,
+   "minutes of learning after it": 1.93,
+   "credits": {
+    "writer.0": 30,
+    "planner.0": 88,
+    "subtitler.0": 90,
+    "user.0": 118
+   },
+   "credits to the first version": {
+    "writer.0": 15,
+    "planner.0": 30,
+    "subtitler.0": 33,
+    "user.0": 41
+   },
+   "notes": [
+    {
+     "script": [
+      "The first line goes on too long, just tell me the bed explodes and stop there. The ending drags too, I want one short dry line to finish on, and the whole thing could be a touch tighter."
+     ],
+     "plan": [
+      "The shot where there's no night and the bed turns into a bomb hangs on way too long, split it in two. And the slow push-ins feel a bit sluggish everywhere, make them all slightly quicker.",
+      "The row of items on the netherrack and the guy standing in his house next to the anchor are just things sitting there. Make something happen in those shots."
+     ]
+    },
+    {
+     "plan": [
+      "The fast camera swing comes way too late, on the anchor at the end. Put it where the story flips, at \"Now give that rule to everything\", and keep the anchor shot calm so the blast does the work.",
+      "The death message shot is just a sign standing in a hole, and the washing machine just sits there next to him too. Let something happen, like the sign slamming down into the crater or the water cube squashing into the washing machine."
+     ],
+     "subs": [
+      "At the water bucket part, \"so that's a\" and then \"cubic metre\" rips the amount apart. Keep \"a cubic metre\" together in yellow."
+     ]
+    }
+   ],
+   "notes written": 6,
+   "accepted at the end": false,
+   "score of the first": {
+    "1 first line": 0.0,
+    "2 length": 0.0,
+    "3 a number": 1,
+    "4 words he hates": 1,
+    "5 last line": 0.0,
+    "6 words a shot": 0.92,
+    "7 calm camera": 1,
+    "8 push 0.4": 0.0,
+    "whole script in the shots": 1,
+    "10 at most 3 words": 1,
+    "11 colours": 0.92,
+    "whole script in the subtitles": 1
+   },
+   "score at the end": {
+    "1 first line": 1,
+    "2 length": 1,
+    "3 a number": 1,
+    "4 words he hates": 1,
+    "5 last line": 1,
+    "6 words a shot": 1,
+    "7 calm camera": 1,
+    "8 push 0.4": 1,
+    "whole script in the shots": 1,
+    "10 at most 3 words": 1,
+    "11 colours": 0.91,
+    "whole script in the subtitles": 1
+   },
+   "grow": {
+    "writer.0": {
+     "who": "sonnet",
+     "parts": [],
+     "why": "1 of 99 videos compared",
+     "video": "projects/beds_2",
+     "title": "Beds 2",
+     "credits": 30.0,
+     "seconds": 14.5,
+     "notes": 1,
+     "consistent": 0.861,
+     "learning": 37.93,
+     "near": 0.608,
+     "yardstick": 0.782,
+     "accepted": false,
+     "manager caught": 2,
+     "held": false
+    },
+    "planner.0": {
+     "who": "sonnet",
+     "parts": [],
+     "why": "1 of 99 videos compared",
+     "video": "projects/beds_2",
+     "title": "Beds 2",
+     "credits": 87.72,
+     "seconds": 33.2,
+     "notes": 2,
+     "consistent": 0.901,
+     "learning": 57.8,
+     "near": 0.258,
+     "yardstick": 0.355,
+     "accepted": false,
+     "manager caught": 1,
+     "held": false
+    },
+    "subtitler.0": {
+     "who": "sonnet",
+     "parts": [],
+     "why": "1 of 99 videos compared",
+     "video": "projects/beds_2",
+     "title": "Beds 2",
+     "credits": 90.39,
+     "seconds": 27.6,
+     "notes": 1,
+     "consistent": 0.943,
+     "learning": 63.47,
+     "near": 0.663,
+     "yardstick": 0.984,
+     "accepted": false,
+     "manager caught": 2,
+     "held": false
+    }
+   },
+   "wrong": ""
+  },
+  {
+   "n": 3,
+   "title": "One cake 3",
+   "minutes": 2.52,
+   "minutes to the first version": 0.92,
+   "minutes of learning after it": 1.83,
+   "credits": {
+    "writer.0": 46,
+    "planner.0": 129,
+    "subtitler.0": 127,
+    "user.0": 122
+   },
+   "credits to the first version": {
+    "writer.0": 21,
+    "planner.0": 30,
+    "subtitler.0": 36,
+    "user.0": 37
+   },
+   "notes": [
+    {
+     "script": [
+      "The first line is too long, I'm already scrolling by the time it gets to the point. Say the same thing, just shorter and punchier."
+     ],
+     "plan": [
+      "The camera never does anything when the story turns, give me one quick whip when Steve shows up to eat the whole thing and keep the rest calm like it is. Also the seesaw, the plank bridge and the food pile hang on too long, split those up."
+     ],
+     "subs": [
+      "Why is all the text stuck at the top? Put it at the bottom unless something's happening on the ground there, and shorten the fat ones like \"three hundred and eighty\" and \"a year of food\"."
+     ]
+    },
+    {
+     "plan": [
+      "The start is too choppy, it cuts in the middle of \"One cake slice weighs a person\". Keep that as one shot, with the slice slamming down and the guy flying up."
+     ],
+     "script": [
+      "\"The full cake is around three hundred and eighty\", 380 what? Say kilos right there and trim the line a bit, so the subtitle doesn't show a bare 380 either."
+     ],
+     "subs": [
+      "When the bread and steaks rain down around the cake, the text sits at the bottom, right over where they land. Put it at the top there."
+     ]
+    }
+   ],
+   "notes written": 6,
+   "accepted at the end": false,
+   "score of the first": {
+    "1 first line": 0.0,
+    "2 length": 1,
+    "3 a number": 1,
+    "4 words he hates": 1,
+    "5 last line": 1,
+    "6 words a shot": 0.73,
+    "7 calm camera": 0.5,
+    "8 push 0.4": 1,
+    "whole script in the shots": 1,
+    "10 at most 3 words": 0.91,
+    "11 colours": 0.67,
+    "whole script in the subtitles": 1
+   },
+   "score at the end": {
+    "1 first line": 1,
+    "2 length": 1,
+    "3 a number": 1,
+    "4 words he hates": 1,
+    "5 last line": 1,
+    "6 words a shot": 0.92,
+    "7 calm camera": 1,
+    "8 push 0.4": 1,
+    "whole script in the shots": 1,
+    "10 at most 3 words": 1,
+    "11 colours": 0.77,
+    "whole script in the subtitles": 0.0
+   },
+   "grow": {
+    "writer.0": {
+     "who": "sonnet",
+     "parts": [],
+     "why": "2 of 99 videos compared",
+     "video": "projects/one_cake_3",
+     "title": "One cake 3",
+     "credits": 46.23,
+     "seconds": 24.2,
+     "notes": 2,
+     "consistent": 0.746,
+     "learning": 44.95,
+     "near": 0.542,
+     "yardstick": 0.765,
+     "accepted": false,
+     "manager caught": 2,
+     "held": false
+    },
+    "planner.0": {
+     "who": "sonnet",
+     "parts": [],
+     "why": "2 of 99 videos compared",
+     "video": "projects/one_cake_3",
+     "title": "One cake 3",
+     "credits": 128.68,
+     "seconds": 42.3,
+     "notes": 2,
+     "consistent": 0.934,
+     "learning": 68.51,
+     "near": 0.235,
+     "yardstick": 0.31,
+     "accepted": false,
+     "manager caught": 1,
+     "held": false
+    },
+    "subtitler.0": {
+     "who": "sonnet",
+     "parts": [],
+     "why": "2 of 99 videos compared",
+     "video": "projects/one_cake_3",
+     "title": "One cake 3",
+     "credits": 126.68,
+     "seconds": 50.1,
+     "notes": 2,
+     "consistent": 0.926,
+     "learning": 81.86,
+     "near": 0.941,
+     "yardstick": 0.954,
+     "accepted": false,
+     "manager caught": 3,
+     "held": false
+    }
+   },
+   "wrong": ""
+  },
+  {
+   "n": 4,
+   "title": "Ender pearl 4",
+   "minutes": 2.42,
+   "minutes to the first version": 1.11,
+   "minutes of learning after it": 0.32,
+   "credits": {
+    "writer.0": 21,
+    "planner.0": 77,
+    "subtitler.0": 126,
+    "user.0": 117
+   },
+   "credits to the first version": {
+    "writer.0": 21,
+    "planner.0": 43,
+    "subtitler.0": 44,
+    "user.0": 38
+   },
+   "notes": [
+    {
+     "plan": [
+      "The shot with the fifteen storey building drags on, there's way too much said over one picture. Same with the forty three damage one and the third storey window, so cut those up into shorter shots."
+     ],
+     "subs": [
+      "\"a hundred and eight kilometres\" is way too much text at once, and \"forty three damage points\" is too long too. Keep it to a couple of words at a time so I can read it.",
+      "At the start \"thirty metres\" is yellow and then \"per second\" comes after it in white, and it's the same with the kilometres \"per hour\". Keep the number and its unit together, all in yellow."
+     ]
+    },
+    {
+     "subs": [
+      "The speed bits are too much to read at once, \"thirty metres per second,\" and \"a hundred and eight\" are too long. Just write it short, like 30 m/s and 108 km/h.",
+      "At the damage part the \"forty three\" pops up alone and \"damage points\" comes after it. Keep the number and what it counts together, like \"43 damage points\".",
+      "When he throws the second pearl, the text sits at the top for no reason, nothing is happening on the ground there. Put it back at the bottom."
+     ]
+    }
+   ],
+   "notes written": 6,
+   "accepted at the end": true,
+   "score of the first": {
+    "1 first line": 1,
+    "2 length": 1,
+    "3 a number": 1,
+    "4 words he hates": 1,
+    "5 last line": 1,
+    "6 words a shot": 0.75,
+    "7 calm camera": 1,
+    "8 push 0.4": 1,
+    "whole script in the shots": 1,
+    "10 at most 3 words": 0.94,
+    "11 colours": 0.72,
+    "whole script in the subtitles": 1
+   },
+   "score at the end": {
+    "1 first line": 1,
+    "2 length": 1,
+    "3 a number": 1,
+    "4 words he hates": 1,
+    "5 last line": 1,
+    "6 words a shot": 1,
+    "7 calm camera": 1,
+    "8 push 0.4": 1,
+    "whole script in the shots": 1,
+    "10 at most 3 words": 1,
+    "11 colours": 0.81,
+    "whole script in the subtitles": 0.0
+   },
+   "grow": {
+    "writer.0": {
+     "who": "sonnet",
+     "parts": [],
+     "why": "3 of 99 videos compared",
+     "video": "projects/ender_pearl_4",
+     "title": "Ender pearl 4",
+     "credits": 20.54,
+     "seconds": 11.5,
+     "notes": 0,
+     "consistent": 0.825,
+     "learning": 22.95,
+     "near": 0.667,
+     "yardstick": 0.765,
+     "accepted": false,
+     "manager caught": 3,
+     "held": false
+    },
+    "planner.0": {
+     "who": "sonnet",
+     "parts": [],
+     "why": "3 of 99 videos compared",
+     "video": "projects/ender_pearl_4",
+     "title": "Ender pearl 4",
+     "credits": 77.21,
+     "seconds": 43.8,
+     "notes": 1,
+     "consistent": 0.905,
+     "learning": 38.55,
+     "near": 0.279,
+     "yardstick": 0.31,
+     "accepted": true,
+     "manager caught": 1,
+     "held": true
+    },
+    "subtitler.0": {
+     "who": "sonnet",
+     "parts": [],
+     "why": "3 of 99 videos compared",
+     "video": "projects/ender_pearl_4",
+     "title": "Ender pearl 4",
+     "credits": 125.7,
+     "seconds": 46.4,
+     "notes": 2,
+     "consistent": 0.942,
+     "learning": 44.17,
+     "near": 0.775,
+     "yardstick": 0.954,
+     "accepted": false,
+     "manager caught": 1,
+     "held": false
+    }
+   },
+   "wrong": ""
+  }
+ ]
+}

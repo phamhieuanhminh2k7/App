@@ -133,7 +133,7 @@ def message(job, seen, tools):
     """-> (text, pictures). seen: {resource id: version} this very agent knows already from its open conversation; None = a new one"""
     import flow_tools as T
     run, a, Q = job.run, job.agent, job.run.Q; text, pics = [], []; skip = {g["instead"] for g in a["gets"] if g.get("instead")} | set(x for g in a["gets"] for x in g.get("instead_of") or []); fresh = seen is None; seen = seen or {}
-    if fresh: text += own_things(a, skip)
+    if fresh: text += own_things(a, skip); import flow_grow; text += flow_grow.told(job)      # what the finished videos of the project taught for this job
     mine = [g for s in a["steps"][:job.n] for g in s["gives"]]
     for x in job.used:
         c = job.read(x); new = seen.get(x) != job.used[x]
@@ -146,6 +146,7 @@ def message(job, seen, tools):
         if isinstance(v, tuple): text.append(v[0]); pics += v[1]
         elif isinstance(v, list): pics += v
         elif v: text.append(v)
+    t, p = seen_by(job, seen); text += t; pics += p
     text += decided(job, seen) + standing(job)
     before = T.before(job)
     if before: text.append("WHAT CODE DID AND FOUND BEFORE YOU\n" + before)
@@ -175,6 +176,16 @@ def message(job, seen, tools):
     elif job.step["after"] and not job.mode: todo += f" The owner has approved {Q[job.step['after']]['name']}: now comes only what follows it."
     return "\n\n".join(text + [todo + "\n" + form(job, whom(job))]), pics
 
+def seen_by(job, seen):
+    """what an agent reads and shall SEE (its skill: sees): the pictures of these resources; when it looks again, only those that are new -> (words, pictures)"""
+    import flow_tools as T
+    text, pics = [], []
+    for x in job.agent.get("sees") or []:
+        if x not in job.used or seen.get(x) == job.used[x] or job.run.maker.spec is not None: continue
+        o = None if job.agent.get("fresh") else job.was(x); F = [f for f in job.read(x).get("files") or [] if not o or f not in (o.get("files") or [])]
+        if not F: continue
+        P = [T.pictures([f], job) for f in F]; text.append(f"PICTURES OF {job.run.Q[x]['name'].upper()}, {'only the new ones, ' if o else ''}in this order: " + ", ".join(os.path.basename(f) + (f" ({len(p)} pictures)" if len(p) > 1 else "") for f, p in zip(F, P))); pics += [y for p in P for y in p]
+    return text, pics
 def answers(job, seen=None):
     L = job.answers[(seen or {}).get("?answers", 0):] or job.answers; Q = job.run.Q; name = lambda x: Q[x["on"]]["name"] if x["on"] in Q else x["on"]
     return "\n".join(f"- You asked the owner: {x['text']}\n  He decided: {x['answer']}" if x["what"] == "question" else f"- About {name(x)}: {x['text']}\n  " + (f"It was done: {x['answer']}. {name(x)} is new, read what changed in it." if x["ok"] else f"It was not done: {x['answer']}. Do your work with what there is.") for x in L)
@@ -364,7 +375,8 @@ class Maker:
             return t["fn"](job, self)
         T.unknown(job)
         if any(job.run.Q[g]["kind"] == "sound" for g in job.gives if g in job.run.Q): raise Broke("a sound is never made by a model: let the Voice maker give it, or a resource of the skill", True)
-        return self.crew(job) if a["kind"] == "crew" else self.one(job)
+        if a["kind"] == "crew": return self.crew(job)
+        import flow_grow; return flow_grow.work(job, self)                     # one model: as always, or by small workers once the project has learnt the job (engine/flow_grow.py)
     def hears(self, a, n, Q, faults=False):
         """can words change what this step gives? faults: a reviewer's words, which no tool reads"""
         import flow_tools as T
@@ -491,13 +503,13 @@ class Maker:
                 if c.get("type") == "tool_use":
                     try: job.tell(in_words(c["name"], c.get("input") or {}) or "Works")
                     except Stopped: return
-        d = {"id": a["id"], "title": a["name"], "model": a["model"] or "sonnet", "effort": a.get("effort") or "high", "tools": tools, "turns": turns or (60 if "edit" in tools else 12), "prompt": prompt or system(a, job.run.d.get("skill"), notes_here(job.run))}
+        d = {"id": a["id"], "title": a["name"], "model": a["model"] or "sonnet", "effort": a.get("effort") or "high", "tools": tools, "turns": turns or (60 if "edit" in tools else 12), "few": not tools, "prompt": prompt or system(a, job.run.d.get("skill"), notes_here(job.run))}
         w = at["w"] = self.host.worker(who or f"Flow {json.dumps([job.run.name, a['id'], *([piece] if piece else [])], ensure_ascii=False)}", d, heard); w.at = at; return w
     def plain(self, job, model, prompt, who, why, effort=None):
         """a small worker of a block (engine/flow_block.py): the stripped call, on a model of its own, one question and no tools. In a free check the answers are those of "<agent>.<n>/<who>[:<why>]" """
         job.check()
         if self.spec is not None: w = StandIn(job, self.spec); w.names = [f"{job.key}/{who}:{why}", f"{job.key}/{who}"]
-        else: w = self.host.worker(f"Block {json.dumps([job.run.name, job.agent['id'], who, why], ensure_ascii=False)}", {"id": job.agent["id"], "title": job.agent["name"], "model": model, "effort": effort or ("low" if model == "haiku" else "medium"), "tools": [], "turns": 1, "prompt": prompt, "lean": True}, lambda o: None)
+        else: w = self.host.worker(f"Block {json.dumps([job.run.name, job.agent['id'], who, why], ensure_ascii=False)}", {"id": job.agent["id"], "title": job.agent["name"], "model": model, "effort": "low" if effort == "still" else effort or ("low" if model == "haiku" else "medium"), "tools": [], "turns": 1, "prompt": prompt, "lean": True, "still": effort == "still"}, lambda o: None)
         w.by = model; return w
     def settle(self, job, w):
         """what it used since it was last asked goes to the step"""

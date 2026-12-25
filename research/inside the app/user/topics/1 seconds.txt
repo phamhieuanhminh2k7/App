@@ -1,0 +1,13 @@
+The video has 1035 pictures, 30 a second. Every word with the number of the picture on which it begins (word@picture):
+Line 1, pictures 1-114: This@1 guy@8 can@17 carry@24 four@32 Eiffel@45 Towers@57 in@68 his@81 pockets.@104
+Line 2, pictures 133-162: Start@133 with@138 one@143 gold@149 block.@157
+Line 3, pictures 178-267: It's@178 a@184 cubic@187 metre@194 of@203 solid@210 gold,@217 so@226 it@233 weighs@239 nineteen@245 tonnes.@258
+Line 4, pictures 271-357: That's@271 three@290 elephants,@296 and@323 he@326 holds@330 it@336 in@341 one@345 hand.@350
+Line 5, pictures 376-431: But@376 gold@382 blocks@387 stack@395 to@406 sixty-four.@411
+Line 6, pictures 434-572: So@434 now@441 one@449 slot@459 weighs@471 over@476 twelve@489 hundred@492 tonnes,@505 about@529 three@536 fully@545 loaded@550 jumbo@558 jets.@567
+Line 7, pictures 575-613: He@575 can@595 still@599 jump.@606
+Line 8, pictures 631-678: And@631 he@638 has@643 thirty-six@648 slots.@663
+Line 9, pictures 694-775: Fill@694 them@698 all,@702 and@711 he's@713 carrying@718 forty-four@728 thousand@750 tonnes.@761
+Line 10, pictures 788-846: That's@788 a@795 fifth@798 of@805 all@808 the@812 gold@815 humans@818 have@828 ever@834 mined.@840
+Line 11, pictures 865-931: Put@865 him@867 on@871 a@873 pig,@876 and@890 the@894 pig@898 just@904 walks.@917
+Line 12, pictures 949-1021: Then@949 he@952 crosses@955 a@962 pond,@969 standing@976 on@987 a@991 single@996 lily@1005 pad.@1016

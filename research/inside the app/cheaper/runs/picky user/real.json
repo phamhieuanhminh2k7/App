@@ -1,0 +1,259 @@
+{
+ "name": "real",
+ "kind": "split",
+ "settings": "{}",
+ "videos": [
+  {
+   "n": 1,
+   "title": "Silk touch 1",
+   "minutes": 2.69,
+   "minutes to the first version": 0.95,
+   "minutes of learning after it": 0.24,
+   "credits": {
+    "writer.0": 21,
+    "planner.0": 83,
+    "subtitler.0": 100,
+    "user.0": 118
+   },
+   "credits to the first version": {
+    "writer.0": 10,
+    "planner.0": 22,
+    "subtitler.0": 23,
+    "user.0": 34
+   },
+   "notes": [
+    {
+     "script": [
+      "Don't open with \"What if\", just tell me straight away that Silk Touch works on everything now. And the ending drags, trim it a bit and finish on one short dry joke instead of that long line about dropping him."
+     ],
+     "plan": [
+      "The camera flies around way too much with all the orbits, pans and pull backs. Keep it still or slowly pushing in, always at the same slow speed, and save the one whip for the big turn, not the villager at the start."
+     ],
+     "subs": [
+      "Way too much text on screen at once, like \"so you can gift-wrap one for a friend\", give me just two or three words at a time. And drop the green and red: keep it all white, and only make the numbers yellow, like the sixty-four."
+     ]
+    },
+    {
+     "plan": [
+      "Some shots are gone before I can see them, like \"Start with villagers\", \"Just tap one\" and \"Then bedrock\", while the creeper gift and the Wither house drag on. The villager and the boats also just stand there, so join those bits up and let something happen in them.",
+      "The slow zooms are too fast, they push in at me all the time. Make them much slower, a really calm creep, and the same in every shot."
+     ],
+     "subs": [
+      "The numbers are chopped up, \"sixty-four\" sits there alone and then it's \"in\", \"one\", \"slot\" one by one, same with \"One\" and \"hit\". Keep the number together with what it counts, in yellow, like \"one slot\" and \"One hit\"."
+     ]
+    }
+   ],
+   "notes written": 6,
+   "accepted at the end": false,
+   "score of the first": {
+    "1 first line": 0.0,
+    "2 length": 0.0,
+    "3 a number": 1,
+    "4 words he hates": 1,
+    "5 last line": 0.0,
+    "6 words a shot": 0.5,
+    "7 calm camera": 0.56,
+    "8 push 0.4": 0.0,
+    "whole script in the shots": 1,
+    "10 at most 3 words": 0.4,
+    "11 colours": 0.48,
+    "whole script in the subtitles": 1
+   },
+   "score at the end": {
+    "1 first line": 1,
+    "2 length": 0.0,
+    "3 a number": 1,
+    "4 words he hates": 1,
+    "5 last line": 1,
+    "6 words a shot": 0.87,
+    "7 calm camera": 1,
+    "8 push 0.4": 0.0,
+    "whole script in the shots": 1,
+    "10 at most 3 words": 1,
+    "11 colours": 0.9,
+    "whole script in the subtitles": 1
+   },
+   "grow": {
+    "writer.0": {
+     "who": "sonnet",
+     "parts": [],
+     "why": "0 of 2 videos compared",
+     "video": "projects/silk_touch_1",
+     "title": "Silk touch 1",
+     "credits": 21.45,
+     "seconds": 23.8,
+     "notes": 1,
+     "consistent": null,
+     "learning": 0.46,
+     "near": null,
+     "yardstick": null,
+     "accepted": null,
+     "manager caught": null,
+     "held": null
+    },
+    "planner.0": {
+     "who": "sonnet",
+     "parts": [],
+     "why": "0 of 2 videos compared",
+     "video": "projects/silk_touch_1",
+     "title": "Silk touch 1",
+     "credits": 82.6,
+     "seconds": 48.7,
+     "notes": 2,
+     "consistent": null,
+     "learning": 1.15,
+     "near": null,
+     "yardstick": null,
+     "accepted": null,
+     "manager caught": null,
+     "held": null
+    },
+    "subtitler.0": {
+     "who": "sonnet",
+     "parts": [],
+     "why": "0 of 2 videos compared",
+     "video": "projects/silk_touch_1",
+     "title": "Silk touch 1",
+     "credits": 100.1,
+     "seconds": 49.5,
+     "notes": 2,
+     "consistent": null,
+     "learning": 1.28,
+     "near": null,
+     "yardstick": null,
+     "accepted": null,
+     "manager caught": null,
+     "held": null
+    }
+   },
+   "wrong": ""
+  },
+  {
+   "n": 2,
+   "title": "Beds 2",
+   "minutes": 1.96,
+   "minutes to the first version": 0.67,
+   "minutes of learning after it": 1.54,
+   "credits": {
+    "writer.0": 40,
+    "planner.0": 103,
+    "subtitler.0": 107,
+    "user.0": 123
+   },
+   "credits to the first version": {
+    "writer.0": 14,
+    "planner.0": 26,
+    "subtitler.0": 29,
+    "user.0": 42
+   },
+   "notes": [
+    {
+     "script": [
+      "The opening sentence goes on forever, just say the bed blows up and stop there. And \"harder than TNT\" tells me nothing, give me a real number with some everyday thing next to it so I can feel it, and trim a bit elsewhere so it doesn't get longer."
+     ],
+     "plan": [
+      "The slow pushes are so slow I barely notice them, make them all a touch faster, 0.4 blocks a second. And \"Sleep well.\" is gone before I can see anything, let that last picture run together with the line before it."
+     ],
+     "subs": [
+      "Why are the subtitles stuck at the top nearly the whole time? Put them at the bottom for stuff like the floating items, the clock and the compass, and only move them up when something's happening on the ground."
+     ]
+    },
+    {
+     "plan": [
+      "The opening still runs on the old text. You say a creeper's blast is three, but the picture shows TNT next to the bed, so show me a creeper going off small and then the bed going off way bigger."
+     ],
+     "script": [
+      "The end drags a bit, that line about Mojang's death message is too much for one last picture. Just say Mojang calls it Intentional Game Design, then \"Sleep well.\""
+     ],
+     "subs": [
+      "At the lodestone bit the text sits at the bottom, right over the block on the ground I'm supposed to look at. Put it up top there."
+     ]
+    }
+   ],
+   "notes written": 6,
+   "accepted at the end": true,
+   "score of the first": {
+    "1 first line": 0.0,
+    "2 length": 0.0,
+    "3 a number": 0.0,
+    "4 words he hates": 1,
+    "5 last line": 1,
+    "6 words a shot": 0.94,
+    "7 calm camera": 1,
+    "8 push 0.4": 0.0,
+    "whole script in the shots": 1,
+    "10 at most 3 words": 1,
+    "11 colours": 1,
+    "whole script in the subtitles": 1
+   },
+   "score at the end": {
+    "1 first line": 1,
+    "2 length": 1,
+    "3 a number": 1,
+    "4 words he hates": 1,
+    "5 last line": 1,
+    "6 words a shot": 1,
+    "7 calm camera": 1,
+    "8 push 0.4": 1,
+    "whole script in the shots": 1,
+    "10 at most 3 words": 1,
+    "11 colours": 0.95,
+    "whole script in the subtitles": 1
+   },
+   "grow": {
+    "writer.0": {
+     "who": "sonnet",
+     "parts": [],
+     "why": "1 of 2 videos compared",
+     "video": "projects/beds_2",
+     "title": "Beds 2",
+     "credits": 39.92,
+     "seconds": 18.5,
+     "notes": 2,
+     "consistent": 0.853,
+     "learning": 37.09,
+     "near": 0.705,
+     "yardstick": 0.66,
+     "accepted": false,
+     "manager caught": 3,
+     "held": true
+    },
+    "planner.0": {
+     "who": "sonnet",
+     "parts": [],
+     "why": "1 of 2 videos compared",
+     "video": "projects/beds_2",
+     "title": "Beds 2",
+     "credits": 103.23,
+     "seconds": 34.9,
+     "notes": 2,
+     "consistent": 0.983,
+     "learning": 59.08,
+     "near": 0.499,
+     "yardstick": 0.399,
+     "accepted": false,
+     "manager caught": 3,
+     "held": true
+    },
+    "subtitler.0": {
+     "who": "sonnet",
+     "parts": [],
+     "why": "1 of 2 videos compared",
+     "video": "projects/beds_2",
+     "title": "Beds 2",
+     "credits": 107.37,
+     "seconds": 35.1,
+     "notes": 2,
+     "consistent": 0.964,
+     "learning": 68.55,
+     "near": 0.737,
+     "yardstick": 0.644,
+     "accepted": false,
+     "manager caught": 3,
+     "held": true
+    }
+   },
+   "wrong": ""
+  }
+ ]
+}

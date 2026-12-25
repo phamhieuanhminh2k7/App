@@ -78,13 +78,17 @@ def skin(head):
 
 
 # ---------------------------------------------------------------- the slab heads (worn on the head slot)
-def slab_side(seed, eyes=None):
+def slab_side(seed, eyes=None, red=False):
     im = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
     stone(im, (0, 8, 16, 8), 178, seed)
     for x in range(16): im.putpixel((x, 8), rgb(214 - (8 if x % 7 > 4 else 0)))
     dark, glint = (20, 20, 26, 255), (236, 238, 242, 255)
     # an eye is 3 wide; x of its left edge: 2 and 11
+    if red: im = reddened(im)
     for ex in (2, 11) if eyes else ():
+        if eyes == "happy": spots = [(0, 2), (0, 1), (1, 0), (2, 1), (2, 2)]; top = 10          # two little bows
+        if eyes == "sad":                                   # the outer upper corner is cut lower
+            spots = [(i, j) for i in range(3) for j in range(4) if j >= ((2 - i) if ex == 2 else i)]; top = 10
         if eyes == "normal": spots = [(i, j) for i in range(3) for j in range(3)]; top = 10
         if eyes == "blink": spots = [(i, 2) for i in range(3)]; top = 10
         if eyes == "wide": spots = [(i, j) for i in range(3) for j in range(5)]; top = 9
@@ -92,11 +96,22 @@ def slab_side(seed, eyes=None):
             inner = 1 if ex == 2 else -1
             spots = [(i, j) for i in range(3) for j in range(4) if j >= (i if inner > 0 else 2 - i)]; top = 10
         for i, j in spots: im.putpixel((ex + i, top + j), dark)
+        if eyes == "wide" and ex == 2:                      # a small open mouth between the eyes
+            for i in range(6, 10): im.putpixel((i, 14), dark)
         if eyes in ("normal", "wide"): im.putpixel((ex, top), glint)
     return im
 
 
-FACES = ("normal", "blink", "wide", "angry")
+def reddened(im):
+    """the same picture as the game shows a body that is hurt"""
+    out = im.copy()
+    for y in range(im.height):
+        for x in range(im.width):
+            a, b, c, d = im.getpixel((x, y)); d and out.putpixel((x, y), (min(255, int(a * .55 + 115)), int(b * .42), int(c * .42), d))
+    return out
+
+
+FACES = ("normal", "blink", "wide", "angry", "happy", "sad")
 
 
 def build():
@@ -109,27 +124,29 @@ def build():
     skin("cut").save(A + "textures/entity/half_slab_cut.png")
     slab_side(3).save(A + "textures/item/slab_side.png")
     top = Image.new("RGBA", (16, 16)); stone(top, (0, 0, 16, 16), 192, 5); top.save(A + "textures/item/slab_top.png")
-    for f in FACES:
-        slab_side(7, f).save(A + f"textures/item/slab_face_{f}.png")
+    slab_side(3, None, True).save(A + "textures/item/slab_side_red.png"); reddened(top).save(A + "textures/item/slab_top_red.png"); slab_side(7, "wide", True).save(A + "textures/item/slab_face_hurt.png")
+    for f in (*FACES, "hurt"):
+        red = "_red" if f == "hurt" else ""
+        if not red: slab_side(7, f).save(A + f"textures/item/slab_face_{f}.png")
         side = lambda t: {"uv": [0, 8, 16, 16], "texture": t}
         # in the head slot 16 of these units are 10 skin pixels; y 1.6 is the neck, so the slab is 10 x 5 x 10 and sits on it
         js(A + f"models/item/slab_head_{f}.json", {
-            "gui_light": "side", "textures": {"particle": "film:item/slab_side", "side": "film:item/slab_side", "top": "film:item/slab_top", "face": f"film:item/slab_face_{f}"},
+            "gui_light": "side", "textures": {"particle": "film:item/slab_side", "side": "film:item/slab_side" + red, "top": "film:item/slab_top" + red, "face": f"film:item/slab_face_{f}"},
             "elements": [{"from": [0, 1.6, 0], "to": [16, 9.6, 16], "faces": {
                 "north": side("#face"), "south": side("#side"), "west": side("#side"), "east": side("#side"),
                 "up": {"uv": [0, 0, 16, 16], "texture": "#top"}, "down": {"uv": [0, 0, 16, 16], "texture": "#top"}}}]})
         js(A + f"items/slab_head_{f}.json", {"model": {"type": "minecraft:model", "model": f"film:item/slab_head_{f}"}})
     # the twin: every part of the body as an item of its own, cut from the same skin (for poses a mannequin cannot do)
-    skin("none").save(A + "textures/item/skin.png")
-    for part, (u, v, w, h, d) in PARTS.items():
+    skin("none").save(A + "textures/item/skin.png"); reddened(skin("none")).save(A + "textures/item/skin_red.png")
+    for part, (u, v, w, h, d), red in [(p, b, r) for p, b in PARTS.items() for r in ("", "_red")]:
         if part == "head": continue
         uv = {k: [x / 4, y / 4, (x + a) / 4, (y + b) / 4] for k, (x, y, a, b) in faces(u, v, w, h, d).items()}
         uv["top"] = uv["top"][2:] + uv["top"][:2]
-        js(A + f"models/item/part_{part}.json", {"gui_light": "side", "textures": {"particle": "film:item/skin", "s": "film:item/skin"}, "elements": [{
+        js(A + f"models/item/part_{part}{red}.json", {"gui_light": "side", "textures": {"particle": "film:item/skin", "s": "film:item/skin" + red}, "elements": [{
             "from": [8 - w / 2, 8 - h / 2, 8 - d / 2], "to": [8 + w / 2, 8 + h / 2, 8 + d / 2], "faces": {
                 side: {"uv": uv[k], "texture": "#s"} for side, k in
                 (("north", "front"), ("south", "back"), ("east", "right"), ("west", "left"), ("up", "top"), ("down", "bottom"))}}]})
-        js(A + f"items/part_{part}.json", {"model": {"type": "minecraft:model", "model": f"film:item/part_{part}"}})
+        js(A + f"items/part_{part}{red}.json", {"model": {"type": "minecraft:model", "model": f"film:item/part_{part}{red}"}})
     js(A + "models/item/nothing.json", {"textures": {}, "elements": []})
     js(A + "items/nothing.json", {"model": {"type": "minecraft:empty"}})      # an item that is held but not seen
 
@@ -137,7 +154,7 @@ def build():
 def switch_on(game):
     run = os.path.join(os.path.expanduser("~"), "mc-film", game, "run")
     to = os.path.join(run, "resourcepacks", "half_slab_pack")
-    shutil.rmtree(to, ignore_errors=True); shutil.copytree(PACK, to)
+    shutil.copytree(PACK, to, dirs_exist_ok=True)      # laid over: Windows may hold the old folder for a moment
     p = os.path.join(run, "options.txt")
     lines = open(p, encoding="utf-8").read().splitlines()
     for i, l in enumerate(lines):

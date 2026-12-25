@@ -1,0 +1,456 @@
+{
+ "name": "onelearn",
+ "kind": "one",
+ "settings": "{\"need\": 99, \"works\": 10, \"habits\": false, \"agents\": [\"allround\"]}",
+ "videos": [
+  {
+   "n": 1,
+   "title": "Silk touch 1",
+   "minutes": 1.76,
+   "minutes to the first version": 0.54,
+   "minutes of learning after it": 0.54,
+   "credits": {
+    "allround.0": 119,
+    "user.0": 89
+   },
+   "credits to the first version": {
+    "allround.0": 37,
+    "user.0": 25
+   },
+   "notes": [
+    {
+     "script": [
+      "Don't open with \"What if\", every short starts like that. Just tell me straight away that Silk Touch works on everything now."
+     ],
+     "plan": [
+      "The camera flies around way too much, with the orbit, the pull back and all that chasing down the void and into the house. Keep it still or slowly pushing in, and save the one whip for the big turn, not the creeper at the start."
+     ],
+     "subs": [
+      "The subtitles are too long to read, like \"but don't leave him on the floor\", and the colours are all over the place. Give me two or three words at a time, all white, and yellow only when there's a number."
+     ]
+    },
+    {
+     "plan": [
+      "The camera pushes in too fast, and in one shot it's even faster than in the others. Make it a really slow, calm creep, the same in every shot that moves.",
+      "The bit with the friend near the end drags: \"Pick him up, carry him home, but don't leave him on the floor\" is all one picture, and the one before it is long too. Cut them up so I see him get hit, drop, get picked up, then end up on the floor."
+     ]
+    }
+   ],
+   "notes written": 5,
+   "accepted at the end": false,
+   "score of the first": {
+    "1 first line": 0.0,
+    "2 length": 1,
+    "3 a number": 1,
+    "4 words he hates": 1,
+    "5 last line": 1,
+    "6 words a shot": 0.67,
+    "7 calm camera": 0.58,
+    "8 push 0.4": 0.0,
+    "whole script in the shots": 1,
+    "10 at most 3 words": 0.33,
+    "11 colours": 0.52,
+    "whole script in the subtitles": 1
+   },
+   "score at the end": {
+    "1 first line": 1,
+    "2 length": 1,
+    "3 a number": 1,
+    "4 words he hates": 1,
+    "5 last line": 1,
+    "6 words a shot": 0.73,
+    "7 calm camera": 1,
+    "8 push 0.4": 0.0,
+    "whole script in the shots": 1,
+    "10 at most 3 words": 1,
+    "11 colours": 0.89,
+    "whole script in the subtitles": 1
+   },
+   "grow": {
+    "allround.0": {
+     "who": "sonnet",
+     "parts": [],
+     "why": "0 of 99 videos compared",
+     "video": "projects/silk_touch_1",
+     "title": "Silk touch 1",
+     "credits": 118.7,
+     "seconds": 70.7,
+     "notes": 4,
+     "consistent": null,
+     "learning": 3.39,
+     "near": null,
+     "yardstick": null,
+     "accepted": null,
+     "manager caught": null,
+     "held": null
+    }
+   },
+   "wrong": ""
+  },
+  {
+   "n": 2,
+   "title": "Beds 2",
+   "minutes": 1.95,
+   "minutes to the first version": 0.52,
+   "minutes of learning after it": 2.58,
+   "credits": {
+    "allround.0": 177,
+    "user.0": 86
+   },
+   "credits to the first version": {
+    "allround.0": 39,
+    "user.0": 27
+   },
+   "notes": [
+    {
+     "script": [
+      "The opening is too long, the explanation kills the punch. Just tell me beds explode in the Nether, short, and put the why after it.",
+      "\"Stronger than TNT\" tells me nothing, how much stronger? Give me a real number there and something from everyday life next to it so I can feel it."
+     ],
+     "plan": [
+      "Too many shots hang on while the voice keeps talking, like the bed at the start, the death message and the anchor, so cut those up. And the slow push is too sluggish all the way through, make it the usual 0.4."
+     ]
+    },
+    {
+     "plan": [
+      "It cuts way too fast. Shots like \"Beds explode\", \"plus fire\", \"so it explodes\", \"so boom\" and \"you nap\" are gone before I can see anything, so put those bits together with the shot next to them and let each picture stay a moment."
+     ]
+    }
+   ],
+   "notes written": 4,
+   "accepted at the end": true,
+   "score of the first": {
+    "1 first line": 0.0,
+    "2 length": 1,
+    "3 a number": 0.0,
+    "4 words he hates": 1,
+    "5 last line": 0.0,
+    "6 words a shot": 0.5,
+    "7 calm camera": 1,
+    "8 push 0.4": 0.0,
+    "whole script in the shots": 1,
+    "10 at most 3 words": 1,
+    "11 colours": 1,
+    "whole script in the subtitles": 1
+   },
+   "score at the end": {
+    "1 first line": 1,
+    "2 length": 0.0,
+    "3 a number": 1,
+    "4 words he hates": 1,
+    "5 last line": 0.0,
+    "6 words a shot": 0.93,
+    "7 calm camera": 1,
+    "8 push 0.4": 1,
+    "whole script in the shots": 1,
+    "10 at most 3 words": 1,
+    "11 colours": 0.9,
+    "whole script in the subtitles": 1
+   },
+   "grow": {
+    "allround.0": {
+     "who": "sonnet",
+     "parts": [],
+     "why": "1 of 99 videos compared",
+     "video": "projects/beds_2",
+     "title": "Beds 2",
+     "credits": 176.95,
+     "seconds": 90.0,
+     "notes": 3,
+     "consistent": 0.719,
+     "learning": 95.47,
+     "near": 0.477,
+     "yardstick": 0.528,
+     "accepted": false,
+     "manager caught": 1,
+     "held": false
+    }
+   },
+   "wrong": ""
+  },
+  {
+   "n": 3,
+   "title": "One cake 3",
+   "minutes": 1.29,
+   "minutes to the first version": 0.79,
+   "minutes of learning after it": 2.46,
+   "credits": {
+    "allround.0": 125,
+    "user.0": 57
+   },
+   "credits to the first version": {
+    "allround.0": 68,
+    "user.0": 30
+   },
+   "notes": [
+    {
+     "script": [
+      "Don't end on a question. \"So where did it all go?\" just leaves me hanging, give me a short dry joke as the last line instead."
+     ],
+     "plan": [
+      "Most of the shots are just stuff standing there: the cake next to water, next to the piano, next to the bread, the buckets in a row. Make something happen in them, like the piano dropping in or the milk getting poured."
+     ]
+    }
+   ],
+   "notes written": 2,
+   "accepted at the end": true,
+   "score of the first": {
+    "1 first line": 1,
+    "2 length": 1,
+    "3 a number": 1,
+    "4 words he hates": 1,
+    "5 last line": 0.0,
+    "6 words a shot": 1,
+    "7 calm camera": 1,
+    "8 push 0.4": 1,
+    "whole script in the shots": 1,
+    "10 at most 3 words": 1,
+    "11 colours": 0.69,
+    "whole script in the subtitles": 1
+   },
+   "score at the end": {
+    "1 first line": 1,
+    "2 length": 1,
+    "3 a number": 1,
+    "4 words he hates": 1,
+    "5 last line": 1,
+    "6 words a shot": 1,
+    "7 calm camera": 1,
+    "8 push 0.4": 1,
+    "whole script in the shots": 1,
+    "10 at most 3 words": 1,
+    "11 colours": 0.69,
+    "whole script in the subtitles": 1
+   },
+   "grow": {
+    "allround.0": {
+     "who": "sonnet",
+     "parts": [],
+     "why": "2 of 99 videos compared",
+     "video": "projects/one_cake_3",
+     "title": "One cake 3",
+     "credits": 124.66,
+     "seconds": 59.7,
+     "notes": 2,
+     "consistent": 0.746,
+     "learning": 121.01,
+     "near": 0.515,
+     "yardstick": 0.563,
+     "accepted": false,
+     "manager caught": 3,
+     "held": true
+    }
+   },
+   "wrong": ""
+  },
+  {
+   "n": 4,
+   "title": "Ender pearl 4",
+   "minutes": 1.28,
+   "minutes to the first version": 0.88,
+   "minutes of learning after it": 2.35,
+   "credits": {
+    "allround.0": 131,
+    "user.0": 56
+   },
+   "credits to the first version": {
+    "allround.0": 72,
+    "user.0": 31
+   },
+   "notes": [
+    {
+     "plan": [
+      "The camera does the same slow push from start to finish, so the turn falls flat. Give me one fast whip at \"But you appear where air already is\" and keep the rest calm like it is."
+     ],
+     "subs": [
+      "Why is the text up at the top nearly the whole video? Put it at the bottom like normal, and only move it up when there's something on the ground I need to see. The flying bit, the row of hearts and the box of air don't need it up there."
+     ]
+    }
+   ],
+   "notes written": 2,
+   "accepted at the end": true,
+   "score of the first": {
+    "1 first line": 1,
+    "2 length": 1,
+    "3 a number": 1,
+    "4 words he hates": 1,
+    "5 last line": 1,
+    "6 words a shot": 1,
+    "7 calm camera": 0.5,
+    "8 push 0.4": 1,
+    "whole script in the shots": 1,
+    "10 at most 3 words": 0.97,
+    "11 colours": 0.81,
+    "whole script in the subtitles": 1
+   },
+   "score at the end": {
+    "1 first line": 1,
+    "2 length": 1,
+    "3 a number": 1,
+    "4 words he hates": 1,
+    "5 last line": 1,
+    "6 words a shot": 1,
+    "7 calm camera": 1,
+    "8 push 0.4": 1,
+    "whole script in the shots": 1,
+    "10 at most 3 words": 0.97,
+    "11 colours": 0.81,
+    "whole script in the subtitles": 1
+   },
+   "grow": {
+    "allround.0": {
+     "who": "sonnet",
+     "parts": [],
+     "why": "3 of 99 videos compared",
+     "video": "projects/ender_pearl_4",
+     "title": "Ender pearl 4",
+     "credits": 131.31,
+     "seconds": 57.7,
+     "notes": 2,
+     "consistent": 0.748,
+     "learning": 126.68,
+     "near": 0.543,
+     "yardstick": 0.57,
+     "accepted": false,
+     "manager caught": 3,
+     "held": true
+    }
+   },
+   "wrong": ""
+  },
+  {
+   "n": 5,
+   "title": "Iron golem 5",
+   "minutes": 0.96,
+   "minutes to the first version": 0.72,
+   "minutes of learning after it": 2.35,
+   "credits": {
+    "allround.0": 94,
+    "user.0": 52
+   },
+   "credits to the first version": {
+    "allround.0": 70,
+    "user.0": 23
+   },
+   "notes": [
+    {
+     "plan": [
+      "The camera does the same slow push in every single shot, so the turn of the story goes by without me feeling it. Give me one fast whip where it turns, on \"And it stands on two small feet\", and keep the rest calm like it is."
+     ]
+    }
+   ],
+   "notes written": 1,
+   "accepted at the end": true,
+   "score of the first": {
+    "1 first line": 1,
+    "2 length": 1,
+    "3 a number": 1,
+    "4 words he hates": 1,
+    "5 last line": 1,
+    "6 words a shot": 1,
+    "7 calm camera": 0.5,
+    "8 push 0.4": 1,
+    "whole script in the shots": 1,
+    "10 at most 3 words": 0.97,
+    "11 colours": 0.72,
+    "whole script in the subtitles": 1
+   },
+   "score at the end": {
+    "1 first line": 1,
+    "2 length": 1,
+    "3 a number": 1,
+    "4 words he hates": 1,
+    "5 last line": 1,
+    "6 words a shot": 1,
+    "7 calm camera": 1,
+    "8 push 0.4": 1,
+    "whole script in the shots": 1,
+    "10 at most 3 words": 0.97,
+    "11 colours": 0.72,
+    "whole script in the subtitles": 1
+   },
+   "grow": {
+    "allround.0": {
+     "who": "sonnet",
+     "parts": [],
+     "why": "4 of 99 videos compared",
+     "video": "projects/iron_golem_5",
+     "title": "Iron golem 5",
+     "credits": 93.98,
+     "seconds": 41.2,
+     "notes": 1,
+     "consistent": 0.787,
+     "learning": 121.14,
+     "near": 0.556,
+     "yardstick": 0.6,
+     "accepted": false,
+     "manager caught": 3,
+     "held": true
+    }
+   },
+   "wrong": ""
+  },
+  {
+   "n": 6,
+   "title": "Water bucket 6",
+   "minutes": 1.13,
+   "minutes to the first version": 0.76,
+   "minutes of learning after it": 2.18,
+   "credits": {
+    "allround.0": 105,
+    "user.0": 63
+   },
+   "credits to the first version": {
+    "allround.0": 68,
+    "user.0": 31
+   },
+   "notes": [
+    {
+     "subs": [
+      "Why are there red and green words all over, like \"is not water\", \"saves you completely\" and \"pure forgiveness\"? Keep it all white, and yellow only when there's a number, so not on \"heavy as wet sand\" either.",
+      "The big numbers get chopped in half: \"two hundred\" and then \"fifty kilometres\", and the same again with the \"fifty g\". Put the whole number up in one go, together with its unit.",
+      "Some of the subtitles are too long to catch, like \"would still kill you\", \"stop you that fast\" and \"A nasty car crash\". Cut them shorter, like the rest."
+     ]
+    }
+   ],
+   "notes written": 3,
+   "accepted at the end": true,
+   "score of the first": {
+    "1 first line": 1,
+    "2 length": 1,
+    "3 a number": 1,
+    "4 words he hates": 1,
+    "5 last line": 1,
+    "6 words a shot": 1,
+    "7 calm camera": 1,
+    "8 push 0.4": 1,
+    "whole script in the shots": 1,
+    "10 at most 3 words": 0.84,
+    "11 colours": 0.56,
+    "whole script in the subtitles": 1
+   },
+   "score at the end": {
+    "1 first line": 1,
+    "2 length": 1,
+    "3 a number": 1,
+    "4 words he hates": 1,
+    "5 last line": 1,
+    "6 words a shot": 1,
+    "7 calm camera": 1,
+    "8 push 0.4": 1,
+    "whole script in the shots": 1,
+    "10 at most 3 words": 0.91,
+    "11 colours": 0.79,
+    "whole script in the subtitles": 1
+   },
+   "grow": {
+    "allround.0": {
+     "who": "sonnet",
+     "parts": [],
+     "why": "4 of 99 videos compared"
+    }
+   },
+   "wrong": "You've hit your 5-hour limit · resets 11am (Asia/Ho_Chi_Minh) · out of usage credits"
+  }
+ ]
+}

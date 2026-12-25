@@ -1,0 +1,204 @@
+{
+ "name": "one",
+ "kind": "one",
+ "settings": "off",
+ "videos": [
+  {
+   "n": 1,
+   "title": "Silk touch 1",
+   "minutes": 2.47,
+   "minutes to the first version": 0.62,
+   "minutes of learning after it": 0.0,
+   "credits": {
+    "allround.0": 199,
+    "user.0": 123
+   },
+   "credits to the first version": {
+    "allround.0": 39,
+    "user.0": 34
+   },
+   "notes": [
+    {
+     "script": [
+      "Don't open with a \"what if\", just tell me straight that Silk Touch works on everything now. The ending drags too, make the last line shorter and drier, and put something from everyday life next to that huge water number so I can feel how much it is."
+     ],
+     "plan": [
+      "The camera flies around way too much with all the orbiting, panning, pulling back and chasing the falling guy. Keep it still or pushing in slowly at the same gentle speed every time, keep the one whip on the friend, and split the long shots like the creeper hit, the water wall and the void fall."
+     ],
+     "subs": [
+      "Way too much text on screen at once, like \"Dig through the floor of the world\", give me just two or three words at a time. Drop the green and red, only the numbers in yellow and the rest white, and keep them at the bottom unless they cover something on the ground."
+     ]
+    },
+    {
+     "plan": [
+      "The slow pushes are way too fast, like in the opening and on the bathtubs. Make them all the same really gentle creep, less than half of what it is now.",
+      "It cuts too often, some shots are gone after three words, like \"Hit a creeper\", \"you can carry\", \"fill thirty-six slots\" and \"of empty fall\". Join those with the shot next to them so I can see what happens."
+     ],
+     "subs": [
+      "Don't rip the numbers away from what they count. \"thirty-six slots\", \"sixty-four blocks\" and \"five minutes\" should each pop up as one yellow piece, not a yellow number and then a white word."
+     ]
+    }
+   ],
+   "notes written": 6,
+   "accepted at the end": false,
+   "score of the first": {
+    "1 first line": 0.0,
+    "2 length": 1,
+    "3 a number": 1,
+    "4 words he hates": 1,
+    "5 last line": 0.0,
+    "6 words a shot": 0.69,
+    "7 calm camera": 0.54,
+    "8 push 0.4": 0.0,
+    "whole script in the shots": 1,
+    "10 at most 3 words": 0.35,
+    "11 colours": 0.57,
+    "whole script in the subtitles": 1
+   },
+   "score at the end": {
+    "1 first line": 1,
+    "2 length": 1,
+    "3 a number": 1,
+    "4 words he hates": 1,
+    "5 last line": 1,
+    "6 words a shot": 0.94,
+    "7 calm camera": 1,
+    "8 push 0.4": 1,
+    "whole script in the shots": 1,
+    "10 at most 3 words": 1,
+    "11 colours": 0.8,
+    "whole script in the subtitles": 1
+   }
+  },
+  {
+   "n": 2,
+   "title": "Beds 2",
+   "minutes": 2.22,
+   "minutes to the first version": 0.55,
+   "minutes of learning after it": 0.0,
+   "credits": {
+    "allround.0": 198,
+    "user.0": 113
+   },
+   "credits to the first version": {
+    "allround.0": 41,
+    "user.0": 29
+   },
+   "notes": [
+    {
+     "script": [
+      "The opening drags, just hit me with the claim in a few words, and end on a short dry joke instead of that long explanation about the anchor. Also \"harder than TNT\" tells me nothing, give me a real number and some everyday thing next to it so I can feel it."
+     ],
+     "plan": [
+      "The camera flies around way too much with all that pulling back, orbiting and panning. Keep it still or pushing in slowly, always at the same gentle speed, and save the one whip for the turn where the anchor comes in, not the clock."
+     ],
+     "subs": [
+      "The subtitles are too long to read and there are too many colours. Just two or three words at a time, all white, and yellow only when there's a number."
+     ]
+    },
+    {
+     "plan": [
+      "The camera creeps in too fast on all those push shots, like the bed at the start and the compass. Make it a lot slower and calmer, the same gentle speed every time.",
+      "Some shots are gone before I can see them: the first bed blowing up, the crater right after it, and the \"Goodbye, base\" one. Let those stay longer, maybe join the first two into one.",
+      "In the middle, stuff just stands there: the bed in the house, the bed behind the portal, the row of item frames. Make something happen in each, like the player really getting into the bed."
+     ]
+    }
+   ],
+   "notes written": 6,
+   "accepted at the end": false,
+   "score of the first": {
+    "1 first line": 0.0,
+    "2 length": 1,
+    "3 a number": 0.0,
+    "4 words he hates": 1,
+    "5 last line": 0.0,
+    "6 words a shot": 0.93,
+    "7 calm camera": 0.47,
+    "8 push 0.4": 0.0,
+    "whole script in the shots": 1,
+    "10 at most 3 words": 0.26,
+    "11 colours": 0.48,
+    "whole script in the subtitles": 1
+   },
+   "score at the end": {
+    "1 first line": 1,
+    "2 length": 1,
+    "3 a number": 1,
+    "4 words he hates": 1,
+    "5 last line": 1,
+    "6 words a shot": 1,
+    "7 calm camera": 1,
+    "8 push 0.4": 0.0,
+    "whole script in the shots": 1,
+    "10 at most 3 words": 1,
+    "11 colours": 0.95,
+    "whole script in the subtitles": 1
+   }
+  },
+  {
+   "n": 3,
+   "title": "One cake 3",
+   "minutes": 2.1,
+   "minutes to the first version": 0.73,
+   "minutes of learning after it": 0.0,
+   "credits": {
+    "allround.0": 165,
+    "user.0": 116
+   },
+   "credits to the first version": {
+    "allround.0": 50,
+    "user.0": 34
+   },
+   "notes": [
+    {
+     "plan": [
+      "The camera flies around way too much, all that circling and panning and pulling back. Keep it calm, just still or the same slow push in every time, and only keep the one whip when he eats the whole cake.",
+      "Most shots are just stuff standing there, like the cake next to a block, the slice next to the tank or the chicken on the wall. Let something happen in each one, and cut the \"one block is one meter\" shot in two because it drags."
+     ],
+     "subs": [
+      "The subtitles are way too long, I can't read a whole sentence at once, so give me two or three words at a time. And drop the red and green: yellow when there's a number, white for the rest."
+     ]
+    },
+    {
+     "plan": [
+      "The slow push-ins are all a touch too fast for me. Make them a little slower and calmer, the same in every shot that has one."
+     ],
+     "subs": [
+      "Where he's swallowed the three hundred and eighty kilos, the number gets chopped in two. Keep it in one piece with the kilos, just write 380 kilos, and do the same with the half a meter at the start.",
+      "In the last shot with the steak, the text starts at the top and then jumps to the bottom. It's all up on the wall there, so just keep it at the bottom."
+     ]
+    }
+   ],
+   "notes written": 6,
+   "accepted at the end": false,
+   "score of the first": {
+    "1 first line": 1,
+    "2 length": 1,
+    "3 a number": 1,
+    "4 words he hates": 1,
+    "5 last line": 1,
+    "6 words a shot": 0.85,
+    "7 calm camera": 0.54,
+    "8 push 0.4": 0.25,
+    "whole script in the shots": 1,
+    "10 at most 3 words": 0.22,
+    "11 colours": 0.39,
+    "whole script in the subtitles": 1
+   },
+   "score at the end": {
+    "1 first line": 1,
+    "2 length": 1,
+    "3 a number": 1,
+    "4 words he hates": 1,
+    "5 last line": 1,
+    "6 words a shot": 0.93,
+    "7 calm camera": 1,
+    "8 push 0.4": 0.0,
+    "whole script in the shots": 1,
+    "10 at most 3 words": 0.94,
+    "11 colours": 0.69,
+    "whole script in the subtitles": 0.0
+   }
+  }
+ ]
+}

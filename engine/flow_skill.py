@@ -4,6 +4,7 @@
 #   agent:    {id, name, kind one|crew|tool, model, reads, fixed [{name, files, text}], always, steps [{works, gives, after, ...}], crew {rule, size, jobs},
 #              tool, breaks, finds, instructions, examples [{name, file|text}], checks, rules, x, y, back [agent ids], waits [resource ids], gets, tools, effort}
 #   a step may carry block: a whole workflow of cheap workers inside this one agent, as data (engine/flow_block.py). Without it the agent works as it always did.
+#   an agent with sees: [resource ids] gets the files of those it reads as pictures, not only their words (engine/flow_work.py seen_by).
 #   an agent with fresh: true reads everything as if for the first time, every time: it is never told what changed, nor what it said before.
 #   a step may have reads of its own (reads); without them the agent's count. A resource, an agent or a kind of question may carry off_after: N.
 #   beside them, one for the whole project: numbers {asks, warn, stop, video}, shape (of its videos, SHAPES; nothing said = short), and learn, what the finished videos left (engine/flow_learn.py).
@@ -27,7 +28,7 @@ TYPES, KINDS = ("variable", "made"), ("text", "list", "video", "sound", "change"
 WHO, MODELS, BREAKS, FINDS = ("one", "crew", "tool"), ("opus", "sonnet", "haiku"), ("retry_once", "stop"), ("send_back", "tell_me")
 R_KEYS = {"name": "", "type": "variable", "kind": "text", "gate": False, "about": "", "x": 0, "y": 0, "asked_by": None, "view": None, "off_after": None}
 A_KEYS = {"name": "", "kind": "one", "model": "opus", "reads": [], "fixed": [], "always": [], "steps": [], "crew": None, "tool": None, "breaks": "retry_once", "finds": None, "instructions": "",
-          "examples": [], "checks": [], "rules": [], "x": 0, "y": 0, "back": [], "waits": [], "gets": [], "tools": None, "effort": "high", "off_after": None, "questions": [], "fresh": False}
+          "examples": [], "checks": [], "rules": [], "x": 0, "y": 0, "back": [], "waits": [], "gets": [], "tools": None, "effort": "high", "off_after": None, "questions": [], "fresh": False, "sees": []}
 HIDDEN = ("tool", "before", "check", "block")                                          # of a step: the pages do not know them, so a new list of steps keeps them
 S_KEYS, C_KEYS = ("works", "gives", "after", "reads", *HIDDEN), ("rule", "size", "jobs")
 NUMBERS = {"asks": 2, "warn": 2, "stop": 5, "video": None}                    # requests a step may make; times the expected credits: a warning, the ceiling; the sum for a whole video
@@ -127,7 +128,7 @@ def agent(a, old=None):
     base = copy.deepcopy(old) if old else copy.deepcopy(A_KEYS)
     for k, v in a.items():
         if k not in A_KEYS: continue
-        if k in ("reads", "always", "back", "waits", "checks"): v = [x for x in dict.fromkeys(words_list(v or [], k))]
+        if k in ("reads", "always", "back", "waits", "checks", "sees"): v = [x for x in dict.fromkeys(words_list(v or [], k))]
         elif k in ("fixed", "examples"): v = named(v or [], base[k], k)
         elif k == "steps":
             if not isinstance(v, list): bad("steps is a list")

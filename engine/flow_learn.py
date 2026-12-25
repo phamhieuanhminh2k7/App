@@ -90,7 +90,7 @@ def expected(run):
     for k in run.S:
         L = [x["steps"][k] for x in V if k in x["steps"]]; paid = [x for x in L if x[0]] or L
         if L: E[k] = {"credits": round(statistics.median(x[0] for x in paid), 1), "seconds": round(statistics.median(x[1] for x in paid), 1)}
-    memo = {}
+    import flow_grow; flow_grow.usual(FS.read(run.d["skill"]), E); memo = {}
     def ends(k):                                                              # the longest way to the end of this step: steps run beside each other
         if k in memo: return memo[k]
         memo[k] = 0; a, n = run.split(k); B = ["{}.{}".format(*run.maker_of[y]) for x in run.needs(k) for y in [x if x in run.maker_of else run.Q[x].get("asked_by")] if y in run.maker_of] + ([f"{a['id']}.{n - 1}"] if n else [])

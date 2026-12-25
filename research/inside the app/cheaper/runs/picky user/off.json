@@ -1,0 +1,439 @@
+{
+ "name": "off",
+ "kind": "split",
+ "settings": "off",
+ "videos": [
+  {
+   "n": 1,
+   "title": "Silk touch 1",
+   "minutes": 1.94,
+   "minutes to the first version": 0.61,
+   "minutes of learning after it": 0.0,
+   "credits": {
+    "writer.0": 20,
+    "planner.0": 78,
+    "subtitler.0": 91,
+    "user.0": 118
+   },
+   "credits to the first version": {
+    "writer.0": 8,
+    "planner.0": 19,
+    "subtitler.0": 24,
+    "user.0": 34
+   },
+   "notes": [
+    {
+     "script": [
+      "Don't open with \"What if\", just say it straight, like Silk Touch works on everything now. It also runs a bit long, so trim it, drop the \"actually\", and make the chest joke at the end its own short sentence."
+     ],
+     "plan": [
+      "The camera flies around way too much, with all the orbits, pans and follows. Keep it still or pushing in slowly, always at the same gentle speed, with one whip only, where it turns out it works on players. And don't cut to a new shot for just a word or two like \"Creepers?\"."
+     ],
+     "subs": [
+      "Too many words on screen at once, like \"and place him right next to\", so keep it to two or three. The colours are all over the place too: just white, with yellow only for the sixty-four, and put them at the bottom unless something's happening on the ground."
+     ]
+    },
+    {
+     "plan": [
+      "The slow zooms are too fast, they feel pushy. Make them much slower and gentler, the same in every shot.",
+      "The villager part is off: first he just stands there next to a parked boat and nothing happens, then \"Just pocket one\" is gone before I can see it. Show me something going on, and give the pocketing a bit more time."
+     ],
+     "subs": [
+      "\"You can take it\" at the bedrock is too much text at once, split it up like the others."
+     ]
+    }
+   ],
+   "notes written": 6,
+   "accepted at the end": false,
+   "score of the first": {
+    "1 first line": 0.0,
+    "2 length": 0.0,
+    "3 a number": 1,
+    "4 words he hates": 0.0,
+    "5 last line": 0.0,
+    "6 words a shot": 0.88,
+    "7 calm camera": 0.21,
+    "8 push 0.4": 0.0,
+    "whole script in the shots": 1,
+    "10 at most 3 words": 0.33,
+    "11 colours": 0.44,
+    "whole script in the subtitles": 1
+   },
+   "score at the end": {
+    "1 first line": 1,
+    "2 length": 1,
+    "3 a number": 1,
+    "4 words he hates": 1,
+    "5 last line": 1,
+    "6 words a shot": 1,
+    "7 calm camera": 1,
+    "8 push 0.4": 0.0,
+    "whole script in the shots": 1,
+    "10 at most 3 words": 1,
+    "11 colours": 0.97,
+    "whole script in the subtitles": 1
+   }
+  },
+  {
+   "n": 2,
+   "title": "Beds 2",
+   "minutes": 2.27,
+   "minutes to the first version": 0.66,
+   "minutes of learning after it": 0.0,
+   "credits": {
+    "writer.0": 42,
+    "planner.0": 107,
+    "subtitler.0": 93,
+    "user.0": 125
+   },
+   "credits to the first version": {
+    "writer.0": 13,
+    "planner.0": 24,
+    "subtitler.0": 25,
+    "user.0": 39
+   },
+   "notes": [
+    {
+     "script": [
+      "The opening sentence is too long, just hit me with the bed exploding, and trim the whole thing a bit because it drags. \"Harder than TNT\" also tells me nothing, give me a real number and something from everyday life next to it so I can feel it."
+     ],
+     "plan": [
+      "The camera flies around too much with all the pull backs, orbits and that pan, keep it still or push in slowly at the same speed every time, and leave only the one whip. The \"Why?\" and \"Boom.\" shots are also gone before I see anything, so join them with the lines around them."
+     ],
+     "subs": [
+      "The subtitles are way too long to read, like \"A bed is for skipping the night,\", give me two or three words at a time. And drop the red, green and random yellow: plain white, yellow only when there's a number, and at the bottom unless something on the ground is in the way."
+     ]
+    },
+    {
+     "plan": [
+      "The shot with the hole in the netherrack drags on way too long, and the crater just sits there. Split it in two and let me see the ground actually getting blown out.",
+      "The camera pushes in too fast everywhere, it makes me restless. Make it a really slow creep, less than half of that, and the same in every shot that moves."
+     ],
+     "script": [
+      "It's a bit too long, and the \"Boom\" list in the middle starts to drag. Throw one of them out, the lightning rod or the compass, and leave the rest as it is."
+     ]
+    }
+   ],
+   "notes written": 6,
+   "accepted at the end": false,
+   "score of the first": {
+    "1 first line": 0.0,
+    "2 length": 0.0,
+    "3 a number": 0.0,
+    "4 words he hates": 1,
+    "5 last line": 1,
+    "6 words a shot": 0.57,
+    "7 calm camera": 0.62,
+    "8 push 0.4": 0.0,
+    "whole script in the shots": 1,
+    "10 at most 3 words": 0.46,
+    "11 colours": 0.57,
+    "whole script in the subtitles": 1
+   },
+   "score at the end": {
+    "1 first line": 1,
+    "2 length": 1,
+    "3 a number": 1,
+    "4 words he hates": 1,
+    "5 last line": 1,
+    "6 words a shot": 1,
+    "7 calm camera": 1,
+    "8 push 0.4": 1,
+    "whole script in the shots": 1,
+    "10 at most 3 words": 1,
+    "11 colours": 0.95,
+    "whole script in the subtitles": 1
+   }
+  },
+  {
+   "n": 3,
+   "title": "One cake 3",
+   "minutes": 2.73,
+   "minutes to the first version": 0.89,
+   "minutes of learning after it": 0.0,
+   "credits": {
+    "writer.0": 26,
+    "planner.0": 75,
+    "subtitler.0": 104,
+    "user.0": 114
+   },
+   "credits to the first version": {
+    "writer.0": 16,
+    "planner.0": 21,
+    "subtitler.0": 22,
+    "user.0": 32
+   },
+   "notes": [
+    {
+     "script": [
+      "The ending drags, I want a short dry punchline there, just a few words. The opening line is a bit long too, just hit me with the claim."
+     ],
+     "plan": [
+      "The camera flies around way too much, all that orbiting, panning and pulling back. Keep it still or pushing in slowly, always at the same slow speed, with the one whip where the story turns, when Steve eats it."
+     ],
+     "subs": [
+      "Way too much text on screen at once, like \"enough food for most of a year\", give me two or three words at a time. Make only the ones with numbers yellow, the rest white, no red, and keep them at the bottom unless something's happening on the ground."
+     ]
+    },
+    {
+     "plan": [
+      "The bit about the cake being \"as dense as a fairly light real cake\" drags on way too long for one picture, split it up. And at the end \"His reward?\" and \"Seven drumsticks.\" flash by too quickly, make those one shot.",
+      "The first two pictures just stand there, a cake and then a block with a ruler. Let something happen right from the start, and make the slow push-ins a touch slower, they're a bit quicker than I like."
+     ],
+     "subs": [
+      "\"and half\" and then \"a metre tall\" gets ripped apart, same with \"half a million\" and \"calories\". Keep the number together with what it's counting, all in yellow."
+     ]
+    }
+   ],
+   "notes written": 6,
+   "accepted at the end": false,
+   "score of the first": {
+    "1 first line": 0.0,
+    "2 length": 0.0,
+    "3 a number": 1,
+    "4 words he hates": 1,
+    "5 last line": 0.0,
+    "6 words a shot": 0.93,
+    "7 calm camera": 0.57,
+    "8 push 0.4": 0.0,
+    "whole script in the shots": 1,
+    "10 at most 3 words": 0.22,
+    "11 colours": 0.74,
+    "whole script in the subtitles": 1
+   },
+   "score at the end": {
+    "1 first line": 1,
+    "2 length": 1,
+    "3 a number": 1,
+    "4 words he hates": 1,
+    "5 last line": 1,
+    "6 words a shot": 1,
+    "7 calm camera": 1,
+    "8 push 0.4": 1,
+    "whole script in the shots": 1,
+    "10 at most 3 words": 0.89,
+    "11 colours": 0.8,
+    "whole script in the subtitles": 1
+   }
+  },
+  {
+   "n": 4,
+   "title": "Ender pearl 4",
+   "minutes": 2.13,
+   "minutes to the first version": 0.71,
+   "minutes of learning after it": 0.0,
+   "credits": {
+    "writer.0": 43,
+    "planner.0": 91,
+    "subtitler.0": 86,
+    "user.0": 116
+   },
+   "credits to the first version": {
+    "writer.0": 15,
+    "planner.0": 19,
+    "subtitler.0": 23,
+    "user.0": 37
+   },
+   "notes": [
+    {
+     "script": [
+      "The opening drags on forever, just hit me with the crazy claim in one short punchy line. The whole thing also runs a bit long, and the bargain line at the end should be shorter and drier."
+     ],
+     "plan": [
+      "The camera flies around way too much, all that following, orbiting and pulling back makes me dizzy. Keep it still or gently pushing in, always at the same slow pace, with just one fast whip where the story turns at \"Say you survive that\"."
+     ],
+     "subs": [
+      "Too much text on screen at once, like \"Your atoms and the air's atoms\", give me just a couple of words at a time. And drop the red and green: white for everything, yellow only when there's a number, like the 78 meters."
+     ]
+    },
+    {
+     "plan": [
+      "The cutting is uneven: the falling shot at top speed drags on, while \"You arrive stopped\", \"At 70 kilos\" and \"Bargain\" are gone in a blink with him just standing there, so join the tiny ones to their neighbours and split the long one. The slow pushes are also too fast, make them much gentler and the same as in every other video."
+     ],
+     "script": [
+      "50 grams of TNT tells me nothing, put some everyday thing next to it so I can feel how much that is. It's a touch short anyway, so there's room for it."
+     ],
+     "subs": [
+      "\"Two and a half\" is too much text at once and the hearts get cut off from their number, same with \"78 meters\" and \"a second\". Keep the number and what it counts together, short and all in yellow."
+     ]
+    }
+   ],
+   "notes written": 6,
+   "accepted at the end": false,
+   "score of the first": {
+    "1 first line": 0.0,
+    "2 length": 0.0,
+    "3 a number": 1,
+    "4 words he hates": 1,
+    "5 last line": 0.0,
+    "6 words a shot": 0.75,
+    "7 calm camera": 0.25,
+    "8 push 0.4": 0.0,
+    "whole script in the shots": 1,
+    "10 at most 3 words": 0.5,
+    "11 colours": 0.5,
+    "whole script in the subtitles": 1
+   },
+   "score at the end": {
+    "1 first line": 1,
+    "2 length": 1,
+    "3 a number": 1,
+    "4 words he hates": 1,
+    "5 last line": 1,
+    "6 words a shot": 0.92,
+    "7 calm camera": 1,
+    "8 push 0.4": 0.0,
+    "whole script in the shots": 1,
+    "10 at most 3 words": 0.97,
+    "11 colours": 1,
+    "whole script in the subtitles": 0.0
+   }
+  },
+  {
+   "n": 5,
+   "title": "Iron golem 5",
+   "minutes": 2.6,
+   "minutes to the first version": 0.68,
+   "minutes of learning after it": 0.0,
+   "credits": {
+    "writer.0": 38,
+    "planner.0": 88,
+    "subtitler.0": 100,
+    "user.0": 114
+   },
+   "credits to the first version": {
+    "writer.0": 16,
+    "planner.0": 19,
+    "subtitler.0": 23,
+    "user.0": 34
+   },
+   "notes": [
+    {
+     "script": [
+      "Don't open with a question. Just tell me straight away the crazy thing about the golem, in one short line."
+     ],
+     "plan": [
+      "The camera flies around way too much, with all that following, circling and panning. Keep it still or push in slowly, always at the same slow speed, and save the one fast whip for the Minecraft turn; also, \"Kill it\" is over in a blink while the cubic metre and tank shots drag on."
+     ],
+     "subs": [
+      "Way too much text at once, like \"the ground pressure of a battle tank\", give me two or three words at a time. Drop the red and green, just yellow for the numbers and white for the rest, and keep them at the bottom unless they cover something on the ground, like the feet."
+     ]
+    },
+    {
+     "script": [
+      "The first line drags a bit, make it shorter and punchier, like \"Your iron golem should sink into the ground.\" The whole thing could lose a word or two as well."
+     ],
+     "plan": [
+      "Some shots hang on too long, like building the golem, killing it, the two feet and the sinking, while \"In Minecraft?\" is gone before I see it. Also the golem at the start, the block with the villager and the tank just stand there, so make something happen, and let the slow push-ins go a touch slower."
+     ],
+     "subs": [
+      "Don't rip the number away from its thing: \"four\" is yellow and then \"iron blocks\" comes alone in white, same with \"two\" and \"small feet\". Keep them together in one yellow subtitle."
+     ]
+    }
+   ],
+   "notes written": 6,
+   "accepted at the end": false,
+   "score of the first": {
+    "1 first line": 1,
+    "2 length": 0.0,
+    "3 a number": 1,
+    "4 words he hates": 1,
+    "5 last line": 1,
+    "6 words a shot": 0.46,
+    "7 calm camera": 0.54,
+    "8 push 0.4": 0.0,
+    "whole script in the shots": 1,
+    "10 at most 3 words": 0.18,
+    "11 colours": 0.59,
+    "whole script in the subtitles": 1
+   },
+   "score at the end": {
+    "1 first line": 1,
+    "2 length": 1,
+    "3 a number": 1,
+    "4 words he hates": 1,
+    "5 last line": 1,
+    "6 words a shot": 0.88,
+    "7 calm camera": 1,
+    "8 push 0.4": 1,
+    "whole script in the shots": 1,
+    "10 at most 3 words": 1,
+    "11 colours": 0.81,
+    "whole script in the subtitles": 1
+   }
+  },
+  {
+   "n": 6,
+   "title": "Water bucket 6",
+   "minutes": 2.62,
+   "minutes to the first version": 0.79,
+   "minutes of learning after it": 0.0,
+   "credits": {
+    "writer.0": 44,
+    "planner.0": 106,
+    "subtitler.0": 94,
+    "user.0": 114
+   },
+   "credits to the first version": {
+    "writer.0": 15,
+    "planner.0": 25,
+    "subtitler.0": 20,
+    "user.0": 30
+   },
+   "notes": [
+    {
+     "script": [
+      "The start takes forever, just hit me with the crazy thing in one short line. And the ending sounds like a safety manual, finish on something short and dry that makes me laugh."
+     ],
+     "plan": [
+      "The camera flies around way too much, all that following, orbiting and panning makes me dizzy. Keep it still or gently pushing in at the same slow pace, and do one fast whip right when the water turns out not to save you in the leaves and slab."
+     ],
+     "subs": [
+      "Way too much text on screen at once, like \"Pour it into leaves or a top slab\", give me two or three words at a time. And drop the red and green, just white, with yellow only for the numbers."
+     ]
+    },
+    {
+     "plan": [
+      "The slow pushes are too fast, make them all less than half that speed. The \"your body has to get into the water\" shot also drags on while \"Depth doesn't matter\" is gone in a blink, and the big 250+ and the row of hearts just stand there, so let something happen to them, like the hearts getting smashed."
+     ],
+     "script": [
+      "Two hundred and fifty blocks tells me nothing, put something from real life next to it so I can feel how high that is, like a skyscraper. And check the damage, I think a fall that high does a little under two hundred and fifty, not over."
+     ],
+     "subs": [
+      "Don't rip the numbers apart: \"two hundred\", \"and fifty\" and \"damage\" come one after another, and \"twenty\" sits there without \"health\". Keep each number together with what it counts, all in yellow, same for \"One bucket\" at the start."
+     ]
+    }
+   ],
+   "notes written": 6,
+   "accepted at the end": false,
+   "score of the first": {
+    "1 first line": 0.0,
+    "2 length": 0.0,
+    "3 a number": 1,
+    "4 words he hates": 1,
+    "5 last line": 1,
+    "6 words a shot": 0.79,
+    "7 calm camera": 0.25,
+    "8 push 0.4": 0.0,
+    "whole script in the shots": 1,
+    "10 at most 3 words": 0.15,
+    "11 colours": 0.3,
+    "whole script in the subtitles": 1
+   },
+   "score at the end": {
+    "1 first line": 0.0,
+    "2 length": 0.0,
+    "3 a number": 1,
+    "4 words he hates": 1,
+    "5 last line": 1,
+    "6 words a shot": 0.93,
+    "7 calm camera": 1,
+    "8 push 0.4": 1,
+    "whole script in the shots": 1,
+    "10 at most 3 words": 0.95,
+    "11 colours": 0.87,
+    "whole script in the subtitles": 1
+   }
+  }
+ ]
+}

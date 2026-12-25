@@ -16,7 +16,8 @@ for p in (os.path.join(APP, "tools"), os.path.join(MF, "tests", "sets")): p in s
 RUNS_CODE = True                                                              # guard() below is no wall: whoever writes the code of a shot can do on this PC what its user can
 GAME, PLOT_X, PLOT_Z, STEP, G, TAG = os.environ.get("MC_GAME") or "mod", 6000, 0, 150, -60, "app_mc"      # the game that films, the plot, blocks between two places
 HOME = os.path.join(os.path.expanduser("~"), "mc-film"); LOG = os.path.join(HOME, GAME, "run", "logs", "latest.log"); RAW = os.path.join(HOME, "out", "app run stills")
-W, H, BAND, KIT = 720, 1280, (720, 830), "3"
+W, H, BAND, KIT = 720, 1280, (720, 830), "4"
+SKIN = os.environ.get("MC_SKIN", "1") != "0"                                    # the figure in its own skin (tests/skin/make_pack.py puts it into the game); 0: the grey boxes of before
 LAST, QUICK = int(os.environ.get("MC_LAST") or 0), bool(os.environ.get("MC_QUICK"))      # a run with little time: only the shots up to this picture; filmed at the size of the video instead of larger                                   # the picture, where the subtitles lie, the number of this kit (another one films anew)
 TIMES = {"morning": 1000, "noon": 6000, "afternoon": 10500, "sunset": 12600, "dusk": 13200, "night": 18000}
 
@@ -53,7 +54,17 @@ def quat(m):
 def nbt(v): return "[" + ",".join(f"{q:.4f}f" for q in v) + "]"
 px = 1 / 16; TINY = .0005
 SHAPE = {"cake": ((1/16, 0, 1/16), (15/16, .5, 15/16)), "slab": ((0, 0, 0), (1, .5, 1)), "oak_button": ((5/16, 0, 6/16), (11/16, 2/16, 10/16))}      # what part of its cell a block fills
-def middle(i): return PLOT_X + (i - 2) * STEP, PLOT_Z
+def middle(i): row, i = divmod(i, 100); return PLOT_X + (i - 2) * STEP, PLOT_Z + row * STEP + max(0, row - 3) * 400      # row: the video's own strip of land (slot_of); from the fourth on far apart: the snow of video 2 stood on the hills of video 1
+CORNERS = np.array([[a, b, c] for a in (-.5, .5) for b in (-.5, .5) for c in (-.5, .5)]); MOBS = {"cow": (.9, 1.4, 1.5), "pig": (.9, .9, 1.4), "chicken": (.5, .8, .6), "villager": (.6, 1.95, .6), "zombie": (.8, 1.95, .6), "creeper": (.6, 1.7, .6), "spider": (1.8, .9, 1.8), "bee": (.7, .6, .7), "iron_golem": (1.6, 2.7, 1.2), "enderman": (.7, 2.9, .7), "sheep": (.9, 1.3, 1.4), "horse": (1.4, 1.9, 2.2), "warden": (1.6, 2.9, 1.2), "slime": (1, 1, 1), "wolf": (.6, .85, 1.1), "cat": (.6, .7, 1.1), "fox": (.6, .7, 1.2)}
+def about_itself(kind):
+    """what a method of the kit draws belongs to the name the agent gave it: for the log of what is where on the picture"""
+    def f(fn):
+        def g(self, name, *a, **k):
+            was = self.grp; self.grp = was or (str(name).split("/")[0], kind)
+            try: return fn(self, name, *a, **k)
+            finally: self.grp = was
+        return g
+    return f
 def plain_id(b):
     b = str(b).strip().replace("minecraft:", ""); m = re.fullmatch(r"([a-z0-9_]+)(?:\[([a-z0-9_=,]*)\])?", b)
     if not m: raise ValueError(f"'{b}' is not the name of a block")
@@ -68,9 +79,21 @@ def three(v, what):
 class Shot:
     """s: things by name, asked for anew in every picture. What is not asked for in a picture is not in it"""
     def __init__(self, place):
-        self.X, self.Z = middle(place); self.o = np.array([self.X + .5, G + 2.0, self.Z + .5]); self.made, self.sent, self.cmds, self.touched, self.labels, self.notes, self.hands = {}, {}, [], set(), [], [], {}; self.tod, self.view = 6000, None
+        self.X, self.Z = middle(place); self.o = np.array([self.X + .5, G + 2.0, self.Z + .5]); self.made, self.sent, self.cmds, self.touched, self.labels, self.notes, self.hands = {}, {}, [], set(), [], [], {}; self.tod, self.view = 6000, None; self.grp, self.ext, self.aim, self.k = None, {}, None, 0
     def w(self, p): p = three(p, "a place"); return np.array([self.X + .5 - p[0], G + p[1], self.Z + .5 + p[2]])
-    def begin(self): self.touched, self.labels, self.view = set(), [], None
+    def begin(self, k=0): self.touched, self.labels, self.view, self.ext, self.aim, self.k = set(), [], None, {}, None, k
+    def _ext(self, mid, size, R=None, part=""):
+        if self.grp and max(size) > .01: self.ext.setdefault((*self.grp, part), []).append(np.array(mid, float) + (CORNERS * np.array(size, float)) @ (R if R is not None else np.eye(3)).T)
+    def seen(self):
+        """what is where on the picture that was just drawn -> {name: [kind, x0, y0, x1, y1]} in % of the picture, from the left and from the top"""
+        out = {}; pose, fov = self.view
+        for (name, kind, part), L in self.ext.items():
+            P = [project(pose, fov, p) for p in np.concatenate(L)]; P = [(x, y) for x, y, k in P if k > 0]
+            if not P: continue
+            x0, x1, y0, y1 = min(p[0] for p in P) / W * 100, max(p[0] for p in P) / W * 100, min(p[1] for p in P) / H * 100, max(p[1] for p in P) / H * 100
+            if x1 > 1 and x0 < 99 and y1 > 1 and y0 < 99: out[name + part] = [kind, *(round(max(0, min(100, v))) for v in (x0, y0, x1, y1)), round((x1 - x0) * (y1 - y0) / 100)]
+        for name, words, box in self.said: out[name] = [f"label \"{words}\"", *box, round((box[2] - box[0]) * (box[3] - box[1]) / 100)]
+        return out
     def light(self, name): self.tod = TIMES[name] if name in TIMES else int(name)
     # what is sent
     def _tag(self, name):
@@ -86,15 +109,16 @@ class Shot:
     def _tr(self, move, size, R): return f"transformation:{{translation:{nbt(move)},scale:{nbt(size)},left_rotation:{nbt(quat(R))},right_rotation:[0f,0f,0f,1f]}}"
     def _hidden(self): return self._tr([0, 0, 0], [TINY] * 3, np.eye(3))
     def _show(self, name, kind, extra, move, size, R, more=""):
-        t = self._new(name, kind, f"view_range:6f,brightness:{{sky:15,block:0}},{extra},{self._hidden()}"); self._send(t, f"data merge entity @e[tag={t},limit=1] {{{self._tr(move, size, R)}{more}}}")
+        t = self._new(name, kind, f"view_range:6f,brightness:{{sky:15,block:{0 if 0 <= self.tod <= 11500 else 13}}},{extra},{self._hidden()}"); self._send(t, f"data merge entity @e[tag={t},limit=1] {{{self._tr(move, size, R)}{more}}}")
     def end(self):
         """the things that were there and are not any more go; the labels get their size from the camera"""
         if self.view is None: raise ValueError("the shot has no camera in this picture: call s.shoot(...) or s.cam(...) once in every picture")
-        pose, fov = self.view
+        pose, fov = self.view; self.said = []
         for name, words, at, height, on, color in self.labels:
             p = self.w(at); x, y, k = project(pose, fov, p); tall = max(20, min(height, 640 / max(1, len(words) * .78))); size = max(TINY, tall / k / .175 * on) if k > 0 else TINY
             t = self._new(name, "text_display", f"view_range:6f,brightness:{{sky:15,block:15}},billboard:\"center\",background:-1442840576,see_through:1b,shadow:1b,text:{{text:\"\"}},{self._hidden()}")
             self._send(t, f"data merge entity @e[tag={t},limit=1] {{{self._tr([0, 0, 0], [size] * 3, np.eye(3))},text:{{text:\"{words}\",color:\"{color}\",bold:true}}}}", f"tp @e[tag={t},limit=1] {p[0]:.3f} {p[1]:.3f} {p[2]:.3f}")
+            if on > .3 and k > 0: q = tall * .33 * len(words); self.said.append((name, words, [round(max(0, min(100, v))) for v in ((x - q) / W * 100, (y - tall * 1.3) / H * 100, (x + q) / W * 100, (y + tall * .2) / H * 100)]))
             if on > .9:
                 wide = tall * .39 * len(words)
                 if not (wide * .8 < x < W - wide * .8 and 40 < y < H - 40): self.notes.append(f"the label \"{words}\" is cut by the edge of the picture or outside it")
@@ -107,22 +131,31 @@ class Shot:
     # boxes and things
     def _box(self, name, block, mid, size, R, shape=None, props=None):
         b, st = plain_id(block); st = props if props is not None else st; key = shape or ("slab" if b.endswith("_slab") else b); a, e = (np.array(q) for q in SHAPE.get(key, ((0, 0, 0), (1, 1, 1)))); size = np.maximum(np.array(size, float), TINY)
-        sc = size / (e - a); st = f",properties:{{{','.join(k + ':' + chr(34) + v + chr(34) for k, v in (x.split('=') for x in st.split(',') if '=' in x))}}}" if st else ""
+        self._ext(mid, size, R); sc = size / (e - a); st = f",properties:{{{','.join(k + ':' + chr(34) + v + chr(34) for k, v in (x.split('=') for x in st.split(',') if '=' in x))}}}" if st else ""
         self._show(name, "block_display", f"block_state:{{id:\"minecraft:{b}\"{st}}}", mid - self.o - R @ (sc * (a + e) / 2), sc, R)
+    @about_itself("thing")
     def block(self, name, block, at, size=1, turn=0, tip=0, roll=0):
         size = np.array([size] * 3 if isinstance(size, (int, float)) else three(size, "size"), float); self._box(name, block, self.w(at) + np.array([0, size[1] / 2, 0]), size, turned(turn, tip, roll))
+    @about_itself("thing")
     def button(self, name, at, k=1, on="wall", turn=0, tip=0, roll=0):
         size = np.array([6, 2, 4]) * px * k; R = turned(turn, tip, roll) @ (rx(90) @ ry(180) if on == "wall" else np.eye(3)); self._box(name, "oak_button", self.w(at) + (R @ np.array([0, size[1] / 2, 0]) if on != "wall" else turned(turn, tip, roll) @ np.array([0, 0, -size[1] / 2])), size, R, props="face=floor,facing=north")
+    @about_itself("thing")
     def cake(self, name, at, k=1, squash=1.0, turn=0, tip=0, roll=0):
         R = turned(turn, tip, roll); size = np.array([14, 8, 14]) * px * np.array([k / math.sqrt(squash), k * squash, k / math.sqrt(squash)]); self._box(name, "cake", self.w(at) + R @ np.array([0, size[1] / 2, 0]), size, R)
+    @about_itself("thing")
     def item(self, name, item, mid, size=1, turn=0, tip=0, roll=0): self._item(name, item, self.w(mid), size, turned(turn, tip, roll))
+    def _model(self, name, model, mid, k, R, part=""): self._ext(mid, [k * (.8 if "head" in model else .25 if "arm" in model or "leg" in model else .5), k * (.32 if "head" in model else .75), k * (.6 if "head" in model else .25)], R, part); self._show(name, "item_display", f"item:{{id:\"minecraft:stick\",count:1,components:{{\"minecraft:item_model\":\"film:{model}\"}}}},item_display:\"none\"", mid - self.o, [max(k, TINY)] * 3, R)
     def _item(self, name, item, mid, k, R):
+        self._ext(mid, [k * .9, k * .9, k * .1], R)
         i, _ = plain_id(item); self._show(name, "item_display", f"item:{{id:\"minecraft:{i}\",count:1}},item_display:\"none\"", mid - self.o, [max(k, TINY)] * 3, R)
+    @about_itself("thing")
     def shield(self, name, mid, k=1, turn=0, tip=0, roll=0): self._shield(name, self.w(mid), k, turned(turn, tip, roll))
     def _shield(self, name, mid, k, R): self._item(name, "shield", mid - R @ (np.array([.5, -.5, .406]) * k), k, R)
+    @about_itself("thing")
     def tool(self, name, item, grip, k=1, turn=0, tip=0, roll=0): self._tool(name, item, self.w(grip), k, turned(turn, tip, roll))
     def _tool(self, name, item, grip, k, R):
         a, e = (-34, (5.3 * px, -6.3 * px, 0)) if re.search(r"(?<!pick)axe$", item) else (-45, (6 * px, -6 * px, 0)); T = R @ rz(a); self._item(name, item, grip - T @ (np.array(e) * k), k, T)      # an item's picture has its handle aslant: stood up here
+    @about_itself("thing")
     def boat(self, name, at, k=1, turn=0, tip=0, roll=0, row=0, oars=True, wood="oak"):
         W_ = turned(turn, tip, roll); u = px * k; o = self.w(at)
         def b(n, block, mid, size, R=np.eye(3)): self._box(f"{name}_{n}", block, o + W_ @ (np.array(mid) * u), np.array(size) * u, W_ @ R)
@@ -136,40 +169,57 @@ class Shot:
     def label(self, name, words, at, px=64, on=1.0, color="white"):
         words = re.sub(r'["\\]', "", str(words)); three(at, "at")
         if on > .02 and words: self.labels.append((name, words, tuple(at), px, clamp(on, 0, 1.4), re.sub(r"[^a-z_#0-9]", "", str(color)) or "white"))
+    @about_itself("line")
     def measure(self, name, a, b, words, on=1.0, px=64, thick=.05, words_at=None, block="white_concrete"):
         if on <= .02: return
         A, B = self.w(a), self.w(b); v = B - A; L = float(np.linalg.norm(v)); n = int(np.argmax(np.abs(v))); m = (A + B) / 2; size = np.full(3, float(thick)); size[n] = max(L * min(1, on), thick); self._box(name + "_line", block, m, size, np.eye(3), "whole")
         t = np.full(3, float(thick)); t[0 if n == 1 else 1] = thick * 6; d = np.zeros(3); d[n] = L * min(1, on) / 2
         self._box(name + "_a", block, m - d, t, np.eye(3), "whole"); self._box(name + "_b", block, m + d, t, np.eye(3), "whole"); self.label(name + "_t", words, words_at or tuple((np.array(a, float) + np.array(b, float)) / 2 + np.array([0, .12, -.15])), px, on)
-    def mob(self, name, kind, at, face=0, baby=False):
-        i, _ = plain_id(kind); t = self._new(name, i, "NoAI:1b,Silent:1b,NoGravity:1b,Invulnerable:1b,PersistenceRequired:1b,DeathLootTable:\"minecraft:empty\"" + (",Age:-99999" if baby else "")); p = self.w(at); self._send(t, f"tp @e[tag={t},limit=1] {p[0]:.3f} {p[1]:.3f} {p[2]:.3f} {180 - face:.1f} 0")
+    @about_itself("animal")
+    def mob(self, name, kind, at, face=0, baby=False, k=1):
+        i, _ = plain_id(kind); t = self._new(name, i, "NoAI:1b,Silent:1b,NoGravity:1b,Invulnerable:1b,PersistenceRequired:1b,DeathLootTable:\"minecraft:empty\"" + (",Age:-99999" if baby else "")); p = self.w(at); s_ = np.array(MOBS.get(i, (.9, 1.4, .9))) * (.5 if baby else 1) * k; self._ext(p + np.array([0, s_[1] / 2, 0]), s_, ry(face - 180)); self._send(t, f"tp @e[tag={t},limit=1] {p[0]:.3f} {p[1]:.3f} {p[2]:.3f} {180 - face:.1f} 0", *([f"attribute @e[tag={t},limit=1] minecraft:scale base set {max(.0625, min(16, k)):.3f}"] if k != 1 or (t, 1) in self.sent else []))
+    @about_itself("dust")
     def burst(self, name, f, at, pos, blocks, n=18, speed=.16, size=.13, life=22, up=1.0, seed=1):
         r = random.Random(seed); t = f - at; blocks = [blocks] if isinstance(blocks, str) else list(blocks); p0 = self.w(pos)
         for i in range(min(int(n), 40)):
             a, v, u, z, sp = r.uniform(0, 6.283), r.uniform(.35, 1) * speed, r.uniform(.4, 1.2) * speed * up, r.uniform(.5, 1.2) * size, r.uniform(-25, 25)
             if not 0 <= t <= life: continue
             k = z * (1 - (t / life) ** 3); q = p0 + np.array([math.cos(a) * v * t, u * t - .011 * t * t, math.sin(a) * v * t]); q[1] = max(q[1], G + k / 2); self._box(f"{name}{i}", blocks[i % len(blocks)], q, (k, k, k), ry(sp * t) @ rx(sp * t * .7))
+    @about_itself("dust")
     def ring(self, name, f, at, pos, block="coarse_dirt", n=16, wide=2.2, size=.18, life=16):
         t = (f - at) / life; p0 = self.w(pos)
         for i in range(min(int(n), 40)) if 0 <= t <= 1 else ():
             a = i * 6.283 / n + .3 * (i % 3); d = wide * (1 - (1 - t) ** 2) * (.8 + .25 * (i % 2)); k = size * (1 - t ** 2) * (.7 + .25 * (i % 3)); self._box(f"{name}{i}", block, p0 + np.array([math.cos(a) * d, k / 2 + .25 * t, math.sin(a) * d]), (k, k, k), ry(40 * i))
     # the figure: a player's body with half a slab for a head, 1.8 blocks tall, and a face
+    @about_itself("figure")
     def man(self, name, at, face=0, arm_l=0, arm_r=0, out_l=6, out_r=6, leg_l=0, leg_r=0, lean=0, nod=0, look=0, fall=0, side=0, sit=False, k=1.0, mood="plain", holds_r=None, holds_l=None, red=0, body="white_concrete", legs="clay", head="smooth_stone_slab"):
         P = 1.8 / 29 * k; W_ = ry(face - 180) @ rx(fall) @ rz(side); root = self.w(at)
         if sit: leg_l, leg_r = leg_l or 84, leg_r or 80; root = root - np.array([0, 10 * P, 0])
+        own = SKIN and body == "white_concrete" and head == "smooth_stone_slab"; rd = "_red" if red else ""
         if red: body, legs, head = "red_concrete", "red_concrete", "red_nether_brick_slab"
-        put = lambda part, block, mid, size, R: self._box(f"{name}_{part}", block, root + W_ @ np.array(mid), np.array(size) * P, W_ @ R)
+        PART = {"ll": "part_left_leg", "rl": "part_right_leg", "la": "part_left_arm", "ra": "part_right_arm", "body": "part_body"}
+        put = lambda part, block, mid, size, R: self._model(f"{name}_{part}", PART[part] + rd, root + W_ @ np.array(mid), 16 * P, W_ @ R) if own else self._box(f"{name}_{part}", block, root + W_ @ np.array(mid), np.array(size) * P, W_ @ R)
         for q, a, part in ((1, leg_l, "ll"), (-1, leg_r, "rl")): R = rx(-a); put(part, legs, np.array([q * 2.02 * P, 12 * P, 0]) + R @ np.array([0, -6 * P, 0]), (3.95, 12, 4), R)
         B = rx(lean); up = lambda v: np.array([0, 12 * P, 0]) + B @ (np.array(v) * P); put("body", body, up([0, 6, 0]), (8, 12, 4), B)
         for q, a, o, part, h in ((1, arm_l, out_l, "la", holds_l), (-1, arm_r, out_r, "ra", holds_r)):
             R = B @ rx(-a) @ rz(q * o); sh = up([q * 6.02, 11, 0]); put(part, body, sh + R @ np.array([0, -5 * P, 0]), (4, 12, 4), R)
             hand, HR = root + W_ @ (sh + R @ np.array([0, -10.5 * P, 0])), W_ @ R; self.hands[(name, "left" if q > 0 else "right")] = tuple(float(x) for x in (self.X + .5 - hand[0], hand[1] - G, hand[2] - self.Z - .5))
             if h: self._held(f"{name}_{part}_h", h, hand, HR, W_ @ B, k)
-        Hd = B @ ry(-look) @ rx(nod); neck = up([0, 12, 0]); put("head", head, neck + Hd @ np.array([0, 2.5 * P, 0]), (10, 5, 10), Hd)
+        Hd = B @ ry(-look) @ rx(nod); neck = up([0, 12, 0])
+        if own:
+            f_ = "hurt" if red else {"happy": "happy", "shock": "wide", "sad": "sad", "angry": "angry"}.get(mood, "normal")
+            if f_ == "normal" and (self.k + sum(map(ord, name)) * 7) % 97 < 4: f_ = "blink"
+            self._face(name, f_, root + W_ @ (neck + Hd @ np.array([0, 4 * P, 0])), 10 * P, W_ @ Hd)
+        else: self._boxhead(name, put, neck, Hd, P, mood, head)
+        t = self._new(f"{name}_sh", "item_display", "view_range:6f,shadow_radius:0.45f,shadow_strength:0.55f"); p = self.w((at[0], max(0.02, at[1] + .02), at[2])); self._send(t, f"tp @e[tag={t},limit=1] {p[0]:.3f} {p[1]:.3f} {p[2]:.3f}", f"data merge entity @e[tag={t},limit=1] {{shadow_radius:{.45 * k:.2f}f}}")
+    def _face(self, name, f_, mid, size, R):
+        self._model(f"{name}_head", "slab_head_normal", mid, size, R, "'s face"); t = self._tag(f"{name}_head"); c = f"item replace entity @e[tag={t},limit=1] contents with minecraft:stick[minecraft:item_model=\"film:slab_head_{f_}\"]"
+        if self.sent.get((t, 1)) != c: self.sent[(t, 1)] = c; self.cmds.append(c)
+    def _boxhead(self, name, put, neck, Hd, P, mood, head):
+        put("head", head, neck + Hd @ np.array([0, 2.5 * P, 0]), (10, 5, 10), Hd)
         ew, eh, ey, mw, mh = {"happy": (1.7, 1.5, 3.3, 3.4, .6), "shock": (2.3, 2.3, 3.1, 1.6, 1.4), "sad": (1.7, .8, 2.9, 2.2, .5), "angry": (2.1, .9, 3.0, 3.0, .5)}.get(mood, (1.7, 1.7, 3.0, 0, 0))
         for q, n in ((1, "el"), (-1, "er")): put(n, "black_concrete", neck + Hd @ (np.array([q * 2.4, ey, 5.02]) * P), (ew, eh, .25), Hd @ (rz(q * (18 if mood == "angry" else -14 if mood == "sad" else 0))))
         if mw: put("mo", "black_concrete", neck + Hd @ (np.array([0, .95, 5.02]) * P), (mw, mh, .25), Hd)
-        t = self._new(f"{name}_sh", "item_display", "view_range:6f,shadow_radius:0.45f,shadow_strength:0.55f"); p = self.w((at[0], max(0.02, at[1] + .02), at[2])); self._send(t, f"tp @e[tag={t},limit=1] {p[0]:.3f} {p[1]:.3f} {p[2]:.3f}", f"data merge entity @e[tag={t},limit=1] {{shadow_radius:{.45 * k:.2f}f}}")
     def _held(self, name, h, hand, R, B, k):
         what, size = (h, 1) if isinstance(h, str) else (h[0], h[1] if len(h) > 1 else 1); size *= k; base = re.sub(r"^(block|item):", "", what)
         if base == "shield": S = B @ ry(194); self._shield(name, hand + S @ (np.array([.02, .04, -.2]) * k), size, S)
@@ -182,14 +232,15 @@ class Shot:
         return self.hands[(name, which)]
     # the camera
     def cam(self, eye, look, fov=45, shake=(0, 0)):
-        e, a = self.w(eye), self.w(look); d = a - e; self._pose(e, math.degrees(math.atan2(-d[0], d[2])), -math.degrees(math.atan2(d[1], math.hypot(d[0], d[2]))), fov, shake)
+        e, a = self.w(eye), self.w(look); d = a - e; self.aim = a; self._pose(e, math.degrees(math.atan2(-d[0], d[2])), -math.degrees(math.atan2(d[1], math.hypot(d[0], d[2]))), fov, shake)
     def _pose(self, e, yaw, pitch, fov, shake):
+        self.aim = self.aim if self.aim is not None else np.array(e) + 5 * np.array([-math.sin(math.radians(yaw)), 0, math.cos(math.radians(yaw))])
         if self.view is not None: raise ValueError("two cameras in one picture: call s.shoot or s.cam once")
         fov = int(round(clamp(fov, 30, 100))); y = math.radians(yaw); e = np.array(e) + np.array([-math.cos(y), 0, -math.sin(y)]) * shake[0] + np.array([0, shake[1], 0]); self.view = ([round(float(e[0]), 4), round(float(e[1]) - 1.62, 4), round(float(e[2]), 4), round(yaw, 3), round(pitch, 3)], fov)
         if e[1] < G + .1: self.notes.append("the camera stands under the ground")
     def shoot(self, fit, side=0, up=8, fov=45, zoom=1.0, top=110, bottom=1215, shake=(0, 0)):
         """the camera that shows all points of fit as large as the picture allows, between the lines top and bottom (pixels of 1280)"""
-        P = [self.w(p) for p in fit]
+        P = [self.w(p) for p in fit]; self.aim = sum(P) / max(1, len(P))
         if len(P) < 2: raise ValueError("fit needs at least two points: the corners of what has to be in the picture")
         fov = int(round(clamp(fov, 30, 100))); K = H / 2 / math.tan(math.radians(fov * 1.1 / 2)); z = clamp(zoom, .2, 6); cy = (top + bottom) / 2; x0, x1 = -310 * z / K, 310 * z / K; y1, y0 = (H / 2 - cy + (bottom - top) / 2 * z) / K, (H / 2 - cy - (bottom - top) / 2 * z) / K
         def at(up):
@@ -279,16 +330,20 @@ def run_place(code, name, i):
 def run_shot(code, n, i, first, last, nums):
     g = dict(NAMES); exec(guard(code), g); f = next((g[k] for k in (f"shot_{n:02d}", f"shot_{n}") if callable(g.get(k))), None)
     if not f: raise Bad(f"there is no function shot_{n:02d}(f, s)")
-    s = Shot(i); out = []; poses = []
+    s = Shot(i); out = []; poses = []; seen = {}; pace = []; was = None
     for k in nums or range(first, last + 1):
-        s.begin()
+        s.begin(k)
         try: f(k, s); c = s.end()
         except Exception as e: raise Bad(f"picture {k}, {why(e)}")
         if any(not math.isfinite(x) for x in s.view[0]): raise Bad(f"picture {k}: the camera's numbers are not finite")
         if len(s.made) > 420: raise Bad(f"picture {k}: more than 420 things in one shot; use fewer pieces")
         out.append({"f": k, "cmds": c, "cam": s.view[0], "fov": s.view[1]}); poses.append(s.view)
+        if k % 5 == 0 or k in (first, last): seen[k] = s.seen()
+        if was and k == was[0] + 1:                                            # how fast the picture moves: where the point looked at goes, and how much nearer it comes, in pictures a second
+            a, b = project(*was[1], was[2]), project(*s.view, was[2]); pace.append(30 * (math.hypot((a[0] - b[0]) / W, (a[1] - b[1]) / H) + abs(b[2] / a[2] - 1)) if a[2] and b[2] else 0)
+        was = (k, s.view, s.aim)
     if len(poses) > 4 and all(p == poses[0] for p in poses): s.notes.append("the camera stands quite still through the whole shot")
-    return {"made": list(s.made.values()), "frames": out, "tod": s.tod, "notes": list(dict.fromkeys(s.notes))[:6]}
+    return {"made": list(s.made.values()), "frames": out, "tod": s.tod, "notes": list(dict.fromkeys(s.notes))[:6], "seen": seen, "pace": pace}
 def child():
     q = json.load(open(sys.argv[2], encoding="utf-8")); out = []
     for j in q:
@@ -300,6 +355,7 @@ if __name__ == "__main__": child(); sys.exit()
 
 # ======================================== from here on: the tools of the engine ========================================
 import threading, safe, programs
+from concurrent.futures import ThreadPoolExecutor
 from flow import Broke, content
 from flow_tools import tool, made, CHECKS
 FILMING = threading.RLock()                                                   # one job at a time in our game; not the PC's one lock for heavy work: a game films beside other work
@@ -354,7 +410,8 @@ def mc_plan(job, out):
         if starts and k > 1 and (d := min(starts, key=lambda x: abs(x - s["first"]))) and abs(d - s["first"]) > 2: bad.append(f"Shot {s['n']} begins at {s['first']}, in the middle of a word; the nearest word begins at {d}")
         at = s["last"] + 1
     if whole and at - 1 != whole: bad.append(f"the shots end at picture {at - 1}; the video has {whole}")
-    if len(S) < 24 or len(S) > 36: bad.append(f"{len(S)} shots; between 24 and 36 is right")
+    lo, hi = (round(whole / 30 / 1.9), round(whole / 30 / 1.25)) if whole else (24, 36)
+    if len(S) < lo or len(S) > hi: bad.append(f"{len(S)} shots; between {lo} and {hi} is right")
     if S and not re.search(r"through (his|the figure's|its) eyes", t, re.I): bad.append("no shot is seen \"through his eyes\"")
     if len(S) > 9 and (a := sum(s["last"] - s["first"] + 1 for s in S[:len(S) // 3]) / (len(S) // 3)) <= (b := sum(s["last"] - s["first"] + 1 for s in S[-(len(S) // 3):]) / (len(S) // 3)): bad.append(f"the last third of the shots is not shorter than the first ({b:.0f} pictures a shot against {a:.0f}); the video speeds up")
     return bad
@@ -370,7 +427,7 @@ def awake():
     f = os.path.join(HOME, GAME, "run", "film", "status.txt"); s = open(f, encoding="utf-8").read().strip() if os.path.isfile(f) else ""
     if not s: raise Broke(f"the game '{GAME}' that films is not running: start it (see the skill minecraft-film)", True)
     return mc_film
-SILENT = ("Modified entity", "Summoned", "Teleported", "Killed", "Successfully", "Set the", "Changed the", "Placed", "ame rule", "amerule", "game mode", "weather", "Nothing changed", "No entity was found", "Rotated", "Changing", "is already", "tick rate", "is running", "is not frozen", "Could not set the block", "No blocks were filled", "Marked", "Unmarked", "biome", "app_mc-", "No chunks", "Can't keep up", "Saving", "Removed", "force load", "Failed to place feature", "were removed", "[Server]", "to time marker")
+SILENT = ("Modified entity", "Summoned", "Teleported", "Killed", "Successfully", "Set the", "Changed the", "Placed", "ame rule", "amerule", "game mode", "weather", "Nothing changed", "No entity was found", "Rotated", "Changing", "is already", "tick rate", "is running", "is not frozen", "Could not set the block", "No blocks were filled", "Marked", "Unmarked", "biome", "app_mc-", "No chunks", "Can't keep up", "Saving", "Removed", "force load", "Failed to place feature", "Replaced 1 slot", "The base value for attribute", "were removed", "[Server]", "to time marker")
 def complaints(mark):
     """what the game did not like between the two marks of a job"""
     time.sleep(1.2)
@@ -383,8 +440,8 @@ RULES = ["gamemode spectator @a", "tick unfreeze", "tick rate 20", "gamerule adv
 def filmed(mc, r, i, out, size, name, still=False, wait=900):
     """one shot, compiled already -> the game's last word, what it complained of"""
     X, Z = middle(i); mark = f"app_mc-{name}-{int(time.time() * 10)}"; F = r["frames"]; off = [f"tp @e[tag={TAG}] {X} {G - 40} {Z}", f"kill @e[tag={TAG}]"]; os.makedirs(out, exist_ok=True)
-    fr = [{"cmd": [f"say {mark}-A", *RULES, *off, f"execute positioned {X} {G} {Z} run kill @e[type=item,distance=..75]", f"time set {r['tod']}"], "cam": F[0]["cam"], "fov": F[0]["fov"], "settle": 20}, {"cmd": r["made"], "settle": 5}, {"cmd": F[0]["cmds"], "settle": 30}]
-    fr += [{"cmd": x["cmds"], "cam": x["cam"], "fov": x["fov"], "settle": 6 if still else 2, "file": f"f{x['f']:05d}.png"} for x in F] + [{"cmd": off + ["time set noon", f"say {mark}-B"], "settle": 3}]
+    fr = [{"cmd": [f"say {mark}-A", *RULES, *off, f"execute positioned {X} {G} {Z} run kill @e[type=item,distance=..75]", f"time set {r['tod']}"], "cam": F[0]["cam"], "fov": F[0]["fov"], "settle": 20}, {"cmd": r["made"], "settle": 5}, {"cmd": F[0]["cmds"], "settle": 30}] + ([] if still else [{"cmd": ["tick rate 40"], "settle": 4}])      # the film itself twice as fast: everything in it is placed by hand, nothing waits for the game's clock
+    fr += [{"cmd": x["cmds"], "cam": x["cam"], "fov": x["fov"], "settle": 6 if still else 2, "file": f"f{x['f']:05d}.png"} for x in F] + [{"cmd": off + ["tick rate 20", "time set noon", f"say {mark}-B"], "settle": 3}]
     word = mc.run(fr, out, size=size, wait=wait, name=name, game=GAME)
     if not word.startswith("done"): raise Broke(f"the game did not film {name}: {word[:200]}")
     return complaints(mark)
@@ -419,16 +476,31 @@ def card(png, title, text, size=(1180, 700)):
     s = Image.new("RGB", size, (60, 10, 10)); d = ImageDraw.Draw(s); d.text((30, 24), title, font=font(size[0] // 26), fill=(255, 220, 0)); y = 40 + size[0] // 18
     for l in wrapped(d, text, font(size[0] // 40, False), size[0] - 60): d.text((30, y), l, font=font(size[0] // 40, False), fill="white"); y += size[0] // 30
     s.save(png)
+def slot_of(job):
+    """the strip of land of this video in the game's world: two videos never build on the same ground, also when they are filmed at the same time by two copies of the app"""
+    f = os.path.join(HOME, "out", "plots.json"); me = os.path.normcase(os.path.abspath(job.run.folder))
+    with safe.Lock(f + ".lock", "the plots of the film game", stale=20):
+        d = safe.read_json(f, {}) or {}
+        if me not in d: d[me] = max(d.values(), default=0) + 1; os.makedirs(os.path.dirname(f), exist_ok=True); safe.write_json(f, d)
+        return d[me]
+def session():
+    """which start of the game this is: what was built is gone when the game was killed"""
+    try:
+        with open(LOG, encoding="utf-8", errors="replace") as h: return hashed(h.read(400), GAME)
+    except OSError: return ""
+def raw_of(job, name): return os.path.join(RAW, f"{slot_of(job):03d} {name}")
 def folder(job): d = os.path.join(job.run.folder, "flow", "mc"); os.makedirs(d, exist_ok=True); return d
-def frames_of(job): return os.path.join(HOME, "out", "app run", os.path.basename(job.run.folder))
+def quick(job): return QUICK or any('"film": "quick"' in (x.get("text") or "") for a in job.run.skill["agents"] for x in a["fixed"])      # the numbers of the kind say it: filmed at the video's own size (twice as fast) while it may still change; "film": "fine" films it large and shrinks it
+def frames_of(job): return os.path.join(HOME, "out", "app run", f"{slot_of(job):03d} {os.path.basename(job.run.folder)}")
 
 # ---------- the tools ----------
 @tool("mc_places", "Builds the places of a Minecraft film in the game and takes three pictures of each")
 def mc_places(job, maker):
     code = fenced(read_of(job, r"^def place_")); P = places_of(read_of(job, r"^## Shot")); mc = awake(); d = os.path.join(folder(job), "places"); os.makedirs(d, exist_ok=True); note = os.path.join(d, "built.json"); built = safe.read_json(note, {}) or {}; files, rows, sig = [], [], {}; want = {m[1].lower(): m[2].strip() for m in re.finditer(r"^[ \t]*[-*] *\**([a-zA-Z][a-zA-Z0-9_]*)\**[ \t]*: *(.+)$", (re.search(r"^## Places[^\n]*\n(.*?)(?=^## |\Z)", read_of(job, r"^## Shot"), re.M | re.S | re.I) or [0, ""])[1], re.M)}
     if not code.strip() or not P: raise Broke("there are no places to build")
-    for i, (n, r) in enumerate(zip(P, compiled([{"do": "place", "code": code, "name": n, "i": i} for i, n in enumerate(P)]))):
-        job.tell(f"Builds {n}", i / len(P)); h = hashed(KIT, i, json.dumps(r)); png = os.path.join(d, f"place {n} {h}.png"); files.append(png); sig[n] = h; X, Z = middle(i)
+    base = slot_of(job) * 100
+    for i, (n, r) in enumerate(zip(P, compiled([{"do": "place", "code": code, "name": n, "i": base + i} for i, n in enumerate(P)])), base):
+        job.tell(f"Builds {n}", (i - base) / len(P)); h = hashed(KIT, i, json.dumps(r), session()); png = os.path.join(d, f"place {n} {h}.png"); files.append(png); sig[n] = h; X, Z = middle(i)
         if "error" in r: card(png, f"PLACE {n}", "ERROR in the code: " + r["error"]); rows.append(f"- {n}: ERROR {r['error']}"); continue
         if built.get(str(i)) == h and os.path.isfile(png): rows.append(f"- {n}: as it was"); continue
         built.pop(str(i), None); safe.write_json(note, built, None)
@@ -443,15 +515,29 @@ def mc_places(job, maker):
         panel([(os.path.join(raw, f"f{k:05d}.png"), k) for k in (1, 2, 3)], 3, 440, f"PLACE {n}. 1: from the front, far; 2: from the front, near, at the height of his eyes; 3: from above. The figure stands at 0, 0, 0 and is 1.8 blocks tall." + (f"\nTHE PLAN SAYS: {want[n]}" if want.get(n) else "") + "".join(f"\nGAME: {b}" for b in bad), png)
         built[str(i)] = h; safe.write_json(note, built, None); rows.append(f"- {n}: built with {len(r['cmds'])} commands" + (f"; the game complained: {'; '.join(bad)}" if bad else ""))
     return {**made(job, {}, "\n".join(rows), files), **{g: content("\n".join(rows), files, {"places": sig}) for g in job.gives}, "said": f"{len(P)} places"}
-def rows_of(job):
+def apart(c):
+    """code that holds several shots -> {number: the code of that shot alone, with the helpers they share}: a change of one shot films only that one again"""
+    try: t = ast.parse(c)
+    except SyntaxError: return {}
+    L = c.splitlines(); cut = lambda n: "\n".join(L[n.lineno - 1:n.end_lineno]); num = lambda n: re.fullmatch(r"shot_0*(\d+)", n.name) if isinstance(n, ast.FunctionDef) else None
+    made = lambda n: {n.name} if isinstance(n, ast.FunctionDef) else {x.id for x in ast.walk(n) if isinstance(x, ast.Name) and isinstance(x.ctx, ast.Store)}; used = lambda n: {x.id for x in ast.walk(n) if isinstance(x, ast.Name)}; H = [n for n in t.body if not num(n)]; out = {}
+    for n in t.body:
+        if not num(n): continue
+        want, mine = used(n), []                                               # only the helpers this shot uses, over any road: a helper that changed films only the shots that call it (video 1 was filmed whole again for one)
+        while (more := [h for h in H if h not in mine and made(h) & want]): mine += more; want |= set().union(*map(used, more))
+        out[int(num(n)[1])] = "\n".join([cut(h) for h in H if h in mine] + [cut(n)])
+    return out
+def rows_of(job, code=None):
     """the plan's shots with the code of each -> [{n, first, last, i, place, text, code, h}]"""
-    plan = read_of(job, r"^## Shot \d+"); P = places_of(plan); S = shots_of(plan); t = read_of(job, r"^def shot_\d+"); by = {}; built = next(((job.read(x).get("data") or {}).get("places") for x in job.used if isinstance(job.read(x).get("data"), dict) and (job.read(x).get("data") or {}).get("places")), {}) or {}
+    plan = read_of(job, r"^## Shot \d+"); P = places_of(plan); S = shots_of(plan); t = code if code is not None else read_of(job, r"^def shot_\d+"); by = {}; built = next(((job.read(x).get("data") or {}).get("places") for x in job.used if isinstance(job.read(x).get("data"), dict) and (job.read(x).get("data") or {}).get("places")), {}) or {}
     for part in re.split(r"^## part \d+[^\n]*\n", t, flags=re.M):
-        c = fenced(part)
+        c = fenced(part); D = apart(c)
+        if len(D) > 1: by.update(D); continue
         for m in re.finditer(r"^def shot_0*(\d+)\(", c, re.M): by.setdefault(int(m[1]), c)
     if LAST: S = [s for s in S if s["last"] <= LAST]
     if not S: raise Broke("there is no shot plan to work from", True)
-    for s in S: s["i"] = P.index(s["place"]) if s["place"] in P else 0; s["code"] = by.get(s["n"], ""); s["h"] = hashed(KIT, s["i"], built.get(s["place"]), s["first"], s["last"], s["code"])
+    for s in S: s["i"] = slot_of(job) * 100 + (P.index(s["place"]) if s["place"] in P else 0); s["code"] = by.get(s["n"], ""); s["h"] = hashed(KIT + "b" * bool(re.search(r"sunset|dusk|night", s["code"])), s["i"],      # b: in the evening things carry light of their own, else gold is brown
+                                                                                                     built.get(s["place"]), s["first"], s["last"], s["code"])
     return S
 def run_all(S, stills=0):
     J = [{"do": "shot", "code": s["code"], "n": s["n"], "i": s["i"], "first": s["first"], "last": s["last"]} for s in S]; R = compiled(J) if J else []
@@ -477,16 +563,20 @@ def mc_draft(job, maker):
 def mc_shoot(job, maker):
     from PIL import Image
     mc = awake(); out = frames_of(job); os.makedirs(out, exist_ok=True); d = os.path.join(folder(job), "sheets"); os.makedirs(d, exist_ok=True); S = rows_of(job); Wd, whole = words_of(job); note = os.path.join(out, "filmed.json"); had = safe.read_json(note, {}) or {}; log = []
-    have = lambda s: had.get(str(s["n"])) == s["h"] and all(os.path.isfile(os.path.join(out, f"f{k:05d}.png")) for k in range(s["first"], s["last"] + 1)); todo = [s for s in S if not have(s)]
+    fast = quick(job); have = lambda s: had.get(str(s["n"])) in ([s["h"], s["h"] + " quick"] if fast else [s["h"]]) and all(os.path.isfile(os.path.join(out, f"f{k:05d}.png")) for k in range(s["first"], s["last"] + 1)); todo = [s for s in S if not have(s)]
     for k, (s, r) in enumerate(zip(todo, run_all(todo))):
         job.tell(f"Films shot {s['n']}, {k + 1} of {len(todo)}", k / len(todo)); had.pop(str(s["n"]), None); t0 = time.time()
         if "error" in r:                                                       # never hidden: the hole is seen in the film
             p = os.path.join(out, "hole.png"); card(p, f"Shot {s['n']} IS MISSING", "Its code does not run: " + r["error"], (W, H)); [shutil.copyfile(p, os.path.join(out, f"f{q:05d}.png")) for q in range(s["first"], s["last"] + 1)]; s["bad"] = r["error"]; continue
         raw = os.path.join(out, "big")
         with FILMING:
-            bad = filmed(mc, r, s["i"], raw, (W, H) if QUICK else (1080, 1920), "app-shot")          # one and a half times the size, then shrunk: quiet edges
-            for q in range(s["first"], s["last"] + 1): f = os.path.join(raw, f"f{q:05d}.png"); Image.open(f).convert("RGB").resize((W, H), Image.LANCZOS).save(os.path.join(out, f"f{q:05d}.png")); os.remove(f)
-        had[str(s["n"])] = s["h"]; safe.write_json(note, had, None); s["note"] = "; ".join(r["notes"] + bad); log.append(f"shot {s['n']}: {time.time() - t0:.0f} s")
+            bad = filmed(mc, r, s["i"], raw, (W, H) if fast else (1080, 1920), "app-shot")          # one and a half times the size, then shrunk: quiet edges
+            def small(q):
+                f = os.path.join(raw, f"f{q:05d}.png"); to = os.path.join(out, f"f{q:05d}.png")
+                if fast: os.replace(f, to)
+                else: Image.open(f).convert("RGB").resize((W, H), Image.LANCZOS).save(to, compress_level=3); os.remove(f)
+            with ThreadPoolExecutor(6) as pool: list(pool.map(small, range(s["first"], s["last"] + 1)))
+        had[str(s["n"])] = s["h"] + " quick" * fast; safe.write_json(note, had, None); s["note"] = "; ".join(r["notes"] + bad); log.append(f"shot {s['n']}: {time.time() - t0:.0f} s")
     whole = S[-1]["last"] if LAST or not whole else whole; miss = [k for k in range(1, whole + 1) if not os.path.isfile(os.path.join(out, f"f{k:05d}.png"))]
     if miss: raise Broke(f"{len(miss)} pictures are missing, the first is {miss[0]}")
     job.tell("Measures and lays the sheets", .97); cuts = {s["first"] for s in S}; same, jumps = measured(out, whole, cuts); at = lambda k: next(s["n"] for s in S if s["first"] <= k <= s["last"]); P = [min(whole, 15 + 30 * k) for k in range(-(-whole // 30))]; files = []

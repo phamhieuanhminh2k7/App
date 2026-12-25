@@ -4,6 +4,7 @@
 #   then the joiner:        code puts the rows together, two calls over the whole video say what repeats and what the video is about
 # and: closer(...) looks again at one stretch with one free question; alike(a, b) compares the tables of two videos, layer by layer.
 #   python engine/watch_reference.py watch <video> <folder> [--code]      python engine/watch_reference.py read <folder>
+#   python engine/watch_reference.py sheets <folder of tools/watch.mjs> <folder> [--code]       no file, only the pictures of a public page
 #   python engine/watch_reference.py closer <folder> <from s> <to s> "question"      python engine/watch_reference.py alike <folder> <folder>
 # <folder> gets stills of the video: other people's video never goes into the app's folder. Nothing is made that is heard; the sound is only measured.
 import os; os.environ.setdefault("OPENBLAS_NUM_THREADS", "4")
@@ -329,6 +330,10 @@ def timing(code):
     m = code["movements"]; L = [b - a for a, b, _ in m if b - a < 3]; R = code["stretches"]; d = [r["to"] - r["from"] for r in R]
     return {"movements": len(m), "usual_length_s": round(float(np.median(L)), 2) if L else None, "fast_first": round(float(np.mean([h < 0.42 for a, b, h in m if b - a < 3])), 2) if L else None, "longest_still_s": round(max([b - a for a, b in zip([0] + [x[1] for x in m], [x[0] for x in m] + [code["info"]["seconds"]])] or [0]), 2), "stretch_usual_s": round(float(np.median(d)), 2), "stretch_longest_s": round(max(d), 2)}
 def as_text(d, code):
+    if code.get("told"):                                                       # by_table: somebody looked and wrote it down; nothing was measured, so nothing is claimed
+        i = code["info"]; W = code["sound"]["words"]; L = [r["to"] - r["from"] for r in d["rows"]]
+        return "\n".join([f"# THE REFERENCE, written down by somebody who looked at three pictures a second and read the words (nobody heard it, code measured nothing)\nlength {i['seconds']} s, {i['width']}x{i['height']}, {len(d['rows'])} shots, a shot usually lasts {np.median(L):.1f} s, the longest {max(L):.1f} s; {len(W)} words, {len(W) / i['seconds'] * 60:.0f} a minute" + ("; music lies under it" if code["sound"].get("music_told") else ""), "\n## What the one who looked says of the whole", code["told"], "\n## The spoken words\n" + spoken_lines(code), "\n## Stretch by stretch"]
+            + [f"\n### {r['n']}: {r['from']}-{r['to']} s said: \"{r['words']}\"\npicture ({r['made']['shot']}): {r['made']['layers'][0]['what']}\nwriting: {r['text']['writing'][0]['text']}" for r in d["rows"]]) + "\n"
     i, s = code["info"], code["sound"]; T = timing(code); g = code["together"]; o = []; J = lambda x: json.dumps(x, ensure_ascii=False)
     o.append(f"# THE REFERENCE, watched by code and cheap watchers (stills only; nobody heard it)\nlength {i['seconds']} s, {i['width']}x{i['height']}, {i['fps']} pictures a second, {len(code['cuts'])} hard cuts, {len(code['stretches'])} stretches, middle light {code['light']}")
     o.append("colours over all: " + ", ".join(f"{c} {int(p * 100)}%" for c, p in code["colours"]))
@@ -424,9 +429,40 @@ def alike(a, b, judge=None, answer=ask):
         if isinstance(j.get("all"), (int, float)): out["all"] = round(1 - j["all"] / 10, 3)
     out.setdefault("all", out["numbers"]); return out
 
+# ---------- 7. a reference of which there is no file ----------
+def by_sheets(sheets, folder):
+    """the sheets tools/watch.mjs pictured of a public page (sheet NN.png, info.json, words.txt) -> stills and code.json, as by_code makes them from a file. The video itself is never fetched"""
+    d = safe.read_json(os.path.join(sheets, "info.json")); os.makedirs(os.path.join(folder, "stills"), exist_ok=True); T = d["frames"]; P = [Image.open(f).convert("RGB") for f in sorted(glob.glob(os.path.join(glob.escape(sheets), "sheet *.png")))]; up = d["height"] > d["width"]
+    w = next(w for w in ([int(d["wide"])] if d.get("wide") else [120, 270] if up else [200, 270]) if P[0].width % w == 0 and P[0].height % round(w * d["height"] / d["width"]) == 0); h = round(w * d["height"] / d["width"]); F = [im.crop((x, y, x + w, y + h)) for im in P for y in range(0, im.height, h) for x in range(0, im.width, w)][:len(T)]; secs = float(d["seconds"])
+    for n in range(1, int(secs * STILLS) + 2): k = min(range(len(T)), key=lambda i: abs(T[i] - (n - 1) / STILLS)); F[k].save(os.path.join(folder, "stills", f"{n:05d}.jpg"), quality=90)
+    words, W = os.path.join(sheets, "words.txt"), []
+    if os.path.isfile(words):                                                  # the page gives a second for each line of words, not for each word: shared out
+        with open(words, encoding="utf-8") as h_: M = re.findall(r"^(\d+):(\d\d)\s*\n?(.+)$", h_.read(), re.M)
+        L = [(int(m) * 60 + int(s), t.split()) for m, s, t in M]
+        for (a, t), b in zip(L, [x[0] for x in L[1:]] + [secs]): W += [[x, round(a + (b - a) * k / len(t), 2), round(a + (b - a) * (k + 1) / len(t), 2)] for k, x in enumerate(t)]
+    small = np.stack([np.asarray(im.resize((72, 128) if up else (128, 72))) for im in F]); return _told_code(folder, d.get("title", ""), {"seconds": secs, "width": d["width"], "height": d["height"], "fps": 0, "has_sound": bool(W)}, d.get("cuts") or [], W, small, T)
+def by_table(md, folder, seconds, width=1080, height=1920, title="", music=False, notes=""):
+    """a shot table that somebody wrote while looking at the pictures (| Seconds | Words | What is on the screen | View | Laid over |) -> the same tables the watchers leave. No model, no pictures"""
+    R = []
+    for l in md.splitlines():
+        c = [x.strip() for x in l.strip().strip("|").split("|")]; m = re.fullmatch(r"([\d.]+)-([\d.]+)", c[0]) if len(c) >= 5 else None
+        if m: R.append((float(m[1]), float(m[2]), c[1], c[2], c[3], c[4]))
+    if not R: raise ValueError("there is no shot table in it")
+    W = [[w, round(a + (b - a) * k / len(t), 2), round(a + (b - a) * (k + 1) / len(t), 2)] for a, b, s, *_ in R for t in [s.split()] for k, w in enumerate(t)]; os.makedirs(folder, exist_ok=True); code = _told_code(folder, title, {"seconds": seconds, "width": width, "height": height, "fps": 60, "has_sound": True}, [r[0] for r in R[1:]], W, None, None); rows = []; code["sound"]["music_told"] = music; code["told"] = notes or "(nothing more)"; safe.write_json(os.path.join(folder, "code.json"), code)      # music_told: the page names a piece; nobody measured it
+    for r, (a, b, s, shows, view, over) in zip(code["stretches"], R): rows.append({**{k: r[k] for k in ("n", "from", "to", "begins", "words")}, "made": {"shot": view, "full": "", "style": "", "layers": [{"what": shows, "kind": "game world", "where": "whole picture", "size": "", "look": ""}]}, "text": {"writing": [{"text": over, "job": "laid over", "where": "", "size": "", "look": "", "set": "", "comes": "", "said": ""}]}, "move": {"camera": view, "things": [], "order": "", "end_state": ""}, "act": {}})
+    d = {"video": title, "info": code["info"], "rows": rows, "whole": {}, "models": {}, "clock": {}}; safe.write_json(os.path.join(folder, "tables.json"), d); safe.write_text(os.path.join(folder, "tables.txt"), as_text(d, code)); return d
+def _told_code(folder, title, info, cuts, W, F, T):
+    """code.json with what is known of a video without its file; what was not measured says so"""
+    edges = [0.0] + [round(c, 2) for c in cuts if .2 < c < info["seconds"] - .2] + [round(info["seconds"], 2)]; rows = []
+    for n, (a, b) in enumerate(zip(edges, edges[1:]), 1):
+        f = F[[i for i, t in enumerate(T) if a <= t < b] or [min(range(len(T)), key=lambda i: abs(T[i] - a))]] if F is not None else None; rows.append({"n": n, "from": a, "to": b, "begins": "start" if n == 1 else "cut", "moving_share": 0, "still_share": 0, "moves_where": "not measured", "camera": {"move": "not clear", "speed": 0}, "drawn_at": None, "colours": colours(f) if f is not None else [], "light": round(float(f.mean() / 255), 2) if f is not None else 0, "writing": [], "words": " ".join(w[0] for w in W if a - .05 <= w[1] < b - .05)})
+    d = {"video": title, "info": info, "cuts": edges[1:-1], "stretches": rows, "movements": [], "colours": colours(F, 8) if F is not None else [], "palette": colours(F, 24, .008) if F is not None else [], "light": round(float(F.mean() / 255), 2) if F is not None else 0, "grounds": [], "writing": [], "sound": {"every": .05, "db": [], "words": W, "voice_db": None, "between_words_db": None, "pauses": [], "hits": [], "beat": None, "silent": not W}, "together": {}, "activity": []}
+    safe.write_json(os.path.join(folder, "code.json"), d); return d
+
 def main(v):
     sys.stdout.reconfigure(encoding="utf-8")
     if len(v) >= 3 and v[0] == "watch": by_code(v[1], v[2]) if "--code" in v else watch(v[1], v[2]); return 0
+    if len(v) >= 3 and v[0] == "sheets": by_sheets(v[1], v[2]); "--code" in v or watch("", v[2]); return 0
     if len(v) == 2 and v[0] == "read": print(open(os.path.join(v[1], "tables.txt"), encoding="utf-8").read()); return 0
     if len(v) == 5 and v[0] == "closer": print(closer(v[1], float(v[2]), float(v[3]), v[4])); return 0
     if len(v) >= 3 and v[0] == "alike": print(json.dumps(alike(v[1], v[2], judge="haiku" if "--read" in v else None), ensure_ascii=False, indent=1)); return 0

@@ -12,8 +12,8 @@ const APP = resolve(decodeURIComponent(new URL("..", import.meta.url).pathname).
 const sleep = ms => new Promise(f => setTimeout(f, ms));
 const STEP = 0.25, CUT = 30, NEAR = 0.3;   // seconds between compared pictures; mean colour change (0-255) that counts as a cut; no extra frame this close to another
 
-const args = process.argv.slice(2), opt = { every: "1", out: "cache/watch" }; let what = "";
-for (let i = 0; i < args.length; i++) { if (args[i] === "--every" || args[i] === "--out") opt[args[i].slice(2)] = args[++i]; else what = args[i]; }
+const args = process.argv.slice(2), opt = { every: "1", out: "cache/watch", wide: "" }; let what = "";
+for (let i = 0; i < args.length; i++) { if (args[i] === "--every" || args[i] === "--out" || args[i] === "--wide") opt[args[i].slice(2)] = args[++i]; else what = args[i]; }
 const id = /^[\w-]{11}$/.test(what) ? what : (what.match(/(?:[?&]v=|youtu\.be\/|\/shorts\/|\/live\/|\/embed\/)([\w-]{11})(?![\w-])/) || [])[1];
 const every = Number(opt.every);
 if (!id || !(every > 0) || !opt.out) { console.log("usage: node tools/watch.mjs <youtube url or id> [--every 1] [--out cache/watch]"); process.exit(1); }
@@ -119,7 +119,7 @@ try {
     throw new Error("the page did not play the video." + (await run("document.hidden") ? " Its window was not visible (screen off, or covered by another window), and Chrome loads no video then." : "") + " It showed: " + String(await run("document.title + ' | ' + document.body.innerText.slice(0, 300)")).replace(/\s+/g, " "));
   };
   const s = await ready(); await run("__watch.pause()");
-  const upright = s.h > s.w, fw = upright ? 120 : 200, fh = Math.round(fw * s.h / s.w), cols = Math.floor(1200 / fw), rows = Math.max(1, Math.floor(900 / fh));
+  const upright = s.h > s.w, fw = Number(opt.wide) || (upright ? 120 : 200), fh = Math.round(fw * s.h / s.w), cols = Math.max(1, Math.floor((opt.wide ? 1620 : 1200) / fw)), rows = Math.max(1, Math.floor((opt.wide ? 960 : 900) / fh));   // --wide 270: larger stills, for watchers that have to read them
   await run(`__watch.size(${fw}, ${fh})`);
 
   const last = s.duration - 0.3, moments = new Map(), r3 = x => Math.round(x * 1000) / 1000;   // never touch the very end: the page would go on to another video
@@ -142,7 +142,7 @@ try {
   const got = await run("({ frames: __watch.frames.map(f => f.t), cuts: __watch.cuts })"), sheets = Math.ceil(got.frames.length / (cols * rows));
   for (let i = 0; i < sheets; i++) put(`sheet ${String(i + 1).padStart(2, "0")}.png`, Buffer.from((await run(`__watch.sheet(${i}, ${cols}, ${rows})`)).split(",")[1], "base64"));
   const words = await run("__watch.words()"); if (words) put("words.txt", words + "\n"); else console.error("the page showed no transcript");
-  put("info.json", JSON.stringify({ id, title: s.details.title, channel: s.details.channel, seconds: s.details.seconds, views: s.details.views, width: s.w, height: s.h, every, sheets, transcript: !!words, frames: got.frames, cuts: got.cuts }, null, 1));
+  put("info.json", JSON.stringify({ id, title: s.details.title, channel: s.details.channel, seconds: s.details.seconds, views: s.details.views, width: s.w, height: s.h, every, wide: fw, sheets, transcript: !!words, frames: got.frames, cuts: got.cuts }, null, 1));
   await Promise.race([call("Browser.close"), sleep(3000)]).catch(() => { });
 } catch (e) { console.log("Could not watch " + id + ": " + e.message); code = 1; }
 if (chrome.exitCode === null && chrome.pid) await new Promise(f => spawn("taskkill", ["/T", "/F", "/PID", String(chrome.pid)], { stdio: "ignore", windowsHide: true }).on("close", f).on("error", f));

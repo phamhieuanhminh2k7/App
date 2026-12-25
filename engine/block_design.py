@@ -274,3 +274,66 @@ def pick(properties):
     and the fresh jobs were never run (research/foundation/designs/REPORT.md)"""
     if properties["new"] == "drawn": return "strongfirst"
     return "form"
+
+# ================================================ HOW THE WORKERS TALK ================================================
+# A way is how what one worker decided reaches the next. way(name, job) makes the block (engine/flow_block.py) for ANY job of engine/block_jobs.py out of it; pick_way(about) chooses.
+WAYS = {
+    "one":         "no team: the strong model does the whole job alone",
+    "one_cheap":   "no team: one cheap worker does the whole job alone",
+    "chain":       "a chain: each reads only the hand-over note of the one before, in plain words",
+    "chain_form":  "a chain: the same, but each hands on filled rows instead of words",
+    "chain_plan":  "a chain: notes in plain words, and everybody also reads the plan himself",
+    "sheet":       "one shared sheet: code begins it, each writes his own cells, the checker may write over anybody's, the last one makes the result from it",
+    "manager":     "a strong manager: each worker hears only the order the manager wrote for him; the manager collects and sends corrections back once",
+    "review":      "everybody reads the plan and what was made before him; a strong reviewer sends named faults back to who made them, two looks",
+    "side":        "a contract: names agreed on beforehand, each owns his own table, all at work at once, code joins",
+    "round":       "the contract, all at once, then once more all at once: now each sees the others' tables and fits his own to them",
+    "line":        "the contract, one after the other: each sees the tables made before him, code joins",
+    "line_lead":   "the same, the first table made by the strong model",
+    "line_tries":  "the same as line, the first table made three times at once by cheap workers; code keeps the one with the fewest faults",
+    "line_check":  "the same, with a cheap reviewer who sends faults back",
+    "side_review": "the contract, all at once, and a strong reviewer who sends faults back once",
+    "line_review": "the contract, one after the other, and a strong reviewer who sends faults back once",
+}
+def way(name, job, strong="sonnet", cheap="haiku", safe=True, log=False):
+    """the block of small workers that does this job, talking in this way. safe: with the ladder (a piece that stays wrong goes to the strong model); log: a worker writes the change log too"""
+    if name not in WAYS: raise ValueError(f"there is no way '{name}'; there are: {', '.join(WAYS)}")
+    F, X, R, main = job["free"], job["fixed"], job["resources"], job["main"]; rung = {"rescue": strong if safe else None}
+    def step(r, reads, model=None, **k):
+        s = {"id": r["id"], "works": r["works"] + (f"\n\n{r['card']}" if r.get("card") else ""), "model": model or cheap, "reads": reads, "form": r.get("form", ""), "example": r.get("example"), "rules": [*r.get("rules", []), "Check your answer against every rule before you give it."], "answers": r.get("answers"), "checks": r.get("checks", []), "patch": True, **rung, **k}
+        return {a: b for a, b in s.items() if b not in (None, "", []) or a in ("rescue", "reads")}
+    def ask_faults(id_, r, model, reads, who, rounds):
+        return step({"id": id_, "works": r["works"] + "\n\nWHO MADE WHAT\n" + "\n".join(f"- {w['id']}: {w['works'].split(chr(10))[0]}" for w in who), "form": "{\"faults\": [{\"to\": \"" + "\" | \"".join(w["id"] for w in who) + "\", \"item\": \"shot_20\", \"fault\": \"what is wrong, with the numbers\", \"fix\": \"what it has to be\"}]}\nNo fault: {\"faults\": []}",
+                     "rules": ["Only faults that a viewer would notice or that contradict the plan. Taste is none.", "At most 12, the worst first."], "checks": [{"check": "one_of", "table": "faults", "column": "to", "values": [w["id"] for w in who]}]}, reads, model, sends=True, rounds=rounds, patch=None)
+    free = [*F["decide"], F["make"]]; every = {**F["make"], "card": "\n\n".join(dict.fromkeys(r["card"] for r in free if r.get("card"))), "rules": list(dict.fromkeys(x for r in free for x in r.get("rules", []) if not x.startswith("One row")))}; S, checks, rest = [], [], list(job["finish"])
+    logger = [step(F["log"], [F["make"]["id"]], follow=True)] if log and F.get("log") else []
+    if name in ("one", "one_cheap"):
+        S = [step({**every, "works": "You do this job alone. " + " ".join(r["works"].split("\n")[0] for r in F["decide"]) + "\nAnd you do not only decide it, you make it: " + F["make"]["works"]}, R, strong if name == "one" else cheap)]
+    elif name.startswith("chain"):
+        before = []
+        for k, r in enumerate(F["decide"]):
+            after = free[k + 1]; reads = [*(R if not k else r["needs"] if name == "chain_plan" else []), *([x["id"] for x in F["decide"][:k]] if name == "chain_form" else before[-1:])]
+            if name == "chain_form": S.append(step(r, reads, follow=bool(k)))
+            else: S.append(step({**r, "form": "a hand-over note in plain words, one paragraph for each shot, begun with its name (shot_01 ...)", "example": None, "checks": [], "answers": "text", "works": r["works"] + f"\n\nTHE HAND-OVER. The next worker is \"{after['id']}\": {after['works'].split(chr(10))[0]}\n" + ("He also reads the plan himself; your note says what you decided." if name == "chain_plan" else "He sees nothing but your note, and those after him see only his. So it holds everything they need: what you decided, and everything of what you were given that they need too, with its numbers.")}, reads, follow=bool(k)))
+            before.append(r["id"])
+        S.append(step(F["make"], [*(F["make"]["needs"] if name == "chain_plan" else []), *([x["id"] for x in F["decide"]] if name == "chain_form" else before[-1:])], follow=True))
+        if F.get("check"): S.append(step({**F["check"], "form": F["make"].get("form"), "answers": F["make"].get("answers", "json"), "checks": F["make"].get("checks", []), "card": F["make"].get("card", ""), "works": F["check"]["works"] + " Give only what you correct, whole; when nothing is wrong, say OK."}, [*F["check"]["needs"], F["make"]["id"]], into=F["make"]["id"]))
+        S += logger
+    elif name == "sheet":
+        S = [{"id": "sheet", "code": job["base"]["code"]}]; own = lambda r, c: step({**r, "form": (r.get("form") or "").replace(f'"{r["id"]}"', '"sheet"'), "example": {"sheet": next(iter(r["example"].values()))} if r.get("example") else None, "checks": [], "works": r["works"] + f"\n\nTHE SHARED SHEET. All workers read and write one sheet, one row for each shot; it begins with what was planned. You write your own cells ({', '.join(c)}). Give only the rows with their id and your cells."}, [*(x for x in r["needs"] if x != main), "sheet"], into="sheet")
+        S += [own(r, r["cells"]) for r in F["decide"]]
+        if F.get("check"): S.append(own({**F["check"], "form": "{\"sheet\": [{\"id\": \"shot_20\", \"" + "\" | \"".join(c for r in F["decide"] for c in r["cells"]) + "\": \"the corrected cell, whole\"}]}\nNothing is wrong: {\"sheet\": []}"}, [c for r in F["decide"] for c in r["cells"]]))
+        S += [step(F["make"], ["sheet", *(x for x in F["make"]["needs"] if x != main)], follow=True), *logger]
+    elif name == "manager":
+        orders = step({"id": "manage", "works": "You are the manager of a team of small, cheap workers. They see nothing of what you see: each hears only the order you write for him (the later ones also see what the earlier ones made). You decide nothing in their place that they can decide, but everything they need to know stands in your order: every size, count, side, name and picture number, shot by shot.\n\nTHE JOB\n" + F["make"]["works"].split("\n")[0] + "\n\nYOUR WORKERS\n" + "\n".join(f"- {r['id']}: {r['works'].split(chr(10))[0]}" for r in free), "form": "{\"orders\": [" + ", ".join(f'{{\"to\": \"{r["id"]}\", \"order\": \"...\"}}' for r in free) + "]}", "checks": [{"check": "table", "table": "orders", "min": len(free), "need": ["to", "order"]}, {"check": "one_of", "table": "orders", "column": "to", "values": [r["id"] for r in free]}]}, R, strong, patch=None)
+        h = {"hears": {"of": "manage", "table": "orders", "column": "to"}}; S = [orders, *(step(r, ["manage"], beside=True if k else None, **h) for k, r in enumerate(F["decide"])), step(F["make"], ["manage", *(r["id"] for r in F["decide"])], follow=True, **h)]
+        S.append(ask_faults("collect", {"works": "You are the manager. Your workers are finished; you collect their work and hold it against the plan. You change nothing yourself: what is wrong goes back once to the worker who made it."}, strong, [main, *(r["id"] for r in free)], free, 1)); S += logger
+    elif name == "review":
+        for k, r in enumerate(free): S.append(step(r, [*r["needs"], *r["after"]], follow=bool(k)))
+        seen = [x for x in rest if x["id"] == "seen"]; S += seen; rest = [x for x in rest if x not in seen]; S.append(ask_faults("review", job["review"], strong, [*R, *(r["id"] for r in free), *(x["id"] for x in seen)], free, 2)); S += logger
+    else:                                                                      # the contract
+        D = X["decide"]; line = name.startswith("line"); checks = X["checks"]; S = [step(r, [*r["needs"], *(r["after"] if line else [])], strong if name == "line_lead" and not k else None, **({"follow": True} if line and k else {}), **({"beside": True} if not line and k else {}), **({"tries": 3} if name == "line_tries" and not k else {})) for k, r in enumerate(D)]
+        if name == "round": S += [step({**r, "id": r["id"] + "_fit", "works": r["works"] + "\n\nTHE SECOND ROUND. You made your table without having seen the others'. Now you see all of them. Change your own table where it does not fit theirs: a name that is not there, a place that is taken, a moment that does not agree, something that is not seen. Give only the rows you change, whole; when all fits, give an empty table.", "checks": [], "example": None}, [*r["needs"], *(q["id"] for q in D)], into=r["id"], beside=True if k else None) for k, r in enumerate(D)]
+        S += X["join"]
+        if name in ("line_check", "side_review", "line_review"): seen = [x for x in rest if x["id"] == "seen"]; S += seen; rest = [x for x in rest if x not in seen]; S.append(ask_faults("review", job["review"], cheap if name == "line_check" else strong, [main, *(r["id"] for r in D), *(x["id"] for x in seen)], D, 1))
+    return {"name": name, "steps": S + rest, "checks": checks, "whole": strong if safe else None, "seat": strong if name == "manager" else cheap, "gives": job["gives"]}

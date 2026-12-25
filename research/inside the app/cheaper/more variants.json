@@ -1,0 +1,67 @@
+{
+ "final": {
+  "F sonnet": {
+   "sonnet": true,
+   "recheck": true,
+   "habits": true
+  },
+  "F one": {
+   "recheck": true,
+   "habits": true,
+   "split": "one",
+   "checker": false
+  },
+  "F one, table": {
+   "recheck": true,
+   "habits": true,
+   "split": "one",
+   "checker": false,
+   "above": "table",
+   "thinks": false
+  },
+  "F one, look": {
+   "recheck": true,
+   "habits": true,
+   "split": "one",
+   "checker": false,
+   "above": "look",
+   "thinks": false
+  },
+  "F two, checker": {
+   "recheck": true,
+   "habits": true
+  },
+  "F one, rules without works": {
+   "recheck": true,
+   "habits": true,
+   "split": "one",
+   "checker": false,
+   "shows": "rules"
+  }
+ },
+ "lean": {
+  "F stripped sonnet": {
+   "recheck": true,
+   "habits": true,
+   "split": "one",
+   "checker": false,
+   "maker": "sonnet"
+  },
+  "F stripped sonnet, rules without works": {
+   "recheck": true,
+   "habits": true,
+   "split": "one",
+   "checker": false,
+   "maker": "sonnet",
+   "shows": "rules"
+  },
+  "F stripped sonnet, 1 work": {
+   "recheck": true,
+   "habits": true,
+   "split": "one",
+   "checker": false,
+   "maker": "sonnet",
+   "shown": 1
+  }
+ }
+}

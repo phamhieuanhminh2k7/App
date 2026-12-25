@@ -1,0 +1,4 @@
+MEASURES OF THE GAME (1 block = 1 metre = 16 pixels; a full block = 4096 cubic pixels)
+Volume of the things themselves, in cubic pixels: button 6 x 4 x 2 = 48 (0.38 m wide, 0.25 m high); cake 14 x 14 x 8 = 1568 (0.88 m wide, 0.5 m high); boat with its oars 2652 (2.0 m long, 1.25 m wide); shield 336 (1.38 m tall, 0.75 m wide); an axe, pickaxe or shovel about 60 (0.9 m along its handle in the hand); door 2.0 m tall; chest 0.88 m; torch 0.63 m.
+What goes in: a block of planks, wood or stone = 4096 = 1 cubic metre; a bucket of milk or water = 1 full block = 1,000 litres; 9 wheat = 1 hay bale = 1 block = about 150 kg; an ingot = 1/9 block; 2 planks make 4 sticks; sugar, egg = next to nothing.
+The rule: nothing gets lost in crafting. Times bigger = cube root of (volume that goes in / the thing's own volume). New size = old size x that number.

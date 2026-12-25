@@ -473,6 +473,7 @@ def earlier(job, g, c):
 
 # ---------- what code finds in an answer ----------
 CHECKS = {}
+FINISH = {}                                                                   # beside a check of the same name: code's last hand on an answer (the numbers of a change log, engine/flow_tools_short.py): fn(job, out) -> out
 def check_hook(i):
     def f(fn): CHECKS[i] = fn; return fn
     return f
@@ -507,7 +508,10 @@ def slots(job, out):
     S, bad = CS.read_slots(out["assign"]); return (["fewer than 3 usable slots were found"] if len(S) < 3 else []) + bad[:12]
 def finishing(job, out):
     """the last hand of code on an answer: a voice file always carries the narrator's character line, word for word as the skill holds it"""
-    run = job.run
+    run = job.run; c = job.step.get("check"); m = run.maker
+    if out and (m.spec is None or m.spec.get("hooks")):
+        for h in [c] if isinstance(c, str) else c or []:
+            if h in FINISH: out = FINISH[h](job, out)
     for g in list(out):
         if not any(a["tool"] == "voice_maker" and g in FS.all_reads(a) for a in run.skill["agents"]): continue
         who = fixed_character(run); t = out[g]; head = re.split(r"^##\s+\d+", t, maxsplit=1, flags=re.M)[0]
@@ -554,6 +558,7 @@ def seen_words(files):
     return "\n\n".join(out)
 import flow_tools_talk                                                        # the tools of a cut from one long talk: they add themselves to TOOLS and CHECKS
 import flow_tools_mc                                                          # the tools of a video filmed in Minecraft (research/minecraft film/app run)
+import flow_tools_short                                                       # a Minecraft short split by role: change logs between the agents, voice, effects, subtitles, the cut, the reviewer's moments (research/inside the app/user)
 import flow_tools_map                                                         # the tools of a story told on a map (research/kinds by skill/map story/app run)
 import flow_tools_words                                                       # the tools of a "words on screen" short (research/kinds by skill/words on screen/app run)
 import flow_tools_data                                                        # the tools of a data story: charts drawn by code, a narrator (research/kinds by skill/data story/app run)

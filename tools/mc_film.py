@@ -16,7 +16,7 @@ import uuid
 HOME = os.path.join(os.path.expanduser("~"), "mc-film")
 FILM = os.path.join(HOME, "mod", "run", "film")
 # Several games can run side by side: each is a copy of the mod's folder (mod2, mod3 ...) with its own world
-# and its own line of jobs, started the same way. All of them report into the first game's folder "done".
+# and its own line of jobs, started the same way. They report into the first game's folder "done" (a link) or into their own.
 
 
 def line(game="mod"):
@@ -68,11 +68,12 @@ def run(frames, out, size=None, wait=3600, name="job", game="mod"):
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(job, f)
     os.replace(tmp, os.path.join(jobs, stem + ".json"))
-    word = os.path.join(done, stem + ".txt")
+    words = [os.path.join(d, stem + ".txt") for d in (done, os.path.join(os.path.dirname(jobs), "done"))]  # a copy without the link reports in its own folder
     t0 = time.time()
     while time.time() - t0 < wait:
         time.sleep(0.5)
-        if os.path.exists(word):
+        word = next((w for w in words if os.path.exists(w)), None)
+        if word:
             with open(word, encoding="utf-8") as f:
                 return f.read().strip()
     return "timeout: " + status()
