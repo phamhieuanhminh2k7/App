@@ -6,7 +6,29 @@ gotta understand my own assumptions. You gotta understand how to ask me. You und
 you gotta dissect those abstract things for you to understand what I mean."
 Read it before you answer him or design anything for him. It is written from working with him, mostly in his own
 words. When he corrects you on how he thinks, put the correction here.
-Last brought up to date: 2026-12-22.
+Last brought up to date: 2026-12-25.
+
+## HIS STRUCTURE OF A WORKFLOW. FIXED. NOT OPTIONAL. (written 25 December 2026, 22:20, on his order: "write that down to User.md. This is when you write it down.")
+He told it more than three times (24 December afternoon and night, 25 December morning, afternoon, evening) and it was never built whole. Each time Claude turned it into a separate question for a separate helper, let each answer its own way, and reported what came back. His words then: "are you serious? Stop all the work now, and build it that way. I want it have to be that way. It is not optional." and "Why didint you do it? It was very straight forward? And I did tell you more than 3 times in total?"
+
+**The structure, in his words:** "opus will still be the orchestrator (sonnet if the user have done a lot of work, and sonnet know exactly what to do), and then each agents will be a block responsible for a thing. Inside each agent before being breaking down will be sonnet, but after being breaking down will be sonnet again as the manager, and the reviewer (if needed), with haiku as the main workers."
+
+Taken apart, so that nothing is left to choice:
+1. **Level 1: ONE ORCHESTRATOR above all agents, on Opus.** Sonnet takes that seat only when the user has done a lot of work in that domain and Sonnet knows exactly what to do.
+2. **Level 2: EVERY AGENT IS A BLOCK RESPONSIBLE FOR ONE THING.** Many blocks, each one single work ("you build a lot of agents, and each agents responsible for one single work only"). Over time most are not called: "10% or less amount of agents will be activated only."
+3. **A block before it is broken down: one Sonnet.**
+4. **A block after it is broken down: Sonnet as the manager and, if needed, the reviewer; Haiku as the main workers inside.**
+5. **How a workflow gets there ("downgrade the model one by one"):** first one Opus does the whole job and reaches the quality; from its process the split is made; then the blocks on Sonnet hold that quality; then each block is broken down to Haiku workers.
+6. **What the small models get:** the materials handed down. "resources will be reused, and creator will focus on one domain only... make the video with opus, but passed down the resources/materials when you break down the work for smaller agents." A cheap model is never judged on a cold start.
+7. **How blocks talk:** through change logs that the next block reads (his example: subtitles read the animator's and the effects' logs so they cover nothing).
+
+**What is NOT this structure, though Claude reported each as progress:** roles split and whole agents moved to a cheaper model; one agent that does everything; an orchestrator tested alone one night and a block tested alone the next morning; a "shadow" of cheap workers beside an agent; a price that fell.
+
+**How to work with this from now on:**
+- Every workflow Claude builds or lets a helper build is held against the seven lines above BEFORE any number or film from it is reported. If a part is missing, say so first.
+- A helper is never given one line of it as its own question. It is given the whole structure and its place in it.
+- If a measurement speaks against a part (for example a Sonnet manager that costs most of a block), the part is still built, and the number is reported. Leaving it out is his decision, never Claude's.
+- **When he says something a second time, it is a rule: write it here at that moment.** He should never have to say a thing three times.
 
 ## How to take apart what he says
 He names a whole thing with one word and means all that is inside it. Before you answer:
@@ -344,3 +366,5 @@ such an agent is a hole in the design.
 - For a remake test he prefers the reference's own sound and topic: "For now, no voice, background music. Use from the video I sent you, and try the same topic as them."
 - **His method for reaching a level: downgrade the model one step at a time** (25 December): "the work that I showed you was done by opus new model... you can try assigning opus for that job. It will itself handle the job 100%. Then, based on decisions or the process of thinking of opus or something alike. We break it down to our workflow which is sonnet. Try to reach the same quality, and the break it down again to haiku." So: first ONE Opus does the whole job and reaches the quality; its decisions and process are what the split is made from (many single-work agents on Sonnet, same quality); only then Haiku. Never start from the cheap model and hope to climb.
 - **The two Opus talk shorts were the first result he called good** (25 December, 19:45): "seriously, both video looks good. It is just how optimize can go down in cost right now... We can go down in cost by a lot, but the more complicated the workflow is, the more time/money in general it takes to bring the cost down." What made them good, as far as Claude can tell (its own reading): an Opus Editor PLANNED first (a passage, one leading picture per short, a reason for every picture), then an Opus Maker built and corrected by looking. Keep that order; cost is brought down from there, and he weighs the price of the breaking down itself.
+- **Test the cheap models the way they will really work: with inherited material, inside one domain** (25 December, 22:05): "what you are doing now is to let models from everything from scratch, therefor, haiku result might be way worse. However, when applying to reality, resources will be reused, and creator will focus on one domain only... make the video with opus, but passed down the resources/materials when you break down the work for smaller agents." So a breakdown is not judged on a cold start. Opus makes the first video of a creator's domain; what it made (things, page code, plan, rules, measured look) is handed down, and the smaller agents are judged on the NEXT videos of the same domain with that in hand.
+- **Breaking down is not swapping the model** (25 December, 22:12, on the first Sonnet remakes): "Did you downgrade the model, but not breaking down?... opus will still be the orchestrator (sonnet if the user have done a lot of work, and sonnet know exactly what to do), and then each agents will be a block responsible for a thing. Inside each agent before being breaking down will be sonnet, but after being breaking down will be sonnet again as the manager, and the reviewer (if needed), with haiku as the main workers." Two levels, always: (1) an orchestrator on Opus above all agents; (2) every agent a block for one thing: first one Sonnet, then, broken down, Sonnet as manager and reviewer with Haiku workers inside. Claude had split roles and moved whole agents to a cheaper model, which is a different thing.
