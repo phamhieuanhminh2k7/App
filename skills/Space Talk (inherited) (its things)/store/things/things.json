@@ -1,0 +1,24 @@
+{
+ "black-hole": {
+  "frames": 30,
+  "fps": 12,
+  "loop": true,
+  "w": 900,
+  "h": 730,
+  "about": "the black ball in a room or at night: total black, thin uneven ring of blue-white light, fine dust turning round it; loops"
+ },
+ "black-hole-on-paper": {
+  "file": "black-hole-on-paper.png",
+  "w": 676,
+  "h": 676,
+  "about": "the same black ball for the light page: total black with a fine white rim"
+ },
+ "black-hole-fraying": {
+  "frames": 36,
+  "fps": 15,
+  "loop": false,
+  "w": 891,
+  "h": 900,
+  "about": "the black ball loses energy: its edge gets rough and blue grains lift off, more and more"
+ }
+}

@@ -1,0 +1,3 @@
+THING('thread pair',{about:'two spun threads, one blue and one grey, side by side in a high curve from one point to another (say from and to); every further trip lays a new curve beside the last',size:[1,.5,.1],origin:'middle',states:{drawn:'0 .. 1 how far it has come'},colours:[],
+ make(){return [{mesh:makeThreads(2,220,.0135)}]},
+ objs(M,o,p){const k=o.trip||0,f=k%2,a=o.from||[-.5,.3,0],b=o.to||[.5,.3,0],d=o.state.drawn??1;return d<=0?[]:[{m:p[0].mesh,M,mode:1,k:[k,0,(f?-1:1)*(k?.18+.44*rnd(k+3):.50),.42],q0:f?b:a,q1:f?a:b,rev:Math.min(d,.9999),col:[.030,.115,.56],col2:[.105,.108,.118]}]}});

@@ -215,11 +215,36 @@
   }
  ],
  "name": "Level Test (Opus alone)",
- "version": 3,
+ "version": 4,
  "numbers": {
   "warn": 1000,
   "stop": 1000
  },
  "shape": "wide",
- "sig": "5dcc4698518e4cf6badfccc8e952c05314f8b8b7e79ce4c0b66888ef44336664"
+ "learn": {
+  "videos": [
+   {
+    "video": "projects/ai_gives_you_unlimited_employees",
+    "title": "AI Gives You Unlimited Employees",
+    "branch": "main",
+    "at": 1798193099.98,
+    "steps": {
+     "maker.0": [
+      9197.2,
+      2488.8
+     ],
+     "film.0": [
+      0,
+      189.3
+     ]
+    },
+    "need": {},
+    "used": {},
+    "happened": 0,
+    "told": "- Maker of the picture, step 1: 9,197 credits, 2489 s\n- Film and sound, step 1: 0 credits, 189 s\n- Film and sound said at the end: Version 1: 49.3 s",
+    "notes": []
+   }
+  ]
+ },
+ "sig": "e12cf9585abb1fbc2bc149dab4d528036aa75ccd9c306478fd16bca35d0bc1e4"
 }

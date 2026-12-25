@@ -1,0 +1,67 @@
+<!doctype html><meta charset=utf-8><meta name="camera" content="gpu"><body><script src="core.js"></script><script>
+RT(`
+#define STEPS 260
+#define FAR 60.
+#define SAFE .85
+#define BOUNCES 4
+#define EMSTOP true
+#define CLAMP 2.2
+// 1 floor 2 ceiling 3 wall 4 desk 5 screen/partition 6 monitor 7 chair 8 metal 9 lamp lit 10 lamp dark 11 paper
+const float DX=2.05,DZ=2.75;const vec3 LP=vec3(0.,2.98,-5.6);
+vec2 desk(vec3 p,vec2 id){vec2 r=vec2(1e9,0);vec3 h=h23(id+5.5);
+ // table, open side to -z ; partition at +z
+ mn(r,box(p-vec3(0,.73,0),vec3(.90,.018,.40),.006),4.);
+ vec3 q=vec3(abs(p.x),p.yz);mn(r,box(vec3(q.x-.86,p.y-.36,abs(p.z)-.35),vec3(.022,.36,.022),.004),8.);
+ mn(r,box(p-vec3(.58,.30,.02),vec3(.21,.28,.32),.01),4.);{vec3 d=p-vec3(.58,.30,.345);float g=abs(mod(d.y+.093,.186)-.093)-.004;mn(r,max(box(d,vec3(.20,.275,.012),.004),-g),4.);}
+ mn(r,box(p-vec3(0,.86,-.46),vec3(1.00,.36,.022),.010),5.);mn(r,box(p-vec3(0,1.225,-.46),vec3(1.00,.010,.028),.004),8.);
+ // two monitors, backs to the partition
+ for(int i=0;i<2;i++){float s=i==0?-1.:1.;vec3 m=p-vec3(s*.34-.08,1.04,-.20);m.xz*=rot(s*.24+(h.x-.5)*.2);mn(r,box(m,vec3(.285,.175,.014),.010),6.);mn(r,box(m-vec3(0,-.20,-.03),vec3(.03,.12,.012),.005),8.);mn(r,box(m-vec3(0,-.295,-.01),vec3(.12,.006,.09),.004),8.);}
+ mn(r,box(p-vec3(-.12,.756,.16),vec3(.21,.009,.065),.006),6.);mn(r,ell(p-vec3(.20,.757,.17),vec3(.030,.014,.05)),6.);
+ if(h.y>.45)mn(r,box(p-vec3(-.62,.752+.01*h.z,.10),vec3(.11,.012+.018*h.z,.15),.003),11.);
+ if(h.z>.55)mn(r,max(abs(length(p.xz-vec2(.40,.02))-.036)-.004,abs(p.y-.795)-.045),11.);
+ // chair
+ {vec3 c=p-vec3(-.05+(h.y-.5)*.5,0,.78+(h.x-.5)*.35);c.xz*=rot((h.z-.5)*1.5);
+  if(length(c.xz)<.75){
+  mn(r,box(c-vec3(0,.47,0),vec3(.235,.035,.235),.035),7.);
+  vec3 b=c-vec3(0,.86,.25);b.yz*=rot(.13);b.z+=b.x*b.x*.7;float b2=box2(b.xy,vec2(.225,.30),.09);vec2 bw=vec2(b2,abs(b.z)-.010);float bk=min(max(bw.x,bw.y),0.)+length(max(bw,0.))-.014;mn(r,bk*.75,7.);mn(r,box(c-vec3(0,.60,.275),vec3(.035,.16,.012),.01),8.);
+  vec3 a=vec3(abs(c.x),c.yz);mn(r,box(a-vec3(.28,.68,.02),vec3(.032,.012,.13),.012),8.);mn(r,cap(a,vec3(.28,.67,.05),vec3(.20,.46,.05),.012),8.);
+  mn(r,cap(c,vec3(0,.12,0),vec3(0,.44,0),.024),8.);float an=atan(c.z,c.x),k=round(an/1.2566)*1.2566;vec3 l=c;l.xz=mat2(cos(k),sin(k),-sin(k),cos(k))*vec2(c.x,c.z);l=vec3(c.x*cos(k)+c.z*sin(k),c.y,-c.x*sin(k)+c.z*cos(k));mn(r,cap(l,vec3(0,.12,0),vec3(.28,.075,0),.014),8.);mn(r,length(l-vec3(.29,.034,0))-.032,8.);}else r.x=min(r.x,length(c.xz)-.52);
+ }
+ return r;}
+vec2 map(vec3 p){vec2 r=vec2(p.y,1.);mn(r,3.0-p.y,2.);mn(r,8.6-abs(p.x),3.);mn(r,p.z+31.,3.);mn(r,9.-p.z,3.);
+ // lamps in the ceiling
+ if(p.y>2.7){vec2 g=vec2(p.x-clamp(round(p.x/3.),-2.,2.)*3.,p.z-min(round(p.z/2.8),0.)*2.8);mn(r,box(vec3(g.x,p.y-3.,g.y),vec3(.62,.022,.32),.01),10.);
+  vec2 li=vec2(round(p.x/3.),round(p.z/2.8));if(li.x==0.&&li.y==-2.)if(box(vec3(g.x,p.y-2.985,g.y),vec3(.60,.02,.30),.01)<r.x)r=vec2(box(vec3(g.x,p.y-2.985,g.y),vec3(.60,.02,.30),.01),9.);}
+ // columns
+ {vec3 c=vec3(abs(p.x)-6.55,p.y-1.5,p.z-round((p.z)/7.)*7.);mn(r,box(c,vec3(.24,1.6,.24),.01),3.);}
+ // window blinds on the walls
+ {float bz=abs(mod(p.z+100.,1.35)-.675);mn(r,max(max(8.545-abs(p.x),.03-bz),max(1.-p.y,p.y-2.5)),11.);}
+ if(p.y<1.45&&p.z<3.2){
+  // three islands of desks with aisles
+  float bx=abs(p.x)<3.35?0.:sign(p.x);float x=p.x-bx*6.35*1.;float w=bx==0.?1.:0.;
+  float ix=clamp(round(x/DX),-w,w);float iz=min(round(p.z/DZ),0.);
+  vec2 a=desk(vec3(x-ix*DX,p.y,p.z-iz*DZ),vec2(ix+bx*7.,iz));if(a.x<r.x)r=a;
+  float s=p.z-iz*DZ>0.?1.:-1.;if(iz+s<.5){a=desk(vec3(x-ix*DX,p.y,p.z-(iz+s)*DZ),vec2(ix+bx*7.,iz+s));if(a.x<r.x)r=a;}
+  // side partitions
+  if(bx==0.){vec3 q=vec3(p.x-clamp(round(p.x/DX-.5)+.5,-1.5,1.5)*DX,p.y-.80,p.z-iz*DZ);mn(r,box(q-vec3(0,0,-.05),vec3(.020,.42,.44),.008),5.);}
+ }else if(p.y>=1.45)r.x=min(r.x,p.y-1.25);
+ return r;}
+vec4 mat(float m,vec3 p,vec3 n){
+ if(m<1.5){float t=.10+.05*vn(p*vec3(34.,1.,34.))+.02*vn(p*3.);return vec4(vec3(t),0.);}
+ if(m<2.5){vec2 g=abs(fract(p.xz/.6+vec2(.5,.133))-.5);float l=ss(.488,.478,max(1.-0.*g.x-.5-.0*g.y>9.?1.:max(g.x,g.y),0.));return vec4(vec3(.42*mix(.45,1.,l)*(.9+.12*vn(p*20.))),0.);}
+ if(m<3.5)return vec4(vec3(.22),0.);if(m<4.5)return vec4(vec3(.66),.25);if(m<5.5)return vec4(vec3(.34+.05*vn(p*60.)),0.);if(m<6.5)return vec4(vec3(.10),.45);if(m<7.5)return vec4(vec3(.17),.1);if(m<8.5)return vec4(vec3(.34),.4);if(m<10.5&&m>9.5)return vec4(vec3(.16),.3);return vec4(vec3(.58),0.);}
+vec3 emit(float m,vec3 p,vec3 n){return m>8.5&&m<9.5?vec3(2.2)*(.82+.18*step(.12,abs(fract(p.x/.3)-.5))):vec3(0);}
+vec3 env(vec3 d){return vec3(0);}
+vec3 keyc(vec3 p){return vec3(0);}
+vec2 trace(vec3 ro,vec3 rd,float tmax,float px);
+vec3 extra(vec3 p,vec3 n,vec3 o,vec2 u,vec2 w){
+ vec3 L=vec3(.014)*(.6+.4*n.y);vec3 s=LP+vec3((u.x-.5)*1.2,-.03,(u.y-.5)*.6);vec3 d=s-p;float r2=dot(d,d),r=sqrt(r2);d/=r;float c=dot(n,d),k=max(0.,d.y);
+ if(c>0.&&trace(o,d,r-.08,.001).x<0.)L+=vec3(24.)*c*k/(r2+1.4);
+ // a little light from the front, like an exit lamp far behind the camera
+ vec3 s2=vec3((w.x-.5)*7.,2.7,5.4+(w.y-.5)*2.);d=s2-p;r2=dot(d,d);r=sqrt(r2);d/=r;c=dot(n,d);if(c>0.&&trace(o,d,r-.08,.001).x<0.)L+=vec3(11.)*c/(r2+4.);
+ return L;}
+vec3 fogf(vec3 c,float t,vec3 d){return c*mix(1.,.45,ss(9.,26.,t));}
+void cam(float t,out vec3 ro,out vec3 ta,out float fov,out float roll,out float ap,out float fd){
+ ro=vec3(0.,2.42,5.1);ta=vec3(0.,1.52,-5.);fov=.92;roll=0.;ap=.0;fd=8.;}
+`,{spp:260,fov:'.92',tiles:8,heavy:true,tone:'pow(x/(1.+x*.35),vec3(1./2.2))'});
+</script>

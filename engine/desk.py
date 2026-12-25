@@ -588,6 +588,7 @@ class Desk:
                     q = take(x["file"] if os.path.isabs(x["file"]) else places.at(x["file"]))
                     if q: x["file"] = q
                     else: del x["file"]; lack.append(x["name"])
+        shelf = {k: q for k, f in self.shelves(n).items() if (q := take(f))}      # what its videos built goes with it; its videos do not
         total = sum(os.path.getsize(f) for f in F.values()); d["sig"] = FS._sig(d); os.makedirs(to, exist_ok=True)
         if total > BIG: raise Refused(f"The files of {n} are together larger than {BIG >> 30} GB: too much for one file.")
         if total > (safe.free_bytes(to) or 0) - 5e8: raise Refused("There is not enough free space on the disk for this file.")
@@ -599,11 +600,32 @@ class Desk:
                     with open(src, "rb") as r, z.open(q, "w", force_zip64=True) as w:
                         while b := r.read(1 << 20): h.update(b); w.write(b)
                     H[q] = h.hexdigest()
-                s = json.dumps(d, ensure_ascii=False, indent=1); z.writestr("skill.flow", s); z.writestr("project.json", json.dumps({"kind": "project file", "format": 1, "name": n, "app": self.version(), "skill": hashlib.sha256(s.encode()).hexdigest(), "files": H}, ensure_ascii=False, indent=1))
+                s = json.dumps(d, ensure_ascii=False, indent=1); z.writestr("skill.flow", s); z.writestr("project.json", json.dumps({"kind": "project file", "format": 1, "name": n, "app": self.version(), "skill": hashlib.sha256(s.encode()).hexdigest(), "files": H, **({"shelf": shelf} if shelf else {})}, ensure_ascii=False, indent=1))
             os.rename(tmp, f)
         finally:
             with contextlib.suppress(OSError): os.remove(tmp)
-        diary.note("project file", do="export", skill=n); self.exported.add(f.replace("\\", "/")); return {"ok": True, "file": f.replace("\\", "/"), "name": os.path.basename(f), "holds": [f"{len(d['agents'])} agents, their instructions and rules", *([f"{len(F)} files of theirs"] if F else [])], "left_out": list(dict.fromkeys(lack))}
+        diary.note("project file", do="export", skill=n); self.exported.add(f.replace("\\", "/")); return {"ok": True, "file": f.replace("\\", "/"), "name": os.path.basename(f), "holds": [f"{len(d['agents'])} agents, their instructions and rules", *([f"{len(F)} files of theirs"] if F else []), *(["the things its videos built"] if shelf else [])], "left_out": list(dict.fromkeys(lack))}
+    @staticmethod
+    def shelves(n):
+        """where a project keeps what its videos built: one file of things as code (engine/shot_shelf.py), one folder of drawn ones"""
+        import shot_shelf; return {"code": shot_shelf.file(n), "things": os.path.join(FS.home(), f"{n} (its things)")}
+    def lay_shelf(self, n, S, H, home):
+        """the shelf out of a project's file, laid where the project of this name looks for it -> [what was laid]. S: {code | things: its path in the file}. Checked like all of the file: only what a shelf can hold"""
+        import flow_tools_mc; laid = []; there = self.shelves(n)
+        if not isinstance(S, dict) or not set(S) <= set(there) or not all(self.inside(q, H) for q in S.values()): raise ValueError("the shelf in the file is broken")
+        if "code" in S:
+            D = json.load(open(os.path.join(home, *S["code"].split("/")[1:]), encoding="utf-8")); word = lambda v: isinstance(v, str)
+            if not isinstance(D, dict) or not all(re.fullmatch(r"[a-z][a-z0-9_]*", k) and isinstance(x, dict) and all(word(x.get(q)) for q in ("code", "sig", "from")) and isinstance(x.get("size"), list) and len(x["size"]) == 3 and all(type(v) in (int, float) for v in x["size"]) and isinstance(x.get("blocks"), list) and all(map(word, x["blocks"])) for k, x in D.items()): raise ValueError("the shelf in the file is broken")
+            for x in D.values():
+                try: flow_tools_mc.guard(x["code"])
+                except flow_tools_mc.Bad as e: raise ValueError(f"the shelf in the file is broken: {e}")
+        for k, q in S.items():
+            to, src = there[k], os.path.join(home, *q.split("/")[1:])
+            if os.path.exists(to): os.rename(to, f"{to} before {time.strftime('%Y-%m-%d %H%M%S')}")      # left by a project of this name that is gone: kept, never mixed in
+            laid.append(to)
+            if k == "code": safe.write_json(to, {x: {y: v[y] for y in ("code", "sig", "size", "blocks", "from")} for x, v in D.items()})
+            else: shutil.copytree(src, to)
+        return laid
     @staticmethod
     def free(f):
         stem, ext = f[:-len(".project.zip")], ".project.zip"; n = 2
@@ -684,14 +706,20 @@ class Desk:
                     lack += [f"the tool {t}" for t in [g.get("tool"), *(s.get("tool") for s in g.get("steps") or [])] if t and t not in flow_tools.TOOLS] + [f"the code {t}" for k, there in (("before", flow_tools.BEFORE), ("check", flow_tools.CHECKS)) for s in g.get("steps") or [] for t in self.listed(s.get(k)) if t not in there]
                 d["branches"] = {b: {"made": FS.now(), "changes": FS.diff({k: d[k] for k in ("resources", "agents")}, o)} for b, o in B.items()}
                 if size > (safe.free_bytes(APP) or 0) - 2e9: raise Refused("There is not enough free space on the disk for this project.")
+                laid = []
                 try:
                     for q, h in H.items():
                         to = os.path.join(home, *q.split("/")[1:]); os.makedirs(os.path.dirname(to), exist_ok=True); x = hashlib.sha256()
                         with z.open(q) as r, open(to, "xb") as w:
                             while b := r.read(1 << 20): x.update(b); w.write(b)
                         if x.hexdigest() != h: raise broken
+                    laid = self.lay_shelf(name, m.get("shelf") or {}, H, home)
                     n = FS.new(name, d, outside={"at": FS.now(), "file": os.path.basename(str(f))[:120]})
-                except BaseException: shutil.rmtree(home, ignore_errors=True); raise
+                except BaseException:
+                    shutil.rmtree(home, ignore_errors=True)
+                    with contextlib.suppress(OSError): os.rmdir(os.path.dirname(home))      # empty now, when it was made for this one
+                    for p in laid: shutil.rmtree(p, ignore_errors=True) if os.path.isdir(p) else os.remove(p)
+                    raise
         except (zipfile.BadZipFile, KeyError, TypeError, AttributeError, UnicodeDecodeError, json.JSONDecodeError, NotImplementedError, RuntimeError, RecursionError, EOFError, OverflowError) as e: print("import:", repr(e), flush=True); raise broken
         except FS.SkillError as e: raise Refused(f"This project cannot be taken in: {e}.".replace("..", "."))
         except ValueError as e:

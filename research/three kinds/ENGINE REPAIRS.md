@@ -10,7 +10,7 @@ lines 273 to 275 back, the editor put them in, and the video was finished withou
 **Why:** the engine closed a note at the yes and kept nothing of it. So the reviewer's fault went back like any other, and neither of the two agents was told of the note.
 It was even written into an old check that a note gives a reviewer two *new* rounds.
 **Now** (`engine/flow.py`: `approve`, `routes`, `not_his`, `found`, `finish`, `again`; `engine/flow_work.py`: `standing`):
-- His yes after his note marks the thing. A reviewer's fault about it is not sent back; the reviewer tells him: "You approved The passages after your note, so it stands and I send nothing back. I would still change: ..."
+- (Changed on 25 December 2026: a reviewer may send it back after his yes too, and what changes waits for his yes again; `research/inside the app/repairs/REPORT.md`.) His yes after his note marks the thing. A reviewer's fault about it is not sent back; the reviewer tells him: "You approved The passages after your note, so it stands and I send nothing back. I would still change: ..."
 - Over a detour too: when a reviewer sends *earlier* work back and the marked thing changes because of that, it waits for a new yes.
 - The maker and the reviewers are told his approved notes.
 - Another thing of the same agent still goes back by itself, when the reviewer names it. If he names none, he tells the owner.

@@ -52,7 +52,7 @@ def quat(m):
     i = int(np.argmax(np.diag(m))); j, k = (i + 1) % 3, (i + 2) % 3; s = math.sqrt(max(1e-9, 1 + m[i, i] - m[j, j] - m[k, k])) * 2
     q = [0] * 4; q[i] = s / 4; q[j] = (m[j, i] + m[i, j]) / s; q[k] = (m[k, i] + m[i, k]) / s; q[3] = (m[k, j] - m[j, k]) / s; return q
 def nbt(v): return "[" + ",".join(f"{q:.4f}f" for q in v) + "]"
-px = 1 / 16; TINY = .0005
+px = 1 / 16; TINY = .0005; SPOT = "<spot>"                                      # SPOT: where a thing is put down; known when the camera is
 SHAPE = {"cake": ((1/16, 0, 1/16), (15/16, .5, 15/16)), "slab": ((0, 0, 0), (1, .5, 1)), "oak_button": ((5/16, 0, 6/16), (11/16, 2/16, 10/16))}      # what part of its cell a block fills
 def middle(i): row, i = divmod(i, 100); return PLOT_X + (i - 2) * STEP, PLOT_Z + row * STEP + max(0, row - 3) * 400      # row: the video's own strip of land (slot_of); from the fourth on far apart: the snow of video 2 stood on the hills of video 1
 LIQUID = {"water": "blue_stained_glass", "flowing_water": "blue_stained_glass", "lava": "magma_block", "fire": "shroomlight"}      # a loose block of these shows NOTHING in the game, without a word: whole water towers were missing in the work of the cheap workers
@@ -80,9 +80,9 @@ def three(v, what):
 class Shot:
     """s: things by name, asked for anew in every picture. What is not asked for in a picture is not in it"""
     def __init__(self, place):
-        self.X, self.Z = middle(place); self.o = np.array([self.X + .5, G + 2.0, self.Z + .5]); self.made, self.sent, self.cmds, self.touched, self.labels, self.notes, self.hands = {}, {}, [], set(), [], [], {}; self.tod, self.view = 6000, None; self.grp, self.ext, self.aim, self.k = None, {}, None, 0
+        self.X, self.Z = middle(place); self.o = np.array([self.X + .5, G + 2.0, self.Z + .5]); self.made, self.sent, self.cmds, self.touched, self.labels, self.notes, self.hands = {}, {}, [], set(), [], [], {}; self.tod, self.view = 6000, None; self.grp, self.ext, self.aim, self.k = None, {}, None, 0; self.shown, self.spot, self.force = [], {}, None
     def w(self, p): p = three(p, "a place"); return np.array([self.X + .5 - p[0], G + p[1], self.Z + .5 + p[2]])
-    def begin(self, k=0): self.touched, self.labels, self.view, self.ext, self.aim, self.k = set(), [], None, {}, None, k
+    def begin(self, k=0): self.touched, self.labels, self.view, self.ext, self.aim, self.k, self.shown = set(), [], None, {}, None, k, []
     def _ext(self, mid, size, R=None, part=""):
         if self.grp and max(size) > .01: self.ext.setdefault((*self.grp, part), []).append(np.array(mid, float) + (CORNERS * np.array(size, float)) @ (R if R is not None else np.eye(3)).T)
     def seen(self):
@@ -106,7 +106,7 @@ class Shot:
         n = re.sub(r"[^a-z0-9_]", "_", str(name).lower())[:40]; return f"{TAG}_{n}"
     def _new(self, name, kind, extra):
         t = self._tag(name)
-        if t not in self.made: self.made[t] = f"summon {kind} {self.o[0]:.3f} {self.o[1]:.3f} {self.o[2]:.3f} {{Tags:[\"{TAG}\",\"{t}\"],{extra}}}"
+        if t not in self.made: self.made[t] = f"summon {kind} {SPOT} {{Tags:[\"{TAG}\",\"{t}\"],{extra}}}"
         if t in self.touched: raise ValueError(f"the name '{name}' is used twice in one picture: every thing needs its own name")
         self.touched.add(t); return t
     def _send(self, t, *cmds):
@@ -114,12 +114,24 @@ class Shot:
             if self.sent.get((t, n)) != c: self.sent[(t, n)] = c; self.cmds.append(c)
     def _tr(self, move, size, R): return f"transformation:{{translation:{nbt(move)},scale:{nbt(size)},left_rotation:{nbt(quat(R))},right_rotation:[0f,0f,0f,1f]}}"
     def _hidden(self): return self._tr([0, 0, 0], [TINY] * 3, np.eye(3))
-    def _show(self, name, kind, extra, move, size, R, more=""):
-        t = self._new(name, kind, f"view_range:6f,brightness:{{sky:15,block:{0 if 0 <= self.tod <= 11500 else 13}}},{extra},{self._hidden()}"); self._send(t, f"data merge entity @e[tag={t},limit=1] {{{self._tr(move, size, R)}{more}}}")
+    def _show(self, name, kind, extra, mid, size, R):
+        """mid: where in the world its corner or middle has to be. It is sent at the end of the picture, when the camera is known"""
+        t = self._new(name, kind, f"view_range:6f,brightness:{{sky:15,block:{0 if 0 <= self.tod <= 11500 else 13}}},{extra},{self._hidden()}"); self.shown.append((t, mid, size, R))
+    def _stand(self):
+        """THE OWN SPOT of the things: the game draws a thing only when the spot it was put on is in the picture, wherever its drawing reaches (video 5: every shot from 40 blocks up was empty). So all things
+        stand near what the camera aims at, and their drawing starts from there; the spot moves only when the camera has left it"""
+        pose, fov = self.view; eye = np.array([pose[0], pose[1] + 1.62, pose[2]]); y, q = math.radians(pose[3]), math.radians(pose[4]); fw = np.array([-math.sin(y) * math.cos(q), -math.sin(q), math.cos(y) * math.cos(q)]); far = min(48.0, max(2.0, float(np.linalg.norm(self.aim - eye))))
+        a = np.array(self.aim, float) if in_view(pose, fov, self.aim, .1) and far < 48 else eye + fw * far; a[1] = max(a[1], G + .5) if in_view(pose, fov, (a[0], max(a[1], G + .5), a[2]), .1) else a[1]
+        if not in_view(pose, fov, self.o, .04) or abs(self.o[1] - a[1]) > 8: self.o = np.round(a, 2)
+        for t, mid, size, R in self.shown:
+            if self.spot.get(t, SPOT) not in (SPOT, tuple(self.o)): self.cmds.append(f"tp @e[tag={t},limit=1] {self._at()}")
+            self.spot[t] = tuple(self.o); self._send(t, f"data merge entity @e[tag={t},limit=1] {{{self._tr(mid - self.o, size, R)}}}")
+    def _at(self): return f"{self.o[0]:.3f} {self.o[1]:.3f} {self.o[2]:.3f}"
     def end(self):
         """the things that were there and are not any more go; the labels get their size from the camera"""
         if self.view is None: raise ValueError("the shot has no camera in this picture: call s.shoot(...) or s.cam(...) once in every picture")
-        pose, fov = self.view; self.said, laid = [], []
+        if self.force: self.view, self.aim = self.force
+        self._stand(); pose, fov = self.view; self.said, laid = [], []
         for name, words, at, height, on, color in self.labels:
             p = self.w(at); x, y, k = project(pose, fov, p); tall = max(20, min(height, 660 / max(1, len(words) * .96)))
             if k > 0 and -.3 * W < x < 1.3 * W and -.2 * H < y < 1.2 * H:      # a label is never cut and never lies on the subtitles' row: code moves it, nobody has to be asked again (19 of 118 remarks to the Animator of three videos were about this)
@@ -143,12 +155,14 @@ class Shot:
             if t in self.touched or not any(k[0] == t for k in self.sent): continue
             kind = self.made[t].split()[1]; self._send(t, f"data merge entity @e[tag={t},limit=1] {{{self._hidden()}}}" if kind.endswith("_display") and "shadow_radius" not in self.made[t] else f"tp @e[tag={t},limit=1] {self.o[0]:.1f} {G - 40} {self.o[2]:.1f}")
             for k in [k for k in self.sent if k[0] == t and k[1]]: del self.sent[k]
+        for t, x in self.made.items():
+            if SPOT in x: self.made[t] = x.replace(SPOT, self._at(), 1)
         c, self.cmds = self.cmds, []; return c
     # boxes and things
     def _box(self, name, block, mid, size, R, shape=None, props=None):
         b, st = plain_id(block); b = LIQUID.get(b, b); st = props if props is not None else st; key = shape or ("slab" if b.endswith("_slab") else b); a, e = (np.array(q) for q in SHAPE.get(key, ((0, 0, 0), (1, 1, 1)))); size = np.maximum(np.array(size, float), TINY)
         self._ext(mid, size, R); sc = size / (e - a); st = f",properties:{{{','.join(k + ':' + chr(34) + v + chr(34) for k, v in (x.split('=') for x in st.split(',') if '=' in x))}}}" if st else ""
-        self._show(name, "block_display", f"block_state:{{id:\"minecraft:{b}\"{st}}}", mid - self.o - R @ (sc * (a + e) / 2), sc, R)
+        self._show(name, "block_display", f"block_state:{{id:\"minecraft:{b}\"{st}}}", mid - R @ (sc * (a + e) / 2), sc, R)
     @about_itself("thing")
     def block(self, name, block, at, size=1, turn=0, tip=0, roll=0):
         size = np.array([size] * 3 if isinstance(size, (int, float)) else three(size, "size"), float); self._box(name, block, self.w(at) + np.array([0, size[1] / 2, 0]), size, turned(turn, tip, roll))
@@ -160,10 +174,10 @@ class Shot:
         R = turned(turn, tip, roll); size = np.array([14, 8, 14]) * px * np.array([k / math.sqrt(squash), k * squash, k / math.sqrt(squash)]); self._box(name, "cake", self.w(at) + R @ np.array([0, size[1] / 2, 0]), size, R)
     @about_itself("thing")
     def item(self, name, item, mid, size=1, turn=0, tip=0, roll=0): self._item(name, item, self.w(mid), size, turned(turn, tip, roll))
-    def _model(self, name, model, mid, k, R, part=""): self._ext(mid, [k * (.8 if "head" in model else .25 if "arm" in model or "leg" in model else .5), k * (.32 if "head" in model else .75), k * (.6 if "head" in model else .25)], R, part); self._show(name, "item_display", f"item:{{id:\"minecraft:stick\",count:1,components:{{\"minecraft:item_model\":\"film:{model}\"}}}},item_display:\"none\"", mid - self.o, [max(k, TINY)] * 3, R)
+    def _model(self, name, model, mid, k, R, part=""): self._ext(mid, [k * (.8 if "head" in model else .25 if "arm" in model or "leg" in model else .5), k * (.32 if "head" in model else .75), k * (.6 if "head" in model else .25)], R, part); self._show(name, "item_display", f"item:{{id:\"minecraft:stick\",count:1,components:{{\"minecraft:item_model\":\"film:{model}\"}}}},item_display:\"none\"", mid, [max(k, TINY)] * 3, R)
     def _item(self, name, item, mid, k, R):
         self._ext(mid, [k * .9, k * .9, k * .1], R)
-        i, _ = plain_id(item); self._show(name, "item_display", f"item:{{id:\"minecraft:{i}\",count:1}},item_display:\"none\"", mid - self.o, [max(k, TINY)] * 3, R)
+        i, _ = plain_id(item); self._show(name, "item_display", f"item:{{id:\"minecraft:{i}\",count:1}},item_display:\"none\"", mid, [max(k, TINY)] * 3, R)
     @about_itself("thing")
     def shield(self, name, mid, k=1, turn=0, tip=0, roll=0): self._shield(name, self.w(mid), k, turned(turn, tip, roll))
     def _shield(self, name, mid, k, R): self._item(name, "shield", mid - R @ (np.array([.5, -.5, .406]) * k), k, R)
@@ -284,6 +298,25 @@ def project(c, fov, p):
     if d < .05: return 0, 0, 0
     k = H / 2 / math.tan(math.radians(fov * 1.1 / 2)) / d; return W / 2 + (v @ r) * k, H / 2 - (v @ u) * k, k
 
+def in_view(c, fov, p, edge=0.0):
+    """does this point of the world lie in the picture? edge: so much of the picture (0 to 1) it has to be away from its edge"""
+    x, y, k = project(c, fov, p); return k > 0 and edge * W <= x <= (1 - edge) * W and edge * H <= y <= (1 - edge) * H
+SUMMON, MOVED, DRAWN = re.compile(r"summon (\w+_display) (\S+) (\S+) (\S+) \{Tags:\[\"[^\"]*\",\"(\w+)\"\]"), re.compile(r"tp @e\[tag=(\w+),limit=1\] (\S+) (\S+) (\S+)"), re.compile(r"data merge entity @e\[tag=(\w+),limit=1\] \{transformation:\{translation:\[(\S+?)f,(\S+?)f,(\S+?)f\],scale:\[(\S+?)f,(\S+?)f,(\S+?)f\]")
+def unseen(made, frames):
+    """the job as the game gets it, gone through picture by picture -> [(picture, thing)]: things that belong in the picture and would not be drawn, because their own spot lies outside it"""
+    at = {m[5]: tuple(float(v) for v in m.group(2, 3, 4)) for x in made if (m := SUMMON.match(x))}; on, out, told = {}, [], set()
+    for x in frames:
+        for c in x["cmds"]:
+            if (m := MOVED.match(c)) and m[1] in at: at[m[1]] = tuple(float(v) for v in m.group(2, 3, 4))
+            elif m := DRAWN.match(c): v = [float(q) for q in m.groups()[1:]]; on[m[1]] = (v[:3], max(v[3:]))
+        seen = {}
+        for t, (v, k) in on.items():
+            p = at.get(t)
+            if p is None or k <= 2 * TINY or t in told: continue
+            if p not in seen: seen[p] = in_view(x["cam"], x["fov"], p)
+            if not seen[p] and in_view(x["cam"], x["fov"], [a + b for a, b in zip(p, v)]): told.add(t); out.append((x["f"], t[len(TAG) + 1:]))
+    return out
+
 # ---------- the kit of a place ----------
 class Place:
     """p: a place of blocks. A block at x, y, z has its middle there and stands on y (y = 0 stands on the ground, y = -1 is the ground itself)"""
@@ -345,7 +378,7 @@ def run_place(code, name, i):
     if len(p.c) > 9000: raise Bad(f"place_{name} is too much: {len(p.c)} commands")
     return {"cmds": p.c}
 ROW = [None]                                                                  # the row (in % from the top) that belongs to the subtitles, when the kind has a fixed one: what a camera shows as a whole ends above it
-def run_shot(code, n, i, first, last, nums, row=None, creep=0, shelf=""):
+def run_shot(code, n, i, first, last, nums, row=None, creep=0, shelf="", begins=None):
     global BAND
     ROW[0] = row
     if row: BAND = (round((row - 4) / 100 * H), round((row + 4) / 100 * H))
@@ -355,7 +388,7 @@ def run_shot(code, n, i, first, last, nums, row=None, creep=0, shelf=""):
     if not f: raise Bad(f"there is no function shot_{n:02d}(f, s)")
     s = Shot(i); out = []; poses = []; seen = {}; pace = []; was = None
     for k in nums or range(first, last + 1):
-        s.begin(k); s.creep = creep * (k - first) / max(1, last - first)
+        s.begin(k); s.creep = creep * (k - first) / max(1, last - first); s.force = begins if not out else None
         try: f(k, s); c = s.end()
         except Exception as e: raise Bad(f"picture {k}, {why(e)}")
         if any(not math.isfinite(x) for x in s.view[0]): raise Bad(f"picture {k}: the camera's numbers are not finite")
@@ -365,8 +398,10 @@ def run_shot(code, n, i, first, last, nums, row=None, creep=0, shelf=""):
         if was and k == was[0] + 1:                                            # how fast the picture moves: where the point looked at goes, and how much nearer it comes, in pictures a second
             a, b = project(*was[1], was[2]), project(*s.view, was[2]); pace.append(30 * (math.hypot((a[0] - b[0]) / W, (a[1] - b[1]) / H) + abs(b[2] / a[2] - 1)) if a[2] and b[2] else 0)
         was = (k, s.view, s.aim)
-    if len(pace) > 5 and out[0]["f"] + 1 == out[1]["f"] and pace[0] > 3 and pace[0] > 5 * float(np.median(pace[1:6])): out[0]["cam"], out[0]["fov"] = out[1]["cam"], out[1]["fov"]; pace[0] = pace[1]      # a first picture with a view of its own is a flash (film 4, second 22.9): it takes the view of the second
+        if len(out) == 2: second = (s.view, s.aim)
+    if not begins and len(pace) > 5 and out[0]["f"] + 1 == out[1]["f"] and pace[0] > 3 and pace[0] > 5 * float(np.median(pace[1:6])): return run_shot(code, n, i, first, last, nums, row, creep, shelf, second)      # a first picture with a view of its own is a flash (film 4, second 22.9): it takes the view of the second
     if not creep and row and pace and float(np.median(pace)) < .03 and not nums: return {**run_shot(code, n, i, first, last, nums, row, .07, shelf), "creep": .07}      # a camera that stands still goes slowly nearer by itself: 13 of 66 faults of three videos were this, each asked and paid
+    if lost := unseen(list(s.made.values()), out): raise Bad(f"picture {lost[0][0]}: " + ", ".join(repr(t) for _, t in lost[:4]) + " would not be drawn by the game: the spot it is put on lies outside what the camera sees. Aim the camera at what has to be seen")
     if len(poses) > 4 and all(p == poses[0] for p in poses): s.notes.append("the camera stands quite still through the whole shot")
     return {"made": list(s.made.values()), "frames": out, "tod": s.tod, "notes": list(dict.fromkeys(s.notes))[:6], "seen": seen, "pace": pace}
 def size_of(code, i):

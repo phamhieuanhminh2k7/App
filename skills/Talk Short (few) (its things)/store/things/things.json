@@ -1,0 +1,396 @@
+{
+ "bust": {
+  "w": 472,
+  "h": 585,
+  "about": "head and shoulders of a clay figure",
+  "file": "bust.png"
+ },
+ "clay-army-in-rows": {
+  "w": 900,
+  "h": 444,
+  "about": "many clay people standing in rows",
+  "file": "clay-army-in-rows.png"
+ },
+ "clay-group-of-three": {
+  "w": 900,
+  "h": 668,
+  "about": "three clay people",
+  "file": "clay-group-of-three.png"
+ },
+ "clay-man": {
+  "w": 472,
+  "h": 900,
+  "about": "clay man standing",
+  "file": "clay-man.png"
+ },
+ "clay-man-turned": {
+  "w": 450,
+  "h": 900,
+  "about": "clay man, turned",
+  "file": "clay-man-turned.png"
+ },
+ "clay-man-casual": {
+  "w": 457,
+  "h": 900,
+  "about": "clay man in plain clothes",
+  "file": "clay-man-casual.png"
+ },
+ "clay-man-casual-turned": {
+  "w": 439,
+  "h": 900,
+  "about": "the same, turned",
+  "file": "clay-man-casual-turned.png"
+ },
+ "clay-man-older": {
+  "w": 442,
+  "h": 900,
+  "about": "older clay man",
+  "file": "clay-man-older.png"
+ },
+ "clay-man-older-turned": {
+  "w": 429,
+  "h": 900,
+  "about": "the same, turned",
+  "file": "clay-man-older-turned.png"
+ },
+ "clay-woman": {
+  "w": 424,
+  "h": 900,
+  "about": "clay woman standing",
+  "file": "clay-woman.png"
+ },
+ "clay-woman-turned": {
+  "w": 420,
+  "h": 900,
+  "about": "the same, turned",
+  "file": "clay-woman-turned.png"
+ },
+ "clay-woman-casual": {
+  "w": 425,
+  "h": 900,
+  "about": "clay woman in plain clothes",
+  "file": "clay-woman-casual.png"
+ },
+ "clay-woman-casual-turned": {
+  "w": 420,
+  "h": 900,
+  "about": "the same, turned",
+  "file": "clay-woman-casual-turned.png"
+ },
+ "clay-pile-of-paper": {
+  "w": 797,
+  "h": 562,
+  "about": "pile of paper in clay",
+  "file": "clay-pile-of-paper.png"
+ },
+ "cup": {
+  "w": 352,
+  "h": 650,
+  "about": "cup",
+  "file": "cup.png"
+ },
+ "mic": {
+  "w": 247,
+  "h": 900,
+  "about": "studio microphone",
+  "file": "mic.png"
+ },
+ "lid": {
+  "w": 900,
+  "h": 601,
+  "about": "laptop lid",
+  "file": "lid.png"
+ },
+ "paper": {
+  "w": 283,
+  "h": 900,
+  "about": "tall stack of paper sheets",
+  "file": "paper.png"
+ },
+ "table1": {
+  "w": 890,
+  "h": 474,
+  "about": "black desk with two laptops and two microphones",
+  "file": "table1.png"
+ },
+ "paper-chain-half": {
+  "w": 900,
+  "h": 340,
+  "about": "paper people, half open",
+  "file": "paper-chain-half.png"
+ },
+ "paper-chain-open": {
+  "w": 900,
+  "h": 345,
+  "about": "paper people holding hands, open",
+  "file": "paper-chain-open.png"
+ },
+ "cherry-1": {
+  "w": 286,
+  "h": 465,
+  "about": "ripe red cherry on a short stem",
+  "hang": [
+   178,
+   28
+  ],
+  "file": "cherry-1.png"
+ },
+ "cherry-unripe-1": {
+  "w": 286,
+  "h": 465,
+  "about": "the same cherry, unripe, same size and place",
+  "hang": [
+   178,
+   28
+  ],
+  "file": "cherry-unripe-1.png"
+ },
+ "cherry-2": {
+  "w": 289,
+  "h": 465,
+  "about": "ripe red cherry on a short stem",
+  "hang": [
+   112,
+   28
+  ],
+  "file": "cherry-2.png"
+ },
+ "cherry-unripe-2": {
+  "w": 289,
+  "h": 465,
+  "about": "the same cherry, unripe, same size and place",
+  "hang": [
+   112,
+   28
+  ],
+  "file": "cherry-unripe-2.png"
+ },
+ "cherry-3": {
+  "w": 284,
+  "h": 464,
+  "about": "ripe red cherry on a short stem",
+  "hang": [
+   155,
+   28
+  ],
+  "file": "cherry-3.png"
+ },
+ "cherry-unripe-3": {
+  "w": 284,
+  "h": 464,
+  "about": "the same cherry, unripe, same size and place",
+  "hang": [
+   155,
+   28
+  ],
+  "file": "cherry-unripe-3.png"
+ },
+ "cherry-long-stem-1": {
+  "w": 255,
+  "h": 900,
+  "about": "ripe red cherry on a long stem, bent one way",
+  "hang": [
+   163,
+   25
+  ],
+  "file": "cherry-long-stem-1.png"
+ },
+ "cherry-long-stem-2": {
+  "w": 258,
+  "h": 900,
+  "about": "ripe red cherry on a long stem, bent the other way",
+  "hang": [
+   90,
+   25
+  ],
+  "file": "cherry-long-stem-2.png"
+ },
+ "twig": {
+  "w": 900,
+  "h": 223,
+  "about": "grey twig with small leaves, lying across",
+  "file": "twig.png"
+ },
+ "twig-2": {
+  "w": 900,
+  "h": 84,
+  "about": "a barer twig that enters from the right",
+  "file": "twig-2.png"
+ },
+ "tag": {
+  "w": 900,
+  "h": 535,
+  "about": "empty paper tag with a hole, to be written on",
+  "hang": [
+   450,
+   82
+  ],
+  "file": "tag.png"
+ },
+ "slot-machine": {
+  "w": 851,
+  "h": 1000,
+  "about": "front of an old metal slot machine, three see-through windows",
+  "file": "slot-machine.png"
+ },
+ "leaf": {
+  "w": 183,
+  "h": 300,
+  "about": "single leaf, grey",
+  "file": "leaf.png"
+ },
+ "shoot": {
+  "w": 67,
+  "h": 246,
+  "about": "small grey piece of twig",
+  "file": "shoot.png"
+ },
+ "twig-growing": {
+  "w": 900,
+  "h": 233,
+  "about": "a twig that grows from nothing to its full length",
+  "frames": 34
+ },
+ "cherry-turning": {
+  "w": 189,
+  "h": 384,
+  "about": "an UNRIPE pale green cherry that turns once round itself, loops",
+  "frames": 24
+ },
+ "fork-0": {
+  "w": 79,
+  "h": 495,
+  "about": "short brown piece of twig from which the two stems of a pair hang",
+  "hang": [
+   37,
+   450
+  ],
+  "file": "fork-0.png"
+ },
+ "fork-1": {
+  "w": 350,
+  "h": 874,
+  "about": "left stem with its ripe cherry",
+  "hang": [
+   316,
+   27
+  ],
+  "file": "fork-1.png"
+ },
+ "fork-2": {
+  "w": 354,
+  "h": 873,
+  "about": "right stem with its ripe cherry",
+  "hang": [
+   39,
+   27
+  ],
+  "file": "fork-2.png"
+ },
+ "fork-3": {
+  "w": 221,
+  "h": 653,
+  "about": "right stem, bare, no cherry",
+  "hang": [
+   39,
+   27
+  ],
+  "file": "fork-3.png"
+ },
+ "chair-grey": {
+  "w": 550,
+  "h": 921,
+  "about": "old classroom chair, grey wood and steel legs, standing, seen a little from above",
+  "file": "chair-grey.png"
+ },
+ "chair-blue": {
+  "w": 550,
+  "h": 921,
+  "about": "the same chair in blue, same size and place",
+  "file": "chair-blue.png"
+ },
+ "chair-grey-tumbling": {
+  "w": 740,
+  "h": 800,
+  "about": "the grey chair turning once without weight, loops",
+  "frames": 36
+ },
+ "chair-blue-tumbling": {
+  "w": 740,
+  "h": 800,
+  "about": "the blue chair turning once without weight, loops",
+  "frames": 36
+ },
+ "table": {
+  "w": 934,
+  "h": 653,
+  "about": "round table of worn pale boards, empty, seen from the front and above",
+  "file": "table.png"
+ },
+ "window-ring": {
+  "w": 1000,
+  "h": 1000,
+  "about": "round window frame of old metal, its opening is see-through: something may stand behind it",
+  "file": "window-ring.png"
+ },
+ "map": {
+  "w": 970,
+  "h": 861,
+  "about": "northern half of the globe as cut white card on a grey disc, North Atlantic in the middle",
+  "file": "map.png"
+ },
+ "pin": {
+  "w": 198,
+  "h": 700,
+  "about": "steel pin with a round head, its point is below",
+  "file": "pin.png"
+ },
+ "cord-knot": {
+  "w": 1000,
+  "h": 224,
+  "about": "cord of blue and grey threads with a tight knot, both ends run out to the sides",
+  "file": "cord-knot.png"
+ },
+ "clay-girl": {
+  "file": "clay-girl.png",
+  "w": 320,
+  "h": 773,
+  "about": "clay girl of about ten with pigtails and a dress, standing"
+ },
+ "stone-slab": {
+  "file": "stone-slab.png",
+  "w": 855,
+  "h": 428,
+  "about": "worn block of pale stone, seen from the front and above, nothing on it"
+ },
+ "boot-print-blue": {
+  "file": "boot-print-blue.png",
+  "w": 386,
+  "h": 563,
+  "about": "print of a boot sole, blue"
+ },
+ "boot-print-pale": {
+  "file": "boot-print-pale.png",
+  "w": 385,
+  "h": 563,
+  "about": "the same print, pale"
+ },
+ "cherry-half-1": {
+  "file": "cherry-half-1.png",
+  "w": 505,
+  "h": 673,
+  "about": "half of a ripe cherry, cut open, with its stem and an empty hollow"
+ },
+ "cherry-half-2": {
+  "file": "cherry-half-2.png",
+  "w": 506,
+  "h": 465,
+  "about": "the other half, without a stem"
+ },
+ "cherry-stone": {
+  "file": "cherry-stone.png",
+  "w": 592,
+  "h": 788,
+  "about": "pale wrinkled stone of a cherry"
+ }
+}

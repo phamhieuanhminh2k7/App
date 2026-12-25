@@ -1,0 +1,7 @@
+
+# The two shorts this project made before (their code draws exactly what is on the sheets catalogue 4 and 5)
+- films/A: lying, 1920 x 1080: a stage in live 3D (WebGL2) with light, shadows and motion blur. films/A/RECORD.md (6 kB), films/A/geo.js (12 kB), films/A/gl.js (31 kB), films/A/index.html (0 kB), films/A/main.js (0 kB), films/A/map.js (6 kB), films/A/shots.js (35 kB), films/A/text.js (3 kB)
+- films/B: upright, 1080 x 1920: a flat stage of layers with drawn things. films/B/RECORD.md (5 kB), films/B/film.js (28 kB), films/B/index.html (0 kB), films/B/lib.js (18 kB), films/B/rt/core.js (10 kB), films/B/rt/fork.html (2 kB), films/B/rt/fruit.html (2 kB), films/B/rt/slot.html (3 kB), films/B/rt/tag.html (2 kB), films/B/rt/twig.html (4 kB), films/B/things.js (6 kB)
+In films/A: gl.js is the stage (camera, one light, shadows, motion blur gathered over the shutter, footage and cut-out speaker as layers, paper page, night with the edge of the Earth, flash, whip); geo.js the things (chair, table, window ring, threads, knot, letters as things of card); map.js a relief of the northern half of the globe; text.js running words and big words; shots.js the twenty rows.
+In films/B: lib.js is the stage (room, things behind him, him, things before him; grading, blur of fast moves, paper, words on the voice); things.js cherries, twig, tags; rt/ the ray-traced things; film.js the 23 rows.
+LESSONS.md: what the two earlier shorts taught, read it first.

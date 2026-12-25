@@ -28,14 +28,9 @@ def whole(d):
     S = safe.read_json(os.path.join(d, "bench.json"), {}); n = int(S["seconds"] * S["fps"])
     try: return len(glob.glob(os.path.join(glob.escape(d), "frames", B.state(d), "green", "f*.jpg"))) >= n
     except B.No: return False
-END = "\n\nWhen you judge that it is done, answer in at most ten short lines: what stands, where it is as good as the reference and where it is not, and the seconds that are weakest."
-def work(job, maker):
-    import flow_work as FW
-    run, a = job.run, job.agent; d = B.home(run.name); os.makedirs(os.path.join(d, "page"), exist_ok=True); safe.write_json(os.path.join(d, "bench.json"), given(job)); begun = bool(B.page_files(d) or B.lines(d, "log.jsonl"))
-    text = FW.own_things(a) + [FW.told(run.Q[x], job.read(x)) for x in job.used]
-    if begun: text.append("YOU HAVE WORKED ON THIS BEFORE. Your page's folder and your log are as you left them (files, read, and log with read: true). " + ("Keep your work; change what the note touches." if job.notes else "You were broken off in the middle: go on from there, and begin nothing anew that stands."))
-    if job.notes: text.append("THE USER'S NOTE\n" + "\n".join(f"- " + (f"at {x['at']} s: " if x.get("at") is not None else "") + x["text"] for x in job.notes))
-    text.append(f"YOUR JOB NOW: {'; '.join(job.step['works']) or 'the whole picture'}." + END); talk = f"{time.time():.0f}"; w = maker.worker(job, B.NAMES, turns=TURNS); old = w.heard
+def hands(job, maker, d, names, turns=TURNS):
+    """the agent at its bench d: every message is kept with its tokens, and a long tool does not count as a stuck agent -> (the talk, over: set it when the work is done)"""
+    talk = f"{time.time():.0f}"; w = maker.worker(job, names, turns=turns); old = w.heard
     def heard(o):
         old(o)
         if o.get("type") == "assistant":
@@ -46,8 +41,17 @@ def work(job, maker):
         """an agent whose tool is at work is not stuck, however long it takes: the app ends who says nothing for ten minutes"""
         while not over.wait(15):
             b = safe.read_json(os.path.join(d, "busy.json"))
-            if b and time.time() - b["t"] < 3000 and getattr(w, "asked", 0): w.asked = time.time()
+            if b and time.time() - b["t"] < 3000 and isinstance(getattr(w, "asked", 0), (int, float)) and w.asked: w.asked = time.time()
     threading.Thread(target=alive, daemon=True).start()
+    return w, over
+END = "\n\nWhen you judge that it is done, answer in at most ten short lines: what stands, where it is as good as the reference and where it is not, and the seconds that are weakest."
+def work(job, maker):
+    import flow_work as FW
+    run, a = job.run, job.agent; d = B.home(run.name); os.makedirs(os.path.join(d, "page"), exist_ok=True); safe.write_json(os.path.join(d, "bench.json"), given(job)); begun = bool(B.page_files(d) or B.lines(d, "log.jsonl"))
+    text = FW.own_things(a) + [FW.told(run.Q[x], job.read(x)) for x in job.used]
+    if begun: text.append("YOU HAVE WORKED ON THIS BEFORE. Your page's folder and your log are as you left them (files, read, and log with read: true). " + ("Keep your work; change what the note touches." if job.notes else "You were broken off in the middle: go on from there, and begin nothing anew that stands."))
+    if job.notes: text.append("THE USER'S NOTE\n" + "\n".join(f"- " + (f"at {x['at']} s: " if x.get("at") is not None else "") + x["text"] for x in job.notes))
+    text.append(f"YOUR JOB NOW: {'; '.join(job.step['works']) or 'the whole picture'}." + END); w, over = hands(job, maker, d, B.NAMES)
     try:
         said = maker.talk(job, w, "\n\n".join(text))
         for _ in range(4):

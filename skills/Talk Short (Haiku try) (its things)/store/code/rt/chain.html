@@ -1,0 +1,45 @@
+<!doctype html><meta charset=utf-8><meta name="camera" content="gpu"><body><script src="core.js"></script><script>
+// People cut from one folded sheet: the fold is pulled open. t = film seconds
+RT(`
+#define FLOOR
+#define CATCH
+#define KEYD normalize(vec3(-.75,1.15,.55))
+#define KEYR .13
+#define STEPS 300
+#define FAR 60.
+#define SAFE .7
+#define AOD 1.0
+#define OFF .012
+#define SHUTTER .034
+#define TOPY 2.2
+const float PW=1.06,DZ=1.75;
+float T;
+float th(float r){float u=clamp((T-1.42-r*.034)/.52,0.,1.);float e=1.-pow(1.-u,3.);return mix(1.545,.50+.08*sin(r*2.3),e);}
+float doll(vec2 p,float k){vec2 q=vec2(abs(p.x),p.y);
+ float d=length((q-vec2(0,1.70))*vec2(1.,.86))-.155;d=smin(d,box2(q-vec2(0,1.48),vec2(.05,.10),.02),.03);
+ float bw=k>.5?mix(.17,.12,ss(1.4,1.12,q.y)):mix(.215,.140,ss(1.42,1.0,q.y));
+ float b=box2(q-vec2(0,1.17),vec2(bw,.29),.07);d=min(d,b);
+ vec2 a=vec2(.15,1.38),c=vec2(PW*.5+.02,1.02),v=q-a,w=c-a;float h=clamp(dot(v,w)/dot(w,w),0.,1.);d=smin(d,length(v-w*h)-mix(.068,.050,h),.05);
+ d=min(d,length(q-vec2(PW*.5,1.02))-.075);
+ if(k>.5){float s=max(abs(q.y-.78)-.26,q.x-mix(.12,.30,ss(1.04,.52,q.y)));d=smin(d,s,.03);d=min(d,box2(q-vec2(.085,.30),vec2(.042,.30),.02));d=smax(d,-(length((p-vec2(0,1.72))*vec2(1,.8))-.0)*0.-9.,.01);d=smin(d,ell(vec3(q-vec2(.10,1.60),0.),vec3(.07,.13,.1)),.04);}
+ else{d=min(d,max(box2(q-vec2(.092,.48),vec2(.078,.48),.03),-(q.x-.012)));}
+ return d;}
+vec2 row(vec3 p,float r){float a=th(r),cs=cos(a),sn=sin(a),w=PW*cs;float n=30.;
+ float off=(h11(r*5.1)-.5)*w*1.2;float x=p.x-off;float lim=n*w;float cl=max(abs(x)-lim,0.);x=clamp(x,-lim+.0001,lim-.0001);
+ float i=floor(x/w);float u=x-(i+.5)*w;float s=mod(i,2.)<.5?1.:-1.;
+ vec2 q=vec2(u*cs+s*p.z*sn,-s*u*sn+p.z*cs);float k=mod(i+r,2.);
+ float d2=doll(vec2(q.x,p.y),k);float v=abs(q.y)-.007;float d=min(max(d2,v),0.)+length(max(vec2(d2,v),0.));
+ // the neighbour leaf across the fold
+ float e=u>0.?1.:-1.;float u2=u-e*w;vec2 q2=vec2(u2*cs-s*p.z*sn,s*u2*sn+p.z*cs);d2=doll(vec2(q2.x,p.y),1.-k);v=abs(q2.y)-.007;d=min(d,min(max(d2,v),0.)+length(max(vec2(d2,v),0.)));
+ return vec2(cl>0.?length(vec2(max(d,0.),cl)):d,1.+mod(r,8.));}
+vec2 map(vec3 p){T=TT;float r=clamp(round(-p.z/DZ),0.,13.);vec2 a=row(vec3(p.x,p.y,p.z+r*DZ),r);float s=-p.z/DZ>r?1.:-1.;if(r+s>=0.&&r+s<14.){vec2 b=row(vec3(p.x,p.y,p.z+(r+s)*DZ),r+s);if(b.x<a.x)a=b;}
+ a.x=min(a.x,.55);return a;}
+vec4 mat(float m,vec3 p,vec3 n){if(m<0.)return vec4(.75);float r=clamp(round(-p.z/DZ),0.,13.);float g=.92+.16*vn(p*vec3(26.,26.,26.))*.5;
+ if(r<.5)return vec4(vec3(.055,.15,.52)*g,.10);float a=mix(.16,.62,h11(r*3.7+.4));return vec4(vec3(a)*g,.06);}
+vec3 env(vec3 d){return vec3(.62,.62,.64)*(.45+.6*max(d.y,0.));}
+vec3 keyc(vec3 p){return vec3(1.65);}
+float fade(vec3 p,float t){return 1.-.96*ss(-8.,-24.,p.z);}
+void cam(float t,out vec3 ro,out vec3 ta,out float fov,out float roll,out float ap,out float fd){TT=t;
+ float e=1.-pow(1.-clamp((t-1.34)/.62,0.,1.),4.);ro=mix(vec3(-.5,1.5,3.6),vec3(-.6,4.5,9.4-.25*(t-2.)),e);ta=mix(vec3(0,1.1,0.),vec3(0.,.10,-1.6),e);fov=.66;roll=0.;ap=0.;fd=8.;}
+`.replace('float T;','float T;float TT;').replace('T=TT;',''.padEnd(0)+'T=TT;'),{spp:60,fov:'.66',tiles:4,heavy:true});
+</script>

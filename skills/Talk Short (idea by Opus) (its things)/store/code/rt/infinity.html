@@ -1,0 +1,44 @@
+<!doctype html><meta charset=utf-8><meta name="camera" content="gpu"><body><script src="core.js"></script><script>
+RT(`
+#define FLOOR
+#define CATCH
+#define KEYD normalize(vec3(-.8,1.05,-.25))
+#define KEYR .10
+#define STEPS 260
+#define FAR 120.
+#define TOPY 1.95
+#define SAFE .85
+#define AOD 1.6
+const float C=.65;const float cx=14.6,R=9.2,W=3.0;
+float band(vec2 p){p=abs(p);float s=R/cx,c=sqrt(1.-s*s);float L=cx*c;vec2 t=vec2(c,s);
+ float h=clamp(dot(p,t),0.,L);float d=length(p-t*h);vec2 q=p-vec2(cx,0);
+ if(dot(p,t)>L*.98||dot(q,vec2(1,0))>0.)d=min(d,abs(length(q)-R));return d;}
+float hs(vec2 id){return h21(id+17.7);}
+float sh(float x){return (h11(x*3.7+2.)-.5)*C;}
+vec2 gid(vec2 p){float x=floor(p.x/C);return vec2(x,floor((p.y-sh(x))/C));}
+bool on(vec2 id){vec2 c=(id+.5)*C;c.y+=sh(id.x);return band(c)<W&&hs(id*1.31)>.05;}
+vec2 mini(vec3 p,float k){ // small clay person
+ vec3 q=vec3(abs(p.x),p.yz);vec2 r=vec2(1e9,0);
+ bool wo=k>.62;float d=ell(p-vec3(0,1.62,.005),vec3(.095,.125,.108));d=smin(d,cap(p,vec3(0,1.42,0),vec3(0,1.56,0),.048),.03);mn(r,d,1.);
+ d=ell(p-vec3(0,1.665,-.022),vec3(.110,.105,.118));if(wo)d=smin(d,ell(p-vec3(0,1.55,-.055),vec3(.105,.14,.075)),.05);mn(r,d,5.);
+ float y=p.y;float w=mix(.145,.185,ss(1.,1.32,y)),z=mix(.105,.12,ss(1.,1.3,y));vec2 s=vec2(q.x/w,p.z/z);d=(length(s)-1.)*.10;d=smax(d,y-1.46+q.x*.25,.05);d=smax(d,.98-y,.02);
+ d=smin(d,cone(q,vec3(.185,1.38,0),vec3(.245,1.12,-.02),.055,.045),.04);d=min(d,cone(q,vec3(.245,1.12,-.02),vec3(.255,.88,.04),.045,.036));mn(r,d,2.);
+ mn(r,ell(q-vec3(.26,.82,.045),vec3(.028,.06,.036)),1.);
+ if(wo){d=cone(p*vec3(1,1,1.25),vec3(0,.93,0),vec3(0,.56,0),.150,.165);d=max(d,.52-y);mn(r,d*.85,3.);mn(r,cone(q,vec3(.065,.55,0),vec3(.065,.08,0),.05,.03),1.);}
+ else{d=smin(cone(q,vec3(.085,.92,0),vec3(.10,.07,0),.090,.060),ell(p-vec3(0,.93,0),vec3(.165,.10,.115)),.04);mn(r,d,3.);}
+ mn(r,ell(q-vec3(.10,.04,.05),vec3(.048,.045,.12)),4.);
+ return r;}
+vec2 map(vec3 p){
+ float b=band(p.xz)-W-.9;if(b>.5)return vec2(b*.9,0.);
+ vec2 id=gid(p.xz);vec2 f=p.xz-(id+.5)*C;f.y-=sh(id.x);vec2 e=.5*C-abs(f);float bd=min(e.x,e.y)+.03;
+ if(!on(id))return vec2(max(bd,.04),0.);
+ vec3 h=h23(id+3.3);vec3 q=vec3(f.x-(h.x-.5)*.17,p.y,f.y-(h.y-.5)*.24);float a=(h.z-.5)*1.5;q.xz*=rot(a);float s=.92+.14*h.x;
+ vec2 r=mini(q/s,h21(id*2.7+1.1));r.x*=s;if(bd<r.x)r.x=bd;return r;}
+vec4 mat(float m,vec3 p,vec3 n){if(m<0.)return vec4(.75);vec2 id=gid(p.xz);vec3 h=h23(id*1.7+9.1);
+ float a=m<1.5?.66:m<2.5?mix(.08,.80,h.x*h.x):m<3.5?mix(.12,.40,h.y):m<4.5?.10:mix(.07,.30,h.z*h.z);return vec4(vec3(a),.15);}
+vec3 env(vec3 d){return vec3(.62,.62,.64)*(.45+.6*max(d.y,0.));}
+vec3 keyc(vec3 p){return vec3(1.55);}
+void cam(float t,out vec3 ro,out vec3 ta,out float fov,out float roll,out float ap,out float fd){
+ ro=vec3(0.,60.,33.);ta=vec3(0.,0.,.4);fov=.50;roll=0.;ap=0.;fd=8.;}
+`,{spp:110,fov:'.50',tiles:6,heavy:true});
+</script>

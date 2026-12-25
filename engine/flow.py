@@ -349,7 +349,7 @@ class FlowRun:
                 for x in self.r["notes"]:
                     if x["on"] == rid and x["open"] and x.get("done"):
                         x["open"] = False; x["yes"] = True
-                        for g in group: self.R[g]["stands"] = True             # his note, and his yes on what came of it: no reviewer undoes that
+                        for g in group: self.R[g]["stands"] = True             # his note, and his yes on what came of it: a reviewer may still send it back (it had not read this version when he said yes), but what changes then waits for his yes again
                 D = [k for k in self.downstream(group) if self.S[k]["state"] in ("done", "check")]
                 for k in D: self.recheck(k)
                 if D: self.say("Video", "Passed on. These keep their work and only adjust to the change: " + ", ".join(dict.fromkeys(self.split(k)[0]["name"] for k in D)) + ".")
@@ -804,12 +804,14 @@ class FlowRun:
                     asks.append((g, f"Done with your note. I kept the rest of my work and changed only what the note touches. {self.Q[g]['name']} v{r['v']} waits for your approval before anything goes on." if g in new else f"I read your note and left {self.Q[g]['name']} as it is" + (f": {said}" if said else ".") + " It waits for your approval."))
                 for g in rest:
                     if self.R[g]["state"] == "ready": self.R[g]["state"] = "check"
+            again = [g for g in job.gives if g in new and self.R[g].get("stands")] if job.mode == "adjust" and job.sent else []; first = next((g for g in again if any(x["on"] == g and x.get("yes") for x in self.r["notes"])), again[0] if again else None)
             for g in job.gives:
                 r = self.R[g]; r.pop("was", None); r.pop("by", None)
                 if job.mode == "note" and not job.passes: continue
                 if job.mode == "request" and r["state"] == "approval": continue
                 if job.mode == "request" and g in new and g not in grew and self.stops(g) and not r.get("wait"): r.update(state="approval", after_note=True); asks.append((g, f"{self.Q[g]['name']} v{r['v']}: you had approved it, and another agent asked for something else in it. It waits for your approval.")); continue
-                if job.mode == "adjust" and job.sent and g in new and r.get("stands"): r.pop("wait", None); r.update(state="approval", after_note=True); asks.append((g, f"{self.Q[g]['name']} v{r['v']}: you had approved it after your note, and it changed because a reviewer sent work back. It waits for your approval.")); continue
+                if g in again and g != first: r.pop("wait", None); r["state"] = "check"; continue      # one yes for all that changed with it
+                if g == first: r.pop("wait", None); r["with"] = [x for x in again if x != g]; r.update(state="approval", after_note=True); asks.append((g, f"{self.Q[g]['name']} v{r['v']}: you had approved it after your note, and it changed because a reviewer sent work back. It waits for your approval.")); continue
                 if sent: r["state"] = "ready"; r["wait"] = bool(r.get("wait") or (self.stops(g) and job.mode == "")); continue      # the question comes when the work is back
                 if r.pop("wait", None) or (self.stops(g) and job.mode == ""): r["state"] = "approval"; asks.append((g, f"{self.Q[g]['name']}{' v' + str(r['v']) if r['v'] > 1 else ''} is ready. I stop here until you approve it."))
                 else: r["state"] = "ready"
@@ -849,23 +851,18 @@ class FlowRun:
     def thing(self, K, p):
         """the thing a reviewer names, among what these steps give -> its id or None"""
         plain = lambda x: re.sub(r"[^a-z0-9]", "", str(x or "").lower()); return next((g for k in K for g in self.gives(k) if plain(p.get("thing")) and plain(p["thing"]) in (plain(g), plain(self.Q[g]["name"]))), None)
-    def not_his(self, to, p):
-        """of the steps a fault would go to, those a reviewer may send it to by himself: not where the thing it is about was approved by the owner after his own note. A fault that names another thing of that step goes there; one that names none does not"""
-        his = lambda k: [g for g in self.gives(k) if self.R[g].get("stands")]; g = self.thing(to, p); return [k for k in to if not his(k) or g and not self.R[g].get("stands")]
     def routes(self, a, issues):
-        """where each fault can go -> ({(agent, steps): faults}, faults sent back twice already, faults nobody can be sent, faults of what code made, faults of what he approved after his note, faults for a crew that do not say for which of its pieces)"""
-        may = self.may_get_back(a) if a["finds"] == "send_back" else []; send, over, rest, code, his, lost = {}, [], [], [], [], []
+        """where each fault can go -> ({(agent, steps): faults}, faults sent back twice already, faults nobody can be sent, faults of what code made, faults for a crew that do not say for which of its pieces)"""
+        may = self.may_get_back(a) if a["finds"] == "send_back" else []; send, over, rest, code, lost = {}, [], [], [], []
         for x in issues:
             i = self.who(x.get("agent"), may)
             if not i or not any(self.R[g]["v"] for s in self.A[i]["steps"] for g in s["gives"] if g in self.R): rest.append(x); continue
             to = self.steps_for(i, x)
             if not to: code.append((i, x)); continue
-            to, all_ = self.not_his(to, x), to
-            if not to: his.append((i, x, [g for k in all_ for g in self.gives(k) if self.R[g].get("stands")]))
-            elif self.r["sent"].get(f"{a['id']}>{','.join(to)}", 0) >= ROUNDS: over.append((i, x))
+            if self.r["sent"].get(f"{a['id']}>{','.join(to)}", 0) >= ROUNDS: over.append((i, x))
             elif not x.get("pieces") and any(len(self.pieces(k)) > 1 for k in to): lost.append((i, x))      # never guessed from its words
             else: send.setdefault((i, tuple(to)), []).append(x)
-        return send, over, rest, code, his, lost
+        return send, over, rest, code, lost
     def sends(self, a, issues):
         with self.lock: return bool(self.routes(a, issues)[0])
     def found(self, k, job, issues, said):
@@ -873,7 +870,7 @@ class FlowRun:
         a = job.agent; L = [x for x in issues if isinstance(x, dict) and str(x.get("problem") or "").strip()]; one = lambda x: (f"{x['at']} s: " if x.get("at") not in (None, "") else "") + str(x["problem"]).strip(); names = lambda P: ", ".join(dict.fromkeys(self.A[i]["name"] for i, _ in P)); lines = lambda P: "\n".join(f"- {one(x)}" for x in P[:12])
         if not L: return False
         if a["finds"] == "tell_me": self.say(a["name"], (said + "\n" if said else "") + "\n".join(f"- {one(x)}" + (f" Proposal: {x['fix']}" if x.get("fix") else "") for x in L[:12]), news="told"); return False
-        send, over, rest, code, his, lost = self.routes(a, L); astray = lambda x: f" (it named {', '.join(x['astray'])}, which is not there)" if x.get("astray") else ""; to_whom = lambda i, P: self.A[i]["name"] + (": " + ("every piece" if any(x["pieces"] == "all" for x in P) else ", ".join(dict.fromkeys(y for x in P for y in x["pieces"]))) if all(x.get("pieces") for x in P) else "")
+        send, over, rest, code, lost = self.routes(a, L); astray = lambda x: f" (it named {', '.join(x['astray'])}, which is not there)" if x.get("astray") else ""; to_whom = lambda i, P: self.A[i]["name"] + (": " + ("every piece" if any(x["pieces"] == "all" for x in P) else ", ".join(dict.fromkeys(y for x in P for y in x["pieces"]))) if all(x.get("pieces") for x in P) else "")
         for (i, to), P in send.items():
             x = f"{a['id']}>{','.join(to)}"; self.r["sent"][x] = self.r["sent"].get(x, 0) + 1; T = [{**{y: p.get(y) for y in ("at", "item", "problem", "fix", "pieces") if p.get(y) not in (None, "")}, "id": uuid.uuid4().hex[:8], **({"shared": True} if len(to) > 1 else {})} for p in P]
             for p in T: self.r["mending"][p["id"]] = {"from": k, "steps": list(to), "new": False, "said": "", "problem": p["problem"]}
@@ -885,7 +882,6 @@ class FlowRun:
                 if self.S[d]["state"] in ("check", "working"): self.S[d].setdefault("pend", {})["sent"] = True      # what changes there now changes because of a reviewer
             self.say(a["name"], "\n".join(one(x) + astray(x) for x in P[:6]) + f"\nI sent it back to {to_whom(i, P)}. Nothing for you to do.")
         if over: self.say(a["name"], f"Still there after two corrections, so I do not send it back again:\n{lines([x for _, x in over])}\nIt stays like this unless you write a note on the work of {names(over)}.")
-        if his: self.say(a["name"], f"You approved {', '.join(dict.fromkeys(self.Q[g]['name'] for _, _, G in his for g in G))} after your note, so it stands and I send nothing back. I would still change:\n{lines([x for _, x, _ in his])}\nIt stays like this unless you write a note on it.")
         if code: self.say(a["name"], f"Seen, not sent back, because the work of {names(code)} is made by code, which cannot read a fault:\n{lines([x for _, x in code])}")
         if rest: self.say(a["name"], "Seen, not sent back:\n" + lines(rest))
         if lost: self.say(a["name"], f"Seen, not sent back, because I did not say which pieces of the work of {names(lost)} it is about, so nobody did anything again:\n" + "\n".join(f"- {one(x)}{astray(x)}" for _, x in lost[:12]) + f"\nIt stays like this unless you write a note on the work of {names(lost)}.")

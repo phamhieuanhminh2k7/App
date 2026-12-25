@@ -1,0 +1,11 @@
+{let ST=null;const w=290,p=380,n=6;
+const strip=()=>{if(ST)return ST;const c=mk(w,p*n),x=c.getContext('2d');x.fillStyle='#e9e5da';x.fillRect(0,0,w,p*n);for(let i=0;i<n;i++){x.save();x.translate(w/2,p*i+p/2);x.fillStyle='rgba(60,55,45,.16)';x.fillRect(-w/2,-p/2-1,w,2);x.fillStyle='#48484c';
+  if(i==0){const m=TH.I['slot machine/cherry'].im;x.drawImage(m,-117,-196,236,427)}
+  else if(i==2||i==4){setF(x,'s',250);x.textAlign='center';x.fillText('7',0,88)}
+  else if(i==1||i==5){x.beginPath();x.moveTo(0,-98);x.bezierCurveTo(62,-92,58,-10,72,34);x.quadraticCurveTo(80,58,100,66);x.lineTo(-100,66);x.quadraticCurveTo(-80,58,-72,34);x.bezierCurveTo(-58,-10,-62,-92,0,-98);x.fill();x.beginPath();x.arc(0,84,19,0,7);x.fill()}
+  else for(const y of [-70,-17,36]){x.beginPath();x.roundRect(-92,y,184,36,8);x.fill()}x.restore()}
+ const b=mk(w,p*n),y=b.getContext('2d');for(let i=0;i<26;i++){y.globalAlpha=1/(i+1);for(const o of [-p*n,0,p*n])y.drawImage(c,0,o+(i/26-.5)*150)}return ST={c,b}};
+THING('slot machine',{about:'the face of an old slot machine, very near: three windows in worn metal, lit from inside; the drums spin and stop one after the other on a red cherry each',size:[1.03,1.0,.1],origin:'middle',states:{stopped:'0 all spin .. 1, 2, 3 windows stand still from the left; on 3 the light jumps up'},colours:[],pictures:{slot:'slot.png',cherry:'cherry.png'},
+ objs(M,o){const s=Math.min(3,Math.floor((o.state.stopped??3)+1e-6)),ph=s<3?Math.floor(o.t*30*5)%12:0,q=mixed('slot'+s+'_'+ph,1080,1220,x=>{x.translate(0,-700);const S=strip();for(let k=0;k<3;k++){const cx=230+k*310,cy=1170,on=k<s,pos=on?0:(ph*190+k*700)%(p*n),im=on?S.c:S.b;for(let y=-316;y<316;y+=4){const a0=Math.asin(y/430),a1=Math.asin(Math.min(.999,(y+4)/430)),u=((a0*430+p/2+pos)%(p*n)+p*n)%(p*n),h=(a1-a0)*430;x.drawImage(im,0,u,w,Math.min(h,p*n-u),cx-143,cy+y,286,4.8)}
+   const g=x.createLinearGradient(0,cy-316,0,cy+316);[[0,.9],[.22,.4],[.45,.02],[.6,0],[.8,.36],[1,.9]].forEach(e=>g.addColorStop(e[0],'rgba(18,12,6,'+e[1]+')'));x.fillStyle=g;x.fillRect(cx-145,cy-318,290,640)}
+  x.fillStyle=s>2?'rgba(255,196,120,.07)':'rgba(8,5,2,.30)';x.fillRect(60,840,960,660);x.filter=s>2?'brightness(1.12)':'brightness(.82)';x.drawImage(TH.I['slot machine/slot'].im,0,0)});return[picObj(M,q,540,470,.001,o)]}})}

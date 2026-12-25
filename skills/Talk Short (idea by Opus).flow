@@ -1,0 +1,822 @@
+{
+ "resources": [
+  {
+   "id": "talk",
+   "name": "The raw talk",
+   "type": "variable",
+   "kind": "video",
+   "gate": false,
+   "about": "one recording in which somebody speaks",
+   "x": 0,
+   "y": 230,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "heard",
+   "name": "The words of the talk",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "every sentence with its seconds, where the camera changes",
+   "x": 1040,
+   "y": 230,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "cut",
+   "name": "The cut",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "the chosen passages, 45 to 60 seconds",
+   "x": 2080,
+   "y": 100,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "plan",
+   "name": "The plan",
+   "type": "made",
+   "kind": "text",
+   "gate": true,
+   "about": "every moment of the short, in a form everybody reads",
+   "x": 2080,
+   "y": 330,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "footage",
+   "name": "The footage of the short",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "the speakers' own picture and sound, and for every row what is free in it",
+   "x": 3120,
+   "y": 100,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "new_things",
+   "name": "New things",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "what was drawn for this short and is in the store from now on",
+   "x": 3120,
+   "y": 470,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "scene_table",
+   "name": "The scenes",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "every drawn row: things, camera, big word",
+   "x": 4160,
+   "y": 60,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "scene_log",
+   "name": "Change log of the scenes",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "what is where from when to when, measured by code",
+   "x": 4160,
+   "y": 290,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "word_table",
+   "name": "The running words",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "the lines, their places and sizes",
+   "x": 5200,
+   "y": 60,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "word_log",
+   "name": "Change log of the words",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "where every line stands, measured by code",
+   "x": 5200,
+   "y": 290,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "stills",
+   "name": "The stills",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "three stills of every row, and what code found",
+   "x": 6240,
+   "y": 170,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "review",
+   "name": "What the Eye found",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "the faults and whose they are",
+   "x": 7280,
+   "y": 170,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "fine_edge",
+   "name": "The fine edge",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "the speaker without his background, made once more by the larger model",
+   "x": 4160,
+   "y": 640,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "video",
+   "name": "The short",
+   "type": "made",
+   "kind": "video",
+   "gate": true,
+   "about": "the finished film with the talk's own sound",
+   "x": 8320,
+   "y": 60,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "sheet",
+   "name": "Two pictures a second",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "the whole short on sheets",
+   "x": 8320,
+   "y": 290,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "seen",
+   "name": "Seen by code",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "standstills, wrong pictures",
+   "x": 8320,
+   "y": 520,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "idea",
+   "name": "The idea",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "the one short in this talk, its passages and its leading picture; the plan follows it",
+   "x": 1040,
+   "y": 640,
+   "asked_by": null,
+   "view": null
+  }
+ ],
+ "agents": [
+  {
+   "id": "listen",
+   "name": "Listener",
+   "kind": "tool",
+   "model": null,
+   "reads": [
+    "talk"
+   ],
+   "fixed": [],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "hear every word with its second"
+     ],
+     "gives": [
+      "heard"
+     ],
+     "after": null
+    }
+   ],
+   "crew": null,
+   "tool": "tk_listen",
+   "breaks": "retry_once",
+   "finds": null,
+   "instructions": "",
+   "examples": [],
+   "checks": [],
+   "rules": [],
+   "x": 520,
+   "y": 230,
+   "back": [],
+   "waits": [],
+   "gets": [],
+   "tools": null,
+   "effort": "high",
+   "sees": [],
+   "mender": null
+  },
+  {
+   "id": "editor",
+   "name": "Editor",
+   "kind": "one",
+   "model": "sonnet",
+   "reads": [
+    "heard",
+    "idea"
+   ],
+   "fixed": [],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "choose the passages of the short and plan it moment by moment"
+     ],
+     "gives": [
+      "cut",
+      "plan"
+     ],
+     "after": null,
+     "tool": "ts_edit"
+    }
+   ],
+   "crew": null,
+   "tool": null,
+   "breaks": "retry_once",
+   "finds": null,
+   "instructions": "You are the editor of a short: 45 to 60 seconds cut out of a raw talk, the speakers' own picture and voices kept, with moving pictures of a high level over, behind and beside them. You choose what is said and plan every moment. Others build exactly your plan and never see the talk: what is not in it is not in the film.\n\n## What leads\nThe subject and the feeling. A picture exists because a sentence needs it, never the other way round. A stranger is caught by the first sentence, follows one thought to its end and feels something when it is over.\n\n## First the words\nRead the whole talk, then look (tool `talk`) at the places you consider: face, hands, gaze, the room beside the head. A few looks are enough.\n- One thought that stands alone. It opens with a claim, a question, an image or a confession, not with a greeting. It ends on a sentence that closes.\n- You may join passages from different places and take out pauses, slips and side remarks. What the person says keeps its meaning. Begin and end where the voice pauses.\n- Try cuts with `cut` until the short, read aloud, works by itself. The last cut you try is the one that counts.\n\n## Then the plan, row by row\n18 to 24 rows. For each: what does the viewer understand or feel here, and what does the eye need for it? A moment that lives from the person stays with the person; a picture comes where a sentence names something that can be seen, counted or compared.\n- Look for ONE thing that only fits this talk, that comes early, returns changed, and answers at the end. The best pictures of the short are its appearances.\n- The first second must stop a thumb: the thing or a giant word is there at once, beside the face.\n- About half of the rows show the person, large, closer and wider in turn. Two neighbouring rows never do the same. Three rows with only a face in a row are too many.\n- picture: so exact that somebody can build it who has not heard the talk: which things, how many, how they stand, what moves and what it does at which spoken word (say its second), which words are written and where. Never on a face.\n- Everything drawn is a solid thing with weight on grey paper, in blue-black night, or in the room behind the speaker. No icons, no people of clay, no diagrams.\n\n## The style\nTwo worlds: the room (his footage, darker when something stands behind him) and a light grey sheet of paper with matte things, one light from the upper left, soft shadows; there he stands cut out in black and white. A third, night, only when the talk asks for it.\nLetters: a bold narrow one for the running words, a serif for the ONE big word; the stressed word stands slanted. Blue is the only colour, on paper; one other colour only if the thing itself has it.\nPictures change every 1.5 to 3 seconds. A page is entered from very near and settles in 0.4 s. Big words land too large and settle. Things arrive with force, one after the other, and have weight. The camera never quite stops.\n\n## Limits\nNothing new is spoken or synthesized. Real people speak: put no words into their mouths, make no fun of them; names and facts come from the talk. You add no brand. Sounds and music only from the list (`sounds`), and none is a good answer.\n",
+   "examples": [],
+   "checks": [],
+   "rules": [],
+   "x": 1560,
+   "y": 230,
+   "back": [],
+   "waits": [],
+   "gets": [],
+   "tools": null,
+   "effort": "medium",
+   "sees": [],
+   "mender": null
+  },
+  {
+   "id": "lay",
+   "name": "Footage",
+   "kind": "tool",
+   "model": null,
+   "reads": [
+    "heard",
+    "cut",
+    "plan"
+   ],
+   "fixed": [],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "cut the talk, cut the speaker out, measure what is free"
+     ],
+     "gives": [
+      "footage"
+     ],
+     "after": null
+    }
+   ],
+   "crew": null,
+   "tool": "ts_lay",
+   "breaks": "retry_once",
+   "finds": null,
+   "instructions": "",
+   "examples": [],
+   "checks": [],
+   "rules": [],
+   "x": 2600,
+   "y": 100,
+   "back": [],
+   "waits": [],
+   "gets": [],
+   "tools": null,
+   "effort": "high",
+   "sees": [],
+   "mender": null
+  },
+  {
+   "id": "things",
+   "name": "Thing maker",
+   "kind": "one",
+   "model": "sonnet",
+   "reads": [
+    "plan"
+   ],
+   "fixed": [],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "draw the things that nobody has drawn yet"
+     ],
+     "gives": [
+      "new_things"
+     ],
+     "after": null,
+     "tool": "ts_things"
+    }
+   ],
+   "crew": null,
+   "tool": null,
+   "breaks": "retry_once",
+   "finds": null,
+   "instructions": "You draw ONE thing for a short film, as a small piece of code in a fixed form. The thing is solid, it stands in real light, throws a shadow and is seen from near on a phone. Earlier things were rejected because they were flat, thin, too clean or could not be recognised.\n- Ask first: by what does a stranger know this thing in half a second? Its outline and two or three parts. Build those truly, in real proportions and metres; leave the rest.\n- Real things have thickness, rounded edges, joints, worn places. No thin flat boxes, no toy.\n- Few colours, matte, from the list of materials.\n- It stands on y = 0 (or hangs from its highest point, if it hangs), its middle at x = 0 and z = 0, its front towards +z.\nYou are shown it from two sides afterwards. Look at it as a stranger and correct what is wrong.\nAnswer with the code only.\n",
+   "examples": [],
+   "checks": [],
+   "rules": [],
+   "x": 2600,
+   "y": 470,
+   "back": [],
+   "waits": [],
+   "gets": [],
+   "tools": null,
+   "effort": "medium",
+   "sees": [],
+   "mender": null
+  },
+  {
+   "id": "scenes",
+   "name": "Scene maker",
+   "kind": "one",
+   "model": "sonnet",
+   "reads": [
+    "plan",
+    "footage",
+    "new_things"
+   ],
+   "fixed": [],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "put the things and the big word of every row in their places and let them act on the word"
+     ],
+     "gives": [
+      "scene_table",
+      "scene_log"
+     ],
+     "after": null,
+     "tool": "ts_scenes"
+    }
+   ],
+   "crew": null,
+   "tool": null,
+   "breaks": "retry_once",
+   "finds": null,
+   "instructions": "You build the drawn part of a short film, row after row of a plan that the user has approved: you put the things and the big word of each row in their places, set the camera, and let the things act on the spoken word. You answer in a table (JSON); code draws it with real light, shadows and motion blur. The running words are set after you by somebody else, in the room you leave.\n## What is wanted\n- The plan is the order. What a row says is seen happens, at the second of the word that names it. Where the table cannot say it word for word, reach the row's purpose another way with what the table can say.\n- LEVEL: depth (something near, something far), weight (things land, sink, swing out), a camera that moves a little in every row, things large enough for a phone: the main thing of a row takes at least a third of the picture's height when it is named.\n- Every row has something that happens, not only stands. Things come one after the other, not all at once. Nothing arrives after the word that names it.\n- The same thing is always the same: name, colour, size. What returned changed is recognised.\n- A face is always free: nothing in front of it, no letter across it. Big words stand behind the speaker with most of each letter visible beside or above the head, or on the page.\n- Leave one clear place for the running words: a band of about 15% of the height, or a block of 30% of the width.\n- Rows in which only the person is seen need no entry, unless their light changes.\nYou are shown stills of what you made, with measured places. Look at them as a stranger: is it understood in half a second, is it large enough, is anything cut off, hidden or empty? Then give only the rows you change.\n",
+   "examples": [],
+   "checks": [],
+   "rules": [],
+   "x": 3640,
+   "y": 170,
+   "back": [],
+   "waits": [],
+   "gets": [],
+   "tools": null,
+   "effort": "medium",
+   "sees": [],
+   "mender": null
+  },
+  {
+   "id": "words",
+   "name": "Words",
+   "kind": "one",
+   "model": "haiku",
+   "reads": [
+    "plan",
+    "footage",
+    "scene_table",
+    "scene_log"
+   ],
+   "fixed": [],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "set the running words where nothing else stands"
+     ],
+     "gives": [
+      "word_table",
+      "word_log"
+     ],
+     "after": null,
+     "tool": "ts_words"
+    }
+   ],
+   "crew": null,
+   "tool": null,
+   "breaks": "retry_once",
+   "finds": null,
+   "instructions": "You set the running words of a short film: the words as they are spoken, a few at a time, where nothing else stands. Code gives every word its second; you decide the lines, the place, the size, and which word is stressed.\n- All spoken words of a row appear, in order, spelled as given. Only the words that already stand there as the big word are left out.\n- Two to five words a line, at most three lines a block. A new block of the same row replaces the one before; break where the voice takes breath.\n- The stressed word of the row stands between *stars*: it is drawn slanted. One a row.\n- Place them near where the eye is already: beside the face or under the thing, in a calm, even part of the picture. Never on a face, a thing, the big word, a card, a patch or writing on the clothes. You see a still of each row with a grid in tenths of the picture, and the measured places of everything.\n- Keep the place from row to row as long as the picture stays the same; do not jump about.\n- size: percent of the picture's height for one line. Lying picture: 7 to 9. Upright: 4 to 5. Few strong words may be larger.\n",
+   "examples": [],
+   "checks": [],
+   "rules": [],
+   "x": 4680,
+   "y": 170,
+   "back": [],
+   "waits": [],
+   "gets": [],
+   "tools": null,
+   "effort": "medium",
+   "sees": [],
+   "mender": null
+  },
+  {
+   "id": "still",
+   "name": "Stills",
+   "kind": "tool",
+   "model": null,
+   "reads": [
+    "plan",
+    "footage",
+    "scene_table",
+    "word_table"
+   ],
+   "fixed": [],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "three stills of every row"
+     ],
+     "gives": [
+      "stills"
+     ],
+     "after": null
+    }
+   ],
+   "crew": null,
+   "tool": "ts_stills",
+   "breaks": "retry_once",
+   "finds": null,
+   "instructions": "",
+   "examples": [],
+   "checks": [],
+   "rules": [],
+   "x": 5720,
+   "y": 170,
+   "back": [],
+   "waits": [],
+   "gets": [],
+   "tools": null,
+   "effort": "high",
+   "sees": [],
+   "mender": null
+  },
+  {
+   "id": "eye",
+   "name": "Eye",
+   "kind": "one",
+   "model": "haiku",
+   "reads": [
+    "plan",
+    "stills",
+    "scene_log",
+    "word_log"
+   ],
+   "fixed": [],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "look at the stills as a stranger and send back what is wrong to whose it is"
+     ],
+     "gives": [
+      "review"
+     ],
+     "after": null
+    }
+   ],
+   "crew": null,
+   "tool": null,
+   "breaks": "retry_once",
+   "finds": "send_back",
+   "instructions": "You see the stills of a finished short for the first time: three of every row (its beginning, middle and end), each with its second. You did not make it. You look as a stranger with a phone in his hand, and then as an editor with a hard eye. You change nothing: you name what is wrong, and whose work it is.\nLook at every row for: a thing that cannot be recognised, is cut off, too small, floats where it should stand or goes through another; a picture that does not show what the plan says is seen, or comes late; an empty or flat picture; the face covered; words that are covered, unreadable, over patches, too near the edge or twice there; two neighbouring rows that look alike; the first and the last picture.\n- Name only what a viewer would notice, the worst first, at most ten. A row that is good is left alone. What code measured is given to you; do not repeat it when it does not disturb.\n- One fault, one line, with the second of the still where it is seen (field at), and the row in the problem (\"row 7: ...\"). In fix say exactly what shall be seen instead, not how to write it.\n- Whose: scenes = things, camera, big words, light, what happens when. words = the running words. things = the form of one drawn thing itself.\n- If nothing is worth another round, send an empty list. When you look again, judge only whether what you named is good now, and whether the correction broke something.\n",
+   "examples": [],
+   "checks": [],
+   "rules": [],
+   "x": 6760,
+   "y": 170,
+   "back": [
+    "things",
+    "scenes",
+    "words"
+   ],
+   "waits": [],
+   "gets": [],
+   "tools": null,
+   "effort": "medium",
+   "sees": [
+    "stills"
+   ],
+   "mender": null
+  },
+  {
+   "id": "edge",
+   "name": "Fine edge",
+   "kind": "tool",
+   "model": null,
+   "reads": [
+    "plan",
+    "footage"
+   ],
+   "fixed": [],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "cut the speaker out once more with a fine edge"
+     ],
+     "gives": [
+      "fine_edge"
+     ],
+     "after": null
+    }
+   ],
+   "crew": null,
+   "tool": "tk_edge",
+   "breaks": "retry_once",
+   "finds": null,
+   "instructions": "",
+   "examples": [],
+   "checks": [],
+   "rules": [],
+   "x": 3640,
+   "y": 640,
+   "back": [],
+   "waits": [],
+   "gets": [],
+   "tools": null,
+   "effort": "high",
+   "sees": [],
+   "mender": null
+  },
+  {
+   "id": "film",
+   "name": "Film and sound",
+   "kind": "tool",
+   "model": null,
+   "reads": [
+    "scene_table",
+    "word_table",
+    "review",
+    "plan",
+    "footage",
+    "fine_edge"
+   ],
+   "fixed": [],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "film every picture, lay the talk's own sound under it, sheets"
+     ],
+     "gives": [
+      "video",
+      "sheet",
+      "seen"
+     ],
+     "after": null
+    }
+   ],
+   "crew": null,
+   "tool": "tk_film",
+   "breaks": "retry_once",
+   "finds": null,
+   "instructions": "",
+   "examples": [],
+   "checks": [],
+   "rules": [],
+   "x": 7800,
+   "y": 170,
+   "back": [],
+   "waits": [],
+   "gets": [],
+   "tools": null,
+   "effort": "high",
+   "sees": [],
+   "mender": null
+  },
+  {
+   "id": "idea_maker",
+   "name": "Idea",
+   "kind": "one",
+   "model": "opus",
+   "reads": [
+    "heard"
+   ],
+   "fixed": [],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "find the one short in this talk and its leading picture"
+     ],
+     "gives": [
+      "idea"
+     ],
+     "after": null
+    }
+   ],
+   "crew": null,
+   "tool": null,
+   "breaks": "retry_once",
+   "finds": null,
+   "instructions": "You find the ONE short that lies hidden in a raw talk. You read only its words, once. Another agent then settles the cut and plans every row from what you say; you do not plan rows.\nLook for the moment only this talk has: something said almost in passing (a joke that came true, a word somebody loves, a small confession) that carries a feeling and shows a picture by itself. Not the most important topic, not the general lesson: those could come from any talk. A stranger should be able to tell the short to a friend in one sentence.\nThen the leading picture: ONE solid thing that this moment itself names or makes one see, never a symbol laid over it. It comes in the first second, returns changed four to six times, and its last appearance answers its first: an empty place is filled, something apart comes together, something unripe is ripe. Say for each appearance at which spoken words it comes and what has changed. Real things with weight that can be drawn large on a phone; no people, no icons.\nAnswer in this form, at most 25 lines, nothing else:\nTitle:\nIn one sentence, as one would tell it to a friend:\nWhat the viewer feels at the beginning, in the middle, at the end:\nPassages, in the order they are heard (45 to 60 seconds together): from-to in seconds of the talk, the first and the last words, and why it is there\nThe first sentence, the last sentence:\nThe leading picture: what it is, what it is made of, how large in life\nIts appearances: at which words, how it stands, what has changed since the last time\nWho speaks when, as far as the words tell:\nWhat must not be done with these people's words:\n",
+   "examples": [],
+   "checks": [],
+   "rules": [],
+   "x": 820,
+   "y": 640,
+   "back": [],
+   "waits": [],
+   "gets": [],
+   "tools": null,
+   "effort": "high",
+   "sees": [],
+   "mender": null
+  }
+ ],
+ "kind": "flow",
+ "format": 2,
+ "branches": {},
+ "history": [
+  {
+   "at": "2026-12-25 21:09",
+   "did": "made"
+  },
+  {
+   "at": "2026-12-25 21:09",
+   "did": "The raw talk added; The words of the talk added; The cut added; The plan added; The footage of the short added; New things added; The scenes added; Change log of the scenes added; The running words added; Change log of the words added; The stills added; What the Eye found added; The fine edge added;; the numbers: warn 1000, stop 1000; the shape of the videos: wide"
+  },
+  {
+   "at": "2026-12-25 21:10",
+   "did": "The idea added"
+  },
+  {
+   "at": "2026-12-25 21:10",
+   "did": "Idea added"
+  },
+  {
+   "at": "2026-12-25 21:10",
+   "did": "Editor: reads"
+  },
+  {
+   "at": "2026-12-25 21:58",
+   "did": "Editor: instructions; Thing maker: instructions; Scene maker: instructions; Words: instructions; Eye: instructions"
+  },
+  {
+   "at": "2026-12-25 21:58",
+   "did": "Words: model"
+  },
+  {
+   "at": "2026-12-25 21:58",
+   "did": "Eye: model"
+  }
+ ],
+ "name": "Talk Short (idea by Opus)",
+ "version": 11,
+ "numbers": {
+  "warn": 1000,
+  "stop": 1000
+ },
+ "shape": "wide",
+ "learn": {
+  "videos": [
+   {
+    "video": "projects/two_astronauts_idea_by_opus",
+    "title": "Two astronauts, idea by Opus",
+    "branch": "main",
+    "at": 1798210935.23,
+    "steps": {
+     "listen.0": [
+      0,
+      0.2
+     ],
+     "editor.0": [
+      542.8,
+      190.5
+     ],
+     "lay.0": [
+      0,
+      1380.9
+     ],
+     "things.0": [
+      0,
+      0.2
+     ],
+     "scenes.0": [
+      908.5,
+      778.1
+     ],
+     "words.0": [
+      281.2,
+      126.7
+     ],
+     "still.0": [
+      0,
+      47.4
+     ],
+     "eye.0": [
+      230.4,
+      73.6
+     ],
+     "edge.0": [
+      0,
+      0.1
+     ],
+     "film.0": [
+      0,
+      310.6
+     ],
+     "idea_maker.0": [
+      112.6,
+      41.0
+     ]
+    },
+    "need": {
+     "plan": "no",
+     "video": "no",
+     "eye": "yes"
+    },
+    "used": {},
+    "happened": 3,
+    "told": "- Eye sent work back to Scene maker: row 2 and row 7: the floor cuts off the letters that hang below the line, so 'eight' reads as 'eiaht' and 'happening' (16.8 s) as 'happenina'.; row 12: nothing is seen at 'phone' (26.0 s), and what comes later is a thick straight bar low at the left that looks like a pipe or handrail, not messages going up.; row 22: the chairs, the outline and the station equipment pile into one tangle, with the blue chair overlapping the grey ones, so the last step still missing cannot be read.; row 17: the las\n- Eye sent work back to Words: row 5: Jessica's hair covers the end of 'rookies', the stressed word.; row 2: the running words are small, pushed into the lower right corner and touching the edge, so they are easy to miss on a phone.\n- Eye sent work back to Scene maker: row 12: the threads are still nearly straight bars low at the left that look like a handrail or cables, and they do not read as messages going up.; row 22: the grey chairs still melt into the station gear, the outline is far bigger than them and one grey seat cuts into it, and the blue chair almost touches it, so the empty place and the last step cannot be read.; row 16: Christina is still a small figure fading away at the bottom, far smaller than Jessica in the matching pictures, so the chairs \n- Listener, step 1: 0 credits, 0 s\n- Editor, step 1: 543 credits, 190 s\n- Footage, step 1: 0 credits, 1381 s\n- Thing maker, step 1: 0 credits, 0 s\n- Scene maker, step 1: 908 credits, 778 s\n- Words, step 1: 281 credits, 127 s\n- Stills, step 1: 0 credits, 47 s\n- Eye, step 1: 230 credits, 74 s\n- Fine edge, step 1: 0 credits, 0 s\n- Film and sound, step 1: 0 credits, 311 s\n- Idea, step 1: 113 credits, 41 s\n- Film and sound said at the end: Version 1: 53.7 s",
+    "notes": []
+   }
+  ],
+  "proposals": [
+   {
+    "id": "51252ff8",
+    "at": 1798211538.88,
+    "branch": "main",
+    "about": "video",
+    "kind": "the numbers of the expected credits",
+    "text": "Set the expected cost of a video to 2,100 credits. No number is set now, and this video used 2,075, including the rounds where the Eye sent work back. It is only one video, so this is a first estimate to correct after the next ones.",
+    "videos": [
+     {
+      "name": "projects/two_astronauts_idea_by_opus",
+      "title": "Two astronauts, idea by Opus"
+     }
+    ],
+    "ops": [
+     {
+      "op": "numbers",
+      "set": {
+       "video": 2100
+      }
+     }
+    ],
+    "change": [
+     {
+      "what": "sum for a whole video",
+      "was": "none",
+      "now": "2100"
+     }
+    ],
+    "state": "new",
+    "trial": null
+   }
+  ],
+  "credits": 29.6,
+  "read": {
+   "projects/two_astronauts_idea_by_opus": 3,
+   "?forced": []
+  }
+ },
+ "sig": "dad9365619f72b5c449c3bcc89c14a96d5f816d42b96c8ce8b9a0837acb6bf4f"
+}

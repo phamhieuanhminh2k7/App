@@ -823,3 +823,6 @@ def st_moments(job, maker):
         a, b = max(1, min(x["a"], last)), max(1, min(x["b"], last)); F = sorted({round(a + (b - a) * k / 11) for k in range(12)}); f = os.path.join(d, f"Moment {x['n']} v{v} {safe_hash([a, b, x['ask']])}.jpg"); files.append(f); sheet([(os.path.join(small, f"f{q:05d}.jpg"), str(q)) for q in F], 4, 420, f, f"MOMENT {x['n']}, pictures {a} to {b} of the video (30 are one second), in their order. The green shape stands for the speaker, who is laid in later. THE QUESTION: {x['ask']}")
     return give(job, "\n".join(f"Moment {x['n']}: pictures {x['a']}-{x['b']}: {x['ask']}" for x in L), files, None, f"{len(L)} moments")
 import flow_tools_bench                                                       # one agent that makes the whole picture at its own workbench (research/inside the app/level)
+import flow_tools_talkshort                                                   # a short out of a raw talk, by an editor and a maker (research/inside the app/talk)
+import importlib, sys as _sys; importlib.reload(_sys.modules["flow_tools_talkshort"])      # so the route tools/fresh renews these boxes too
+import flow_tools_talkfew; importlib.reload(_sys.modules["flow_tools_talkfew"])      # the same short by the fewest agents (research/inside the app/breakdown few)

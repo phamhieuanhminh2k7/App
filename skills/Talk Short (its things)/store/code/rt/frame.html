@@ -1,0 +1,44 @@
+<!doctype html><meta charset=utf-8><meta name="camera" content="gpu"><body><script src="core.js"></script><script>
+// A steel frame that is put together round him. q.x: 0 what stands behind him, 1 what stands before him. t = film seconds
+RT(`
+#define CATCH
+#define KEYD normalize(vec3(-.45,.9,.9))
+#define KEYR .10
+#define STEPS 260
+#define FAR 40.
+#define SAFE .8
+#define OFF .004
+#define SHUTTER .034
+#define EMSTOP false
+const float HX=1.62,HY=1.72,DZ=2.2;float TT;
+float beam(vec3 p,vec3 a){ // I-profile, long axis x, half length a.x, half height a.y, half depth a.z
+ vec3 q=abs(p);float w=max(q.y-a.y,q.z-.016),f=max(abs(q.y-a.y+.014)-.014,q.z-a.z);return max(min(w,f),q.x-a.x);}
+float ease(float t0,float d){float u=clamp((TT-t0)/d,0.,1.);return 1.-pow(1.-u,3.);}
+vec2 map(vec3 p){vec2 r=vec2(1e9,0);
+ for(int i=0;i<5;i++){if(uQ.x>.5&&i>0)break;if(uQ.x<.5&&i==0)continue;float k=float(i);
+  float t0=i==0?14.90:i==1?14.70:i==2?14.52:i==3?14.34:14.18;vec3 q=p-vec3(0,0,-k*DZ);if(abs(q.z)>1.6&&i>0&&abs(p.z+k*DZ)>2.6){r.x=min(r.x,abs(q.z)-1.4);continue;}
+  float a=ease(t0,.20),b=ease(t0+.07,.20),c=ease(t0+.12,.22);
+  vec3 v=vec3(abs(q.x),q.yz);float s=sign(q.x);
+  // uprights fall from above
+  vec3 u=vec3(q.y-(1.-a)*7.*(s>0.?1.:1.25),v.x-HX,q.z);mn(r,beam(u,vec3(HY,.085,.075)),1.);
+  // beam above and sill come from the side
+  vec3 t=vec3(q.x+(1.-b)*8.,q.y-HY,q.z);mn(r,beam(t,vec3(HX+.10,.095,.075)),1.);
+  t=vec3(q.x-(1.-b)*8.,q.y+HY,q.z);mn(r,beam(t,vec3(HX+.10,.095,.075)),1.);
+  // plates with bolts in the corners
+  if(b>.98){vec3 g=vec3(v.x-HX+.10,abs(q.y)-HY+.10,abs(q.z)-.080);float pl=max(box(g,vec3(.21,.21,.010),.004),dot(g.xy,vec2(-.7071,-.7071))-.155);mn(r,pl,2.);
+   vec2 bo=abs(g.xy-vec2(.03,.03))-vec2(.09);mn(r,max(length(bo)-.022,abs(g.z)-.026),3.);
+   mn(r,length(vec3(v.x-HX,abs(q.y)-HY,abs(q.z)-.098))-.026*ss(t0+.2,t0+.3,TT),4.);}
+  // struts to the next frame behind
+  if(i<4){vec3 g=vec3(q.z+DZ*.5,abs(q.y)-HY,v.x-HX);g.x+=(1.-c)*9.;mn(r,beam(g,vec3(DZ*.5,.070,.055)),1.);
+   if(uQ.x<.5||true){vec3 A=vec3(HX,-HY,0.),B=vec3(HX,HY,-DZ);mn(r,(cap(v,A,mix(A,B,c),.024)),3.);B=vec3(HX,-HY,-DZ);A=vec3(HX,HY,0.);mn(r,(cap(v,A,mix(A,B,c),.024)),3.);}}
+ }
+ return r;}
+vec4 mat(float m,vec3 p,vec3 n){if(m<1.5)return vec4(vec3(.20)*(.75+.5*vn(p*vec3(3.,14.,3.))),.55);if(m<2.5)return vec4(vec3(.26),.6);if(m<3.5)return vec4(vec3(.32),.8);return vec4(.1,.3,.9,.0);}
+vec3 emit(float m,vec3 p,vec3 n){return m>3.5&&m<4.5?vec3(.8,2.6,6.):vec3(0);}
+vec3 env(vec3 d){return vec3(.020,.024,.034)+vec3(3.2,3.4,3.8)*ss(.86,.96,dot(d,normalize(vec3(.6,.75,.7))))+vec3(.5,1.1,2.6)*ss(.80,.95,dot(d,normalize(vec3(-.95,.15,-.2))));}
+vec3 keyc(vec3 p){return vec3(2.5,2.6,2.9);}
+vec3 fogf(vec3 c,float t,vec3 d){return c*mix(1.,.30,ss(8.,18.,t));}
+void cam(float t,out vec3 ro,out vec3 ta,out float fov,out float roll,out float ap,out float fd){TT=t;
+ float z=.04*(t-14.);ro=vec3(-2.6,.30,8.0-z);ta=vec3(1.05,-.28,0.);fov=.62;roll=0.;ap=0.;fd=8.;}
+`,{spp:60,fov:'.66',tiles:8,heavy:true});
+</script>

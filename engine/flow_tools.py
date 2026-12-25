@@ -111,8 +111,9 @@ def state_file(run, home):
 
 # ---------- the tools ----------
 TOOLS = {}
-def tool(i, about, notes=False):
-    def f(fn): TOOLS[i] = {"fn": fn, "about": about, "notes": notes}; return fn
+def tool(i, about, notes=False, faults=False):
+    """notes: it reads the owner's notes; faults: also what a reviewer sends back (an agent of its own behind a tool step)"""
+    def f(fn): TOOLS[i] = {"fn": fn, "about": about, "notes": notes, "faults": faults}; return fn
     return f
 RUNS_CODE = False                                                             # a file of tools that runs what an agent wrote (code, a page, a command) says True here. One that has exec or eval in it counts as such without saying so
 def runs_code(i):

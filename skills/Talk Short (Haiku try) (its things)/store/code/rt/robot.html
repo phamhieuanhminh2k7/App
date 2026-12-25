@@ -1,0 +1,64 @@
+<!doctype html><meta charset=utf-8><meta name="camera" content="gpu"><body><script src="core.js"></script><script>
+RT(`
+#define CATCH
+#define KEYD normalize(vec3(-.7,.9,.9))
+#define KEYR .25
+#define STEPS 200
+#define FAR 14.
+#define EMSTOP false
+// 1 shell 2 joint 3 visor 4 eye 5 light trim
+float grv(float d,float a,float w){return max(d,-(max(abs(a)-w,-(d+.006))));}
+vec2 robot(vec3 p){
+ vec3 q=vec3(abs(p.x),p.yz);vec2 r=vec2(1e9,0);float d;
+ // head
+ vec3 h=p-vec3(0,1.625,0);vec3 hq=vec3(abs(h.x),h.yz);
+ d=ell(h-vec3(0,.012,-.004),vec3(.092,.118,.104));d=smin(d,box(h-vec3(0,-.060,.022),vec3(.052,.046,.058),.03),.04);
+ float vis=smax(ell(h-vec3(0,.012,.014),vec3(.083,.080,.098)),-(h.z-.028),.01);
+ float fr=max(abs(h.y-.012)-.036,q.x-.079);fr=smax(fr,-(h.z-.02),.01);
+ float sh=smax(d,-max(fr,-(d+.012)),.006);sh=grv(sh,h.y+.052,.0016);sh=grv(sh,h.x*step(.05,h.y),.0012);
+ mn(r,sh,1.);mn(r,max(d+.007,fr-.004),3.);
+ vec3 e=hq-vec3(.034,.014,.0905);mn(r,length(e*vec3(1.,1.15,1.4))-.0125,4.);
+ d=length(vec2(length(hq.yz-vec2(.0,-.01)),max(hq.x-.099,0.)))-.026;d=max(d,abs(hq.x-.092)-.012);mn(r,d-.002,2.);d=max(length(hq.yz-vec2(0,-.01))-.014,abs(hq.x-.103)-.006);mn(r,d,1.);
+ mn(r,cone(h,vec3(.0,.11,0),vec3(.0,.185,-.01),.006,.0025),2.);mn(r,length(h-vec3(0,.188,-.01))-.0065,4.);
+ // neck
+ d=length(p.xz-vec2(0,-.008))-.040-.004*sin(p.y*190.);d=max(d,abs(p.y-1.485)-.06);mn(r,d*.8,2.);
+ // chest
+ float ty=ss(1.12,1.40,p.y);vec3 c=p-vec3(0,1.295,0);
+ d=box(vec3(c.x/mix(.80,1.08,ty),c.y,c.z/mix(.86,1.05,ty)),vec3(.172,.142,.102),.066)*.85;
+ d=smin(d,ell(q-vec3(.075,1.345,.066),vec3(.085,.070,.052)),.035);
+ d=smax(d,-(length(p.xz-vec2(0,-.008))-.058+max(0.,1.42-p.y)*.4),.012);
+ d=grv(d,p.x,.0014);d=grv(d,p.y-1.255+.12*q.x,.0017);d=grv(d,q.x-.128-.1*(p.y-1.25),.0013);
+ mn(r,d,1.);{vec3 l=p-vec3(0,1.315,.118);float g=max(length(l.xy)-.019,abs(l.z)-.012);mn(r,g-.002,2.);g=max(length(l.xy)-.010,abs(l.z)-.0165);mn(r,g,4.);}
+ // belly
+ d=length(vec2(p.x*.92,p.z*1.2))-.098-.0045*cos((p.y-1.07)*165.);d=max(d,abs(p.y-1.075)-.105);mn(r,d*.75,2.);
+ d=box(p-vec3(0,1.075,.070),vec3(.030,.062,.022),.012);mn(r,d,1.);
+ // pelvis
+ d=box(p-vec3(0,.945,0),vec3(.128,.056,.088),.045);d=smin(d,cone(p,vec3(0,.93,.01),vec3(0,.85,.01),.062,.040),.04);d=smax(d,-(length(q-vec3(.112,.865,.0))-.083),.01);d=grv(d,p.y-.955,.0015);mn(r,d,1.);
+ // arms
+ vec3 s=vec3(.252,1.375,-.002),el=vec3(.292,1.115,-.012),w=vec3(.300,.880,.040);
+ mn(r,cap(q,vec3(.17,1.375,0),s,.036),2.);
+ d=length(q-s)-.070;d=smax(d,-(q.x-.198),.01);d=grv(d,dot(q-s,normalize(vec3(1.,.5,0))) -.028,.0015);mn(r,d,1.);
+ d=cone(q,mix(s,el,.30),mix(s,el,.83),.047,.041);mn(r,d,1.);mn(r,cap(q,s,el,.031),2.);
+ mn(r,length(q-el)-.040,2.);{vec3 l=q-el;d=max(length(l.yz)-.026,abs(l.x)-.046)-.002;mn(r,d,1.);}
+ d=cone(q,mix(el,w,.20),mix(el,w,.86),.047,.034);d=grv(d,dot(q-mix(el,w,.70),normalize(w-el)),.0016);mn(r,d,1.);mn(r,cap(q,el,w,.024),2.);
+ // hand
+ {vec3 h=q-vec3(.303,.815,.050);d=box(h,vec3(.016,.036,.032),.013);mn(r,d,1.);
+  for(int i=0;i<4;i++){float f=float(i);vec3 a=vec3(-.002,-.036,.024-.016*f),m=a+vec3(-.004,-.034,.002),b=m+vec3(-.016,-.026,0);mn(r,min(cap(h,a,m,.0076),cap(h,m,b,.0068)),2.);}
+  mn(r,min(cap(h,vec3(-.004,.012,.030),vec3(-.012,-.016,.046),.0085),cap(h,vec3(-.012,-.016,.046),vec3(-.018,-.040,.044),.0072)),2.);}
+ // legs
+ vec3 hp=vec3(.110,.870,0),kn=vec3(.120,.495,.012),an=vec3(.124,.105,-.012);
+ mn(r,length(q-hp)-.066,2.);d=cone(q,mix(hp,kn,.16),mix(hp,kn,.82),.078,.057);d=smin(d,ell(q-vec3(.114,.72,.030),vec3(.052,.13,.056)),.03);d=grv(d,q.y-.655+.1*(q.x-.1),.0017);d=grv(d,(q.x-.150)*step(.0,q.z),.0012);mn(r,d,1.);
+ mn(r,cap(q,hp,an,.034),2.);mn(r,length(q-kn)-.050,2.);{vec3 l=q-kn;d=max(length(l.yz)-.033,abs(l.x)-.058)-.002;mn(r,d,1.);d=box(l-vec3(0,.0,.044),vec3(.034,.042,.014),.012);mn(r,d,1.);}
+ d=cone(q,mix(kn,an,.18),mix(kn,an,.84),.060,.041);d=smin(d,ell(q-vec3(.122,.34,-.032),vec3(.042,.10,.040)),.03);d=grv(d,q.y-.185,.0017);mn(r,d,1.);
+ mn(r,length(q-an)-.036,2.);
+ {vec3 f=q-vec3(.126,.045,.040);d=box(f-vec3(0,-.006,.012),vec3(.043,.030,.105),.026);d=smax(d,(f.y-.026+(f.z-.0)*.30),.015);d=grv(d,f.z-.058,.0015);mn(r,d,1.);mn(r,box(f-vec3(0,-.036,.012),vec3(.045,.008,.108),.006),2.);}
+ return r;}
+vec2 map(vec3 p){return robot(p);}
+vec4 mat(float m,vec3 p,vec3 n){return m<1.5?vec4(vec3(.60),.45):m<2.5?vec4(vec3(.050),.35):m<3.5?vec4(vec3(.012),1.):vec4(.3,.6,.8,.2);}
+vec3 emit(float m,vec3 p,vec3 n){return m>3.5&&m<4.5?vec3(.25,1.1,2.1):vec3(0);}
+vec3 env(vec3 d){return vec3(.36,.37,.40)*(.35+.9*max(d.y,0.))+vec3(2.6)*ss(.80,.95,dot(d,normalize(vec3(.95,.45,-.55))))+vec3(.9)*ss(.86,.93,dot(d,normalize(vec3(-.5,.35,.9))));}
+vec3 keyc(vec3 p){return vec3(1.75);}
+void cam(float t,out vec3 ro,out vec3 ta,out float fov,out float roll,out float ap,out float fd){
+ float a=uQ.x;ro=vec3(sin(a)*8.,1.25,cos(a)*8.);ta=vec3(0,.935,0);fov=.250;roll=0.;ap=0.;fd=8.;}
+`,{spp:160,fov:'.25'});
+</script>

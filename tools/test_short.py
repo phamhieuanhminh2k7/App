@@ -62,6 +62,24 @@ J2 = Job(); J2.have = {**J.have, "plan": PLAN, "places": "def place_yard(p):\n  
 FL = M.compiled([{"do": "shot", "n": 1, "i": 0, "first": 1, "last": 20, "code": "def shot_01(f, s):\n    s.block('a', 'stone', (0, 0, 0))\n    s.cam((0, 2, -5), (6 if f == 1 else f * .01, 1, 0))"}])[0]; t("a first picture with a view of its own takes the view of the second", FL["frames"][0]["cam"] == FL["frames"][1]["cam"], FL["frames"][0])
 f = S.ms_anim(J, {**out, "shots": CODE.replace("s.shoot([(-.5, 0, 0), (.5, 1, 0)], side=mix(0, 9, lin(f, 31, 60)))", "s.shoot([(-9, 0, 0), (9, 1, 0)], side=mix(0, 9, lin(f, 31, 60))) if f > 40 else s.shoot([(-.5, 0, 0), (.5, 1, 0)])")}); t("a thing that is a dot on its word is sent back, though it was large before", any("Shot 2" in x and "a dot on a phone" in x for x in f), f)
 c = json.loads(S.ms_fx_right(J, {"effects": json.dumps({"do": "counter", "start": 0, "end": 64, "from": 5, "to": 30, "hold": 28})})["effects"]); t("a count stands on its last value for 20 pictures", c["to"] - c["hold"] >= 20 and c["to"] <= 60, c); f = S.ms_fx(J, {"effects": "Received: ok\n" + json.dumps({"do": "counter", "start": 0, "end": 64, "from": 2, "to": 58, "hold": 30, "y": 90, "size": 6})}); t("a count beside a label of the same number is refused", any("same number" in x for x in f), f)
+# ---------- a thing is drawn only when its own spot is in the picture (video 5 was empty from 40 blocks up), and no film without its subtitles (video 6) ----------
+import re
+from flow import Broke
+def job_of(body, last=20): return M.compiled([{"do": "shot", "n": 1, "i": 0, "first": 1, "last": last, "code": "def shot_01(f, s):\n" + "".join(f"    {l}\n" for l in body)}])[0]
+up = lambda r: [float(m[1]) - M.G for x in r.get("made", []) if (m := re.match(r"summon \w+_display \S+ (\S+) ", x))]
+HI = job_of(["s.block('cube', 'gold_block', (0, 40, 0))", "s.man('he', (2, 40, 0))", "s.cam((0, 41, -6), (0, 41, 0))"]); t("a thing 40 blocks up is summoned at the height the camera aims at, not above the ground", up(HI) and all(abs(h - 41) < 1 for h in up(HI)) and M.unseen(HI["made"], HI["frames"]) == [], (HI.get("error"), up(HI)[:4]))
+gold = next(m for x in HI["frames"][0]["cmds"] if "_cube," in x and (m := M.DRAWN.match(x))); t("  ... and its drawing still ends where it was asked for", abs(up(HI)[0] + float(gold[3]) - 40) < .002, (up(HI)[0], gold.groups()))
+LOW = job_of(["s.block('cube', 'gold_block', (0, 0, 0))", "s.cam((0, 2, -6), (0, 1, 0))"]); t("near the ground everything stays as it was", up(LOW) == [2.0] and not any(c.startswith("tp ") for x in LOW["frames"] for c in x["cmds"]), up(LOW))
+DROP = job_of(["y = 40 - 2 * (f - 1)", "s.block('cube', 'gold_block', (0, y, 0))", "s.cam((0, y + 1, -6), (0, y, 0))"]); mv = [c for x in DROP["frames"] for c in x["cmds"] if c.startswith("tp ")]; t("falling with the camera: the spot follows in steps, and every picture draws it", 2 <= len(mv) <= 10 and M.unseen(DROP["made"], DROP["frames"]) == [], (DROP.get("error"), mv))
+SIDE = job_of(["s.block('cube', 'gold_block', (40, 0, 0))", "s.cam((40, 2, -6), (40, 1, 0))"]); t("far to the side too", M.unseen(SIDE["made"], SIDE["frames"]) == [] and "error" not in SIDE, SIDE.get("error"))
+cube = f"{M.TAG}_cube"; old = [f'summon block_display 5700.500 {M.G + 2:.3f} 0.500 {{Tags:["{M.TAG}","{cube}"],x}}']; fr = [{"f": 7, "cam": [5700.5, M.G + 40, -6, 0, 0], "fov": 45, "cmds": [f"data merge entity @e[tag={cube},limit=1] {{transformation:{{translation:[0.0000f,39.0000f,0.0000f],scale:[1.0000f,1.0000f,1.0000f]}}}}"]}]; t("the job as the kit wrote it before is refused by the check", M.unseen(old, fr) == [(7, "cube")], M.unseen(old, fr))
+class Cut(Job):
+    run = types.SimpleNamespace(A={"subtitles": {"name": "Subtitles"}}, maker_of={"subs": ("subtitles", 0)})
+WD, _ = M.words_of(J)
+def cut(text):
+    try: S.all_subtitled(Cut(), *S.subs_of(text, WD, 60), WD); return ""
+    except Broke as e: return str(e)
+t("the Cut makes no film when no subtitle can be read, and names the agent", "Subtitles" in cut("One gold / row 62") and "no line" in cut("One gold / row 62"), cut("One gold / row 62")); t("  ... nor when words are missing", "covers 1 of the 4 words" in cut("One | 62"), cut("One | 62")); t("  ... every word covered: it works, also with 62%", cut("One gold | 62%\nblock falls. | 62") == "")
 from PIL import Image
 import numpy as np
 sm = os.path.join(BOX, "small"); os.makedirs(sm); rng = np.random.default_rng(1); base = np.kron(rng.integers(0, 255, (40, 23)), np.ones((16, 16))).astype(np.uint8)[:640, :360]

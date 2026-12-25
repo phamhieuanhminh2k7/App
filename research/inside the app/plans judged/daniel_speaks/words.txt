@@ -1,0 +1,57 @@
+THE FOOTAGE (what a look at the stills would tell you): one man, Daniel, in one still view, head and chest, black shirt with a small logo, pale ceiling and plain room behind him; he speaks slowly with long pauses and smiles at times.
+
+THE FORM of the plan (exactly this):
+Title: ...
+The thought: ...
+The feeling: ...
+The passages: (first and last words of each passage with their seconds in the talk, in the order of the short)
+
+| row | seconds | sentence | what the viewer feels or understands | speaker | picture | why this sentence needs it | stressed word | comes and goes |
+|---|---|---|---|---|---|---|---|---|
+(one row per moment; seconds counted in the SHORT, from 0.00, worked out from the word seconds; total 45 to 60)
+
+What stays the same: ...
+Sounds and music: ... (or none)
+
+THE WORDS (word@second it begins)
+Okay.@0.47 (ends 1.10)
+Hi,@1.90 my@3.43 name@3.64 is@4.67 Daniel.@4.88 (ends 5.32)
+I@7.34 am@7.52 from@7.96 the@8.75 United@8.90 States@9.20 of@10.15 America,@10.34 and@13.29 I@13.80 am@14.28 speaking@14.72 the@15.40 English@16.25 language.@17.02 (ends 17.74)
+I@20.57 learned@20.74 this@21.20 language@21.60 from@22.14 my@22.75 parents@23.31 as@23.76 well@24.61 as@25.06 my@25.45 community.@25.97 (ends 26.70)
+I@28.72 will@29.82 teach@29.98 you@30.32 some@30.80 words@31.36 and@32.40 phrases@32.73 in@33.18 this@33.88 language.@34.18 (ends 34.73)
+Hello!@36.67 (ends 37.88)
+My@40.17 name@41.26 is@42.19 Daniel.@42.95 (ends 43.36)
+What@45.73 is@45.86 your@46.35 name?@46.78 (ends 47.24)
+Nice@49.71 to@50.44 meet@50.78 you.@51.00 (ends 51.58)
+How@54.19 are@54.38 you?@54.72 (ends 55.08)
+I'm@58.96 learning@59.99 English.@60.80 (ends 61.26)
+Thank@64.18 you!@64.42 (ends 64.96)
+Good@67.00 luck!@67.20 (ends 67.54)
+I@69.05 miss@69.50 you.@69.78 (ends 70.30)
+There's@71.86 more.@72.10 (ends 75.38)
+I@75.61 love@76.44 you!@76.82 (ends 77.36)
+Happy@79.74 birthday!@80.16 (ends 80.88)
+every@84.36 language@84.80 in@85.78 the@86.50 world@87.06 my@90.98 favorite@92.18 word@93.08 in@94.11 English@94.62 is@96.05 cherries@97.21 which@101.64 means@101.84 a@102.48 small@103.94 fruit@104.60 that@106.65 is@106.94 delicious.@107.68 (ends 108.70)
+I@112.85 hope@113.52 you@113.88 enjoyed@114.22 hearing@114.78 some@115.18 words@115.56 and@116.00 phrases@116.42 in@116.82 my@117.42 language.@117.70 (ends 118.22)
+Okay,@119.37 I'm@120.61 gonna@120.76 do@120.90 this@121.20 a@121.82 second@122.02 time@122.22 because@122.62 I@122.98 think@123.34 Maybe@123.53 I@123.70 didn't@123.86 pause@124.08 enough@124.54 the@124.98 first@125.38 time.@125.52 (ends 125.73)
+Okay.@127.24 (ends 127.54)
+Hi.@130.72 (ends 131.16)
+My@132.00 name@132.64 is@133.08 Daniel.@133.90 (ends 134.38)
+I@137.52 am@137.72 from@137.94 the@138.82 United@138.94 States@139.32 of@139.84 America.@140.16 (ends 140.84)
+And@143.67 I@143.80 am@144.24 speaking@144.62 the@145.22 English@145.92 language.@146.78 (ends 147.58)
+I@151.02 learned@152.06 this@152.54 language@152.82 from@153.30 my@153.72 parents,@154.04 my@154.98 family,@155.26 and@156.23 my@156.44 neighbors@156.68 and@157.08 at@157.56 school.@157.82 (ends 158.22)
+I@162.25 will@162.44 teach@162.64 you@162.88 some@163.26 words@163.72 and@164.54 phrases@164.72 in@165.72 this@165.98 language.@166.42 (ends 166.73)
+Hello,@170.32 hello.@172.20 (ends 172.90)
+My@177.04 name@177.26 is@177.76 Daniel.@178.21 (ends 178.85)
+What@180.78 is@181.64 your@181.84 name?@182.14 (ends 182.70)
+Nice@186.66 to@187.00 meet@187.28 you.@187.58 (ends 188.14)
+How@191.90 are@192.10 you?@192.40 (ends 192.82)
+I'm@198.34 learning@199.50 English.@200.16 (ends 204.36)
+Thank@205.06 you.@205.30 (ends 205.88)
+Good@209.03 luck.@209.52 (ends 209.90)
+I@213.41 miss@213.56 you.@213.94 (ends 217.45)
+I@217.81 love@217.96 you.@218.28 (ends 221.96)
+Happy@222.24 birthday!@222.62 (ends 223.30)
+Every@227.80 language@228.24 in@229.10 the@229.82 world.@230.14 (ends 230.90)
+My@235.66 favorite@235.94 word@236.46 in@237.02 English@237.34 is@237.96 cherries,@238.99 which@242.59 means@242.82 a@243.58 delicious@244.14 small@244.68 fruit@245.60 that@247.09 grows@247.45 on@247.68 trees@248.22 and@248.78 has@249.46 big@250.31 seeds.@250.56 (ends 255.34)
+Hope@255.76 you@256.02 enjoyed@256.42 hearing@257.08 some@257.56 words@258.00 and@258.50 phrases@259.06 in@259.48 my@260.12 language.@261.15 (ends 261.62)

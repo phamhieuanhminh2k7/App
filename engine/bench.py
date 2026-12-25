@@ -9,7 +9,13 @@ import base64, concurrent.futures, glob, hashlib, io, json, math, os, re, shutil
 import safe, places
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); W, H = 1920, 1080; WIDE = 1560
 class No(ValueError): """the agent asked for something that cannot be: told to it in plain words"""
-def home(video): d = os.path.join(places.STATE, "level test", re.sub(r"[^\w \-().]", "_", os.path.basename(str(video)))); os.makedirs(d, exist_ok=True); return d
+EXTRA, LINES, REMIND = {}, {}, 25                                              # another bench on the same tools (engine/bench_talk.py) adds its own here: its tools, the words over its pictures, after how many calls the record is asked for
+def home(video, agent=None):
+    """agent: a video of raw talk has a bench for each agent (engine/bench_talk_work.py made its folder)"""
+    n = re.sub(r"[^\w \-().]", "_", os.path.basename(str(video))); t = os.path.join(places.STATE, "talk short", n, str(agent or ""))
+    if agent and os.path.isdir(t): return t
+    d = os.path.join(places.STATE, "level test", n); os.makedirs(d, exist_ok=True); return d
+def dims(d): S = safe.read_json(os.path.join(d, "bench.json"), {}) or {}; return int(S.get("w") or W), int(S.get("h") or H)
 
 s_, n_, b_ = {"type": "string"}, {"type": "number"}, {"type": "boolean"}; many = {"type": "array", "items": n_, "maxItems": 16}
 WHEN = {"at": {**many, "description": "seconds, each one picture (at most 16)"}, "from": {**n_, "description": "with to: consecutive pictures, to see how something moves"}, "to": n_, "count": {**n_, "description": "how many pictures between from and to (at most 16; left out: every picture of the film, as far as 16 go)"}, "crop": {**many, "description": "[x, y, width, height] in the 1920 x 1080 picture: only that part, enlarged"}, "large": {**b_, "description": "each picture for itself and as large as it can be seen (at most 4)"}}
@@ -22,7 +28,7 @@ TOOLS = [
     spec("write", "Write a file of your page's folder, whole. The film's page is index.html; as many other files (.js, .css, .json, .svg, .html) as you like, in folders too.", ["file", "text"], file=s_, text=s_),
     spec("change", "Change places in a file: each old text must be there exactly once (or say all).", ["file", "changes"], file=s_, changes={"type": "array", "items": {"type": "object", "required": ["old", "new"], "properties": {"old": s_, "new": s_, "all": b_}}}),
     spec("draw", "Makes picture files (PNG, see-through where the page draws nothing) from a page of yours, once, so that the film only has to show them: for what is too heavy to be computed for every picture of the film, like a lit thing in three dimensions. "
-         "page: the file; to: the name of the PNG; width, height; query: what stands behind the ? of its address; at: several seconds for seek(t), then to gets a number for each (name_000.png, name_001.png ...). many: a list of {to, width, height, query, at} from the same page. You are shown what came out.", ["page"], page=s_, to=s_, width=n_, height=n_, query=s_, at={"type": "array", "items": n_, "maxItems": 240}, many={"type": "array", "items": {"type": "object"}, "maxItems": 24}),
+         "page: the file; to: the name of the PNG; width, height; query: what stands behind the ? of its address; at: several seconds for seek(t), then to gets a number for each (name_000.png, name_001.png ...); first: the number the first of them gets. One call has 10 minutes: try one picture first and see how long it takes. many: a list of {to, width, height, query, at} from the same page. You are shown what came out.", ["page"], page=s_, to=s_, width=n_, height=n_, query=s_, first=n_, at={"type": "array", "items": n_, "maxItems": 240}, many={"type": "array", "items": {"type": "object"}, "maxItems": 24}),
     spec("shelf", "Finished pictures of grey clay things that the app has (PNG, see-through). Nobody has to use them. No names: you see the shelf. names: these are copied into your page's folder, into shelf/.", names={"type": "array", "items": s_}),
     spec("look", "See your own picture at any second, the way it will be filmed, with the reference's picture of the same second above it (beside: false = only yours). Same ways to ask as for the reference. who: black = the version with the black place.", **WHEN, beside=b_, who={"enum": ["green", "black"]}),
     spec("film", "Films every picture of your page, whole or from second to second (about 1 to 2 minutes for the whole when a picture is light), and tells what code saw in them: standstills, single wrong pictures, empty ones, letters cut off by the edge. After it, look is fast until you change a file. What is filmed is kept: called again it goes on where it was.", **{"from": n_, "to": n_}),
@@ -76,8 +82,9 @@ def jpg(d, im, what):
     b = io.BytesIO(); im.save(b, "JPEG", quality=88); L = os.path.join(d, "looked"); os.makedirs(L, exist_ok=True); n = len(os.listdir(L)) + 1
     with open(os.path.join(L, f"{n:04d} {what}.jpg"), "wb") as h: h.write(b.getvalue())
     return b.getvalue()
-def cropped(f, c):
+def cropped(f, c, size=(W, H)):
     from PIL import Image
+    W, H = size
     im = Image.open(f).convert("RGB")
     if im.size != (W, H): im = im.resize((W, H), Image.LANCZOS)
     if c:
@@ -86,23 +93,26 @@ def cropped(f, c):
     return im
 def shown(d, rows, F, a, what):
     """rows: [(name, {picture number: file})] -> the pictures the agent sees"""
-    fps = safe.read_json(os.path.join(d, "bench.json"), {})["fps"]; c = a.get("crop"); cell = lambda name, P, f: (cropped(P[f], c), f"{name} {f / fps:.2f} s")
-    if a.get("large") or len(F) == 1: return [jpg(d, board([[cell(n, P, f)] for n, P in rows], 1, WIDE if len(rows) == 1 else 1240), what) for f in F[:4]]
-    cols = min(len(F), 2 if len(F) in (2, 4) and len(rows) == 1 else 3 if len(F) <= 6 or len(F) == 9 else 4); w = WIDE // cols - 4; out = []; step = cols * (4 if len(rows) == 1 else 2)
+    fps = safe.read_json(os.path.join(d, "bench.json"), {})["fps"]; c = a.get("crop"); size = dims(d); up = size[1] > size[0]; cell = lambda name, P, f: (cropped(P[f], c, size), f"{name} {f / fps:.2f} s")
+    if a.get("large") or len(F) == 1: return [jpg(d, board([[cell(n, P, f)] for n, P in rows], 1, (820 if up and not (c and c[2] > c[3]) else WIDE) if len(rows) == 1 else 620 if up else 1240), what) for f in F[:4]]
+    cols = min(len(F), 2 if len(F) in (2, 4) and len(rows) == 1 else 3 if len(F) <= 6 or len(F) == 9 else 4)
+    if up: cols = min(len(F), 4 if len(F) in (4, 7, 8) else 6 if len(F) > 8 else 5)
+    w = WIDE // cols - 4; out = []; step = cols * ((3 if up else 4) if len(rows) == 1 else 2)
     for k in range(0, len(F), step): out.append(jpg(d, board([[cell(n, P, f) for f in F[i:i + cols]] for i in range(k, min(k + step, len(F)), cols) for n, P in rows], cols, w), what))
     return out
 
 # ---------- the camera ----------
-def camera(d, page, shots, w=W, h=H, who="", clear=False, probe=0, query="", moves=False, wait=900):
-    """shots: [{t, file}] -> {ms, said, letters}"""
+def camera(d, page, shots, w=None, h=None, who="", clear=False, probe=0, query="", moves=False, wait=900, measure=()):
+    """shots: [{t, file}] -> {ms, said, letters, measured}. measure: seconds for which the page's own window.measure(t) is asked, before the pictures"""
     import tempfile
+    t0 = time.time(); w, h = w or dims(d)[0], h or dims(d)[1]
     with open(page, encoding="utf-8", errors="replace") as q: gpu = bool(re.search(r"<meta[^>]+name=[\"']camera[\"'][^>]+gpu", q.read(20000)))
-    f = os.path.join(tempfile.gettempdir(), f"bench_{os.getpid()}_{time.time_ns()}.json"); safe.write_json(f, {"page": page, "w": int(w), "h": int(h), "who": who, "clear": clear, "gpu": gpu, "probe": probe, "query": query, "moves": moves, "shots": shots}, None)
+    f = os.path.join(tempfile.gettempdir(), f"bench_{os.getpid()}_{time.time_ns()}.json"); safe.write_json(f, {"page": page, "w": int(w), "h": int(h), "who": who, "clear": clear, "gpu": gpu, "probe": probe, "query": query, "moves": moves, "shots": shots, "measure": list(measure), "by": os.getpid()}, None)
     q = subprocess.Popen(["node", os.path.join(HERE, "bench_shot.mjs"), f], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="replace", creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
     try: o, e = q.communicate(timeout=max(5, wait)); p = subprocess.CompletedProcess([], q.returncode, o, e)
     except subprocess.TimeoutExpired:                                          # with the browser it started
         subprocess.run(["taskkill", "/T", "/F", "/PID", str(q.pid)], capture_output=True) if os.name == "nt" else q.kill(); q.communicate()
-        raise No(f"the pictures were not done in {wait} seconds: the page is too heavy. Draw heavy things once with draw, and only show them in the film")
+        n = sum(os.path.isfile(s["file"]) and os.path.getmtime(s["file"]) >= t0 for s in shots); raise No(f"the time was up after {wait / 60:.0f} minutes: {n} of {len(shots)} pictures are done and lie in the folder ({wait / max(1, n):.0f} seconds each)" + (f". Ask again only for the ones that are missing: the first is {os.path.basename(shots[n]['file'])}" if 0 < n < len(shots) else "") + ". Fewer rays, a smaller picture or fewer pictures make it quicker; a page that is filmed only shows what draw has drawn")
     finally: os.remove(f)
     try: r = json.loads(p.stdout.strip().splitlines()[-1])
     except (ValueError, IndexError): raise No("the browser broke: " + (p.stderr or "")[-400:])
@@ -156,7 +166,7 @@ def seen_by_code(P, letters, fps):
     return out
 
 # ---------- the tools ----------
-def reference(d, a): F = seconds_of(d, a); return say(f"The reference, {len(F)} picture{'s' * (len(F) > 1)}.", *shown(d, [("reference", ref_pictures(d, F))], F, a, "reference"))
+def reference(d, a): F = seconds_of(d, a); return say(f"{LINES.get('reference', 'The reference')}, {len(F)} picture{'s' * (len(F) > 1)}.", *shown(d, [(LINES.get("reference", "reference"), ref_pictures(d, F))], F, a, "reference"))
 def words(d, a):
     S = safe.read_json(os.path.join(d, "bench.json"), {}); L = safe.read_json(S["words"], []); x, y = float(a.get("from") or 0), float(a.get("to") or 1e9); return say("\n".join(f"{b:.2f}-{e:.2f}  {w}" for w, b, e, *_ in L if e >= x and b <= y) or "nothing is said there")
 def files(d, a): return say("\n".join(f"{f}  {os.path.getsize(os.path.join(d, 'page', f)):,} bytes" for f in page_files(d)) or "nothing yet")
@@ -189,13 +199,13 @@ def draw(d, a):
             to = str(x.get("to") or ""); w, h = int(x.get("width") or a.get("width") or 1000), int(x.get("height") or a.get("height") or 1000); at = x.get("at") or None
             if not to.lower().endswith(".png"): raise No("to is the name of a PNG, like things/tower.png")
             if w * h > 16_000_000: raise No("that is too large: at most 16 million points")
-            base = inside(d, to); os.makedirs(os.path.dirname(base), exist_ok=True); shots = [{"t": t, "file": f"{base[:-4]}_{k:03d}.png"} for k, t in enumerate(at)] if at else [{"t": 0, "file": base}]
-            r = camera(d, page, shots, w, h, clear=True, query=str(x.get("query") or ""), wait=900 - (time.time() - t0)); said += [q for q in r["said"] if q not in said]; made += [s["file"] for s in shots]
+            base = inside(d, to); os.makedirs(os.path.dirname(base), exist_ok=True); shots = [{"t": t, "file": f"{base[:-4]}_{k:03d}.png"} for k, t in enumerate(at, int(x.get("first") or a.get("first") or 0))] if at else [{"t": 0, "file": base}]
+            r = camera(d, page, shots, w, h, clear=True, query=str(x.get("query") or ""), wait=600 - (time.time() - t0)); said += [q for q in r["said"] if q not in said]; made += [s["file"] for s in shots]
     cells = []
     for f in made if len(made) <= 12 else [made[round(k * (len(made) - 1) / 11)] for k in range(12)]:
         im = Image.open(f).convert("RGBA"); q = Image.new("RGBA", im.size, (150, 150, 158, 255)); q.alpha_composite(im); q = q.convert("RGB"); q.thumbnail((900, 900)); z = Image.new("RGB", (900, 900), (90, 90, 96)); z.paste(q, ((900 - q.width) // 2, (900 - q.height) // 2)); cells.append((z, os.path.relpath(f, os.path.join(d, "page")).replace("\\", "/")))
     cols = 1 if len(cells) == 1 else 2 if len(cells) in (2, 4) else 3 if len(cells) <= 9 else 4
-    return say(f"{len(made)} picture{'s' * (len(made) > 1)} drawn: {', '.join(c[1] for c in cells)}" + (" ..." if len(made) > len(cells) else "") + ("\nThe page said: " + " | ".join(said) if said else ""), jpg(d, board([cells[k:k + cols] for k in range(0, len(cells), cols)], cols, 900 if cols == 1 else WIDE // cols - 4), "drawn"))
+    return say(f"{len(made)} picture{'s' * (len(made) > 1)} drawn in {time.time() - t0:.0f} seconds: {', '.join(c[1] for c in cells)}" + (" ..." if len(made) > len(cells) else "") + ("\nThe page said: " + " | ".join(said) if said else ""), jpg(d, board([cells[k:k + cols] for k in range(0, len(cells), cols)], cols, 900 if cols == 1 else WIDE // cols - 4), "drawn"))
 def shelf(d, a):
     from PIL import Image
     S = os.path.join(APP, "resources", "files", "objects"); F = sorted(glob.glob(os.path.join(glob.escape(S), "clay-*.png")))
@@ -224,7 +234,7 @@ def film(d, a):
             p, s, l, _ = mine(d, F[k:k + 240], probe=4); P.update(p); said += [q for q in s if q not in said]; letters += l
     had += letters; safe.write_json(known, had, None); done = max(P); bad = seen_by_code(P, [l for l in had if x / fps - .01 <= l[0] <= done / fps + .01], fps)
     return say(f"Filmed {x / fps:.2f} to {done / fps:.2f} s in {time.time() - t0:.0f} seconds." + (f" The time was up: call film again, it goes on after {done / fps:.2f} s." if done < F[-1] else "") + ("\nThe page said: " + " | ".join(said) if said else "") + "\nWhat code saw in every picture (it does not know what is meant):\n" + ("\n".join("- " + b for b in bad[:60]) or "- nothing wrong"))
-FIELDS = ("moment", "seconds", "made", "reference", "checked", "changed")
+FIELDS = ("moment", "row", "seconds", "looked_at", "made", "reference", "checked", "changed")
 def log_text(d): return "\n\n".join(f"{k}. {x['at']} | {x.get('kind') or '?'}" + "".join(f"\n   {f.replace('_', ' ')}: {x[f]}" for f in FIELDS if x.get(f)) for k, x in enumerate(lines(d, "log.jsonl"), 1))
 def log(d, a):
     if a.get("read"): return say(log_text(d) or "nothing yet")
@@ -232,8 +242,8 @@ def log(d, a):
     line(d, "log.jsonl", {"at": time.strftime("%H:%M:%S"), "t": round(time.time(), 1), "kind": str(a["kind"]), **{f: str(a[f]) for f in FIELDS if a.get(f)}}); return say(f"kept: entry {len(lines(d, 'log.jsonl'))}")
 def do(name, a, who):
     """one call of the agent. who: "Flow [video, agent]" (engine/flow_work.py)"""
-    d = home(json.loads(who.split(" ", 1)[1])[0]); t = time.time(); err = ""; busy = os.path.join(d, "busy.json"); safe.write_json(busy, {"t": t, "tool": name}, None)
-    try: r = globals()[name](d, a)
+    d = home(*json.loads(who.split(" ", 1)[1])[:2]); t = time.time(); err = ""; busy = os.path.join(d, "busy.json"); safe.write_json(busy, {"t": t, "tool": name}, None)
+    try: r = (EXTRA.get(name) or globals()[name])(d, a)
     except No as e: err = str(e)
     except Exception as e: import traceback; traceback.print_exc(file=sys.stderr); err = f"{type(e).__name__}: {e}"
     finally:
@@ -241,6 +251,6 @@ def do(name, a, who):
         except OSError: pass
     if err: r = {"content": [{"type": "text", "text": "Refused: " + err}], "isError": True}
     C, L = lines(d, "calls.jsonl"), lines(d, "log.jsonl"); since = sum(c["t"] > (L[-1]["t"] if L else 0) and c["tool"] not in ("words", "files", "read") for c in C)
-    if not err and name != "log" and since >= 25: r["content"].append({"type": "text", "text": f"(The production record has no entry since {since} calls.)"})
+    if not err and name != "log" and since >= REMIND: r["content"].append({"type": "text", "text": f"(The production record has no entry since {since} calls.)"})
     small = {k: (v if len(json.dumps(v, ensure_ascii=False)) < 400 else f"({len(json.dumps(v, ensure_ascii=False)):,} letters)") for k, v in a.items()}
     line(d, "calls.jsonl", {"at": time.strftime("%H:%M:%S"), "t": round(t, 1), "seconds": round(time.time() - t, 1), "tool": name, "asked": small, "pictures": sum(c["type"] == "image" for c in r["content"]), "letters_back": sum(len(c.get("text", "")) for c in r["content"]), **({"refused": err[:600]} if err else {})}); return r

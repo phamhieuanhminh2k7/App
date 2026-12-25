@@ -369,6 +369,12 @@ def subs_of(t, Wd, whole):
     if not bad and i < len(Wd): bad.append(f"the words from \"{' '.join(x[0] for x in Wd[i:i + 5])}\" on have no line")
     for p, q in zip(out, out[1:] + [None]): p["b"] = q["a"] - 1 if q else whole
     return out, bad
+def all_subtitled(job, S, bad, Wd):
+    """no film without its subtitles (video 6 was cut with none, because no line could be read): the Cut stops before it works, and says whose work it is"""
+    have = sum(s["n"] for s in S)
+    if not Wd or not bad and have >= len(Wd): return
+    who = job.run.A[job.run.maker_of["subs"][0]]["name"] if "subs" in job.run.maker_of else "whoever wrote the subtitles"
+    raise Broke((f"I make no film without subtitles: the script has {len(Wd)} words and I could read no line of what {who} gave" if not S else f"I make no film with half its subtitles: what {who} gave covers {have} of the {len(Wd)} words of the script") + (f" ({bad[0]})" if bad else "") + f". Write a note to {who}, then press Go on", True)
 def sub_box(s, K): k = K["sub_px"] // 8; wide = text_w(s["text"].strip(",;"), k) / W * 100; tall = 10 * k / H * 100; return [round(50 - wide / 2), round(s["y"] - tall / 2), round(50 + wide / 2), round(s["y"] + tall / 2)]
 @check("ms_subs")
 def ms_subs(job, out):
@@ -582,6 +588,7 @@ def ms_cut(job, maker):
         for f, N in (r.get("seen") or {}).items():
             for n, v_ in N.items():
                 for q in range(max(s["first"], int(f) - 2), min(s["last"], int(f) + 2) + 1): by[q].append({"who": f"Shot {s['n']}", "a": q, "b": q, "name": n, "main": key(n) == key(mains.get(s["n"], {}).get("main") or "-"), "box": v_[1:5]})
+    if "subs" in T and not T["subs"].get("none"): all_subtitled(job, S, bad, Wd)
     d = home(job, "cut"); v = len(glob.glob(os.path.join(glob.escape(d), "video v*.mp4"))) + 1; silent, out = os.path.join(d, "silent.mp4"), os.path.join(d, f"video v{v}.mp4"); small = home(job, "final"); whole = min(whole, shots[-1]["last"]) if M.LAST else whole; length = whole / FPS; tiny = []
     with safe.heavy("cutting the video", sort="cut"):
         big = safe.tmpdir("cut_")

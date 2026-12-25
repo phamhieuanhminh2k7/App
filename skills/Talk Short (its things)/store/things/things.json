@@ -1,0 +1,372 @@
+{
+ "chair outline": {
+  "about": "the classroom chair drawn as one line of cold light: a place that is kept",
+  "size": [
+   0.42,
+   0.84,
+   0.5
+  ],
+  "origin": "feet",
+  "states": {
+   "drawn": "0 nothing .. 1 the whole chair"
+  },
+  "colours": [],
+  "files": [
+   "chair outline.js"
+  ]
+ },
+ "chair": {
+  "about": "an old classroom chair: bent wooden seat and back, thin steel legs, worn edges",
+  "size": [
+   0.42,
+   0.84,
+   0.5
+  ],
+  "origin": "feet",
+  "states": {},
+  "colours": [
+   "grey",
+   "blue",
+   "red",
+   "white",
+   "wood"
+  ],
+  "files": [
+   "chair.js"
+  ]
+ },
+ "cherry on a long stem": {
+  "about": "the same red cherry on a long thin stem, for letting it down from above",
+  "size": [
+   0.23,
+   0.84,
+   0.2
+  ],
+  "origin": "hang",
+  "states": {},
+  "colours": [],
+  "files": [
+   "cherry on a long stem.js"
+  ]
+ },
+ "cherry": {
+  "about": "a dark red cherry on a short green-brown stem, hanging; can be unripe (dull grey-green) and ripen",
+  "size": [
+   0.23,
+   0.4,
+   0.2
+  ],
+  "origin": "hang",
+  "states": {
+   "ripe": "0 unripe .. 1 red (left out: red)"
+  },
+  "colours": [],
+  "files": [
+   "cherry.js",
+   "cherry/c0.png",
+   "cherry/c1.png",
+   "cherry/c2.png",
+   "cherry/c3.png",
+   "cherry/c4.png",
+   "cherry/c5.png",
+   "cherry/long0.png",
+   "cherry/long1.png"
+  ],
+  "by": "One person again"
+ },
+ "clay man": {
+  "about": "a man of grey clay, standing, seen from the front",
+  "size": [
+   0.91,
+   1.75,
+   0.1
+  ],
+  "origin": "feet",
+  "states": {},
+  "colours": [],
+  "files": [
+   "clay man.js",
+   "clay man/p.png"
+  ]
+ },
+ "clay woman": {
+  "about": "a woman of grey clay, standing, seen from the front",
+  "size": [
+   0.79,
+   1.68,
+   0.1
+  ],
+  "origin": "feet",
+  "states": {},
+  "colours": [],
+  "files": [
+   "clay woman.js",
+   "clay woman/p.png"
+  ]
+ },
+ "cup": {
+  "about": "a cup of grey clay",
+  "size": [
+   0.16,
+   0.3,
+   0.1
+  ],
+  "origin": "feet",
+  "states": {},
+  "colours": [],
+  "files": [
+   "cup.js",
+   "cup/p.png"
+  ]
+ },
+ "forked stem": {
+  "about": "one stem that forks into two, a red cherry on each end; the right end can be bare: somebody is missing",
+  "size": [
+   0.95,
+   1.9,
+   0.2
+  ],
+  "origin": "hang",
+  "states": {
+   "left": "degrees the left cherry swings",
+   "right": "degrees the right one swings",
+   "bare": "1 = no cherry on the right end"
+  },
+  "colours": [],
+  "files": [
+   "forked stem.js",
+   "forked stem/f0.png",
+   "forked stem/f1.png",
+   "forked stem/f2.png",
+   "forked stem/f3.png"
+  ]
+ },
+ "heap of paper": {
+  "about": "a heap of loose sheets of paper",
+  "size": [
+   0.66,
+   0.45,
+   0.1
+  ],
+  "origin": "feet",
+  "states": {},
+  "colours": [],
+  "files": [
+   "heap of paper.js",
+   "heap of paper/p.png"
+  ]
+ },
+ "knotted cord": {
+  "about": "a loose bundle of blue and grey threads lying across the picture; pulled tight it becomes one firm twisted cord with a knot in the middle",
+  "size": [
+   6.4,
+   0.5,
+   0.8
+  ],
+  "origin": "middle",
+  "states": {
+   "tight": "0 loose .. 1 pulled tight with a knot"
+  },
+  "colours": [],
+  "files": [
+   "knotted cord.js"
+  ]
+ },
+ "leaf": {
+  "about": "one small leaf of grey-green clay, for falling past",
+  "size": [
+   0.18,
+   0.3,
+   0.02
+  ],
+  "origin": "middle",
+  "states": {},
+  "colours": [],
+  "files": [
+   "leaf.js",
+   "leaf/leaf.png"
+  ]
+ },
+ "microphone": {
+  "about": "a studio microphone of dark metal on its stand",
+  "size": [
+   0.26,
+   1,
+   0.1
+  ],
+  "origin": "feet",
+  "states": {},
+  "colours": [],
+  "files": [
+   "microphone.js",
+   "microphone/p.png"
+  ]
+ },
+ "paper tag": {
+  "about": "a worn white paper tag with a punched hole on a thin string; a small dark line and one big blue word can be written on it",
+  "size": [
+   1.2,
+   1.15,
+   0.02
+  ],
+  "origin": "hang",
+  "states": {
+   "string": "metres of string above it (0.5)",
+   "written": "0 empty .. 1 the words stand on it"
+  },
+  "colours": [],
+  "writes": 2,
+  "files": [
+   "paper tag.js",
+   "paper tag/tag.png"
+  ]
+ },
+ "round table": {
+  "about": "a large round wooden table, pale and worn, room for eight",
+  "size": [
+   1.9,
+   0.75,
+   1.9
+  ],
+  "origin": "feet",
+  "states": {},
+  "colours": [],
+  "files": [
+   "round table.js"
+  ]
+ },
+ "slot machine": {
+  "about": "the face of an old slot machine, very near: three windows in worn metal, lit from inside; the drums spin and stop one after the other on a red cherry each",
+  "size": [
+   1.03,
+   1,
+   0.1
+  ],
+  "origin": "middle",
+  "states": {
+   "stopped": "0 all spin .. 1, 2, 3 windows stand still from the left; on 3 the light jumps up"
+  },
+  "colours": [],
+  "files": [
+   "slot machine.js",
+   "slot machine/cherry.png",
+   "slot machine/slot.png"
+  ]
+ },
+ "station window": {
+  "about": "a heavy round window of a space station: worn grey-brown metal ring with bolts; the footage of the speaker can be seen through its opening",
+  "size": [
+   2.84,
+   2.84,
+   0.6
+  ],
+  "origin": "middle",
+  "states": {},
+  "colours": [],
+  "files": [
+   "station window.js"
+  ]
+ },
+ "steel pin": {
+  "about": "a steel pin with a round head, stuck into a map or a board",
+  "size": [
+   0.1,
+   0.38,
+   0.1
+  ],
+  "origin": "feet",
+  "states": {},
+  "colours": [],
+  "files": [
+   "steel pin.js"
+  ]
+ },
+ "thread pair": {
+  "about": "two spun threads, one blue and one grey, side by side in a high curve from one point to another (say from and to); every further trip lays a new curve beside the last",
+  "size": [
+   1,
+   0.5,
+   0.1
+  ],
+  "origin": "middle",
+  "states": {
+   "drawn": "0 .. 1 how far it has come"
+  },
+  "colours": [],
+  "files": [
+   "thread pair.js"
+  ]
+ },
+ "twig": {
+  "about": "a bare twig of grey clay with bark, buds and small leaves; it grows in from the left edge; things can hang from it",
+  "size": [
+   3.1,
+   0.75,
+   0.1
+  ],
+  "origin": "middle",
+  "states": {
+   "grown": "0 .. 1 how far it has grown to the right"
+  },
+  "colours": [],
+  "files": [
+   "twig.js",
+   "twig/full.png",
+   "twig/grow_000.png",
+   "twig/grow_003.png",
+   "twig/grow_006.png",
+   "twig/grow_009.png",
+   "twig/grow_012.png",
+   "twig/grow_015.png",
+   "twig/grow_018.png",
+   "twig/grow_021.png",
+   "twig/grow_024.png",
+   "twig/grow_027.png",
+   "twig/grow_030.png",
+   "twig/grow_033.png",
+   "twig/grow_036.png",
+   "twig/grow_039.png",
+   "twig/grow_042.png",
+   "twig/grow_045.png",
+   "twig/grow_048.png",
+   "twig/grow_051.png",
+   "twig/grow_054.png",
+   "twig/grow_057.png",
+   "twig/grow_060.png",
+   "twig/grow_063.png",
+   "twig/grow_066.png",
+   "twig/grow_069.png",
+   "twig/grow_072.png",
+   "twig/grow_075.png",
+   "twig/grow_078.png",
+   "twig/grow_081.png",
+   "twig/grow_084.png",
+   "twig/grow_087.png",
+   "twig/grow_090.png",
+   "twig/grow_093.png",
+   "twig/grow_096.png"
+  ]
+ },
+ "world map": {
+  "about": "the northern half of the globe lying flat, land as a raised relief of white card, sea of grey card, no borders",
+  "size": [
+   6.4,
+   0.12,
+   6.4
+  ],
+  "origin": "feet",
+  "states": {},
+  "colours": [],
+  "files": [
+   "world map.js"
+  ]
+ },
+ "paving slab": {
+  "by": "Two astronauts again",
+  "about": "a thick flagstone of pale worn stone 0.9 by 0.7 m and 0.12 m thick x12"
+ },
+ "cherry stone": {
+  "by": "One person again",
+  "about": "one pale tan, finely grooved cherry pit with a pointed seam, 0.2 m, dry matte wood-like"
+ }
+}

@@ -143,7 +143,7 @@ class heavy:
     A lock's text ends with the owner's process id, as it always did: tools that read it themselves go on working.
     job: the step it is for (else the one this thread works for): asked while waiting whether it was stopped, and told whom it waits for. say: a function that gets that line, and None when the wait is over"""
     POLL, BEAT, SILENT = 0.5, 5.0, 240                                         # seconds between two looks, and between two signs of life; looks without a sign of life until a living process counts as hung (counted, not timed: after the PC slept everybody's sign is old)
-    SORTS = {"render": (3000, 1200), "stills": (1500, 800), "cut": (1500, 300), "speech": (2500, 0), "browser": (1500, 1000), "blender": (4000, 4000), "minecraft": (5000, 3000)}      # megabytes of memory and of graphics memory, until enough jobs were measured
+    SORTS = {"render": (3000, 1200), "stills": (1500, 800), "cut": (1500, 300), "speech": (2500, 0), "browser": (1500, 1000), "blender": (4000, 4000), "minecraft": (5000, 3000), "cutout": (6500, 100)}      # megabytes of memory and of graphics memory, until enough jobs were measured
     FULL, BLIND, PATIENCE = 0.80, 2, 120                                       # the share of either memory that may be used; seconds a job waits for memory when nobody else works (other programs hold it), before it starts all the same, as it always did
     held = threading.local()
     def __init__(self, what="heavy job", job=None, say=None, sort=None):

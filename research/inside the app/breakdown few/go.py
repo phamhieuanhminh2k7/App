@@ -35,6 +35,7 @@ if __name__ == "__main__":
     elif do == "fresh": print(call("flow/tools/fresh", {}))
     elif do == "text": print(ops([{"op": "agent.set", "id": i, "set": {"instructions": T(i)}} for i in AGENTS])["ok"])
     elif do == "model": print(ops([{"op": "agent.set", "id": a[0], "set": {"model": a[1], **({"effort": a[2]} if a[2:] else {})}}])["ok"])
+    elif do == "mender": print(ops([{"op": "agent.set", "id": a[0], "set": {"mender": a[1] if a[1] != "none" else None}}])["ok"])
     elif do == "new":
         v = call("flow/video/new", {"skill": N, "branch": "main", "title": a[1], "open": False})["video"]; M = call("flow/video/add", {"video": v, "paths": [a[2]]})["materials"]["variable"]; L = safe.read_json(LIST, {}) or {}; L[a[0]] = v; safe.write_json(LIST, L); print(v, call("flow/video/give", {"video": v, "resource": "talk", "material": [M[-1]["id"]]}))
     elif do in ("run", "stop"): print(call("flow/video/" + do, {"video": V(a[0])}))

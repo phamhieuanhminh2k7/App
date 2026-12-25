@@ -1,0 +1,453 @@
+{
+ "resources": [
+  {
+   "id": "talk",
+   "name": "The raw talk",
+   "type": "variable",
+   "kind": "video",
+   "gate": false,
+   "about": "one recording in which somebody speaks",
+   "x": 0,
+   "y": 170,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "heard",
+   "name": "The words of the talk",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "every sentence with its seconds, where the camera changes",
+   "x": 500,
+   "y": 170,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "cut",
+   "name": "The cut",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "the chosen passages, 45 to 60 seconds",
+   "x": 1000,
+   "y": 0,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "plan",
+   "name": "The plan",
+   "type": "made",
+   "kind": "text",
+   "gate": true,
+   "about": "every moment of the short: what one feels, what one sees and why",
+   "x": 1000,
+   "y": 130,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "edit_record",
+   "name": "The Editor's record",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "what was looked at, tried and settled",
+   "x": 1000,
+   "y": 300,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "edit_works",
+   "name": "Works of the Editor",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "the separate works a team would need for it",
+   "x": 1000,
+   "y": 420,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "footage",
+   "name": "The footage of the short",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "the speakers' own picture and sound, their faces, the speaker without his background",
+   "x": 1500,
+   "y": 130,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "page",
+   "name": "The picture",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "the page that draws every picture of the short",
+   "x": 2000,
+   "y": 60,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "make_record",
+   "name": "The Maker's record",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "what was made, looked at and changed",
+   "x": 2000,
+   "y": 240,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "make_works",
+   "name": "Works of the Maker",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "the separate works a team would need for it",
+   "x": 2000,
+   "y": 360,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "video",
+   "name": "The short",
+   "type": "made",
+   "kind": "video",
+   "gate": true,
+   "about": "the finished film with the talk's own sound",
+   "x": 2500,
+   "y": 0,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "sheet",
+   "name": "Two pictures a second",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "the whole short on sheets",
+   "x": 2500,
+   "y": 130,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "seen",
+   "name": "Seen by code",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "standstills, wrong pictures, cut letters",
+   "x": 2500,
+   "y": 260,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "fine_edge",
+   "name": "The fine edge",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "the speaker without his background, made once more by the larger model",
+   "x": 2000,
+   "y": 480,
+   "asked_by": null,
+   "view": null
+  }
+ ],
+ "agents": [
+  {
+   "id": "listen",
+   "name": "Listener",
+   "kind": "tool",
+   "model": null,
+   "reads": [
+    "talk"
+   ],
+   "fixed": [],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "hear every word with its second"
+     ],
+     "gives": [
+      "heard"
+     ],
+     "after": null
+    }
+   ],
+   "crew": null,
+   "tool": "tk_listen",
+   "breaks": "retry_once",
+   "finds": null,
+   "instructions": "",
+   "examples": [],
+   "checks": [],
+   "rules": [],
+   "x": 250,
+   "y": 170,
+   "back": [],
+   "waits": [],
+   "gets": [],
+   "tools": null,
+   "effort": "high",
+   "sees": [],
+   "mender": null
+  },
+  {
+   "id": "editor",
+   "name": "Editor",
+   "kind": "one",
+   "model": "opus",
+   "reads": [
+    "heard"
+   ],
+   "fixed": [],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "choose the passages of the short and plan it moment by moment"
+     ],
+     "gives": [
+      "cut",
+      "plan",
+      "edit_record",
+      "edit_works"
+     ],
+     "after": null,
+     "tool": "tk_edit"
+    }
+   ],
+   "crew": null,
+   "tool": null,
+   "breaks": "retry_once",
+   "finds": null,
+   "instructions": "You are the editor of a short: 45 to 60 seconds cut out of a raw talk, the speakers' own picture and their own voices kept, with moving pictures of a high level laid over, under and beside them. You choose what is said, and you plan every moment. Another agent, the Maker, makes the picture exactly after your plan and never sees the whole talk, so what is not in your plan is not in the film.\n\n## What leads\nThe subject and the feeling. The animation is a side thing: it makes visible what is being said at that moment. It is never the other way round, never an animation looking for a sentence. A viewer who has never heard of these people should be caught by the first sentence, follow one thought to its end, and feel something when it is over.\n\n## First the words\nRead the whole talk, then look at the footage of the places you consider: faces, hands, where the speaker looks, what stands in the picture, how much room there is beside the head. Then choose.\n- One thought that stands alone, for somebody who has not heard the rest. It opens with a sentence that makes people stay (a claim, a question, an image, a confession), not with a greeting or a thank you. It ends on a sentence that closes.\n- You may join passages from different places, and take out pauses, slips, repetitions and side remarks. What the person says must keep its meaning. Every edge lies where the ear accepts it.\n- Try cuts with `cut` until the short, read aloud, is a small text that works by itself. Read it as a stranger.\n\n## Then the plan, moment by moment\nListen to your short sentence by sentence and decide for each: what should the viewer understand or feel exactly here, and what does the eye need for it? Often it needs nothing but the face: a moment that lives from the person stays with the person. A picture comes where a sentence names something that can be seen, counted, compared, or that stays empty without one.\n- speaker: `full` (the footage fills the picture; words, cards or a giant word may join him), `beside` (he keeps a part of the picture), `small` (he is a small part of a drawn scene), `away` (a picture takes the whole for a moment, the voice goes on). Add `cut out` where something stands behind him, or where he stands on a drawn page.\n- picture: what one sees, so exactly that somebody could draw it who has not heard the talk: which things, how they stand, what moves and what it does at which spoken word, which words are written and where they stand (never on a face). When only the speaker is there: how the footage is framed (a closer view, a slow push) and how the words run.\n- why this sentence needs it: in terms of the viewer: what would be missing without it.\n- stressed word: the one spoken word that carries the sentence; it is set apart.\n- comes and goes: how it enters, on which word, and how it gives way to the next.\n- from the store: which kind or thing of the store it uses or changes, or \"new\".\nThe rows belong together: the same few letters, colours and materials, one picture that may return changed, a rhythm with faster and calmer places. Two neighbouring rows never do the same thing. Think of the last row as much as of the first.\n\n## The style\nIts words and numbers are in the store (STYLE.md, read it, and look at the sheets once). It was taken from a film the user admires: he wants that LEVEL and that way of thinking, on this talk. The store's kinds were made for another subject: they show what can be built, they are no menu. Where this talk asks for a picture of its own, invent it; the best pictures of your short should be ones that only fit this talk.\n\n## Limits\n- Nothing new is ever spoken or synthesized. The talk's own sound is the sound. You may ask for the app's own sounds or one piece of music (`sounds`) where they help a moment; none is a good answer.\n- Real people are speaking. Do not put words into their mouths and do not make fun of them. Names and facts on the screen come from the talk.\n- A logo or text that is in the footage stays as filmed; you add no brand.\n\nKeep the production record with `log` while you work, an entry when a piece of work is finished: a passage tried, the cut settled, the moments planned.\n",
+   "examples": [],
+   "checks": [],
+   "rules": [],
+   "x": 750,
+   "y": 170,
+   "back": [],
+   "waits": [],
+   "gets": [],
+   "tools": null,
+   "effort": "high",
+   "sees": [],
+   "mender": null
+  },
+  {
+   "id": "lay",
+   "name": "Footage",
+   "kind": "tool",
+   "model": null,
+   "reads": [
+    "heard",
+    "cut",
+    "plan"
+   ],
+   "fixed": [],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "cut the talk, find the faces, cut the speaker out where the plan wants it"
+     ],
+     "gives": [
+      "footage"
+     ],
+     "after": null
+    }
+   ],
+   "crew": null,
+   "tool": "tk_lay",
+   "breaks": "retry_once",
+   "finds": null,
+   "instructions": "",
+   "examples": [],
+   "checks": [],
+   "rules": [],
+   "x": 1250,
+   "y": 130,
+   "back": [],
+   "waits": [],
+   "gets": [],
+   "tools": null,
+   "effort": "high",
+   "sees": [],
+   "mender": null
+  },
+  {
+   "id": "maker",
+   "name": "Maker",
+   "kind": "one",
+   "model": "opus",
+   "reads": [
+    "plan",
+    "footage"
+   ],
+   "fixed": [],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "make the whole picture of the short after the plan, look at it and correct it until it stands"
+     ],
+     "gives": [
+      "page",
+      "make_record",
+      "make_works"
+     ],
+     "after": null,
+     "tool": "tk_make"
+    }
+   ],
+   "crew": null,
+   "tool": null,
+   "breaks": "retry_once",
+   "finds": null,
+   "instructions": "You make the picture of a short that was cut from a talk. The Editor has planned it row by row, and the user has approved the plan. The speakers' own footage and the talk's own sound are there. You draw everything that lies over, under and beside the footage, look at it, correct it, and you are the one who says when it is done.\n\n## What is wanted\n- The plan is the order: each row says what the viewer should feel or understand there, what is seen, which word is stressed and how it comes and goes. Make that. Where a row turns out weak on the screen, make what its purpose asks for in a better way, and say in your record what you changed.\n- The subject and the feeling lead. A picture exists because a sentence needs it, and it does its thing at the word that says it. The people are the heart of the film: their faces stay free of letters and things, their picture stays good (well framed, sharp, well graded).\n- The LEVEL: layers with depth, one light, real material, letters of a designer, things that arrive with force and settle, a camera that never quite stops, passages from one picture to the next. Earlier films were rejected because they were flat, thin and empty.\n- It is watched on a phone: letters large enough, the main thing large when it is named.\n- You make nothing that is heard.\n\n## Your workbench\n- Your page: index.html in the size of the short (the footage note says which), with a function `seek(t)` (t in seconds, from 0; it may be async) that draws the picture of that second, and `window.ready`, a promise, when something has to be loaded first. The picture depends on t alone: no clock, no running CSS animation or transition, no chance without a fixed seed, for the pictures are taken one by one and not always in order. 30 pictures a second. As many files as you like (plain <script src>, no modules, nothing from the net).\n- `talk.js` lies in your page's folder, written by the app: the words with their seconds, the faces, the joins, `await TALK.picture(t)` for the footage and `await TALK.person(t)` for the speaker without his background. `cutout` makes more seconds of him; look at its edges before you rely on them. `footage` shows the bare footage. Do not change talk.js.\n- `store`: what the project owns: kinds of pictures as code, drawn things, a small ray tracer, the style in words and numbers. Take what helps, change it, or draw your own. Its code was written for a lying picture of 1920 x 1080.\n- It is a full Chrome: HTML, CSS (3D transforms, blend modes, masks, filters), SVG, canvas, WebGL2. With <meta name=\"camera\" content=\"gpu\"> in a page the real graphics card draws it. Letters: every typeface in C:/Windows/Fonts by @font-face with file:///C:/Windows/Fonts/<file>, or by name.\n- `draw` makes see-through PNG files from a page of yours, also many turns or states of one thing: a lit thing in three dimensions is computed once and only shown in the film. One call has 10 minutes: try one picture first and see how long it takes.\n- `look`: your picture at any second, or consecutive pictures of a movement. `film`: every picture, and what code saw in them.\n\n## The order of work\nPut the footage with its framing and the words of the whole short on the page first, so that the film stands from the first to the last second early. Then the rows one after the other, the strongest first; then the passages between them; then the whole again as a stranger would see it.\n\n## How you judge\nAt every row ask what a stranger sees in the first half second, whether he understands the sentence better or feels more, and what gives it away as cheap. Correct that, look again. Look at movement in consecutive pictures, not only at stills; look at the edges of the cut-out speaker, at words against faces, at the first and the last second, and at every row, also the short ones. When the whole stands, film it, look through all of it again row by row, and correct the weakest places before you say that it is done. You are done when you would put your name on it; not when a list is finished, and not because it has become long.\n\n## The production record\nKeep it with `log` while the film grows: one entry each time a piece of work is finished, with the row it belongs to, what you looked at for it, what stands there now, what you compared after it and what was changed.\n",
+   "examples": [],
+   "checks": [],
+   "rules": [],
+   "x": 1750,
+   "y": 130,
+   "back": [],
+   "waits": [],
+   "gets": [],
+   "tools": null,
+   "effort": "high",
+   "sees": [],
+   "mender": null
+  },
+  {
+   "id": "film",
+   "name": "Film and sound",
+   "kind": "tool",
+   "model": null,
+   "reads": [
+    "page",
+    "plan",
+    "footage",
+    "fine_edge"
+   ],
+   "fixed": [],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "film every picture, lay the talk's own sound under it, sheets"
+     ],
+     "gives": [
+      "video",
+      "sheet",
+      "seen"
+     ],
+     "after": null
+    }
+   ],
+   "crew": null,
+   "tool": "tk_film",
+   "breaks": "retry_once",
+   "finds": null,
+   "instructions": "",
+   "examples": [],
+   "checks": [],
+   "rules": [],
+   "x": 2250,
+   "y": 60,
+   "back": [],
+   "waits": [],
+   "gets": [],
+   "tools": null,
+   "effort": "high",
+   "sees": [],
+   "mender": null
+  },
+  {
+   "id": "edge",
+   "name": "Fine edge",
+   "kind": "tool",
+   "model": null,
+   "reads": [
+    "plan",
+    "footage"
+   ],
+   "fixed": [],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "cut the speaker out once more with a fine edge, while the Maker works"
+     ],
+     "gives": [
+      "fine_edge"
+     ],
+     "after": null
+    }
+   ],
+   "crew": null,
+   "tool": "tk_edge",
+   "breaks": "retry_once",
+   "finds": null,
+   "instructions": "",
+   "examples": [],
+   "checks": [],
+   "rules": [],
+   "x": 1750,
+   "y": 330,
+   "back": [],
+   "waits": [],
+   "gets": [],
+   "tools": null,
+   "effort": "high",
+   "sees": [],
+   "mender": null
+  }
+ ],
+ "kind": "flow",
+ "format": 2,
+ "branches": {},
+ "history": [
+  {
+   "at": "2026-12-25 18:01",
+   "did": "made"
+  },
+  {
+   "at": "2026-12-25 18:01",
+   "did": "The raw talk added; The words of the talk added; The cut added; The plan added; The Editor's record added; Works of the Editor added; The footage of the short added; The picture added; The Maker's record added; Works of the Maker added; The short added; Two pictures a second added; Seen by code adde; the numbers: warn 1000, stop 1000; the shape of the videos: wide"
+  },
+  {
+   "at": "2026-12-25 18:06",
+   "did": "The raw talk: x, y; Listener: x, y; The words of the talk: x, y; Editor: x, y; The cut: x, y; The plan: x, y; The Editor's record: x, y; Works of the Editor: x, y; Footage: x, y; The footage of the short: x, y; Maker: x, y; The picture: x, y; The Maker's record: x, y; Works of the Maker: x, y; Film "
+  },
+  {
+   "at": "2026-12-25 18:25",
+   "did": "The fine edge added; Fine edge added; Film and sound: reads"
+  }
+ ],
+ "name": "Talk Short (Opus)",
+ "version": 4,
+ "numbers": {
+  "warn": 1000,
+  "stop": 1000
+ },
+ "shape": "wide",
+ "sig": "97441cb5644b060082db19a5651af3d76ed48acb970762e08db045145b99fd74"
+}

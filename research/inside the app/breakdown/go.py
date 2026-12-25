@@ -4,7 +4,7 @@ import glob, json, os, shutil, sys, time
 sys.path.insert(0, "engine"); sys.path.insert(0, os.path.join("research", "inside the app", "style")); sys.stdout.reconfigure(encoding="utf-8")
 from go import call, run_of
 import safe
-N = "Talk Short"; LIST = os.path.join("cache", "talk short", "split videos.json"); T = lambda n: open(os.path.join("engine", "kinds", "talk", "split", n + ".md"), encoding="utf-8").read(); G = os.path.join("cache", "talk short", "given"); FILES = {"A": "meir and koch interview.mp4", "B": "daniel talking to camera.webm"}; BEFORE = {"A": "two_astronauts", "B": "daniel_speaks"}
+N = os.environ.get("SPLIT_PROJECT") or "Talk Short"; LIST = os.path.join("cache", "talk short", "split videos.json" if N == "Talk Short" else f"split videos {N}.json"); T = lambda n: open(os.path.join("engine", "kinds", "talk", "split", n + ".md"), encoding="utf-8").read(); G = os.path.join("cache", "talk short", "given"); FILES = {"A": "meir and koch interview.mp4", "B": "daniel talking to camera.webm"}; BEFORE = {"A": "two_astronauts", "B": "daniel_speaks"}
 ops = lambda L: call("flow/skill", {"name": N, "ops": L}); V = lambda k: safe.read_json(LIST, {})[k]; HAS = ("editor", "things", "scenes", "words", "eye")
 def store():
     s = os.path.join("skills", N + " (its things)", "store"); old = os.path.join("skills", "Talk Short (Opus) (its things)", "store")
@@ -50,9 +50,9 @@ if __name__ == "__main__":
     elif do == "text": print(ops([{"op": "agent.set", "id": i, "set": {"instructions": T(i)}} for i in HAS])["ok"])
     elif do == "model": print(ops([{"op": "agent.set", "id": a[0], "set": {"model": a[1]}}])["ok"])
     elif do == "new":
-        v = call("flow/video/new", {"skill": N, "branch": "main", "title": a[1], "open": False})["video"]; M = call("flow/video/add", {"video": v, "paths": [os.path.join(G, FILES[a[0]])]})["materials"]["variable"]; L = safe.read_json(LIST, {}) or {}; L[a[0]] = v; safe.write_json(LIST, L); print(v, call("flow/video/give", {"video": v, "resource": "talk", "material": [M[-1]["id"]]}))
-        s, t = (os.path.join("cache", "talk short", x, "talk") for x in (BEFORE[a[0]], os.path.basename(v)))          # the same recording was heard by the same code already: its words are taken over (listening took 6 minutes and no credits)
-        if os.path.isfile(os.path.join(s, "words.json")) and not os.path.isdir(t): shutil.copytree(s, t); print("its words are taken over from", BEFORE[a[0]])
+        v = call("flow/video/new", {"skill": N, "branch": "main", "title": a[1], "open": False})["video"]; M = call("flow/video/add", {"video": v, "paths": [os.path.join(G, FILES[a[0][0]])]})["materials"]["variable"]; L = safe.read_json(LIST, {}) or {}; L[a[0]] = v; safe.write_json(LIST, L); print(v, call("flow/video/give", {"video": v, "resource": "talk", "material": [M[-1]["id"]]}))
+        s, t = (os.path.join("cache", "talk short", x, "talk") for x in (BEFORE[a[0][0]], os.path.basename(v)))          # the same recording was heard by the same code already: its words are taken over (listening took 6 minutes and no credits)
+        if os.path.isfile(os.path.join(s, "words.json")) and not os.path.isdir(t): shutil.copytree(s, t); print("its words are taken over from", BEFORE[a[0][0]])
     elif do in ("run", "stop"): print(call("flow/video/" + do, {"video": V(a[0])}))
     elif do == "yes": print(call("flow/video/approve", {"video": V(a[0]), "resource": a[1]}))
     elif do == "again": print(call("flow/video/again", {"video": V(a[0]), "agent": a[1]}))

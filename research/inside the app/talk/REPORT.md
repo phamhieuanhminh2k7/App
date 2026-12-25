@@ -40,3 +40,13 @@ Tokens: A new 748,003, read again 6,717,062, written 217,288; B new 638,442, aga
 | Stop left a hidden Chrome | the camera ends itself when who called it is gone |
 | A user's bench record that says what work cost | tokens laid to kinds from the log |
 **What broke**: the fine model took 15.8 of 16 GB of graphics memory (stopped at once; it never goes to the card now); long background work at the front of the line held up everybody (it gives way now); one input for 17 passages held 5 GB and made the lock refuse others; the listener and the face tool asked for the PC alone; peaks at -0.1 dB and a low tone over the voice (repaired in the film box); the app takes no files from outside its folders, so working copies of the talks lie in `cache/talk short/given`.
+
+## C and D: state at 20:49, and how to go on
+Both plans stand and are approved (`capture/<video>/plan.md`), the footage and the drafts of the cut-out speaker are made, both Makers have begun (C since 20:42, D since 20:39). Until then: C 2,788 credits (Editor 1,714), D 2,540 (Editor 1,406). **No film of them exists yet.**
+If the usage ends in the middle: nothing is lost. Pages, every version of every file, records and calls lie in `cache/talk short/<video>/maker/`. When there is usage again, either press go on in the app on the video, or
+`python "research/inside the app/talk/go.py" run C` (and `run D`); if the Maker shows as failed: `go.py again C maker`. It is told that it was broken off, reads its own files and goes on. When it says done, the film is cut by itself; after a note the picture waits for a yes: `go.py yes C page`. State of all: `go.py state`.
+Then: `python "research/inside the app/talk/capture.py"` (records, plans, steps) and `works.py` for the tokens by kind (add the two names in its last lines), `check.py code C` for every picture and the sound.
+What C and D are to show: whether the store with two finished films saves money. Not known yet. So far their Makers read more of it (12 and 13 calls against 9 and 10) before the first line of code.
+
+**Checks at 20:53** (after all changes): `test_flow` 270 passed, `test_runs` 81, `test_bench` 20, `test_bench_talk` 18, none failed.
+Shared files touched: `engine/tools.py` (2 lines: which bench an agent gets), `engine/safe.py` (the sort "cutout"), `engine/flow_tools_studio.py` (last 2 lines: the new boxes are loaded), `engine/bench.py`, `bench_work.py`, `bench_shot.mjs`; `common.py` and `cutout.py` of "tools for the speaker". Not touched: `CLAUDE.md` (nothing of this stands there yet).

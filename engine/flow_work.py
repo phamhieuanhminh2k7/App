@@ -202,7 +202,7 @@ def standing(job):
     if job.agent.get("fresh"): return []
     Q, me = job.run.Q, job.agent["finds"]; N = [x for x in job.run.r["notes"] if x.get("yes") and x["on"] in Q and (me or x["on"] in job.gives)]
     if not N: return []
-    return [("THE OWNER'S NOTES THAT ARE DONE AND APPROVED. What came of them stands, whoever asks for the opposite" + (". When you still think it is wrong, name it: he is told, and it is not sent back" if me else "; only his own newer note goes before them")) + "\n" + "\n".join(f"- on {Q[x['on']]['name']}: {x['text']}" for x in N)]
+    return [("THE OWNER'S NOTES THAT ARE DONE AND APPROVED. What came of them stands, whoever asks for the opposite" + (". Never ask for the opposite of what he wrote. Any other fault you still see: name it; it goes back, and he is asked again before what changed goes on" if me else "; only his own newer note goes before them")) + "\n" + "\n".join(f"- on {Q[x['on']]['name']}: {x['text']}" for x in N)]
 def asked_of_it(job):
     Q, out = job.run.Q, []; R = [x for x in job.run.r["requests"] if x["id"] in job.requests]; who = lambda x: job.run.split(x["step"])[0]["name"]; of = lambda x: Q[x["src"]]["name"] + (f" (it reads {Q[x['on']]['name']}, which code makes from it)" if x["src"] != x["on"] else "")
     if (L := [x for x in R if x["kind"] == "more"]): out.append("ANOTHER AGENT NEEDS ONE MORE THING. Nothing you made is wrong. Add it where it belongs and leave every line that is there as it is, word for word. When you cannot give it, say so\n" + "\n".join(f"- {who(x)}, of {of(x)}: {x['text']}" for x in L))
@@ -379,11 +379,11 @@ class Maker:
         if a["kind"] == "crew": return self.crew(job)
         import flow_grow; return flow_grow.work(job, self)                     # one model: as always, or by small workers once the project has learnt the job (engine/flow_grow.py)
     def hears(self, a, n, Q, faults=False):
-        """can words change what this step gives? faults: a reviewer's words, which no tool reads"""
+        """can words change what this step gives? faults: a reviewer's words, which only a tool reads that says so"""
         import flow_tools as T
         s = a["steps"][n]; tool = s.get("tool") or (a["tool"] if a["kind"] != "one" else None)
         if not tool and a["kind"] != "tool" or a["kind"] == "crew" and a["model"] and any(Q[g]["kind"] not in BY_CODE for g in s["gives"] if g in Q): return True
-        return not faults and bool((T.TOOLS.get(tool) or {}).get("notes"))
+        return bool((T.TOOLS.get(tool) or {}).get("faults" if faults else "notes"))
     def pieces(self, run, k):
         """the pieces a crew's step gave out, as they were when it worked; [] when it is no crew, or code put its work together"""
         a, n = run.split(k); s = run.S.get(k) or {}
