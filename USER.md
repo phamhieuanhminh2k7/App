@@ -22,6 +22,15 @@ Taken apart, so that nothing is left to choice:
 6. **What the small models get:** the materials handed down. "resources will be reused, and creator will focus on one domain only... make the video with opus, but passed down the resources/materials when you break down the work for smaller agents." A cheap model is never judged on a cold start.
 7. **How blocks talk:** through change logs that the next block reads (his example: subtitles read the animator's and the effects' logs so they cover nothing).
 
+**THE THREE FORMS OF ONE WORKFLOW (his words of 25 December, 22:25; this is "the whole point of the app"):**
+"when you or the user build the workflow, they will assign that to one opus model. After one finish work, it will pass down the skill as well as the resource for the next agent in the next run. The workflow by then will look like my workflow inside among us workflow, or things you build. Trying to replicate the quality by then. Then after it is, break the each agent (each one is a sonnet model), to multiple haiku workers with sonnet as the manager and the reviewer (if needed). About the UI/UX. It will not be split smaller than that the previous dissection to avoid confusion, unneeded complexibity). As I click in an agent box, it will show it."
+- **Form 1:** a new workflow is given to ONE Opus. It does the whole work.
+- **Form 2:** when that work is finished, Opus passes down THE SKILL (how each part is done) and THE RESOURCES to agents for the next run. The workflow now looks like his Among Us workflow: agents joined by what they give and read, each agent one Sonnet. The aim of form 2 is the same quality.
+- **Form 3:** when form 2 holds the quality, each agent is broken into several Haiku workers, with Sonnet as the manager and, if needed, the reviewer.
+- **On the page the boxes are form 2's and never finer.** Form 3 adds NO boxes to the workflow's drawing. The workers live inside their agent's box and are shown when he clicks the box.
+- So: the finer works of an agent (camera, big word, labels, passages...) are its WORKERS, never new agents on the drawing.
+- On 25 December, by his own count: "You did the second form, and now it is time to try the third form." And: "Go back to everything you did. Go with this way, for the final form workflow."
+
 **What is NOT this structure, though Claude reported each as progress:** roles split and whole agents moved to a cheaper model; one agent that does everything; an orchestrator tested alone one night and a block tested alone the next morning; a "shadow" of cheap workers beside an agent; a price that fell.
 
 **How to work with this from now on:**
