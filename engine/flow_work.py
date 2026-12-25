@@ -317,7 +317,7 @@ class StandIn:
     def ask(self, text, pics=()):
         job = self.job; t0 = time.time(); self.worth += 0.01; stop = float(os.environ.get("FLOW_STAND_IN_WAIT") or 0)
         while time.time() - t0 < stop: job.check(); job.tell("Works", (time.time() - t0) / stop); time.sleep(0.05)
-        a = self.of(job, self.spec)
+        a = self.of(job, self.spec, getattr(self, "names", None))
         if isinstance(a, dict):
             self.worth += float(a.get("cost") or 0)
             if a.get("fail"): raise RuntimeError(a["fail"])
@@ -331,9 +331,9 @@ class StandIn:
         if judging(job): return (mine + f"\n=== {FOUND} ===\n" if mine else "") + json.dumps({"issues": [], "feedback": "stand-in: nothing found"})
         return mine or "stand-in: done"
     @classmethod
-    def of(cls, job, spec):
+    def of(cls, job, spec, names=None):
         pre = "test/" if job.run.d.get("testing") else job.run.title() + "/"      # an answer for one video only ("Count 3/writer.0"), or for a test of an agent ("test/writer.0"), comes before the one for every video
-        for k in [p + k for k in (f"{job.key}:again" if job.again else "", f"{job.key}:{job.mode}", job.key if job.mode in ("", "adjust") else "", job.agent["id"] if not job.mode else "") if k for p in (pre, "")]:
+        for k in [p + k for k in names or (f"{job.key}:again" if job.again else "", f"{job.key}:{job.mode}", job.key if job.mode in ("", "adjust") else "", job.agent["id"] if not job.mode else "") if k for p in (pre, "")]:
             if k in spec:
                 a = spec[k]
                 if isinstance(a, list): n = cls.used[(id(job.run), k)] = cls.used.get((id(job.run), k), -1) + 1; a = a[min(n, len(a) - 1)]
@@ -350,7 +350,9 @@ class Maker:
     def __init__(self, host): self.host, self.open, self.guard, self.spec, self.bench = host, {}, threading.RLock(), stand_in(), None; self.parts = {}      # open: an agent's conversation that goes on {agent id: {"w", "seen"}}
     def __call__(self, job):
         import flow_tools as T
-        a = job.agent; tool = job.step.get("tool") or (a["tool"] if a["kind"] != "one" else None)
+        a = job.agent
+        if job.step.get("block"): import flow_block; return flow_block.run(job, self)      # a subagent workflow inside this agent: cheap workers, code between them (engine/flow_block.py)
+        tool = job.step.get("tool") or (a["tool"] if a["kind"] != "one" else None)
         if tool or a["kind"] == "tool":
             if self.spec is not None and tool not in self.spec.get("real", []): return self.fake(job)
             if not tool: raise Broke("no tool is chosen for this box; there are: " + ", ".join(T.TOOLS), True)
@@ -491,10 +493,16 @@ class Maker:
                     except Stopped: return
         d = {"id": a["id"], "title": a["name"], "model": a["model"] or "sonnet", "effort": a.get("effort") or "high", "tools": tools, "turns": turns or (60 if "edit" in tools else 12), "prompt": prompt or system(a, job.run.d.get("skill"), notes_here(job.run))}
         w = at["w"] = self.host.worker(who or f"Flow {json.dumps([job.run.name, a['id'], *([piece] if piece else [])], ensure_ascii=False)}", d, heard); w.at = at; return w
+    def plain(self, job, model, prompt, who, why, effort=None):
+        """a small worker of a block (engine/flow_block.py): the stripped call, on a model of its own, one question and no tools. In a free check the answers are those of "<agent>.<n>/<who>[:<why>]" """
+        job.check()
+        if self.spec is not None: w = StandIn(job, self.spec); w.names = [f"{job.key}/{who}:{why}", f"{job.key}/{who}"]
+        else: w = self.host.worker(f"Block {json.dumps([job.run.name, job.agent['id'], who, why], ensure_ascii=False)}", {"id": job.agent["id"], "title": job.agent["name"], "model": model, "effort": effort or ("low" if model == "haiku" else "medium"), "tools": [], "turns": 1, "prompt": prompt, "lean": True}, lambda o: None)
+        w.by = model; return w
     def settle(self, job, w):
         """what it used since it was last asked goes to the step"""
         d = w.worth - getattr(w, "paid", 0.0); w.paid = w.worth
-        if d: job.spend(d)
+        if d: job.spend(d, getattr(w, "by", None))
     def talk(self, job, w, text, pics=()):
         """one question -> the answer; paid at once, kept beside the run"""
         if hasattr(w, "at"): w.at["job"] = job
@@ -515,7 +523,7 @@ class Maker:
             raise
         finally:
             self.settle(job, w); job.procs.remove(kill)
-            if self.spec is None: diary.note("flow job", video=job.run.name, skill=job.run.d.get("skill"), branch=job.run.d.get("branch"), step=job.key, mode=job.mode, model=job.agent["model"], worth=round(w.worth - before, 4), tokens=w.use)
+            if self.spec is None: diary.note("flow job", video=job.run.name, skill=job.run.d.get("skill"), branch=job.run.d.get("branch"), step=job.key, mode=job.mode, model=getattr(w, "by", None) or job.agent["model"], worth=round(w.worth - before, 6), tokens=w.use)
     def shut(self, aid=None):
         with self.guard:
             for i in [aid] if aid else list(self.open):
@@ -652,7 +660,7 @@ class Maker:
             try:
                 with room, safe.working_for(job):
                     if asked: return                                           # one of them asks: the others that have not begun wait with it
-                    job.room(); w = self.worker(job, tools, turns=None if edits else 8, piece=piece if edits else ""); x = StepOf(job, None if anew(job) else had); pics = list(eyes) + (T.pictures(u[2], job) if u[2] and self.spec is None else []); mine = {g: t for g, t in (had or {}).items() if not g.startswith("_") and not anew(job)}
+                    job.room(piece=(id(u), j["name"])); w = self.worker(job, tools, turns=None if edits else 8, piece=piece if edits else ""); x = StepOf(job, None if anew(job) else had); pics = list(eyes) + (T.pictures(u[2], job) if u[2] and self.spec is None else []); mine = {g: t for g, t in (had or {}).items() if not g.startswith("_") and not anew(job)}
                     for_it = [p for p, w in faults if w is None or id(u) in w]; its_notes = [x for x, w in notes if not x.get("pieces") or w is None or id(u) in w]; loose = any(p.get("pieces") in (None, "all") for p in for_it)
                     body = "\n\n".join(own_things(a) + ([shared] if shared else []) + decided(job) + standing(job) + [u[1]] + ([T.seen_words(u[2])] if u[2] and self.spec is None else [])
                         + ([f"YOUR EARLIER WORK\n" + "\n".join(f"=== {g} ===\n{t}" for g, t in mine.items())] if mine else []) + ([f"THE OWNER'S NOTE (it may not touch your part: then nothing changes)\n" + "\n".join("- " + n["text"] for n in its_notes)] if its_notes else [])
@@ -678,7 +686,7 @@ class Maker:
                 job.tell(f"{done[0]} of {len(todo)} done", done[0] / len(todo))
             except Paused as e: stop.append(e)
             except Exception as e: wrong.append(e)
-            finally: w and w.close()
+            finally: job.landed((id(u), j["name"])); w and w.close()
         TH = [threading.Thread(target=do, args=x, daemon=True) for x in todo]; [t.start() for t in TH]
         for t in TH: t.join()
         job.check()

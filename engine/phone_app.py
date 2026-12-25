@@ -665,7 +665,7 @@ class Copies:
     def make(self, r, s):
         d, tmp = self.folder(r), os.path.join(self.folder(r), "making"); shutil.rmtree(tmp, ignore_errors=True); os.makedirs(tmp, exist_ok=True); raw = os.path.join(tmp, "video.mp4")
         try:
-            with safe.heavy("a small copy for the phone"):
+            with safe.heavy("a small copy for the phone", sort="cut"):
                 if s[0] == "file": raw = os.path.join(tmp, "video." + s[2].rsplit(".", 1)[-1]); shutil.copyfile(s[2], raw)
                 else:
                     self.proc = p = subprocess.Popen([sys.executable.replace("pythonw.exe", "python.exe"), os.path.join(HERE, "render.py"), s[2], "--out", raw], stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace", creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)); last = ""

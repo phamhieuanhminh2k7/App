@@ -56,7 +56,7 @@ def own_words(q):
 class Job:
     """one step at work: everything a maker needs, and how it tells how far it is"""
     def __init__(self, run, a, n, mode, used, pend, attempt):
-        self.run, self.agent, self.n, self.mode, self.used, self.attempt = run, a, n, mode, used, attempt; self.id = uuid.uuid4().hex[:8]; self.key = f"{a['id']}.{n}"; self.step = a["steps"][n]; self.halt = threading.Event(); self.procs = []
+        self.run, self.agent, self.n, self.mode, self.used, self.attempt = run, a, n, mode, used, attempt; self.id = uuid.uuid4().hex[:8]; self.key = f"{a['id']}.{n}"; self.step = a["steps"][n]; self.halt = threading.Event(); self.procs = []; self.flying, self.landing = set(), set()      # flying: its paid pieces at work now. landing: those that were when he said Go on
         self.notes, self.problems, self.again, self.missing, self.before = pend.get("notes") or [], pend.get("problems") or [], bool(pend.get("again")), pend.get("missing") or [], pend.get("before") or {}; self.left = pend.get("left") or []; self.t0 = time.time()
         self.requests, self.answers, self.decided, self.follow, self.draft = pend.get("requests") or [], pend.get("answers") or [], pend.get("decided") or [], pend.get("follow") or [], pend.get("draft") or ""; self.sent = bool(pend.get("sent") or pend.get("problems")); self.leave, self.resume = bool(pend.get("leave")), bool(pend.get("resume") or pend.get("answers"))
         self.reads = FS.reads_of(a, n); own = {g for m in a["steps"][:n] for g in m["gives"]}; self.may_ask = [x for x in used if x not in own and used[x]]      # what it may turn to the maker of
@@ -89,13 +89,17 @@ class Job:
         s = self.run.S.get(self.key) or {}
         if line and not hasattr(self, "was_at"): self.was_at = s.get("now") or ""
         self.tell(line if line else self.__dict__.pop("was_at", ""))
-    def room(self, dollars=0, by=None):
-        """asked before the next paid piece (another helper of a crew, an order of a tool): at the ceiling the work stops here. dollars: what the piece will cost, when that is known"""
+    def landed(self, piece):
+        with self.run.lock: self.flying.discard(piece); self.landing.discard(piece)
+    def room(self, dollars=0, by=None, piece=None):
+        """piece: its name, when several are at work side by side; landed(piece) when it is done.
+        Asked before the next paid piece (another helper of a crew, an order of a tool): at the ceiling the work stops here. dollars: what the piece will cost, when that is known"""
         self.check(); run = self.run
         with run.lock:
             if dollars: run.dear(self.key, C.credits(dollars, by or "default"))
             h = run.r["hold"]
             if h and (h["why"] == "video" or h["step"] == self.key): raise Paused("the ceiling is reached")
+            if piece is not None: self.flying.add(piece)
 
 class FlowRun:
     def __init__(self, folder, maker, tell=lambda o: None, name=None, start=None):
@@ -449,7 +453,7 @@ class FlowRun:
             if not agent:
                 h = self.r["hold"]
                 if not h: raise Refused("nothing waits at the ceiling")
-                self.raise_limit(h); self.off_hold(); return self.wake()
+                self.on_the_way(); self.raise_limit(h); self.off_hold(); return self.wake()
             L = [k for k in self.S if k.rsplit(".", 1)[0] == agent and self.S[k]["state"] == "failed"]
             for k in L: self.S[k].update(state=self.S[k].pop("prev", "todo"), error="", now=""); self.S[k].pop("tries", None)
             self.answered("go_on", agent); self.wake()
@@ -466,6 +470,9 @@ class FlowRun:
         s = self.S[k]; e = (self.usually()[0].get(k) or {}).get("credits") or 0; N = self.numbers; c = s["credits"] + coming; name = self.split(k)[0]["name"]; whole = sum(x["credits"] for x in self.S.values()) + coming; top = self.r.get("limit") or N["video"]
         if e and s["credits"] > N["warn"] * e and not s.get("over"): s["over"] = "warn"; self.say(name, f"I have taken {round(s['credits']):,} credits; usually it is about {round(e):,}. The work goes on.", news="credits", to=self.split(k)[0]["id"])
         if self.r["hold"]: return
+        late = lambda J: not coming and any(j.landing for j in J)              # paid before he said Go on, and only now counted: he was told of it ("what is at work is finished, and still costs"), so it does not stop the work a second time
+        if e and not s.get("free") and s.get("limit") and c >= s["limit"] and late([j for j in [self.jobs.get(k)] if j]): self.raise_limit({"why": "step", "step": k, "limit": s["limit"]})
+        if self.r.get("limit") and whole >= self.r["limit"] and late(self.jobs.values()): self.raise_limit({"why": "video", "step": None, "limit": self.r["limit"]}); top = self.r["limit"]
         if e and not s.get("free") and c >= (s.get("limit") or N["stop"] * e): s["over"] = "stop"; self.r["hold"] = {"why": "step", "step": k, "limit": s.get("limit") or N["stop"] * e}; t = f"{name} has taken {round(s['credits']):,} credits; usually it is about {round(e):,}"
         elif top and c and whole >= top: self.r["hold"] = {"why": "video", "step": None, "limit": top}; t = f"This video has taken {round(whole - coming):,} credits; your sum for a video is {round(N['video'] or top):,}"
         else: return
@@ -476,6 +483,8 @@ class FlowRun:
         if not h: return None
         words = lambda k: f"{self.split(k)[0]['name']}: {'; '.join(self.step(k)['works']) or 'its work'}"; K = [k for k in self.order() if k not in self.r["asleep"]]
         return {**h, "limit": round(h["limit"]), "credits": round(self.S[h["step"]]["credits"] if h["step"] in self.S else sum(s["credits"] for s in self.S.values())), "done": [words(k) for k in K if self.S[k]["state"] == "done"], "missing": [words(k) + (f" ({self.S[k]['now']})" if self.S[k]["now"] else "") for k in K if self.S[k]["state"] not in ("done", "left")]}
+    def on_the_way(self):
+        for j in self.jobs.values(): j.landing = set(j.flying)
     def raise_limit(self, h):
         """the same amount again, until it is above what is spent"""
         if h["why"] == "step" and h["step"] in self.S: s = self.S[h["step"]]; base, spent = self.numbers["stop"] * ((self.usually()[0].get(h["step"]) or {}).get("credits") or h["limit"]), s["credits"]
@@ -492,7 +501,7 @@ class FlowRun:
         with self.lock:
             self.open(); h = self.r["hold"]
             if not h: raise Refused("nothing waits at the ceiling")
-            self.raise_limit(h); mid = self.off_hold(leave=True)
+            self.on_the_way(); self.raise_limit(h); mid = self.off_hold(leave=True)
             if h["step"] in self.S and h["step"] in mid: self.S[h["step"]]["free"] = True
             if h["why"] == "video" or not mid:
                 for k, s in self.S.items():

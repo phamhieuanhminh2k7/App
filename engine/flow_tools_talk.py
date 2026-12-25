@@ -188,7 +188,7 @@ def talk_cut(job, maker):
     safe.write_text(os.path.join(d, ass), HEAD + "".join(f"Dialogue: 0,{stamp(s)},{stamp(e)},{k},,0,0,0,,{x}\n" for k, s, e, x in events))
     C = [f"[0:a]atrim={s:.3f}:{e:.3f},asetpts=PTS-STARTPTS,afade=t=in:d={FADE},afade=t=out:st={e - s - FADE:.3f}:d={FADE}[a{i}]" for i, (s, e) in enumerate(parts)] + ["".join(f"[a{i}]" for i in range(len(parts))) + f"concat=n={len(parts)}:v=0:a=1[a]", f"[1:v]subtitles='{ass}'[v]"]
     job.tell("Joins the passages and draws the captions", 0.3)
-    with safe.heavy("the cut of a talk"):
+    with safe.heavy("the cut of a talk", sort="render"):
         r = programs.run(["ffmpeg", "-v", "error", "-nostdin", "-y", "-i", src, "-f", "lavfi", "-t", f"{at:.3f}", "-i", "color=c=0x14161A:s=1280x720:r=30", "-filter_complex", ";".join(C), "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", name], 1500, "writing the video", job, cwd=d, binary=True)
     if r.returncode: raise Broke("the video could not be written: " + r.stderr.decode("utf-8", "replace")[-300:])
     said = f"{field(t, 'title')}\n{clock(at)}, {len(parts)} passages, {sum(k == 'Cap' for k, *_ in events)} captions"; hard = lambda x: not x["start_silent"] or not x["end_silent"]

@@ -1,7 +1,7 @@
 # The crew: several cheap agents that build a video together. Who needs whose work is fixed in a flow (crew/flows/*.json), what each
 # agent is told in crew/agents/*.md. The app itself runs the flow: no model is paid for handing work around. Each agent is a small
 # Claude Code of its own that gets only what its job needs, so it stays cheap. What needs no thinking is done by code here.
-import os, io, re, sys, glob, json, math, time, uuid, shutil, base64, difflib, threading, subprocess
+import os, io, re, sys, glob, json, math, time, uuid, shutil, base64, difflib, threading, subprocess, hashlib
 from PIL import Image, ImageDraw, ImageFont
 from claude_info import environment
 import diary, places, credits as C
@@ -104,17 +104,30 @@ def _change(a):
     keep_own(d)
 
 # ---------- one agent at work ----------
+ALONE = "\n\nYou work alone and without the owner: never ask, decide. Nobody reads what you write while you work, so write nothing between the steps."
 class Worker:
     """a small Claude Code that stays open, so it can be asked again without learning everything anew"""
     def __init__(self, who, a, server, program, heard):
         self.heard, self.worth, self.use, self.last = heard, 0.0, {"new": 0, "read": 0, "out": 0}, ""; self.settled, self.parts, self.part = (0.0, dict(self.use)), {}, None; tools = ["mcp__editor__" + t for t in a["tools"]]
         mcp = {"mcpServers": {"editor": {"command": sys.executable.replace("pythonw.exe", "python.exe"), "args": [os.path.join(HERE, "tools.py")], "env": {"EDITOR_APP": server[0], "EDITOR_KEY": server[1], "EDITOR_WHO": who, "EDITOR_TOOLS": ",".join(a["tools"])}}} if tools else {}}
-        cmd = [program, "-p", "--input-format", "stream-json", "--output-format", "stream-json", "--verbose", "--include-partial-messages", "--model", a["model"], "--effort", a["effort"], "--system-prompt", a["prompt"] + "\n\nYou work alone and without the owner: never ask, decide. Nobody reads what you write while you work, so write nothing between the steps.",
+        lean = bool(a.get("lean"))                                             # THE STRIPPED CALL (engine/flow_block.py; measured on 24 December: 0.22 credits against 0.45): one question, one text back, no tools, its own words only
+        cmd = [program, "-p", "--input-format", "stream-json", "--output-format", "stream-json", "--verbose", "--include-partial-messages", "--model", a["model"], "--effort", a["effort"], *self.told_as(a["prompt"] + ("" if lean else ALONE)),
                "--tools", "", "--mcp-config", json.dumps(mcp), "--strict-mcp-config", "--setting-sources", "", "--disable-slash-commands", "--no-session-persistence", "--max-turns", str(a.get("turns") or 24)]
         if tools: cmd += ["--allowedTools", ",".join(tools)]
-        env = environment(); env.update(MCP_TOOL_TIMEOUT="7200000", ENABLE_TOOL_SEARCH="0", CLAUDE_CODE_DISABLE_AUTO_MEMORY="1"); place = os.path.join(places.STATE, "crew"); os.makedirs(place, exist_ok=True)
+        env = environment(); env.update(MCP_TOOL_TIMEOUT="7200000", ENABLE_TOOL_SEARCH="0", CLAUDE_CODE_DISABLE_AUTO_MEMORY="1")
+        if lean:                                                               # no project files, no side traffic, no thinking on Haiku, nothing written down to be read again (writing costs double)
+            env.update(CLAUDE_CODE_DISABLE_CLAUDE_MDS="1", CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC="1", DISABLE_PROMPT_CACHING="1")
+            if "haiku" in a["model"]: env["MAX_THINKING_TOKENS"] = "0"
+        place = os.path.join(places.STATE, "crew"); os.makedirs(place, exist_ok=True)
         self.p = subprocess.Popen(cmd, cwd=place, env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="replace", bufsize=1, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         self.asked = 0; threading.Thread(target=self._errors, daemon=True).start(); threading.Thread(target=self._watch, daemon=True).start()
+    def told_as(self, text):
+        """the system part, as the command takes it: a long one goes by a file (Windows: a command line has an end)"""
+        if len(text) < 20000: return ["--system-prompt", text]
+        d = os.path.join(places.STATE, "crew"); os.makedirs(d, exist_ok=True); f = os.path.join(d, f"system {hashlib.sha1(text.encode('utf-8')).hexdigest()[:12]}.txt")
+        if not os.path.isfile(f):
+            import safe; safe.write_text(f, text)
+        return ["--system-prompt-file", f]
     def _watch(self):
         """an agent that says nothing for ten minutes is stuck: ended, so its job can be tried again"""
         while self.p.poll() is None:

@@ -1,6 +1,6 @@
 # Free checks of what a run must hold to when it is broken off (Stop, a break, the app dying) and of what only one may do at a time. No model, nothing paid, no
 # sound: the agents are played here, the video files are real ones of its own.
-#   python tools/test_runs.py [lock | stop | edits | credits | crew | named | app ...]      about a minute; everything lies in a folder of its own, also the lock for heavy work
+#   python tools/test_runs.py [lock | beside | stop | edits | credits | crew | named | app ...]      about a minute; everything lies in a folder of its own, also the lock for heavy work
 import os, re, sys, json, time, types, shutil, tempfile, threading, subprocess, urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); T = tempfile.mkdtemp(prefix="test_runs_"); ENG = os.path.join(APP, "engine")
 os.environ.update(SKILLS_HOME=os.path.join(T, "skills"), FLOW_STAND_IN=os.path.join(T, "answers.json"), VOICE_CACHE=os.path.join(T, "voices"), VOICE_STANDIN="limit", APP_NOTE=os.path.join(T, "state", "app.json"), HEAVY_LOCK=os.path.join(T, "heavy.lock"), PYTHONIOENCODING="utf-8", PHONE_BIND="127.0.0.1", CLAUDE_CODE_DISABLE_AUTO_MEMORY="1"); os.environ.pop("FLOW_STAND_IN_WAIT", None)
@@ -71,6 +71,46 @@ def lock():
     f = os.path.join(T, "inside"); P = [python(FAST + "import random\nfor k in range(12):\n with safe.heavy('n'):\n  os.close(os.open(sys.argv[1], os.O_CREAT | os.O_EXCL)); time.sleep(random.random() / 100); os.remove(sys.argv[1])\nprint('fine')", f) for _ in range(5)]; O = [p.communicate(timeout=90)[0] for p in P]; t("five programs, sixty turns: never two at once", all(o.strip() == "fine" for o in O), O)
 
 PIDS = os.path.join(T, "pids.txt"); LONG = "import subprocess, sys, os, time; c = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(300)']); open(sys.argv[1], 'a').write(f'{os.getpid()} {c.pid} '); time.sleep(300)"
+def beside():
+    """heavy jobs side by side, as many as the memory allows (engine/safe.py heavy, engine/pc.py)"""
+    import pc; H = safe.HEAVY; real = pc.memory, pc.graphics; G = lambda x: round(x * 1024); full = lambda ram, gpu: (setattr(pc, "memory", lambda: ram and (G(ram), G(32))), setattr(pc, "graphics", lambda: gpu and (G(gpu), G(16)))); heard = {}
+    class Work:
+        """a job in a thread of its own; end() lets it go"""
+        def __init__(self, name, sort=None, folder=None): self.name, self.go, self.on = name, threading.Event(), threading.Event(); self.job = types.SimpleNamespace(run=types.SimpleNamespace(folder=folder), check=lambda: None, waits=lambda l: heard.setdefault(name, []).append(l)) if folder else None; self.sort = sort; self.th = threading.Thread(target=self.do, daemon=True); self.th.start()
+        def do(self):
+            with safe.heavy(self.name, self.job, lambda l: heard.setdefault(self.name, []).append(l), self.sort): self.on.set(); self.go.wait(60)
+        def works(self, s=2): return self.on.wait(s)
+        def end(self): self.go.set(); self.th.join(5)
+    def round_(*L):
+        """these ask in this order -> which of them work beside each other; then all are let go"""
+        W = []
+        for x in L: W.append(Work(*x)); wait(lambda: W[-1].on.is_set() or len(safe.heavy.now()["waits"]) == sum(not w.on.is_set() for w in W), 5); time.sleep(0.15)
+        on = [w.name for w in W if w.on.is_set()]; told.append(safe.heavy.told()); [w.end() for w in W if w.on.is_set()]; [(w.works(10), w.end()) for w in W]; return on
+    told = []
+    try:
+        full(8, 1); on = round_(("film 1", "render"), ("film 2", "render"), ("pictures", "stills")); t("three jobs, and the memory has room: they work side by side", on == ["film 1", "film 2", "pictures"], on); t("  ... and the plain line names them all", re.fullmatch(r"At work: film 1, since .*; film 2, since .*; pictures, since .* \(process \d+\)\. Nobody waits\.", told[-1]), told[-1])
+        on = round_(*[(f"film {k}", "render") for k in range(1, 6)]); t("never more than three, however much is free", on == ["film 1", "film 2", "film 3"], on)
+        os.environ["HEAVY_MOST"] = "1"; on = round_(("film 1", "render"), ("film 2", "render")); del os.environ["HEAVY_MOST"]; t("the environment can say one at a time", on == ["film 1"], on)
+        full(20, 1); on = round_(("film 1", "render"), ("film 2", "render")); t("20 of 32 GB used: the second would go over 80%, with what the first may still take counted; it waits and says why", on == ["film 1"] and any(l and "film 1 is at work since" in l and "the memory is not free enough: 20.0 of 32 GB used, 2.9 still to come, it needs 2.9" in l for l in heard["film 2"]), (on, heard["film 2"]))
+        full(8, 11); on = round_(("film 1", "render"), ("film 2", "render")); t("the graphics memory is watched in the same way", on == ["film 1"] and any(l and "the graphics memory is not free enough: 11.0 of 16 GB" in l for l in heard["film 2"]), (on, heard["film 2"]))
+        full(22, 1); a = Work("film 1", "render"); a.works(); heard.clear(); b = Work("film 2", "render"); early = b.works(0.6); full(8, 1); late = b.works(3); a.end(); b.end(); t("  ... memory comes free while the first works on: the second starts", not early and late, (early, late))
+        full(8, 1); on = round_(("film 1", "render"), ("no sort said",), ("film 2", "render")); t("work that does not say its sort has the PC for itself, and nobody overtakes it", on == ["film 1"], on); on = round_(("no sort said",), ("film 1", "render")); t("  ... also when it came first", on == ["no sort said"], on)
+        on = round_(("film", "render", "v1"), ("its pictures", "stills", "v1")); t("two jobs of the same video never at once", on == ["film"], on); on = round_(("film", "render", "v1"), ("another film", "render", "v2")); t("  ... of two videos they do", len(on) == 2, on)
+        full(None, 1); on = round_(("film 1", "render"), ("film 2", "render")); t("the memory cannot be measured: one at a time, as before", on == ["film 1"], on)
+        full(8, None); on = round_(("film 1", "render"), ("film 2", "render"), ("film 3", "render")); t("only the graphics memory cannot be: such jobs are counted, two at once", on == ["film 1", "film 2"], on); on = round_(("film 1", "render"), ("film 2", "render"), ("words", "speech")); t("  ... and one that does not use it goes beside them", on == ["film 1", "film 2", "words"], on)
+        full(31, 1); was, safe.heavy.PATIENCE = safe.heavy.PATIENCE, 1.0; a = Work("film 1", "render"); early = a.works(0.5); late = a.works(3); a.end(); safe.heavy.PATIENCE = was; t("other programs fill the memory and nobody works: it waits a while, then starts all the same", not early and late, (early, late))
+        full(8, 1); a = Work("film 1", "render"); a.works(); b = python(FAST + "import pc; pc.memory = lambda: (8000, 32000); pc.graphics = lambda: (1000, 16000)\nwith safe.heavy('dies beside', sort='render'): print('in', flush=True); time.sleep(60)"); b.stdout.readline(); two = len(safe.heavy.now().get("beside", [])); b.kill(); b.wait(); x = safe.heavy.now(); t("one of two dies: its place is free, the other keeps its own", two == 1 and x["works"]["what"] == "film 1" and "beside" not in x, (two, x)); a.end()
+        [x for x in [Work("one more", "cut")] if x.works() and x.end()]; t("  ... and nothing is left behind", safe.heavy.now() == {"works": None, "waits": []} and not [f for f in safe.heavy.slots() if os.path.exists(f)])
+    finally: pc.memory, pc.graphics = real
+    m, g = pc.memory(), pc.graphics(); t("this PC's memory is really measured", m and 0 < m[0] < m[1], m); print("     graphics memory here:", g)
+    B = lambda: safe.heavy.book(); BIG = "x = bytearray(700 << 20); x[::4096] = b'1' * len(x[::4096]); import time; time.sleep(3.5)"
+    if os.path.exists(H + ".sizes.json"): os.remove(H + ".sizes.json")
+    before = safe.heavy.size("cut")
+    with safe.heavy("really 700 MB", sort="cut"): programs.run([programs.PY, "-c", "import subprocess, sys; subprocess.run([sys.executable, '-c', " + repr(BIG) + "])"], 60); now = list((B().get("now") or {}).values())
+    s = (B().get("seen") or {}).get("cut") or [[0, 0]]; t("what a job's programs hold, with those they started, is measured while it works and kept for its sort", now and 650 < s[-1][0] < 1200 and not B().get("now"), (now, B()))
+    safe.write_json(H + ".sizes.json", {"seen": {"cut": [[2600, 10]]}}); one = safe.heavy.size("cut"); safe.write_json(H + ".sizes.json", {"seen": {"cut": [[600, 10], [800, 20], [700, 0]]}}); three = safe.heavy.size("cut")
+    t("the size of a sort is corrected: at once upward, downward only after three jobs", before == (1500, 300) and one == (3250, 300) and three == (1000, 75), (before, one, three)); os.remove(H + ".sizes.json")
+
 @flow_tools.tool("t_long", "a check: a program that starts another one, both sleep for five minutes, under the lock for heavy work")
 def t_long(job, maker):
     job.tell("Draws")
@@ -233,7 +273,7 @@ def app():
     c = python(code + "app.running = lambda: None; print('lock', app.alone(patience=1))", env=env, cwd=APP); w = c.communicate(timeout=60)[0]; t("  ... and while the first is too busy to answer it says so and starts no second one", "The app is open already, but it does not answer" in w and "lock None" in w and "WINDOW" not in w, w)
     one.kill(); one.wait(); d = go(port); t("the first one died, its lock is still there: the next start works", os.path.isfile(os.path.join(st, "app.lock")) and wait(lambda: (answers() or {}).get("pid") == d.pid, 40) and info().get("pid") == d.pid, (info(), d.poll())); d.kill(); d.wait()
 
-ALL = {"lock": lock, "stop": stop, "edits": edits, "credits": credits, "crew": pieces, "named": named, "app": app}
+ALL = {"lock": lock, "beside": beside, "stop": stop, "edits": edits, "credits": credits, "crew": pieces, "named": named, "app": app}
 try:
     for k, f in ALL.items():
         if len(sys.argv) < 2 or k in sys.argv[1:]:

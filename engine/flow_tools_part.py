@@ -89,7 +89,7 @@ def part_join(job, maker):
     out_ = [p["id"] for p in L if p["id"] not in F or any(re.match(rf"{p['id']}\b", b) for b in bad)]; F = {k: v for k, v in F.items() if k not in out_}      # a place that is still wrong is not taken: the main picture stays there, and it is said
     to = os.path.join(d, "film with words.mp4"); log, hits = P.handed(D, L, F); a, b = P.log_text(log, hits)
     if not os.path.isfile(to):
-        with safe.heavy("words are laid into a film"): job.tell("Lays the words into the film"); P.join(base, D, L, F, to)
+        with safe.heavy("words are laid into a film", sort="render"): job.tell("Lays the words into the film"); P.join(base, D, L, F, to)
     m = P.same_outside(base, to, [p for p in L if p["id"] in F])
     if m["outside, the worst picture"] > 4: raise Broke(f"the main picture was changed outside the places: {m}")
     sheet = os.path.join(d, "old above new.png"); P.pairs(base, to, sheet, L=[p for p in L if p["id"] in F]); s = a + f"\nMeasured: the main picture outside these places is as it was ({m['outside']} of 255, only from saving it again; inside {m['inside']})." + (f"\nNOT TAKEN, the main picture stays: {', '.join(out_)}, because: {'; '.join(b for b in bad)[:600]}" if out_ else "")

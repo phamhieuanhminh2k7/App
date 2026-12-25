@@ -511,6 +511,6 @@ def mc_finish(job, maker):
     fr = next((x["frames"] for r in job.used if isinstance(x := (job.read(r).get("data") or {}), dict) and x.get("frames")), None)
     if not fr or not os.path.isdir(fr): raise Broke("there are no filmed pictures to join", True)
     d = folder(job); v = len(glob.glob(os.path.join(glob.escape(d), "film v*.mp4"))) + 1; f = os.path.join(d, f"film v{v}.mp4"); job.tell("Joins the pictures and lays the subtitles")
-    with safe.heavy("joining the film"): r = programs.run([programs.PY, os.path.join(MF, "remake", "timing.py"), "finish", fr, f], 900, "joining the film", job)
+    with safe.heavy("joining the film", sort="cut"): r = programs.run([programs.PY, os.path.join(MF, "remake", "timing.py"), "finish", fr, f], 900, "joining the film", job)
     if r.returncode or not os.path.isfile(f): raise Broke("the video could not be joined: " + (r.stderr or r.stdout)[-300:])
     return {g: content(f"The silent video with subtitles, version {v}", [f]) for g in job.gives} | {"said": f"version {v}"}

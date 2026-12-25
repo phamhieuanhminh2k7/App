@@ -269,6 +269,12 @@ j_ = flow.Job(r, r.A["judge"], 0, "", {}, {}, 1); r.r["hold"] = None; r.r.pop("l
 try: j_.room(0.2); p_ = False
 except flow.Paused: p_ = True
 t("a tool stops before an order whose price would go over the ceiling", p_ and "the next piece costs 200" in said(r), said(r)[-300:])
+# "Go on" while pieces that were at work at the ceiling are still being paid: they were told of already, so they do not stop the work a second time; what begins after it is held as ever
+r.r["hold"] = None; r.r.pop("limit", None); k_ = "judge.0"; was_ = r.usual; r.usual = ({**r.usually()[0], k_: {"credits": 4, "seconds": 1}}, r.usually()[1]); FS_ = r.numbers; r.numbers = {**FS_, "stop": 5, "video": None}; r.S[k_].update(credits=0, over="", limit=None); r.S[k_].pop("free", None); j_ = flow.Job(r, r.A["judge"], 0, "", {}, {}, 1); r.jobs[k_] = j_; r.S[k_]["job"] = j_.id
+pay_ = lambda x, n=10: (r.S[k_].update(credits=r.S[k_]["credits"] + n), r.dear(k_), j_.landed(x)); [j_.room(piece=x) for x in "abcde"]; pay_("a"); pay_("b"); h1 = dict(r.r["hold"] or {}); late_ = said(r).count("Nothing new starts")
+with r.lock: r.on_the_way(); r.raise_limit(r.r["hold"]); r.r["hold"] = None
+j_.room(piece="new"); pay_("c"); pay_("d"); pay_("e"); t("Go on while three more were being paid (50 of 20, then 40): their price does not stop the work again", h1.get("limit") == 20 and not r.r["hold"] and said(r).count("Nothing new starts") == late_ and not j_.landing, (h1, r.r["hold"], r.S[k_]["limit"]))
+pay_("new", 30); t("  ... what began after it stops at the next ceiling", (r.r["hold"] or {}).get("step") == k_ and r.S[k_]["credits"] == 80 and r.r["hold"]["limit"] <= 80, (r.r["hold"], r.S[k_])); del r.jobs[k_]; r.usual, r.numbers = was_, FS_; r.r["hold"] = None
 # 6. what removes itself
 OA = [P_("w", ["idea"], ["plan", "ask"]), P_("c", ["plan", "extra"], ["film"]), P_("judge", ["film"], ["review"], finds="send_back", back=["c"], off_after=2), P_("z", ["review"], ["end"])]; OQ = [Q_("plan", gate=True, off_after=2), Q_("ask", "list"), {"id": "extra", "name": "Extra", "type": "variable", "kind": "text", "asked_by": "ask", "off_after": 2}, Q_("film"), Q_("review", "list"), Q_("end")]; NONE = "=== plan ===\np\n=== ask ===\n- none"
 def go_(title, spec=None, note=None, give=False):

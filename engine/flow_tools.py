@@ -130,7 +130,7 @@ def made(job, by_kind, text="", files=()):
 class AnalysisRun(crew.Run):
     """the checked analysis flow, told to the step it belongs to"""
     def code_prepare(self, job):
-        with safe.heavy("the footage analysis: frames, sounds, room names", self.of): return super().code_prepare(job)
+        with safe.heavy("the footage analysis: frames, sounds, room names", self.of, sort="speech"): return super().code_prepare(job)
     def keep(self): pass
     def tell(self, now=False):
         if not hasattr(self, "of"): return
@@ -280,7 +280,7 @@ def voice_maker(job, maker):
         wf = l["file"][:-4] + ".words.json"
         if os.path.isfile(wf) and [w["w"] for w in safe.read_json(wf, []) or []] == l["say"].split(): continue
         job.tell(f"Times the words: {k} of {len(lines)}", len(blocks) / (len(blocks) + 1))
-        with safe.heavy("voice word times"): job.check(); W = measure.word_times(l["file"], l["say"], measure.sound_facts(l["file"], True)["length"])
+        with safe.heavy("voice word times", sort="speech"): job.check(); W = measure.word_times(l["file"], l["say"], measure.sound_facts(l["file"], True)["length"])
         safe.write_json(wf, W)
     job.tell("Lays the voice into the video"); b = bench(job, maker); lay_voice(job, b, lines); T = timeline(b)
     changed = [l["n"] for l in lines if l["key"] not in (mem.get("keys") or [])]; mem["keys"] = [l["key"] for l in lines]; b.save()
@@ -374,7 +374,7 @@ def cut_video(job, maker):
     run = job.run; b = bench(job, maker); src = job.step["after"] or next((x for x in job.used if run.Q[x]["kind"] == "list"), None); text = job.read(src)["text"] if src else ""
     if not b.show or not b.plan(): raise Broke("there is no video to cut yet: the voice is laid first")
     b.owner = None; b.answers["allocate"] = text; card = b.card(job, "Place"); again = bool(b.data.get("placed")); P = CS.read_pauses(text); n0 = len(b.data.get("log") or [])
-    with b.turn, safe.heavy("placing the cuts"):
+    with b.turn, safe.heavy("placing the cuts", sort="cut"):
         try:
             bring_side(job, b)
             if again:
@@ -466,7 +466,7 @@ def get(name, job):
     if not hasattr(b.gives, name): raise Broke(f"the app cannot give '{name}'", True)
     if name in ("lines", "words", "files", "slots", "audio", "sheet", "measure", "sticker_choices") and not (b.show and b.plan()): return ""
     if name == "sheet":
-        with b.turn, safe.heavy("pictures of the shots"): return b.gives.sheet(None)
+        with b.turn, safe.heavy("pictures of the shots", sort="stills"): return b.gives.sheet(None)
     return getattr(b.gives, name)(None)
 def earlier(job, g, c):
     q = job.run.Q[g]; return job.run.maker.log(job.run, job.agent["id"]) if q["kind"] == "log" else c["text"]
@@ -534,7 +534,7 @@ def pictures(files, job, most=10):
             continue
         long = float(programs.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], 60, "reading a clip", job).stdout or 0); step = max(1.0, long / (most * 9)); d = safe.tmpdir("clip_")
         try:
-            with safe.heavy("frames of a clip", job): programs.run(["ffmpeg", "-v", "error", "-nostdin", "-y", "-i", f, "-vf", f"fps=1/{step:.4f},scale=640:-2", "-q:v", "4", os.path.join(d, "%04d.jpg")], 900, "reading a clip", job).check_returncode()
+            with safe.heavy("frames of a clip", job, sort="cut"): programs.run(["ffmpeg", "-v", "error", "-nostdin", "-y", "-i", f, "-vf", f"fps=1/{step:.4f},scale=640:-2", "-q:v", "4", os.path.join(d, "%04d.jpg")], 900, "reading a clip", job).check_returncode()
             F = sorted(glob.glob(os.path.join(d, "*.jpg")))
             for k in range(0, len(F), 9):
                 job.check(); ims = [Image.open(x).convert("RGB") for x in F[k:k + 9]]; w, h = ims[0].size; page = Image.new("RGB", (3 * w, math.ceil(len(ims) / 3) * h)); dr = ImageDraw.Draw(page); font = ImageFont.truetype("arialbd.ttf", 26)
@@ -548,7 +548,7 @@ def seen_words(files):
     for f in files:
         if not f.lower().endswith(CLIPS): continue
         try:
-            with safe.heavy("reading a clip"): T = find.texts(f, 0, min(600.0, script_check.length(f) or 60.0), 1.0)
+            with safe.heavy("reading a clip", sort="stills"): T = find.texts(f, 0, min(600.0, script_check.length(f) or 60.0), 1.0)
             out.append(f"WORDS ON SCREEN IN {os.path.basename(f)} (read by code)\n" + ("\n".join(f"{x.get('first', x.get('at'))}-{x.get('last', '')} s: {str(x.get('text') or x.get('words'))[:120]}" for x in T[:60]) or "none"))
         except Exception as e: print("flow: words of a clip", repr(e), flush=True)
     return "\n\n".join(out)

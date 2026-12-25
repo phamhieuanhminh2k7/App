@@ -14,7 +14,7 @@ def steps_find(job, maker):
     d = data(job, "seen")
     if not d: raise Broke("the film was not looked at yet", True)
     if not os.path.isfile(os.path.join(d, "steps.txt")):
-        with safe.heavy("looking for the ends of steps"): job.tell("Looks where the hands finish something"); kit("steps_find", d, seen_json(d)["source"])
+        with safe.heavy("looking for the ends of steps", sort="cut"): job.tell("Looks where the hands finish something"); kit("steps_find", d, seen_json(d)["source"])
     t = text_of(os.path.join(d, "steps.txt")); return out(job, t, [], {"seen": d}, t.splitlines()[0][:150])
 def steps_plan(job, answers):
     t = next((x for x in answers.values() if re.search(PLAN, x or "")), None)

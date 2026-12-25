@@ -203,7 +203,7 @@ def sheets(job, R, W):
 def map_draft(job, maker):
     W = words_of(job); t = film_text(job); job.tell("Counts the faults of the picture"); R = checked(job, t, W); d = own(job)
     if R["wrong"]: told = "THE FILM CANNOT BE MADE. What is wrong:\n" + "\n".join(f"- {x}" for x in R["wrong"]); return {**made(job, {"*": content(told, [red_card(d, R["wrong"])], {"wrong": True})}), "said": f"the film cannot be made: {len(R['wrong'])} things are wrong"}
-    with safe.heavy("sheets of a map film"): job.check(); F = sheets(job, R, W)
+    with safe.heavy("sheets of a map film", sort="stills"): job.check(); F = sheets(job, R, W)
     safe.write_json(os.path.join(d, "last film that can be made.json"), {"film": R["film"], "words": W})
     return {**made(job, {"*": content(f"WHAT CODE FOUND IN THE FILM FILE\n{re.split(r'(?m)^FAULTS IN THE PICTURE', R['told'])[0].strip()}\nFAULTS IN THE PICTURE\n" + ("\n".join(f"- {x}" for x in R["faults"]) or "- none by the numbers"), F, {"faults": R["faults"]})}), "said": f"{len(F)} sheets; {len(R['faults'])} faults by the numbers"}
 
@@ -227,7 +227,7 @@ def map_film(job, maker):
     name = f"map story {R['mark']}.mp4"; big, half, to = f"{folder(job)}/{name}", f"{folder(job)}/half {R['mark']}.mp4", os.path.join(own(job), name)
     took = 0
     if not os.path.isfile(big):
-        with safe.heavy("the film of a map story"):
+        with safe.heavy("the film of a map story", sort="render"):
             job.check(); job.tell("Draws every picture of the film", 0.1); took = time.time(); code, said = map_tool(job, "render", R["path"], half, *more, seconds=1500); took = time.time() - took
         if code or not os.path.isfile(half): raise Broke("the film could not be drawn: " + said[-300:])
         os.replace(half, big)

@@ -3,6 +3,7 @@
 #   resource: {id, name, type variable|made, kind text|list|video|sound|change|log, gate, about, x, y, asked_by (the resource that asks the owner for it)}
 #   agent:    {id, name, kind one|crew|tool, model, reads, fixed [{name, files, text}], always, steps [{works, gives, after, ...}], crew {rule, size, jobs},
 #              tool, breaks, finds, instructions, examples [{name, file|text}], checks, rules, x, y, back [agent ids], waits [resource ids], gets, tools, effort}
+#   a step may carry block: a whole workflow of cheap workers inside this one agent, as data (engine/flow_block.py). Without it the agent works as it always did.
 #   an agent with fresh: true reads everything as if for the first time, every time: it is never told what changed, nor what it said before.
 #   a step may have reads of its own (reads); without them the agent's count. A resource, an agent or a kind of question may carry off_after: N.
 #   beside them, one for the whole project: numbers {asks, warn, stop, video}, shape (of its videos, SHAPES; nothing said = short), and learn, what the finished videos left (engine/flow_learn.py).
@@ -27,7 +28,7 @@ WHO, MODELS, BREAKS, FINDS = ("one", "crew", "tool"), ("opus", "sonnet", "haiku"
 R_KEYS = {"name": "", "type": "variable", "kind": "text", "gate": False, "about": "", "x": 0, "y": 0, "asked_by": None, "view": None, "off_after": None}
 A_KEYS = {"name": "", "kind": "one", "model": "opus", "reads": [], "fixed": [], "always": [], "steps": [], "crew": None, "tool": None, "breaks": "retry_once", "finds": None, "instructions": "",
           "examples": [], "checks": [], "rules": [], "x": 0, "y": 0, "back": [], "waits": [], "gets": [], "tools": None, "effort": "high", "off_after": None, "questions": [], "fresh": False}
-HIDDEN = ("tool", "before", "check")                                          # of a step: the pages do not know them, so a new list of steps keeps them
+HIDDEN = ("tool", "before", "check", "block")                                          # of a step: the pages do not know them, so a new list of steps keeps them
 S_KEYS, C_KEYS = ("works", "gives", "after", "reads", *HIDDEN), ("rule", "size", "jobs")
 NUMBERS = {"asks": 2, "warn": 2, "stop": 5, "video": None}                    # requests a step may make; times the expected credits: a warning, the ceiling; the sum for a whole video
 SHAPES = ("short", "upright", "wide")                                         # of a video, as engine/app.py SHAPES has them: short = upright with the picture in a band and a blurred copy around it; upright and wide = the picture fills it
@@ -107,6 +108,9 @@ def step(s, old=()):
     for k in HIDDEN:
         v = s.get(k, (was or {}).get(k))
         if v: new[k] = v
+    if new.get("block"):
+        import flow_block
+        if (w := flow_block.wrong(new["block"])): bad("the design inside a step: " + "; ".join(w[:3]))
     return new
 def resource(r, old=None):
     base = copy.deepcopy(old) if old else {**R_KEYS}

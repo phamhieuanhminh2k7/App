@@ -53,7 +53,7 @@ def explains_cut(job, maker):
         import flow_tools_pack as FP; f = FP.plan_file(job)[0]
     q = json.loads(text_of(f)); q.pop("bars", None); wide = json.loads(text_of(os.path.join(d, "seen.json")))["film"]; w = wide["w"] / wide["h"] > .75; q.update({"frame": "window", "window": WINDOW[st]} if w else {"frame": "follow"}); f = written(job, "plan " + st, q); base = os.path.join(folder(job), f"cut {key_of(d, json.dumps(q, sort_keys=True))}.mp4")
     if not os.path.isfile(base[:-4] + ".cut.txt"):
-        with safe.heavy("one person explains: cutting"): job.tell("Cuts"); kit("cut", d, f, base)
+        with safe.heavy("one person explains: cutting", sort="cut"): job.tell("Cuts"); kit("cut", d, f, base)
     s = base[:-4]; run("explain", "words", base, s); T = json.loads(text_of(os.path.join(s, "times.json")))
     return out(job, f"THE CUT FILM: {T['length']:.1f} s. Every sentence with its number, its seconds, every word with the second it begins (word@second):\n{rows(T)}\nSTAGE: {st}", [base], {"base": base, "seen": d, "times": s}, f"{T['length']:.1f} s, {len(T['lines'])} sentences")
 # ---------- what is shown ----------
@@ -128,16 +128,16 @@ def ready(job):
 @tool("explains_draft", "Draws stills of the short with every drawing in its place, before the film is made")
 def explains_draft(job, maker):
     S, T, p, look, s, c, base, bad = ready(job); job.tell("Draws the subject")
-    with safe.heavy("one person explains: the drawings"): film = draw(job, S, T, p, look, c, s, "film"); job.tell("Lays them into the footage"); e = written(job, "edit", edit_of(job, S, p, look, film)); png = os.path.join(os.path.dirname(film), "in place.jpg"); X = []; [X.extend([f"{q['a'] + .5:.2f}", f"{(q['a'] + q['b']) / 2:.2f}", f"{q['b'] - .2:.2f}"]) for q in S]; t = run("explain", "look", base, e, png, "0.5", *X[:15], f"{T['length'] - .4:.2f}")
+    with safe.heavy("one person explains: the drawings", sort="render"): film = draw(job, S, T, p, look, c, s, "film"); job.tell("Lays them into the footage"); e = written(job, "edit", edit_of(job, S, p, look, film)); png = os.path.join(os.path.dirname(film), "in place.jpg"); X = []; [X.extend([f"{q['a'] + .5:.2f}", f"{(q['a'] + q['b']) / 2:.2f}", f"{q['b'] - .2:.2f}"]) for q in S]; t = run("explain", "look", base, e, png, "0.5", *X[:15], f"{T['length'] - .4:.2f}")
     return out(job, "STILLS (the second stands over each):\n" + "\n".join(f"show {q['n']}, {q['a']:.1f} to {q['b']:.1f} s, wanted: {q['seen']}" for q in S) + ("\nNOT KEPT: " + "; ".join(bad) if bad else ""), [png], {"base": base, "edit": e, "times": s}, f"{len(S)} shows, {p['stage']}")
 @tool("explains_film", "Makes the finished short and checks it by numbers")
 def explains_film(job, maker):
     b, e = data(job, "base"), data(job, "edit"); to = e[:-5].replace("edit ", "short ") + ".mp4"
     if not os.path.isfile(to[:-4] + ".check.txt"):
-        with safe.heavy("one person explains: the short"): job.tell("Makes the short"); run("explain", "film", b, e, to, minutes=120); job.tell("Checks it"); kit("check", to, ok=(0, 2))
+        with safe.heavy("one person explains: the short", sort="render"): job.tell("Makes the short"); run("explain", "film", b, e, to, minutes=120); job.tell("Checks it"); kit("check", to, ok=(0, 2))
     t = text_of(to[:-4] + ".check.txt"); return out(job, t, [to[:-4] + ".sheet.jpg"], {"film": to, "base": b}, f"{len(re.findall(r'^FAULT', t, re.M))} faults by numbers", video=content(t, [to], {"film": to, "base": b}))
 @tool("explains_side", "Lays the original above the short, a still every two seconds, and counts against the person's limits")
 def explains_side(job, maker):
     f = data(job, "film"); png = f[:-4] + ".beside.jpg"
-    with safe.heavy("one person explains: beside the original"): kit("compare", "sheet", png, f)
+    with safe.heavy("one person explains: beside the original", sort="stills"): kit("compare", "sheet", png, f)
     return out(job, "NUMBERS OF THE SHORT\n" + kit("compare", "count", f, minutes=5).strip() + "\n" + text_of(f[:-4] + ".check.txt")[:3000], [png], {"film": f}, "original above, short below")

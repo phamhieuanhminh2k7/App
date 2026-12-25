@@ -130,7 +130,7 @@ def data_draft(job, maker):
 @tool("data_film", "The finished data story: every picture drawn, the voice laid under it, and how it moves by numbers")
 def data_film(job, maker):
     d = story(job); job.tell("Draws the film")
-    with safe.heavy("a data story is drawn"): ok, F, out = kit(job, d, "film", 3000)
+    with safe.heavy("a data story is drawn", sort="render"): ok, F, out = kit(job, d, "film", 3000)
     f = os.path.join(d, "out", "film.mp4")
     if not ok or not os.path.isfile(f): raise Broke("the film was not made: " + out[-300:])
     to = os.path.join(own(job), f"film {mark(d)}.mp4"); shutil.copyfile(f, to); s = plain([os.path.join(d, "out", "sheet.png")], own(job), "film sheet"); m = re.search(r"\{'still_share.*\}", out)

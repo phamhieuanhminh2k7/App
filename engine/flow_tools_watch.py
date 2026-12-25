@@ -68,7 +68,7 @@ def watch_look(job, maker):
 def watch_film(job, maker):
     f = edit_file(job); to = f[:-5] + ".mp4"
     if not os.path.isfile(to[:-4] + ".check.txt"):
-        with safe.heavy("making a short without words"): job.tell("Makes the film"); prog("quiet", "film", f, to, minutes=120)
+        with safe.heavy("making a short without words", sort="render"): job.tell("Makes the film"); prog("quiet", "film", f, to, minutes=120)
     t = text_of(to[:-4] + ".places.txt") + "\nCHECK BY NUMBERS\n" + text_of(to[:-4] + ".check.txt"); from flow import content
     return out(job, t, [to[:-4] + ".sheet.jpg"], {"film": to}, "the short is made", video=content(t, [to], {"film": to}))
 def tried(job, answers, plan):

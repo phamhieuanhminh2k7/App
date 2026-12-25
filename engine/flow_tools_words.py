@@ -131,7 +131,7 @@ def ws_film(job, maker):
     f = score_file(job); d = folder(job); name = os.path.join(d, "film " + os.path.basename(f)[6:-5]); mp4 = name + ".mp4"; log = name + ".txt"
     if not os.path.isfile(mp4) or not os.path.isfile(log):
         job.tell("Makes the film: some minutes")
-        with safe.heavy("the film of words"): r = programs.run([programs.PY, K, "make", f, mp4], 2400, "making the film", job)
+        with safe.heavy("the film of words", sort="render"): r = programs.run([programs.PY, K, "make", f, mp4], 2400, "making the film", job)
         if not os.path.isfile(mp4): raise Broke("the film could not be made: " + (r.stdout + r.stderr)[-300:])
         safe.write_text(log, r.stdout)
     M = [l for l in open(log, encoding="utf-8").read().splitlines() if l.lower().startswith("measured")]; im = Image.open(name + " sheet.png"); h = im.height // 390; files = []

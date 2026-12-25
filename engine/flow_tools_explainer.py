@@ -196,7 +196,7 @@ def ex_draft(job, maker):
     for s in S: s["png"] = os.path.join(d, f"Shot {s['n']} {hashed(s['h'], s['text'])}.jpg")
     todo = [k for k, s in enumerate(S, 1) if not os.path.isfile(s["png"])]; job.tell(f"Draws {len(todo)} shots"); note = os.path.join(d, "notes.json"); notes = safe.read_json(note, {}) or {}
     if todo:
-        with safe.heavy("the stills of the shots"): R, err = tried(T, cast, S, todo)
+        with safe.heavy("the stills of the shots", sort="stills"): R, err = tried(T, cast, S, todo)
         if R is None: raise Broke("the shots could not be drawn: " + err)
         for r in R:
             s = S[r["n"] - 1]; foot = f"Shot {s['n']}, second {s['a']:.2f} to {s['b']:.2f}. THE PLAN: " + s["text"].lstrip("# ") + (f"\nERROR in the code: {r['error']}" if r["error"] else "".join(f"\nNUMBERS: {x}" for x in r["faults"][:6])); footed(r["png"], foot, s["png"]); notes[os.path.basename(s["png"])] = f"ERROR {r['error']}" if r["error"] else "; ".join(r["faults"][:6])
@@ -207,7 +207,7 @@ def ex_draft(job, maker):
 def ex_film(job, maker):
     from PIL import Image
     T, cast, S = rows_of(job); d = folder(job, "film"); voice = data_of(job, "voice"); laid(d, T, cast, S); wav = os.path.join(d, "voice.wav"); os.path.isfile(wav) and os.remove(wav); voice and os.path.isfile(voice) and shutil.copy2(voice, wav); v = len(glob.glob(os.path.join(glob.escape(d), "film v*.mp4"))) + 1; name = f"film v{v}.mp4"; job.tell("Draws the film")
-    with safe.heavy("drawing the film"): c, o, e = node("film", d, "--out", name, minutes=60)
+    with safe.heavy("drawing the film", sort="render"): c, o, e = node("film", d, "--out", name, minutes=60)
     if c or not os.path.isfile(os.path.join(d, name)): raise Broke("the film could not be drawn: " + (e or o)[-400:])
     job.tell("Lays the sheets", .9); node("sheet", d); files = []; at = lambda t: next((s["n"] for s in S if s["a"] <= t < s["b"]), S[-1]["n"])
     for q, f in enumerate(sorted(glob.glob(os.path.join(glob.escape(d), "sheet*.jpg"))), 1): p = os.path.join(d, f"Film part {q} v{v}.jpg"); footed(open(f, "rb").read(), "One picture a second. Which shot is seen when: " + ", ".join(f"Shot {s['n']} {s['a']:.1f}-{s['b']:.1f} s" for s in S), p); files.append(p)

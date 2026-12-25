@@ -61,7 +61,7 @@ def raw_said(job, maker):
 def raw_cut(job, maker):
     d, p = data(job, "seen"), answer(job, PLAN); f = written(job, "plan", p); base = os.path.join(folder(job), f"cut {key_of(d, json.dumps(p, sort_keys=True))}.mp4")
     if not os.path.isfile(base[:-4] + ".cut.txt"):
-        with safe.heavy("cutting raw footage"): job.tell("Cuts"); kit("cut", d, f, base)
+        with safe.heavy("cutting raw footage", sort="cut"): job.tell("Cuts"); kit("cut", d, f, base)
     t = text_of(base[:-4] + ".cut.txt"); return out(job, t, [base], {"base": base, "seen": d}, t.splitlines()[0])
 def edit_of(job): b = data(job, "base"); e = answer(job, EDIT); return b, e, written(job, "edit", e)
 @tool("raw_look", "Draws stills of every move, thing and turn of the edit, before the film is made")
@@ -71,7 +71,7 @@ def raw_look(job, maker):
 def raw_film(job, maker):
     b, e, f = edit_of(job); to = os.path.join(folder(job), f"short {key_of(b, json.dumps(e, sort_keys=True))}.mp4")
     if not os.path.isfile(to[:-4] + ".sheet.jpg"):
-        with safe.heavy("making a short from raw footage"): job.tell("Makes the film"); kit("make", "film", b, f, to, minutes=120)
+        with safe.heavy("making a short from raw footage", sort="render"): job.tell("Makes the film"); kit("make", "film", b, f, to, minutes=120)
     t = text_of(to[:-4] + ".places.txt"); return out(job, t, [to[:-4] + ".sheet.jpg"], {"base": b, "film": to}, "the short is made", video=content(t, [to], {"base": b, "film": to}))
 @tool("raw_check", "Looks at the finished short by numbers: face free, words whole, captions readable, no dead stretch, not too busy")
 def raw_check(job, maker):

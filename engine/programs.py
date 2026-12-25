@@ -23,7 +23,8 @@ def belongs(job, p):
     if halted(job): kill()                                                     # stopped in the very moment it started
 class Program(subprocess.Popen):
     def __init__(self, *a, **k):
-        super().__init__(*a, **k); job = safe.job_here()
+        super().__init__(*a, **k); job = safe.job_here(); h = getattr(safe.heavy.held, "by", None)
+        if h: h[0].started(self)                                               # heavy work: what its programs hold is measured
         if job is not None: belongs(job, self)
 if not issubclass(subprocess.Popen, Program): subprocess.Popen = Program       # subprocess.run and check_output go through it too
 

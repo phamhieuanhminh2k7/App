@@ -73,5 +73,5 @@ def day_compare(job, maker):
     f = data(job, "film")
     if not f: raise Broke("the finished short is not there", True)
     job.tell("Lays the original above the short"); png = f[:-4] + ".beside.jpg"
-    with safe.heavy("stills of the short beside the original"): kit("compare", "sheet", png, f)
+    with safe.heavy("stills of the short beside the original", sort="stills"): kit("compare", "sheet", png, f)
     t = kit("compare", "count", f, minutes=5).strip(); return out(job, "NUMBERS OF THE SHORT\n" + t, [png], {"film": f}, t.splitlines()[0][:150])

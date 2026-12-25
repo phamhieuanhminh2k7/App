@@ -222,7 +222,7 @@ class App:
             print("make:", repr(e), flush=True); m = self.making; m.update(busy=False, share=0, file="", text=f"The video could not be made ({e.__class__.__name__}: {e})"); diary.note("export done", ok=False, why=repr(e)); self.tell({"type": "making", **m})
     def _make(self, path, folder, name, phone=False):
         def wait(line): self.making.update(text=line or "getting ready"); self.tell({"type": "making", **self.making})
-        with safe.heavy("the finished video", say=wait): self._made(path, folder, name, phone)
+        with safe.heavy("the finished video", say=wait, sort="render"): self._made(path, folder, name, phone)
     def _made(self, path, folder, name, phone):
         m, tmp = self.making, os.path.join(os.path.dirname(path), "cache", "finished.mp4"); last = ""; t0 = time.time()
         p = subprocess.Popen([sys.executable.replace("pythonw.exe", "python.exe"), os.path.join(HERE, "render.py"), path, "--out", tmp], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace", creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))

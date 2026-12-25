@@ -311,7 +311,7 @@ def n_film(job, maker):
     w0 = time.time(); waited = 0.0
     if not os.path.isfile(mp4):
         job.tell("Makes the film")
-        with safe.heavy("night: the film of words", job):
+        with safe.heavy("night: the film of words", job, sort="render"):
             waited = time.time() - w0; r = programs.run([programs.PY, os.path.join(MINE, "film.py"), sf, mp4], 2400, "making the film", job)
         if not os.path.isfile(mp4): raise Broke("the film could not be made: " + (r.stdout + r.stderr)[-300:])
         safe.write_text(mp4 + ".txt", r.stdout + f"\nwaited for the lock {waited:.0f} s, made in {time.time() - w0 - waited:.0f} s")

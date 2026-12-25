@@ -30,7 +30,7 @@ def sheets(d): return sorted(glob.glob(os.path.join(glob.escape(os.path.join(d, 
 def pack_see(job, maker):
     c = next(iter(raw_see(job, maker)[g] for g in job.gives)); d = c["data"]["seen"]
     if not sheets(d):
-        with safe.heavy("stills for the reading"): job.tell("Takes a still where something is said"); run("reading", "stills", d)
+        with safe.heavy("stills for the reading", sort="stills"): job.tell("Takes a still where something is said"); run("reading", "stills", d)
     if '"words":[]' in text_of(os.path.join(d, "seen.json"))[:200000]: raise Broke("nobody speaks in this film: the pack cuts by words, so it has nothing to hold on to", True)
     return out(job, c["text"], sheets(d), {"seen": d}, f"{len(sheets(d))} sheets of stills")
 @tool("pack_script", "Puts the talk into numbered pieces, with what the stills show beside it")
@@ -73,14 +73,14 @@ def plan_file(job):
 def pack_cut(job, maker):
     d = data(job, "seen"); p, told, but = plan_file(job); base = os.path.join(folder(job), f"cut {key_of(d, text_of(p))}.mp4")
     if not os.path.isfile(base[:-4] + ".cut.txt"):
-        with safe.heavy("the pack: cutting"): job.tell("Cuts"); kit("cut", d, p, base)
+        with safe.heavy("the pack: cutting", sort="cut"): job.tell("Cuts"); kit("cut", d, p, base)
     t = text_of(base[:-4] + ".cut.txt"); why = json.loads(text_of(p)).get("why this frame", ""); return out(job, (f"BUT: {but}\n" if but else "") + f"FRAME: {why}\n" + t, [base], {"base": base, "seen": d, "plan": p}, t.splitlines()[0][:150])
 FAULT = r"^FAULT.*$"
 @tool("pack_film", "Writes the subtitles on the real seconds of the words, makes the short and checks it")
 def pack_film(job, maker):
     b, p = data(job, "base"), data(job, "plan"); f, st = settings(job); e = os.path.join(folder(job), f"edit {key_of(b, text_of(f))}.json"); run("pack", "edit", b, p, f, e); to = os.path.join(folder(job), f"short {key_of(b, text_of(e))}.mp4"); did = []
     for turn in (0, 1):
-        with safe.heavy("the pack: making the short"): job.tell("Writes the subtitles" if not turn else "Repairs what the check found"); made = kit("make", "film", b, e, to, minutes=120); heard = run("pack", "loud", to).strip() + "".join("\nLOOK AT subtitles left out, no free place: " + x for x in re.findall(r"^captions left out: (.*)$", made, re.M)); job.tell("Checks the short"); kit("check", to, ok=(0, 2))
+        with safe.heavy("the pack: making the short", sort="render"): job.tell("Writes the subtitles" if not turn else "Repairs what the check found"); made = kit("make", "film", b, e, to, minutes=120); heard = run("pack", "loud", to).strip() + "".join("\nLOOK AT subtitles left out, no free place: " + x for x in re.findall(r"^captions left out: (.*)$", made, re.M)); job.tell("Checks the short"); kit("check", to, ok=(0, 2))
         t = text_of(to[:-4] + ".check.txt"); F = re.findall(FAULT, t, re.M); new = json.loads(text_of(e)); c = new["captions"]
         if turn or not F: break
         if any("hard to read" in x for x in F) and c["ground"] != "card": c["ground"] = "card"; did.append("the subtitles got a dark ground: the picture behind them was too bright")

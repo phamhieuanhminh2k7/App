@@ -69,7 +69,7 @@ CHECKS["fault_part"] = fault_part
 def fault_quiet(job, maker):
     d = data(job, "seen")
     if not d: raise Broke("what was seen in the clips is not there", True)
-    with safe.heavy("measuring silences"): job.tell("Measures the silences"); own("quiet", d)
+    with safe.heavy("measuring silences", sort="cut"): job.tell("Measures the silences"); own("quiet", d)
     t = text_of(os.path.join(d, "quiet.txt")); return out(job, t, [], {"seen": d}, f"{t.count(' WAIT ')} waits are kept")
 @tool("fault_edit", "Puts the laid-in things and the captions into one edit in the person's look; what cannot be done is left out and named")
 def fault_edit(job, maker):
@@ -94,28 +94,28 @@ def fault_cut(job, maker):
         p["frame"] = "follow"; p.pop("window", None); [k.update(middle=M[n]) for n, k in enumerate(p["keep"], 1) if n in M]
     f = written(job, "plan", p); base = os.path.join(folder(job), f"cut {key_of(d, json.dumps(p, sort_keys=True), 'whole')}.mp4")
     if not os.path.isfile(base[:-4] + ".cut.txt"):
-        with safe.heavy("cutting raw footage"): job.tell("Cuts"); own("cutting", d, f, base)
+        with safe.heavy("cutting raw footage", sort="cut"): job.tell("Cuts"); own("cutting", d, f, base)
     t = text_of(base[:-4] + ".cut.txt"); return out(job, t, [base], {"base": base, "seen": d}, t.splitlines()[0][:150])
 @tool("fault_rows", "Stills of every kept stretch of a wide film with a scale, so that eyes can say where the thing stands")
 def fault_rows(job, maker):
     d, p = data(job, "seen"), answer(job, PLAN); f = written(job, "plan", p)
-    with safe.heavy("stills of the kept stretches"): job.tell("Draws the stills"); F = [x for x in own("cutting", "rows", d, f, f[:-5] + " rows").splitlines() if x.endswith(".jpg")]
+    with safe.heavy("stills of the kept stretches", sort="stills"): job.tell("Draws the stills"); F = [x for x in own("cutting", "rows", d, f, f[:-5] + " rows").splitlines() if x.endswith(".jpg")]
     return out(job, f"{len(p['keep'])} kept stretches, three stills each.", F, {"seen": d}, f"{len(F)} sheets")
 @tool("fault_grid", "The cut film as stills with a grid, one every two seconds, so that the place of a small thing can be read off")
 def fault_grid(job, maker):
     b = data(job, "base")
-    with safe.heavy("stills with a grid"): job.tell("Draws the stills"); F = [x for x in own("film", "grid", b, b[:-4] + " grid").splitlines() if x.endswith(".jpg")]
+    with safe.heavy("stills with a grid", sort="stills"): job.tell("Draws the stills"); F = [x for x in own("film", "grid", b, b[:-4] + " grid").splitlines() if x.endswith(".jpg")]
     return out(job, f"{len(F)} sheets, a still every two seconds of the cut film.", F, {"base": b}, f"{len(F)} sheets")
 def edit_of(job): b = data(job, "base"); e = answer(job, r'"(moves|things)"\s*:'); return b, e, written(job, "edit", e)
 @tool("fault_look", "Draws stills of every thing and move of the edit, before the film is made")
 def fault_look(job, maker):
     b, e, f = edit_of(job); png = f[:-5] + ".jpg"
-    with safe.heavy("stills of an edit"):
+    with safe.heavy("stills of an edit", sort="stills"):
         job.tell("Draws the stills"); n = json.loads(text_of(b[:-4] + ".json"))["long"]; t = own("film", "look", b, f, png, *[f"{(i + .5) * n / 24:.1f}" for i in range(24)])
     return out(job, t, [png], {"base": b}, "24 stills through the film")
 @tool("fault_film", "Makes the finished short from the cut film and the edit, with the log of places")
 def fault_film(job, maker):
     b, e, f = edit_of(job); to = os.path.join(folder(job), f"short {key_of(b, json.dumps(e, sort_keys=True))}.mp4")
     if not os.path.isfile(to[:-4] + ".sheet.jpg"):
-        with safe.heavy("making a short from raw footage"): job.tell("Makes the film"); own("film", "film", b, f, to, minutes=120)
+        with safe.heavy("making a short from raw footage", sort="render"): job.tell("Makes the film"); own("film", "film", b, f, to, minutes=120)
     t = text_of(to[:-4] + ".places.txt"); return out(job, t, [to[:-4] + ".sheet.jpg"], {"base": b, "film": to}, "the short is made", video=content(t, [to], {"base": b, "film": to}))

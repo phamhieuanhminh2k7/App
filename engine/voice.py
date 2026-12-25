@@ -230,7 +230,7 @@ def make(text, voice, style="", speed=1.0, svc="google", skill=None, video=None,
         wf = os.path.splitext(out)[0] + ".words.json"; W = safe.read_json(wf)
         if W is None:
             import measure
-            with safe.heavy("voice word times"): W = measure.word_times(out, spoken_words(text), length)
+            with safe.heavy("voice word times", sort="speech"): W = measure.word_times(out, spoken_words(text), length)
             safe.write_json(wf, W)
         res["words"] = W; res["not_heard"] = [w["w"] for w in W if w.get("guessed")]
     return res
