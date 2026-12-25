@@ -12,7 +12,12 @@
 #           writes over whom is written down, sends: true = it gives {"faults": [{to, item, fault, fix}]}: each goes back to the worker named in "to", rounds: how many times it looks,
 #           patch: true = when it works again it gives only the rows it changes, the others stay letter for letter, follow: true = when a note changes something it reads, it carries
 #           that change over (a step that turns another's words into code must; without it its work stands and is only checked)}
+#           sees: a name in CODE that gives this step's pictures (a list of JPEG bytes), for a step that needs eyes
+#           title, role (manager | worker | reviewer): what the pages show of this step when the agent's box is clicked; a step made by code has neither
 #           answers: also "code": functions in the answer become the table {"code": [{"id": the function's name, "code"}]}
+#   block.before: a name in CODE that looks first. When it gives {resource: content, "said"} nobody is called at all (the plan did not name this agent, the store has everything); None = go to work
+#   block.after: a name in CODE that makes the contents this agent gives out of everything the steps gave ({resource: content}); without it each is the text of its step
+#   block.issues: the step whose table "faults" ({to: an agent, row or item, at, fault, fix}) goes out as this agent's findings (an agent that sends work back to other agents)
 #   check: {check: a name in CHECKS, ...what it needs}, or the name alone. A fault is a plain sentence that names the place, and it goes to who made that place.
 # THE LADDER, for each piece of a step: an answer -> code checks it -> the faults are named to the same worker, once -> one call of the stronger model (rescue) for that
 # piece alone -> when faults are left at the end, the whole job once by one stronger model (whole). Of all versions the one with the fewest faults is kept, never the last.
@@ -34,8 +39,9 @@ def code(name):
 def check(name):
     """fn(value, ctx, c) -> [plain sentences, or {"text", "table", "row"} when it knows the row]. value: what the step gave; at the end of the block everything the steps gave"""
     return lambda fn: CHECKS.setdefault(name, fn)
+KEEPS_PARTS = True                                                             # a part of a note whose owner is not in the list is asked about again, never dropped
 MODELS, AT_ONCE, LONG = ("haiku", "sonnet", "opus"), 8, 270_000                # LONG: letters of one question; above about 100,000 tokens Haiku costs five times as much
-STEP = ("id", "works", "model", "reads", "form", "example", "rules", "answers", "checks", "each", "tries", "code", "rescue", "effort", "beside", "follow", "patch", "into", "hears", "sends", "rounds"); BLOCK = ("steps", "checks", "whole", "seat", "gives", "name")
+STEP = ("id", "works", "model", "reads", "form", "example", "rules", "answers", "checks", "each", "tries", "code", "rescue", "effort", "beside", "follow", "patch", "into", "hears", "sends", "rounds", "sees", "title", "role"); BLOCK = ("steps", "checks", "whole", "seat", "gives", "name", "before", "issues", "after")
 
 def wrong(b, gives=None, reads=None):
     """what a design cannot be -> plain sentences. Without gives and reads only its own form is looked at"""
@@ -74,7 +80,7 @@ def more():
 def named(b):
     """the names a design uses that this app has no code for"""
     C_ = [c if isinstance(c, str) else (c or {}).get("check") for L in (b.get("checks"), *(s.get("checks") for s in b["steps"])) for c in L or []]
-    return [f"the check '{c}'" for c in C_ if c not in CHECKS] + [f"the code '{s['code']}'" for s in b["steps"] if s.get("code") and s["code"] not in CODE]
+    return [f"the check '{c}'" for c in C_ if c not in CHECKS] + [f"the code '{x}'" for x in (b.get("before"), b.get("after"), *(s.get(k) for s in b["steps"] for k in ("code", "sees"))) if x and x not in CODE]
 
 # ---------- answers ----------
 def read(text, how="json"):
@@ -222,13 +228,13 @@ class Block:
         self.done, self.guard = 0, threading.RLock(); self.wishes, self.round, self.tells = {}, "", []
         self.all_hear, self.known = False, set(); self.raw, self.laid, self.old = {}, [], None                           # what each step gave by itself; the steps whose rows are laid over another's, in the order they came; everything as it was before a note or a fault sent back
     # ---------- one call ----------
-    def ask(self, model, system, text, who, why, effort=None, heard=None):
+    def ask(self, model, system, text, who, why, effort=None, heard=None, pics=()):
         """one stripped call -> its answer; paid at once, one line in the ledger, ended by Stop"""
         job = self.job
         if len(system) + len(text) > LONG: raise Broke(f"{who} would read {(len(system) + len(text)) // 1000},000 letters at once, which is too much for one small worker", True)
         me = (who, why, threading.get_ident()); job.room(piece=me); w = None; t0 = time.time(); ok = False; a = ""
         try:
-            w = self.maker.plain(job, model, system, who, why, effort); a = self.maker.talk(job, w, text); ok = True; return a
+            w = self.maker.plain(job, model, system, who, why, effort); a = self.maker.talk(job, w, text, pics); ok = True; return a
         finally:
             job.landed(me)
             if w: w.close(); self.line(who, model, why, w, time.time() - t0, ok, heard, a)
@@ -325,14 +331,14 @@ class Block:
         if p.s.get("into"): v = lay(self.ctx.get(p.s["into"]), v)
         C_ = p.s.get("checks") or []; C_ = [c for c in C_ if not (p.name and isinstance(c, dict) and c.get("whole"))]; return [f["text"] for f in self.look(C_, v, {**self.ctx, "piece": {"name": p.name, "text": p.text}})]
     # ---------- the ladder ----------
-    def mark(self, p): return self.FW.safe_hash(json.dumps([{k: v for k, v in p.s.items() if k != "checks"}, self.system(p.s), self.body(p)], sort_keys=True, ensure_ascii=False, default=str))
+    def mark(self, p): return self.FW.safe_hash(json.dumps([{k: v for k, v in p.s.items() if k not in ("checks", "title", "role")}, self.system(p.s), self.body(p)], sort_keys=True, ensure_ascii=False, default=str))
     def outer(self, s): return self.FW.safe_hash(json.dumps([self.ctx[x] for x in self.reads(s) if x in self.given], ensure_ascii=False))      # what it reads from outside the block
     def keep(self, p, v, F, **more):
         """more: whole, or done: the round of notes this piece has worked for already"""
         with self.run.lock: self.kept[p.key] = {"in": self.mark(p), "outer": self.outer(p.s), "out": v, "faults": F, **more}; self.run.save_soon(True)
     def answer(self, p, model, why, sys_=None, **k):
         """one call of a step's worker -> (its work, the faults in it). A step that gives only what it changes: laid over its earlier work"""
-        s = p.s; was = k.get("earlier"); v, bad = read(self.ask(model, sys_ or self.system(s), self.body(p, **k), p.key, why, s.get("effort"), self.heard(s, wish=k.get("wish"), faults="\n".join(k.get("faults") or ()), earlier=shown(was) if was else "")), s.get("answers", "json"))
+        s = p.s; was = k.get("earlier"); v, bad = read(self.ask(model, sys_ or self.system(s), self.body(p, **k), p.key, why, s.get("effort"), self.heard(s, wish=k.get("wish"), faults="\n".join(k.get("faults") or ()), earlier=shown(was) if was else ""), CODE[s["sees"]]({**self.ctx, "_job": self.job}) if s.get("sees") else ()), s.get("answers", "json"))
         if bad and s.get("into") and "without a function" in bad: bad = ""     # a checker that finds nothing changes nothing
         if s.get("patch") and isinstance(was, dict) and was and not bad: v = lay(was, v)
         F = self.faults(p, v, bad); return v, F + (["nothing was changed: the wish is not carried out"] if why == "note" and k.get("wish") and v == was and not bad and not self.all_hear else [])
@@ -489,12 +495,12 @@ class Block:
         sys_ = "You decide whose work a note is about. You have no tools and change nothing yourself.\nAnswer with one JSON object: {\"to\": [{\"who\": \"<a name from the list, exactly>\", \"rows\": \"the names of the rows it is about, or nothing\", \"words\": \"the part of the note that is for him, copied letter for letter\"}]}\nName as few as possible: the one who DECIDES the thing the note speaks of, not those who only carry it out after him. Do not retell the note and do not say how to do it. When a step has pieces, name the piece."
         text = f"WHO MAKES WHAT\n{what}\n\nTHE WORK AS IT IS NOW\n{now}\n\nTHE NOTE\n" + "\n".join(f"- {w}" for w in words); why = "seat"
         for _ in (1, 2):
-            v, bad = read(self.ask(self.b.get("seat", "haiku"), sys_, text, "seat", why)); L = [x for x in v.get("to") or [] if isinstance(x, dict)] if isinstance(v.get("to"), list) else []; ok = {}; flat = lambda s: " ".join(str(s).lower().split())
+            v, bad = read(self.ask(self.b.get("seat", "haiku"), sys_, text, "seat", why)); L = [x for x in v.get("to") or [] if isinstance(x, dict)] if isinstance(v.get("to"), list) else []; ok, lost = {}, []; flat = lambda s: " ".join(str(s).lower().split())
             for x in L:
-                if (k := str(x.get("who") or "").strip()) not in (*P, *(s["id"] for s in S)): continue
+                if (k := str(x.get("who") or "").strip()) not in (*P, *(s["id"] for s in S)): lost.append(k); continue
                 w = str(x.get("words") or "").strip(); w = w if w and flat(w) in flat(" ".join(words)) else " / ".join(words); r = str(x.get("rows") or "").strip(); ok.setdefault(k, []).append(w[:1500] + (f" (it is about: {r[:200]})" if r else ""))
-            if ok: return ok
-            text += f"\n\nYour answer could not be used ({bad or 'a name that is not in the list'}). The names are: {', '.join([*P, *(s['id'] for s in S)])}"; why = "seat again"
+            if ok and (not lost or why == "seat again"): return ok
+            text += f"\n\nYour answer could not be used ({bad or 'not in the list: ' + ', '.join(lost)}); give the whole answer again. The names are: {', '.join([*P, *(s['id'] for s in S)])}"; why = "seat again"
         self.all_hear = True; return {k: list(words) for k in P}               # nobody is passed over: then everybody hears it, and keeps what it does not touch
     # ---------- the whole block ----------
     def changed(self):
@@ -504,7 +510,11 @@ class Block:
     def words(self):
         j = self.job; R = [x for x in self.run.r["requests"] if x["id"] in j.requests and x["state"] == "open"]; one = lambda x: (f"at {x['at']} s: " if x.get("at") is not None else "") + (f"{x['item']}: " if x.get("item") else "")
         return [one(x) + x["text"] for x in j.notes] + [one(p) + str(p["problem"]) + (f" What to do: {p['fix']}" if p.get("fix") else "") for p in j.problems] + [x["text"] + (f" It offers: {x['offer']}" if x.get("offer") else "") for x in R] + [f"{d['question']} He decided: {d['answer']}" for d in j.decided]
+    def found(self):
+        """the faults a reviewing block found in other agents' work, in the engine's own form"""
+        return [{"agent": str(x.get("to") or ""), "at": num(x.get("at")), "item": x.get("item"), "problem": (f"row {x['row']}: " if x.get("row") not in (None, "") else "") + str(x.get("fault") or ""), "fix": str(x.get("fix") or "")} for x in rows(self.ctx.get(self.b.get("issues")), {"table": "faults"}) if x.get("fault")]
     def result(self):
+        if self.b.get("after"): return {g: c for g, c in CODE[self.b["after"]]({**self.ctx, "_job": self.job}).items() if g in self.job.gives}
         g = self.b.get("gives") or {self.FW.texts_of(self.job)[0]: [s["id"] for s in self.steps]}; out = {}
         for r, S in g.items():
             if r not in self.job.gives: continue
@@ -533,7 +543,7 @@ class Block:
         bad = T.check(job, {g: c["text"] for g, c in out.items()}) if out else []
         if bad: self.tell("Code looked at the finished work and found this:\n" + "\n".join(f"- {x}" for x in bad[:12]))
         said = f"The note went to: {', '.join(self.wishes)}. " + self.changed() if self.wishes else ""
-        return {**out, "said": said, **({"tell": "\n".join(self.tells)} if self.tells else {}), **({"reply": said or "It was changed."} if job.requests else {})}
+        return {**out, "said": said, **({"issues": self.found()} if self.FW.judging(job) else {}), **({"tell": "\n".join(self.tells)} if self.tells else {}), **({"reply": said or "It was changed."} if job.requests else {})}
 def join_steps(V):
     if len(V) == 1: return V[0]
     if all(isinstance(v, dict) for v in V): return {k: x for v in V for k, x in v.items()}
@@ -555,4 +565,5 @@ def run(job, maker):
     b = job.step["block"]; named(b) and more(); bad = wrong(b, FW.texts_of(job), [x for x in job.used]) or ([f"this app has not got {', '.join(L)}"] if (L := named(b)) else [])
     if any(job.run.Q[g]["kind"] in FW.BY_CODE for g in job.gives): bad.append("a block gives texts and lists; a film or a change is made by the agent or the tool after it")
     if bad: raise Broke("the design inside this agent cannot work: " + "; ".join(bad[:4]), True)
+    if b.get("before") and (had := CODE[b["before"]]({**{x: job.read(x)["text"] for x in job.used}, "_job": job})): return {**had, **({"issues": []} if FW.judging(job) else {})}
     return Block(job, maker).work()

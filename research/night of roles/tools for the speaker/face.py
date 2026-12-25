@@ -128,7 +128,7 @@ def table(rows, w, h, fps):
         head.append(f"{r['t']:.1f} | {view} | " + ("; ".join(" ".join(map(str, f)) + mark for f in boxes) or "none") + " | " + free_side(boxes, w, h))
     return "\n".join(head) + "\n"
 
-def run(video, start=0.0, end=None, step=0.5, per_row=3, look=None, turn_rows=20, heads=True):
+def run(video, start=0.0, end=None, step=0.5, per_row=3, look=None, turn_rows=400, heads=True):
     v = c.Video(video); own = look is None; look = look or finder(); cutter = None
     if heads:
         import cutout

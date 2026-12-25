@@ -13,7 +13,7 @@ def raw_items(p): return {x["id"]: json.dumps({k: v for k, v in x.items() if k !
 
 class Flows:
     program = staticmethod(program)
-    def __init__(self, app): self.app, self.runs, self.shows, self.guard, self.chats, self.tests = app, {}, {}, threading.RLock(), {}, {}; self.learners, self.trials = {}, set(); self.grower = flow_grow.Grower(self); self.saved, self.saving = {}, threading.Lock()
+    def __init__(self, app): self.app, self.runs, self.shows, self.guard, self.chats, self.tests = app, {}, {}, threading.RLock(), {}, {}; self.learners, self.trials = {}, set(); self.grower = flow_grow.Grower(self); self.did = {}; self.saved, self.saving = {}, threading.Lock()
     address = property(lambda s: s.app.address); key = property(lambda s: s.app.key)
     # ---------- what a run needs of the app ----------
     def worker(self, who, a, heard): return supplier.Worker(who, a, (self.app.address, self.app.key), heard) if supplier.is_gpt(a["model"]) else crew.Worker(who, a, (self.app.address, self.app.key), program(), heard)
@@ -68,10 +68,38 @@ class Flows:
         if o.get("type") != "flow": return self.app.tell(o)
         r = self.runs.get(same(d))
         if not r: return                                                      # it is only being opened: whoever opens it reads it then
-        o["run"]["now"] = self.now(r, o["run"]); self.app.tell(o)
+        o["run"]["now"] = self.now(r, o["run"]); o["run"].update(inside=self.inside(r), assigned=self.assigned(r)); self.app.tell(o)
     def now(self, r, view=None):
         ph = self.app.phone
         with r.lock: return standing.of(r, [] if r.d.get("old") or not hasattr(r, "Q") else ph.inbox(r, view or r.view(), os.path.basename(r.folder), [dict(x) for x in r.r["says"]], words=False))
+    def inside(self, r):
+        """what each one inside an agent's step did (engine/flow_block.py writes a line for every call) -> {step: {who: {calls, credits, seconds, back, models}}}. Read again only when the file is another"""
+        f = os.path.join(r.folder, "flow", "ledger.jsonl")
+        try: k = os.stat(f); mark = (k.st_size, k.st_mtime_ns)
+        except OSError: return {}
+        if (old := self.did.get(same(f))) and old[0] == mark: return old[1]
+        out = {}
+        try:
+            with open(f, encoding="utf-8", errors="replace") as h: L = h.read().splitlines()
+        except OSError: return old[1] if old else {}
+        for l in L:
+            try: x = json.loads(l); c, s = float(x.get("credits") or 0), float(x.get("seconds") or 0)
+            except (ValueError, TypeError, AttributeError): continue           # a line that is half written
+            if x.get("for") == "learning" or not x.get("step") or not x.get("worker"): continue      # learning is not the video's
+            w = out.setdefault(str(x["step"]).split("~")[0], {}).setdefault(str(x["worker"]).split("/")[0], {"calls": 0, "credits": 0, "seconds": 0, "back": 0, "models": []}); w["calls"] += 1; w["credits"] = round(w["credits"] + c, 2); w["seconds"] = round(w["seconds"] + s, 1); w["back"] += x.get("why") == "sent back"
+            if x.get("model") and x["model"] not in w["models"]: w["models"].append(x["model"])
+        self.did[same(f)] = (mark, out); return out
+    def assigned(self, r):
+        """whom the top agent chose for this video, and whom each of them chose inside (flow/assigned.json) -> {agent: {part, workers}}; part "" and nobody inside: not assigned. Read again only when the file is another"""
+        f = os.path.join(r.folder, "flow", "assigned.json"); old = self.did.get(same(f))
+        try:
+            k = os.stat(f); mark = (k.st_size, k.st_mtime_ns)
+            if old and old[0] == mark: return old[1]
+            with open(f, encoding="utf-8-sig") as h: d = json.load(h)
+            out = {str(i): {"part": str(x.get("part") or "")[:300], "workers": [str(w) for w in x.get("workers") or []]} for i, x in d.items()}
+        except FileNotFoundError: return {}
+        except (OSError, ValueError, TypeError, AttributeError): return old[1] if old else {}      # it is being written at this moment
+        self.did[same(f)] = (mark, out); return out
     def videos(self):
         """every video that was made with a skill -> [{name, title, state, branch, skill}], the newest first"""
         out = []
@@ -101,7 +129,7 @@ class Flows:
             for m in x.get("given") or []: given.setdefault(m, i)
         return {"variable": [{"id": m["id"], "name": m["name"], "length": m.get("length"), "given": given.get(m["id"])} for m in r.d["materials"]], "fixed": [{"name": f["name"], "agent": a["name"], "count": FS.count(f)} for a in r.skill["agents"] for f in a["fixed"]]}
     def video(self, name):
-        r = self.run(name); r.refresh(); d = r.d; return {"video": {"name": r.name, "title": flow_tools.title_of(r), "skill": d["skill"], "branch": d.get("branch") or FS.MAIN}, "skill": FS.view(d["skill"], d.get("branch")), "run": {**r.view(), "now": self.now(r)}, "materials": self.materials(r)}
+        r = self.run(name); r.refresh(); d = r.d; return {"video": {"name": r.name, "title": flow_tools.title_of(r), "skill": d["skill"], "branch": d.get("branch") or FS.MAIN}, "skill": FS.view(d["skill"], d.get("branch")), "run": {**r.view(), "now": self.now(r), "inside": self.inside(r), "assigned": self.assigned(r)}, "materials": self.materials(r)}
     def new_video(self, a, show=True):
         d = FS.read(str(a.get("skill") or "")); b = a.get("branch") or FS.MAIN; FS.on(d, b); n = sum(v["skill"] == d["name"] for v in self.videos()) + 1
         folder = os.path.dirname(self.app.new(str(a.get("title") or "").strip() or f"Video {n}", shape=d.get("shape") or FS.SHAPES[0], show=show)); safe.write_json(os.path.join(folder, "flow.json"), {"skill": d["name"], "branch": b, "materials": []}); diary.note("flow video", video="projects/" + os.path.basename(folder), skill=d["name"], branch=b)

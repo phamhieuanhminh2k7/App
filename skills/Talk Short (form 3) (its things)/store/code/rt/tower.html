@@ -1,0 +1,65 @@
+<!doctype html><meta charset=utf-8><meta name="camera" content="gpu"><body><script src="core.js"></script><script>
+RT(`
+#define CATCH
+#define KEYD normalize(vec3(-.75,.95,.75))
+#define KEYR .07
+#define STEPS 420
+#define SAFE .7
+#define EPS .0012
+#define FAR 260.
+#define BOUNCES 4
+// 1 concrete 2 glass 3 frame 4 plants 5 rail 6 slab light
+const float F=3.4;const float N=27.;
+vec3 off(float g){vec3 h=h23(vec2(g,4.4));return vec3((h.x-.5)*3.4,(h.y-.5)*2.2,h.z);}
+// floors come in groups: a block of 1..3 floors, then an open garden floor on columns
+float grp(float i){return floor(i/4.);}
+bool open(float i){float k=mod(i,4.);float h=h11(grp(i)*7.3+1.);return k<.5&&h>.25;}
+vec2 floorAt(vec3 p,float i){
+ vec2 r=vec2(1e9,0);if(i<0.||i>N)return r;
+ float g=grp(i);vec3 o=off(g);vec3 h=h23(vec2(i,21.));float y=p.y-i*F;
+ vec2 half_=vec2(7.4,6.0)+vec2((h11(g*3.1)-.5)*1.4,(h11(g*5.7)-.5)*1.2);if(i>N-3.){half_*=vec2(.72,.8);o*=.3;}if(i>N-1.)half_*=.6;
+ vec3 q=vec3(p.x-o.x*.55,y-F*.5,p.z-o.y*.5);
+ bool op=open(i)&&i<N-2.;
+ // slab, sticking out on one side as a terrace
+ vec2 so=vec2((h.x-.5)*2.6,h.y*1.3);vec2 sb=half_+.35+vec2(abs(so.x)*.5,so.y*.5);
+ vec3 sp=vec3(q.x-so.x*.5,y-.02,q.z-so.y*.5);
+ mn(r,box(sp-vec3(0,.0,0),vec3(sb.x,.24,sb.y),.03),1.);
+ // terrace rail
+ float rl=max(abs(box2(sp.xz,sb-.12,.02))-.035,abs(y-.80)-.55);mn(r,rl,h.z>.38?5.:1.);
+ if(op){ // garden floor: columns, trees
+  vec2 cxy=vec2(abs(q.x)-half_.x*.82,abs(q.z)-half_.y*.78);mn(r,max(length(cxy)-.26,abs(q.y)-F*.5),1.);
+  vec2 c2=vec2(abs(q.x)-half_.x*.26,abs(q.z)-half_.y*.78);mn(r,max(length(c2)-.26,abs(q.y)-F*.5),1.);
+  mn(r,box(q,vec3(2.1,F*.5,2.4),.05),1.);
+  float px=clamp(round(q.x/1.7),-4.,4.);vec3 pq=vec3(q.x-px*1.7,y,q.z-half_.y*.96);float ph=h11(px*3.3+i*1.9);
+  float pl=ell(pq-vec3(0,1.0+.4*ph,0),vec3(.62,.70+.5*ph,.55));pl+=.17*vn(p*4.2)+.06*vn(p*11.)-.10;if(ph>.18)mn(r,pl*.6,4.);
+  float pz=clamp(round(q.z/1.9),-3.,3.);vec3 pr=vec3(q.x-half_.x*.98,y,q.z-pz*1.9);float p2=h11(pz*2.3+i*2.7);pl=ell(pr-vec3(0,1.+.3*p2,0),vec3(.55,.70+.4*p2,.6))+.17*vn(p*4.2)-.09;if(p2>.3)mn(r,pl*.6,4.);
+ }else{
+  vec2 gb=half_-vec2(.75,.75);float body=box(q,vec3(gb,F*.5),.02);mn(r,body,2.);
+  // mullions and frames
+  if(body<.6){float fx=min(abs(mod(q.x+20.4,1.7)-.85),1.);float fz=min(abs(mod(q.z+20.4,1.7)-.85),1.);
+   float fr=max(abs(abs(q.z)-gb.y)-.09,min(fx,1e3)-.055);fr=max(fr,abs(q.x)-gb.x-.02);mn(r,max(fr,abs(q.y)-F*.5),3.);
+   fr=max(abs(abs(q.x)-gb.x)-.09,fz-.055);fr=max(fr,abs(q.z)-gb.y-.02);mn(r,max(fr,abs(q.y)-F*.5),3.);
+   mn(r,max(body-.07,abs(q.y-.35)-.045),3.);}
+  // solid wall pieces
+  if(h.x>.35){float wx=mix(-1.,1.,h.y)*half_.x*.55;mn(r,box(q-vec3(wx,0,half_.y*.88),vec3(1.3+h.z,F*.5,.35),.03),1.);}
+  // a box bay that sticks out
+  if(h.y>.62){float s=h.x>.5?1.:-1.;vec3 b=q-vec3(s*(half_.x+.3),-.15,half_.y*.25);float bx=box(b,vec3(1.35,F*.40,2.5),.04);bx=max(bx,-box(b-vec3(s*.4,0,.4),vec3(1.4,F*.40-.28,2.5-.3),.02));mn(r,bx,1.);mn(r,box(b,vec3(1.0,F*.38,2.1),.02),2.);}
+  vec2 cc=vec2(abs(q.x)-half_.x*.98,abs(q.z)-half_.y*.98);mn(r,max(length(cc)-.20,abs(q.y)-F*.5),1.);
+ }
+ return r;}
+vec2 map(vec3 p){
+ float b=box(p-vec3(0,46.,0),vec3(11.5,51.,9.6),0.);if(b>1.)return vec2(b,0.);
+ float i=floor(p.y/F);vec2 r=floorAt(p,i);float fy=fract(p.y/F);vec2 s=floorAt(p,fy>.5?i+1.:i-1.);if(s.x<r.x)r=s;
+ // roof
+ vec3 t=p-vec3(0,(N+1.)*F,0);mn(r,box(t-vec3(0,.2,0),vec3(4.4,.2,4.),.05),1.);mn(r,box(t-vec3(-.8,1.7,0),vec3(2.2,1.5,2.),.05),1.);mn(r,cap(t,vec3(1.9,0,0),vec3(1.9,6.5,0),.07),3.);
+ r.x=min(r.x,1.1);return r;}
+vec4 mat(float m,vec3 p,vec3 n){
+ if(m<1.5)return vec4(vec3(.52+.10*vn(p*.8)-.05*vn(vec3(p.x*6.,p.y*.4,p.z*6.))),.08);
+ if(m<2.5){vec2 w=vec2(floor((abs(n.z)>.5?p.x:p.z+40.)/1.7),floor(p.y/F));float h=h21(w+3.);float bl=h>.80?.42:h>.62?.16:.035;return vec4(vec3(bl),.94);}
+ if(m<3.5)return vec4(vec3(.10),.3);if(m<4.5)return vec4(vec3(.10+.16*vn(p*5.)),0.);return vec4(vec3(.13),.7);}
+vec3 env(vec3 d){float s=max(d.y,0.);return vec3(.62,.63,.66)*(.35+.75*s)+vec3(.35)*ss(.0,.25,d.y)*ss(.6,.2,d.y)*(.5+.8*vn(d*6.));}
+vec3 keyc(vec3 p){return vec3(1.9);}
+void cam(float t,out vec3 ro,out vec3 ta,out float fov,out float roll,out float ap,out float fd){
+ ro=vec3(62.,22.,190.);ta=vec3(.4,54.,0.);fov=.535;roll=0.;ap=0.;fd=8.;}
+`,{spp:160,fov:'.535',tiles:8,heavy:true});
+</script>

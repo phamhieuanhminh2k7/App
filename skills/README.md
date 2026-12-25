@@ -20,7 +20,7 @@ signed by this PC). Code: `engine/skills.py` (the file), `engine/workflow.py` (a
   by the agent's id: analysis, script_writer, voice_writer, allocator, effects, animator, finisher, workflow_reviewer, final_reviewer.
   A box with another id reads the approved script and writes a note into the video folder's `records`.
 - A file changed outside the app is not trusted: it opens and shows, it does not run or change until it is opened again by the app.
-- `models`: fable, opus, sonnet, haiku. What the tests showed about cheaper models per job: `MODEL NOTES.md`.
+- `models`: fable, opus, sonnet, haiku. What the tests showed about cheaper models per job: `for the builders/notes/MODEL NOTES.md`.
 - The resources of a skill (stickers, the animation kit's art, fetched sounds) are in `skills/<slug> resources/` (slug: the name in small
   letters with `_`, e.g. `among_us_short resources`). Not in git.
 - First drafts in git: `skills/<name> (first draft)/` (workflow.json and one `<agent id>.md` per agent). `python tools/skill_build.py

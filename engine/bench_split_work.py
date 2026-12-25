@@ -20,6 +20,9 @@ def text_of(f):
 form_of = lambda n: text_of(os.path.join(KIND, "split", n + " form.md"))
 key = lambda s: re.sub(r"[^a-z0-9]", "", str(s or "").lower())
 def has(job, k):
+    if k in ("scenes", "words"):                                               # several agents may each make their own rows of one table (form 3): laid together
+        L = [c[k] for x in job.used if isinstance(c := job.read(x).get("data"), dict) and isinstance(c.get(k), dict)]
+        if len(L) > 1: return {n: r for t in L for n, r in t.items()}
     try: return TW.data(job, k)
     except Broke: return None
 
@@ -184,7 +187,7 @@ def page(run, d, plan, scenes=None, words=None):
         f = os.path.join(p, to)
         if not os.path.isfile(f) or os.path.getsize(f) != os.path.getsize(src) or os.path.getmtime(f) < os.path.getmtime(src): os.makedirs(os.path.dirname(f), exist_ok=True); shutil.copyfile(src, f)
     R = rows(plan); js = lambda x: json.dumps(x, ensure_ascii=False)
-    put("data.js", "// Written by the app out of the plan and the tables.\nconst PLAN=[\n" + ",\n".join(js({"n": r["n"], "a": r["a"], "b": r["b"], "sentence": r["sentence"], "speaker": r["said"], "comes": r["comes"], "big": r["big"], "stressed": r["stressed"]}) for r in R) + "];\nconst SCENES={\n" + ",\n".join(f"{js(k)}:{js(v)}" for k, v in sorted(scenes.items(), key=lambda x: int(x[0]))) + "};\nconst WORDS={\n" + ",\n".join(f"{js(k)}:{js(v)}" for k, v in sorted(words.items(), key=lambda x: int(x[0]))) + "};\nconst INFO=" + js({"trim": M.get("trim"), "names": list(T)}) + ";\n")
+    put("data.js", "// Written by the app out of the plan and the tables.\nconst PLAN=[\n" + ",\n".join(js({"n": r["n"], "a": r["a"], "b": r["b"], "sentence": r["sentence"], "speaker": {**r["said"], **((scenes.get(str(r["n"])) or {}).get("view") or {})}, "comes": (scenes.get(str(r["n"])) or {}).get("comes") or r["comes"], "big": r["big"], "stressed": r["stressed"]}) for r in R) + "];\nconst SCENES={\n" + ",\n".join(f"{js(k)}:{js(v)}" for k, v in sorted(scenes.items(), key=lambda x: int(x[0]))) + "};\nconst WORDS={\n" + ",\n".join(f"{js(k)}:{js(v)}" for k, v in sorted(words.items(), key=lambda x: int(x[0]))) + "};\nconst INFO=" + js({"trim": M.get("trim"), "names": list(T)}) + ";\n")
     L = [x for x in SCRIPTS if x in ("talk.js", "data.js") or os.path.isfile(os.path.join(STAGE, x))] + ["play.js"]; S = K.setup(d); w_, h_ = S["w"], S["h"]
     put("index.html", f"<!doctype html><meta charset=utf-8><meta name=\"camera\" content=\"gpu\"><style>html,body{{margin:0;background:#000;overflow:hidden;width:{w_}px;height:{h_}px}}canvas{{position:absolute;left:0;top:0;width:{w_}px;height:{h_}px}}</style><body>\n" + "".join(f"<script src=\"{x}\"></script>" for x in L))
 def camera(d, at=(), measure=()):

@@ -2,7 +2,7 @@
 // beside it the chat with one agent. Every change is an op sent to the server, which gives back the skill as it is then.
 import { make, menu, choice, question } from "./menu.js";
 import { write } from "./chat.js";
-import { Graph, CARD, PILL, TALL, KINDS, MODELS, kindName, modelName, resOf, agentOf, makerOf, givesOf, readsOf, sample, legend } from "./graph.js";
+import { Graph, insideOf, stackOf, stacksOf, stackRows, CARD, PILL, TALL, KINDS, MODELS, kindName, modelName, resOf, agentOf, makerOf, givesOf, readsOf, sample, legend } from "./graph.js";
 import type { Skill, Agent, Res, Step, Wire, Rule, Kind, Off, Numbers } from "./graph.js";
 import * as list from "./list.js";
 import * as saving from "./saving.js";
@@ -74,7 +74,8 @@ const chosen = () => S && G.sel ? agentOf(S, G.sel) : undefined, chosenRes = () 
 const steps = (a: Agent) => structuredClone(a.steps) as Step[], fresh = (base: string, L: { name: string }[]) => { let n = base, i = 2; while (L.some(x => x.name === n)) n = `${base} ${i++}`; return n; }, newId = (c: string) => `${c}${Date.now().toString(36)}${Math.floor(Math.random() * 36).toString(36)}`;
 function choose(id: string) { learner = false; badge(); G.sel = id; G.wire = null; say(""); G.paint(); edit(); buttons(); void talk(); if (id) G.show(id); }
 function buttons() {
-  const r = chosenRes(), g = el<HTMLButtonElement>("gateb"); g.disabled = !r; g.classList.toggle("on", !!r?.gate); el<HTMLButtonElement>("del").disabled = !G.sel && !G.wire; el("linkb").classList.toggle("on", !!link);
+  el("stackb").hidden = !S || !stacksOf(S).length;
+  const r = chosenRes(), g = el<HTMLButtonElement>("gateb"); g.disabled = !r; g.classList.toggle("on", !!r?.gate); el<HTMLButtonElement>("del").disabled = !chosen() && !chosenRes() && !G.wire; el("linkb").classList.toggle("on", !!link);
 }
 function stopLink() { link = null; G.linking = false; G.linkFrom = ""; }
 /** the ops that make a line, or why it cannot be */
@@ -134,8 +135,10 @@ function numeral(value: number | null, send: (n: number | null) => void, label: 
 
 function edit() {
   const E = el("edit"), old = [...E.querySelectorAll<HTMLElement>(".cols > div")].map(d => d.scrollTop), was = E.dataset.of, a = chosen(), r = chosenRes(); E.dataset.of = learner ? "_learner" : G.sel; E.classList.toggle("small", !!r); E.replaceChildren(); el("build").classList.toggle("none", !S); if (!S) return;
-  if (learner) proposals(E); else if (a) editAgent(E, a); else if (r) editRes(E, r); else table(E); if (was === E.dataset.of) E.querySelectorAll<HTMLElement>(".cols > div").forEach((d, i) => { d.scrollTop = old[i] ?? 0; });
+  if (learner) proposals(E); else if (a) editAgent(E, a); else if (r) editRes(E, r); else if (stackOf(S, G.sel)) ofStack(E); else table(E); if (was === E.dataset.of) E.querySelectorAll<HTMLElement>(".cols > div").forEach((d, i) => { d.scrollTop = old[i] ?? 0; });
 }
+/** the agents of one work, one row each */
+function ofStack(E: HTMLElement) { const k = stackOf(S!, G.sel)!, h = make("div", "head"), b = make("div", "body"); h.append(make("b", "cut", k.name), make("span", "faint", `${k.agents.length} agents`)); b.append(stackRows(k, choose)); E.append(h, b); }
 /** every agent in one line: name, kind, input, works, output */
 function table(E: HTMLElement) {
   const box = make("div", "tablebox"), t = make("table"), h = make("tr"), th = make("thead"), tb = make("tbody"); for (const x of ["Agent", "Kind", "Input", "Works", "Output"]) h.append(make("th", "", x)); th.append(h); t.append(th, tb); const n = (id: string) => resOf(S!, id)?.name ?? id;
@@ -144,7 +147,7 @@ function table(E: HTMLElement) {
 }
 function editAgent(E: HTMLElement, a0: Agent) {
   const id = a0.id, A = () => agentOf(S!, id)!, set = (s: object, redraw = true) => ops([{ op: "agent.set", id, set: s }], redraw), live = (f: (a: Agent) => void) => { const a = S && agentOf(S, id); if (a) { f(a); G.draw(); } }, own = givesOf(a0), gated = own.filter(g => resOf(S!, g)?.gate), back = S!.back.filter(b => b.from === id);
-  const title = make("b", "cut", a0.name), head = make("div", "head"), test = button("Test this agent", () => tests(test, id), "pick", "testb"); head.append(title, make("span", "sp"), test);
+  const title = make("b", "cut", a0.name), head = make("div", "head"), test = button("Test this agent", () => tests(test, id), "pick", "testb"); { const k = G.stacked && stackOf(S!, id); if (k) head.append(button(`‹ ${k.name}`, () => choose(k.id), "quiet up")); } head.append(title, make("span", "sp"), test);
   // what it is
   const fixed = make("div"), always = make("div"), one = make("div"), two = make("div"), three = make("div"), cols = make("div", "cols"), rest = S!.resources.filter(r => !a0.always.includes(r.id) && !a0.reads.includes(r.id) && !own.includes(r.id));
   fixed.append(...a0.reads.map(r => tag(r, () => set({ reads: A().reads.filter(x => x !== r), waits: (A().waits ?? []).filter(x => x !== r) }))), ...a0.fixed.map((f, i) => { const t = make("span", "tag fixed", f.count > 1 ? `${f.name} (${f.count})` : f.name); t.append(cross(() => set({ fixed: A().fixed.filter((_, k) => k !== i) }))); return t; }), button("+ add files", () => void files(id, "fixed"), "tag add fixed", "addfix"));
@@ -167,7 +170,7 @@ function editAgent(E: HTMLElement, a0: Agent) {
     k.works.forEach((w, j) => { const l = make("div", "work"); l.append(make("span", "nr", String(++n)), field(w, v => live(a => { a.steps[i].works[j] = v; }), () => set({ steps: steps(A()) }, false)), cross(() => mod(L => { L[i].works.splice(j, 1); if (!L[i].works.length && !L[i].gives.length) L.splice(i, 1); }))); d.append(l); });
     gv.append(make("span", "faint", "gives"), ...k.gives.map(g => tag(g, () => mod(L => { L[i].gives = L[i].gives.filter(x => x !== g); }))), pick([["", "+"], ...own.filter(g => !k.gives.includes(g)).map(g => [g, resOf(S!, g)?.name ?? g] as [string, string]), ...S!.resources.filter(r => r.type === "made" && !makerOf(S!, r.id)).map(r => [r.id, r.name] as [string, string]), ["new", "New resource"]], "", v => { if (v) gives(id, i, v); }, "gsel", "Gives"));
     const free = gated.filter(g => !k.gives.includes(g)); if (i && free.length) gv.append(pick([["", "starts at once"], ...free.map(g => [g, `after ${resOf(S!, g)?.name} approved`] as [string, string])], k.after ?? "", v => mod(L => { L[i].after = v || null; }), "asel", "Starts")); const rd = make("div", "gv rd"), able = S!.resources.filter(r => !k.reads.includes(r.id) && !k.gives.includes(r.id));
-    rd.append(make("span", "faint", "reads"), ...(k.reads.length ? k.reads.map(r => tag(r, () => mod(L => { L[i].reads = L[i].reads.filter(x => x !== r); }))) : [make("span", "same faint", "as the agent")]), pick([["", "+"], ...able.map(r => [r.id, r.name] as [string, string])], "", v => { if (v) mod(L => { L[i].reads.push(v); }); }, "gsel", "Reads of the step")); d.append(gv, rd); two.append(d);
+    rd.append(make("span", "faint", "reads"), ...(k.reads.length ? k.reads.map(r => tag(r, () => mod(L => { L[i].reads = L[i].reads.filter(x => x !== r); }))) : [make("span", "same faint", "as the agent")]), pick([["", "+"], ...able.map(r => [r.id, r.name] as [string, string])], "", v => { if (v) mod(L => { L[i].reads.push(v); }); }, "gsel", "Reads of the step")); d.append(gv, rd); if (k.inside?.length) { const t = insideOf(k); t.prepend(make("div", "faint", "inside")); d.append(t); } two.append(d);
   });
   // what it knows
   const text = field(a0.instructions, v => { A().instructions = v; }, () => set({ instructions: A().instructions }, false), "instr", 7), inn = make("div", "in"), left = make("div"), right = make("div"), none = () => make("div", "faint", "none");
@@ -213,7 +216,7 @@ const dayOf = (d: string) => /^\d{4}-\d\d-\d\d$/.test(d) ? new Date(`${d}T12:00`
 /** a step gives one more resource: one of the agent's others, a free one, or a new one beside it */
 function gives(id: string, i: number, g: string) {
   const a = agentOf(S!, id)!, L = steps(a).map(k => ({ ...k, gives: k.gives.filter(x => x !== g) })), more: object[] = [];
-  if (g === "new") { const b = G.BOX[id], r = { id: g = newId("r"), name: fresh("New resource", S!.resources), type: "made", kind: "text", gate: false, about: "", x: Math.round(b.x + b.w + 40), y: a.y }; while (Object.values(G.BOX).some(q => Math.abs(q.y - r.y) < (q.h + TALL) / 2 + 6 && q.x < r.x + PILL && q.x + q.w > r.x)) r.y += 20; more.push({ op: "resource.add", resource: r }); }
+  if (g === "new") { const b = G.BOX[G.boxOf(id)], r = { id: g = newId("r"), name: fresh("New resource", S!.resources), type: "made", kind: "text", gate: false, about: "", x: Math.round(b.x + b.w + 40), y: a.y }; while (Object.values(G.BOX).some(q => Math.abs(q.y - r.y) < (q.h + TALL) / 2 + 6 && q.x < r.x + PILL && q.x + q.w > r.x)) r.y += 20; more.push({ op: "resource.add", resource: r }); }
   if (L[i].after === g) L[i].after = null; L[i].gives.push(g); ops([...more, { op: "agent.set", id, set: { steps: L } }]);
 }
 async function files(id: string, to: "fixed" | "examples") { if (!S) return; const a = await post("flow/skill/pick", { name: S.name, branch: S.branch, id, to }); if (a?.skill) take(a.skill, true); }
@@ -262,6 +265,7 @@ export function start(p: Post) {
   el("addR").onclick = () => { if (!S) return; const id = newId("r"), p = G.free(PILL, TALL); ops([{ op: "resource.add", resource: { id, name: fresh("New resource", S.resources), type: "variable", kind: "text", gate: false, about: "", ...p } }], true, () => { choose(id); focusName(); }); };
   el("gateb").onclick = () => { const r = chosenRes(); if (r) ops([{ op: "resource.set", id: r.id, set: { gate: !r.gate } }]); }; el("del").onclick = remove;
   el("linkb").onclick = () => { if (link) { stopLink(); say(""); G.paint(); buttons(); return; } menu(el("linkb"), 250, box => { for (const [k, t] of KINDS) { const c = choice({ label: t, run: () => { stopLink(); link = { kind: k, from: "" }; G.linking = true; say(`${t}: click the source`); G.paint(); buttons(); } }); c.dataset.k = k; c.prepend(sample(k)); box.append(c); } }); };
+  { const b = el("stackb"), show = () => { b.classList.toggle("on", G.stacked); b.setAttribute("aria-pressed", String(G.stacked)); }; G.stacked = localStorage.getItem("stacked") !== "0"; show(); b.onclick = () => { G.stacked = !G.stacked; localStorage.setItem("stacked", G.stacked ? "1" : "0"); show(); if (S && G.sel && !agentOf(S, G.sel) && !resOf(S, G.sel)) choose(""); else { G.paint(); edit(); } }; }
   el("legendb").onclick = () => { if (legendBox) { legendBox.remove(); legendBox = null; } else { legendBox = legend(); el("build").append(legendBox); } el("legendb").classList.toggle("on", !!legendBox); };
   el("talksend").onclick = () => void send(); el("talksay").onkeydown = e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); void send(); } };
   addEventListener("keydown", e => { if (el("skillpage").hidden) return; const t = e.target as HTMLElement, typing = /INPUT|TEXTAREA|SELECT/.test(t.tagName) || t.isContentEditable; if (e.key === "Escape" && link) { stopLink(); say(""); G.paint(); buttons(); } if (e.key === "Delete" && !typing && !t.closest("dialog, .menu")) remove(); });

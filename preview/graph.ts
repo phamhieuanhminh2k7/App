@@ -1,16 +1,20 @@
 // The drawing of a workflow, for both pages: agents are cards, resources are pills, a gate is a diamond, and the lines between them are
 // routed here (never through a box). On a skill's page the boxes are dragged and linked; on a video's page the same drawing shows its run.
 import { make } from "./menu.js";
+import { credits } from "./credits.js";
 
 /** switched off since which video; quiet: how many finished videos in a row it was not needed; off_after: the number at which it goes off */
 export type Off = { since: string; at: string } | null;
 type Counted = { off_after: number | null; off: Off; quiet: number };
 export type Res = Counted & { id: string; name: string; type: "variable" | "made"; kind: string; gate: boolean; about: string; x: number; y: number; asked_by?: string | null };
-export type Step = { works: string[]; gives: string[]; after: string | null; reads: string[] };
+export type Step = { works: string[]; gives: string[]; after: string | null; reads: string[]; inside?: Inside[] };
+/** one of those who work inside a step, and what they did in a video */
+export type Inside = { id: string; title: string; role: string; model: string; works: string };
+export type Did = { calls: number; credits: number; seconds: number; back: number; models: string[] };
 export type Rule = { text: string; date: string; video: string; reach: "always" | "when" | "option"; when: string; reason: string };
 export type Kind = Counted & { name: string; about: string };
 export type Numbers = { asks: number; warn: number; stop: number; video: number | null };
-export type Agent = { id: string; name: string; kind: "one" | "crew" | "tool"; model: string | null; reads: string[]; waits?: string[]; fixed: { name: string; count: number }[]; always: string[]; steps: Step[]; crew: { rule: string; size: string; jobs?: { name: string; text: string }[] } | null; tool: string | null; breaks: string; finds: string | null; instructions: string; examples: string[]; checks: string[]; rules: Rule[]; questions: Kind[]; x: number; y: number } & Counted;
+export type Agent = { work?: string | null; id: string; name: string; kind: "one" | "crew" | "tool"; model: string | null; reads: string[]; waits?: string[]; fixed: { name: string; count: number }[]; always: string[]; steps: Step[]; crew: { rule: string; size: string; jobs?: { name: string; text: string }[] } | null; tool: string | null; breaks: string; finds: string | null; instructions: string; examples: string[]; checks: string[]; rules: Rule[]; questions: Kind[]; x: number; y: number } & Counted;
 export type Skill = { numbers: Numbers; name: string; branch: string; resources: Res[]; agents: Agent[]; back: { from: string; to: string }[]; trusted?: boolean; outside?: boolean };
 export type RunRes = { state: "empty" | "making" | "approval" | "give" | "ready" | "check"; v: number; notes: { text: string; at: number | null; v: number }[] };
 export type RunStep = { state: "todo" | "working" | "waits" | "done" | "check" | "failed" | "left"; mode: "" | "note" | "adjust" | "request"; waits: null | { for: "request" | "question" | "hold"; id: string }; expected: { credits: number; seconds: number } | null; over: "" | "warn" | "stop"; now: string; progress: number; credits: number; seconds: number; error: string };
@@ -20,7 +24,8 @@ export type Question = { id: string; step: string; name: string; text: string; c
 export type Hold = { why: "step" | "video"; step: string | null; credits: number; limit: number; done: string[]; missing: string[] };
 /** how the video stands, worked out in ONE place (engine/standing.py): its state, what waits for the user (on: the box in the drawing, or "hold"), and whether anything of it can still spend */
 export type Now = { state: string; at_work: boolean; can_stop: boolean; waits: { id: string; kind: string; on: string }[] };
-export type Run = { now: Now; parked: null | { why: string; at: string }; word: string; off: string[]; expected: { credits: number | null; seconds: number | null; unknown: number }; hold: Hold | null; requests: Request[]; questions: Question[]; state: "new" | "running" | "stopped" | "finished" | "parked"; credits: number; resources: Record<string, RunRes>; steps: Record<string, RunStep>; notes: { id: string; on: string; at: number | null; text: string; open: boolean; reach?: string; when?: string }[]; back: string | null; says: { id: string; who: string; text: string; ask: Ask | null; done: boolean }[]; wrong?: string };
+export type Assigned = { part: string; workers: string[] };
+export type Run = { inside?: Record<string, Record<string, Did>>; assigned?: Record<string, Assigned>; now: Now; parked: null | { why: string; at: string }; word: string; off: string[]; expected: { credits: number | null; seconds: number | null; unknown: number }; hold: Hold | null; requests: Request[]; questions: Question[]; state: "new" | "running" | "stopped" | "finished" | "parked"; credits: number; resources: Record<string, RunRes>; steps: Record<string, RunStep>; notes: { id: string; on: string; at: number | null; text: string; open: boolean; reach?: string; when?: string }[]; back: string | null; says: { id: string; who: string; text: string; ask: Ask | null; done: boolean }[]; wrong?: string };
 
 export const MODELS: [string, string][] = [["opus", "Opus 5.6"], ["sonnet", "Sonnet 5.6"], ["haiku", "Haiku 5.5"]];
 export const modelName = (m: string | null) => MODELS.find(x => x[0] === m)?.[1] ?? (m || "");
@@ -42,6 +47,39 @@ export const resState = (r: Run, id: string): RunRes => r.resources[id] ?? { sta
 export function stateOf(r: Run, a: Agent) {
   const S = stepsOf(r, a), any = (x: string) => S.some(s => s.state === x), w = S.find(s => s.state === "waits")?.waits;
   return any("failed") ? "failed" : w?.for === "question" || (w && requestOf(r, w)?.to === "you") ? "asked" : w?.for === "hold" ? "held" : any("working") ? "working" : givesOf(a).some(g => resState(r, g).state === "approval") ? "ask" : w ? "waits" : any("check") ? "check" : S.length && S.every(s => s.state === "done" || s.state === "left") ? any("left") ? "left" : "done" : "idle";
+}
+/** the list of those inside a step; on a video with what each did. Who reads the notes, and who does all of it again, stand there only when they were called */
+export function insideOf(k: Step, did?: Record<string, Did>, over = false, given?: Assigned) {
+  const box = make("div", "inside"), n = (c: number, t: string) => `${c} ${t}${c === 1 ? "" : "s"}`;
+  const row = (id: string, title: string, role: string, model: string, works: string, d?: Did) => {
+    const x = make("div", "inr"), top = make("div", "int"); x.dataset.who = id; top.append(make("b", "", title)); if (["manager", "reviewer"].includes(role) && title.toLowerCase() !== role) top.append(make("small", "", role)); top.append(make("small", "model", d?.models.length ? d.models.map(modelName).join(", ") : modelName(model))); x.append(top); if (works) x.append(make("div", "inw", works));
+    if (d) x.append(make("small", "", [n(d.calls, "call"), credits(d.credits), d.back ? `sent back ${n(d.back, "time")}` : ""].filter(Boolean).join(" · "))); else if (did && given && (!chosenIn(given) || role === "worker" && !given.workers.includes(id))) x.append(make("small", "", "not assigned")); else if (did && over) x.append(make("small", "", "not called")); box.append(x);
+  };
+  if (did && given) { const L = (k.inside ?? []).filter(w => w.role === "worker"); box.append(make("div", "faint", `${L.filter(w => given.workers.includes(w.id)).length} of ${L.length} workers assigned`)); }
+  for (const w of k.inside ?? []) row(w.id, w.title, w.role, w.model, w.works, did?.[w.id]);
+  for (const [id, t] of [["seat", "Reads notes"], ["whole", "Does all of it again"]]) if (did?.[id] && !k.inside?.some(w => w.id === id)) row(id, t, "", "", "", did[id]);
+  return box;
+}
+const chosenIn = (x?: Assigned) => !!x && (!!x.part || x.workers.length > 0);
+
+// ---------- agents of one work: a stack ----------
+/** the agents of one work, one for each type or style of it; drawn as one box at the place of the first */
+export type Stack = { id: string; name: string; agents: Agent[] };
+export const stacksOf = (s: Skill): Stack[] => { const M = new Map<string, Agent[]>(); for (const a of s.agents) if (a.work) M.set(a.work, [...M.get(a.work) ?? [], a]); return [...M].filter(([, L]) => L.length > 1).map(([name, agents]) => ({ id: `stack ${name}`, name, agents })); };
+export const stackOf = (s: Skill, id: string) => stacksOf(s).find(k => k.id === id || k.agents.some(a => a.id === id));
+/** how many of a stack were assigned in this video; null: nothing is known about it */
+export const assignedOf = (r: Run, k: Stack) => k.agents.some(a => r.assigned?.[a.id]) ? k.agents.filter(a => chosenIn(r.assigned?.[a.id])).length : null;
+/** one word for the whole stack, in the order in which a box says its own; who was not assigned says nothing */
+function stackState(r: Run, k: Stack) {
+  const L = k.agents.filter(a => !r.assigned?.[a.id] || chosenIn(r.assigned[a.id])).map(a => stateOf(r, a)); return ["failed", "asked", "held", "working", "ask", "waits", "check"].find(x => L.includes(x)) ?? (L.every(x => x === "done" || x === "left") ? L.includes("done") ? "done" : "left" : "idle");
+}
+/** the agents of a stack, one row each; on a video for what each was assigned and what it cost */
+export function stackRows(k: Stack, go: (id: string) => void, r?: Run) {
+  const box = make("div", "inside"), n = r ? assignedOf(r, k) : null; if (n !== null) box.append(make("div", "faint", `${n} of ${k.agents.length} agents assigned`));
+  for (const a of k.agents) {
+    const x = make("button", "inr go"), top = make("div", "int"), g = r?.assigned?.[a.id], c = r ? spentOf(r, a) : 0; x.dataset.go = a.id; x.onclick = () => go(a.id); top.append(make("b", "", a.name), make("small", "model", a.kind === "tool" ? "Tool" : modelName(a.model))); x.append(top);
+    const t = !r ? "" : g && !chosenIn(g) ? ["not assigned", c ? credits(c) : ""].filter(Boolean).join(" · ") : [g?.part, c ? credits(c) : ""].filter(Boolean).join(" · "); if (t) x.append(make("small", "", t)); box.append(x);
+  } return box;
 }
 const requestOf = (r: Run, w: RunStep["waits"]) => w?.for === "request" ? r.requests?.find(q => q.id === w.id) : undefined;
 /** whose step it is: "<agent>.<n>" */
@@ -68,7 +106,7 @@ export const waiting = (r: Run) => [...new Set(r.now.waits.map(x => x.on))];
 type Box = { x: number; y: number; w: number; h: number };      // left, middle height, width, height
 type P = [number, number];
 type Seg = { a: P; b: P; from: string };
-export type Wire = { from: string; to: string; kind: string; a: string; b: string; step?: number; turn?: number };      // from and to: the ids; a and b: the drawn boxes (a gate stands for its resource)
+export type Wire = { from: string; to: string; kind: string; a: string; b: string; step?: number; turn?: number; all?: Wire[] };      // from and to: the ids; a and b: the drawn boxes (a gate stands for its resource); all: the lines this one stands for, at a stack
 export const CARD = 172, PILL = 150, TALL = 28;
 const GAP = 5;
 
@@ -79,6 +117,14 @@ export function wiresOf(s: Skill): Wire[] {
   for (const a of s.agents) for (const r of readsOf(a)) W.push({ from: r, to: a.id, kind: a.kind === "crew" ? "crew" : a.waits?.includes(r) ? "wait" : "", a: out(r), b: a.id });
   for (const b of s.back) W.push({ from: b.from, to: b.to, kind: "back", a: b.from, b: b.to });
   return W.filter(w => has.has(w.from) && has.has(w.to));
+}
+/** the lines of the agents in a stack go to and from the stack, each once */
+function gathered(W: Wire[], K: Stack[]): Wire[] {
+  const at = new Map(K.flatMap(k => k.agents.map(a => [a.id, k.id] as [string, string]))), out: Wire[] = [], seen = new Map<string, Wire>(); if (!K.length) return W;
+  for (const w of W) {
+    const a = at.get(w.a) ?? w.a, b = at.get(w.b) ?? w.b; if (a === w.a && b === w.b) { out.push(w); continue; } if (a === b) continue; const k = `${a}|${b}|${w.kind === "back"}`, old = seen.get(k);
+    if (old) { old.all!.push(w); if (old.kind !== w.kind) old.kind = ""; } else { const n = { ...w, from: a === w.a ? w.from : a, to: b === w.b ? w.to : b, a, b, all: [w] }; seen.set(k, n); out.push(n); }
+  } return out;
 }
 const through = (p: P, q: P, r: number[]) => Math.max(p[0], q[0]) > r[0] && Math.min(p[0], q[0]) < r[2] && Math.max(p[1], q[1]) > r[1] && Math.min(p[1], q[1]) < r[3];
 /** what a way costs: through a box is the worst, then along another line, then over one, then corners and length */
@@ -154,7 +200,14 @@ export class Graph {
   pan = { x: 0, y: 0 }; scale = 1; BOX: Record<string, Box> = {}; ways = new Map<Wire, P[]>();
   /** what the page does: a thing or a line was clicked; a box was dragged to a new place */
   onPick: (id: string, wire: Wire | null) => void = () => {}; onMoved: (id: string, x: number, y: number) => void = () => {}; onPan: () => void = () => {};
-  private canvas = make("div", "canvas"); private cards = new Map<string, HTMLElement>(); private lines = new Map<Wire, { path: Element; head: Element | null; marks: Element[] }>(); private row = make("div", "names"); private chips = new Map<string, HTMLElement>(); private named = ""; private sight = ""; private later = 0; private held = "";
+  private canvas = make("div", "canvas"); private cards = new Map<string, HTMLElement>(); private lines = new Map<Wire, { path: Element; head: Element | null; marks: Element[] }>(); private row = make("div", "names"); private chips = new Map<string, HTMLElement>(); private named = ""; private sight = ""; private later = 0; private held: string[] = []; private K: Stack[] = [];
+  /** agents of one work as one box; not while a line is being drawn: a line goes to an agent */
+  stacked = true; private drawn = true;
+  private folded() { return this.stacked && !this.linking; }
+  /** the drawn box a thing stands in: its own, or its stack */
+  boxOf(id: string) { return this.K.find(k => k.agents.some(a => a.id === id))?.id ?? id; }
+  /** what is moved with a box: a whole stack goes together */
+  private with(id: string) { const s = this.skill!; return (this.K.find(k => k.id === id)?.agents ?? [agentOf(s, id) ?? resOf(s, id)]).filter(x => !!x) as (Agent | Res)[]; }
   private view: HTMLElement; private mini: HTMLElement; private edit: boolean;
   constructor(view: HTMLElement, mini: HTMLElement, edit: boolean) { this.view = view; this.mini = mini; this.edit = edit; view.append(this.canvas); this.hands(); this.bar(); }
 
@@ -167,7 +220,7 @@ export class Graph {
   }
   /** the names, from left to right as the agents stand on the drawing */
   private names() {
-    const L = [...this.skill?.agents ?? []].sort((a, b) => a.x - b.x || a.y - b.y), k = JSON.stringify(L.map(a => [a.id, a.name])); if (k === this.named) return; this.named = k; this.chips.clear(); this.sight = "";
+    const L = [...(this.skill?.agents ?? []).filter(a => this.boxOf(a.id) === a.id), ...this.K.map(k => ({ id: k.id, name: k.name, x: k.agents[0].x, y: k.agents[0].y }))].sort((a, b) => a.x - b.x || a.y - b.y), k = JSON.stringify(L.map(a => [a.id, a.name])); if (k === this.named) return; this.named = k; this.chips.clear(); this.sight = "";
     this.row.replaceChildren(...L.map(a => { const b = make("button", "an"); b.dataset.agent = a.id; if (!this.edit) b.append(make("i")); b.append(make("span", "", a.name)); if (!this.edit) b.append(make("small"), make("b", "fl"), make("em")); this.chips.set(a.id, b); return b; }));
   }
   /** what the run says of each: an agent whose input the owner still has to give waits for him too */
@@ -176,6 +229,10 @@ export class Graph {
     for (const a of s.agents) {
       const c = this.chips.get(a.id); if (!c) continue; let st = r ? stateOf(r, a) : ""; if (r && st === "idle" && readsOf(a).some(x => resState(r, x).state === "give" && !resState(r, x).v)) st = "ask"; const out = this.edit ? !!a.off : !!r && offIn(r, a.id); c.className = `an${st ? ` s-${st}` : ""}${out ? " out" : ""}${this.sel === a.id ? " sel" : ""}`; if (this.edit) continue;
       const w = r && stepsOf(r, a).find(k => k.state === "working"), n = w ? Math.round(100 * w.progress) : 0; const say = r && (["waits"].includes(st) || out || w?.mode === "request") ? wordOf(s, r, a) : SHORT[st] ?? ""; c.querySelector("small")!.textContent = say + (n ? ` ${n}%` : ""); c.querySelector("em")!.style.width = `${n}%`; c.title = say; flags(c.querySelector<HTMLElement>(".fl")!, r, a);
+    }
+    for (const k of this.K) {
+      const c = this.chips.get(k.id); if (!c) continue; const st = r ? stackState(r, k) : "", out = k.agents.every(a => this.edit ? !!a.off : !!r && offIn(r, a.id)); c.className = `an${st ? ` s-${st}` : ""}${out ? " out" : ""}${this.boxOf(this.sel) === k.id ? " sel" : ""}`; if (this.edit) continue;
+      const w = r && k.agents.flatMap(a => stepsOf(r, a)).filter(x => x.state === "working").map(x => x.progress), n = w?.length ? Math.round(100 * w.reduce((a, b) => a + b, 0) / w.length) : 0, say = SHORT[st] ?? ""; c.querySelector("small")!.textContent = say + (n ? ` ${n}%` : ""); c.querySelector("em")!.style.width = `${n}%`; c.title = say;
     } this.room();
   }
   /** the state words of all when there is room, else only of those where something happens; then the row scrolls */
@@ -191,14 +248,19 @@ export class Graph {
   private bring(L: HTMLElement[]) { const r = this.row; if (!L.length) return; const a = L[0].offsetLeft, b = L[L.length - 1].offsetLeft + L[L.length - 1].offsetWidth; if (b - a > r.clientWidth || a < r.scrollLeft) r.scrollLeft = a; else if (b > r.scrollLeft + r.clientWidth) r.scrollLeft = b - r.clientWidth; this.whole(); }
 
   set(s: Skill | null) {
-    if (this.held && s) { const a = this.skill && (agentOf(this.skill, this.held) ?? resOf(this.skill, this.held)), b = agentOf(s, this.held) ?? resOf(s, this.held); if (a && b) { b.x = a.x; b.y = a.y; } }      // what is being dragged stays under the hand
-    this.skill = s; if (this.sel && s && !agentOf(s, this.sel) && !resOf(s, this.sel)) this.sel = ""; this.draw();
+    if (s) for (const h of this.held) { const a = this.skill && (agentOf(this.skill, h) ?? resOf(this.skill, h)), b = agentOf(s, h) ?? resOf(s, h); if (a && b) { b.x = a.x; b.y = a.y; } }      // what is being dragged stays under the hand
+    this.skill = s; if (this.sel && s && !agentOf(s, this.sel) && !resOf(s, this.sel) && !stacksOf(s).some(k => k.id === this.sel)) this.sel = ""; this.draw();
   }
   /** all of it, from the skill */
   draw() {
-    const s = this.skill, c = this.canvas; c.replaceChildren(); this.cards.clear(); this.lines.clear(); this.BOX = {}; this.ways.clear(); this.names(); if (!s) { this.frame(); return; }
+    const s = this.skill, c = this.canvas; c.replaceChildren(); this.cards.clear(); this.lines.clear(); this.BOX = {}; this.ways.clear(); this.drawn = this.folded(); this.K = s && this.drawn ? stacksOf(s) : []; this.names(); if (!s) { this.frame(); return; }
     const lines = svg("svg", { class: "wires" }); c.append(lines);
+    for (const k of this.K) {
+      const e = make("div", "card stack"), { x, y } = k.agents[0]; e.dataset.id = k.id; e.append(make("div", "ct cut", k.name), make("div", "mb", `${k.agents.length} agents`)); if (!this.edit) { const f = make("div", "cf"); f.append(make("span", "st"), make("span", "cr")); e.append(f, make("div", "bar")); }
+      c.append(e); this.cards.set(k.id, e); const h = e.offsetHeight; e.style.left = `${x}px`; e.style.top = `${y - h / 2}px`; this.BOX[k.id] = { x, y, w: CARD, h };
+    }
     for (const a of s.agents) {
+      if (this.boxOf(a.id) !== a.id) continue;
       const e = make("div", `card ${a.kind}`), top = make("div", "ct cut", a.name), what = a.kind === "tool" ? "Tool: code, no model" : modelName(a.model) + (a.kind === "crew" ? ` · crew${a.crew?.size ? `, ${a.crew.size}` : ""}` : ""), list = make("ol"); let n = 0; e.dataset.id = a.id; e.title = "";
       a.steps.forEach((k, i) => { if (k.after) list.append(make("li", "after", "after your approval")); if (k.reads?.length && i) list.append(make("li", "after", `reads ${k.reads.map(x => resOf(s, x)?.name ?? x).join(", ")}`)); for (const w of k.works) { const li = make("li", "", w) as HTMLLIElement; li.value = ++n; li.dataset.step = String(i); li.dataset.work = w; list.append(li); } });
       const mb = make("div", `mb${this.edit ? " cut" : ""}`, this.edit ? what : ""); if (!this.edit) { const w = make("span", "cut", what); w.title = what; mb.append(w, make("span", "ex")); } e.append(top, mb, list); if (!this.edit) { e.append(make("div", "flags")); const f = make("div", "cf"); f.append(make("span", "st"), make("span", "cr")); e.append(f, make("div", "bar")); }
@@ -208,9 +270,9 @@ export class Graph {
       const e = make("div", `pill ${r.type}`); e.dataset.id = r.id; e.append(make("i"), make("span", "n", r.name), make("span", "v")); e.style.left = `${r.x}px`; e.style.top = `${r.y - TALL / 2}px`; e.title = r.name; c.append(e); this.cards.set(r.id, e); this.BOX[r.id] = { x: r.x, y: r.y, w: PILL, h: TALL };
       if (r.gate) { const g = make("div", "gate"), x = r.x + PILL + 30; g.dataset.id = r.id; g.title = "Stops for your approval"; g.style.left = `${x}px`; g.style.top = `${r.y}px`; c.append(g); this.cards.set(`gate ${r.id}`, g); this.BOX[`gate ${r.id}`] = { x: x - 13, y: r.y, w: 26, h: 26 }; }
     }
-    const W = wiresOf(s); this.ways = route(W, this.BOX);
+    const W = gathered(wiresOf(s), this.K); this.ways = route(W, this.BOX);
     for (const w of [...W].sort((p, q) => Number(q.kind === "back") - Number(p.kind === "back"))) {
-      const L = this.ways.get(w)!, [x, y] = L[L.length - 1], [px, py] = L[L.length - 2] ?? L[0], d = "M" + L.map(p => p.join(" ")).join("L"); if (this.edit && w.kind !== "gate") { const hit = svg("path", { class: "hit", d }); (hit as any).wire = w; lines.append(hit); }
+      const L = this.ways.get(w)!, [x, y] = L[L.length - 1], [px, py] = L[L.length - 2] ?? L[0], d = "M" + L.map(p => p.join(" ")).join("L"); if (this.edit && w.kind !== "gate" && !w.all) { const hit = svg("path", { class: "hit", d }); (hit as any).wire = w; lines.append(hit); }
       const path = svg("path", { d }), head = w.kind === "gate" ? null : svg("path", { d: px === x ? py < y ? `M${x - 4} ${y - 7}l4 7 4-7z` : `M${x - 4} ${y + 7}l4-7 4 7z` : `M${x - 7} ${y - 4}l7 4-7 4z` }), marks = mark(w.kind, L[0][0] + 14, L[0][1]);
       lines.append(path); if (head) lines.append(head); lines.append(...marks); this.lines.set(w, { path, head, marks });
     }
@@ -218,8 +280,13 @@ export class Graph {
   }
   /** the states, without drawing anything anew */
   paint(run?: Run | null) {
-    if (run !== undefined) this.run = run; const s = this.skill, r = this.run; if (!s) return; const lit = (id: string) => this.sel === id || this.linkFrom === id ? " sel" : "";
+    if (run !== undefined) this.run = run; const s = this.skill, r = this.run; if (!s) return; if (this.drawn !== this.folded()) { this.draw(); return; } const lit = (id: string) => this.sel === id || this.linkFrom === id ? " sel" : "";
+    for (const k of this.K) {
+      const e = this.cards.get(k.id)!, st = r ? stackState(r, k) : "", out = k.agents.every(a => this.edit ? !!a.off : !!r && offIn(r, a.id)); e.className = `card stack${st ? ` s-${st}` : ""}${out ? " out" : ""}${this.boxOf(this.sel) === k.id ? " sel" : ""}`; if (!r || this.edit) continue;
+      const n = k.agents.reduce((m, a) => m + spentOf(r, a), 0), g = assignedOf(r, k), w = k.agents.flatMap(a => stepsOf(r, a)).filter(x => x.state === "working").map(x => x.progress); e.querySelector(".mb")!.textContent = g === null ? `${k.agents.length} agents` : `${g} of ${k.agents.length} agents`; e.querySelector(".st")!.textContent = AGENT_SAYS[st]; e.querySelector(".cr")!.textContent = n ? `${Math.round(n).toLocaleString("en")} cr` : ""; e.querySelector<HTMLElement>(".bar")!.style.width = w.length ? `${Math.round(100 * w.reduce((a, b) => a + b, 0) / w.length)}%` : "0";
+    }
     for (const a of s.agents) {
+      if (this.boxOf(a.id) !== a.id) continue;
       const e = this.cards.get(a.id)!, st = r ? stateOf(r, a) : ""; e.className = `card ${a.kind}${st ? ` s-${st}` : ""}${(this.edit ? a.off : r && offIn(r, a.id)) ? " out" : ""}${lit(a.id)}`; if (this.edit) e.title = a.off ? `Off since ${a.off.since}` : ""; if (!r || this.edit) continue;
       const S = stepsOf(r, a), w = S.find(k => k.state === "working"), n = spentOf(r, a), x = expectedOf(r, a), over = overOf(r, a); e.querySelector(".st")!.textContent = wordOf(s, r, a); const cr = e.querySelector(".cr")!; cr.textContent = n ? `${Math.round(n).toLocaleString("en")} cr` : ""; cr.className = `cr${over ? ` over-${over}` : ""}`; e.querySelector(".ex")!.textContent = !x ? "" : `exp. ${Math.round(x).toLocaleString("en")}`; flags(e.querySelector<HTMLElement>(".flags")!, r, a); e.querySelector<HTMLElement>(".bar")!.style.width = w ? `${Math.round(100 * w.progress)}%` : "0";
       for (const li of e.querySelectorAll<HTMLElement>("li[data-step]")) { const k = S[Number(li.dataset.step)]; li.className = k.state === "working" && (!k.now || k.now === li.dataset.work || !a.steps[Number(li.dataset.step)].works.includes(k.now)) ? "now" : k.state === "done" ? "ok" : k.state === "left" ? "left" : ""; }
@@ -229,12 +296,12 @@ export class Graph {
       const g = this.cards.get(`gate ${x.id}`); if (g) g.className = `gate${!q ? "" : q.state === "approval" ? " wait" : ["ready", "check"].includes(q.state) ? " ok" : " off"}${out ? " out" : ""}`; if (g) g.title = !out ? "Stops for your approval" : x.off && this.edit ? `Off since ${x.off.since}` : "Switched off";
     }
     for (const [w, l] of this.lines) {
-      const sel = this.wire && this.wire.from === w.from && this.wire.to === w.to && this.wire.kind === w.kind && w.kind !== "gate" ? " selw" : ""; let c = " live";
+      const sel = this.wire && this.wire.from === w.from && this.wire.to === w.to && this.wire.kind === w.kind && w.kind !== "gate" ? " selw" : ""; const looks = (w.all ?? [w]).map(w => { let c = " live";
       if (w.kind === "back") c = ` back${this.edit || r?.back === w.to ? " on" : ""}`;
       else if (r) {
         const from = resOf(s, w.from), to = resOf(s, w.to), a = agentOf(s, w.to), q = from ? resState(r, from.id).state : "", ok = from ? q === "ready" || (q === "give" && resState(r, from.id).v > 0) : ["ready", "approval", "check"].includes(resState(r, w.to).state);
         const hold = (w.kind === "gate" && q === "approval") || (w.kind === "give" && !!to && resState(r, to.id).state === "give") || (w.kind === "wait" && !!a && q !== "ready" && ["idle", "check"].includes(stateOf(r, a)) && readsOf(a).some(x => resState(r, x).state === "ready")); c = hold ? " hold" : ok ? " live" : "";
-      }
+      } return c; }), c = [" hold", " back on", " live", " back"].find(x => looks.includes(x)) ?? "";
       l.path.setAttribute("class", `wire${c}${sel}`); l.head?.setAttribute("class", `ah${c}${sel}`); for (const m of l.marks) m.setAttribute("class", `${m.tagName === "circle" ? "mk" : "mks"}${c === " hold" ? c : ""}`);
     }
     this.view.classList.toggle("link", this.linking); this.states(); this.frame();
@@ -252,26 +319,26 @@ export class Graph {
   frame() { const { x, y } = this.pan; this.canvas.style.transform = `translate(${x}px, ${y}px) scale(${this.scale})`; this.view.style.backgroundPosition = `${x}px ${y}px`; this.near(); }
   /** brings a box into sight; middle: into the middle, as the run goes on */
   show(id: string, middle = false) {
-    const b = this.BOX[id]; if (!b) return; const k = this.scale, vw = this.view.clientWidth, vh = this.view.clientHeight, l = b.x * k + this.pan.x, r = l + b.w * k, t = (b.y - b.h / 2) * k + this.pan.y, u = t + b.h * k;
+    id = this.boxOf(id); const b = this.BOX[id]; if (!b) return; const k = this.scale, vw = this.view.clientWidth, vh = this.view.clientHeight, l = b.x * k + this.pan.x, r = l + b.w * k, t = (b.y - b.h / 2) * k + this.pan.y, u = t + b.h * k;
     if (middle || l < 20 || r > vw - 40) this.pan.x = vw / 2 - (b.x + b.w / 2) * k; if (t < 8) this.pan.y += 12 - t; else if (u > vh - 8) this.pan.y -= u - vh + 12;
     if (middle) { this.canvas.classList.add("glide"); clearTimeout(this.later); this.later = window.setTimeout(() => this.canvas.classList.remove("glide"), 350); } this.clamp(); this.frame(); const c = this.chips.get(id); if (c) this.bring([c]);
   }
   /** a free place near the middle of what is in sight */
-  free(w: number, h: number) { const k = this.scale, x = Math.round((this.view.clientWidth / 2 - this.pan.x) / k - w / 2); let y = Math.round((this.view.clientHeight / 2 - this.pan.y) / k); while (Object.values(this.BOX).some(b => x < b.x + b.w + 14 && x + w + 14 > b.x && Math.abs(y - b.y) < (h + b.h) / 2 + 10)) y += 20; return { x, y }; }
+  free(w: number, h: number) { const k = this.scale, x = Math.round((this.view.clientWidth / 2 - this.pan.x) / k - w / 2); let y = Math.round((this.view.clientHeight / 2 - this.pan.y) / k); const B = [...Object.values(this.BOX), ...this.K.flatMap(q => q.agents.map(a => ({ x: a.x, y: a.y, w: CARD, h: 90 })))]; while (B.some(b => x < b.x + b.w + 14 && x + w + 14 > b.x && Math.abs(y - b.y) < (h + b.h) / 2 + 10)) y += 20; return { x, y }; }
   /** which box is at a point of the window */
   at(x: number, y: number) { return document.elementFromPoint(x, y)?.closest<HTMLElement>(".card, .pill, .gate")?.dataset.id ?? ""; }
   private hands() {
-    const v = this.view; let g: { id: string; wire: Wire | null; x: number; y: number; ox: number; oy: number; moved: boolean } | null = null, next = 0;
+    const v = this.view; let g: { id: string; wire: Wire | null; x: number; y: number; ox: number; oy: number; all: { id: string; x: number; y: number }[]; moved: boolean } | null = null, next = 0;
     v.addEventListener("pointerdown", e => {
-      if (e.button) return; (document.activeElement as HTMLElement | null)?.blur(); const n = (e.target as HTMLElement).closest<HTMLElement>(".card, .pill, .gate"), id = n?.dataset.id ?? "", s = this.skill, o = this.edit && id && s ? agentOf(s, id) ?? resOf(s, id)! : this.pan;
-      g = { id, wire: (e.target as any).wire ?? null, x: e.clientX, y: e.clientY, ox: o.x, oy: o.y, moved: false }; e.preventDefault();
+      if (e.button) return; (document.activeElement as HTMLElement | null)?.blur(); const n = (e.target as HTMLElement).closest<HTMLElement>(".card, .pill, .gate"), id = n?.dataset.id ?? "", s = this.skill, all = this.edit && id && s ? this.with(id).map(x => ({ id: x.id, x: x.x, y: x.y })) : [];
+      g = { id, wire: (e.target as any).wire ?? null, x: e.clientX, y: e.clientY, ox: this.pan.x, oy: this.pan.y, all, moved: false }; e.preventDefault();
     });
     addEventListener("pointermove", e => {
-      if (!g) return; const dx = e.clientX - g.x, dy = e.clientY - g.y; if (!g.moved && Math.hypot(dx, dy) < 4) return; g.moved = true; this.held = this.edit ? g.id : ""; v.classList.add("drag"); this.canvas.classList.remove("glide");
-      if (this.edit && g.id && this.skill) { const o = agentOf(this.skill, g.id) ?? resOf(this.skill, g.id); if (!o) return; o.x = Math.round(g.ox + dx / this.scale); o.y = Math.round(g.oy + dy / this.scale); if (!next) next = requestAnimationFrame(() => { next = 0; this.draw(); }); }
+      if (!g) return; const dx = e.clientX - g.x, dy = e.clientY - g.y; if (!g.moved && Math.hypot(dx, dy) < 4) return; g.moved = true; this.held = g.all.map(x => x.id); v.classList.add("drag"); this.canvas.classList.remove("glide");
+      if (this.edit && g.id && this.skill) { for (const q of g.all) { const o = agentOf(this.skill, q.id) ?? resOf(this.skill, q.id); if (o) { o.x = Math.round(q.x + dx / this.scale); o.y = Math.round(q.y + dy / this.scale); } } if (!next) next = requestAnimationFrame(() => { next = 0; this.draw(); }); }
       else { this.pan.x = g.ox + dx; this.pan.y = g.oy + dy; this.clamp(); this.frame(); this.onPan(); }
     });
-    addEventListener("pointerup", () => { if (!g) return; const q = g; g = null; this.held = ""; v.classList.remove("drag"); if (!q.moved) this.onPick(q.id, q.wire); else if (this.edit && q.id && this.skill) { const o = agentOf(this.skill, q.id) ?? resOf(this.skill, q.id); if (o) { this.draw(); this.onMoved(q.id, o.x, o.y); } } });
+    addEventListener("pointerup", () => { if (!g) return; const q = g; g = null; this.held = []; v.classList.remove("drag"); if (!q.moved) this.onPick(q.id, q.wire); else if (this.edit && q.id && this.skill) { this.draw(); const s = this.skill; for (const m of q.all) { const o = agentOf(s, m.id) ?? resOf(s, m.id); if (o) this.onMoved(o.id, o.x, o.y); } } });
     addEventListener("pointercancel", () => { g = null; v.classList.remove("drag"); });
     v.addEventListener("wheel", e => { e.preventDefault(); this.canvas.classList.remove("glide"); if (e.shiftKey) this.pan.y -= e.deltaY || e.deltaX; else this.pan.x -= e.deltaY || e.deltaX; this.clamp(); this.frame(); this.onPan(); }, { passive: false });
     if (this.edit) addEventListener("resize", () => { if (v.clientHeight) this.fit(0.92, 0.7); });

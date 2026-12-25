@@ -7,7 +7,7 @@ import { clock } from "./composer.js";
 import type { Mention } from "./composer.js";
 import { credits } from "./credits.js";
 import { SAYS } from "./list.js";
-import { Graph, modelName, resOf, agentOf, makerOf, givesOf, stateOf, resState, stepsOf, spentOf, waiting, legend, wordOf, whose, questionsOf, readsOf, offIn, AGENT_SAYS, RES_SAYS } from "./graph.js";
+import { Graph, insideOf, stackOf, stackRows, assignedOf, modelName, resOf, agentOf, makerOf, givesOf, stateOf, resState, stepsOf, spentOf, waiting, legend, wordOf, whose, questionsOf, readsOf, offIn, AGENT_SAYS, RES_SAYS } from "./graph.js";
 import type { Skill, Agent, Res, Run, Ask, Question, Request } from "./graph.js";
 
 
@@ -37,7 +37,7 @@ export function news(video: string, r: Run) {
   if (sel) { const q = JSON.stringify(pick(r)); if (q !== JSON.stringify(pick(was))) details(); void paper(); }
 }
 /** what of a run the details of the chosen thing show */
-const pick = (r: Run) => { const a = V && agentOf(V.skill, sel); return a ? [stateOf(r, a), wordOf(V!.skill, r, a), spentOf(r, a), stepsOf(r, a).map(s => [s.error, s.expected, s.over, s.waits]), questionsOf(r, a), asksOf(r, a), r.hold, r.state === "parked", offIn(r, a.id), givesOf(a).map(g => resState(r, g).state)] : [resState(r, sel), r.requests, r.state === "parked", offIn(r, sel)]; };
+const pick = (r: Run) => { const a = V && agentOf(V.skill, sel), k = V && !a && stackOf(V.skill, sel); if (k) return k.agents.map(x => [stateOf(r, x), spentOf(r, x), r.assigned?.[x.id]]); return a ? [stateOf(r, a), wordOf(V!.skill, r, a), spentOf(r, a), stepsOf(r, a).map((s, i) => [s.error, s.expected, s.over, s.waits, s.state, r.inside?.[`${a.id}.${i}`]]), r.assigned?.[a.id], questionsOf(r, a), asksOf(r, a), r.hold, r.state === "parked", offIn(r, a.id), givesOf(a).map(g => resState(r, g).state)] : [resState(r, sel), r.requests, r.state === "parked", offIn(r, sel)]; };
 /** the requests an agent made, and those it was asked */
 const asksOf = (r: Run, a: Agent) => (r.requests ?? []).filter(q => whose(q.step) === a.id || whose(q.to) === a.id);
 /** the owner is in the middle of writing: nothing pulls the page away from under his hands */
@@ -113,7 +113,7 @@ const tag = (id: string) => { const r = resOf(V!.skill, id), t = make("span", `t
 const button = (t: string, f: (b: HTMLElement) => void, cls = "", off = false) => { const b = make("button", cls, t) as HTMLButtonElement; b.disabled = off; b.onclick = () => f(b); return b; };
 const writeNote = () => el("say").focus();
 function details() {
-  const d = el("det"); if (d.contains(document.activeElement) && ["TEXTAREA", "INPUT"].includes(document.activeElement!.tagName)) return; d.replaceChildren(); const a = V && agentOf(V.skill, sel), r = V && resOf(V.skill, sel); if (a) ofAgent(d, a); else if (r) ofRes(d, r); else d.append(make("div", "faint", "Nothing chosen"));
+  const d = el("det"); if (d.contains(document.activeElement) && ["TEXTAREA", "INPUT"].includes(document.activeElement!.tagName)) return; d.replaceChildren(); const a = V && agentOf(V.skill, sel), r = V && resOf(V.skill, sel), k = V && stackOf(V.skill, sel); if (a) { if (k) d.append(button(`‹ ${k.name}`, () => { select(k.id); G.show(k.id); }, "quiet up")); ofAgent(d, a); } else if (k) d.append(h3(k.name, assignedOf(V!.run, k) === null ? `${k.agents.length} agents` : ""), stackRows(k, id => select(id), V!.run)); else if (r) ofRes(d, r); else d.append(make("div", "faint", "Nothing chosen"));
 }
 const h3 = (t: string, more = "") => { const h = make("h3", "", t); if (more) h.append(make("span", "", more)); return h; };
 function ofAgent(d: HTMLElement, a: Agent) {
@@ -121,10 +121,11 @@ function ofAgent(d: HTMLElement, a: Agent) {
   S.forEach((k, i) => { const e = k.expected; if (!k.credits && !k.seconds && !e) return; const x = make("div", `spent${k.over ? ` over-${k.over}` : ""}`), much = (c: number, s: number) => [c ? credits(c) : "", s ? clock(s) : ""].filter(Boolean).join(" · "); x.append(make("span", "", `${S.length > 1 ? `${i + 1}. ` : ""}${much(k.credits, k.seconds) || "not yet"}`)); if (e && (e.credits || e.seconds)) x.append(make("small", "", `expected ${much(e.credits, e.seconds)}`)); if (k.over) x.append(make("b", "", "!")); took.append(x); });
   for (const q of asksOf(r, a)) { const mine = whose(q.step) === a.id, x = make("div", "asks"), to = resOf(s, q.on)?.name ?? "", who = agentOf(s, whose(q.step))?.name ?? ""; x.append(make("small", "", `${mine ? `asks ${q.to === "you" ? "you " : ""}for ${to}` : `${who} asks for ${to}`} · ${q.kind === "more" ? "one more thing" : "cannot do it as given"} · ${q.state === "open" ? "open" : q.state === "no" ? "no" : `done${q.v ? `, v${q.v}` : ""}`}`), make("div", "", q.text)); if (q.offer) x.append(make("div", "", `Offers: ${q.offer}`)); if (q.answer) x.append(make("div", "back", q.answer)); asks.append(x); }
   for (const k of a.steps) { if (k.after) works.append(make("li", "after", `after your approval of ${resOf(s, k.after)?.name ?? ""}`)); for (const w of k.works) { const li = make("li", "", w) as HTMLLIElement; li.value = ++n; works.append(li); } }
+  const team = make("div"); a.steps.forEach((k, i) => { if (!k.inside?.length) return; if (a.steps.length > 1) team.append(make("div", "faint", `${i + 1}. ${k.works[0] ?? ""}`)); team.append(insideOf(k, r.inside?.[`${a.id}.${i}`] ?? {}, ["done", "check", "left"].includes(S[i].state), r.assigned?.[a.id])); });
   const skill = make("a", "", "Open the project") as HTMLAnchorElement; skill.href = `#skill/${encodeURIComponent(v.skill)}`; if (st === "failed") acts.append(button("Go on", () => void act("go_on", { agent: a.id }), "main")); acts.append(button("Run again from here", () => void act("again", { agent: a.id }), "", !["done", "left"].includes(st)), skill);
   d.append(h3(a.name)); if (hold) d.append(ceiling()); for (const q of Q) if (["open", "guess"].includes(q.state)) { const b = make("div", "qdet"); b.append(make("div", "qt", q.text), choices(q)); d.append(b); }
   d.append(kv(["Now", make("span", `now-${st}`, wordOf(s, r, a))], wrong ? ["Problem", wrong] : null, took.childElementCount ? ["Took", took] : null, r.off?.some(k => k.startsWith(`${a.id}?`)) ? ["Switched off", make("span", "faint", `question: ${r.off.filter(k => k.startsWith(`${a.id}?`)).map(k => k.slice(a.id.length + 1)).join(", ")}`)] : null, asks.childElementCount ? ["Requests", asks] : null, ...Q.filter(q => q.state === "answered").map(q => ["Decided", `${q.text} ${q.answer}`] as [string, string]),
-    ["Kind", a.kind === "crew" ? `Crew of subagents · ${modelName(a.model)}${a.crew?.size ? ` · ${a.crew.size}` : ""}` : a.kind === "tool" ? "Tool: code, no model" : `One model · ${modelName(a.model)}`], a.kind === "crew" && a.crew?.rule ? ["Rules of assigning", a.crew.rule] : null, ["Reads", ...readsOf(a).map(tag), ...a.fixed.map(fixed)], a.always.length ? ["Always gets", ...a.always.map(tag)] : null, ["Works", works], ["Gives", ...givesOf(a).map(tag)],
+    ["Kind", a.kind === "crew" ? `Crew of subagents · ${modelName(a.model)}${a.crew?.size ? ` · ${a.crew.size}` : ""}` : a.kind === "tool" ? "Tool: code, no model" : `One model · ${modelName(a.model)}`], a.kind === "crew" && a.crew?.rule ? ["Rules of assigning", a.crew.rule] : null, ["Reads", ...readsOf(a).map(tag), ...a.fixed.map(fixed)], a.always.length ? ["Always gets", ...a.always.map(tag)] : null, ["Works", works], team.childElementCount ? ["Inside", team] : null, ["Gives", ...givesOf(a).map(tag)],
     a.finds ? ["When it finds a problem", a.finds === "send_back" ? `Sends it back${sent.length ? `: ${sent.map(b => agentOf(s, b.to)?.name).join(", ")}` : ""}` : "Tells you"] : null, ["When it breaks", a.breaks === "stop" ? "Stops at once" : "Tries once more, then stops"]), acts);
 }
 function ofRes(d: HTMLElement, x: Res) {

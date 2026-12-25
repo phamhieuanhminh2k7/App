@@ -826,3 +826,4 @@ import flow_tools_bench                                                       # 
 import flow_tools_talkshort                                                   # a short out of a raw talk, by an editor and a maker (research/inside the app/talk)
 import importlib, sys as _sys; importlib.reload(_sys.modules["flow_tools_talkshort"])      # so the route tools/fresh renews these boxes too
 import flow_tools_talkfew; importlib.reload(_sys.modules["flow_tools_talkfew"])      # the same short by the fewest agents (research/inside the app/breakdown few)
+import flow_tools_talkform3; importlib.reload(_sys.modules["flow_tools_talkform3"])      # the same short, form 3: a team inside every agent (research/inside the app/structure)

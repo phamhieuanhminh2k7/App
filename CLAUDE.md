@@ -4,9 +4,17 @@ Read this instead of reading the app. Keep it current: when you change something
 same piece of work, and move the date. Last brought up to date: 2026-12-25, 20:30.
 
 The owner is not a programmer: plain words, short, results as pictures. He designs the app; discuss before big building.
-**If you are Claude talking with the owner, read `USER.md` beside this file before you answer him or design anything**:
+**If you are Claude talking with the owner, read `USER.md` beside this file (a short index) and the three files it names under `for the builders/the owner/` before you answer him or design anything**:
 how he thinks, how to take apart what he says, the words he uses in his own sense, what he assumes you already see.
 It is for you, not for the agents of the app: never put it into a skill, a workflow or an agent's instructions.
+
+## Two kinds of things lie in this folder (arranged 26 December 2026, on the owner's word)
+| | Folders and files | What |
+|---|---|---|
+| **THE APP** | `engine/`, `preview/`, `phone/`, `relay/`, `skills/` (the app's own skills and their things), `crew/`, `resources/`, `format/`, `tools/` (its free checks and helpers), `Open the app.cmd`; made by the app: `projects/`, `logs/`, `cache/` | what runs, and what a user of the app has |
+| **FOR THOSE WHO BUILD IT** | `CLAUDE.md` (this file), `USER.md` (the index of the owner's notes), `for the builders/the owner/` (his structure, how he thinks, the corrections), `for the builders/notes/` (reports, logs, hand-overs, `NEXT MORNING.md`), `research/` (every test and its report), `design/` (mocks and pictures), `.claude/skills/` (skills for Claude Code) | never needed to run the app; never shown to a user |
+- New notes, reports and plans go under `for the builders/` or `research/`, never to the top of the folder and never into `engine/` or `skills/`.
+- Not clean yet: some engine files still take a file out of `research/`; the list is `for the builders/notes/APP STILL READS FROM RESEARCH.md`. Do not move `research/` before that list is empty.
 
 ## What it is
 **It is a product for other people (a SaaS), not the owner's private tool** (his words, 2026-12-23): accounts and billing
@@ -19,7 +27,7 @@ The owner's app for making videos with agents, on this PC (a Python server and p
   (approved scripts, effects, music) live inside the agent.
 - **An agent** has a name, what it reads, its works in order, what it gives. Kinds: one model (Opus 5.6 or Sonnet 5.6), a
   crew of subagents for simple repeated work, or a tool (code, no model).
-- **Only when named** (24 December): an agent whose skill says `named_in` (a resource it reads, the leader's plan) works only when
+- **Only when named** (24 December; NOT IN THIS BRANCH: found on 26 December that this code lies on `main` / `engine-functions-wip` marked "not for merging yet"; on `build-2` only the project "Talk Short (form 3)" has the naming, written anew in `engine/flow_block_form3.py`): an agent whose skill says `named_in` (a resource it reads, the leader's plan) works only when
   that plan names it, in a table `| moment | agent | lines |` (the form: `engine\flow.py`, `plan_rows`): once for each moment, side by
   side, with only that moment's lines. Not named: not called, free, its things say "not needed", it and whoever only reads them show as
   "not used". A note calls again only the moments it names, a changed plan only the moments whose lines changed. In the builder: the
@@ -157,14 +165,14 @@ The owner's word of the day: everything is made and tried INSIDE the app, in his
 | `projects\<video>\` | a video: `project.json`, `flow.json` (its run), `flow\` (every resource, version by version) |
 | `design\` | the clickable mock the owner approved (`index.html`) and its pictures |
 | `cache\short-log\REAL BUILD.md` | the brief of the build: the owner's words, the model, the messages between pages and engine |
-| `REPORT.md`, `WORKFLOW LOG.md`, `MODEL NOTES.md` | long history; read only the part you need |
+| `for the builders/notes/` (`REPORT.md`, `WORKFLOW LOG.md`, `MODEL NOTES.md`, `NEXT MORNING.md`, `BACKEND HANDOVER.md`) | long history; read only the part you need |
 
 ## The free checks (no model, nothing paid)
 **`python tools\check_all.py`** runs all of them one after the other (about half an hour), one line each: passed, failed, skipped with the reason. A new `tools\test_*` is taken in by itself. The last line is ALL GREEN or NOT GREEN. It also says whether anything in the real
 `projects\`, `skills\`, `logs\`, `trash\` or `cache\` changed. With a part of a name it runs only those: `python tools\check_all.py desk lead`.
 Every check works in a folder of its own (Windows' temp folder) and deletes nothing outside it, so checks may run side by side. The older ones were counted on 23 December, those marked * on 25 December:
 `test_flow.py` 270* (engine), `test_runs.py` 81* (which pieces of a crew a remark is for; a run broken off: Stop ends the programs, half-done edits are told and never laid twice, what was used is counted, finished crew pieces are kept; the lock for heavy work; one app for one folder of videos), `test_lead.py` 70 (assistant), `test_phone.py` 106 (phone door), `test_one_truth.py` 37 (one run through every state, all places agree), `test_words.py` 13 (one word for one thing on screen), `test_desk.py` 86* (the bar's routes, trash, report, a project as one file),
-`test_relay.py` 60, `test_security.py` 65 (hostile requests; what is closed and what not: `BACKEND HANDOVER.md` 4.1), `test_money.py` 20 (dollars in his material stay, the app's costs are credits), `test_tools.py` 15 (three code tools really at work; what is left: `research\code read\TOOLS WITHOUT A CHECK.md`), `test_check_all.py` 19, `test_sound.py` 124, `crew_check.py`, `test_skills.py` 66, `test_flowpages.mjs` 340 (pages on a stand-in), `test_flowpages.mjs 8799 --count` 100
+`test_relay.py` 60, `test_security.py` 65 (hostile requests; what is closed and what not: `for the builders/notes/BACKEND HANDOVER.md` 4.1), `test_money.py` 20 (dollars in his material stay, the app's costs are credits), `test_tools.py` 15 (three code tools really at work; what is left: `research\code read\TOOLS WITHOUT A CHECK.md`), `test_check_all.py` 19, `test_sound.py` 124, `crew_check.py`, `test_skills.py` 66, `test_flowpages.mjs` 340 (pages on a stand-in), `test_flowpages.mjs 8799 --count` 100
 (build 2's pages on the real engine; its ceiling part depends on timing and has failed with nothing wrong: "nothing to click: Go without", run it again), `test_phone_page.mjs` 61, `test_away_page.mjs` 37 (through the relay), `test_settings_page.mjs` 30,
 `test_place_activity.mjs` 32, `test_place_notifications.mjs` 37, `test_place_profile.mjs` 33, `test_place_projects.mjs` 50, `test_place_saving.mjs` 22 (the builder while the app does not answer), `test_place_first_video.mjs` 19 (a new PC, first screen to finished run).
 - **New on 25 December**, run one by one: `test_short.py` 51 (Minecraft shorts), `test_bench_talk.py` 18, `test_bench_split.py` 14, `test_grow.py` 69 (store, shadow, switch), `test_block.py` 64, `test_block_design.py` 79,

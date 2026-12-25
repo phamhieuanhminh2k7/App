@@ -20,9 +20,9 @@ gently()
 import numpy as np, cv2, safe
 cv2.setNumThreads(THREADS)
 
-def turn(what):
+def turn(what, sort="cut"):
     """one short turn at the engine's lock for heavy work"""
-    return safe.heavy(what)
+    return safe.heavy(what, sort=sort)                                         # about 1 GB: it may work beside others
 
 class Video:
     """pictures of a video file by number (local files only)"""

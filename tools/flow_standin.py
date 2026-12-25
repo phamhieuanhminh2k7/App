@@ -25,7 +25,7 @@ def res(id, name, kind, x, y, **o): return {"id": id, "name": name, "type": "mad
 def step(works, gives, after=None, reads=()): return {"works": works, "gives": gives, "after": after, "reads": list(reads)}
 def fixed(*L): return [{"name": n, "count": c} for n, c in L]
 def rules(*L): return [{"text": t, "date": d, "video": v, "reach": "always", "when": "", "reason": ""} for t, d, v in L]
-def agent(id, name, x, y, **o): return {"id": id, "name": name, "kind": "one", "model": "opus", "reads": [], "waits": [], "fixed": [], "always": [], "steps": [], "crew": None, "tool": None, "breaks": "retry_once", "finds": None, "instructions": "", "examples": [], "checks": [], "rules": [], "questions": [], "off_after": None, "off": None, "quiet": 0, "x": x, "y": y, **o}
+def agent(id, name, x, y, **o): return {"id": id, "name": name, "kind": "one", "model": "opus", "reads": [], "waits": [], "fixed": [], "always": [], "steps": [], "crew": None, "tool": None, "breaks": "retry_once", "finds": None, "instructions": "", "examples": [], "checks": [], "rules": [], "questions": [], "off_after": None, "off": None, "quiet": 0, "work": None, "x": x, "y": y, **o}
 def among_us():
     MT = ["model_script", "voice_time"]
     return {"resources": [
@@ -49,11 +49,16 @@ def among_us():
         agent("wrev", "Workflow reviewer", 3110, 195, reads=["fx_log", "an_log", "sd_log"], finds="send_back", steps=[step(["read every change log", "find what overlaps"], ["review"])], instructions="Compare the three logs second by second.\nName the agent, the time and the problem.", checks=["Every problem names one agent"]),
         agent("frev", "Final reviewer", 3512, 195, reads=["review"], finds="tell_me", steps=[step(["watch the whole video"], ["final"])], instructions="Watch from the first second to the last.\nCompare with the approved script.", checks=["The length matches the voice"])],
       "back": [{"from": "wrev", "to": "fxa"}, {"from": "wrev", "to": "sda"}, {"from": "wrev", "to": "ana"}]}
+# who works inside the Film maker's step (engine/flow_skill.py, inside), and what they did in its videos (engine/flow_app.py, inside)
+TEAM = [{"id": "plan", "title": "Manager", "role": "manager", "model": "sonnet", "works": "Give every picture its order."}, {"id": "places", "title": "Places", "role": "worker", "model": "haiku", "works": "Draw the place of one picture."}, {"id": "figures", "title": "Figures", "role": "worker", "model": "haiku", "works": "Say for every picture who stands where, how large, which way each one looks and what they hold in their hands, from the first second to the last one of it."},
+    {"id": "motion", "title": "Donaudampfschifffahrtsgesellschaftskapitaensmuetzenbewegung", "role": "worker", "model": "haiku", "works": "Say what moves."}, {"id": "look", "title": "Look", "role": "reviewer", "model": "sonnet", "works": "Name what is wrong and whose it is."}]
+def did_(calls, credits, seconds, *models, back=0): return {"calls": calls, "credits": credits, "seconds": seconds, "back": back, "models": list(models)}
+def team_did(seat): return {"plan": did_(1, 21.4, 30, "sonnet"), "places": did_(12, 6.2, 80, "haiku", back=2), "figures": did_(3, 0.4, 15, "haiku", "sonnet"), "look": did_(1, 18, 22, "sonnet"), **({"seat": did_(1, 0.6, 4, "haiku")} if seat else {})}
 def mandarin():
     return {"resources": [res("idea", "Story idea", "text", 16, 190, type="variable"), res("story", "Story", "text", 418, 190, gate=True), res("lines", "Voice instruction", "text", 648, 150), res("pics", "Picture list", "list", 648, 230), res("voice", "Voice", "sound", 1050, 150), res("final", "Final video", "video", 1452, 190)],
       "agents": [agent("sw", "Story writer", 206, 190, reads=["idea"], fixed=fixed(("Approved stories", 2)), steps=[step(["write the story"], ["story"]), step(["voice instruction", "list the pictures"], ["lines", "pics"], "story")], instructions="Words a beginner knows.\nThe story is told slowly, then at normal speed."),
         agent("vm", "Voice maker", 838, 150, kind="tool", model=None, tool="voice_maker", reads=["lines"], steps=[step(["make the voice"], ["voice"])], instructions="Two speeds: slow, normal."),
-        agent("fm", "Film maker", 1240, 190, reads=["voice", "pics"], fixed=fixed(("Pictures", 1)), steps=[step(["draw the pictures", "put the film together"], ["final"])], instructions="One picture per sentence.")], "back": []}
+        agent("fm", "Film maker", 1240, 190, reads=["voice", "pics"], fixed=fixed(("Pictures", 1)), steps=[{**step(["draw the pictures", "put the film together"], ["final"]), "inside": copy.deepcopy(TEAM)}], instructions="One picture per sentence.")], "back": []}
 def shorter():
     f = among_us(); a = next(x for x in f["agents"] if x["id"] == "writer"); a["steps"][0]["works"][0] = "write the script, hook under 5 s"; a["instructions"] = "The hook is one sentence, under 5 seconds.\n" + a["instructions"]; a["rules"].append(rules(("Cut the greeting.", "2026-12-21", "Video 5"))[0]); return f
 SKILLS = {"Among Us Short": {"main": among_us(), "shorter hook": shorter()}, "Slow Mandarin story": {"main": mandarin()}, "Stream clip": {"main": {"resources": [], "agents": [], "back": []}}}
@@ -73,6 +78,19 @@ def count_shorts():
         agent("looker", "Reviewer", 2140, 200, reads=["cut", "sounds"], finds="send_back", off_after=3, quiet=2, steps=[step(["look for what overlaps"], ["review"])]),
         agent("ender", "Final reviewer", 2540, 200, reads=["cut", "sounds"], finds="tell_me", steps=[step(["watch the whole video"], ["final"])])],
       "back": [{"from": "looker", "to": "cutter"}]}
+def cartoon():
+    """agents of one work, one for each style of it: the Director gives each part of the video to the one that fits"""
+    sc = lambda id, name, y, g, **o: agent(id, name, 610, y, model="sonnet", work="Scene", reads=["plan"], steps=[{**step(["draw the scenes given to it"], [g]), "inside": copy.deepcopy(TEAM)}], **o)
+    return {"resources": [res("idea", "Idea", "text", 16, 260, type="variable"), res("plan", "Plan", "list", 418, 260), res("s1", "Paper scenes", "video", 850, 40), res("s2", "Ink scenes", "video", 850, 180), res("s3", "Clay scenes", "video", 850, 320), res("s4", "Chalk scenes", "video", 850, 460), res("words", "Words on screen", "list", 850, 600), res("final", "Final video", "video", 1330, 260)],
+      "agents": [agent("director", "Director", 206, 260, reads=["idea"], steps=[step(["give every part to who fits"], ["plan"])]), sc("paper", "Paper", 40, "s1"), sc("ink", "Ink", 180, "s2"), sc("clay", "Clay", 320, "s3"), sc("chalk", "Chalk", 460, "s4"),
+        agent("worder", "Words", 610, 600, model="sonnet", work="Words", reads=["plan"], steps=[step(["put the words"], ["words"])]), agent("joiner", "Editor", 1100, 260, model="sonnet", reads=["s1", "s2", "s3", "s4", "words"], steps=[step(["put it together"], ["final"])])], "back": [{"from": "joiner", "to": "paper"}, {"from": "joiner", "to": "ink"}]}
+def stack():
+    n = "Cartoon"
+    if n in SKILLS: return
+    SKILLS[n] = {"main": cartoon()}; v = add(Video("projects/cartoon_1", "Cartoon 1", n, done=True)); add(Video("projects/cartoon_2", "Cartoon 2", n, done=True))
+    v.assigned = {"paper": {"part": "moments 2, 5-7", "workers": ["places", "motion"]}, "ink": {"part": "", "workers": []}, "clay": {"part": "moment 9", "workers": ["figures"]}, "chalk": {"part": "", "workers": []}}
+    for i in ("ink", "chalk"): v.S[f"{i}.0"].update(credits=0, seconds=0)
+    tell({"type": "flow_skill", "name": n})
 CHATS = {}                                                                   # (skill, branch, agent or None) -> [{who, text}]
 def of(name, branch="main"):
     if name not in SKILLS: raise Refused("There is no such skill")
@@ -186,7 +204,7 @@ STAGE = {"voice": 1, "cut": 2, "fx": 3, "an": 4, "sd": 5, "final": 5}
 VIDEOS = {}; MATERIALS = [{"id": "rec1", "name": "Recording 1.mp4", "length": 511}, {"id": "clip1", "name": "Clip vent.mp4", "length": 11}, {"id": "clip2", "name": "Clip map.mp4", "length": 13}]
 class Video:
     def __init__(self, name, title, skill, branch="main", done=False):
-        self.name, self.title, self.skill, self.branch, self.at = name, title, skill, branch, time.time(); self.version = 1; self.n = 0; self.log = []; self.given = {}; self.reset()
+        self.name, self.title, self.skill, self.branch, self.at = name, title, skill, branch, time.time(); self.version = 1; self.n = 0; self.log = []; self.assigned = {}; self.given = {}; self.reset()
         if done:
             for r in self.R.values(): r.update(state="ready", v=1)
             for k, s in self.S.items(): a = k.rsplit(".", 1)[0]; s.update(state="done", credits=round(CR.get(a, 300) / len(self.agent(a)["steps"])), seconds=round(self.dur(k) * 40)); s["left"] = 0
@@ -216,7 +234,7 @@ class Video:
     def out(self):
         if not self.skill: return None
         S = {k: {**{q: s[q] for q in ("state", "mode", "now", "progress", "credits", "seconds", "error", "waits", "over")}, "expected": self.expected(k)} for k, s in self.S.items()}; E = [s["expected"] for s in S.values()]; known = [e for e in E if e]
-        return {"now": self.now(), "parked": self.parked, "word": self.words, "off": list(self.off), "expected": {"credits": sum(e["credits"] for e in known) if known else None, "seconds": round(sum(e["seconds"] for e in known) * 0.7) if known else None, "unknown": len(E) - len(known)},
+        return {"now": self.now(), "inside": {f"{a['id']}.{i}": {w: d for w, d in team_did(self.title == "Video 2").items() if w in ("plan", "look", "seat") or w in (self.assigned.get(a["id"]) or {"workers": [w]})["workers"]} for a, i, s, x in self.steps() if s.get("inside") and x["state"] == "done" and not (self.assigned.get(a["id"]) or {"part": 1})["part"] == ""}, "assigned": copy.deepcopy(self.assigned), "parked": self.parked, "word": self.words, "off": list(self.off), "expected": {"credits": sum(e["credits"] for e in known) if known else None, "seconds": round(sum(e["seconds"] for e in known) * 0.7) if known else None, "unknown": len(E) - len(known)},
                 "hold": copy.deepcopy(self.hold), "requests": [{q: x[q] for q in ("id", "step", "on", "to", "kind", "text", "offer", "state", "answer", "v", "at")} for x in self.asks], "questions": copy.deepcopy(self.questions), "state": self.state, "credits": sum(s["credits"] for s in S.values()), "resources": copy.deepcopy(self.R), "steps": S, "notes": copy.deepcopy(self.notes), "back": self.back, "says": copy.deepcopy(self.says)}
     def now(self):
         """how it stands, in the shape of engine/standing.py"""
@@ -548,6 +566,7 @@ def post(path, a):
         except Refused as e: return {"ok": False, "why": str(e)}
         finally: tell({"type": "flow_skill", "name": a["name"]})
     if path == "standin/more": more(); return {"ok": True}
+    if path == "standin/stack": stack(); return {"ok": True}
     if path == "flow/proposal": return {"ok": True, "project": outside(proposal(a["name"], a["id"], a["do"]))}
     if path == "flow/skill/new":
         n = a["name"].strip()

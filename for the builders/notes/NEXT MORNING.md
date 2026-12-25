@@ -1,3 +1,30 @@
+# State at the end of the night of 25 to 26 December 2026 (00:35) - read this first
+
+**The owner's structure is fixed and was only built whole at the very end of this night.** Read `for the builders/the owner/THE APP AS HE WANTS IT.md` before anything else. He asks for the VIDEO, not for machinery.
+
+## Where the talk shorts stand (his line of work in hand)
+| Step | Project in his own app | Films | Credits a video |
+|---|---|---|---|
+| 1: one Opus does everything | "Talk Short (Opus)" | A, B final; C, D first cuts | 10,229 to 11,771 |
+| 2: each agent one Sonnet (the top seat was Sonnet, NOT Opus) | "Talk Short" | A, B | 2,143 and 2,808 |
+| 3: Opus on top, Sonnet managers, Haiku workers | "Talk Short (form 3)" | A v3, B v2, C v3, D v2 | 2,330 / 3,370 / 3,141 / 3,436 |
+Films lie under `cache/talk short/<video>/maker/films/` (not in git). Reports: `research/inside the app/talk/`, `breakdown/`, `breakdown few/`, `structure/` (`ANSWERS.md`, `numbers.md`, `blocks.md`), `talk yardstick/`, `plans judged/`.
+
+## What the numbers say
+- Haiku workers did nearly all the work in step 3 for 9 to 10% of the price. The cost is Opus at the top (849 to 1,647) and Sonnet above the workers (1,247 to 1,833). So step 3 is not cheaper than step 2 yet.
+- Step 3 holds on talk A, is weaker than step 2 on B, and C and D are clearly plainer than their Opus films (one thing repeated; no agent could make what Opus had made, and no new agent was added).
+- A note: 2 to 11 credits when a Haiku worker does it alone, 279 to 548 when it changes Opus's plan.
+
+## Open, in the order I would take it (nothing starts without his word)
+1. His judgement of the step 3 films beside steps 1 and 2. Nobody has watched any film move or listened to one.
+2. Bring down the Sonnet above the workers (manager reads a table; reviewer only where eyes are needed; no rescue) and the Opus seat (called again by notes).
+3. A new agent of a work when a video needs a type nobody has (C: streams of grains; D: the painted road, leather books): Opus makes it once, skill and resources go into the store.
+4. Step 2 with Opus at the top, to make steps 2 and 3 comparable.
+5. The click on a box and the stacked agents were only seen with stand-in data: start the app anew, then `python "research/inside the app/structure/go.py" stack`.
+6. The app still reads files from `research/`: `for the builders/notes/APP STILL READS FROM RESEARCH.md`.
+7. GPT through Codex is in the engine with a stand-in only; he has to install Codex and sign in.
+8. The four questions at the top of `.claude/skills/test-domain/SKILL.md`.
+
 # State at 20:30 on 25 December 2026 (read this first)
 Read `CLAUDE.md`, its section "25 December 2026: inside the app"; then the reports named here, all under `research/inside the app/`.
 

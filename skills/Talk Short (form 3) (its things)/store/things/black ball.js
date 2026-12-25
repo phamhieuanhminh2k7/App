@@ -1,0 +1,1 @@
+THING("black ball",{about:'a perfectly round ball 1 m across in polished black stone with a very thin blue rim of light',size:[1,1,1],origin:'feet',states:{ripe:0},colours:[],make(){return [P.ball(.5,{mat:'gloss',col:[.043,.047,.059],at:[0,.5,0]})]}});

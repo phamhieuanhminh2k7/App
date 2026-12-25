@@ -1,0 +1,27 @@
+<!doctype html><meta charset=utf-8><meta name="camera" content="gpu"><body><script src="../store/code/rt/core.js"></script><script>
+// The white paper tag, empty. 5.2 x 3.2 units of picture; the tag is 4.8 x 2.8, its hole at (0,1.02)
+RT(`
+#define CATCH
+#define STEPS 260
+#define SAFE .6
+#define FAR 40.
+#define BOUNCES 3
+#define KEYD normalize(vec3(-.95,.95,.62))
+#define KEYR .22
+float shape(vec2 p){vec2 q=vec2(abs(p.x),p.y);float d=box2(q,vec2(2.4,1.4),.10);d=max(d,dot(q-vec2(2.4,1.4),normalize(vec2(1.,1.05)))+.42);
+ d+=.010*(vn(vec3(p*5.,1.))-.5)+.007*(vn(vec3(p*17.,4.))-.5);d+=.05*exp(-dot(p-vec2(-2.36,-1.36),p-vec2(-2.36,-1.36))*40.)+.035*exp(-dot(p-vec2(2.4,-.35),p-vec2(2.4,-.35))*70.);return d;}
+float bend(vec2 p){return .014*p.x*p.x+.018*sin(p.x*1.3+p.y*1.7)+.045*ss(2.2,3.6,p.x-p.y*.9)+.05*ss(2.1,3.4,-p.x-p.y*.8);}
+vec2 map(vec3 p){vec2 r=vec2(1e9,0);float z=p.z-bend(p.xy);
+ float d=shape(p.xy);float h=length(p.xy-vec2(0,1.02));d=max(d,.105-h);
+ float cr=.007*(vn(vec3(p.xy*2.2,3.))-.5)+.0007*(vn(vec3((p.xy*mat2(.8,.6,-.6,.8))*vec2(70.,24.),1.))-.5)+.0007*(vn(vec3((p.xy*mat2(.6,-.8,.8,.6))*vec2(80.,30.),6.))-.5);
+ cr-=.012*exp(-pow((p.y*.8+p.x*.6+2.02)*16.,2.))*ss(-1.2,-2.,p.x);   // a crease at one corner
+ vec2 w=vec2(d,abs(z-cr)-.040);float s=min(max(w.x,w.y),0.)+length(max(w,0.))-.012;mn(r,s,1.);
+ float k=max(max(h-.235,.105-h),abs(z)-.062);mn(r,k-.008,2.);return r;}
+vec4 mat(float m,vec3 p,vec3 n){float f=vn(vec3(p.xy*vec2(9.,60.),1.))*.5+vn(vec3(p.yx*vec2(11.,70.),5.))*.5;float cl=vn(vec3(p.xy*1.3,2.));
+ if(m>1.5)return vec4(vec3(.24,.24,.235)*(.8+.4*vn(p*20.)),.2);
+ float e=ss(-.16,.0,shape(p.xy));float st=ss(.62,.85,vn(vec3(p.xy*2.7,8.)));vec3 c=vec3(.57,.566,.552)*(.955+.05*f+.05*cl);c*=1.-.13*e*(.4+vn(vec3(p.xy*9.,3.)));c=mix(c,vec3(.70,.67,.60),st*.10);return vec4(c,.06);}
+vec3 env(vec3 d){return vec3(.62,.625,.64)*(.50+.55*max(d.y,0.)+.35*max(d.z,0.));}
+vec3 keyc(vec3 p){return vec3(1.75,1.72,1.66);}
+void cam(float t,out vec3 ro,out vec3 ta,out float fov,out float roll,out float ap,out float fd){roll=0.;ap=0.;fd=40.;ta=vec3(0);ro=vec3(0,0,40.);fov=3.2/40.;}
+`,{spp:128,fov:'.08'});
+</script>

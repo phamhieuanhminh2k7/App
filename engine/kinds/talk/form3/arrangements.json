@@ -1,0 +1,664 @@
+{
+ "ring of eight chairs, at a slant": {
+  "about": "eight chairs in a circle on the paper, all facing in, lying picture; member 1 is blue and in front, the rest grey; free in the middle",
+  "world": "paper",
+  "ground": "floor",
+  "tilt": 38,
+  "items": [
+   {
+    "thing": "chair",
+    "colour": "blue",
+    "place": [
+     35.5,
+     78
+    ],
+    "tall": 36,
+    "face": 157
+   },
+   {
+    "thing": "chair",
+    "colour": "grey",
+    "place": [
+     39,
+     31
+    ],
+    "tall": 27,
+    "face": 22
+   },
+   {
+    "thing": "chair",
+    "colour": "grey",
+    "place": [
+     61,
+     31
+    ],
+    "tall": 27,
+    "face": -22
+   },
+   {
+    "thing": "chair",
+    "colour": "grey",
+    "place": [
+     23,
+     44
+    ],
+    "tall": 30,
+    "face": 68
+   },
+   {
+    "thing": "chair",
+    "colour": "grey",
+    "place": [
+     77,
+     44
+    ],
+    "tall": 30,
+    "face": -68
+   },
+   {
+    "thing": "chair",
+    "colour": "grey",
+    "place": [
+     23,
+     63
+    ],
+    "tall": 34,
+    "face": 112
+   },
+   {
+    "thing": "chair",
+    "colour": "grey",
+    "place": [
+     77,
+     63
+    ],
+    "tall": 34,
+    "face": -112
+   },
+   {
+    "thing": "chair",
+    "colour": "grey",
+    "place": [
+     64.5,
+     78
+    ],
+    "tall": 36,
+    "face": -157
+   }
+  ]
+ },
+ "ring of eight chairs, low and near": {
+  "about": "the same circle seen low; member 1 blue and very large in front, side view, the grey ones behind it",
+  "world": "paper",
+  "ground": "floor",
+  "tilt": 12,
+  "items": [
+   {
+    "thing": "chair",
+    "colour": "blue",
+    "place": [
+     49,
+     83
+    ],
+    "tall": 58,
+    "face": 100
+   },
+   {
+    "thing": "chair",
+    "colour": "grey",
+    "place": [
+     41,
+     53
+    ],
+    "tall": 28,
+    "face": 22
+   },
+   {
+    "thing": "chair",
+    "colour": "grey",
+    "place": [
+     60,
+     54
+    ],
+    "tall": 28,
+    "face": -22
+   },
+   {
+    "thing": "chair",
+    "colour": "grey",
+    "place": [
+     24,
+     59
+    ],
+    "tall": 33,
+    "face": 68
+   },
+   {
+    "thing": "chair",
+    "colour": "grey",
+    "place": [
+     75,
+     60
+    ],
+    "tall": 33,
+    "face": -68
+   },
+   {
+    "thing": "chair",
+    "colour": "grey",
+    "place": [
+     17,
+     70
+    ],
+    "tall": 41,
+    "face": 112
+   },
+   {
+    "thing": "chair",
+    "colour": "grey",
+    "place": [
+     87,
+     68
+    ],
+    "tall": 39,
+    "face": -112
+   },
+   {
+    "thing": "chair",
+    "colour": "grey",
+    "place": [
+     77,
+     81
+    ],
+    "tall": 48,
+    "face": -150
+   }
+  ]
+ },
+ "ring of eight chairs, from above": {
+  "about": "the same circle from above, drawn small, free below for a big word",
+  "world": "paper",
+  "ground": "floor",
+  "tilt": 70,
+  "items": [
+   {
+    "thing": "chair",
+    "colour": "blue",
+    "place": [
+     43,
+     71
+    ],
+    "tall": 21,
+    "face": 157
+   },
+   {
+    "thing": "chair",
+    "colour": "grey",
+    "place": [
+     57,
+     71
+    ],
+    "tall": 21,
+    "face": -157
+   },
+   {
+    "thing": "chair",
+    "colour": "grey",
+    "place": [
+     67,
+     55
+    ],
+    "tall": 20,
+    "face": -112
+   },
+   {
+    "thing": "chair",
+    "colour": "grey",
+    "place": [
+     67,
+     33
+    ],
+    "tall": 20,
+    "face": -68
+   },
+   {
+    "thing": "chair",
+    "colour": "grey",
+    "place": [
+     57,
+     19
+    ],
+    "tall": 19,
+    "face": -22
+   },
+   {
+    "thing": "chair",
+    "colour": "grey",
+    "place": [
+     43,
+     19
+    ],
+    "tall": 19,
+    "face": 22
+   },
+   {
+    "thing": "chair",
+    "colour": "grey",
+    "place": [
+     33,
+     33
+    ],
+    "tall": 20,
+    "face": 68
+   },
+   {
+    "thing": "chair",
+    "colour": "grey",
+    "place": [
+     33,
+     55
+    ],
+    "tall": 20,
+    "face": 112
+   }
+  ]
+ },
+ "two chairs side by side": {
+  "about": "a blue and a grey chair next to each other, right half of a lying picture",
+  "world": "paper",
+  "ground": "floor",
+  "tilt": 14,
+  "items": [
+   {
+    "thing": "chair",
+    "colour": "blue",
+    "place": [
+     65,
+     82
+    ],
+    "tall": 35,
+    "face": 18
+   },
+   {
+    "thing": "chair",
+    "colour": "grey",
+    "place": [
+     75,
+     82
+    ],
+    "tall": 35,
+    "face": -18
+   }
+  ]
+ },
+ "three chairs afloat": {
+  "about": "three grey chairs weightless in a row, night, right half of a lying picture, a gap at the far right (member 4 is the glowing outline of a chair in it)",
+  "world": "night",
+  "ground": null,
+  "tilt": 8,
+  "items": [
+   {
+    "thing": "chair",
+    "colour": "grey",
+    "place": [
+     49,
+     46
+    ],
+    "tall": 35,
+    "face": 30,
+    "air": true
+   },
+   {
+    "thing": "chair",
+    "colour": "grey",
+    "place": [
+     61,
+     55
+    ],
+    "tall": 35,
+    "face": -15,
+    "roll": 8,
+    "air": true
+   },
+   {
+    "thing": "chair",
+    "colour": "grey",
+    "place": [
+     73,
+     43
+    ],
+    "tall": 35,
+    "face": 20,
+    "roll": -7,
+    "air": true
+   },
+   {
+    "thing": "chair outline",
+    "place": [
+     86,
+     49
+    ],
+    "tall": 35,
+    "face": 25,
+    "air": true,
+    "state": {
+     "drawn": 1
+    }
+   }
+  ]
+ },
+ "twig with first cherries": {
+  "about": "a twig across the top of an upright picture (member 1) with five cherries hanging, unripe; state grown and ripe",
+  "world": "paper",
+  "ground": "wall",
+  "tilt": 10,
+  "items": [
+   {
+    "thing": "twig",
+    "place": [
+     48,
+     23
+    ],
+    "tall": 16,
+    "state": {
+     "grown": 1
+    }
+   },
+   {
+    "thing": "cherry",
+    "place": [
+     29,
+     27
+    ],
+    "tall": 24,
+    "state": {
+     "ripe": 0
+    },
+    "near": 0.4
+   },
+   {
+    "thing": "cherry",
+    "place": [
+     62,
+     27
+    ],
+    "tall": 23,
+    "state": {
+     "ripe": 0
+    },
+    "near": 0.4
+   },
+   {
+    "thing": "cherry",
+    "place": [
+     10,
+     26
+    ],
+    "tall": 19,
+    "state": {
+     "ripe": 0
+    },
+    "near": 0.1
+   },
+   {
+    "thing": "cherry",
+    "place": [
+     46,
+     27
+    ],
+    "tall": 18,
+    "state": {
+     "ripe": 0
+    },
+    "near": 0.1
+   },
+   {
+    "thing": "cherry",
+    "place": [
+     85,
+     26
+    ],
+    "tall": 19,
+    "state": {
+     "ripe": 0
+    },
+    "near": 0.1
+   }
+  ]
+ },
+ "twig full of cherries": {
+  "about": "the twig (member 1) with a row of seven ripe cherries (member 2, a group), top third of an upright picture",
+  "world": "paper",
+  "ground": "wall",
+  "tilt": 10,
+  "items": [
+   {
+    "thing": "twig",
+    "place": [
+     48,
+     22
+    ],
+    "tall": 16,
+    "state": {
+     "grown": 1
+    }
+   },
+   {
+    "thing": "cherry",
+    "count": 7,
+    "place": [
+     12,
+     23
+    ],
+    "to": [
+     88,
+     23
+    ],
+    "sag": 1.5,
+    "tall": 18,
+    "state": {
+     "ripe": 1
+    },
+    "near": 0.2,
+    "one": {
+     "2": {
+      "size": 1.2
+     },
+     "4": {
+      "size": 0.9
+     },
+     "6": {
+      "size": 1.2
+     }
+    }
+   }
+  ]
+ },
+ "six tags under a full twig": {
+  "about": "the twig, seven cherries (member 2) and six paper tags in two rows of three (members 3 to 8) with words on them; fills an upright picture",
+  "world": "paper",
+  "ground": "wall",
+  "tilt": 10,
+  "items": [
+   {
+    "thing": "twig",
+    "place": [
+     50,
+     18
+    ],
+    "tall": 16,
+    "state": {
+     "grown": 1
+    }
+   },
+   {
+    "thing": "cherry",
+    "count": 7,
+    "place": [
+     8,
+     17
+    ],
+    "to": [
+     92,
+     17
+    ],
+    "sag": 3,
+    "tall": 13,
+    "state": {
+     "ripe": 1
+    }
+   },
+   {
+    "thing": "paper tag",
+    "place": [
+     18,
+     24
+    ],
+    "tall": 16,
+    "state": {
+     "string": 0.5,
+     "written": 1
+    },
+    "says": [
+     "",
+     "Hello"
+    ],
+    "near": 0.4
+   },
+   {
+    "thing": "paper tag",
+    "place": [
+     50,
+     25
+    ],
+    "tall": 16,
+    "state": {
+     "string": 0.5,
+     "written": 1
+    },
+    "says": [
+     "my name is",
+     "Daniel"
+    ],
+    "near": 0.4
+   },
+   {
+    "thing": "paper tag",
+    "place": [
+     82,
+     24
+    ],
+    "tall": 16,
+    "state": {
+     "string": 0.5,
+     "written": 1
+    },
+    "says": [
+     "What is your",
+     "name?"
+    ],
+    "near": 0.4
+   },
+   {
+    "thing": "paper tag",
+    "place": [
+     18,
+     24
+    ],
+    "tall": 16,
+    "state": {
+     "string": 1.5,
+     "written": 1
+    },
+    "says": [
+     "",
+     "thank you"
+    ],
+    "near": 0.1
+   },
+   {
+    "thing": "paper tag",
+    "place": [
+     50,
+     25
+    ],
+    "tall": 16,
+    "state": {
+     "string": 1.5,
+     "written": 1
+    },
+    "says": [
+     "",
+     "miss you"
+    ],
+    "near": 0.1
+   },
+   {
+    "thing": "paper tag",
+    "place": [
+     82,
+     24
+    ],
+    "tall": 16,
+    "state": {
+     "string": 1.5,
+     "written": 1
+    },
+    "says": [
+     "",
+     "love you"
+    ],
+    "near": 0.1
+   }
+  ]
+ },
+ "three tags on strings": {
+  "about": "three paper tags hanging one under the other at the right of an upright picture, empty",
+  "world": "paper",
+  "ground": "wall",
+  "tilt": 10,
+  "items": [
+   {
+    "thing": "paper tag",
+    "place": [
+     74,
+     0
+    ],
+    "tall": 24,
+    "state": {
+     "string": 0.65,
+     "written": 0
+    },
+    "near": 0.2,
+    "front": true
+   },
+   {
+    "thing": "paper tag",
+    "place": [
+     76,
+     0
+    ],
+    "tall": 24,
+    "state": {
+     "string": 1.55,
+     "written": 0
+    },
+    "near": 0.1,
+    "front": true
+   },
+   {
+    "thing": "paper tag",
+    "place": [
+     74.5,
+     0
+    ],
+    "tall": 24,
+    "state": {
+     "string": 2.45,
+     "written": 0
+    },
+    "front": true
+   }
+  ]
+ }
+}

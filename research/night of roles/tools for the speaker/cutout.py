@@ -116,8 +116,9 @@ class Fine:
         import onnxruntime as ort
         if not os.path.isfile(BIREF): raise SystemExit(f"the finer model is not there: {BIREF}")
         o = ort.SessionOptions(); o.intra_op_num_threads = c.THREADS; o.inter_op_num_threads = 1; o.log_severity_level = 3
-        dml = card and "DmlExecutionProvider" in ort.get_available_providers()
+        import pc; room = pc.graphics(); dml = card and "DmlExecutionProvider" in ort.get_available_providers() and bool(room) and room[0] + 14300 <= .8 * room[1]      # on the card it holds 14 GB whatever the setting (measured 25 December): only where that stays under 80%
         if dml: o.enable_mem_pattern = False
+        else: o.enable_cpu_mem_arena = False                                  # 6.2 GB of memory in place of more than 9.5
         self.on = "graphics card" if dml else "processor"
         self.s = ort.InferenceSession(BIREF, o, providers=(["DmlExecutionProvider"] if dml else []) + ["CPUExecutionProvider"])
     def mask(self, f):
@@ -151,7 +152,7 @@ def fine_stretch(video, start, end, every=1, width=None, fine=None, clock=None):
         g = cv2.cvtColor(f, cv2.COLOR_BGR2GRAY)
         if (n - first) % every and n != last - 1: waiting.append((n, f, g)); continue
         out = []
-        with c.turn(f"fine cut-out of {os.path.basename(video)}"):
+        with c.turn(f"fine cut-out of {os.path.basename(video)}", "cutout"):
             t0 = time.perf_counter(); m = fine.mask(f)
             for j, fj, gj in waiting: out.append((j, fj, gj, between(j, k0[0], n, k0[1], m, k0[2], g, gj, dis)))
             out.append((n, f, g, m))
