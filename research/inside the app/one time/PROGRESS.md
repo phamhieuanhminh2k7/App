@@ -7,3 +7,9 @@
 08:02 | the note test on video 1: three wishes in one note (subtitles higher, second shot calmer, opening closer) | 07:57 to 07:59, 0.17 dollars, 80 of 1035 pictures filmed again, the other pictures the same (largest difference 1.2 of 255) | the subtitles moved as asked and, by luck, off the count 64
 08:02 | the change of the kind (a question at the end) put into video 1 only | v1/film question.mp4 | first place hid his face, moved; nothing remembers it for the next video
 08:03 | videos 2 and 3 given to two fresh strong helpers (Opus), who know nothing of video 1: a new chat, as in the past | v2/ORDER.md, v3/ORDER.md | -
+11:59 | after the usage limit: mod4 started again by me at 11:55, stills at 11:56, 11:57, 11:58 and 11:59; films 2 and 3 go on with the same helpers and the real word seconds | out/ot/menutest | before the limit: the pause menu spoiled pictures from 08:31 to 09:02 (31 minutes lost), then the limit from about 09:29
+12:00 | REPORT.md begun with video 1 of both ways | REPORT.md, pictures/video 1 side by side.png | -
+12:22 | VIDEO 3 (one time) finished by a fresh strong model alone: 34.2 s, 21 shots | v3/film.mp4, v3/sheet.png | all 21 shots filmed a second time, because the first were on estimated seconds or spoiled
+12:26 | VIDEO 2 (one time) finished by a fresh strong model alone, and the note on film 3 carried out by a new chat | v2/film.mp4; v3/film.mp4 | the higher subtitles now cover his face in one shot: seen, told, not mended
+12:29 | the three tests done for the one-time way; REPORT.md with both ways, videos 1 and 2 | REPORT.md, pictures/ | the workflow's video 3 is not cut yet
+12:35 | mod4 closed by its process id (19960); report finished, no more films (the owner's word: slower) | REPORT.md | the workflow's video 3 was not cut, so two pairs, not three

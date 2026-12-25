@@ -34,6 +34,13 @@ L={}
 for q in SH:
     p=f"{OUT}/lab/{q[1]}.json"
     if os.path.exists(p): L.update({int(a):b for a,b in json.load(open(p)).items()})
+c0=w(8,2)-30
+for f in range(max(c0,w(8,0)-2),w(8,5)-1): L[f]=[[f"{min(73,round(2.4243*(f-c0)))} blocks",360,330,f-w(8,0)+3,1.5]]
+for f in list(L):
+    for q in L[f]:
+        if q[0]=="28.8 km/h": q[2]-=130
+        if q[0]=="72.7 m": q[1],q[2]=250,300
+    L[f]=[q for q in L[f] if not(q[0]=="44.7 km/h" and (q[1]>690 or q[1]<0 or f>w(6,5)))]
 yy,xx=np.mgrid[0:1280,0:720]; RR=np.clip((np.hypot((xx-360)/360,(yy-600)/680)-.55)/.6,0,1); VG=(1-.20*np.clip(np.hypot((xx-360)/420,(yy-640)/760)-.55,0,1))[...,None]
 MASK=Image.fromarray((RR*255).astype("uint8"))
 def one(f):
@@ -57,7 +64,7 @@ def one(f):
         t,age=SUB[f]; k=9
         while text(t,k).width>660: k-=1
         g=text(t,k); p=[.8,1.08][age] if age<2 else 1
-        g=g.resize((round(g.width*p),round(g.height*p)),0); im.paste(g,(360-g.width//2,785-g.height//2),g)
+        g=g.resize((round(g.width*p),round(g.height*p)),0); im.paste(g,(360-g.width//2,(785 if f<w(11,0) else 1050)-g.height//2),g)
     im.save(f"{OUT}/done/f{f:05d}.png",compress_level=1)
 if __name__=="__main__":
     os.makedirs(OUT+"/done",exist_ok=True); miss=[f for f in range(1,TOTAL+1) if not os.path.exists(f"{OUT}/film/f{f:05d}.png")]; print("missing",len(miss),miss[:5])

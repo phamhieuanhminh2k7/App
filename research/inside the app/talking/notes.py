@@ -13,12 +13,13 @@ def down(code):
     if "error" in tr: return "broken"
     Y = [(k, min((x[3] for x in tr[k] if x[0] == "cake"), default=None)) for k in sorted(tr)]; Y = [(k, y) for k, y in Y if y is not None]; low = min(y for _, y in Y) if Y else 0; return next((k for k, y in Y if y < low + .06), None)
 if __name__ == "__main__":
-    A = sys.argv[1:]; out = []
+    A = sys.argv[1:]; ONLY = A.pop(A.index("--only") + 1) if "--only" in A else ""; A = [a for a in A if a != "--only"]; out = []
     for v in sorted(os.listdir(V)):
         n = len(glob.glob(os.path.join(glob.escape(os.path.join(V, v, "flow", "shots")), "v*.json"))) if v.startswith("shots") else 0
         if n < 2 or A and not any(a in v for a in A): continue
         L, T, F = Q.load(v); N = F["run"]["notes"]; C = [Q.code_at(v, k) for k in range(n)]
         for k in range(1, n):
+            if ONLY and ONLY not in (N[k - 1]["text"] if k <= len(N) else ""): continue
             a, b = C[k - 1], C[k]; ch = [i[5:] for i in sorted({*a, *b}) if a.get(i) != b.get(i)]; words = N[k - 1]["text"] if k <= len(N) else "?"; fast = "too fast" in words
             t0, t1 = [x.get("at") for x in ({"at": 0}, {"at": 0})]; say = [x["text"] for x in F["run"]["says"] if "The note went to" in x["text"]]
             out.append({"video": v, "way": re.sub(r"^shots_|(_\d+)+$", "", v), "note": k, "words": words, "changed": ch, "before": pace(a, "shot_03") if fast else down(a), "after": pace(b, "shot_03") if fast else down(b)})

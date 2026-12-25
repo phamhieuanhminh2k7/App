@@ -15,14 +15,14 @@ import numpy as np
 import safe, programs, places
 import flow_tools_mc as M
 from flow import Broke, Stopped, content
-from flow_tools import tool, CHECKS, FINISH, latest, one_of
+from flow_tools import tool, CHECKS, FINISH, TRIM, MERGE, latest, one_of, rewrite
 RUNS_CODE = True                                                              # ms_anim, ms_stills and ms_cut run the Animator's code (the closed kit of flow_tools_mc)
 APP, W, H, FPS = M.APP, M.W, M.H, 30
 LOOK = {"seconds": 32, "pace": 160, "sub_y": 62, "sub_px": 56, "sub_colour": "#FFFFFF", "stress_colour": "#FFE14D", "camera": [0.02, 0.9], "music_under": 17, "voice": "Puck"}
 def look(run):
     """the numbers that are the same in every video of the project: a fixed resource of one of its agents, so the owner can change them"""
     t = next((x.get("text") for a in run.skill["agents"] for x in a["fixed"] if x["name"] == "The numbers of this kind" and x.get("text")), "{}")
-    try: return {**LOOK, **json.loads(t)}
+    try: K = {**LOOK, **json.loads(t)}; return {**K, "sub_y": K["sub_fixed"]} if K.get("sub_fixed") else K      # sub_fixed: one row for every subtitle of every video; the others go round it, it goes round nobody
     except ValueError: return dict(LOOK)
 def home(job, *more): d = os.path.join(M.folder(job), *more); os.makedirs(d, exist_ok=True); return d
 def check(i):
@@ -167,8 +167,67 @@ def ms_anim(job, out):
             if hit: bad.append(f"Shot {n}, pictures {a}-{b}: the label \"{hit[0][0]}\" lies on {hit[0][1]}"); break
         bad += [f"Shot {n}: {x}" for x in r["notes"] if "stands quite still" not in x]
     return bad[:18]
+def shots_meant(job, S):
+    """which shots the words are about that ask the Animator again -> {numbers}, or None: it cannot be told"""
+    N = {s["n"] for s in S}; out = set()
+    for x in [*job.problems, *job.notes, *[r for r in job.run.r["requests"] if r["id"] in job.requests]]:
+        t = " ".join(str(x.get(k) or "") for k in ("item", "problem", "text", "fix", "offer")); hit = {int(n) for n in re.findall(r"\bshots? (\d+)", t, re.I)} & N; hit |= {n for a, b in re.findall(r"\bshots? (\d+)(?: to |-)(\d+)", t, re.I) for n in range(int(a), int(b) + 1)} & N
+        for m in re.finditer(r"\bshots? \d+((?:(?:, | and )\d+)+)", t, re.I): hit |= {int(n) for n in re.findall(r"\d+", m[1])} & N
+        if not hit:
+            f = [int(q) for q in re.findall(r"\bpictures? (\d+)", t)] or ([round(float(x["at"]) * FPS) + 1] if isinstance(x.get("at"), (int, float)) else []); hit = {s["n"] for s in S for q in f if s["first"] <= q <= s["last"]}
+        if not hit: return None
+        out |= hit
+    return out or None
+def tops(code):
+    """the functions (and other lines) of a piece of code -> [(name, source)]"""
+    import ast
+    L = code.splitlines(); return [(n.name if isinstance(n, ast.FunctionDef) else next((x.id for x in ast.walk(n) if isinstance(x, ast.Name)), "?"), "\n".join(L[n.lineno - 1:n.end_lineno])) for n in ast.parse(code).body]
+def trim(i):
+    def f(fn): TRIM[i] = fn; return fn
+    return f
+@trim("ms_anim")
+def ms_anim_few(job):
+    """asked for some shots again: those shots, their words, their places and their code; not the whole video once more"""
+    old = job.earlier("shots"); log = job.earlier("anim_log"); plan = M.read_of(job, r"^## Shot \d+"); S = M.shots_of(plan)
+    if not old or not plan: return None
+    try: D = M.apart(M.fenced(old["text"]))
+    except SyntaxError: return None
+    N = shots_meant(job, S)
+    if not N or len(N) > .6 * len(S) or len(D) < 2: return None
+    P = {s["place"] for s in S if s["n"] in N}; out = {}; first = plan[:plan.index("## Shot")]
+    for x in job.used:
+        t = job.read(x)["text"]
+        if t == plan: out[x] = first + "\n\n".join(s["text"] if s["n"] in N else f"## Shot {s['n']} | {s['first']}-{s['last']} | place: {s['place']} (stays as it is)" for s in S)
+        elif M.WORD.search(t) and "word@picture" in t: out[x] = "\n".join(l for l in t.splitlines() if not (m := re.match(r"Line \d+, pictures (\d+)-(\d+)", l)) or any(s["first"] - 20 <= int(m[2]) and int(m[1]) <= s["last"] + 20 for s in S if s["n"] in N))
+        elif re.search(r"^def place_", t, re.M):
+            try: C = dict(tops(M.fenced(t)))
+            except SyntaxError: continue
+            out[x] = "\n".join(v for k, v in C.items() if not k.startswith("place_") or k[6:] in P) + "\n" + "\n".join(l for l in re.split(r"^[ \t]*```.*$", t, flags=re.M)[-1].splitlines() if not any(re.search(rf"\b{q}\b", l) for q in M.places_of(plan) if q not in P))
+    have = []; [have.append(h) for n in sorted(N) if n in D for h in [src for _, src in tops(D[n])] if h not in have]; out["shots"] = "\n\n".join(have); out["anim_log"] = "\n".join(l for l in (log or {"text": ""})["text"].splitlines() if not (m := re.match(r"Shot (\d+)", l)) or int(m[1]) in N)
+    out["?say"] = f"You are shown only the shots that are meant ({', '.join(map(str, sorted(N)))}); all others stay as they are and are not your concern now. Give under === shots === the WHOLE function of each shot you change, and nothing of the others, and under === anim_log === the line \"Received: ...\" and one line \"Shot n | main: ... | look: ...\" for each of them. Code puts them in the place of the old ones."
+    return out
+def put_back(old, new):
+    """a few functions among all the others: a shot replaces the shot of its number, a helper that is written otherwise gets a name of its own, so that no other shot changes with it"""
+    O, N = tops(old), tops(new); have = dict(O); extra = []
+    for k, v in N:
+        if re.fullmatch(r"shot_\d+", k) or have.get(k) in (None, v): continue
+        q = next(f"{k}_{i}" for i in range(2, 99) if f"{k}_{i}" not in have and f"{k}_{i}" not in new); N = [(q if a == k else a, re.sub(rf"\b{re.escape(k)}\b", q, b)) for a, b in N]
+    num = lambda k: int(k[5:]) if re.fullmatch(r"shot_\d+", k) else None; mine = {num(k): v for k, v in N if num(k) is not None}; rest = [v for k, v in N if num(k) is None and v not in have.values()]
+    return "\n\n".join([v for k, v in O if num(k) is None] + rest + [mine.pop(num(k), v) for k, v in O if num(k) is not None] + list(mine.values()))
+def ms_anim_back(job, out):
+    old = job.earlier("shots")
+    if not old or "shots" not in out: return out
+    try: a, b = M.fenced(old["text"]), M.fenced(out["shots"]); A, B = M.apart(a), M.apart(b)
+    except SyntaxError: return out
+    if not B or not set(A) - set(B): return out                                # all of it is there: it was written whole
+    out = {**out, "shots": "```python\n" + put_back(a, b) + "\n```"}; was = declared((job.earlier("anim_log") or {"text": ""})["text"]); now = declared(out.get("anim_log") or ""); D = {**was, **{n: {**was.get(n, {}), **d} for n, d in now.items()}}
+    out["anim_log"] = "\n".join([received(out.get("anim_log") or (job.earlier("anim_log") or {"text": ""})["text"])] + [f"Shot {n} | main: {d.get('main', '?')} | look: {d.get('look', '')}" for n, d in sorted(D.items())]); return out
+MERGE["ms_anim"] = ms_anim_back
 @tool("ms_stills", "Films four stills of every shot that changed and lays them on a strip with the plan's words, or the error of its code")
 def ms_stills(job, maker):
+    row = M.fixed_row(job)
+    if row: M.BAND = (round((row - 4) / 100 * H), round((row + 4) / 100 * H))
+    if job.run.R.get("anim_log", {}).get("v") and (now := anim_text(job, None, latest(job.run, "anim_log"))) != latest(job.run, "anim_log"): rewrite(job.run, "anim_log", now)      # the kit or a number of the kind changed since: the log says where things are now
     mc = M.awake(); d = home(job, "stills"); S = M.rows_of(job); Wd, _ = words_of(job); rows = []
     for s in S: s["png"] = os.path.join(d, f"Shot {s['n']:02d} {M.hashed(s['h'], s['text'])}.png")
     todo = [s for s in S if not os.path.isfile(s["png"])]
@@ -272,6 +331,9 @@ def ms_subs(job, out):
         if b[0] < 4: bad.append(f"\"{s['text']}\" is too wide for one line: fewer words")
         if s["n"] > 4: bad.append(f"\"{s['text']}\" has {s['n']} words: one to three")
         if not 8 <= s["y"] <= 92: bad.append(f"\"{s['text']}\" at {s['y']} is outside the picture"); continue
+        if K.get("sub_fixed"):
+            if s["y"] != K["sub_fixed"]: bad.append(f"\"{s['text']}\" stands at {s['y']}: every subtitle stands on the row {K['sub_fixed']}, always")
+            continue
         hit = over(s, s["y"]); free = free_rows(L, s["a"], s["b"], b[3] - b[1], steps_aside)
         if hit and free != "none": bad.append(f"\"{s['text']}\" (pictures {s['a']}-{s['b']}, row {s['y']}) covers {hit[0]['name']} of {hit[0]['who']} ({where(hit[0]['box'])}); free rows there: {free}")
         if not asked and s["y"] != K["sub_y"] and not any(over(p, K["sub_y"]) for p in S if abs(p["i"] - s["i"]) < 5): bad.append(f"\"{s['text']}\" stands at {s['y']} although the usual row {K['sub_y']} is free there: the viewer's eye stays on one row")

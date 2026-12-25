@@ -8,7 +8,7 @@ How to work, shot by shot:
 3. The camera with s.shoot: put into fit the corners of the MAIN thing and what it is compared with, at its largest moment, and nothing more: the camera then fills the picture by itself. When fit is wider than high, things get small: bring them nearer together, one behind the other, or above each other, and turn the camera to the side (side=25 to 50). Small things: the camera close to the ground, the figure's foot or hand as the measure.
 4. The camera moves a little all the time and evenly (side, up or zoom from one value to another over the whole shot). The same quiet speed in every shot; faster only where the plan says so. Neighbouring shots look from another distance or side.
 5. The figure acts all the time: arms, head or legs change in every shot; his mood fits. Weight: before a jump he bends, after a landing he sinks in; a big thing lands with splinters, dust and a small shake.
-6. Between the rows y = 740 and 850 of 1280 (58% to 66%) the subtitles stand: no label, no face and not the point of the shot there. With bottom=720 in s.shoot everything of fit stays above it; use that for faces and small things.
+6. One row of the picture belongs to the subtitles (THE ROW, in % from the top): s.shoot keeps everything of fit above it by itself. Below the row is only ground, water or floor. With s.cam you look after it yourself: no face, no label and not the point of the shot on it.
 
 Check before you hand on: is every change on its picture? Is anything standing inside something else? Is the camera called exactly once in every picture, in front of the walls? Does every name appear only once in a picture?
 

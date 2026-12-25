@@ -473,6 +473,14 @@ def earlier(job, g, c):
 
 # ---------- what code finds in an answer ----------
 CHECKS = {}
+TRIM, MERGE = {}, {}                                                          # beside a check of the same name, for an agent whose work is in pieces and who is asked for a few of them again. TRIM: fn(job) -> {resource id: only what these pieces need}, or None (then it gets everything, as before). MERGE: fn(job, out) -> out, its few pieces put back among the others
+def around(job, table, *a):
+    m = job.run.maker; c = job.step.get("check")
+    if m.spec is not None and not m.spec.get("hooks"): return None
+    for h in [c] if isinstance(c, str) else c or []:
+        if h in table: return table[h](job, *a)
+def trimmed(job): return around(job, TRIM) if job.mode in ("adjust", "note", "request") else None
+def merged(job, out): return (around(job, MERGE, out) or out) if out else out
 FINISH = {}                                                                   # beside a check of the same name: code's last hand on an answer (the numbers of a change log, engine/flow_tools_short.py): fn(job, out) -> out
 def check_hook(i):
     def f(fn): CHECKS[i] = fn; return fn

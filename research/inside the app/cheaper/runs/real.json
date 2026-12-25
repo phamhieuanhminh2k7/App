@@ -1,0 +1,1197 @@
+{
+ "name": "real",
+ "kind": "split",
+ "settings": "{\"agents\": [\"writer\", \"planner\", \"subtitler\"]}",
+ "videos": [
+  {
+   "n": 1,
+   "title": "Silk touch 1",
+   "minutes": 1.93,
+   "minutes to the first version": 0.62,
+   "minutes of learning after it": 0.32,
+   "credits": {
+    "writer.0": 26,
+    "planner.0": 63,
+    "subtitler.0": 62,
+    "user.0": 89
+   },
+   "credits to the first version": {
+    "writer.0": 11,
+    "planner.0": 21,
+    "subtitler.0": 15,
+    "user.0": 27
+   },
+   "notes": [
+    {
+     "script": [
+      "Don't open with \"What if\", everyone does that. Just tell me straight away, like it's a fact, that Silk Touch works on everything now."
+     ],
+     "plan": [
+      "The camera flies around way too much, all that orbiting, panning, following and pulling back. Keep it calm, just still or a slow gentle push, and leave the one fast whip when he hits his friend."
+     ],
+     "subs": [
+      "The subtitles are too long to read, like \"and it drops into your inventory,\" all at once; give me two or three words at a time, at the bottom. And drop the red and green, just white, with yellow only for the numbers."
+     ]
+    },
+    {
+     "script": [
+      "The ending drags, the joke about my friend despawning is stuck on the back of a long sentence. Give me one really short, dry line at the very end."
+     ],
+     "plan": [
+      "The slow zoom-ins are too fast, all of them, from the first shot on. Make them much slower, so I barely notice the camera moving."
+     ],
+     "subs": [
+      "At the end, when my friend is a tiny item on the grass and then vanishes, the text sits right on top of him. Put it at the top there so I can see it happen."
+     ]
+    }
+   ],
+   "notes written": 6,
+   "accepted at the end": false,
+   "score of the first": {
+    "1 first line": 0.0,
+    "2 length": 0.0,
+    "3 a number": 1,
+    "4 words he hates": 1,
+    "5 last line": 0.0,
+    "6 words a shot": 0.94,
+    "7 calm camera": 0.5,
+    "8 push 0.4": 0.0,
+    "whole script in the shots": 1,
+    "10 at most 3 words": 0.3,
+    "11 colours": 0.57,
+    "whole script in the subtitles": 1
+   },
+   "score at the end": {
+    "1 first line": 1,
+    "2 length": 0.0,
+    "3 a number": 1,
+    "4 words he hates": 1,
+    "5 last line": 1,
+    "6 words a shot": 0.88,
+    "7 calm camera": 1,
+    "8 push 0.4": 0.0,
+    "whole script in the shots": 1,
+    "10 at most 3 words": 1,
+    "11 colours": 0.9,
+    "whole script in the subtitles": 1
+   },
+   "grow": {
+    "writer.0": {
+     "who": "sonnet",
+     "parts": [],
+     "why": "0 of 2 videos compared",
+     "video": "projects/silk_touch_1",
+     "title": "Silk touch 1",
+     "credits": 26.11,
+     "seconds": 18.6,
+     "notes": 2,
+     "consistent": null,
+     "learning": 0.64,
+     "near": null,
+     "yardstick": null,
+     "notes on the shadow": null,
+     "notes on a second Sonnet": null,
+     "manager caught": null,
+     "held": null
+    },
+    "planner.0": {
+     "who": "sonnet",
+     "parts": [],
+     "why": "0 of 2 videos compared",
+     "video": "projects/silk_touch_1",
+     "title": "Silk touch 1",
+     "credits": 62.67,
+     "seconds": 34.8,
+     "notes": 2,
+     "consistent": null,
+     "learning": 1.68,
+     "near": null,
+     "yardstick": null,
+     "notes on the shadow": null,
+     "notes on a second Sonnet": null,
+     "manager caught": null,
+     "held": null
+    },
+    "subtitler.0": {
+     "who": "sonnet",
+     "parts": [],
+     "why": "0 of 2 videos compared",
+     "video": "projects/silk_touch_1",
+     "title": "Silk touch 1",
+     "credits": 62.29,
+     "seconds": 30.3,
+     "notes": 2,
+     "consistent": null,
+     "learning": 1.83,
+     "near": null,
+     "yardstick": null,
+     "notes on the shadow": null,
+     "notes on a second Sonnet": null,
+     "manager caught": null,
+     "held": null
+    }
+   },
+   "wrong": ""
+  },
+  {
+   "n": 2,
+   "title": "Beds 2",
+   "minutes": 1.91,
+   "minutes to the first version": 0.74,
+   "minutes of learning after it": 0.72,
+   "credits": {
+    "writer.0": 20,
+    "planner.0": 67,
+    "subtitler.0": 73,
+    "user.0": 93
+   },
+   "credits to the first version": {
+    "writer.0": 12,
+    "planner.0": 21,
+    "subtitler.0": 26,
+    "user.0": 32
+   },
+   "notes": [
+    {
+     "script": [
+      "You say the bed blows up harder than TNT, but I get no feel for how much. Give me a real number, and put some everyday thing next to it so I get it."
+     ],
+     "plan": [
+      "The camera never wakes up, and the slow pushes all creep at different speeds. Keep them all at the same pace as the opening shot, and give me one fast whip where it turns, at \"Now apply that rule to everything you own\".",
+      "Too many shots are just a thing standing there, like the bed at the start, the empty Nether, the lightning rod and the anchor in the house. Let something happen in them."
+     ]
+    },
+    {
+     "plan": [
+      "The second shot just sits on one explosion while he goes through the bed, the creeper and the TNT, way too long on one picture. Split it up and show me the creeper blowing up and then the TNT when he says them."
+     ]
+    }
+   ],
+   "notes written": 4,
+   "accepted at the end": true,
+   "score of the first": {
+    "1 first line": 0.0,
+    "2 length": 1,
+    "3 a number": 0.0,
+    "4 words he hates": 1,
+    "5 last line": 1,
+    "6 words a shot": 0.82,
+    "7 calm camera": 0.5,
+    "8 push 0.4": 0.25,
+    "whole script in the shots": 1,
+    "10 at most 3 words": 1,
+    "11 colours": 1,
+    "whole script in the subtitles": 1
+   },
+   "score at the end": {
+    "1 first line": 0.0,
+    "2 length": 0.0,
+    "3 a number": 1,
+    "4 words he hates": 1,
+    "5 last line": 1,
+    "6 words a shot": 0.84,
+    "7 calm camera": 1,
+    "8 push 0.4": 1,
+    "whole script in the shots": 1,
+    "10 at most 3 words": 1,
+    "11 colours": 0.93,
+    "whole script in the subtitles": 1
+   },
+   "grow": {
+    "writer.0": {
+     "who": "sonnet",
+     "parts": [],
+     "why": "1 of 2 videos compared",
+     "video": "projects/beds_2",
+     "title": "Beds 2",
+     "credits": 19.8,
+     "seconds": 13.5,
+     "notes": 1,
+     "consistent": 0.929,
+     "learning": 31.38,
+     "near": 0.599,
+     "yardstick": 0.638,
+     "notes on the shadow": 2,
+     "notes on a second Sonnet": 1,
+     "manager caught": 1,
+     "held": false
+    },
+    "planner.0": {
+     "who": "sonnet",
+     "parts": [],
+     "why": "1 of 2 videos compared",
+     "video": "projects/beds_2",
+     "title": "Beds 2",
+     "credits": 67.47,
+     "seconds": 35.9,
+     "notes": 2,
+     "consistent": 0.917,
+     "learning": 50.61,
+     "near": 0.589,
+     "yardstick": 0.709,
+     "notes on the shadow": 3,
+     "notes on a second Sonnet": 2,
+     "manager caught": 0,
+     "held": false
+    },
+    "subtitler.0": {
+     "who": "sonnet",
+     "parts": [],
+     "why": "1 of 2 videos compared",
+     "video": "projects/beds_2",
+     "title": "Beds 2",
+     "credits": 72.59,
+     "seconds": 33.7,
+     "notes": 0,
+     "consistent": 0.955,
+     "learning": 51.14,
+     "near": 0.738,
+     "yardstick": 0.902,
+     "notes on the shadow": 1,
+     "notes on a second Sonnet": 0,
+     "manager caught": 0,
+     "held": false
+    }
+   },
+   "wrong": ""
+  },
+  {
+   "n": 3,
+   "title": "One cake 3",
+   "minutes": 1.33,
+   "minutes to the first version": 0.95,
+   "minutes of learning after it": 0.46,
+   "credits": {
+    "writer.0": 19,
+    "planner.0": 43,
+    "subtitler.0": 41,
+    "user.0": 62
+   },
+   "credits to the first version": {
+    "writer.0": 19,
+    "planner.0": 29,
+    "subtitler.0": 28,
+    "user.0": 30
+   },
+   "notes": [
+    {
+     "plan": [
+      "The camera never does anything at the turn, it's the same calm all the way through. Give me one fast whip when it goes to the hungry player running at the cake (\"Get hungry enough\"), and leave the rest calm like it is."
+     ]
+    }
+   ],
+   "notes written": 1,
+   "accepted at the end": true,
+   "score of the first": {
+    "1 first line": 0.0,
+    "2 length": 1,
+    "3 a number": 1,
+    "4 words he hates": 1,
+    "5 last line": 1,
+    "6 words a shot": 0.88,
+    "7 calm camera": 0.5,
+    "8 push 0.4": 1,
+    "whole script in the shots": 1,
+    "10 at most 3 words": 0.97,
+    "11 colours": 0.69,
+    "whole script in the subtitles": 1
+   },
+   "score at the end": {
+    "1 first line": 0.0,
+    "2 length": 1,
+    "3 a number": 1,
+    "4 words he hates": 1,
+    "5 last line": 1,
+    "6 words a shot": 0.88,
+    "7 calm camera": 1,
+    "8 push 0.4": 1,
+    "whole script in the shots": 1,
+    "10 at most 3 words": 0.97,
+    "11 colours": 0.69,
+    "whole script in the subtitles": 1
+   },
+   "grow": {
+    "writer.0": {
+     "who": "sonnet",
+     "parts": [],
+     "why": "his videos are not alike enough yet: 0.93, 0.73",
+     "video": "projects/one_cake_3",
+     "title": "One cake 3",
+     "credits": 19.2,
+     "seconds": 13.9,
+     "notes": 0,
+     "consistent": 0.734,
+     "learning": 37.53,
+     "near": 0.611,
+     "yardstick": 0.7,
+     "notes on the shadow": 2,
+     "notes on a second Sonnet": 0,
+     "manager caught": 2,
+     "held": false
+    },
+    "planner.0": {
+     "who": "sonnet",
+     "parts": [],
+     "why": "the cheap way was not good enough in the last videos",
+     "video": "projects/one_cake_3",
+     "title": "One cake 3",
+     "credits": 42.77,
+     "seconds": 19.4,
+     "notes": 1,
+     "consistent": 0.905,
+     "learning": 61.33,
+     "near": 0.57,
+     "yardstick": 0.74,
+     "notes on the shadow": 0,
+     "notes on a second Sonnet": 0,
+     "manager caught": 1,
+     "held": true
+    },
+    "subtitler.0": {
+     "who": "sonnet",
+     "parts": [],
+     "why": "the cheap way was not good enough in the last videos",
+     "video": "projects/one_cake_3",
+     "title": "One cake 3",
+     "credits": 40.99,
+     "seconds": 17.3,
+     "notes": 0,
+     "consistent": 0.917,
+     "learning": 63.37,
+     "near": 0.829,
+     "yardstick": 0.94,
+     "notes on the shadow": 1,
+     "notes on a second Sonnet": 0,
+     "manager caught": 0,
+     "held": false
+    }
+   },
+   "wrong": ""
+  },
+  {
+   "n": 4,
+   "title": "Ender pearl 4",
+   "minutes": 2.47,
+   "minutes to the first version": 1.03,
+   "minutes of learning after it": 1.81,
+   "credits": {
+    "writer.0": 52,
+    "planner.0": 110,
+    "subtitler.0": 89,
+    "user.0": 92
+   },
+   "credits to the first version": {
+    "writer.0": 21,
+    "planner.0": 42,
+    "subtitler.0": 33,
+    "user.0": 33
+   },
+   "notes": [
+    {
+     "script": [
+      "The start is too slow, that first sentence just goes on and on. Hit me with the crazy thing right away in one short line, then tell me about the speed and the car."
+     ],
+     "plan": [
+      "The blood and the brain flash by so fast I can't see what's going on. Put them together in one picture and let me look at it for a moment."
+     ]
+    },
+    {
+     "script": [
+      "It runs a bit too long and drags towards the end, after the hole slams shut. Cut a sentence's worth of words there so it gets to the boots joke quicker."
+     ]
+    }
+   ],
+   "notes written": 3,
+   "accepted at the end": true,
+   "score of the first": {
+    "1 first line": 0.0,
+    "2 length": 0.0,
+    "3 a number": 1,
+    "4 words he hates": 1,
+    "5 last line": 1,
+    "6 words a shot": 0.78,
+    "7 calm camera": 1,
+    "8 push 0.4": 1,
+    "whole script in the shots": 1,
+    "10 at most 3 words": 0.92,
+    "11 colours": 0.89,
+    "whole script in the subtitles": 1
+   },
+   "score at the end": {
+    "1 first line": 1,
+    "2 length": 0.0,
+    "3 a number": 1,
+    "4 words he hates": 1,
+    "5 last line": 1,
+    "6 words a shot": 0.88,
+    "7 calm camera": 1,
+    "8 push 0.4": 1,
+    "whole script in the shots": 1,
+    "10 at most 3 words": 0.92,
+    "11 colours": 0.89,
+    "whole script in the subtitles": 1
+   },
+   "grow": {
+    "writer.0": {
+     "who": "sonnet",
+     "parts": [],
+     "why": "his videos are not alike enough yet: 0.73, 0.82",
+     "video": "projects/ender_pearl_4",
+     "title": "Ender pearl 4",
+     "credits": 52.11,
+     "seconds": 29.7,
+     "notes": 2,
+     "consistent": 0.817,
+     "learning": 37.58,
+     "near": 0.691,
+     "yardstick": 0.696,
+     "notes on the shadow": 2,
+     "notes on a second Sonnet": 1,
+     "manager caught": 1,
+     "held": false
+    },
+    "planner.0": {
+     "who": "sonnet",
+     "parts": [],
+     "why": "as good as a second Sonnet in 2 videos in a row, and the videos are alike",
+     "video": "projects/ender_pearl_4",
+     "title": "Ender pearl 4",
+     "credits": 110.24,
+     "seconds": 50.4,
+     "notes": 1,
+     "consistent": 0.937,
+     "learning": 85.16,
+     "near": 0.586,
+     "yardstick": 0.704,
+     "notes on the shadow": 1,
+     "notes on a second Sonnet": 1,
+     "manager caught": 1,
+     "held": true
+    },
+    "subtitler.0": {
+     "who": "sonnet",
+     "parts": [],
+     "why": "the cheap way was not good enough in the last videos",
+     "video": "projects/ender_pearl_4",
+     "title": "Ender pearl 4",
+     "credits": 89.05,
+     "seconds": 36.3,
+     "notes": 0,
+     "consistent": 0.949,
+     "learning": 62.74,
+     "near": 0.927,
+     "yardstick": 0.942,
+     "notes on the shadow": 0,
+     "notes on a second Sonnet": 0,
+     "manager caught": 0,
+     "held": true
+    }
+   },
+   "wrong": ""
+  },
+  {
+   "n": 5,
+   "title": "Iron golem 5",
+   "minutes": 1.91,
+   "minutes to the first version": 1.56,
+   "minutes of learning after it": 0.9,
+   "credits": {
+    "writer.0": 20,
+    "planner.0": 37,
+    "subtitler.0": 50,
+    "user.0": 62
+   },
+   "credits to the first version": {
+    "writer.0": 20,
+    "planner.0": 17,
+    "subtitler.0": 32,
+    "user.0": 31
+   },
+   "notes": [
+    {
+     "plan": [
+      "The camera never does anything at the turn, it's the same calm all the way through and the twist falls flat. Give me one fast whip on \"Now look at its feet\", just that one, and keep the rest as calm as it is."
+     ]
+    }
+   ],
+   "notes written": 1,
+   "accepted at the end": true,
+   "score of the first": {
+    "1 first line": 1,
+    "2 length": 0.0,
+    "3 a number": 1,
+    "4 words he hates": 1,
+    "5 last line": 1,
+    "6 words a shot": 0.94,
+    "7 calm camera": 0.5,
+    "8 push 0.4": 1,
+    "whole script in the shots": 1,
+    "10 at most 3 words": 0.89,
+    "11 colours": 0.78,
+    "whole script in the subtitles": 1
+   },
+   "score at the end": {
+    "1 first line": 1,
+    "2 length": 0.0,
+    "3 a number": 1,
+    "4 words he hates": 1,
+    "5 last line": 1,
+    "6 words a shot": 0.94,
+    "7 calm camera": 1,
+    "8 push 0.4": 1,
+    "whole script in the shots": 1,
+    "10 at most 3 words": 0.89,
+    "11 colours": 0.78,
+    "whole script in the subtitles": 1
+   },
+   "grow": {
+    "writer.0": {
+     "who": "sonnet",
+     "parts": [],
+     "why": "the cheap way was not good enough in the last videos",
+     "video": "projects/iron_golem_5",
+     "title": "Iron golem 5",
+     "credits": 20.01,
+     "seconds": 12.3,
+     "notes": 0,
+     "consistent": 0.837,
+     "learning": 19.6,
+     "near": 0.672,
+     "yardstick": 0.696,
+     "notes on the shadow": 3,
+     "notes on a second Sonnet": null,
+     "manager caught": 1,
+     "held": false
+    },
+    "planner.0": {
+     "who": "cheap",
+     "parts": [],
+     "why": "back on Sonnet, because of your note in Iron golem 5: The camera never does anything at the turn, it's the same calm all the way through and the twist falls flat. Give me one; since then 0 of 3 videos compared",
+     "video": "projects/iron_golem_5",
+     "title": "Iron golem 5",
+     "credits": 37.14,
+     "seconds": 64.1,
+     "notes": 1,
+     "consistent": 0.943,
+     "learning": 2.09,
+     "near": null,
+     "yardstick": null,
+     "notes on the shadow": null,
+     "notes on a second Sonnet": null,
+     "manager caught": 1,
+     "held": null
+    },
+    "subtitler.0": {
+     "who": "sonnet",
+     "parts": [
+      "shot",
+      "colour"
+     ],
+     "why": "these columns were as near as a second Sonnet's in 2 videos",
+     "video": "projects/iron_golem_5",
+     "title": "Iron golem 5",
+     "credits": 49.55,
+     "seconds": 18.1,
+     "notes": 0,
+     "consistent": 0.938,
+     "learning": 18.46,
+     "near": 0.879,
+     "yardstick": 0.942,
+     "notes on the shadow": 2,
+     "notes on a second Sonnet": null,
+     "manager caught": 0,
+     "held": false
+    }
+   },
+   "wrong": ""
+  },
+  {
+   "n": 6,
+   "title": "Water bucket 6",
+   "minutes": 1.61,
+   "minutes to the first version": 1.31,
+   "minutes of learning after it": 1.52,
+   "credits": {
+    "writer.0": 27,
+    "planner.0": 44,
+    "subtitler.0": 60,
+    "user.0": 61
+   },
+   "credits to the first version": {
+    "writer.0": 27,
+    "planner.0": 44,
+    "subtitler.0": 32,
+    "user.0": 34
+   },
+   "notes": [
+    {
+     "subs": [
+      "The big numbers get chopped up: \"at two hundred\", \"and fifty\", then \"kilometres an hour\" in white, and the same again with the gravity one. Just put 250 km/h on screen in one go, all yellow, and do the same with 250 times gravity."
+     ]
+    }
+   ],
+   "notes written": 1,
+   "accepted at the end": true,
+   "score of the first": {
+    "1 first line": 1,
+    "2 length": 1,
+    "3 a number": 1,
+    "4 words he hates": 1,
+    "5 last line": 1,
+    "6 words a shot": 0.76,
+    "7 calm camera": 1,
+    "8 push 0.4": 1,
+    "whole script in the shots": 1,
+    "10 at most 3 words": 0.97,
+    "11 colours": 0.81,
+    "whole script in the subtitles": 1
+   },
+   "score at the end": {
+    "1 first line": 1,
+    "2 length": 1,
+    "3 a number": 1,
+    "4 words he hates": 1,
+    "5 last line": 1,
+    "6 words a shot": 0.76,
+    "7 calm camera": 1,
+    "8 push 0.4": 1,
+    "whole script in the shots": 1,
+    "10 at most 3 words": 0.94,
+    "11 colours": 0.91,
+    "whole script in the subtitles": 0.0
+   },
+   "grow": {
+    "writer.0": {
+     "who": "sonnet",
+     "parts": [],
+     "why": "the cheap way was not good enough in the last videos",
+     "video": "projects/water_bucket_6",
+     "title": "Water bucket 6",
+     "credits": 26.89,
+     "seconds": 18.4,
+     "notes": 0,
+     "consistent": 0.908,
+     "learning": 19.19,
+     "near": 0.613,
+     "yardstick": 0.696,
+     "notes on the shadow": 2,
+     "notes on a second Sonnet": null,
+     "manager caught": 1,
+     "held": false
+    },
+    "planner.0": {
+     "who": "sonnet",
+     "parts": [],
+     "why": "back on Sonnet, because of your note in Iron golem 5: The camera never does anything at the turn, it's the same calm all the way through and the twist falls flat. Give me one; since then 1 of 3 videos compared",
+     "video": "projects/water_bucket_6",
+     "title": "Water bucket 6",
+     "credits": 44.18,
+     "seconds": 22.3,
+     "notes": 0,
+     "consistent": 0.982,
+     "learning": 35.71,
+     "near": 0.528,
+     "yardstick": 0.704,
+     "notes on the shadow": 2,
+     "notes on a second Sonnet": null,
+     "manager caught": 1,
+     "held": false
+    },
+    "subtitler.0": {
+     "who": "sonnet",
+     "parts": [
+      "shot",
+      "colour"
+     ],
+     "why": "1 of 2 videos compared",
+     "video": "projects/water_bucket_6",
+     "title": "Water bucket 6",
+     "credits": 59.88,
+     "seconds": 35.5,
+     "notes": 1,
+     "consistent": 0.959,
+     "learning": 19.8,
+     "near": 0.862,
+     "yardstick": 0.942,
+     "notes on the shadow": 2,
+     "notes on a second Sonnet": null,
+     "manager caught": 0,
+     "held": false
+    }
+   },
+   "wrong": ""
+  },
+  {
+   "n": 7,
+   "title": "Chest 7",
+   "minutes": 1.81,
+   "minutes to the first version": 1.17,
+   "minutes of learning after it": 1.36,
+   "credits": {
+    "writer.0": 25,
+    "planner.0": 62,
+    "subtitler.0": 79,
+    "user.0": 73
+   },
+   "credits to the first version": {
+    "writer.0": 25,
+    "planner.0": 35,
+    "subtitler.0": 38,
+    "user.0": 41
+   },
+   "notes": [
+    {
+     "plan": [
+      "The camera just does the same soft thing from start to end. Give me one fast whip where it turns, at \"Your pockets are worse\", and keep the rest calm like it is.",
+      "The ending is chopped up: it cuts in the middle of \"humanity has ever / mined\" and the joke gets stuck onto the leftover word. Keep \"humanity has ever mined. Trust nobody.\" together in one shot."
+     ],
+     "subs": [
+      "Some of the yellow ones are way too long to read at a glance, like \"at twenty kilometres an hour\" and \"a hundred and fifty kilos\". Keep them to a few words like the others, with just the number and what it counts in yellow."
+     ]
+    }
+   ],
+   "notes written": 3,
+   "accepted at the end": true,
+   "score of the first": {
+    "1 first line": 1,
+    "2 length": 0.0,
+    "3 a number": 1,
+    "4 words he hates": 1,
+    "5 last line": 1,
+    "6 words a shot": 0.88,
+    "7 calm camera": 0.5,
+    "8 push 0.4": 1,
+    "whole script in the shots": 1,
+    "10 at most 3 words": 0.86,
+    "11 colours": 0.75,
+    "whole script in the subtitles": 1
+   },
+   "score at the end": {
+    "1 first line": 1,
+    "2 length": 0.0,
+    "3 a number": 1,
+    "4 words he hates": 1,
+    "5 last line": 1,
+    "6 words a shot": 1,
+    "7 calm camera": 1,
+    "8 push 0.4": 1,
+    "whole script in the shots": 1,
+    "10 at most 3 words": 0.87,
+    "11 colours": 0.76,
+    "whole script in the subtitles": 1
+   },
+   "grow": {
+    "writer.0": {
+     "who": "sonnet",
+     "parts": [],
+     "why": "the cheap way was not good enough in the last videos",
+     "video": "projects/chest_7",
+     "title": "Chest 7",
+     "credits": 25.04,
+     "seconds": 14.6,
+     "notes": 0,
+     "consistent": 0.908,
+     "learning": 20.44,
+     "near": 0.655,
+     "yardstick": 0.696,
+     "notes on the shadow": 1,
+     "notes on a second Sonnet": null,
+     "manager caught": 1,
+     "held": false
+    },
+    "planner.0": {
+     "who": "sonnet",
+     "parts": [],
+     "why": "back on Sonnet, because of your note in Iron golem 5: The camera never does anything at the turn, it's the same calm all the way through and the twist falls flat. Give me one; since then 2 of 3 videos compared",
+     "video": "projects/chest_7",
+     "title": "Chest 7",
+     "credits": 62.4,
+     "seconds": 26.7,
+     "notes": 1,
+     "consistent": 0.966,
+     "learning": 29.06,
+     "near": 0.622,
+     "yardstick": 0.704,
+     "notes on the shadow": 2,
+     "notes on a second Sonnet": null,
+     "manager caught": 0,
+     "held": false
+    },
+    "subtitler.0": {
+     "who": "sonnet",
+     "parts": [
+      "shot",
+      "colour"
+     ],
+     "why": "the cheap way was not good enough in the last videos",
+     "video": "projects/chest_7",
+     "title": "Chest 7",
+     "credits": 78.63,
+     "seconds": 44.5,
+     "notes": 1,
+     "consistent": 0.957,
+     "learning": 22.1,
+     "near": 0.908,
+     "yardstick": 0.942,
+     "notes on the shadow": 2,
+     "notes on a second Sonnet": null,
+     "manager caught": 0,
+     "held": false
+    }
+   },
+   "wrong": ""
+  },
+  {
+   "n": 8,
+   "title": "Torch 8",
+   "minutes": 1.84,
+   "minutes to the first version": 1.28,
+   "minutes of learning after it": 2.46,
+   "credits": {
+    "writer.0": 24,
+    "planner.0": 58,
+    "subtitler.0": 99,
+    "user.0": 65
+   },
+   "credits to the first version": {
+    "writer.0": 24,
+    "planner.0": 40,
+    "subtitler.0": 40,
+    "user.0": 37
+   },
+   "notes": [
+    {
+     "subs": [
+      "Some of the subtitles are way too long to read, like \"two hundred and fifty kilowatts\" and \"a hundred and twenty-five electric kettles\". Just write the numbers as digits, \"250 kilowatts\", and keep every subtitle down to a couple of words."
+     ],
+     "plan": [
+      "The camera does the same thing from start to finish, so the turn at \"Yet all they ever melt\" goes by without me noticing. Give me one fast whip right there and keep the rest calm like it is."
+     ]
+    }
+   ],
+   "notes written": 2,
+   "accepted at the end": true,
+   "score of the first": {
+    "1 first line": 1,
+    "2 length": 0.0,
+    "3 a number": 1,
+    "4 words he hates": 1,
+    "5 last line": 1,
+    "6 words a shot": 0.81,
+    "7 calm camera": 0.5,
+    "8 push 0.4": 1,
+    "whole script in the shots": 1,
+    "10 at most 3 words": 0.83,
+    "11 colours": 0.75,
+    "whole script in the subtitles": 1
+   },
+   "score at the end": {
+    "1 first line": 1,
+    "2 length": 0.0,
+    "3 a number": 1,
+    "4 words he hates": 1,
+    "5 last line": 1,
+    "6 words a shot": 0.81,
+    "7 calm camera": 1,
+    "8 push 0.4": 1,
+    "whole script in the shots": 1,
+    "10 at most 3 words": 1,
+    "11 colours": 1,
+    "whole script in the subtitles": 0.0
+   },
+   "grow": {
+    "writer.0": {
+     "who": "sonnet",
+     "parts": [],
+     "why": "the cheap way was not good enough in the last videos",
+     "video": "projects/torch_8",
+     "title": "Torch 8",
+     "credits": 24.15,
+     "seconds": 15.4,
+     "notes": 0,
+     "consistent": 0.939,
+     "learning": 0.0,
+     "near": null,
+     "yardstick": null,
+     "notes on the shadow": null,
+     "notes on a second Sonnet": null,
+     "manager caught": null,
+     "held": null
+    },
+    "planner.0": {
+     "who": "sonnet",
+     "parts": [],
+     "why": "the cheap way was not good enough in the last videos",
+     "video": "projects/torch_8",
+     "title": "Torch 8",
+     "credits": 57.99,
+     "seconds": 23.6,
+     "notes": 1,
+     "consistent": 0.973,
+     "learning": 41.0,
+     "near": 0.517,
+     "yardstick": 0.704,
+     "notes on the shadow": 2,
+     "notes on a second Sonnet": null,
+     "manager caught": 0,
+     "held": false
+    },
+    "subtitler.0": {
+     "who": "sonnet",
+     "parts": [
+      "shot",
+      "colour"
+     ],
+     "why": "the cheap way was not good enough in the last videos",
+     "video": "projects/torch_8",
+     "title": "Torch 8",
+     "credits": 99.09,
+     "seconds": 55.7,
+     "notes": 1,
+     "consistent": 0.962,
+     "learning": 20.47,
+     "near": 0.808,
+     "yardstick": 0.942,
+     "notes on the shadow": 1,
+     "notes on a second Sonnet": null,
+     "manager caught": 0,
+     "held": false
+    }
+   },
+   "wrong": ""
+  },
+  {
+   "n": 9,
+   "title": "Wool 9",
+   "minutes": 1.83,
+   "minutes to the first version": 1.4,
+   "minutes of learning after it": 1.93,
+   "credits": {
+    "writer.0": 26,
+    "planner.0": 77,
+    "subtitler.0": 59,
+    "user.0": 57
+   },
+   "credits to the first version": {
+    "writer.0": 26,
+    "planner.0": 47,
+    "subtitler.0": 42,
+    "user.0": 29
+   },
+   "notes": [
+    {
+     "plan": [
+      "The camera pushes in way too fast every time it moves. Make it a slow, calm creep, the same in every one of those shots.",
+      "The camera never gives me a kick anywhere, it's just push, still, push, still. Give me one fast whip where the story turns, at \"Your sheep is done\", and only there."
+     ]
+    }
+   ],
+   "notes written": 2,
+   "accepted at the end": true,
+   "score of the first": {
+    "1 first line": 1,
+    "2 length": 1,
+    "3 a number": 1,
+    "4 words he hates": 1,
+    "5 last line": 1,
+    "6 words a shot": 0.94,
+    "7 calm camera": 0.5,
+    "8 push 0.4": 0.0,
+    "whole script in the shots": 1,
+    "10 at most 3 words": 0.97,
+    "11 colours": 1,
+    "whole script in the subtitles": 0.0
+   },
+   "score at the end": {
+    "1 first line": 1,
+    "2 length": 1,
+    "3 a number": 1,
+    "4 words he hates": 1,
+    "5 last line": 1,
+    "6 words a shot": 0.94,
+    "7 calm camera": 1,
+    "8 push 0.4": 1,
+    "whole script in the shots": 1,
+    "10 at most 3 words": 0.97,
+    "11 colours": 1,
+    "whole script in the subtitles": 0.0
+   },
+   "grow": {
+    "writer.0": {
+     "who": "sonnet",
+     "parts": [],
+     "why": "the cheap way was not good enough in the last videos",
+     "video": "projects/wool_9",
+     "title": "Wool 9",
+     "credits": 25.97,
+     "seconds": 18.2,
+     "notes": 0,
+     "consistent": 0.949,
+     "learning": 0.0,
+     "near": null,
+     "yardstick": null,
+     "notes on the shadow": null,
+     "notes on a second Sonnet": null,
+     "manager caught": null,
+     "held": null
+    },
+    "planner.0": {
+     "who": "sonnet",
+     "parts": [],
+     "why": "the cheap way was not good enough in the last videos",
+     "video": "projects/wool_9",
+     "title": "Wool 9",
+     "credits": 76.96,
+     "seconds": 38.1,
+     "notes": 1,
+     "consistent": 0.97,
+     "learning": 34.6,
+     "near": 0.523,
+     "yardstick": 0.704,
+     "notes on the shadow": 2,
+     "notes on a second Sonnet": null,
+     "manager caught": 1,
+     "held": false
+    },
+    "subtitler.0": {
+     "who": "sonnet",
+     "parts": [
+      "shot",
+      "colour"
+     ],
+     "why": "the cheap way was not good enough in the last videos",
+     "video": "projects/wool_9",
+     "title": "Wool 9",
+     "credits": 58.58,
+     "seconds": 34.2,
+     "notes": 0,
+     "consistent": 0.973,
+     "learning": 20.22,
+     "near": 0.858,
+     "yardstick": 0.942,
+     "notes on the shadow": 0,
+     "notes on a second Sonnet": null,
+     "manager caught": 0,
+     "held": true
+    }
+   },
+   "wrong": ""
+  },
+  {
+   "n": 10,
+   "title": "Arrow 10",
+   "minutes": 1.54,
+   "minutes to the first version": 1.29,
+   "minutes of learning after it": 1.22,
+   "credits": {
+    "writer.0": 34,
+    "planner.0": 55,
+    "subtitler.0": 60,
+    "user.0": 59
+   },
+   "credits to the first version": {
+    "writer.0": 34,
+    "planner.0": 38,
+    "subtitler.0": 45,
+    "user.0": 30
+   },
+   "notes": [
+    {
+     "plan": [
+      "The camera does the same thing all the way through, so the turn falls flat. When it gets to \"The catch is the target\", give me one fast whip over to the target, and keep the rest calm like it is."
+     ]
+    }
+   ],
+   "notes written": 1,
+   "accepted at the end": true,
+   "score of the first": {
+    "1 first line": 1,
+    "2 length": 0.0,
+    "3 a number": 1,
+    "4 words he hates": 1,
+    "5 last line": 1,
+    "6 words a shot": 0.81,
+    "7 calm camera": 0.5,
+    "8 push 0.4": 1,
+    "whole script in the shots": 1,
+    "10 at most 3 words": 0.92,
+    "11 colours": 1,
+    "whole script in the subtitles": 0.0
+   },
+   "score at the end": {
+    "1 first line": 1,
+    "2 length": 0.0,
+    "3 a number": 1,
+    "4 words he hates": 1,
+    "5 last line": 1,
+    "6 words a shot": 0.81,
+    "7 calm camera": 1,
+    "8 push 0.4": 1,
+    "whole script in the shots": 1,
+    "10 at most 3 words": 0.92,
+    "11 colours": 1,
+    "whole script in the subtitles": 0.0
+   },
+   "grow": {
+    "writer.0": {
+     "who": "sonnet",
+     "parts": [],
+     "why": "the cheap way was not good enough in the last videos",
+     "video": "projects/arrow_10",
+     "title": "Arrow 10",
+     "credits": 33.69,
+     "seconds": 21.6,
+     "notes": 0,
+     "consistent": 0.928,
+     "learning": 21.59,
+     "near": 0.659,
+     "yardstick": 0.696,
+     "notes on the shadow": 2,
+     "notes on a second Sonnet": null,
+     "manager caught": 1,
+     "held": false
+    },
+    "planner.0": {
+     "who": "sonnet",
+     "parts": [],
+     "why": "the cheap way was not good enough in the last videos",
+     "video": "projects/arrow_10",
+     "title": "Arrow 10",
+     "credits": 54.69,
+     "seconds": 22.2,
+     "notes": 1,
+     "consistent": 0.986,
+     "learning": 29.08,
+     "near": 0.624,
+     "yardstick": 0.704,
+     "notes on the shadow": 2,
+     "notes on a second Sonnet": null,
+     "manager caught": 0,
+     "held": false
+    },
+    "subtitler.0": {
+     "who": "sonnet",
+     "parts": [
+      "shot",
+      "colour"
+     ],
+     "why": "the cheap way was not good enough in the last videos",
+     "video": "projects/arrow_10",
+     "title": "Arrow 10",
+     "credits": 60.05,
+     "seconds": 32.7,
+     "notes": 0,
+     "consistent": 0.956,
+     "learning": 21.61,
+     "near": 0.905,
+     "yardstick": 0.942,
+     "notes on the shadow": 2,
+     "notes on a second Sonnet": null,
+     "manager caught": 0,
+     "held": false
+    }
+   },
+   "wrong": ""
+  }
+ ]
+}

@@ -45,7 +45,7 @@ class s01:                                              # this bucket of water
         x, z = M + 8.5, -12.5; t = ss(f, 1, s01.b); p = (x, G, z)
         m = sc.man("a", p, 180, face="happy" if f % 40 > 4 else "blink", ra=84 + 3 * math.sin(f * .3), ro=-22, la=6, lo=8, ll=0, lean=0)
         bucket(sc, "b", m["R"], size=.95, tip=5 * math.sin(f * .35))
-        return cam(mix((x - .5, G + 1.0, z - 4.1), (x - .1, G + .95, z - 3.1), t), (x + .1, G + 1.15, z), 610, 42)
+        return cam(mix((x - .4, G + 1.2, z - 3.0), (x - .1, G + 1.15, z - 2.5), t), (x + .05, G + 1.25, z), 610, 42)
 @shot(B(1, 5), M, 6000, prep=crater(M + 8, -13) + CLEARG(M + 8, -14, 4))
 class s02:                                              # weighs a tonne: it falls and breaks the ground
     def draw(f, sc):
@@ -55,7 +55,7 @@ class s02:                                              # weighs a tonne: it fal
         y = G + 1.35 - .9 * go - 1.0 * out3(f, hit, hit + 3); sc.item("b", "water_bucket", (x - .1, y, z - .1), 1.0, rz(-14 * go))
         sc.once("hole", f >= hit, [f"fill {M+7} {G-1} -14 {M+9} {G-1} -12 air", f"setblock {M+7} {G-1} -14 grass_block", f"setblock {M+9} {G-1} -14 coarse_dirt", f"fill {M+8} {G-2} -13 {M+8} {G-2} -13 air"])
         sc.burst("d", f, hit, (x, G + .1, z), ["dirt", "grass_block", "coarse_dirt"], n=22, speed=.15, up=.24, size=.24, life=30)
-        c = cam(mix((x - 1.6, G + 1.6, z - 4.6), (x - 1.2, G + 1.9, z - 4.0), ss(f, a, s02.b)), (x + .1, G + .55, z), 640, 48, shake(f, hit, .22, 16))
+        c = cam(mix((x - 1.45, G + 1.71, z - 4.38), (x - 1.35, G + 1.79, z - 4.22), lin(f, a, s02.b)), (x + .1, G + .55, z), 640, 48, shake(f, hit, .05, 10))
         if f >= hit: lab(f, "text", (x - .1, y + .85, z), "1,000 kg", pop(f, hit, 6))
         return c
 WAT = "blue_stained_glass"
@@ -82,7 +82,7 @@ class s04:                                              # a thousand litres, int
         hand = np.array(m["R"]) + np.array([0, -.2, 0]); c = mix((x + .45, G + 2.75, z - .55), hand, t); s = 1 - .9 * t
         wcube(sc, "w", c, s if t < .98 else 0, ry(200 * t * t)); bucket(sc, "b", m["R"], "water_bucket" if t > .6 else "bucket", .75 + .15 * math.sin(math.pi * lin(f, W(2, 9) + 8, W(2, 9) + 16)))
         sc.burst("sp", f, W(2, 9) + 8, hand, ["light_blue_stained_glass"], n=14, speed=.07, up=.16, size=.1)
-        if t < .5: lab(f, "text", (c[0], c[1] + .15, c[2] - .5), "1,000 L", pop(f, W(2, 8), 6) * (1 - t * 2))
+        lab(f, "text", (x + .45, G + 2.75, z - 1.05), "1,000 L", pop(f, W(2, 8), 6))
         return cam(mix((x - .6, G + .9, z - 4.9), (x - .3, G + 1.1, z - 4.2), ss(f, s04.a, s04.b)), (x + .3, G + 1.75, z), 635, 45)
 @shot(B(3, 1), M, 6000, prep=CLEARG(M, -10, 6))
 class s05:                                              # so this guy is carrying a small car
@@ -94,7 +94,7 @@ class s05:                                              # so this guy is carryin
         bucket(sc, "b", h2, size=.7 if t < 1 else 0, tip=sw)
         k = max(.001, pop(f, w, 7)); car(sc, "car", (h2[0] - .75, h2[1] - .55 * k + jolt, h2[2] - .35), ry(24) @ rz(sw * .6), k * .82 if f >= w else 0)
         if f >= w: lab(f, "text", (h2[0] - .75, h2[1] + 1.05, h2[2]), "1,000 kg", pop(f, W(3, 7), 6))
-        return cam(mix((x - .6, G + 1.0, z - 5.2), (x - .7, G + .75, z - 5.9), ss(f, s05.a, s05.b)), (x - .18, G + .95, z), 640, 46)
+        return cam(mix((x - .5, G + 1.0, z - 5.4), (x - .8, G + .75, z - 6.7), ss(f, s05.a, W(3, 6))), (x - .22, G + .95, z), 660, 46)
 @shot(B(3, 9), M, 6000, prep=CLEARG(M, -10, 6) + [f"fill {M-3} {G} -18 {M+3} {G+3} 8 air"])
 class s06:                                              # and he's sprinting
     def draw(f, sc):

@@ -4,6 +4,7 @@
 #   agent:    {id, name, kind one|crew|tool, model, reads, fixed [{name, files, text}], always, steps [{works, gives, after, ...}], crew {rule, size, jobs},
 #              tool, breaks, finds, instructions, examples [{name, file|text}], checks, rules, x, y, back [agent ids], waits [resource ids], gets, tools, effort}
 #   a step may carry block: a whole workflow of cheap workers inside this one agent, as data (engine/flow_block.py). Without it the agent works as it always did.
+#   an agent with think: N thinks at most N tokens before it answers (0: it answers at once); empty: as much as it likes.
 #   an agent with sees: [resource ids] gets the files of those it reads as pictures, not only their words (engine/flow_work.py seen_by).
 #   an agent with fresh: true reads everything as if for the first time, every time: it is never told what changed, nor what it said before.
 #   a step may have reads of its own (reads); without them the agent's count. A resource, an agent or a kind of question may carry off_after: N.
@@ -28,7 +29,7 @@ TYPES, KINDS = ("variable", "made"), ("text", "list", "video", "sound", "change"
 WHO, MODELS, BREAKS, FINDS = ("one", "crew", "tool"), ("opus", "sonnet", "haiku"), ("retry_once", "stop"), ("send_back", "tell_me")
 R_KEYS = {"name": "", "type": "variable", "kind": "text", "gate": False, "about": "", "x": 0, "y": 0, "asked_by": None, "view": None, "off_after": None}
 A_KEYS = {"name": "", "kind": "one", "model": "opus", "reads": [], "fixed": [], "always": [], "steps": [], "crew": None, "tool": None, "breaks": "retry_once", "finds": None, "instructions": "",
-          "examples": [], "checks": [], "rules": [], "x": 0, "y": 0, "back": [], "waits": [], "gets": [], "tools": None, "effort": "high", "off_after": None, "questions": [], "fresh": False, "sees": []}
+          "examples": [], "checks": [], "rules": [], "x": 0, "y": 0, "back": [], "waits": [], "gets": [], "tools": None, "effort": "high", "off_after": None, "questions": [], "fresh": False, "sees": [], "think": None}
 HIDDEN = ("tool", "before", "check", "block")                                          # of a step: the pages do not know them, so a new list of steps keeps them
 S_KEYS, C_KEYS = ("works", "gives", "after", "reads", *HIDDEN), ("rule", "size", "jobs")
 NUMBERS = {"asks": 2, "warn": 2, "stop": 5, "video": None}                    # requests a step may make; times the expected credits: a warning, the ceiling; the sum for a whole video
@@ -137,6 +138,8 @@ def agent(a, old=None):
             if not isinstance(v, list): bad("rules is a list")
             v = [rule(x) for x in v]
         elif k == "questions": v = kinds_of_question(v or [])
+        elif k == "think" and v is not None:
+            if isinstance(v, bool) or not isinstance(v, int) or not 0 <= v <= 64000: bad("think is a number of tokens an agent may think, 0 for none, or empty")
         elif k == "crew" and v is not None:
             if isinstance(v, str): v = {"rule": v}
             if not isinstance(v, dict): bad("crew is {rule, size, jobs}")

@@ -5,7 +5,7 @@ FIRST CHECK WHAT YOU RECEIVED: do the stills show what the log says? Something y
 What good effects are in this kind:
 - Few. Most shots need none. One where a joke, a number or a blow has to land; each on the picture number of its word.
 - A caption is the figure's or the narrator's thought in 1 to 4 words, never the spoken sentence again. A counter runs only when a number is said and stops on its word.
-- Nothing covers a label, a face or the main thing, and nothing lies on the subtitles' row (58 to 66). Read the log for the pictures from-to: put it where nothing stands. Code checks it.
+- Nothing covers a label, a face or the main thing, and nothing lies on the subtitles' row (THE ROW, 5 more and less). Read the log for the pictures from-to: put it where nothing stands. Code checks it.
 - A zoom or shake only on a blow. A flash at most once.
 - Sounds: at most one in three seconds, only where something is seen that makes it. Only cards from THE SOUNDS OF THE APP; when none fits, none. You make no sound.
 

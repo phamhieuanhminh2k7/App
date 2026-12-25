@@ -12,6 +12,7 @@ def count(who, a=None, b=None):
         m = r.get("message") or {}
         if r.get("type") != "assistant" or not m.get("usage"): continue
         t = datetime.datetime.fromisoformat(r["timestamp"].replace("Z", "+00:00")).astimezone()
+        if "synthetic" in m.get("model", ""): continue
         if a and not a <= t.strftime("%H:%M") < b: continue
         seen[m["id"]] = (m["model"], m["usage"], t)
     s = [0] * 4; usd = 0; T = sorted(t for _, _, t in seen.values()); model = ""

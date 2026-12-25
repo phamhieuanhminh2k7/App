@@ -1,0 +1,107 @@
+what_your_inventory_really_weighs ['planner.0', 'set_builder.0']
+the_fastest_thing_is_a_rowing_boat ['planner.0', 'set_builder.0']
+buckets_are_the_strongest_item ['set_builder.0', 'planner.0']
+{
+ "agent": "Voice",
+ "rules": 0,
+ "price of the first version": [
+  10.16
+ ],
+ "shadow": null,
+ "learning": 0.0,
+ "near": null,
+ "yardstick": null,
+ "consistent": null,
+ "code still finds": [],
+ "judge": null,
+ "broke": null
+}
+{
+ "agent": "Music chooser",
+ "rules": 0,
+ "price of the first version": [
+  25.01
+ ],
+ "shadow": null,
+ "learning": 0.0,
+ "near": null,
+ "yardstick": null,
+ "consistent": null,
+ "code still finds": [],
+ "judge": null,
+ "broke": null
+}
+{
+ "agent": "Planner",
+ "rules": 0,
+ "price of the first version": [
+  121.38,
+  200.93,
+  183.51
+ ],
+ "shadow": {
+  "credits": 19.99,
+  "by": {
+   "haiku": 15.4,
+   "sonnet": 4.59
+  },
+  "seconds": 116.5
+ },
+ "learning": 45.18,
+ "near": 0.77,
+ "yardstick": null,
+ "consistent": 0.898,
+ "code still finds": [],
+ "judge": {
+  "cheap": [
+   "When I say \"small car\" I want to see him carrying a real car built from blocks, not a \"≈ 1 CAR\" tag on a bucket.",
+   "\"That's an elephant\" needs a big block elephant in his hand or beside him, not a lava cube with a label on it.",
+   "The soup line is a joke about needing a cloth just to hold hot soup while he holds lava bare-handed, so show him gingerly holding a hot bowl of soup with a cloth, not a bowl filling with stew."
+  ]
+ },
+ "broke": null
+}
+{
+ "agent": "Subtitles",
+ "rules": 2,
+ "price of the first version": [
+  452.85
+ ],
+ "shadow": null,
+ "learning": 2.17,
+ "near": null,
+ "yardstick": null,
+ "consistent": null,
+ "code still finds": [],
+ "judge": null,
+ "broke": null
+}
+{
+ "agent": "Set builder",
+ "rules": 6,
+ "price of the first version": [
+  377.09,
+  214.71,
+  187.3
+ ],
+ "shadow": {
+  "credits": 8.28,
+  "by": {
+   "haiku": 5.86,
+   "sonnet": 2.42
+  },
+  "seconds": 47.9
+ },
+ "learning": 41.57,
+ "near": 0.823,
+ "yardstick": null,
+ "consistent": 1.0,
+ "code still finds": [],
+ "judge": {
+  "cheap": [
+   "The lava sits a whole block down in its pit, so from a low or medium camera the near edge will hide most of it and it will look like a dark hole again; bring the lava surface up to ground level with a rim that shows it.",
+   "The cliff is a smooth stepped triangle peaking in the middle, so it reads as a grey pyramid rather than a tall cliff; give it a broad, ragged, roughly level top with blue sky visible above it."
+  ]
+ },
+ "broke": null
+}

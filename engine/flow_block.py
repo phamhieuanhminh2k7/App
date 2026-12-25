@@ -220,7 +220,7 @@ class Block:
         self.given = {x: job.read(x) for x in job.used}; self.ctx = {x: c["text"] for x, c in self.given.items()}; self.whole_said = None
         with self.run.lock: self.kept = self.run.d.setdefault("blocks", {}).setdefault(job.key, {})      # {piece: {"in": mark of what it read, "out", "faults"}}
         self.done, self.guard = 0, threading.RLock(); self.wishes, self.round, self.tells = {}, "", []
-        self.all_hear = False; self.raw, self.laid, self.old = {}, [], None                           # what each step gave by itself; the steps whose rows are laid over another's, in the order they came; everything as it was before a note or a fault sent back
+        self.all_hear, self.known = False, set(); self.raw, self.laid, self.old = {}, [], None                           # what each step gave by itself; the steps whose rows are laid over another's, in the order they came; everything as it was before a note or a fault sent back
     # ---------- one call ----------
     def ask(self, model, system, text, who, why, effort=None, heard=None):
         """one stripped call -> its answer; paid at once, one line in the ledger, ended by Stop"""
@@ -413,14 +413,14 @@ class Block:
             v = self.ctx.get(s["id"])
             if isinstance(v, dict) and not s.get("into"): out.update(v)
         return out
-    def left(self):
-        """every fault in the block now -> [{text, step or table, row}]"""
+    def left(self, old=False):
+        """every fault in the block now -> [{text, step or table, row}]. While a note is carried out only the new ones: what stood there before the note is not touched for it (old=True: those too)"""
         out = []
         for s in self.steps:
             for p in self.pieces(s): out += [{"text": t, "step": s["id"], "piece": p.key} for t in (self.kept.get(p.key) or {}).get("faults") or []]
             v = self.ctx.get(s["id"]); C_ = [c for c in s.get("checks") or [] if isinstance(c, dict) and c.get("whole")]
             if C_ and self.pieces(s)[0].name: out += [{**f, "step": s["id"]} for f in self.look(C_, v, self.ctx)]
-        return out + self.look(self.b.get("checks"), self.all(), {**self.ctx, **self.all()})
+        out += self.look(self.b.get("checks"), self.all(), {**self.ctx, **self.all()}); return out if old else [f for f in out if f["text"] not in self.known]
     def go(self, start=0):
         L = []
         for s in self.steps[start:]: L[-1].append(s) if s.get("beside") and L else L.append([s])
@@ -516,10 +516,11 @@ class Block:
             with self.run.lock: self.kept.clear()
         if W and self.kept:                                                    # first the block stands as it was, then the note moves only its own part of it
             for s in self.steps: self.make(s) if s.get("code") else self.rejoin(s)
-            self.old = json.loads(json.dumps(self.ctx)); self.seat(W)
+            self.old = json.loads(json.dumps(self.ctx)); self.known = {f["text"] for f in self.left(True)}; self.seat(W)
         self.go()
         F = self.left(); sign = lambda F: sorted(f["text"] for f in F)
         if F and sign(F) != (self.kept.get("?left") or {}).get("faults"): self.mend(); F = self.whole(self.left())      # what nothing could repair before is not paid for again
+        F = self.left(True)
         with self.run.lock:                                                    # all of it fits together now: the marks say so
             for s in self.steps:
                 for p in self.pieces(s):
@@ -527,6 +528,8 @@ class Block:
             self.kept["?left"] = {"faults": sign(F)}; self.kept.pop("?seat", None)
         if F: self.tell("Code checked my work, and this is still in it after every repair:\n" + "\n".join(f"- {f['text']}" for f in F[:12]))
         out = self.result(); import flow_tools as T
+        for g, t in (T.finishing(job, {g: c["text"] for g, c in out.items()}) if out else {}).items():      # the same last hand of code as on any agent's answer (the numbers of a change log)
+            if g in out and t != out[g]["text"]: out[g] = {**out[g], "text": t}
         bad = T.check(job, {g: c["text"] for g, c in out.items()}) if out else []
         if bad: self.tell("Code looked at the finished work and found this:\n" + "\n".join(f"- {x}" for x in bad[:12]))
         said = f"The note went to: {', '.join(self.wishes)}. " + self.changed() if self.wishes else ""

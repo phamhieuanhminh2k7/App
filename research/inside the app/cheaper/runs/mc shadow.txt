@@ -1,0 +1,172 @@
+what_your_inventory_really_weighs ['speaker.0', 'music_chooser.0', 'planner.0', 'fx_maker.0', 'subtitles.0', 'set_builder.0']
+grow: fixer these words are there 0 times, not once: "Places:
+- trackside: (grass) flat grass, a straight line of rails running across the frame, the figure's walking path; b"
+grow: fixer a change needs its blocks: <<<<, the words as they are, ====, the new words, >>>>
+the_fastest_thing_is_a_rowing_boat ['music_chooser.0', 'speaker.0', 'set_builder.0', 'planner.0', 'fx_maker.0']
+{
+ "agent": "Voice",
+ "rules": 0,
+ "price of the first version": [
+  10.16,
+  7.81
+ ],
+ "shadow": {
+  "credits": 5.99,
+  "by": {
+   "haiku": 1.15,
+   "sonnet": 4.84
+  },
+  "seconds": 10.6
+ },
+ "learning": 22.72,
+ "near": 0.571,
+ "yardstick": 0.759,
+ "consistent": 0.942,
+ "code still finds": [],
+ "judge": {
+  "cheap": [
+   "The script is cut to six lines, about half the length of my last video, and the story no longer makes sense: the sprint, Usain Bolt, the boat on blue ice, the six thousand payoff and other links are gone, so order the voice with the full script."
+  ],
+  "again": []
+ },
+ "broke": null
+}
+{
+ "agent": "Music chooser",
+ "rules": 0,
+ "price of the first version": [
+  25.01,
+  21.86
+ ],
+ "shadow": {
+  "credits": 2.63,
+  "by": {
+   "haiku": 0.6,
+   "sonnet": 2.03
+  },
+  "seconds": 3.3
+ },
+ "learning": 21.4,
+ "near": 0.473,
+ "yardstick": 0.707,
+ "consistent": 0.96,
+ "code still finds": [],
+ "judge": {
+  "cheap": [],
+  "again": []
+ },
+ "broke": null
+}
+{
+ "agent": "Planner",
+ "rules": 0,
+ "price of the first version": [
+  121.38,
+  200.93
+ ],
+ "shadow": {
+  "credits": 19.74,
+  "by": {
+   "haiku": 11.46,
+   "sonnet": 8.28
+  },
+  "seconds": 42.8
+ },
+ "learning": 177.96,
+ "near": 0.747,
+ "yardstick": 0.839,
+ "consistent": 0.896,
+ "code still finds": [
+  "Shot 6 begins at 241, in the middle of a word; the nearest word begins at 236",
+  "Shot 7 begins at 301, in the middle of a word; the nearest word begins at 304",
+  "Shot 8 begins at 351, in the middle of a word; the nearest word begins at 355",
+  "Shot 10 begins at 471, in the middle of a word; the nearest word begins at 476",
+  "Shot 11 begins at 521, in the middle of a word; the nearest word begins at 516",
+  "Shot 12: the place 'ice' is not in the list of places"
+ ],
+ "judge": {
+  "cheap": [
+   "The shots are not on their words: from shot 3 on they run far ahead of the voice (\"This guy walks\" is shot at 131-185 but spoken at 206-289) and many actions are set outside their own shot's pictures, so plan every shot again from the word pictures.",
+   "The opening shows the boat sitting and bobbing on grass while the voice says it does 262 km/h; show it flying along the blue ice so the first second grabs me.",
+   "On \"Usain Bolt would overtake it on foot\" our own guy does the overtaking with \"BOLT\" written over him, but he has just been the slow one, so send a clearly different runner (a grey one) past the minecart.",
+   "The pig must stay in the back seat of the boat to the very end; cutting to a pig trotting in a pen kills the last joke.",
+   "Take the rail off the blue ice: the boat rows on bare ice, and a rail down the middle looks like it is still the railway."
+  ],
+  "again": []
+ },
+ "broke": null
+}
+{
+ "agent": "Effects",
+ "rules": 0,
+ "price of the first version": [
+  455.97,
+  298.29
+ ],
+ "shadow": {
+  "credits": 31.05,
+  "by": {
+   "haiku": 25.79,
+   "sonnet": 5.26
+  },
+  "seconds": 134.7
+ },
+ "learning": 158.56,
+ "near": 0.643,
+ "yardstick": 0.776,
+ "consistent": 0.727,
+ "code still finds": [
+  "your answer does not begin with the line \"Received: ...\": can you use the Animator's log and the stills?"
+ ],
+ "judge": {
+  "cheap": [],
+  "again": []
+ },
+ "broke": null
+}
+{
+ "agent": "Subtitles",
+ "rules": 1,
+ "price of the first version": [
+  301.21
+ ],
+ "shadow": null,
+ "learning": 1.25,
+ "near": null,
+ "yardstick": null,
+ "consistent": null,
+ "code still finds": [],
+ "judge": null,
+ "broke": null
+}
+{
+ "agent": "Set builder",
+ "rules": 3,
+ "price of the first version": [
+  377.09,
+  214.71
+ ],
+ "shadow": {
+  "credits": 4.44,
+  "by": {
+   "haiku": 2.02,
+   "sonnet": 2.42
+  },
+  "seconds": 15.1
+ },
+ "learning": 152.24,
+ "near": 0.592,
+ "yardstick": 0.709,
+ "consistent": 0.784,
+ "code still finds": [],
+ "judge": {
+  "cheap": [
+   "The sunset valley will look almost like night again: it has no added light, and the tall slopes and the 30-high stone wall at the end shade the strip, so light it brightly enough that the rails, cart and runner are clear on a phone with true colours.",
+   "The mountains are plain solid boxes, above all the huge flat stone wall across the end of the valley, so shape them into stepped peaks with the sunset sky showing around them."
+  ],
+  "again": [
+   "The sunset valley in shots 10 to 13 will look almost like night, with its tall steep slopes and no fill light, so keep the sun well up and light the track so the railway, cart and runners are clear on a phone."
+  ]
+ },
+ "broke": null
+}

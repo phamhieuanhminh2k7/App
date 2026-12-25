@@ -1,7 +1,7 @@
 # WHO CAN TELL, WITHOUT KNOWING THE USER'S TASTE, WHETHER HE WOULD ACCEPT A WORK? Every work of variants.py has his verdict already; judges that know only the store say theirs. PAID.
 #   python "research/inside the app/cheaper/judges.py" <road> <works a step> <at once>     -> runs/judges <road>.jsonl and a table
 import sys, os, json, random, re, threading
-ROAD, MANY, ATONCE_ = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]); ONLY = sys.argv[4].split(",") if len(sys.argv) > 4 else None; sys.argv = ["variants.py", ROAD, "sonnet", "0", "4"]; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+ROAD, MANY, ATONCE_ = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]); ONLY = sys.argv[4].split(";") if len(sys.argv) > 4 else None; sys.argv = ["variants.py", ROAD, "sonnet", "0", "4"]; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import variants as V
 G, FW = V.G, V.FW; FW.ROOM = threading.Semaphore(ATONCE_); LOG2 = os.path.join(V.HERE, "runs", f"judges {ROAD}.jsonl")
 NOTES = "You stand in for the owner of a video project and look at one part of a new video. You know him only from his rules and from his last approved videos, both below. He is a busy man: he writes a note only about something that would spoil the video for him, seen at once; when a thing is right in most places, one slip passes. Go through his rules one by one, hold the work against them and against his last videos (length, pace, what happens), then answer with one JSON object and nothing else: {\"notes\": [\"what he would write, one sentence\", ...]}. Nothing spoils it: {\"notes\": []}"
@@ -16,7 +16,9 @@ def judge(name, model, form, effort, x):
 J = {"sonnet, notes": ("sonnet", "notes", "still"), "sonnet thinks, notes": ("sonnet", "notes", "low"), "haiku, notes": ("haiku", "notes", None), "opus, notes": ("opus", "notes", "low"), "sonnet, pair": ("sonnet", "pair", "still"), "sonnet thinks, pair": ("sonnet", "pair", "low"), "haiku, pair": ("haiku", "pair", None)}
 if ONLY: J = {k: v for k, v in J.items() if k in ONLY}
 L = [json.loads(l) for l in open(V.LOG, encoding="utf-8")]; random.seed(7); T = []
-for k in V.GIVES:
+FINAL = os.environ.get("VARIANTS", "").split(";") if os.environ.get("VARIANTS") else None      # all works of these variants instead of a sample
+if FINAL: T = [x for x in L if x["variant"] in FINAL]
+for k in V.GIVES if not FINAL else ():
     for ok in (True, False): P = [x for x in L if x["step"] == k and x["accept"] is ok]; T += random.sample(P, min(len(P), MANY // 2))
 have = {(x["judge"], x["step"], x["video"], x["variant"], x["run"]) for x in map(json.loads, open(LOG2, encoding="utf-8"))} if os.path.isfile(LOG2) else set()
 Q = [(n, *a, x) for x in T for n, a in J.items() if (n, x["step"], x["video"], x["variant"], x["run"]) not in have]; print(len(Q), "calls", flush=True); lock = threading.Lock()

@@ -10,7 +10,9 @@ TOPICS = [("Silk touch", "What would happen if silk touch worked on everything i
           ("Chest", "How much a full chest of gold blocks weighs, and the player who runs with 36 of them."),
           ("Torch", "A torch burns for ever in Minecraft. How much heat is that, and what does a base with 500 torches do."),
           ("Wool", "One sheep gives wool again and again. How long until the wool of one sheep buries a village."),
-          ("Arrow", "How fast a skeleton shoots, how far a real bow gets, and why the skeleton should win the Olympics.")]
+          ("Arrow", "How fast a skeleton shoots, how far a real bow gets, and why the skeleton should win the Olympics."),
+          ("Beacon", "How bright a beacon would have to be to be seen from the edge of the loaded world, and what it would do to your eyes."), ("Potion", "What is in a potion of healing if one sip closes a wound, and how much of it a hospital would need."),
+          ("Minecart", "How fast a minecart goes, and how long a trip around the real world on rails would take."), ("Snow golem", "Why a snow golem melts in the desert and how many minutes a real one would have.")]
 FORM_S = "Write only the spoken words, as one paragraph. Real facts and sums of the game must be right as far as you know them."
 FORM_P = "Give one table and nothing else, with exactly these columns:\n| id | words | shows | big | camera | speed |\nid: s1, s2, ... words: the words of the script spoken during this shot, copied; all shots together are the whole script, nothing left out. shows: what happens in the picture, at most 15 words. big: the one thing that fills the picture. camera: still, slow push, pull back, pan, orbit, whip or follow. speed: of the camera in blocks a second, 0 when it is still."
 FORM_T = "Give one table and nothing else, with exactly these columns:\n| id | shot | text | colour | place |\nid: t1, t2, ... shot: the id of the shot during which it is seen. text: the words, copied from the script in their order; all of them together are the whole script. colour: white, yellow, red or green. place: top or bottom; it may not cover the thing the shot shows."

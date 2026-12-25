@@ -5,12 +5,12 @@
 #                Sonnet as MANAGER: it reads a table (rules, numbers, faults), not the work, and may name three faults. More workers, or a Sonnet that reads the work, were measured
 #                (research/inside the app/cheaper): dearer and not better; the settings below still have them. Nothing of a shadow is used.
 #   COMPARED     by code, field by field (compare), with what was approved. Two good workers never choose alike, so the first times a second Sonnet does the job too
-#                (the yardstick). Then one who knows only the store reads each of the two alone and writes the notes the owner would write: the shadow held when it gets no more
-#                notes than the second Sonnet. Pictures: EYES, code that makes stills of a work; then the look is a Haiku watcher's.
+#                (the yardstick). Then one who knows only the store reads each of the two alone and writes the notes the owner would write (the cheap one, and Sonnet's own
+#                first version of this video): the shadow held when it gets no more notes than Sonnet's. Pictures: EYES, code that makes stills of a work; then the look is a Haiku watcher's.
 #   THE STORE    then the video's own work is kept: the last 3 approved works, what the notes changed in it (its change log), the notes as short rules, what comes back word for
 #                word. A rule may carry a check in a closed form (run_check). The store also lets go: same rules are one, at most 10 stay, a check that approved work
 #                breaks is dropped, a rule approved work breaks twice goes.
-#   THE SWITCH   NEED videos in a row in which the shadow held, and the approved works were CONSISTENT (feel, alike: same pace, length, spread; that is not "approved"):
+#   THE SWITCH   NEED videos in a row in which the shadow held, it was not much further from the approved work than a second Sonnet, and the approved works were CONSISTENT (feel, alike: same pace, length, spread; that is not "approved"):
 #                the agent's work is done the cheap way from the next video on. Or only some columns of its table (parts): Sonnet leaves them open, Haiku fills them.
 #   THE WAY BACK the owner's note on work the cheap way made: at once, and Sonnet does the note. Or the cheap work leaves the usual feel, or cannot get through twice in a
 #                row. It says why, and the next switch needs one video more.
@@ -20,16 +20,20 @@ import os, re, sys, copy, json, time, difflib, statistics, threading
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import safe, credits as C, flow, flow_skill as FS, flow_work as FW
 from flow import Broke, Stopped, Paused, content
-#   need: videos in a row before a switch (a GUESS, from last night's 2 to 3). near: for one column of a table, how far below the yardstick is still as near. feel: how alike videos must be (a guess)
-SET = {"on": False, "need": 2, "near": 0.05, "feel": 0.75, "works": 3, "rules": 10, "maker": "haiku", "split": "one", "checker": False, "above": "table", "shown": 3, "shows": "both", "keeper": "haiku", "numbers": True, "habits": True, "thinks": False, "yards": 3, "tries": 6, "rest": 3, "models": ["sonnet"], "manager": "needed", "agents": None}
+#   need: videos in a row before a switch (2: see far). far: how many times as far from the approved work as a second Sonnet the cheap way may be: a judge who knows
+#   only the store found nothing in 9 of 10 cheap subtitles of which the user refused 9; this number sees it (3.4 times as far; the shot plan he accepted: 1.6). Measured with need: research/inside the app/cheaper/switch rule.py. near: for one column of a table, how far below the yardstick is still as near. feel: how alike videos must be
+#   (0.85 keeps 30 of 30 works of a series and lets in 2 of 21 of a stranger; 0.75 let in all: feel cut.py)
+SET = {"on": False, "need": 2, "far": 1.75, "near": 0.05, "feel": 0.85, "works": 3, "rules": 10, "maker": "haiku", "split": "one", "checker": False, "above": "table", "shown": 3, "shows": "both", "keeper": "haiku", "numbers": True, "habits": True, "thinks": False, "parts": False, "yards": 3, "tries": 6, "rest": 3, "models": ["sonnet"], "manager": "needed", "agents": None, "shadows": None}
 MOST, KEEP, SHORT = 30_000, 40, 1_500                                         # letters kept of one work; videos kept in the book; letters of what was read that are kept beside a work
 #   maker: who writes the first version: haiku | sonnet (the stripped Sonnet: one call without tools and without thinking; the checking and mending is Haiku's in both)
 #   split: how the makers are divided: one | two (code picks) | four (a Haiku chooser picks) | outline (a thinker first, then two). above: what the Sonnet above does:
 #   look (reads the work, names faults) | table (reads only rules, numbers and faults, not the work) | hand (writes the changes itself) | brief (says it before, not after) | never.
 #   thinks: does the Sonnet above think before it answers. yards: so many shadows get a second Sonnet beside them. tries: as many shadows without a switch, and only every rest-th video has one: learning must not cost for ever
+#   agents: whose work is kept and who learns from it (None: everybody it can). shadows: which of them also get a shadow and may go over (None: all of them)
+#   parts: may single columns of a table go over alone? Off: with two of four columns filled by Haiku the subtitles cost as much as before (32 credits, then 38 to 45: runs/real.json)
 #   works: approved works kept; shown: how many of them a worker reads; shows: both | rules | works; keeper: who turns notes into rules; numbers: code counts the work before and after the notes for him;
 #   habits: numbers in which his approved videos are alike (how many words, rows, how fast) are told to the workers and held by code, without any note
-EYES, FEELS = {}, {}                                                          # {"agent.n": fn(run, {resource: text}) -> [JPEG]}   {"agent.n": fn(run, {resource: text}) -> {name: number}, e.g. camera speed}
+EYES, FEELS = {}, {}                                                          # {"agent.n": fn(run, {resource: text}) -> [JPEG]}   {"agent.n", or the name of the step's check: fn(run, "agent.n", {resource: text}) -> {name: number}, e.g. camera speed}
 def eyes(key): return lambda fn: EYES.setdefault(key, fn)
 def feels(key): return lambda fn: FEELS.setdefault(key, fn)
 
@@ -102,7 +106,9 @@ def compare(a, b):
 def mean(L): L = [x for x in L if x is not None]; return round(sum(L) / len(L), 3) if L else None
 
 # ---------- the feel of a work: its pace and its proportions, as numbers. The same feel from video to video is CONSISTENCY ----------
+CODE = re.compile(r"^\s*(def \w+\(|function \w+\()", re.M)
 def feel(t):
+    if CODE.search(t): return {}                                               # the words of a program say nothing about the film: FEELS measures what it does
     R = rows_of(t)
     if not R:
         S = sentences(t); n = [len(words_in(s)) for s in S]
@@ -128,13 +134,21 @@ def alike(a, b):
 def feel_of(run, k, out):
     f = {}
     for g, t in out.items(): f.update({(f"{g}: {n}" if len(out) > 1 else n): v for n, v in feel(t).items()})
-    if k in EYES or k in FEELS:
-        try: f.update(FEELS[k](run, out) if k in FEELS else {})
+    a, n = run.split(k) if FEELS and hasattr(run, "A") else ({}, 0); own = FEELS.get(k) or of_check(FEELS, a["steps"][n] if a else None)
+    if own:
+        try: f = own(run, k, out)
         except Exception as e: print("grow: feel", k, repr(e), flush=True)
     return f
 def steady(f, before):
     """this work beside the last three before it -> 0..1, or None when it is the first"""
     return mean([alike(f, x) for x in before[-3:]]) if before else None
+
+@feels("ms_anim")
+def filmed(run, k, out):
+    """the Animator of a Minecraft short: how fast its camera moves, shot by shot, and how long a shot stands. Worked out from its code (engine/flow_tools_short.py), no game needed"""
+    import flow_tools_short as S
+    R = S.shots_run(base(run, k, threading.Event()), out["shots"]); p = [statistics.median(r["pace"]) for _, r in R if r.get("pace")]; d = [(s["last"] - s["first"] + 1) / S.FPS for s, _ in R]
+    return {"camera speed": round(mean(p) or 0, 3), "spread of the camera speed": round(statistics.pstdev(p), 3) if p else 0, "shots": len(R), "seconds a shot": round(mean(d) or 0, 2), "spread of the seconds": round(statistics.pstdev(d), 2) if d else 0}
 
 # ---------- a rule's check, in a closed form, so one program runs all of them ----------
 WORDS = {"most_words": lambda x, v: len(words_in(x)) <= v, "least_words": lambda x, v: len(words_in(x)) >= v}
@@ -206,7 +220,7 @@ def skill(run):
 def may(run, k, d, over=True):
     """can this step be done the cheap way at all? One model that writes texts, no reviewer, no code, nothing changed in the video by hand. over False: is its work only kept, and does it learn from it (an Opus agent too)"""
     a, n = run.split(k); s = a["steps"][n]; S = settings(d); G = s["gives"]
-    return bool(S["on"] and a["kind"] == "one" and not a["tool"] and (not over or a["model"] in S["models"]) and not a["finds"] and not s.get("tool") and not s.get("block") and G and all(g in run.Q and run.Q[g]["kind"] in ("text", "list") for g in G) and (not S["agents"] or a["id"] in S["agents"]))
+    return bool(S["on"] and a["kind"] == "one" and not a["tool"] and (not over or a["model"] in S["models"] and (not S["shadows"] or a["id"] in S["shadows"])) and not a["finds"] and not s.get("tool") and not s.get("block") and G and all(g in run.Q and run.Q[g]["kind"] in ("text", "list") for g in G) and (not S["agents"] or a["id"] in S["agents"]))
 def told(job):
     """what the videos before taught for this very job -> [text] (engine/flow_work.py puts it before what the agent reads)"""
     d = skill(job.run)
@@ -279,14 +293,84 @@ MANAGER = "You are the manager of a few small workers who make one part of a vid
 THINKER = "You prepare a job for another worker; you do not do it. In at most 90 words: what is the point here that nobody may miss, which of the owner's rules decide something in this very job and where, and what of his last videos to do again (length, pace, the way it begins and ends). Plain lines, no introduction."
 CHOOSER = 'Several versions of the same work. Choose the ONE the owner would like most: his rules are kept, it feels like his last videos, the point is clear. Answer with one JSON object and nothing else: {"best": "A"}'
 HAND = "You are the manager of a few small workers who make one part of a video. Code has counted, a checker has read the rules. Change only what the owner would send back: the point is missing or wrong, it does not feel like his other videos, a rule of his is broken. At most three places; mostly there is nothing to change. "
+# WHAT CODE CAN PUT RIGHT ITSELF, no worker is asked to: a small worker chooses, code works out every number. {name of the step's check: fn(j, out) -> out}
+MENDS = {}
+def of_check(table, step): c = (step or {}).get("check"); return next((table[h] for h in ([c] if isinstance(c, str) else c or []) if h in table), None)      # a step may have one check, or several
+def mends(name): return lambda fn: MENDS.setdefault(name, fn)
+def mended(j, out):
+    f = of_check(MENDS, j.step)
+    if not f or not out: return out
+    import flow_tools as T
+    try: n = len(T.check(j, out)); new = f(j, dict(out)) if n else out; return new if new is not out and len(T.check(j, new)) < n else out      # work without a fault is left alone
+    except Exception as e: print("grow: mend", j.key, repr(e), flush=True); return out
+def cut_on_action(t, W, whole):
+    """a plan whose shots do not get shorter toward the end: the longest shot of the last third is cut where the second thing in it happens, on that word, until they do. Nothing is made up: both halves keep their words and what happens in them"""
+    t = t.rstrip("\n") + "\n"
+    for _ in range(6):
+        H = list(re.finditer(r"^## Shot (\d+) *\| *(\d+) *- *(\d+)([^\n]*)$", t, re.M)); n = len(H) // 3; long_ = lambda m: int(m[3]) - int(m[2]) + 1
+        if n < 3 or len(H) >= round(whole / 30 / 1.25) or sum(map(long_, H[:n])) / n > sum(map(long_, H[-n:])) / n: return t
+        ends = [m.start() for m in re.finditer(r"^## ", t, re.M)] + [len(t)]; done = False
+        for m in sorted(H[-n:], key=long_, reverse=True):
+            e = next(x for x in ends if x > m.start()); body = t[m.end():e]; h = re.search(r"^(\W*Happens\W*: *)(.+)$", body, re.M); a, b = int(m[2]), int(m[3])
+            for x in list(re.finditer(r"\bat (?:picture )?(\d+)", h[2]))[1:] if h else ():
+                c = next((s for _, s in W if abs(s - int(x[1])) <= 2), None)
+                if c is None or c - a < 15 or b - c + 1 < 15: continue
+                part = lambda p, q, what: re.sub(r"^(\W*Words\W*: *).+$", lambda y: y[1] + " ".join(w for w, s in W if p <= s <= q), body.replace(h[0], h[1] + what, 1), count=1, flags=re.M); one, two = h[2][:x.start()].rstrip(" ;,."), h[2][x.start():]
+                late = re.sub(r"^(\W*Camera\W*: *)(.+)$", lambda y: y[1] + "nearer than the shot before; " + y[2], part(c, b, two), count=1, flags=re.M); t = t[:m.start()] + f"## Shot {m[1]} | {a}-{c - 1}{m[4]}" + part(a, c - 1, one) + f"## Shot {m[1]} | {c}-{b}{m[4]}" + late + t[e:]; done = True; break
+            if done: break
+        if not done: return t
+        k = iter(range(1, 999)); t = re.sub(r"^## Shot \d+", lambda y: f"## Shot {next(k)}", t, flags=re.M)
+    return t
+@mends("ms_plan")
+def plan_mended(j, out):
+    import flow_tools_mc as M
+    if any("shorter than the first" not in x for x in M.mc_plan(j, out)): out = plan_numbers(j, out)      # cuts that lie right are left where they are
+    g = next((x for x in out if "## Shot" in out[x]), None); W, whole = M.words_of(j)
+    return {**out, g: cut_on_action(out[g], W, whole)} if g and W and whole else out
+def plan_numbers(j, out):
+    """the shot plan of a Minecraft short: the worker says which words a shot has; on which picture it begins and ends, and every "at picture N, on "word"" in it, is looked up in the voice's own seconds"""
+    import flow_tools_mc as M
+    g = next((x for x in out if "## Shot" in out[x]), None); W, whole = M.words_of(j)
+    if not g or not W: return out
+    t = out[g]; plain = lambda w: re.sub(r"[^a-z0-9]", "", w.lower())
+    for p in re.findall(r"^[ \t]*[-*] *\**([A-Za-z][A-Za-z0-9_]*(?:[- ][A-Za-z0-9_]+)+)\**[ \t]*:", (re.search(r"^## Places[^\n]*\n(.*?)(?=^## |\Z)", t, re.M | re.S | re.I) or ["", ""])[1], re.M): t = re.sub(rf"(?<![\w-]){re.escape(p)}(?![\w-])", re.sub(r"[- ]", "_", p), t)      # a place's name is one word
+    H = list(re.finditer(r"^## Shot (\d+)[^\n]*$", t, re.M)); ends = [m.start() for m in re.finditer(r"^## ", t, re.M)] + [len(t)]; S = []
+    for m in H:
+        body = t[m.start():next(e for e in ends if e > m.start())]; w = re.search(r"^\W*Words\W*: *(.+)$", body, re.M); p = re.search(r"place: *([\w-]+)", m[0]); S.append({"text": body, "head": m[0], "words": [plain(x) for x in (w[1] if w else "").split() if plain(x)], "place": p[1] if p else ""})
+    A = [plain(w) for w, _ in W]; at = []
+    for k, s in enumerate(S):                                                  # where in the voice each shot's words begin, after the shot before it; small workers give the same words to two shots
+        lo = next((a for a in reversed(at) if a is not None), -1) + 1; w = s["words"][:4]; score = lambda i: sum(x == y for x, y in zip(A[i:i + len(w)], w)); best = max(range(lo, len(A)), key=lambda i: (score(i) if A[i] == w[0] else 0, -i), default=None) if w else None
+        at.append(best if best is not None and A[best] == w[0] and score(best) * 2 >= len(w) else None)
+    at[0] = 0
+    if sum(a is None for a in at) * 3 > len(at): return out                    # too many shots without words of the script: code cannot place them, the worker is told
+    for k, a in enumerate(at):
+        if a is None:                                                          # the same words once more, or none of the script: it takes the second half of the shot before it
+            z = next((x for x in at[k + 1:] if x is not None), len(A)); at[k] = at[k - 1] + max(1, (z - at[k - 1]) // 2)
+    if at != sorted(set(at)) or at[-1] >= len(A): return out
+    first = [1] + [W[i][1] for i in at[1:]]; last = [f - 1 for f in first[1:]] + [whole or W[-1][1] + 20]; new = []
+    for k, s in enumerate(S):
+        mine_ = W[at[k]:at[k + 1] if k + 1 < len(S) else len(W)]; old = re.search(r"\| *(\d+) *- *(\d+)", s["head"]); a, b = (int(old[1]), int(old[2])) if old else (first[k], last[k]); body = s["text"].replace(s["head"], f"## Shot {k + 1} | {first[k]}-{last[k]} | place: {s['place']}", 1); where_ = {}
+        def on(m):
+            w = plain(m[3].split()[0]) if m[3].split() else ""; n = next((n for x, n in mine_ if plain(x) == w), None)
+            if n is None: return m[0]
+            where_[int(m[2])] = n; return f"{m[1]}{n}{m[0][len(m[1]) + len(m[2]):]}"
+        body = re.sub(r'(\b(?:at|from|picture) (?:picture )?)(\d+),?(?: on)? "([^"]+)"', on, body); known = {n for _, n in mine_}
+        def other(m): n = int(m[2]); return m[1] + str(n if n in known and first[k] <= n <= last[k] else where_.get(n) or max(first[k], min(last[k], round(first[k] + (n - a) * (last[k] - first[k]) / max(1, b - a)))))
+        body = re.sub(r"^(\W*Words\W*: *).+$", lambda m: m[1] + " ".join(w for w, _ in mine_), body, count=1, flags=re.M)
+        new.append(re.sub(r"(\bpictures? )(\d+)", other, body))
+    i, z = H[0].start(), next(e for e in ends if e > H[-1].start()); out[g] = t[:i] + "".join(new) + t[z:]; return out
 def fixed(j, m, sys_, body, out, F, why):
     """a Haiku fixer: only the faults, only in changed places -> the work, corrected (or as it was, when its answer cannot be read)"""
     v = quiet(j, j.apart); v.sums, v.paid_by = j.sums, j.paid_by; v.agent = {**j.agent, "fresh": False}; v.mode = "adjust"; v.earlier = lambda g: content(out[g]) if g in out else None
-    ask_ = body + "\n\nALL OF THE ABOVE IS DONE ALREADY. THE WORK AS IT IS NOW\n" + listed(out) + "\n\nCORRECT EXACTLY THESE; EVERYTHING ELSE STAYS WORD FOR WORD\n" + "\n".join("- " + (x if isinstance(x, str) else (f"\"{x['where']}\": " if x["where"] else "") + x["problem"] + (f" What to do: {x['fix']}" if x["fix"] else "")) for x in F[:12]) + "\n\n" + FW.the_form(v)
+    ask_ = body + "\n\nALL OF THE ABOVE IS DONE ALREADY. THE WORK AS IT IS NOW\n" + listed(out) + "\n\nCORRECT EXACTLY THESE; EVERYTHING ELSE STAYS WORD FOR WORD\n" + "\n".join("- " + (x if isinstance(x, str) else (f"\"{x['where']}\": " if x["where"] else "") + x["problem"] + (f" What to do: {x['fix']}" if x["fix"] else "")) for x in F[:20]) + "\n\n" + FW.the_form(v).replace(" If nothing has to change, answer: === nothing ===", " Something of each line above HAS to change.")
     a = ask(j, m, "haiku", sys_, ask_, "fixer", why)
-    try: return {**out, **FW.parse(v, a)}
+    def got(a):
+        x = FW.parse(v, a)
+        if not x: raise FW.BadAnswer("it changed nothing")                     # a small worker likes to say "nothing": then it writes the thing whole
+        return x
+    try: return {**out, **got(a)}
     except FW.BadAnswer:
-        try: return {**out, **FW.parse(v, ask(j, m, "haiku", sys_, ask_ + "\n\nGive each thing that changes whole, under its marker line.", "fixer", why + ", again"))}
+        try: return {**out, **got(ask(j, m, "haiku", sys_, ask_ + "\n\nGive each thing that changes whole, under its marker line.", "fixer", why + ", again"))}
         except FW.BadAnswer as e: print("grow: fixer", e, flush=True); return out
 def cheap(j, m, b, S, manage=True):
     """the job by Haiku in roles with Sonnet above -> {out, stages: [(name, the work then)], left: faults of code, caught: what the manager named}"""
@@ -302,7 +386,7 @@ def cheap(j, m, b, S, manage=True):
     if split == "outline" or above == "brief" and not j.mode: t = ask(j, m, "sonnet" if above == "brief" else "haiku", THINKER, body, "manager" if above == "brief" else "thinker", "before", effort=None if S["thinks"] or above != "brief" else "still"); body += "\n\nBEFORE YOU BEGIN, FROM WHO PREPARED THIS JOB\n" + t.strip()[:1500]
     L = side([lambda n=n: make(n) for n in range(1, {"one": 1, "four": 4}.get(split, 2) + 1)])
     if j.mode and not any(L): return {"out": {}, "stages": [], "left": [], "caught": None}      # nothing has to change
-    L = sorted(({**old, **x} for x in L), key=lambda x: (len(look(x)) + len(off(x)), -(steady(feel_of(run, j.key.split("~")[0], x), usual) or 0))); out = L[0]
+    L = sorted((mended(j, {**old, **x}) for x in L), key=lambda x: (len(look(x)) + len(off(x)), -(steady(feel_of(run, j.key.split("~")[0], x), usual) or 0))); out = L[0]
     if split == "four" and len(L) > 1: p = parsed(ask(j, m, "haiku", CHOOSER, body + "".join(f"\n\nVERSION {a}\n{listed(x)}" for a, x in zip("ABCD", L)), "chooser", "best")); i = "ABCD".find(str((p[0] if p and isinstance(p[0], dict) else {}).get("best") or "A")[:1]); out = L[i] if 0 <= i < len(L) else out
     stages.append(("makers", dict(out)))
     rules = "\n".join(f"- {t}" for t in [*(r["text"] for r in j.agent["rules"] if FW.reach_of(r) == "always"), *j.agent["checks"], *(r["text"] for r in R)])
@@ -310,16 +394,21 @@ def cheap(j, m, b, S, manage=True):
     F = [*look(out), *off(out), *(found(ask(j, m, "haiku", CHECKER, f"THE RULES\n{rules}\n\nIT WAS MADE FROM\n{read}\n\nTHE WORK\n{listed(out)}", "checker", "rules")) if rules and S["checker"] else [])]
     def mend(F, why):
         nonlocal out
-        new = fixed(j, m, sys_, body, out, F, why)
+        new = mended(j, fixed(j, m, sys_, body, out, F, why))
         if len(look(new)) + len(off(new)) <= len(look(out)) + len(off(out)): out = new      # a repair that breaks more is thrown away
         stages.append((why, dict(out)))
     if F: mend(F, "the checker's faults")
-    if look(out) + off(out): mend(look(out) + off(out), "what code still finds")
+    for _ in range(3):                                                         # as long as a repair helps: a small worker's repair costs next to nothing beside Sonnet doing it all
+        n = len(look(out)) + len(off(out))
+        if not n: break
+        mend(look(out) + off(out), "what code still finds")
+        if len(look(out)) + len(off(out)) >= n: break
     caught = None
     if above in ("look", "table", "hand"):
         j.tell("Sonnet looks at it"); now = feel_of(run, j.key.split("~")[0], out); N = "\n".join(f"{k} | {v} | {mean([f.get(k, 0) for f in usual[-3:]])}" for k, v in list(now.items())[:14]) if usual else ""
         job_ = "; ".join(j.step["works"]); text = (f"THE JOB: {job_}\n\nTHE OWNER'S RULES\n{rules or '(none yet)'}\n\n" + (f"NUMBERS: what | this work | his last videos\n{N}\n\n" if N else "") + "CODE STILL FINDS: " + ("; ".join(look(out)) or "nothing"))
         still = None if S["thinks"] else "still"
+        if above == "table": text += "\n\nYou are not shown the work itself, and that is no fault: name only what these numbers and faults show to be wrong."
         if above != "table": text += f"\n\nIT WAS MADE FROM\n{read[:4000]}\n\nTHE WORK\n{listed(out)}"
         if above == "hand":                                                    # it writes its few changes itself, as changed places
             v = quiet(j, j.apart); v.sums, v.paid_by, v.agent, v.mode, v.earlier = j.sums, j.paid_by, {**j.agent, "fresh": False}, "adjust", lambda g: content(out[g]) if g in out else None
@@ -359,7 +448,7 @@ def work(job, m):
     out = m.one(job)
     if job.mode == "" and not out.get("asks"):
         if (P := b.get("parts")) and not over and not job.step.get("check"): out = fill(quiet(job, False), m, P, out, g)
-        with run.lock: g.update(who="sonnet", first=round(run.S[k]["credits"] - was, 2), seconds=round(time.time() - t0, 1)); out.get("said") is None or g.update(parts=P or [])
+        with run.lock: g.update(used=dict(job.used), who="sonnet", first=round(run.S[k]["credits"] - was, 2), seconds=round(time.time() - t0, 1)); out.get("said") is None or g.update(parts=P or [])
     return out
 
 # ---------- only some columns of a table: Sonnet leaves them open, Haiku fills them, code puts them together ----------
@@ -428,17 +517,19 @@ def base(run, k, halt):
     a, n = run.split(k); j = flow.Job(run, a, n, "", dict(run.S[k]["used"]), {}, 1); j.key = f"{k}~cheap"; j.halt = halt; return j
 def shadow(run, k, m, d, final, notes, halt):
     """the job the cheap way, a second Sonnet while there is no yardstick, both beside the approved work -> what goes into the book"""
-    S, b = settings(d), mine(d, k); j = quiet(base(run, k, halt), True); t0 = time.time(); x = cheap(j, m, b, S, True); secs = round(time.time() - t0, 1); cost = {y: C.credits(v, y) for y, v in j.paid_by.items()}; V = {"approved": final, "cheap": x["out"]}
+    S, b = settings(d), mine(d, k); j = quiet(base(run, k, halt), True); t0 = time.time(); x = cheap(j, m, b, S, True); secs = round(time.time() - t0, 1); cost = {y: C.credits(v, y) for y, v in j.paid_by.items()}; import flow_tools as T; x["out"] = T.finishing(j, dict(x["out"])); V = {"approved": final, "cheap": x["out"]}      # finishing: a change log that code writes is written for the shadow too
     near = lambda out: {(f"{g}: {p}" if len(final) > 1 else p): v for g, t in final.items() for p, v in compare(t, out.get(g, "")).items()}; q = quiet(base(run, k, halt), True); yard = None
-    if sum(bool(r.get("yard")) for r in b.get("runs") or []) < S["yards"]:
+    g1 = run.S[k].get("grow") or {}; one = {g: c["text"] for g in final if (c := run.load_content(g, 1))} if g1.get("used") == run.S[k]["used"] and not g1.get("parts") else {}      # Sonnet's own first version of this very video, when it was made from the same things: it is there already and paid
+    if one: V["first"] = one
+    if S["yards"] and not one or sum(bool(r.get("yard")) for r in b.get("runs") or []) < S["yards"]:
         with safe.working_for(q):
             w = None; t1 = time.time()
             try:
-                q.key = f"{k}~again"; w = m.worker(q, [], prompt=FW.system(q.agent, run.d.get("skill"), FW.notes_here(run))); w.names = [f"{k}~again"]; V["again"] = FW.parse(q, m.talk(q, w, FW.message(q, None, [])[0])); yard = near(V["again"])
+                q.key = f"{k}~again"; w = m.worker(q, [], prompt=FW.system(q.agent, run.d.get("skill"), FW.notes_here(run))); w.names = [f"{k}~again"]; V["again"] = T.finishing(q, FW.parse(q, m.talk(q, w, FW.message(q, None, [])[0]))); yard = near(V["again"])
             except FW.BadAnswer as e: print("grow: yardstick", e, flush=True)
             finally:
                 if w: w.close(); line(q, "second sonnet", "sonnet", "yardstick", w, time.time() - t1, True)
-    q.key = f"{k}~judge"; J = judged(q, m, b, {w: V[w] for w in ("cheap", "again") if w in V}, notes); f = os.path.join(run.folder, "flow", "grow", f"{k}.json"); os.makedirs(os.path.dirname(f), exist_ok=True); N = near(x["out"])
+    q.key = f"{k}~judge"; J = judged(q, m, b, {w: V[w] for w in ("cheap", "first" if one else "again") if w in V}, notes); f = os.path.join(run.folder, "flow", "grow", f"{k}.json"); os.makedirs(os.path.dirname(f), exist_ok=True); N = near(x["out"])
     out = {"shadow": {"credits": round(sum(cost.values()), 2), "by": cost, "seconds": secs}, "near": N, "stages": [[n, mean(near(o).values())] for n, o in x["stages"]], "caught": None if x["caught"] is None else len(x["caught"]), "left": len(x["left"]), "judged": J, "yard": yard, "learning": round(sum(C.credits(v, y) for z in (j, q) for y, v in z.paid_by.items()), 2)}
     safe.write_json(f, {**out, "video": run.name, "works": V, "manager said": x["caught"], "code still finds": x["left"], "stages": x["stages"]}); return out
 KEEPER = """You keep the short list of rules one worker of a video workshop has learnt from the owner's notes. You are given the list, and new notes with what was changed after them. Write each note as ONE general rule for the next videos: what he wants, not what this video was about; no title, name or subject of this video in it. At most 25 words.
@@ -519,11 +610,11 @@ def comes_back(works):
         for s in S: seen[s] = seen.get(s, 0) + 1
     return [s for s, n in seen.items() if n > 1][:8]
 def held(r, S, col=None):
-    """did the shadow of this video hold? No fault left that code can see, and the owner's stand-in would not write more notes on it than on a second Sonnet's work (without one: none).
+    """did the shadow of this video hold? No fault left that code can see, and the owner's stand-in would not write more notes on it than on Sonnet's own first version of the same video.
     col: one column of a table instead, held when it is as near to the approved one as the second Sonnet's was"""
     y = r.get("level") or {}; J = r.get("judged") or {}
     if col is not None: return y.get(col) is not None and r["near"].get(col, 0) >= y[col] - S["near"]
-    return not r["left"] and J.get("cheap") is not None and len(J["cheap"]) <= len(J.get("again") or [])
+    return not r["left"] and J.get("cheap") is not None and len(J["cheap"]) <= len(J.get("first") or J.get("again") or [])
 def decide(d, k, name, S):
     """after each video: does this step go over, stay, or go back?"""
     b = book(d, k); R = [r for r in b["runs"] if r["at"] > b["since"]]
@@ -535,10 +626,11 @@ def decide(d, k, name, S):
     L = [r for r in R if r.get("shadow")][-b["need"]:]; even = len(L) >= b["need"] and all(r["steady"] is not None and r["steady"] >= S["feel"] for r in L)
     if not even: b["why"] = (f"back on Sonnet, because of {b['back']}; since then " if b.get("back") else "") + (f"{len(L)} of {b['need']} videos compared" if len(L) < b["need"] else "his videos are not alike enough yet: " + ", ".join(f"{r['steady'] or 0:.2f}" for r in L)); return
     move = lambda **x: (b.pop("back", None), b.update(since=round(time.time(), 2), **x), of(d).setdefault("moves", []).append({"at": b["since"], "step": k, "to": x["who"], "parts": x["parts"], "why": x["why"]}))
-    if all(held(r, S) for r in L): why = f"as good as a second Sonnet in {len(L)} videos in a row, and the videos are alike"; move(who="cheap", parts=[], why=why); FS.line(d, f"{name}: goes over to small workers with Sonnet above ({why})"); return
+    y = [r["level"] for r in L if r.get("level")]; gap = mean([1 - mean(r["near"].values()) for r in L]); own = mean([1 - mean(v.values()) for v in y]); far = own is not None and gap > S["far"] * max(own, 0.02)
+    if all(held(r, S) for r in L) and not far: why = f"as good as a second Sonnet in {len(L)} videos in a row, and the videos are alike"; move(who="cheap", parts=[], why=why); FS.line(d, f"{name}: goes over to small workers with Sonnet above ({why})"); return
     P = [c for c in L[-1]["near"] if c not in ("rows", "text") and ": " not in c and all(held(r, S, c) for r in L)]; T = rows_of(next(iter(b["works"][-1]["out"].values()), "")); weight = lambda C_: sum(len(show(r.get(c, ""))) for r in T for c in C_)
-    if P and set(P) != set(b["parts"]) and T and weight(P) >= 0.25 * max(1, weight(T[0])) and len(P) < len([c for c in T[0] if not NAMES(c)]): why = f"these columns were as near as a second Sonnet's in {len(L)} videos"; move(who="sonnet", parts=P, why=why); FS.line(d, f"{name}: small workers fill {', '.join(P)} ({why})"); return
-    b["why"] = "the cheap way was not good enough in the last videos"
+    if S["parts"] and P and set(P) != set(b["parts"]) and T and weight(P) >= 0.25 * max(1, weight(T[0])) and len(P) < len([c for c in T[0] if not NAMES(c)]): why = f"these columns were as near as a second Sonnet's in {len(L)} videos"; move(who="sonnet", parts=P, why=why); FS.line(d, f"{name}: small workers fill {', '.join(P)} ({why})"); return
+    b["why"] = f"the cheap way is too far from the approved work: {gap:.2f}, a second Sonnet {own:.2f}" if far and all(held(r, S) for r in L) else "the cheap way was not good enough in the last videos: " + (next((x for r in reversed(L) for x in (r.get("judged") or {}).get("cheap") or []), "") or "code still found faults")[:160]
 def due(b, S):
     """is there a shadow beside this video? Always at first; an agent that did not go over in so many videos is looked at more seldom"""
     R = [r for r in b.get("runs") or [] if r["at"] > b.get("since", 0)]; k = next((i for i, r in enumerate(reversed(R)) if r.get("shadow")), 0); return sum(bool(r.get("shadow")) for r in R) < S["tries"] or k + 1 >= S["rest"]
@@ -617,7 +709,7 @@ def view(name):
         R = b["runs"]; share = [r["shadow"]["by"] for r in R if r.get("shadow")] + [r["by"] for r in R if r["who"] == "cheap" and r.get("by")]; total = sum(sum(x.values()) for x in share); sh = [r["shadow"]["credits"] for r in R if r.get("shadow")]
         out.append({"step": k, "agent": A.get(k.rsplit(".", 1)[0], {}).get("name", k), "who": b["who"], "parts": b["parts"], "why": b["why"], "need": b["need"], "price": {"sonnet": med([r["credits"] for r in R if r["who"] == "sonnet"]), "sonnet, the first version alone": med([r["first"] for r in R if r["who"] == "sonnet" and r.get("first")]), "cheap": med([r["credits"] for r in R if r["who"] == "cheap"]), "cheap, in the shadow": med(sh)},
                     "share of the Sonnet above": round(sum(x.get("sonnet", 0) for x in share) / total, 3) if total else None, "rules": len(b["rules"]), "learning": round(sum(r["learning"] for r in R), 1),
-                    "videos": [{"video": r["video"], "title": r["title"], "who": r["who"], "credits": r["credits"], "seconds": r["seconds"], "notes": r["notes"], "consistent": r["steady"], "learning": r["learning"], "near": mean((r.get("near") or {}).values()), "yardstick": mean((r.get("level") or {}).values()), "notes on the shadow": None if (L := (r.get("judged") or {}).get("cheap")) is None else len(L), "notes on a second Sonnet": None if (L := (r.get("judged") or {}).get("again")) is None else len(L), "manager caught": r.get("caught"), "held": held(r, S) if r.get("shadow") else None, **({"broke": r["broke"]} if r.get("broke") else {})} for r in R]})
+                    "videos": [{"video": r["video"], "title": r["title"], "who": r["who"], "credits": r["credits"], "seconds": r["seconds"], "notes": r["notes"], "consistent": r["steady"], "learning": r["learning"], "near": mean((r.get("near") or {}).values()), "yardstick": mean((r.get("level") or {}).values()), "notes on the shadow": None if (L := (r.get("judged") or {}).get("cheap")) is None else len(L), "notes on Sonnet": None if (L := (r.get("judged") or {}).get("first", (r.get("judged") or {}).get("again"))) is None else len(L), "manager caught": r.get("caught"), "held": held(r, S) if r.get("shadow") else None, **({"broke": r["broke"]} if r.get("broke") else {})} for r in R]})
     return {"name": d["name"], "on": S["on"], "settings": S, "agents": out, "moves": (d.get("grow") or {}).get("moves") or []}
 def readable(name):
     """the store, for a person"""
@@ -638,6 +730,6 @@ def switch(name, a):
         elif do in ("sonnet", "cheap"): k = str(a.get("step") or ""); b = (g.get("steps") or {}).get(k) or FS.bad("nothing is kept of this agent yet"); b.update(who=do, parts=[], why="by hand", since=round(time.time(), 2)); g.setdefault("moves", []).append({"at": b["since"], "step": k, "to": do, "why": "by hand"})
         else: FS.bad("do is on, off, set, sonnet or cheap")
         for k, v in (a.get("set") or {}).items():
-            if k not in SET or k == "on" or type(v) is not type(SET[k]) and not (isinstance(SET[k], float) and isinstance(v, int) and not isinstance(v, bool)) and not (k == "agents" and (v is None or isinstance(v, list))): FS.bad(f"there is no setting {k} like that")
+            if k not in SET or k == "on" or type(v) is not type(SET[k]) and not (isinstance(SET[k], float) and isinstance(v, int) and not isinstance(v, bool)) and not (k in ("agents", "shadows") and (v is None or isinstance(v, list))): FS.bad(f"there is no setting {k} like that")
             g[k] = v
     FS.change(name, fn, f"getting cheaper: {do}"); return view(name)

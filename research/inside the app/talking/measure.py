@@ -76,14 +76,18 @@ def state(v):
     F = json.load(open(os.path.join(V, v, "flow.json"), encoding="utf-8")); return (F.get("run") or F).get("state")
 def look_(v):
     """one video of the animator -> everything measured"""
-    L, T, F = load(v); C = code_at(v); r = {"video": v, "way": re.sub(r"^shots_|(_\d+)+$", "", v), "credits": sum(x["credits"] for x in L), "strong": sum(x["credits"] for x in L if x["model"] != "haiku"), "calls": len(L), "worked": sum(x["seconds"] for x in L), "wall": max((x["at"] for x in L), default=0) - min((x["at"] - x["seconds"] for x in L), default=0), "clashes": [x for x in T if "over" in x], "crossed": sum(n for x in L for k, n in x["heard"].items() if k not in ("plan", "places", "seconds")), "read": sum(sum(x["heard"].values()) for x in L), "again": sum(x["why"] not in ("first",) for x in L), "done": F["run"]["state"] if "run" in F else F.get("state")}
+    L, T, F = load(v); C = code_at(v, 0); end = next((x["at"] - x["seconds"] - 1 for x in L if x["why"] in ("seat", "note")), 9e99); L, T = [[x for x in q if x["at"] < end] for q in (L, T)]      # the making only: what a note cost and changed is told by notes.py
+    r = {"video": v, "way": re.sub(r"^shots_|(_\d+)+$", "", v), "credits": sum(x["credits"] for x in L), "strong": sum(x["credits"] for x in L if x["model"] != "haiku"), "calls": len(L), "worked": sum(x["seconds"] for x in L), "wall": max((x["at"] for x in L), default=0) - min((x["at"] - x["seconds"] for x in L), default=0), "clashes": [x for x in T if "over" in x], "crossed": sum(n for x in L for k, n in x["heard"].items() if k not in ("plan", "places", "seconds")), "read": sum(sum(x["heard"].values()) for x in L), "again": sum(x["why"] not in ("first",) for x in L), "done": F["run"]["state"] if "run" in F else F.get("state")}
     if C is None: return {**r, "facts": {}, "broken": 14}
     tr = trace(C); r["facts"] = facts(tr); r["broken"] = sum("error" in x for x in tr.values()); r["errors"] = {n: x["error"] for n, x in tr.items() if "error" in x}
     import flow_block_mc as X; S, P = X.shots({"plan": PLAN}), ["yard", "bakery"]; G = X.films([{"id": i, "code": c} for i, c in C.items()], S, P); r["notes"] = sum(len(x.get("notes") or []) for x in G.values()); r["pace"] = {i: round(st.median(x["pace"]), 3) for i, x in G.items() if x.get("pace")}; r["film"] = G
     ends = [X.together(x["seen"][str(max(map(int, x["seen"])))]) for x in G.values() if x.get("seen")]; face = [next((v for n, v in e.items() if n.endswith("'s face")), None) for e in ends]; r["face"] = sum(v is not None and X.whole(v) > .6 for v in face); return r
 if __name__ == "__main__":
     A = sys.argv[1:]; full = "--facts" in A; js = A.pop(A.index("--json") + 1) if "--json" in A else None; A = [a for a in A if not a.startswith("--")]; import flow_tools
-    R = [look(v) for v in sorted(os.listdir(V)) if v.startswith("shots") and state(v) == "finished" and (not A or any(a in v for a in A)) and os.path.isfile(os.path.join(V, v, "flow", "ledger.jsonl"))]; W = {}
+    from concurrent.futures import ProcessPoolExecutor
+    N_ = [v for v in sorted(os.listdir(V)) if v.startswith("shots") and state(v) == "finished" and (not A or any(a in v for a in A)) and os.path.isfile(os.path.join(V, v, "flow", "ledger.jsonl"))]
+    with ProcessPoolExecutor(4) as p: R = list(p.map(look, N_))
+    W = {}
     for r in R: W.setdefault(r["way"], []).append(r)
     print(f"{'way':<14}{'n':>3}{'facts right':>14}{'broken':>8}{'notes':>7}{'faces':>7}{'credits':>9}{'strong%':>9}{'seconds':>9}{'calls':>7}{'handed':>9}{'clashes':>8}   facts of each run")
     m = lambda L, k: st.mean(x[k] for x in L)

@@ -296,7 +296,7 @@ WAYS = {
     "line_review": "the contract, one after the other, and a strong reviewer who sends faults back once",
 }
 def way(name, job, strong="sonnet", cheap="haiku", safe=True, log=False):
-    """the block of small workers that does this job, talking in this way. safe: with the ladder (a piece that stays wrong goes to the strong model); log: a worker writes the change log too"""
+    """the block of small workers that does this job, talking in this way. safe: a table that stays wrong after one repair goes to the strong model (about 35 credits a table). Never the whole job: over a few small faults that cost 336 to 458 credits in two real runs, about as much as the strong model alone; log: a worker writes the change log too"""
     if name not in WAYS: raise ValueError(f"there is no way '{name}'; there are: {', '.join(WAYS)}")
     F, X, R, main = job["free"], job["fixed"], job["resources"], job["main"]; rung = {"rescue": strong if safe else None}
     def step(r, reads, model=None, **k):
@@ -336,4 +336,28 @@ def way(name, job, strong="sonnet", cheap="haiku", safe=True, log=False):
         if name == "round": S += [step({**r, "id": r["id"] + "_fit", "works": r["works"] + "\n\nTHE SECOND ROUND. You made your table without having seen the others'. Now you see all of them. Change your own table where it does not fit theirs: a name that is not there, a place that is taken, a moment that does not agree, something that is not seen. Give only the rows you change, whole; when all fits, give an empty table.", "checks": [], "example": None}, [*r["needs"], *(q["id"] for q in D)], into=r["id"], beside=True if k else None) for k, r in enumerate(D)]
         S += X["join"]
         if name in ("line_check", "side_review", "line_review"): seen = [x for x in rest if x["id"] == "seen"]; S += seen; rest = [x for x in rest if x not in seen]; S.append(ask_faults("review", job["review"], cheap if name == "line_check" else strong, [main, *(r["id"] for r in D), *(x["id"] for x in seen)], D, 1))
-    return {"name": name, "steps": S + rest, "checks": checks, "whole": strong if safe else None, "seat": strong if name == "manager" else cheap, "gives": job["gives"]}
+    return {"name": name, "steps": S + rest, "checks": checks, "whole": None, "seat": strong if name == "manager" else cheap, "gives": job["gives"]}
+
+# THE CHOICE, measured on 25 December 2026 (research/inside the app/talking/REPORT.md): two agents, 16 ways, 197 runs in the app. A row holds when all it names is so; the first one that
+# holds is taken. "guess": no run stands behind it. A new agent needs only its own "about" (engine/block_jobs.py); a new finding is a new row here, no code.
+#   shares   "space and time" = what one decides depends on what another decided (camera and things) | "nothing" = the parts could be made without each other (cut, height, colour of words)
+#   makes    "chosen" = from known things and words | "drawn" = something new has to look right
+#   checked  "code" | "code and eyes" | "eyes"
+#   phase    "building" = the result is still wrong or new: the dearer way is allowed | "steady" = it is right already, now it has to be cheap
+#   kit      False = no code joins the tables yet: a contract cannot be used
+CHOICE = [
+    {"if": {"kit": False, "phase": "building"}, "way": "one", "because": "without a join by code the strong model alone kept most: 26.8 of 27 facts, 425 credits"},
+    {"if": {"kit": False}, "way": "one_cheap", "because": "without a join, one cheap worker alone kept as much as a chain of notes (23 of 27) for 20 credits instead of 51, and the user's notes arrived 6 of 6"},
+    {"if": {"makes": "drawn"}, "way": "line_lead", "because": "the strong model makes the first table, the others follow it", "guess": True},
+    {"if": {"phase": "building", "checked": "eyes"}, "way": "line_review", "because": "only the strong reviewer named faults nobody had written a check for; each of them can become a check", "guess": True},
+    {"if": {"phase": "building"}, "way": "line_lead", "because": "only the first, deciding table is dear: shots 27 of 27 facts in 3 of 3 runs (190 credits), subtitles 0 faults in 5 of 5 (34 credits)"},
+    {"if": {"shares": "nothing"}, "way": "side", "because": "subtitles: 1.0 faults for 7 credits in 40 seconds; seeing each other's work did not help"},
+    {"if": {}, "way": "line", "because": "shots: 26.3 of 27 facts for 29 credits, no strong model; a cheap reviewer behind it cost 11 more and brought nothing that could be measured"},
+]
+def choose(about, phase="steady", kit=True):
+    """-> the row of CHOICE that fits a job: {way, because, guess?}"""
+    know = {**(about or {}), "phase": phase, "kit": kit}; return next(r for r in CHOICE if all(know.get(k) == v for k, v in r["if"].items()))
+def pick_way(about, phase="steady", kit=True): return choose(about, phase, kit)["way"]
+def block_for(job, phase="steady", **k):
+    """the one line an agent needs: "block": block_design.block_for(block_jobs.JOBS["shots"], "building")"""
+    return way(pick_way(job["about"], phase, kit=bool(job.get("fixed"))), job, **{"safe": phase == "building", **k})      # steady: what is still wrong after one repair is told, not paid for

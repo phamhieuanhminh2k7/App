@@ -115,6 +115,7 @@ class Worker:
                "--tools", "", "--mcp-config", json.dumps(mcp), "--strict-mcp-config", "--setting-sources", "", "--disable-slash-commands", "--no-session-persistence", "--max-turns", str(a.get("turns") or 24)]
         if tools: cmd += ["--allowedTools", ",".join(tools)]
         env = environment(); env.update(MCP_TOOL_TIMEOUT="7200000", ENABLE_TOOL_SEARCH="0", CLAUDE_CODE_DISABLE_AUTO_MEMORY="1")
+        if a.get("think") is not None: env.update({"CLAUDE_CODE_DISABLE_THINKING": "1", "MAX_THINKING_TOKENS": "0"} if not a["think"] else {"CLAUDE_CODE_DISABLE_ADAPTIVE_THINKING": "1", "MAX_THINKING_TOKENS": str(a["think"])})      # the number alone changes nothing on Sonnet 5.6: it thinks as much as it finds right (measured 25 December)
         if a.get("few"): env["DISABLE_PROMPT_CACHING"] = "1"                  # asked once or twice (engine/flow_work.py): keeping its text to be read again costs double and is hardly read. Measured 25 December: 231 of the final reviewer's 252 credits were that
         if lean:                                                               # no project files, no side traffic, no thinking on Haiku, nothing written down to be read again (writing costs double)
             env.update(CLAUDE_CODE_DISABLE_CLAUDE_MDS="1", CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC="1", DISABLE_PROMPT_CACHING="1")
@@ -148,7 +149,7 @@ class Worker:
             try: o = json.loads(l)
             except ValueError: continue
             if o.get("type") == "result":
-                self.asked = 0
+                self.asked = 0; self.thought = (((o.get("usage") or {}).get("output_tokens_details") or {}).get("thinking_tokens"))      # of what it wrote, how much was thinking
                 self.worth = o.get("total_cost_usd") or self.worth; m = list((o.get("modelUsage") or {}).values())
                 if m: self.use = {"new": sum(x.get("cacheCreationInputTokens", 0) + x.get("inputTokens", 0) for x in m), "read": sum(x.get("cacheReadInputTokens", 0) for x in m), "out": sum(x.get("outputTokens", 0) for x in m)}
                 self.settled, self.parts, self.part = (self.worth, dict(self.use)), {}, None

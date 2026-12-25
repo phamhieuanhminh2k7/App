@@ -47,7 +47,7 @@ def s01(f,s):
 def s02(f,s):
     x=X1+Q*(f-w(1,5)); s.move((x,G+1,0)); t=lin(f,w(1,5)-2,w(2,0)-2)
     boat(s,(x,G+.02,0),ph=f*.55,pitch=3+2*math.sin(f*.55)); spray(s,f,x,18); wind(s,f,x)
-    c=cam((x+2.6-2.8*smooth(t),G+1.2,-6.0+.5*t),(x-.1,G+1.0,0),600,50,jit(f,.02))
+    c=cam((x+3.8-2.4*smooth(t),G+1.3,-4.9-.6*t),(x-.1,G+1.0,0),600,50,jit(f,.02))
     lab(f,"261.8 km/h",(x,G+2.35,0),w(1,5),c,50,1.35); return c,50
 # ---------------------------------------------------------------- 2 on foot
 X2=X+50
@@ -126,7 +126,7 @@ def cart(s,x,y=0,face="normal",z=0,**pose):
     s.move((x,G+1,z)); s.twin("m",(x-.05,G+.30,z),face,yaw=-90,**pose)
     if "cart" not in s.made:
         s.raw("cart",[f"summon item_display {x} {G+.05} {z} {{Tags:[\"ot2\",\"ot2_ca\"]}}",f"summon minecart {x} {G+.05} {z} {{Tags:[\"ot2\",\"ot2_cart\"],NoGravity:1b,Rotation:[90f,0f]}}","ride @e[tag=ot2_cart,limit=1] mount @e[tag=ot2_ca,limit=1]"])
-    s.tp("ca",(x+.5,G+.05,z),0)
+    s.tp("ca",(x-.45,G+.05,z),0)
 @shot(w(5,6),"s10",11300,(X5,-59,0))
 def s10(f,s):
     a=w(5,6); x=X5+.2667*(f-a); t=lin(f,a,w(6,0)-2); up=ss(f,w(5,8),w(5,8)+10); cart(s,x,face="happy" if f<w(5,10) else "wide",la=25+135*up+8*math.sin(f*.6)*up,ra=25+135*up+8*math.sin(f*.6+1)*up,lo=8+14*up,ro=8+14*up,lean=6*math.sin(f*.3),hp=-8*up)
@@ -172,10 +172,12 @@ def s14(f,s):
     return cam((x+.02,G+1.62+j[0],j[1]),(x+5,G+.75,0),600,72),72
 @shot(w(8,5)-1,"s15",3000,(X+400,-59,0))
 def s15(f,s):
-    a=w(8,5)-1; m=(a+w(9,0)-2)/2-1; x=X+400+Q*(f-m); s.move((x,G+1,0))
+    a=w(8,5)-1; m=a+22; x=X+400+Q*(f-m); s.move((x,G+1,0))
     boat(s,(x,G+.02,0),ph=f*.55,pitch=3); spray(s,f,x,18,power=1.6)
-    t=smooth((f-m+7)/14); tx=X+400+(-9+20*t)
-    return cam((X+401.5,G+.45,-3.2),(tx,G+1.0,0),580,66,shake(f,round(m),.2,12)),66
+    # low beside the track: the boat grows out of the distance, passes, and the camera swings after it
+    ax=X+400+max(-30,min(x-X-400,60))
+    fov=round(keys(f,(a,34),(m-7,40),(m-1,68),(m+5,60),(m+13,40)))
+    return cam((X+400.8,G+.75,-3.0),(ax,G+.95,0),560,fov,shake(f,m,.2,12)),fov
 # ---------------------------------------------------------------- 9 eighty-one
 X9=X+330
 SP=sorted([(i,j) for i in range(9) for j in range(9)],key=lambda q:(max(abs(q[0]-4),abs(q[1]-4)),math.atan2(q[1]-4,q[0]-4)))
@@ -214,6 +216,6 @@ def s19(f,s):
     boat(s,(x,G+.02+.03*math.sin(f*1.3),0),ph=f*.55,pitch=2+2*math.sin(f*.55),roll=1.2*math.sin(f*.8),hy=0); spray(s,f,x,18); wind(s,f,x,12,near=2.6)
     pig(s,x,y=.27,back=.76,yaw=-90,head=-90-85*ss(f,w(11,5),w(11,6)+4))
     an=math.radians(keys(f,(a,8),(b-6,14),(b+14,112))); R=3.3-.2*r-.75*z
-    m=V(x+.15-1.15*r,G+1.15-.1*r,0)
+    m=V(x+.15-.72*r,G+1.15-.1*r,0)
     return cam((m[0]+R*math.cos(an),G+1.15+.75*r-.25*z,-R*math.sin(an)),m,560,55,jit(f,.02)),55
 SH.sort(key=lambda q:q[0])

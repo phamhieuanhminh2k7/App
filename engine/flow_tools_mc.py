@@ -240,6 +240,7 @@ class Shot:
         if e[1] < G + .1: self.notes.append("the camera stands under the ground")
     def shoot(self, fit, side=0, up=8, fov=45, zoom=1.0, top=110, bottom=1215, shake=(0, 0)):
         """the camera that shows all points of fit as large as the picture allows, between the lines top and bottom (pixels of 1280)"""
+        if ROW[0]: bottom = min(bottom, round((ROW[0] - 5) / 100 * H)); top = min(top, bottom - 300)      # the owner, 25 December: the subtitles changed their row and crossed the figure's body
         P = [self.w(p) for p in fit]; self.aim = sum(P) / max(1, len(P))
         if len(P) < 2: raise ValueError("fit needs at least two points: the corners of what has to be in the picture")
         fov = int(round(clamp(fov, 30, 100))); K = H / 2 / math.tan(math.radians(fov * 1.1 / 2)); z = clamp(zoom, .2, 6); cy = (top + bottom) / 2; x0, x1 = -310 * z / K, 310 * z / K; y1, y0 = (H / 2 - cy + (bottom - top) / 2 * z) / K, (H / 2 - cy - (bottom - top) / 2 * z) / K
@@ -327,7 +328,11 @@ def run_place(code, name, i):
     if not p.c: raise Bad(f"place_{name} builds nothing")
     if len(p.c) > 9000: raise Bad(f"place_{name} is too much: {len(p.c)} commands")
     return {"cmds": p.c}
-def run_shot(code, n, i, first, last, nums):
+ROW = [None]                                                                  # the row (in % from the top) that belongs to the subtitles, when the kind has a fixed one: what a camera shows as a whole ends above it
+def run_shot(code, n, i, first, last, nums, row=None):
+    global BAND
+    ROW[0] = row
+    if row: BAND = (round((row - 4) / 100 * H), round((row + 4) / 100 * H))
     g = dict(NAMES); exec(guard(code), g); f = next((g[k] for k in (f"shot_{n:02d}", f"shot_{n}") if callable(g.get(k))), None)
     if not f: raise Bad(f"there is no function shot_{n:02d}(f, s)")
     s = Shot(i); out = []; poses = []; seen = {}; pace = []; was = None
@@ -347,7 +352,7 @@ def run_shot(code, n, i, first, last, nums):
 def child():
     q = json.load(open(sys.argv[2], encoding="utf-8")); out = []
     for j in q:
-        try: out.append(run_place(j["code"], j["name"], j["i"]) if j["do"] == "place" else run_shot(j["code"], j["n"], j["i"], j["first"], j["last"], j.get("nums")))
+        try: out.append(run_place(j["code"], j["name"], j["i"]) if j["do"] == "place" else run_shot(j["code"], j["n"], j["i"], j["first"], j["last"], j.get("nums"), j.get("row")))
         except RecursionError: out.append({"error": "it calls itself without end"})
         except Exception as e: out.append({"error": why(e)[:600]})
     json.dump(out, open(sys.argv[3], "w", encoding="utf-8"))
@@ -427,7 +432,7 @@ def awake():
     f = os.path.join(HOME, GAME, "run", "film", "status.txt"); s = open(f, encoding="utf-8").read().strip() if os.path.isfile(f) else ""
     if not s: raise Broke(f"the game '{GAME}' that films is not running: start it (see the skill minecraft-film)", True)
     return mc_film
-SILENT = ("Modified entity", "Summoned", "Teleported", "Killed", "Successfully", "Set the", "Changed the", "Placed", "ame rule", "amerule", "game mode", "weather", "Nothing changed", "No entity was found", "Rotated", "Changing", "is already", "tick rate", "is running", "is not frozen", "Could not set the block", "No blocks were filled", "Marked", "Unmarked", "biome", "app_mc-", "No chunks", "Can't keep up", "Saving", "Removed", "force load", "Failed to place feature", "Replaced 1 slot", "The base value for attribute", "were removed", "[Server]", "to time marker")
+SILENT = ("Modified entity", "Summoned", "Teleported", "Killed", "Successfully", "Set the", "Changed the", "Placed", "ame rule", "amerule", "game mode", "weather", "Nothing changed", "No entity was found", "Rotated", "Changing", "is already", "tick rate", "is running", "is not frozen", "Could not set the block", "No blocks were filled", "Marked", "Unmarked", "biome", "app_mc-", "No chunks", "difficulty", "Can't keep up", "Saving", "Removed", "force load", "Failed to place feature", "Replaced 1 slot", "The base value for attribute", "were removed", "[Server]", "to time marker")
 def complaints(mark):
     """what the game did not like between the two marks of a job"""
     time.sleep(1.2)
@@ -436,11 +441,11 @@ def complaints(mark):
     i, j = t.rfind(mark + "-A"), t.rfind(mark + "-B")
     if i < 0 or j < i: return []
     L = [re.sub(r"^\[[^\]]*\] \[[^\]]*\] (\([^)]*\) )?(System chat: |\[System\] \[CHAT\] )?", "", l) for l in t[i:j].splitlines()[1:]]; L = [l for l in L if l.strip() and not any(o in l for o in SILENT)]; return list(dict.fromkeys(l[:160] for l in L))[:6]
-RULES = ["gamemode spectator @a", "tick unfreeze", "tick rate 20", "gamerule advance_time false", "gamerule advance_weather false", "gamerule spawn_mobs false", "weather clear"]
+RULES = ["gamemode spectator @a", "tick unfreeze", "tick rate 20", "gamerule advance_time false", "gamerule advance_weather false", "gamerule spawn_mobs false", "difficulty easy", "weather clear"]
 def filmed(mc, r, i, out, size, name, still=False, wait=900):
     """one shot, compiled already -> the game's last word, what it complained of"""
     X, Z = middle(i); mark = f"app_mc-{name}-{int(time.time() * 10)}"; F = r["frames"]; off = [f"tp @e[tag={TAG}] {X} {G - 40} {Z}", f"kill @e[tag={TAG}]"]; os.makedirs(out, exist_ok=True)
-    fr = [{"cmd": [f"say {mark}-A", *RULES, *off, f"execute positioned {X} {G} {Z} run kill @e[type=item,distance=..75]", f"time set {r['tod']}"], "cam": F[0]["cam"], "fov": F[0]["fov"], "settle": 20}, {"cmd": r["made"], "settle": 5}, {"cmd": F[0]["cmds"], "settle": 30}] + ([] if still else [{"cmd": ["tick rate 40"], "settle": 4}])      # the film itself twice as fast: everything in it is placed by hand, nothing waits for the game's clock
+    fr = [{"cmd": [f"say {mark}-A", *RULES, "tick rate 40", *off, f"execute positioned {X} {G} {Z} run kill @e[type=item,distance=..75]", f"time set {r['tod']}"], "cam": F[0]["cam"], "fov": F[0]["fov"], "settle": 20}, {"cmd": r["made"], "settle": 5}, {"cmd": F[0]["cmds"], "settle": 30}]      # the game's clock twice as fast: everything in it is placed by hand, nothing waits for the game's clock
     fr += [{"cmd": x["cmds"], "cam": x["cam"], "fov": x["fov"], "settle": 6 if still else 2, "file": f"f{x['f']:05d}.png"} for x in F] + [{"cmd": off + ["tick rate 20", "time set noon", f"say {mark}-B"], "settle": 3}]
     word = mc.run(fr, out, size=size, wait=wait, name=name, game=GAME)
     if not word.startswith("done"): raise Broke(f"the game did not film {name}: {word[:200]}")
@@ -491,6 +496,7 @@ def session():
 def raw_of(job, name): return os.path.join(RAW, f"{slot_of(job):03d} {name}")
 def folder(job): d = os.path.join(job.run.folder, "flow", "mc"); os.makedirs(d, exist_ok=True); return d
 def quick(job): return QUICK or any('"film": "quick"' in (x.get("text") or "") for a in job.run.skill["agents"] for x in a["fixed"])      # the numbers of the kind say it: filmed at the video's own size (twice as fast) while it may still change; "film": "fine" films it large and shrinks it
+def fixed_row(job): m = next((m for a in job.run.skill["agents"] for x in a["fixed"] if (m := re.search(r'"sub_fixed": *(\d+)', x.get("text") or ""))), None); return int(m[1]) if m else None
 def frames_of(job): return os.path.join(HOME, "out", "app run", f"{slot_of(job):03d} {os.path.basename(job.run.folder)}")
 
 # ---------- the tools ----------
@@ -535,12 +541,13 @@ def rows_of(job, code=None):
         if len(D) > 1: by.update(D); continue
         for m in re.finditer(r"^def shot_0*(\d+)\(", c, re.M): by.setdefault(int(m[1]), c)
     if LAST: S = [s for s in S if s["last"] <= LAST]
+    row = fixed_row(job)
     if not S: raise Broke("there is no shot plan to work from", True)
-    for s in S: s["i"] = slot_of(job) * 100 + (P.index(s["place"]) if s["place"] in P else 0); s["code"] = by.get(s["n"], ""); s["h"] = hashed(KIT + "b" * bool(re.search(r"sunset|dusk|night", s["code"])), s["i"],      # b: in the evening things carry light of their own, else gold is brown
+    for s in S: s["i"] = slot_of(job) * 100 + (P.index(s["place"]) if s["place"] in P else 0); s["row"] = row; s["code"] = by.get(s["n"], ""); s["h"] = hashed(KIT + (f"r{row}" if row else "") + "b" * bool(re.search(r"sunset|dusk|night", s["code"])), s["i"],      # b: in the evening things carry light of their own, else gold is brown
                                                                                                      built.get(s["place"]), s["first"], s["last"], s["code"])
     return S
 def run_all(S, stills=0):
-    J = [{"do": "shot", "code": s["code"], "n": s["n"], "i": s["i"], "first": s["first"], "last": s["last"]} for s in S]; R = compiled(J) if J else []
+    J = [{"do": "shot", "code": s["code"], "n": s["n"], "i": s["i"], "first": s["first"], "last": s["last"], "row": s.get("row")} for s in S]; R = compiled(J) if J else []
     if stills:                                                                 # every picture is worked out first, so an error anywhere is found; then only the stills
         K = [k for k, r in enumerate(R) if "error" not in r]
         for k in K: a, b = S[k]["first"], S[k]["last"]; J[k]["nums"] = sorted({round(a + (b - a) * q / (stills - 1)) for q in range(stills)})

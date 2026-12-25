@@ -33,13 +33,14 @@ GR = groups(); CAM = {}
 for s in Q.SH:
     sc = Scene(s.o, s.light)
     for f in range(s.a, s.b + 1): CAM[f] = s.draw(f, sc)
+SUB = 640                                               # the middle of the subtitles (was 778)
 def paint(f, src=None):
     im = Image.open(src or f"{OUT}/full/f{f:05d}.png").convert("RGB"); d = ImageDraw.Draw(im); c, fov = CAM[f]
     for l in Q.LAB.get(f, []):
         if l[0] == "text":
             _, p, s, k, *col = l
             if k <= .05: continue
-            t = write(s, 6.4 * k, col[0] if col else "white"); x, y = project(c, fov, p); x = clamp(x, t.width / 2 + 24, 696 - t.width / 2); y = clamp(y, 150, 1100); y = 680 if 680 < y < 870 else y; im.paste(t, (round(x - t.width / 2), round(y - t.height / 2)), t)
+            t = write(s, 6.4 * k, col[0] if col else "white"); x, y = project(c, fov, p); x = clamp(x, t.width / 2 + 24, 696 - t.width / 2); y = clamp(y, 150, 1100); y = SUB + 98 if SUB - 100 < y < 870 else y; im.paste(t, (round(x - t.width / 2), round(y - t.height / 2)), t)
         else:
             _, a, b, s = l; (x0, y0), (x1, y1) = project(c, fov, a), project(c, fov, b); n = math.hypot(x1 - x0, y1 - y0)
             if n < 6: continue
@@ -52,7 +53,7 @@ def paint(f, src=None):
             im.paste(t, (round(clamp(q[0], 10, 710 - t.width)), round(q[1])), t)
     for a, b, s in GR:
         if a <= f < b:
-            k = 1 + .16 * max(0, 1 - (f - a) / 4); px = min(8.0, 640 / (len(s) * 6)) * k; t = write(s, px); im.paste(t, (360 - t.width // 2, 778 - t.height // 2), t)
+            k = 1 + .16 * max(0, 1 - (f - a) / 4); px = min(8.0, 640 / (len(s) * 6)) * k; t = write(s, px); im.paste(t, (360 - t.width // 2, SUB - t.height // 2), t)
     im.save(f"{OUT}/done/f{f:05d}.png", compress_level=1); return f
 if __name__ == "__main__":
     os.makedirs(OUT + "/done", exist_ok=True); missing = [f for f in range(1, END + 1) if not os.path.exists(f"{OUT}/full/f{f:05d}.png")]; print("missing", missing[:20], len(missing)); assert not missing

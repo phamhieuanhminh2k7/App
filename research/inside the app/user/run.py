@@ -80,3 +80,9 @@ if __name__ == "__main__":  # noqa
             if new != x["instructions"] or fx != x["fixed"]: ops.append({"op": "agent.set", "id": x["id"], "set": {"instructions": new, "fixed": fx}})
         print(call("/flow/skill", {"name": N, "ops": ops})["ok"] if ops else "nothing new", [o["id"] for o in ops])
     elif do == "end": import signal; os.kill(json.load(open(note, encoding="utf-8"))["pid"], signal.SIGTERM)
+    elif do == "row_fixed":                                                    # the owner's note: one row for every subtitle of every video
+        sys.path.insert(0, os.path.join(APP, "engine")); os.environ["APP_NOTE"] = note; import flow_skill as FS; ops = []
+        for x in FS.read(N)["agents"]:
+            if x["id"] in ("subtitles", "animator", "fx_maker"): ops.append({"op": "agent.set", "id": x["id"], "set": {"fixed": [f for f in x["fixed"] if f["name"] != "THE ROW"] + [{"name": "THE ROW", "text": f"{a[0]} (% of the picture from the top): there stands every subtitle, in every shot of every video"}]}})
+            if x["id"] == "cutter": ops.append({"op": "agent.set", "id": "cutter", "set": {"fixed": [{"name": "The numbers of this kind", "text": json.dumps({**json.loads(x["fixed"][0]["text"]), "sub_fixed": int(a[0]), "sub_y": int(a[0])})}]}})
+        r = call("/flow/skill", {"name": N, "ops": ops}); print(r["ok"], r.get("why", ""))

@@ -1,0 +1,46 @@
+what_your_inventory_really_weighs ['animator.0']
+the_fastest_thing_is_a_rowing_boat ['animator.0']
+{
+ "agent": "Animator",
+ "rules": 10,
+ "price of the first version": [
+  2697.2,
+  2448.4
+ ],
+ "shadow": {
+  "credits": 97.91,
+  "by": {
+   "haiku": 87.84,
+   "sonnet": 10.07
+  },
+  "seconds": 747.8
+ },
+ "learning": 158.55,
+ "near": 0.652,
+ "yardstick": null,
+ "consistent": 0.696,
+ "code still finds": [
+  "Shot 6: the label \"1 SECOND\" is cut by the edge of the picture or outside it",
+  "Shot 8: the main thing \"he\" is never larger than 7% of the width and 6% of the height: bring the camera nearer (fit only round it) or make more of it",
+  "Shot 10: the main thing \"r0\" is never larger than 4% of the width and 2% of the height: bring the camera nearer (fit only round it) or make more of it",
+  "Shot 11: the log says the main thing is \"cart\", but no thing of that name is on the picture; there are: m8, m8_t",
+  "Shot 12: the camera is too fast (3.79 pictures a second, at most 0.9)",
+  "Shot 13: the camera is too fast (3.34 pictures a second, at most 0.9)"
+ ],
+ "judge": {
+  "cheap": [
+   "At 1004-1032 the pig fills the whole frame and hides the man, so his look over the shoulder and his flinch can't be seen.",
+   "At 982-1003 the pig sits across the man's body and sticks out of his chest, so the two don't read as two riders in two seats.",
+   "At 459-515 the minecart and the man riding it are not in the picture, and the '1 SECOND' label runs off the right edge.",
+   "At 355-413 the sprinting man enters from the right edge and slides out at the left until he is gone, and the iron pieces read as plain boxes rather than armour being put on.",
+   "At 304-354 the sprinting man is a tiny speck in the middle of the picture, so I can't see him run or see the ground pass him.",
+   "At 245-257 the '1 SECOND' label and its line are cut off by the left edge and are lost.",
+   "At 645-706 the 'BLUE ICE' label is cut at the right edge, and the boat shoots out of the picture, leaving it without the boat or the man from about 695.",
+   "At 890-928 the '1 SECOND' label is cut by the left edge and the man is not in the picture to see the wall become the tower.",
+   "At 946-981 the man's fall can't be seen because the camera holds the whole tower and he is lost from the picture.",
+   "At 414-458 the man and the rail in his hand are far too small to make out, and by the end only his head shows.",
+   "At 780-804 the ducking man and the boat are tiny and pushed against the left edge."
+  ]
+ },
+ "broke": null
+}

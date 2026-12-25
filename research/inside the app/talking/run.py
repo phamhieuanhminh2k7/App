@@ -44,7 +44,7 @@ def skill_of(job, w, safe, log):
     import flow_skill as FS, block_design as D, block_jobs as J
     j = J.JOBS[job]; b = D.way(w, j, safe=safe, log=log); n = f"{job} {w}" + (f" {TAG}" if TAG else "") + (" safe" if safe else "")
     d = {"resources": [RES(x, x.capitalize().replace("_", " "), type="variable", about=ABOUT.get(x, "")) for x in j["resources"]] + [RES(g, g.capitalize().replace("_", " ")) for g in j["gives"]],
-         "agents": [{"id": "worker", "name": {"shots": "Animator", "subtitles": "Subtitles"}[job], "kind": "one", "model": "sonnet", "reads": j["resources"], "steps": [{"works": ["make it"], "gives": list(j["gives"]), "block": b}], "instructions": "", "x": 0, "y": 0, "breaks": "stop"}]}
+         "agents": [{"id": "worker", "name": {"subtitles": "Subtitles"}.get(job, "Animator"), "kind": "one", "model": "sonnet", "reads": j["resources"], "steps": [{"works": ["make it"], "gives": list(j["gives"]), "block": b, **({"check": "ms_anim"} if job == "minecraft shots" else {})}], "instructions": "", "x": 0, "y": 0, "breaks": "stop"}]}
     for f in [FS.path(n)]: os.path.isfile(f) and os.remove(f)                  # only in the test copy's own folder
     FS.new(n, d); return n, j
 def one(job, w, k, name, j, start_at=0):

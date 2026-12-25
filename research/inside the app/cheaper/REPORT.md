@@ -1,63 +1,87 @@
 # How a workflow gets cheaper from video to video (lead 2, 25 December 2026)
 
-State 09:20: the mechanism stands in the engine; ten videos of one kind have run through it with real models, on Sonnet, with shadows. The usage limit stopped
-the work at 09:09 (free again at 11:00). **The switch itself has not yet happened with real models**; it has only been checked with played workers.
+State 13:15. The whole road runs in the engine with real models: store, shadow, switch, way back. For lead 1's real agents read `FOR THE USER RUN.md`.
 
-## The answer in four lines
-1. The first saving is not a cheaper model. It is the notes that do not have to be written again: with a store the user's notes fell from 5 a video to 0 or 1, and with them the price from 181-299 to 96-131 credits and the time from 2.2 to about 1 minute. Without a store, on the same ten topics, nothing fell (172-236 credits, 4 to 6 notes in every video).
-2. The second saving is the cheap way: one Haiku, code that counts, and a Sonnet above that reads only a table. For the shot plan it was accepted as often as Sonnet (9 of 10) for 8 credits instead of 28.
-3. Each job gets there at its own time: the plan yes, the script nearly (8 of 10 against 10 of 10), the subtitles not (1 to 4 of 10 against 10 of 10). They stay on Sonnet, and the app must see that by itself.
-4. More Haiku workers, or a Sonnet above that reads everything, cost more and were not better.
+## The answer
+1. **The saving that is proven is the store, not the cheaper model.** The user's notes fall from 5 or 6 a video to mostly 0 or 1, because rules, numbers and approved works are there before the work begins. In two of three roads the price fell with them to about half (`learn` 181 to about 100 credits, `real2` 152 to about 85) and the time from 2 minutes to under 1. In the third (`real`) notes fell to 1 to 3 and the price did not. Without a store nothing fell in ten videos.
+2. **The cheap way is there, but it seldom earns its place.** One Haiku, code that counts, a Sonnet above that reads only a table. The shot plan was accepted as often as Sonnet's (9 of 10) for 8 credits instead of 28 in the bench; on the road it went over once, and the first note brought it back.
+3. **Each job gets there at its own time:** plan first, script nearly, subtitles not.
+4. More Haiku workers, or a Sonnet above that reads everything, cost more and were not clearly better.
 
 ## The road
 **A video is finished** (`Grower`, a thread of its own; the next video never waits).
-**-> The shadow.** From the second video on, each agent that is one Sonnet and writes texts has its job done once more the cheap way, from the same inputs, knowing only the earlier videos. One Haiku makes it; code holds it against the rules and habits; a Haiku fixer mends what code found; a Sonnet above reads a table (rules, numbers, faults), not the work. Nothing of it is used. For the first three shadows a second Sonnet does the job too.
-**-> The comparison.** Code compares field by field with the approved work. Then someone who knows only the store writes the notes the owner would write, on each of the two alone. The shadow held when it gets no more notes than the second Sonnet. Where there are pictures, code makes stills and a Haiku watcher looks (built, checked with played workers only: no agent has handed in its stills yet).
-**-> The store.** Kept per agent, in the project's own file: the last 3 approved works, what the notes changed in them (the change log), the notes as short general rules, what comes back word for word. Code counts the work before and after the note, so the rule says a number ("The first sentence has at most 6 words") and mostly carries a check. *Habits* need no note: numbers in which three approved videos are alike are told and held. It also lets go: rules that say the same are joined, at most 10 stay, and a rule that approved work breaks twice goes.
-**-> The switch.** Two shadows in a row held (**2 is a guess**) AND the approved videos are alike (at least 0.75, **a guess**): from the next video on the cheap way does it. If only some columns of a table hold, only those go over: Sonnet leaves them open, a small worker fills them.
-**-> The way back.** Your note on cheap work: at once, and Sonnet does the note. Or the work leaves the usual feel, or the small workers do not get through two videos in a row. It says why, and the next switch needs one good video more. An agent that does not go over in six videos gets a shadow only every third video, so learning does not cost for ever.
+**-> The shadow.** From the second video on, an agent that is one Sonnet and writes texts has its job done once more the cheap way, from the same inputs, knowing only the earlier videos. A Haiku makes it; code puts right what is a number; a Haiku fixer mends what else code finds; the Sonnet above reads a table. Nothing of it is used; its price is counted apart as learning.
+**-> The comparison.** Code measures how far it is from the approved work, and in the first three shadows how far a second Sonnet is. One who knows only the store writes the notes the owner would write, on the cheap work and on Sonnet's own first version of that video.
+**-> The store**, per agent, in the project's own file: the last 3 approved works, what the notes changed (change log), the notes as short rules with a number and a check where one is possible, what comes back word for word, and *habits*: numbers in which three approved videos are alike. It lets go too: same rules are joined, at most 10 stay, a rule that approved work breaks twice goes.
+**-> The switch.** Two shadows in a row with no more notes than Sonnet, together at most 1.75 times as far off as a second Sonnet, AND the approved videos alike (0.85).
+**-> The way back.** The owner's note on cheap work, at once, and Sonnet does the note; or it leaves the usual feel; or it does not get through twice. It says why, and the next switch needs one good video more. After six shadows without a switch only every third video has one.
 
-*Consistent* and *approved* are two numbers: `consistent` compares pace, length and proportions with the three videos before; the notes say whether it was approved.
+*Consistent* is not *approved*: the first is a number between videos, the second is the notes. For a film it is the camera's speed and the length of the shots, from the Animator's code: videos 1 and 2 of lead 1 were 0.86 alike.
 
-## The curve (`runs/learn.json`, `runs/off.json`; script, shot plan, subtitles; credits without the stand-in user)
-| Video | With store: credits | notes | minutes | consistent: script / plan / subtitles | learning | Without store: credits | notes |
-|---|---|---|---|---|---|---|---|
-| 1 | 181 | 5 | 2.2 | - | 3 | 212 | 6 |
-| 2 | 299 | 5 | 2.3 | .89 / .89 / .96 | 148 | 172 | 4 |
-| 3 | 233 | 2 | 1.9 | .77 / .87 / .91 | 183 | 182 | 4 |
-| 4 | 250 | 3 | 1.8 | .87 / .92 / .94 | 195 | 236 | 6 |
-| 5 | 100 | 0 | 0.8 | .87 / .92 / .91 | 203 | 216 | 6 |
-| 6 | 103 | 0 | 0.9 | .93 / .96 / .94 | 208 | 180 | 5 |
-| 7 | 131 | 1 | 1.4 | .85 / .91 / .92 | 180 | 205 | 6 |
-| 8 | 101 | 0 | 1.0 | .94 / .92 / .91 | 0 | 216 | 6 |
-| 9 | 96 | 0 | 0.8 | .93 / .95 / .95 | 0 | 211 | 6 |
-| 10 | 114 | 0 | 1.1 | .92 / .91 / .95 | 107 | 215 | 5 |
-The first version itself gets dearer with a store (52 to about 100 credits: more to read). Learning cost about 1,230 credits over ten videos, mostly the second Sonnet and a judge; the settings since then buy fewer of both.
-The same store without numbers in its rules (`runs/words.json`): notes 6, 4, 1, 2, 3, 3. One road each, so this is a direction, not a proof.
+## The switch and the way back, with real models (`runs/real.json`)
+| Video | Shot plan made by | First version, credits | With notes |
+|---|---|---|---|
+| 4 | Sonnet; after it the second good shadow in a row: it goes over | 42 | 110 |
+| 5 | the cheap way; the user missed the one fast camera move at the turn: back to Sonnet at once, which did his note | 17 | 37 |
+| 6 | Sonnet; the next switch needs 3 good shadows | 44 | 44 |
+It did not go over again by video 10. That road still had the first rule (the judge alone). **With the rule as it stands now (`real2`, from video 9) nothing went over in 8 videos:** Sonnet's first versions had become so good with the store that the judge wrote nothing on them, and wrote at least one note on 6 of the 8 cheap plans, or code still found a fault. So today the app errs on the dear side.
 
-## One agent for everything, or split?
-One agent without a store (`runs/one.json`): 123-224 credits, 4-6 notes, no fall; about the price of the split one. One agent WITH the store (`runs/onelearn.json`, 6 videos, then the limit): notes 5, 4, 2, 2, 1, 3; 94-177 credits. So memory brings the price down in both. What the split adds: the plan can go over to Haiku alone, while the subtitles stay on Sonnet.
+## The curve (script, shot plan, subtitles: credits, notes, minutes; without the stand-in user, who cost 23 to 125 a video)
+| Video | No store (`off`) | Store, never a switch (`learn`) | Store and switch (`real`) | Second road (`real2`) |
+|---|---|---|---|---|
+| 1 | 212, 6, 2.4 | 181, 5, 2.2 | 151, 6, 1.9 | 152, 6, 1.9 |
+| 2 | 172, 4, 1.8 | 299, 5, 2.3 | 160, 4, 1.9 | 186, 4, 2.2 |
+| 3 | 182, 4, 2.0 | 233, 2, 1.9 | 103, 1, 1.3 | 135, 2, 1.3 |
+| 4 | 236, 6, 2.4 | 250, 3, 1.8 | 251, 3, 2.5 | 77, 0, 0.8 |
+| 5 | 216, 6, 2.0 | 100, 0, 0.8 | 107, 1, 1.9 | 118, 1, 1.2 |
+| 6 | 180, 5, 1.9 | 103, 0, 0.9 | 131, 1, 1.6 | 87, 0, 0.9 |
+| 7 | 205, 6, 2.1 | 131, 1, 1.4 | 166, 3, 1.8 | 228, 1, 1.7 |
+| 8 | 216, 6, 2.1 | 101, 0, 1.0 | 181, 2, 1.8 | 87, 0, 0.9 |
+| 9 | 211, 6, 2.7 | 96, 0, 0.8 | 162, 2, 1.8 | 89, 0, 0.9 |
+| 10 | 215, 5, 2.5 | 114, 0, 1.1 | 149, 1, 1.5 | 86, 0, 0.8 |
+| 11 | - | - | - | 79, 0, 0.8 |
+| 12 | - | - | - | 159, 1, 1.5 |
+| 13 | - | - | - | 83, 0, 0.8 |
+| 14 | - | - | - | 186, 1, 1.5 |
+| 15 | - | - | - | 80, 0, 0.7 |
+| 16 | - | - | - | 86, 0, 0.8 |
+Learning is beside these: 1,228 credits in `learn`, 860 in `real`, 1,436 in `real2` (16 videos); a judge's look costs about 12, a second Sonnet 22, a cheap shadow 3 to 20. **So far learning cost more than the switch saved; only the store paid for itself.** `off` and `learn` ran while Sonnet's calls paid double for kept text, `real` and `real2` after that was changed. Rules without numbers (`words`) did less: notes 6, 4, 1, 2, 3, 3.
 
-## The cheap way: what was tried (`runs/variants learn.jsonl`, 469 works, each judged by the stand-in user without being told who made it)
+## Two and 0.75 were guesses; now checked (`switch rule.py`, `feel cut.py`, free)
+- **0.75 let in 21 of 21 works of a stranger. 0.85** keeps 30 of 30 of the series and lets in 2 of 21.
+- **N = 2 stays, with a second condition.** The judge found nothing in 9 of 10 cheap subtitles of which the user had refused 9; the distance sees them (3.4 times a second Sonnet's; plan 1.6, script 1.4). Chance to have gone over after six shadows, drawn from the measured works:
+
+| Rule | Plan (should) | Subtitles (should not) | Script (nearly) |
+|---|---|---|---|
+| judge alone, N = 2 | 81% | 100% | 16% |
+| 1.75 times, N = 1 | 83% | 33% | 73% |
+| **1.75 times, N = 2** | **57%** | **9%** | **15%** |
+| 1.75 times, N = 3 | 31% | 3% | 2% |
+| 2.5 times, N = 2 | 79% | 43% | 17% |
+Ten works a job; the road was stricter with the plan than this drawing.
+
+## The cheap way: what was tried (`runs/variants learn.jsonl`, 469 works; the stand-in user did not know who made them)
 | 10 works a box: accepted, credits | Script | Shot plan | Subtitles |
 |---|---|---|---|
-| Sonnet, as the agent works now | 10 of 10, 21 | 9 of 10, 28 | 10 of 10, 28 |
-| one Haiku and code | 5 of 10, 2 | 6 of 10, 6 | 3 of 10, 4 |
-| the same, Sonnet above reads a table | 8 of 10, 7 | 9 of 10, 8 | 1 of 10, 7 |
-| the same, Sonnet above reads the work | 6 of 10, 14 | 9 of 10, 18 | 4 of 10, 19 |
-With 10 works a box, 5 against 8 may still be chance. An earlier round (3 works a box) tried two and four makers, a thinker first, a checker, a Sonnet who briefs before or writes the change himself: none stood out.
-**The Sonnet above:** reading the work it took 69 to 82% of the cheap way's credits; reading only a table 43 to 58%. It named 0 to 0.9 faults a work from the table, 1.2 to 2.2 from the work.
-**Who can tell without knowing his taste?** A Sonnet that knows only the store let through 0 of 12 works he had refused, but found something in 10 of 23 he had accepted. That is why the second Sonnet's work is held to the same eyes. (The subtitles are missing in this test: the limit.)
+| Sonnet, as the agent works now | 10, 21 | 9, 28 | 10, 28 |
+| one Haiku and code | 5, 2 | 6, 6 | 3, 4 |
+| the same, Sonnet above reads a table | 8, 7 | 9, 8 | 1, 7 |
+| the same, Sonnet above reads the work | 6, 14 | 9, 18 | 4, 19 |
+Ten a box: 5 against 8 may be chance. Two and four makers, a thinker first, a checker, a Sonnet who briefs or writes the change himself: 3 to 6 works a box, none stood out. **The Sonnet above** took 69 to 82% of the cheap way's credits when it read the work, 43 to 58% with the table; it named 1.2 to 2.2 and 0 to 0.9 faults a work. Single columns of a table handed over did not pay (subtitles 32 credits before, 38 to 45 after): off.
+**One agent for everything:** without a store 123 to 224 credits and no fall; with one notes 5, 4, 2, 2, 1, 3 (`onelearn`, 6 videos). Memory helps both; only the split lets one job go over alone.
+
+## Lead 1's real agents (`runs/mc shadow.txt`, `mc shadow animator.txt`, `mc video 3.jsonl`)
+Shadow of video 2 against Sonnet's whole price there: Music 3 / 22 (nothing found), Set builder 4 / 215, Voice 6 / 8 (half the script missing), Planner 20 / 201, Effects 31 / 298, Animator 98 / 2,448 (at least 6 shots break his checks). After the mending the cheap Planner passes his code checks in video 3 (20, 36 and 40 credits against 184), but shows labels instead of things; the Set builder passes too (8 to 23 against 187). Neither has been seen built. The line to switch it on, and what is missing for eyes: `FOR THE USER RUN.md`.
 
 ## What broke, and the repair
-- The stand-in user first wrote 6 notes whatever he got; the roads were begun again with one who writes only what would spoil the video (`runs/picky user/`).
-- "Make it shorter" became a rule without a number and did not help: code counts now.
-- Haiku's scripts were too short every time: habits, built for that, brought the likes code can see from 0.80 to 1.00.
-- A right rule was thrown out because Sonnet's own slips stood in approved work: one slip in a table no longer counts against a rule.
-- Two notes on two things of one agent could shut a video for ever: repaired in `engine/flow.py`, with a check in `test_flow.py`.
+- The first stand-in user wrote 6 notes whatever he got: the roads were begun again (`runs/picky user/`).
+- "Make it shorter" became a rule without a number: code counts now. Haiku's scripts were always too short: habits.
+- After three videos the judge had no Sonnet to compare with: now Sonnet's own first version, already paid.
+- The Sonnet above that reads only a table complained that it saw no work, and the fixer followed: it is told now. This stood in all roads and boxes with "table" above, so those numbers are a little too bad.
+- Two notes on two things of one agent could shut a video for ever: repaired in `engine/flow.py`.
+- My line in `flow_work.py` broke agents with several checks for some minutes; the check found it, repaired.
 
 ## Not proven
-- The switch and the way back with real models. N = 2 and 0.75.
 - The user is a stand-in: Opus with twelve hidden likes. The owner has judged nothing.
-- Only texts and tables: no film, no game, no sound. An animator's work has not been through a shadow.
-- Prices were measured while Sonnet's calls still paid double for a text being kept; lead 1 changed that at 08:43, so Sonnet's side will be cheaper from now on. Minutes were measured on a PC at its limit.
+- That the switch pays: it happened once and lasted one video.
+- Only texts and tables were judged: no film, place or sound of a shadow.

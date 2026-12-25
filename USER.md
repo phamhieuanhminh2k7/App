@@ -337,3 +337,4 @@ such an agent is a hole in the design.
 - **A report is a system, not a list of unrelated jobs.** A found fault ("18 dead ends") is nothing by itself: he expects it fixed or built over. He wants to see how agents hand work to each other, the time and money, and how both fall over time.
 - **The kind does not matter for a test.** Minecraft videos need no footage. Channels made with Claude: youtube.com/@halfslabs and youtube.com/@joaquinshortsfr.
 - **He says "ask me first" and "don't run yet":** say what and how in specifics, then wait for his go.
+- **"Only these three" was about Claude's models, not about suppliers** (25 December): "What I mean was limited to those 3 of claude, not other suppliers." Among Claude's models the app uses Haiku, Sonnet and Opus. Other suppliers (GPT through Codex, on his own ChatGPT plan, for his own use) may be added; he wants to test GPT models too. Do not read a limit he set inside one field as a ban outside it.

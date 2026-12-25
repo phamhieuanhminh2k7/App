@@ -145,8 +145,9 @@ def one_shot(s, T, A, L, C_):
     for r in sorted(L, key=lambda r: g(r.get("from"), a)):                     # a label stands over its thing; two that stand at the same time, one over the other
         n = r.get("on") if r.get("on") in box else (see[0] if see else None); w = re.sub(r'["\\]', "", str(r.get("words") or ""))[:18]
         if not w or n is None: continue
-        t, e, B = g(r.get("from"), a), num(r.get("till")), box[n]; H_ = max(1.0, hi[1] - lo[1]); y = B[1][1] + .06 * H_ + .1 * H_ * sum(x is None or x > t for x in stand.get(n, [])); stand.setdefault(n, []).append(e); mid = (lo[0] + hi[0]) / 2; room = max(0, max(hi[0] - lo[0], .56 * (hi[1] - lo[1])) / 2 * (1 - .06 * len(w))); top = max(top, y + .07 * H_)
-        add((f"if f < {n3(e)}: " if e else "") + f's.label("l{len(stand[n])}_{n}", "{w}", {pt((max(mid - room, min(mid + room, (B[0][0] + B[1][0]) / 2)), y, B[0][2] - .05))}, px={int(max(50, min(90, g(r.get("px"), 64))))}, on=pop(f, {n3(t)}, {n3(t + 7)}))')
+        tall = max(40, min(int(max(50, min(90, g(r.get("px"), 64)))), int(600 / (.95 * len(w)))))      # a letter with its dark ground is nearly as wide as it is high (seen on stills): the whole label stays inside the picture
+        t, e, B = g(r.get("from"), a), num(r.get("till")), box[n]; H_ = max(1.0, hi[1] - lo[1]); y = B[1][1] + .06 * H_ + .1 * H_ * sum(x is None or x > t for x in stand.get(n, [])); stand.setdefault(n, []).append(e); mid = (lo[0] + hi[0]) / 2; room = max(0, max(hi[0] - lo[0], .56 * (hi[1] - lo[1])) / 2 / max(1, g(C_.get("zoom_from"), 1), g(C_.get("zoom_to"), 1)) * (1 - .0017 * tall * len(w))); top = max(top, y + .07 * H_)
+        add((f"if f < {n3(e)}: " if e else "") + f's.label("l{len(stand[n])}_{n}", "{w}", {pt((max(mid - room, min(mid + room, (B[0][0] + B[1][0]) / 2)), y, B[0][2] - .05))}, px={tall}, on=pop(f, {n3(t)}, {n3(t + 7)}))')
     two = lambda k, d, u, v: "mix({}, {}, lin(f, {}, {}))".format(*(n3(max(u, min(v, g(C_.get(f"{k}_{e}"), d)))) for e in ("from", "to")), a, b); sh = f", shake=shake(f, {n3(num(C_['shake_at']))}, .18)" if num(C_.get("shake_at")) else ""
     add(f"s.shoot([{pt(lo)}, {pt((hi[0], lo[1], hi[2]))}, {pt((lo[0], top, lo[2]))}, {pt((hi[0], top, hi[2]))}], side={two('side', 0, -60, 60)}, up={two('up', 4, -20, 50)}, zoom={two('zoom', 1, .6, 2)}{sh})"); return {"id": i, "code": "\n".join(out)}
 @code("mc_join")
@@ -217,10 +218,21 @@ def c_join(v, ctx, c):
         mine = lambda t: [r for r in rows(v, {"table": t}) if shot_id(r) == i]; B, air = places(mine("things"), mine("acts")); h = B.get("he"); fell = any(q.get("name") == "he" and q.get("do") == "fall_back" for q in mine("acts")); row = lambda n: next((name_of(r) for r in mine("things") if r.get("name") == n), "")
         for n, b in B.items():
             if n != "he" and h and not fell and abs(b[0] - h[0]) < (b[3] + h[3]) / 2 - .1 and abs(b[2] - h[2]) < (b[5] + h[5]) / 2 - .1 and b[1] < h[1] + 1.6 and b[1] + b[4] > h[1] + .1: out.append({"text": f"{i}: he stands inside {n} (he x {h[0]:g} z {h[2]:g}; at the end {n} is {b[3]:.2f} wide and {b[5]:.2f} deep around x {b[0]:g} z {b[2]:g})", "table": "things", "row": row("he")})
+        for n in ("main", "many"):                                             # he is nearer to the camera and before it: what the words speak of is hidden. A thing three times as wide as he is still seen
+            b = B.get(n)
+            if b and h and not fell and h[2] < b[2] - .05 and b[1] < 1.2 and b[4] > .6 and b[3] < 1.5 and abs(b[0] - h[0]) < (b[3] + h[3]) / 2 - .15: out.append({"text": f"{i}: he stands before {n} and hides it (he x {h[0]:g} z {h[2]:g}, {n} x {b[0]:g} z {b[2]:g}): put him beside it, his x at least {(b[3] + h[3]) / 2 + .1:.1f} away from its x", "table": "things", "row": row("he")})
         for q in mine("acts"):
             r = next((r for r in mine("things") if r.get("name") == q.get("name")), None)
             if q.get("do") == "fall" and r and r.get("on") not in ("hand", "arms", "head") and g(r.get("y")) < .3 and not any(x.get("do") in ("take", "go") and x.get("name") == r["name"] for x in mine("acts")): out.append({"text": f"{i}: {r['name']} falls at picture {q.get('at')}, but it lies on the ground from the start: it begins in his hands (on: arms or hand)", "table": "things", "row": name_of(r)})
         out += [{"text": f"{i}: {n} hangs in the air at the end: its underside is at y {B[n][1]:g} and nothing is under it", "table": "things", "row": row(n)} for n in air]
     return out
+@code("mc_short_log")
+def k_short(ctx):
+    """the Animator's own part of the change log of a short (engine/flow_tools_short.py puts the numbers in): the contract knows by itself what the main thing is"""
+    X = {}; [X.setdefault(t, L) for v in ctx.values() if isinstance(v, dict) for t, L in v.items() if t in TABLES]; out = ["Received: plan ok, places ok"]
+    for s in shots(ctx):
+        i = sid(s["n"]); T = [r.get("name") for r in rows(X, {"table": "things"}) if shot_id(r) == i]; main = next((n for n in ("main", "many", "he") if n in T), "he"); what = (re.search(r"^Happens: *(?:at picture \d+,? *)?(.*)$", s["text"], re.M) or [0, ""])[1]
+        out.append(f"Shot {s['n']} | main: {main} | look: {' '.join(what.replace('|', ',').split()[:14])}")
+    return "\n".join(out)
 @code("mc_text")
 def k_text(ctx): return "\n\n".join(f"## part {k}\n{r['code']}" for k, r in enumerate(sorted(newest(ctx), key=name_of), 1)) or "(no shot was written)"

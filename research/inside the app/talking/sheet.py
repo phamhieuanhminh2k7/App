@@ -4,7 +4,7 @@ from PIL import Image, ImageDraw, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__)); V = os.path.join(HERE, "..", "..", "..", "cache", "talking", "videos")
 n, out, names = sys.argv[1], sys.argv[2], sys.argv[3:]; w, h, side = 178, 316, 150; f = ImageFont.truetype("arialbd.ttf", 19); rows = []
 for x in names:
-    g = sorted(glob.glob(os.path.join(V, f"film_*{n}*{x}", "flow", "mc", "drafts", f"Shot {n} *.png")), key=os.path.getmtime)
+    g = sorted(glob.glob(os.path.join(V, f"film_*{n}*_{x}", "flow", "mc", "drafts", f"Shot {n} *.png")), key=os.path.getmtime)
     if g: rows.append((x, Image.open(g[-1]).convert("RGB")))
 s = Image.new("RGB", (side + 6 * w, len(rows) * h), "white"); d = ImageDraw.Draw(s)
 for r, (x, im) in enumerate(rows):

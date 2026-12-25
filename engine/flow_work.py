@@ -10,7 +10,7 @@ import os, re, sys, io, json, glob, time, types, difflib, threading, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); sys.path.insert(0, HERE)
 import safe, diary, flow_skill as FS
 from flow import Broke, Stopped, Paused, content, clock, own_words
-ROOM = threading.Semaphore(4)                                                 # models at the same time on this PC (each takes about 300 MB)
+ROOM = threading.Semaphore(int(os.environ.get("FLOW_AT_ONCE") or 4))                                                 # models at the same time on this PC (each takes about 300 MB)
 BY_CODE = ("change", "log", "video", "sound")                                 # kinds an agent never writes as text
 MARK = re.compile(r"^\s*=== ?([a-z][a-z0-9_]*)( ?: ?change)? ?===\s*$", re.M)
 FRAME = ("\n\n---\nYou are the agent \"{name}\" of the workflow \"{skill}\", one step of making a video. The text above is your own skill: it was written with the owner and is your instructions. "
@@ -134,12 +134,12 @@ def message(job, seen, tools):
     import flow_tools as T
     run, a, Q = job.run, job.agent, job.run.Q; text, pics = [], []; skip = {g["instead"] for g in a["gets"] if g.get("instead")} | set(x for g in a["gets"] for x in g.get("instead_of") or []); fresh = seen is None; seen = seen or {}
     if fresh: text += own_things(a, skip); import flow_grow; text += flow_grow.told(job)      # what the finished videos of the project taught for this job
-    mine = [g for s in a["steps"][:job.n] for g in s["gives"]]
+    mine = [g for s in a["steps"][:job.n] for g in s["gives"]]; few = T.trimmed(job) or {}; cut = lambda x, c: {**c, "text": few[x]} if x in few else c
     for x in job.used:
         c = job.read(x); new = seen.get(x) != job.used[x]
         if x in skip or not (new or x == job.step["after"]): continue
         if job.answers and new and seen.get(x) and not a.get("fresh") and (d := diff((run.load_content(x, seen[x]) or {"text": ""})["text"], c["text"])): text.append(f"WHAT CHANGED IN {Q[x]['name'].upper()} SINCE YOU READ IT\n{d}"); continue      # it goes on in the middle of its work: the rest it knows
-        text.append(("YOU MADE THIS IN AN EARLIER STEP\n" if x in mine else "") + told(Q[x], c) if x != job.step["after"] else "THE OWNER APPROVED THIS. NOT ONE WORD OF IT MAY CHANGE\n" + told(Q[x], c))
+        text.append(("YOU MADE THIS IN AN EARLIER STEP\n" if x in mine else "") + told(Q[x], cut(x, c)) if x != job.step["after"] else "THE OWNER APPROVED THIS. NOT ONE WORD OF IT MAY CHANGE\n" + told(Q[x], c))
     for g in a["gets"]:                                                        # what code puts together for it; "live": the video as it is now, told anew each time
         if g.get("step") not in (None, job.n) or not (fresh or g.get("live") or any(x in job.used and seen.get(x) != job.used[x] for x in [g.get("instead"), *(g.get("instead_of") or [])])): continue
         v = T.get(g["give"], job)
@@ -153,7 +153,7 @@ def message(job, seen, tools):
     if (job.mode or job.again) and not anew(job):
         for g in job.gives:
             c = job.earlier(g)
-            if c and c["text"].strip() and (Q[g]["kind"] != "change" or "log" not in [Q[x]["kind"] for x in job.gives]): text.append(f"YOUR EARLIER WORK: {Q[g]['name']} (as it is now)\n" + T.earlier(job, g, c))
+            if c and c["text"].strip() and (Q[g]["kind"] != "change" or "log" not in [Q[x]["kind"] for x in job.gives]): text.append(f"YOUR EARLIER WORK: {Q[g]['name']} (as it is now)\n" + T.earlier(job, g, cut(g, c)))
     if job.mode and not a.get("fresh"):
         for x in job.used:
             o = job.was(x)
@@ -174,6 +174,7 @@ def message(job, seen, tools):
     if job.answers: text += [f"WHAT YOU HAD WHEN YOU STOPPED TO ASK\n{job.draft}"] * bool(job.draft and fresh) + ["WHAT YOU ASKED, AND THE ANSWER\n" + answers(job, seen)]; todo += " You had stopped to ask; the answer is above. Go on with it now."
     if job.step["after"] and not job.mode and job.step["after"] in run.r["off"]: todo += f" {Q[job.step['after']]['name']} stands as it is: now comes only what follows it."
     elif job.step["after"] and not job.mode: todo += f" The owner has approved {Q[job.step['after']]['name']}: now comes only what follows it."
+    if few.get("?say"): todo += " " + few["?say"]
     return "\n\n".join(text + [todo + "\n" + form(job, whom(job))]), pics
 
 def seen_by(job, seen):
@@ -181,7 +182,7 @@ def seen_by(job, seen):
     import flow_tools as T
     text, pics = [], []
     for x in job.agent.get("sees") or []:
-        if x not in job.used or seen.get(x) == job.used[x] or job.run.maker.spec is not None: continue
+        if x not in job.used or seen.get(x) == job.used[x] or job.run.maker.spec is not None or job.mode and not job.agent.get("fresh") and job.before.get(x) == job.used[x]: continue      # asked again, and these are the same pictures as the time before: not looked at and not paid again
         o = None if job.agent.get("fresh") else job.was(x); F = [f for f in job.read(x).get("files") or [] if not o or f not in (o.get("files") or [])]
         if not F: continue
         P = [T.pictures([f], job) for f in F]; text.append(f"PICTURES OF {job.run.Q[x]['name'].upper()}, {'only the new ones, ' if o else ''}in this order: " + ", ".join(os.path.basename(f) + (f" ({len(p)} pictures)" if len(p) > 1 else "") for f, p in zip(F, P))); pics += [y for p in P for y in p]
@@ -503,7 +504,7 @@ class Maker:
                 if c.get("type") == "tool_use":
                     try: job.tell(in_words(c["name"], c.get("input") or {}) or "Works")
                     except Stopped: return
-        d = {"id": a["id"], "title": a["name"], "model": a["model"] or "sonnet", "effort": a.get("effort") or "high", "tools": tools, "turns": turns or (60 if "edit" in tools else 12), "few": not tools, "prompt": prompt or system(a, job.run.d.get("skill"), notes_here(job.run))}
+        d = {"id": a["id"], "title": a["name"], "model": a["model"] or "sonnet", "effort": a.get("effort") or "high", "tools": tools, "turns": turns or (60 if "edit" in tools else 12), "few": not tools, "think": a.get("think"), "prompt": prompt or system(a, job.run.d.get("skill"), notes_here(job.run))}
         w = at["w"] = self.host.worker(who or f"Flow {json.dumps([job.run.name, a['id'], *([piece] if piece else [])], ensure_ascii=False)}", d, heard); w.at = at; return w
     def plain(self, job, model, prompt, who, why, effort=None):
         """a small worker of a block (engine/flow_block.py): the stripped call, on a model of its own, one question and no tools. In a free check the answers are those of "<agent>.<n>/<who>[:<why>]" """
@@ -583,14 +584,24 @@ class Maker:
             if bad:
                 if k == 2: raise Broke(f"its answer did not have the form that was asked for ({bad})")
                 answer = self.talk(job, w, f"Your answer could not be read: {bad}. Give it again.\n" + form(job, whom(job))); continue
+            out = T.merged(job, out)
+            if out: import flow_grow; out = flow_grow.mended(job, out)          # what code can put right itself is not sent back to a model, which is paid for it
             wrong = T.check(job, out) if out and (k == 0 or k == 1 and not strict) else []
             if not wrong: break
             job.tell("Corrects what code found"); was = job.mode, job.earlier; full = dict(out); job.mode = job.mode or "adjust"; job.earlier = lambda g, o=was[1]: content(full[g]) if g in full else o(g)      # it changes what it has just written
+            asked, new_ = job.problems, None
             try:
-                answer = self.talk(job, w, "Code looked at your answer. Correct exactly these:\n" + "\n".join(f"- {x}" for x in wrong[:20]) + "\n\n" + form(job, whom(job)))
-                try: rest, _, r2, u2 = doors(job, answer); reply, used = r2 or reply, u2 or used; new, i2, s2 = read(job, rest); out = {**full, **new}; issues, said = (i2, s2) if i2 or s2 else (issues, said)
+                job.problems = [{"problem": x} for x in wrong[:20]]
+                if T.trimmed(job):                                             # only the pieces code found fault with, before a fresh pair of eyes: asked in the old talk, all of it is read and paid again
+                    text, _ = message(job, None, []); new_ = self.worker(job, []); w = new_
+                    if isinstance(w, StandIn): w.job = job
+                    answer = self.talk(job, w, text)
+                else: job.problems = asked; answer = self.talk(job, w, "Code looked at your answer. Correct exactly these:\n" + "\n".join(f"- {x}" for x in wrong[:20]) + "\n\n" + form(job, whom(job)))
+                try: rest, _, r2, u2 = doors(job, answer); reply, used = r2 or reply, u2 or used; new, i2, s2 = read(job, rest); out = {**full, **new}; issues, said = (i2, s2) if i2 or s2 else (issues, said); out = {**full, **T.merged(job, new)}
                 except BadAnswer as e: print("flow: the correction could not be read", e, flush=True); out = full
-            finally: job.mode, job.earlier = was
+            finally:
+                job.mode, job.earlier = was; job.problems = asked
+                if new_: new_.close()
             break
         return T.finishing(job, out), issues, said, {"asks": asks, "reply": reply, "used": used}
     # ---------- a crew: the same small job given out ----------
