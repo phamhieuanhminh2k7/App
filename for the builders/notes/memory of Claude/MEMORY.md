@@ -1,0 +1,7 @@
+﻿- [Second PC state](second-pc-state.md) — what is installed, the branch, what lies only on the first PC
+- [Half Slab picture test](half-slab-picture-test.md) — his sound kept, only the picture remade in Minecraft; decisions and where the results lie
+- [Time before tokens](time-before-tokens.md) — spend tokens freely, never time; go wide with a hard clock end; the second PC is his brother's
+- [Minecraft film setup](minecraft-film-setup.md) — local server on the second PC, EULA agreed, what is still missing
+- [Night of eight kinds](night-of-eight-kinds.md) — 2026-12-23: eight kinds researched, first real runs of build 2, engine repairs; nothing judged by the owner yet
+- [Next morning log](next-morning-log.md) — for the builders/notes/NEXT MORNING.md lists open work; log before the usage limit, pushing is allowed
+- [Owner's structure of a workflow](owner-structure-of-a-workflow.md) — fixed three forms (Opus, Sonnet agents, Haiku workers under Sonnet); hold every build against it
