@@ -75,3 +75,22 @@ Claude's opinion, not tested:
 - **Where it could do what nothing here can:** say whether a new video FEELS like the earlier ones of the same project (pace, speed of the camera, the voice), which is his own meaning of consistent. Unproven.
 - **Before anything:** recordings would leave the PC; the app's supplier code passes text only today; it needs an OpenAI key with money on it (video in Codex on a ChatGPT plan exists, whether the app may drive it was not found).
 - **A first trial**, about half a dollar: one finished talk short with three faults put in on purpose (a late subtitle, a wrong word, a missing sound), count what it catches; the same on Gemini Helium.
+
+## 7. Final check of 27 December: what is on the second PC and not on GitHub
+Checked against GitHub: every branch is pushed, nothing waits, no stash.
+| Thing | Size | Needed on the new PC? |
+|---|---|---|
+| `cache\` (films, stills, voice takes, downloaded models' work) | 55 GB | Only `cache\talk short\` and `cache\phone\` to judge the films |
+| `projects\` (the videos as the app holds them, with their ledgers) | 1.5 GB | Yes, if the videos and their prices should open in the app |
+| `logs\` | 2.4 MB | No |
+| `work\` folders inside `research\` (private work files of tests) | 169 MB | No |
+| `research\raw to short\creators\` (other people's profiles) | 736 KB | No |
+| `research\foundation\designs\runs\long_cut\` (a podcast's words) | 344 KB | No |
+| `..\google_voice_key.txt` | tiny | YES, the owner copies it himself |
+| `..\premium-intro.mp4` | 12 MB | Yes, his example of the level |
+| `C:\Users\Quan\raw-work\` (the free talks) | 13 GB | Yes for new talk shorts, or download again |
+| `C:\Users\Quan\mc-film\` | 12 GB | No, built again from `tools/mc_film_mod/` |
+| `C:\Users\Quan\kinds-work\` (work of the kinds tests of 23 December) | not measured | No |
+| OneDrive's twin folder `Tài liệu\Claude\App` (15 stray files) | small | No: 13 are old copies; `STUMBLES.md` was brought home and pushed; `research\workers by role\jett franzen\STYLE.md` is a creator's profile and stays |
+| `skills\.machine` (this PC's own key for the projects) | tiny | No: on the new PC run `python tools\trust_skill.py` once |
+To install: Git, Python 3.13, Node 26, FFmpeg (full build), Chrome or Edge (the page checks drive it), Claude Code. The Python packages: `python packages of the second PC.txt` beside this file (`pip install -r`). The speech model downloads itself at first use.
