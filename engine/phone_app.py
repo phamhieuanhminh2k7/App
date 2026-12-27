@@ -270,10 +270,10 @@ class Phone:
         elif wait and (wait.get("waits") or {}).get("for") == "hold": st, work = "stopped", "Stopped at the ceiling" + (f": {wait['now']}" if wait["now"] else "")
         elif wait: st, work = "waiting", f"Waits for {r.split(req['to'])[0]['name']}" if req and req["to"] in r.S else "Waits for an answer"
         elif stop: st, work = "waiting", f"{names([r.Q[g]['name'] for g in stop])} waits for your approval"
-        elif S and done == len(S): st, work = "done", "Left out, as you chose" if any(s["state"] == "left" for s in S) else ""
+        elif S and done == len(S): st, work = "done", "Left out, as you chose" if any(s["state"] == "left" for s in S) else "Not used in this video" if all(s.get("unused") for s in S) else ""
         elif w["state"] in ("stopped", "parked") and (done or any(s["seconds"] or s["credits"] for s in S)): st, work = "stopped", (w["parked"] or {}).get("why") or ""
         else: st, work = "waiting", ""
-        return {"id": a["id"], "name": a["name"], "kind": "model" if a["kind"] == "one" else a["kind"], "model": MODELS.get(a["model"], a["model"] or "") if a["kind"] != "tool" else "", "state": st, "share": share, "credits": sum(s["credits"] for s in S), "work": " ".join(str(work).split())[:300]}
+        return {"id": a["id"], "name": a["name"], "kind": "model" if a["kind"] == "one" else a["kind"], "model": MODELS.get(a["model"], a["model"] or "") if a["kind"] != "tool" else "", "state": st, "share": share, "credits": sum(s["credits"] for s in S), "work": " ".join(str(work).split())[:300], **({"unused": True} if st == "done" and all(s.get("unused") for s in S) else {})}
     def missing(self, r):
         """what he still has to give: what is asked for now, and before the start what the video begins from"""
         return [i for i, q in r.Q.items() if r.loose(i) and i not in r.r["asleep"] and (r.R[i]["state"] == "give" or r.R[i]["state"] == "empty" and r.r["state"] == "new" and not q.get("asked_by") and any(i in r.needs(k) for k in r.S))]

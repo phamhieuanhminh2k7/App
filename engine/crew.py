@@ -105,19 +105,21 @@ def _change(a):
 
 # ---------- one agent at work ----------
 ALONE = "\n\nYou work alone and without the owner: never ask, decide. Nobody reads what you write while you work, so write nothing between the steps."
+LEAN = "\n\nYou have no tools. Answer with only what the message asks for, no preamble and no closing remarks."
 class Worker:
     """a small Claude Code that stays open, so it can be asked again without learning everything anew"""
     def __init__(self, who, a, server, program, heard):
         self.heard, self.worth, self.use, self.last = heard, 0.0, {"new": 0, "read": 0, "out": 0}, ""; self.settled, self.parts, self.part = (0.0, dict(self.use)), {}, None; tools = ["mcp__editor__" + t for t in a["tools"]]
+        lean, cache = bool(a.get("lean")), bool(a.get("cache"))              # lean: one question, one text back, no tools (engine/flow_work.py)
         mcp = {"mcpServers": {"editor": {"command": sys.executable.replace("pythonw.exe", "python.exe"), "args": [os.path.join(HERE, "tools.py")], "env": {"EDITOR_APP": server[0], "EDITOR_KEY": server[1], "EDITOR_WHO": who, "EDITOR_TOOLS": ",".join(a["tools"])}}} if tools else {}}
-        lean = bool(a.get("lean"))                                             # THE STRIPPED CALL (engine/flow_block.py; measured on 24 December: 0.22 credits against 0.45): one question, one text back, no tools, its own words only
-        cmd = [program, "-p", "--input-format", "stream-json", "--output-format", "stream-json", "--verbose", "--include-partial-messages", "--model", a["model"], "--effort", a["effort"], *self.told_as(a["prompt"] + ("" if lean else ALONE)),
+        cmd = [program, "-p", "--input-format", "stream-json", "--output-format", "stream-json", "--verbose", "--include-partial-messages", "--model", a["model"], "--effort", a["effort"], *self.told_as(a["prompt"] + ((LEAN if a.get("bare") else "") if lean else ALONE)),
                "--tools", "", "--mcp-config", json.dumps(mcp), "--strict-mcp-config", "--setting-sources", "", "--disable-slash-commands", "--no-session-persistence", "--max-turns", str(a.get("turns") or 24)]
         if tools: cmd += ["--allowedTools", ",".join(tools)]
         env = environment(); env.update(MCP_TOOL_TIMEOUT="7200000", ENABLE_TOOL_SEARCH="0", CLAUDE_CODE_DISABLE_AUTO_MEMORY="1")
-        if a.get("few"): env["DISABLE_PROMPT_CACHING"] = "1"                  # asked once or twice (engine/flow_work.py): keeping its text to be read again costs double and is hardly read. Measured 25 December: 231 of the final reviewer's 252 credits were that
+        if a.get("few") and not cache: env["DISABLE_PROMPT_CACHING"] = "1"                  # asked once or twice (engine/flow_work.py): keeping its text to be read again costs double and is hardly read. Measured 25 December: 231 of the final reviewer's 252 credits were that
         if lean:                                                               # no project files, no side traffic, no thinking on Haiku, nothing written down to be read again (writing costs double)
-            env.update(CLAUDE_CODE_DISABLE_CLAUDE_MDS="1", CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC="1", DISABLE_PROMPT_CACHING="1")
+            env.update(CLAUDE_CODE_DISABLE_CLAUDE_MDS="1", CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC="1")
+            if not cache: env["DISABLE_PROMPT_CACHING"] = "1"             # a crew of three or more that shares a long system part keeps it (engine/flow_work.py SHARED_PAYS)
             if "haiku" in a["model"] or a.get("still"): env["MAX_THINKING_TOKENS"] = "0"      # still: a stronger model that shall not think either
         place = os.path.join(places.STATE, "crew"); os.makedirs(place, exist_ok=True)
         self.p = subprocess.Popen(cmd, cwd=place, env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="replace", bufsize=1, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))

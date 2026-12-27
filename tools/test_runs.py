@@ -38,7 +38,7 @@ def video(res, agents, play=None, spec=None, folder=None):
     json.dump({"skill": s, "branch": "main", "materials": []}, open(os.path.join(d, "flow.json"), "w")); r = opened(d, play); r.give("idea", {"text": "cats"}); r.start(); return r
 def opened(d, play=None):
     m = flow_work.Maker(flow_app.Flows(app_)); r = flow.FlowRun(d, m)
-    if play: m.worker = lambda job, tools, turns=None, prompt=None, who=None, piece="": Agent(job, play, piece)
+    if play: m.worker = lambda job, tools, turns=None, prompt=None, who=None, piece="", model=None, cache=False: Agent(job, play, piece)
     return r
 def things(r): return [i["id"] for t_ in json.load(open(os.path.join(r.folder, "project.json"), encoding="utf-8"))["tracks"] for i in t_["items"]]
 TEXT = lambda i, words, a: {"do": "add", "to": "over_frame", "kind": "text", **({"id": i} if i else {}), "style": "plain", "text": words, "start": a, "end": a + 0.4, "place": {"x": 540, "y": 300 + 90 * int(a * 10 % 10)}}

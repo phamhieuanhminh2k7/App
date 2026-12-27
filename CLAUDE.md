@@ -1,7 +1,7 @@
 # The video app (`D:\Claude\App`)
 
 Read this instead of reading the app. Keep it current: when you change something it describes, change the line here in the
-same piece of work, and move the date. Last brought up to date: 2026-12-25, 20:30.
+same piece of work, and move the date. Last brought up to date: 2026-12-27 (the two versions merged: `build-2` now holds "only when named" and is the main version).
 
 The owner is not a programmer: plain words, short, results as pictures. He designs the app; discuss before big building.
 **If you are Claude talking with the owner, read `USER.md` beside this file (a short index) and the three files it names under `for the builders/the owner/` before you answer him or design anything**:
@@ -27,7 +27,7 @@ The owner's app for making videos with agents, on this PC (a Python server and p
   (approved scripts, effects, music) live inside the agent.
 - **An agent** has a name, what it reads, its works in order, what it gives. Kinds: one model (Opus 5.6 or Sonnet 5.6), a
   crew of subagents for simple repeated work, or a tool (code, no model).
-- **Only when named** (24 December; NOT IN THIS BRANCH: found on 26 December that this code lies on `main` / `engine-functions-wip` marked "not for merging yet"; on `build-2` only the project "Talk Short (form 3)" has the naming, written anew in `engine/flow_block_form3.py`): an agent whose skill says `named_in` (a resource it reads, the leader's plan) works only when
+- **Only when named** (24 December; brought into `build-2` on 27 December 2026 on the owner's word, from `main`; form 3 of the talk shorts keeps its own naming in `engine/flow_block_form3.py`): an agent whose skill says `named_in` (a resource it reads, the leader's plan) works only when
   that plan names it, in a table `| moment | agent | lines |` (the form: `engine\flow.py`, `plan_rows`): once for each moment, side by
   side, with only that moment's lines. Not named: not called, free, its things say "not needed", it and whoever only reads them show as
   "not used". A note calls again only the moments it names, a changed plan only the moments whose lines changed. In the builder: the
@@ -171,7 +171,7 @@ The owner's word of the day: everything is made and tried INSIDE the app, in his
 **`python tools\check_all.py`** runs all of them one after the other (about half an hour), one line each: passed, failed, skipped with the reason. A new `tools\test_*` is taken in by itself. The last line is ALL GREEN or NOT GREEN. It also says whether anything in the real
 `projects\`, `skills\`, `logs\`, `trash\` or `cache\` changed. With a part of a name it runs only those: `python tools\check_all.py desk lead`.
 Every check works in a folder of its own (Windows' temp folder) and deletes nothing outside it, so checks may run side by side. The older ones were counted on 23 December, those marked * on 25 December:
-`test_flow.py` 270* (engine), `test_runs.py` 81* (which pieces of a crew a remark is for; a run broken off: Stop ends the programs, half-done edits are told and never laid twice, what was used is counted, finished crew pieces are kept; the lock for heavy work; one app for one folder of videos), `test_lead.py` 70 (assistant), `test_phone.py` 106 (phone door), `test_one_truth.py` 37 (one run through every state, all places agree), `test_words.py` 13 (one word for one thing on screen), `test_desk.py` 86* (the bar's routes, trash, report, a project as one file),
+`test_flow.py` 311 (engine; counted 27 December after the merge), `test_runs.py` 81* (which pieces of a crew a remark is for; a run broken off: Stop ends the programs, half-done edits are told and never laid twice, what was used is counted, finished crew pieces are kept; the lock for heavy work; one app for one folder of videos), `test_lead.py` 70 (assistant), `test_phone.py` 106 (phone door), `test_one_truth.py` 37 (one run through every state, all places agree), `test_words.py` 13 (one word for one thing on screen), `test_desk.py` 86* (the bar's routes, trash, report, a project as one file),
 `test_relay.py` 60, `test_security.py` 65 (hostile requests; what is closed and what not: `for the builders/notes/BACKEND HANDOVER.md` 4.1), `test_money.py` 20 (dollars in his material stay, the app's costs are credits), `test_tools.py` 15 (three code tools really at work; what is left: `research\code read\TOOLS WITHOUT A CHECK.md`), `test_check_all.py` 19, `test_sound.py` 124, `crew_check.py`, `test_skills.py` 66, `test_flowpages.mjs` 340 (pages on a stand-in), `test_flowpages.mjs 8799 --count` 100
 (build 2's pages on the real engine; its ceiling part depends on timing and has failed with nothing wrong: "nothing to click: Go without", run it again), `test_phone_page.mjs` 61, `test_away_page.mjs` 37 (through the relay), `test_settings_page.mjs` 30,
 `test_place_activity.mjs` 32, `test_place_notifications.mjs` 37, `test_place_profile.mjs` 33, `test_place_projects.mjs` 50, `test_place_saving.mjs` 22 (the builder while the app does not answer), `test_place_first_video.mjs` 19 (a new PC, first screen to finished run).
