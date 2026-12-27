@@ -59,7 +59,7 @@ The pattern: with no decision from him, Claude widened the work, ran too much at
 3. A model from outside that watches and listens (Astra, section 6): may recordings leave the PC to OpenAI or Google?
 4. Should a block turn cheaper by itself, and should ONE note send it back to Sonnet at once?
 5. Heavy jobs: three at once, or one, on the new PC?
-6. "Only when named" lies on `main` / `engine-functions-wip`, not on `build-2`: bring it over?
+6. DONE on 27 December: "only when named" was merged into `build-2`, all checks green, and `main` on GitHub now equals `build-2` (a plain `git clone` gets everything).
 7. The hooks of `research/foundation/outside in/HOOKS NEEDED.md`: building from a reference is in; a note nobody owns, an added agent moving into the project, and the assistant building a workflow are NOT.
 8. Codex: he installs it and signs in, then the real GPT test.
 9. The four questions at the top of `.claude/skills/test-domain/SKILL.md`.
