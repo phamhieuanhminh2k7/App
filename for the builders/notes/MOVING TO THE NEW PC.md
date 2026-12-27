@@ -88,7 +88,9 @@ Checked against GitHub: every branch is pushed, nothing waits, no stash.
 | `research\foundation\designs\runs\long_cut\` (a podcast's words) | 344 KB | No |
 | `..\google_voice_key.txt` | tiny | YES, the owner copies it himself |
 | `..\premium-intro.mp4` | 12 MB | Yes, his example of the level |
-| `C:\Users\Quan\raw-work\` (the free talks) | 13 GB | Yes for new talk shorts, or download again |
+| `C:\Users\Quan\raw-work\kit\` (2.4 GB) and `raw-work\tools-env\` (325 MB): the cut-out models, MediaPipe and OpenCV | 2.7 GB | **YES, to the same place (`C:\Users\<name>\raw-work\`): the talk shorts cut the speaker out with them, the code downloads nothing** (`research/night of roles/tools for the speaker/common.py`; another place: set `TOOLS_PY`, `TOOLS_MODELS`, `TOOLS_FINE`) |
+| `C:\Users\Quan\raw-work\bench\` (the free talks) | 5.7 GB | Yes for new talk shorts, or download again |
+| the rest of `raw-work\` (work of tests; `jett franzen`, `example`: other people's material) | about 4 GB | No |
 | `C:\Users\Quan\mc-film\` | 12 GB | No, built again from `tools/mc_film_mod/` |
 | `C:\Users\Quan\kinds-work\` (work of the kinds tests of 23 December) | not measured | No |
 | OneDrive's twin folder `Tài liệu\Claude\App` (15 stray files) | small | No: 13 are old copies; `STUMBLES.md` was brought home and pushed; `research\workers by role\jett franzen\STYLE.md` is a creator's profile and stays |
