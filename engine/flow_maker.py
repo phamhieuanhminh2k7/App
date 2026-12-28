@@ -132,7 +132,7 @@ def chat_class():
     from flow_app import FlowChat
     class MakerChat(FlowChat):
         """the one chat of the page. begin(): the video is taken apart, make the workflow"""
-        def __init__(self, app, skill, branch, agent): self.making, self.tries, self.paid, self.writes = False, 0, 0.0, None; super().__init__(app, skill, branch, None); self.model, self.effort = MODEL, EFFORT
+        def __init__(self, app, skill, branch, agent): self.making, self.tries, self.paid, self.writes = False, 0, 0.0, None; super().__init__(app, skill, branch, None); self.model, self.effort = MODEL, EFFORT; self.work = places.STATE; self.take(self.read()["talks"])      # this talk belongs to the project and not to a folder: it is there again after another workspace was chosen
         apart = property(lambda s: s.app.flows.aparts.of(s.skill))
         def say(self, kind, text, **more): return super().say(kind, "Stopped." if str(text).startswith("Stopped. What Claude") else text, **more)
         def name_of(self, kind): return {"you": "you", "claude": "Opus"}.get(kind, "app")

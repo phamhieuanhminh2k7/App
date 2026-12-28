@@ -50,7 +50,7 @@ Tried with the first of the two workflows, in a test copy. There is no filmed ta
 - **The film**: 45.7 s, 1280 x 720, every picture there. Giant words behind the head, a black-and-white world, a number card that rolls, a band with small drawn pictures, a last sentence led by a light. It has the manner of the given video and none of its content. In stills it is far above captions over a speaker.
 - **The reviewer** saw the 31 stills and sent back two things, both right: the crowd was too far away to look at anybody, and it could not be seen that each figure lights himself. Both agents mended just that.
 - A listener program hears every word of the talk in the finished film, so nothing covers the voice. Whether it sounds good nobody can say.
-- Cost to the first film: 3,868 credits, about 20 minutes, 5 of them filming. The dear ones: Scenes 816, Cut-out world 652, Word boxes 551.
+- Cost to the first film: 3,868 credits, 5 minutes of it filming. The dear ones: Scenes 816, Cut-out world 652, Word boxes 551.
 
 Faults found on the way, repaired in code, so for every such workflow:
 | What | Why |
@@ -58,11 +58,15 @@ Faults found on the way, repaired in code, so for every such workflow:
 | Agents saw black, or no speaker, where he will stand | they saw only the layers whose logs they read; now all they come after |
 | The reviewer did not look again after a correction | new stills had the old names and counted as unchanged |
 | All sounds equally loud, whatever the agent wrote | now each has its own loudness and length |
+| The words of the chat were gone when another workspace was chosen | the talk was kept by folder; now by project |
 | Holes at mouth and chin of the cut-out speaker (dark beard, dark room) | inside the face, whose place is known, he is now whole |
 
-SECOND_ROUND
+**The second round.** With these repairs I let the same video go on from the cutting-out. Layers that nothing broke were only run again by code and cost nothing. Four agents had to move things, for only now they saw the speaker where he really stands. The reviewer looked six times in all and sent back 2, 3, 3, 2, 1 and then nothing: a microphone on a shirt that looked like a magnifying glass, a band that grew too tall, a crossed-out word nobody could read, a light drawn as a hard square. All right in themselves.
+It cost another 3,849 credits, as much as the whole first film: **7,717 in all, 7.70 dollars**. That is the weak side of this way: every correction is a whole new file of code from Sonnet, and "Scenes" alone came to 1,763. A normal first video, with the repairs in from the start, should lie nearer to the 3,868 of the first round. That is a guess.
 
-Still wrong in that film: at 11.4 s a title of the scene that has just ended lies over the speaker's hair for a moment; a brown patch with a visible edge beside him from 26 to 31 s; the edge of his hair is rough. The reviewer sees single stills and misses such passages.
+The film lies in `D:\App test workspace\Trial of 28 December\` (not in git).
+
+Still wrong in the last film too: at 11.4 s a title of the scene that has just ended fades over the speaker's hair (a rule against it stands in `kinds\layers\agent.md` since then, not tried); a brown patch with a visible edge beside him from 26 to 31 s; the edge of his hair is rough. The reviewer sees single stills and misses such passages.
 
 ## What I decided
 - The preview of a video was empty for a film that a workflow makes as a file. Now it plays there, and pictures stand under the words of what is chosen (nobody asked for it; without it he would not see his video in the app).
@@ -87,6 +91,6 @@ Still wrong in that film: at 11.4 s a title of the scene that has just ended lie
 - I looked at stills, also of the passages, never at a film in movement.
 
 ## Checks
-`python tools\test_layered.py` (31, the tools and the film really made on a small test film), `node tools\test_apart_page.mjs` (the page), and `test_flowpages.mjs` (303, and 60 with `--count`), whose parts about hand editing were replaced; `test_security.py` got the new way to a film (66). `test_place_saving.mjs` and `preview\saving.ts` are gone with the hand editing.
+`python tools\test_layered.py` (31, the tools and the film really made on a small test film), `node tools\test_apart_page.mjs` (23, the page), and `test_flowpages.mjs` (303, and 60 with `--count`), whose parts about hand editing were replaced; `test_security.py` got the new way to a film (66). `test_place_saving.mjs` and `preview\saving.ts` are gone with the hand editing.
 
 When many checks run beside a film being made, some fail by time and are green alone (seen today: `test_workspace`, `test_phone`, `test_place_projects`). `test_short.py` cannot run on this PC (the film game was never started here), `test_tools.py` skips (no real voice takes here).
