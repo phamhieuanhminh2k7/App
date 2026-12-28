@@ -1,7 +1,7 @@
 # The video app (`D:\App`)
 
 Read this instead of reading the app. Keep it current: when you change something it describes, change the line here in the
-same piece of work, and move the date. Last brought up to date: 2026-12-28, midday (the app, its memory and the workspace lie apart; the old workflows are out; the owner uses a copy). Lines about days before that tell of the app as it was then: a path in them that begins with `skills\`, `projects\` or `cache\` is an OLD one (see "Where things lie").
+same piece of work, and move the date. Last brought up to date: 2026-12-28, afternoon (the page where a workflow is made from a finished video; the app, its memory and the workspace lie apart; the old workflows are out; the owner uses a copy). Lines about days before that tell of the app as it was then: a path in them that begins with `skills\`, `projects\` or `cache\` is an OLD one (see "Where things lie").
 
 The owner is not a programmer: plain words, short, results as pictures. He designs the app; discuss before big building.
 **If you are Claude talking with the owner, read `USER.md` beside this file (a short index) and the three files it names under `for the builders/the owner/` before you answer him or design anything**:
@@ -56,14 +56,22 @@ The owner's app for making videos with agents, on this PC (a Python server and p
 - **Only when named** (24 December; brought into `build-2` on 27 December 2026 on the owner's word, from `main`; form 3 of the talk shorts keeps its own naming in `engine/flow_block_form3.py`): an agent whose skill says `named_in` (a resource it reads, the leader's plan) works only when
   that plan names it, in a table `| moment | agent | lines |` (the form: `engine\flow.py`, `plan_rows`): once for each moment, side by
   side, with only that moment's lines. Not named: not called, free, its things say "not needed", it and whoever only reads them show as
-  "not used". A note calls again only the moments it names, a changed plan only the moments whose lines changed. In the builder: the
-  agent's row "Works". A call per moment costs MORE than one call holding all moments when a moment is one line
+  "not used". A note calls again only the moments it names, a changed plan only the moments whose lines changed. (Since 28 December nobody sets this by hand on the page: the chat that makes the workflow does.) A call per moment costs MORE than one call holding all moments when a moment is one line
   (`research\night of roles\engine functions\REPORT.md`).
 - **A gate** on a resource: the agent's work stops there for the owner's approval; what reads it comes after.
 - **A note** of the owner goes to the agent that made the thing; it keeps its work and changes only what the note touches;
   the new version waits for approval; the agents after it adjust without redoing. A reviewer may send work back by itself,
   also after his yes (twice at most); what he had approved after a note and that changes then waits for his yes again.
 - Nothing asks before it spends credits. Money on screen is credits (1000 = 1 dollar).
+
+## 28 December 2026: the page where a workflow is made (`for the builders/notes/THE PAGE THAT MAKES A WORKFLOW.md`)
+He gives a finished video (a file), watches it being taken apart, and a workflow of agents comes out by itself. **There is no hand editing of agents or resources any more, on his word**: the drawing is to look at, a click on an agent shows what it does and its skill; who wants something changed tells the chat (that part is not built out yet: "not now").
+- **Taking apart**: `engine\take_apart.py`. Code measures (words, cuts, movement, sound), Haiku watchers answer one question on one stretch each, Sonnet readers read one layer over the whole video. Everything goes to the page as it comes (event `apart`, routes `flow/apart`, `/apart/still`, `/apart/video`; the upload carries `X-Reference`). The video and all that was found lie in the app's memory, `taken apart\`, never in the project. Sound is only measured and says so.
+- **The maker**: `engine\flow_maker.py`, the chat of the page: ONE Opus, outside the workflow. What it knows: `engine\kinds\maker\skill.md` (general: how to go from a video taken apart to agents and their skills; nothing of one video in it) and `form.md` (how it is written down). Its tools: `found`, `stills`, `closer`, `make_workflow`, `write_skill`. Code checks the drawing, lays it out, refuses a skill that holds words of the one video, and sends Opus back while a skill is missing. It starts by itself when the project has no agents; else he presses "Make the workflow anew" (the old one is kept in the memory, `workflows before\`).
+- **What such a workflow runs on**: `engine\layered.py` + `flow_tools_layered.py` (tools `film_...`), texts in `engine\kinds\layers\`. Each seen thing is one agent (Sonnet) that writes one LAYER of the film as code on a page (`stage.js`); it reads the logs of the layers before it; one seat assigns who works at which moment and stops for his yes; code joins, films and lays the sound. An agent the plan does not name is not called.
+- Pages: `preview\apart.ts` (the timeline of what was found), `skill.ts` (the page), `graph.ts` (the drawing).
+- Costs, twice on a video of one minute: 2,784 and 3,526 credits, 9 minutes from the drop to the last skill.
+- Off this page, still in the engine: the chat of each agent, the learner and its proposals (no page now), branches, numbers and rules by hand, "Test this agent". `build_from_reference.py` (code choosing from a list) is not used by the page.
 
 ## 25 December 2026: inside the app
 The owner's word of the day: everything is made and tried INSIDE the app, in his own app too (no asking for Trust on projects Claude built).
@@ -92,7 +100,7 @@ The owner's word of the day: everything is made and tried INSIDE the app, in his
 **Not proven**: nobody has heard any of these films, and Claude looks at stills, not at movement; the repair of the height was proven on the job file, not in the game; the breakdown to Sonnet and Haiku; a real GPT; `/test-domain` for real. Claude's marks for "consistent" use its own guess of how far a number may differ.
 
 ## Older state that still holds (22 and 23 December)
-- The pages: home = the projects as rows, like folders, each opening in place to its videos (the picture cards are gone, 28 December, his word); the skill page = the builder; the video page = materials, preview, chat, the timeline
+- The pages: home = the projects as rows, like folders, each opening in place to its videos (the picture cards are gone, 28 December, his word); the skill page = the page above; the video page = materials, preview, chat, the timeline
   under the preview, the running workflow with a row of the agents and their states.
 - "Among Us Short" made one whole video with real models ("I Guarded a Dead Button", 7,780 credits): script, notes, gates, the stop at Google's daily
   voice limit and the going on, a restart in the middle, the reviewer sending back. The owner has not judged it. His real videos are still made in their
@@ -199,10 +207,11 @@ One piece of 25 seconds made again and again: by one Opus, by Opus over Sonnets,
 or in the test workspace changed. With a part of a name it runs only those: `python tools\check_all.py desk lead`.
 Every check works in a folder of its own (Windows' temp folder) and deletes nothing outside it, so checks may run side by side. The older ones were counted on 23 December, those marked * on 25 December:
 `test_flow.py` 311 (engine; counted 27 December after the merge), `test_runs.py` 81* (which pieces of a crew a remark is for; a run broken off: Stop ends the programs, half-done edits are told and never laid twice, what was used is counted, finished crew pieces are kept; the lock for heavy work; one app for one folder of videos), `test_lead.py` 70 (assistant), `test_phone.py` 106 (phone door), `test_one_truth.py` 37 (one run through every state, all places agree), `test_words.py` 13 (one word for one thing on screen), `test_desk.py` 86* (the bar's routes, trash, report, a project as one file),
-`test_relay.py` 60, `test_security.py` 65 (hostile requests; what is closed and what not: `for the builders/notes/BACKEND HANDOVER.md` 4.1), `test_money.py` 20 (dollars in his material stay, the app's costs are credits), `test_tools.py` 15 (three code tools really at work; what is left: `research\code read\TOOLS WITHOUT A CHECK.md`), `test_check_all.py` 19, `test_sound.py` 124, `crew_check.py`, `test_skills.py` 66, `test_flowpages.mjs` 340 (pages on a stand-in), `test_flowpages.mjs 8799 --count` 100
+`test_relay.py` 60, `test_security.py` 65 (hostile requests; what is closed and what not: `for the builders/notes/BACKEND HANDOVER.md` 4.1), `test_money.py` 20 (dollars in his material stay, the app's costs are credits), `test_tools.py` 15 (three code tools really at work; what is left: `research\code read\TOOLS WITHOUT A CHECK.md`), `test_check_all.py` 19, `test_sound.py` 124, `crew_check.py`, `test_skills.py` 66, `test_flowpages.mjs` 303 (pages on a stand-in), `test_flowpages.mjs 8799 --count` 60
 (build 2's pages on the real engine; its ceiling part depends on timing and has failed with nothing wrong: "nothing to click: Go without", run it again), `test_phone_page.mjs` 61, `test_away_page.mjs` 37 (through the relay), `test_settings_page.mjs` 30,
-`test_place_activity.mjs` 32, `test_place_notifications.mjs` 37, `test_place_profile.mjs` 33, `test_place_projects.mjs` 43 (rows), `test_place_saving.mjs` 22 (the builder while the app does not answer), `test_place_first_video.mjs` 19 (a new PC, first screen to finished run).
+`test_place_activity.mjs` 32, `test_place_notifications.mjs` 37, `test_place_profile.mjs` 33, `test_place_projects.mjs` 43 (rows), `test_place_first_video.mjs` 19 (a new PC, first screen to finished run).
 - **New on 28 December**: `test_workspace.py` 34 (the three places, a footage analysed once, three videos at once, a rename, a move to another PC, a project's own code, nothing written into the app).
+- **New for the page that makes a workflow**: `test_layered.py` 31 (a workflow made and run with stand-in models, the film really filmed), `test_apart_page.mjs` 22 (the page from the drop to the opened agent).
 - **New on 25 December**, run one by one: `test_short.py` 51 (Minecraft shorts), `test_bench_talk.py` 18, `test_bench_split.py` 14, `test_grow.py` 69 (store, shadow, switch), `test_block.py` 64, `test_block_design.py` 79,
   `test_build_from_reference.py` 24, `test_build_add_agent.py` 36, `test_watch_reference.py` 18, `test_supplier.py` 34 (GPT), `test_studio.py` 30, `test_resources.py` 70, `test_bench.py` 20.
   At 20:20 two of them were red while other leads were changing the workbench: `test_bench.py` breaks off, `test_bench_split.py` 13 of 14. `test_sound.py` 123 of 124: `test_bench_talk.py` makes a sine tone for its test film, which the rules forbid. A whole `check_all.py` was NOT run on this day.
@@ -218,7 +227,7 @@ Every check works in a folder of its own (Windows' temp folder) and deletes noth
 ## Build 2 (branch `build-2`, 2026-12-23)
 An agent working at two moments, asking back (an agent, or the owner), a question with choices and a guess, not now,
 expected credits with a warning and a ceiling, what switches itself off, the learner with its proposals, a note with its
-reach. Repairs after the first real runs: `research\three kinds\ENGINE REPAIRS.md`. Pages on the stand-in: 340. Pages joined to the real engine: 100 (`--count`). `--engine` (the Among Us walk on the real engine) needs real voice takes in `cache\voices`
+reach. Repairs after the first real runs: `research\three kinds\ENGINE REPAIRS.md`. Pages on the stand-in and joined to the real engine: see the free checks above. `--engine` (the Among Us walk on the real engine) needs real voice takes in `cache\voices`
 and `example\i_solved_it`, which lie only on the first PC (`D:\Claude\App`); on the second PC the app lies in
 `Documents\Claude\App` and those two checks skip.
 

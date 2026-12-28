@@ -511,9 +511,9 @@ def heard_as(f, voice=False):
         SOUND[f, voice] = (10 * math.log10(float(np.median(E[E > np.median(E) * .1])) + 1e-12) if voice else 10 * math.log10(top), float((near[-1] - near[0]) * .025 + .1), float(near[0] * .025))
     return SOUND[f, voice]
 SOUND = {}
-def sound_plan(f, at, length, voice, softer=0):
+def sound_plan(f, at, length, voice, softer=0, exact=None):
     """how one sound of the shelf is laid: a blow lies a little under the voice, a tone that lasts lies far under it and is short; nothing is ever cut off, everything fades before the film ends"""
-    db, lasts, _ = heard_as(f); tone = lasts > .45; want = voice - (10 if tone else 3) - max(0, softer); keep = min(1.1 if tone else 1.8, max(0.0, length - .05 - at)); fade = min(.35 if tone else .25, keep / 2)
+    db, lasts, _ = heard_as(f); tone = lasts > .45; want = voice - (exact if exact else (10 if tone else 3) + max(0, softer)); keep = min(1.1 if tone else 1.8, max(0.0, length - .05 - at)); fade = min(.35 if tone else .25, keep / 2)
     return {"gain": round(want - db, 1), "keep": round(keep, 3), "fade": round(fade, 3), "tone": tone, "under": round(voice - want, 1)}
 def with_sound(job, silent, out, voice, music, X, length, K):
     """the voice, and what the app owns under it: chosen by the agents, its loudness worked out here"""
@@ -521,7 +521,7 @@ def with_sound(job, silent, out, voice, music, X, length, K):
     if music.get("card") in mus:
         c = mus[music["card"]]; f = os.path.join(APP, "resources", c["use"]["file"]); at = float(music.get("from") or 0); db, _ = level(f, at, length); In += ["-ss", str(at), "-i", f]; fc.append(f"[{n}:a]aresample=48000,aformat=channel_layouts=stereo,volume={v_db - K['music_under'] - db:.1f}dB,afade=t=in:d=0.15,afade=t=out:st={max(0, length - .9):.2f}:d=0.85[m]"); tags.append("[m]"); n += 1; told.append(f"{c['what'][:50]}, {K['music_under']} dB under the voice")
     for i, x in enumerate(q for q in X if q["do"] == "sound" and q.get("card") in snd):
-        f = os.path.join(APP, "resources", snd[x["card"]]["use"]["file"]); at = (int(x["at"]) - 1) / FPS; p = sound_plan(f, at, length, v_ear, float(x.get("under") or 0)); ms = int(at * 1000)
+        f = os.path.join(APP, "resources", snd[x["card"]]["use"]["file"]); at = (int(x["at"]) - 1) / FPS; p = sound_plan(f, at, min(length, at + x["for"]) if x.get("for") else length, v_ear, float(x.get("under") or 0), x.get("exact")); ms = int(at * 1000)
         if p["keep"] < .3: told.append(f"{x['card']} at {at:.1f} s left out: the film ends there"); continue
         In += ["-i", f]; fc.append(f"[{n}:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{p['keep']},afade=t=out:st={p['keep'] - p['fade']:.3f}:d={p['fade']},volume={p['gain']}dB,adelay={ms}|{ms}[s{i}]"); tags.append(f"[s{i}]"); n += 1; told.append(f"{x['card']} at {at:.1f} s ({'a lasting tone' if p['tone'] else 'a blow'}, {p['under']:.0f} dB under the voice)")
     r = programs.run(["ffmpeg", "-y", "-v", "error", "-nostdin", *In, "-filter_complex", ";".join(fc + ["".join(tags) + f"amix=inputs={len(tags)}:duration=longest:normalize=0,alimiter=limit=0.89[a]"]), "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", f"{length:.3f}", out], 300, "laying the sound")

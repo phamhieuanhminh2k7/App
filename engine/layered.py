@@ -26,7 +26,8 @@ def data(job, key):
         if isinstance(c, dict) and c.get(key): return c[key]
 def film_of(job):
     """the film as it stands for this step: the last one made by read, voice, cut or person among what it reads, else the one kept with the video"""
-    L = [c["data"]["film"] for x in job.used if isinstance((c := job.read(x)).get("data"), dict) and c["data"].get("film")]; f = max(L, key=lambda x: x.get("state", 0)) if L else safe.read_json(os.path.join(home(job), "film.json"))
+    L = [c["data"]["film"] for x in job.used if isinstance((c := job.read(x)).get("data"), dict) and c["data"].get("film")]; last = safe.read_json(os.path.join(home(job), "film.json")); f = max(L, key=lambda x: x.get("state", 0)) if L else last
+    if f and last and last.get("person") and not f.get("person") and all(last.get(k) == f.get(k) for k in ("video", "n", "seconds")): f = {**f, "person": last["person"], "cut": last["cut"]}      # who reads only the words still sees the person that a layer under his shows
     if not f: raise Broke("there is no footage and no voice yet: this work reads neither", True)
     return f
 def keep(job, f, state): f = {**f, "state": state}; safe.write_json(os.path.join(home(job), "film.json"), f); return f
@@ -266,8 +267,12 @@ def wrong_code(c, i):
     if "LAYER(" not in c: return ["the answer has no ```js block with a LAYER(...) call"]
     return [f"LAYER is called with \"{x}\"; it is \"{i}\" or begins with \"{i}/\"" for x in re.findall(r"LAYER\(\s*[\"'`]([^\"'`]+)", c) if x.split("/")[0] != i][:1] + [f"{w} may not be used: every picture follows from t alone" for w in ("Math.random", "setTimeout", "setInterval", "requestAnimationFrame", "Date.now", "performance.now") if w in c]
 def before_me(job, d, f):
-    """the ids of the layers whose change logs this agent reads, and what those rest on"""
-    return [i for x in job.used if (i := (job.read(x).get("data") or {}).get("layer")) and os.path.isfile(os.path.join(d, "layers", f"{i}.js"))]
+    """the ids of the layers this agent comes after: those whose logs it reads, and all that those came after (else it works on black where the footage will stand)"""
+    run, todo, been = job.run, list(job.used), set()
+    while todo:
+        m = run.maker_of.get(todo.pop())
+        if m and m[0] not in been and m[0] != job.agent["id"]: been.add(m[0]); a = run.A[m[0]]; todo += [*a["reads"], *(x for s in a["steps"] for x in s.get("reads") or [])]
+    return [i for i in all_layers(d, run) if i in been]
 
 # ---------- one agent, one layer ----------
 def layer(job, maker):
@@ -282,7 +287,7 @@ def layer(job, maker):
         try: S, said, m = seen(d, f, stage(d, f, [*under, i], f"try {i}"), T, f"{i} {what}", grid(f, M))
         except B.No as e: return [f"the page broke: {str(e)[:600]}"], {}, {}
         return [f"the page said: {x[:400]}" for x in said][:6] + faults(f, m, i, turns, own), S, m
-    done = lambda m: (safe.write_text(mine[:-3] + ".log", log_of(m, i)), safe.write_json(kept, mark), {g: content("WHERE MY THINGS STAND (measured by code)\n" + (log_of(m, i) or "nothing with a name"), [], {"layer": i}), "said": f"{len(own)} orders"})[2]
+    done = lambda m: (safe.write_text(mine[:-3] + ".log", log_of(m, i)), safe.write_json(kept, mark), {g: content("WHERE MY THINGS STAND (measured by code)\n" + (log_of(m, i) or "nothing with a name"), [], {"layer": i, "of": mark_of(d, [i])}), "said": f"{len(own)} orders"})[2]
     if had and not job.notes and not job.problems and not job.again and safe.read_json(kept) == mark:      # what lies under it moved: it is run again, and only rewritten when that broke it
         bad, S, m = tried(had, "again")
         if not bad: return done(m)
@@ -321,6 +326,9 @@ def pick(O, f):
 def all_layers(d, run): return [a["id"] for a in workers(run) if os.path.isfile(os.path.join(d, "layers", f"{a['id']}.js"))]
 
 # ---------- together ----------
+def mark_of(d, L):
+    """what really stands in these layers: a picture that is made again has the same name, and the engine takes what looks the same for unchanged (then the reviewer would not see a correction)"""
+    return hashlib.sha1("\n".join(text_of(os.path.join(d, "layers", f"{i}.js")) for i in L).encode()).hexdigest()[:12]
 def join(job, maker):
     d, f, plan = home(job), film_of(job), plan_of(job) or next((t for k, v in job.run.R.items() if v.get("v") and orders(t := (job.run.load_content(k, v["v"]) or {}).get("text", ""))), None)
     if not plan: raise Broke("the assignments are not among what this reads", True)
@@ -328,19 +336,24 @@ def join(job, maker):
     if not L: raise Broke("no agent has made a layer", True)
     S, said, m = seen(d, f, stage(d, f, L), T, "together", grid(f, M)); C = [(S[t], f"{t:.1f} s, moment {next((x['n'] for x in M if x['from'] <= t <= x['to']), '')}") for t in T]; up = f["h"] > f["w"]; per = 10 if up else 9
     P = [sheet(d, C[k:k + per], 5 if up else 3, 300 if up else 520, f"together {k // per + 1}") for k in range(0, len(C), per)]; bad = [f"the page said: {x[:300]}" for x in said] + faults(f, m, None, [x["from"] for x in M[1:]], O)
-    return {**{g: content("Stills of every moment, all layers together.\n\nWhat code found:\n" + ("\n".join("- " + b for b in bad) or "- nothing"), P, {"stills": True}) for g in job.gives}, "said": f"{len(T)} stills, {len(bad)} faults seen by code"}
+    return {**{g: content("Stills of every moment, all layers together.\n\nWhat code found:\n" + ("\n".join("- " + b for b in bad) or "- nothing"), P, {"stills": True, "of": mark_of(d, L)}) for g in job.gives}, "said": f"{len(T)} stills, {len(bad)} faults seen by code"}
 
 # ---------- sounds, and the film ----------
 def sounds_told(job):
     import flow_tools_short as T
     f = film_of(job); one = lambda c: f"- {c['id']}: {c['what']}. For: {c['fits']}. Not for: {c['not_for']}"
-    return "WHAT THE APP OWNS (chosen by their cards; nobody has listened to them)\nSounds:\n" + "\n".join(map(one, T.cards("sounds").values())) + "\nMusic:\n" + "\n".join(map(one, T.cards("music").values())) + f"\n\nTHE FORM: a line \"Music: <id>\" or \"Music: none\", then a table | second | sound | what it goes with |, one row for each sound, seconds from 0 to {f['seconds']:.1f}. No sound is needed where none helps."
-def chosen(t): m = re.search(r"(?mi)^\W*music:\W*([\w-]+)", t or ""); return (m[1] if m else "none"), [(float(x[1]), x[2]) for l in (t or "").splitlines() if (x := re.match(r"\s*\|\s*([\d.]+)\s*(?:s)?\s*\|\s*`?([\w-]+)`?\s*\|", l))]
+    return "WHAT THE APP OWNS (chosen by their cards; nobody has listened to them)\nSounds:\n" + "\n".join(map(one, T.cards("sounds").values())) + "\nMusic:\n" + "\n".join(map(one, T.cards("music").values())) + f"\n\nTHE FORM: a line \"Music: <id>\" or \"Music: none\", then a table | second | sound | dB under the voice | seconds at most | what it goes with |, one row for each sound; code sets each to that loudness (3 to 30) and ends it softly after those seconds. Seconds from 0 to {f['seconds']:.1f}. No sound is needed where none helps."
+def chosen(t): m = re.search(r"(?mi)^\W*music:\W*([\w-]+)", t or ""); return (m[1] if m else "none"), [(float(x[1]), x[2], *loud(x[3])) for l in (t or "").splitlines() if (x := re.match(r"\s*\|\s*([\d.]+)\s*(?:s)?\s*\|\s*`?([\w-]+)`?\s*\|(.*)", l))]
+def loud(rest):
+    """how far under the voice a sound lies and how long it may be, from the rest of its row -> (dB, seconds or None)"""
+    C = [c.strip() for c in rest.split("|")]; n = lambda k, u: float(m[1]) if len(C) > k and (m := re.fullmatch(r"(\d+(?:\.\d+)?)\s*" + u, C[k])) else None; db, s = n(0, "(?:dB)?"), n(1, "s?")
+    if db is None: db = float(m[1]) if (m := re.search(r"(\d+(?:\.\d+)?)\s*dB", rest)) else 10
+    return min(30.0, max(3.0, db)), max(.3, s) if s else None
 def sound_faults(job, t):
     import flow_tools_short as T
     f = film_of(job); mus, L = chosen(t); bad = [] if re.search(r"(?mi)^\W*music:", t) else ["the line \"Music: ...\" is missing"]; S = T.cards("sounds")
     if mus != "none" and mus not in T.cards("music"): bad.append(f"there is no music '{mus}'")
-    return bad + [f"there is no sound '{n}'" for _, n in L if n not in S][:6] + [f"{a} s is after the end of the film" for a, _ in L if a >= f["seconds"]][:3]
+    return bad + [f"there is no sound '{n}'" for _, n, *_ in L if n not in S][:6] + [f"{a} s is after the end of the film" for a, *_ in L if a >= f["seconds"]][:3]
 def film(job, maker):
     import flow_tools_short as T
     d, f = home(job), film_of(job); L = all_layers(d, job.run); stage(d, f, L); n = f["n"]; safe.write_json(os.path.join(d, "bench.json"), {"w": f["w"], "h": f["h"], "fps": FPS, "seconds": f["seconds"], "video": os.path.join(d, f["video"])}); q = os.path.join(d, "films"); os.makedirs(q, exist_ok=True); v = len(glob.glob(os.path.join(glob.escape(q), "film v*.mp4"))) + 1; job.tell("Films every picture"); P = {}
@@ -350,7 +363,7 @@ def film(job, maker):
         ff("-framerate", FPS, "-i", os.path.join(os.path.dirname(P[0]), "f%05d.jpg"), "-frames:v", n, "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-crf", 17, "-preset", "medium", "-threads", 6, "-movflags", "+faststart", silent, what="joining the film")
         t = next((job.read(x)["text"] for x in job.used if re.search(r"(?mi)^\W*music:", job.read(x)["text"])), ""); mus, X = chosen(t); told = []
         if not f["sound"]: shutil.copyfile(silent, last)
-        elif X or mus != "none": told = T.with_sound(job, silent, last, os.path.join(d, f["sound"]), {"card": mus} if mus != "none" else {}, [{"do": "sound", "card": c, "at": round(a * FPS) + 1, "under": 10} for a, c in X], f["seconds"], {**T.LOOK, "music_under": 20})
+        elif X or mus != "none": told = T.with_sound(job, silent, last, os.path.join(d, f["sound"]), {"card": mus} if mus != "none" else {}, [{"do": "sound", "card": c, "at": round(a * FPS) + 1, "exact": db, **({"for": s} if s else {})} for a, c, db, s in X], f["seconds"], {**T.LOOK, "music_under": 20})
         else: ff("-i", silent, "-i", os.path.join(d, f["sound"]), "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", f"{f['seconds']:.3f}", "-movflags", "+faststart", last, what="laying the sound")
     up = f["h"] > f["w"]; S = list(range(FPS // 2, n, FPS)); per = 24 if up else 20; P2 = [sheet(d, [(P[x], f"{x / FPS:.1f} s") for x in S[k:k + per]], 8 if up else 5, 220 if up else 370, f"film v{v}, part {k // per + 1}") for k in range(0, len(S), per)]; bad = B.seen_by_code(P, [], FPS); B.tidy(d, 2); res = {}
     for g in job.gives: k = job.run.Q[g]["kind"]; res[g] = content(f"Version {v}: {f['seconds']:.1f} s, {f['w']} x {f['h']}" + (", with " + ("the footage's own sound" if f["footage"] else "the voice") if f["sound"] else ", without sound") + ("; laid under it: " + "; ".join([*told, *([mus] if mus != "none" else [])]) if told or mus != "none" else "") + ".", [last], {"film_file": last, "version": v}) if k == "video" else content("One picture for every second.", P2) if k == "list" else content("What code saw in every picture (it does not know what is meant):\n" + ("\n".join("- " + b for b in bad) or "- nothing"))
