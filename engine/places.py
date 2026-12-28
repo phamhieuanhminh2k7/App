@@ -6,23 +6,42 @@
 #            Projects\<Project>\Videos\<video>\  Given\ (from him), Made\ (what the agents make), Finished\, and the video's own files
 #            Materials\  his own, for every project      Footage\<name>\  one folder for each footage (footage.py)
 #            Trash\      What is here.md, the list to find things by (workspace.py)
-# The copy he uses has them side by side in ONE folder (HOME, D:\Video app), which is all he has to copy to a new PC:
-#     Open the app.cmd   App\versions\<version>\   Memory\   Workspace\   References\ (other people's finished videos: the app never writes there)
-# Where the app is built (it has a .git) they lie beside it: D:\App, D:\App memory, D:\App test workspace. So the two never touch each other.
+# There is ONE app, and beside it ONE folder with all data (DATA, "App data"; one day a database on a server takes its place):
+#     Workspace\   Memory\   References\ (other people's finished videos: the app never writes there)   Old things\   Trying out\ (what chats need)
+# He may move it (Settings; move_data.py): then POINTER, a small file in his user folder, says where it lies. Without that file it lies beside the app.
+# A chat changes the app in a temporary copy, a git worktree (TRIAL, tools/change_app.py), which has data of its own in Trying out.
 # A TEST COPY (APP_NOTE is set) has its memory beside its note, and its workspace there too as long as none is chosen (WORKSPACE names one).
 # A video is called "projects/<its folder's name>" everywhere (pages, phone, tools): the name says nothing about its project, video() finds it.
 import os, sys, json, hashlib
 APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); COPY = bool(os.environ.get("APP_NOTE"))
-BUILDING = not COPY and os.path.exists(os.path.join(APP, ".git"))
-def home_of(app):
-    """the one folder a version of the app lies in, "" when it lies in none (as where the app is built)"""
-    v = os.path.dirname(app); a = os.path.dirname(v); return os.path.dirname(a) if (os.path.basename(a).lower(), os.path.basename(v).lower()) == ("app", "versions") else ""
-HOME = home_of(APP); USED = HOME or os.path.abspath(os.environ.get("VIDEO_APP") or os.path.join(os.path.splitdrive(APP)[0] + os.sep, "Video app"))      # USED: the folder of the copy he uses, asked from where the app is built
-MEMORY = os.path.join(HOME, "Memory") if HOME else APP + " memory"
-SHARED = os.path.join(USED if os.path.isdir(os.path.join(USED, "Memory")) else MEMORY, *(["Memory"] if os.path.isdir(os.path.join(USED, "Memory")) else []), "shared")      # for both: the one line for heavy work of this PC, and the key
+def _main():
+    """the app this folder is a temporary copy of (a git worktree); the app itself: its own folder"""
+    g = os.path.join(APP, ".git")
+    if not os.path.isfile(g): return APP
+    with open(g, encoding="utf-8") as f: d = f.read().strip().partition("gitdir:")[2].strip()
+    return os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(d)))) if d else APP
+MAIN = _main(); TRIAL = MAIN != APP; POINTER = os.path.join(os.path.expanduser("~"), ".video-app.json")
+def _points():
+    try:
+        with open(POINTER, encoding="utf-8") as f: d = json.load(f); return d if isinstance(d, dict) else {}
+    except (OSError, ValueError): return {}
+def point(to):
+    """where the data lies from now on. The usual place needs no file"""
+    d = {k: v for k, v in _points().items() if k != os.path.normcase(MAIN)}
+    if os.path.normcase(os.path.abspath(to)) != os.path.normcase(MAIN + " data"): d[os.path.normcase(MAIN)] = os.path.abspath(to)
+    if d:
+        with open(POINTER + ".new", "w", encoding="utf-8") as f: json.dump(d, f, ensure_ascii=False, indent=1)
+        os.replace(POINTER + ".new", POINTER)
+    elif os.path.exists(POINTER): os.remove(POINTER)
+_all = os.path.abspath(_points().get(os.path.normcase(MAIN)) or MAIN + " data"); DATA = os.path.join(_all, "Trying out", os.path.basename(APP) + " data") if TRIAL else _all
+def lost():
+    """he moved the data to a place that is not there now (a disk that is not connected): then nothing new is begun -> that place, or "" """
+    return "" if COPY or TRIAL or os.path.isfile(os.path.join(DATA, "Memory", "memory.json")) or not _points().get(os.path.normcase(MAIN)) else DATA
+MEMORY = os.path.join(DATA, "Memory"); SHARED = os.path.join(_all, "Memory")      # SHARED: also for the copies of chats: the one line for heavy work of this PC, and the key
 NOTE = os.path.abspath(os.environ["APP_NOTE"]) if COPY else os.path.join(MEMORY, "app.json")
 STATE = os.path.dirname(NOTE)
-CLOSED = (APP, STATE, MEMORY, SHARED, *((os.path.join(HOME, x) for x in ("App", "References")) if HOME else ()))      # none of these can be his workspace, nor a folder in or around one
+if COPY: DATA = STATE
+CLOSED = (APP, STATE, MEMORY, SHARED)                                          # none of these can be a workspace, nor a folder in or around one
 LOGS = os.path.abspath(os.environ["LOGS_HOME"]) if os.environ.get("LOGS_HOME") else os.path.join(STATE, "logs")
 sys.pycache_prefix = os.environ.setdefault("PYTHONPYCACHEPREFIX", os.path.join(MEMORY, "python"))      # Python would write its cache into the app's folder
 
@@ -44,9 +63,9 @@ def noted():
     except (OSError, ValueError, AttributeError): return ""
     return _read[1]
 def proposed():
-    """the workspace that is taken without a question: the one in the one folder, or where the app is built the test workspace"""
-    return "" if COPY else os.path.join(HOME, "Workspace") if HOME else APP + " test workspace" if BUILDING else ""
-def space(): return os.path.abspath(os.environ.get("WORKSPACE") or _chosen[0] or noted() or proposed() or os.path.join(STATE, "workspace"))
+    """the workspace is a part of the data folder. Only a test copy is told another one"""
+    return "" if COPY else os.path.join(DATA, "Workspace")
+def space(): return os.path.abspath(os.environ.get("WORKSPACE") or proposed() or _chosen[0] or noted() or os.path.join(STATE, "workspace"))
 _tops = {"SPACE": (), "PROJECTS": ("Projects",), "FOOTAGE": ("Footage",), "MATERIALS": ("Materials",), "TRASH": ("Trash",)}
 def __getattr__(n):
     """places.PROJECTS and the others are asked anew each time: he may choose another workspace while the app is open"""
@@ -80,7 +99,7 @@ def cache(d):
     """what is only kept to be quick (pictures of the recording, the preview, covers) lies in the app's memory, not beside the video"""
     d = os.path.abspath(d); s = space()
     if not _same(d).startswith(_same(s) + os.sep): return os.path.join(d, "cache")
-    return os.path.join(STATE, "videos", hashlib.sha1(_same(s).encode()).hexdigest()[:6], os.path.basename(d))
+    return os.path.join(STATE, "videos", "workspace" if proposed() else hashlib.sha1(_same(s).encode()).hexdigest()[:6], os.path.basename(d))
 
 # ---------- names of files ----------
 def at(name):

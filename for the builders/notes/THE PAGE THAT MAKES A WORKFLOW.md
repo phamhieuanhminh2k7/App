@@ -64,7 +64,7 @@ Faults found on the way, repaired in code, so for every such workflow:
 **The second round.** With these repairs I let the same video go on from the cutting-out. Layers that nothing broke were only run again by code and cost nothing. Four agents had to move things, for only now they saw the speaker where he really stands. The reviewer looked six times in all and sent back 2, 3, 3, 2, 1 and then nothing: a microphone on a shirt that looked like a magnifying glass, a band that grew too tall, a crossed-out word nobody could read, a light drawn as a hard square. All right in themselves.
 It cost another 3,849 credits, as much as the whole first film: **7,717 in all, 7.70 dollars**. That is the weak side of this way: every correction is a whole new file of code from Sonnet, and "Scenes" alone came to 1,763. A normal first video, with the repairs in from the start, should lie nearer to the 3,868 of the first round. That is a guess.
 
-The film lies in `D:\App test workspace\Trial of 28 December\` (not in git).
+The film lies in `D:\App data\Old things\Trial film, 28 December 2026\` (not in git).
 
 Still wrong in the last film too: at 11.4 s a title of the scene that has just ended fades over the speaker's hair (a rule against it stands in `kinds\layers\agent.md` since then, not tried); a brown patch with a visible edge beside him from 26 to 31 s; the edge of his hair is rough. The reviewer sees single stills and misses such passages.
 

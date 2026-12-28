@@ -1,17 +1,20 @@
 // The settings: a list of parts at the left, the rows of the open part at the right. Every part has its address (#settings/phone); #settings alone is General. The page History opens from General.
 import { make, question } from "./menu.js";
 import { setRate } from "./credits.js";
-import { welcome } from "./folder.js";
-import { load } from "./list.js";
 
 type Look = { theme: string; accent: string; text: string };
 type Post = (what: string, body: object) => Promise<any | null>;
-let post: Post, S: Record<string, any> = {}, folder = "";
+let post: Post, S: Record<string, any> = {};
 const root = document.documentElement, light = matchMedia("(prefers-color-scheme: light)"), $ = <T extends HTMLElement>(s: string) => document.querySelector(s) as T;
 const ACCENTS: [string, string][] = [["clay", "Clay"], ["blue", "Blue"], ["green", "Green"], ["violet", "Violet"], ["rose", "Rose"]];
 export function start(p: Post) { post = p; }
-/** his workspace */
-export function folderIs(f: string) { if (folder === f) return; folder = f; if (document.querySelector("#prefs .settings")) draw(); }
+/** the data goes to another place: how far it is. Over: the app opens again from there, and this window goes on with it */
+export function moving(o: { to: string; done?: number; all?: number; over?: boolean; problem?: string }) {
+  S = { ...S, moving: o.problem ? null : { to: o.to, done: o.done ?? 0, all: o.all ?? 1 } }; again(); if (o.problem) { void question(o.problem, "", "OK"); return; }
+  if (o.over) { let old = ""; const ask = async () => { try { const r = await fetch("/here"); if (r.ok) { const p = String((await r.json()).pid); if (old && p !== old) { location.reload(); return; } old = p; } } catch { old ||= "gone"; } setTimeout(ask, 400); }; void ask(); }
+}
+const room = (n: number) => n >= 1e9 ? `${(n / 1e9).toFixed(1)} GB` : `${Math.max(1, Math.round(n / 1e6))} MB`;
+async function move() { const a = await post("data", { do: "pick" }); if (a?.to && await question("Move your data?", `To ${a.to}\n${room(a.size)}. The app opens again by itself.`, "Move")) await post("data", { do: "move", to: a.to }); }
 
 // ---------- the look ----------
 function apply(l: Partial<Look>) {
@@ -54,8 +57,8 @@ const door = () => (S.phone_door ?? {}) as Partial<Door>, hand = async (body: ob
 
 // ---------- the parts ----------
 function general(to: HTMLElement) {
-  const see = button("Open", () => void post("reveal", { workspace: true }), "Open the workspace"); see.disabled = !folder;
-  group(to, "Workspace", row("Folder", value(folder, button("Choose...", async () => { if ((await post("pick", {}))?.ok) { await welcome(post); void load(); } }, "Choose the workspace"), see)));
+  const m = S.moving as { to: string; done: number; all: number } | null, open = button("Open", () => void post("reveal", { data: true }), "Open the folder with your data");
+  group(to, "Your data", row("Folder", m ? said(value(`${room(m.done)} of ${room(m.all)} moved to ${m.to}`)) : value(S.data ?? "", open, button("Move...", () => void move(), "Move your data"))));
   group(to, "Work", row("Stop a job at", choose([[0, "Never"], [15, "15%"], [30, "30%"], [50, "50%"]], S.guard ?? 0, v => void change("guard", v), t => `Stop a job at: ${t}`)),
     toggle("resume", "Go on after the limit resets"), toggle("small", "Light memory"), toggle("awake", "Keep the PC awake"), toggle("tell", "Windows messages"));
   group(to, "Records", row("History", button("Show", () => { location.hash = "history"; }, "Show the history")), row("Logs", button("Open", () => void post("logs", {}), "Open the logs")));

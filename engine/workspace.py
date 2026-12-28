@@ -70,13 +70,10 @@ def settle(folder=None):
         else: seen[k] = d
     write_list(); return did
 def moved():
-    """the app's memory names files of its own and of the workspace beside it by their full path. When the one folder (or the memory alone) came to lie elsewhere, they are written anew, once, before anything of it is read -> how many files"""
-    f = os.path.join(places.STATE, "memory.json"); top = places.STATE if places.COPY or not places.HOME else places.HOME; here = top.replace("\\", "/"); was = (safe.read_json(f, {}) or {}).get("at"); n = 0
+    """the app's memory names files of its own and of the workspace beside it by their full path. When the data folder came to lie elsewhere, they are written anew, once, before anything of it is read -> how many files"""
+    f = os.path.join(places.STATE, "memory.json"); top = places.DATA; here = top.replace("\\", "/"); was = (safe.read_json(f, {}) or {}).get("at"); n = 0
     if was and was != here:
-        old = os.path.normpath(was); n = follow(places.STATE, was, here); S = os.path.join(places.STATE, "videos"); key = lambda d: hashlib.sha1(_same(d).encode()).hexdigest()[:6]
-        a, b = os.path.join(S, key(os.path.join(old, "Workspace"))), os.path.join(S, key(os.path.join(top, "Workspace")))
-        if top != places.STATE and os.path.isdir(a) and not os.path.exists(b): shift(a, b)      # the previews are kept by the workspace's place (places.cache)
-        print(f"memory: it lay at {was} before: {n} files were put right", flush=True)
+        n = follow(places.STATE, was, here); print(f"memory: it lay at {was} before: {n} files were put right", flush=True)
     if was != here: safe.write_json(f, {"kind": "memory of the video app", "at": here})
     return n
 def _pc():

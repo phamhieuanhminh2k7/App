@@ -1,28 +1,34 @@
 # The video app (`D:\App`)
 
 Read this instead of reading the app. Keep it current: when you change something it describes, change the line here in the
-same piece of work, and move the date. Last brought up to date: 2026-12-28, evening (everything of his lies in ONE folder, `D:\Video app`; the page where a workflow is made from a finished video; the old workflows are out; the owner uses a copy). Lines about days before that tell of the app as it was then: a path in them that begins with `skills\`, `projects\` or `cache\` is an OLD one (see "Where things lie").
+same piece of work, and move the date. Last brought up to date: 2026-12-28, night (ONE app, `D:\App`, and ONE data folder, `D:\App data`; chats change the app in a temporary copy; the page where a workflow is made from a finished video; the old workflows are out). Lines about days before that tell of the app as it was then: a path in them that begins with `skills\`, `projects\` or `cache\` is an OLD one (see "Where things lie").
 
 The owner is not a programmer: plain words, short, results as pictures. He designs the app; discuss before big building.
 **If you are Claude talking with the owner, read `USER.md` beside this file (a short index) and the three files it names under `for the builders/the owner/` before you answer him or design anything**:
 how he thinks, how to take apart what he says, the words he uses in his own sense, what he assumes you already see.
 It is for you, not for the agents of the app: never put it into a skill, a workflow or an agent's instructions.
 
-## Where things lie (28 December 2026, on the owner's word; `for the builders/notes/THE THREE PLACES.md`)
-**Two copies of the app. You work in this one, never in his.**
-| | The copy HE uses | The place where chats build (this folder) |
-|---|---|---|
-| The app | `D:\Video app\App\versions\<date n>\`; he opens `D:\Video app\Open the app.cmd` | `D:\App` (git, branch `main`); `Open the app.cmd` here opens it, its window says "(building)" |
-| Its memory: settings, logs, caches | `D:\Video app\Memory\` | `D:\App memory\` (a git worktree: `<its folder> memory` beside it) |
-| The workspace | `D:\Video app\Workspace\`, taken without a question (he may choose another) | `D:\App test workspace`, taken without a question |
-| Other people's finished videos he learns from | `D:\Video app\References\<channel>\` | the same |
-- **Everything of his is the ONE folder `D:\Video app`: copied to a new PC it opens there** (the app puts the paths in it right by itself, `workspace.moved`, `settle`; the key travels along, so nothing is asked). Its parts stay apart: the app refuses App, Memory and References as a workspace.
-- `D:\Video app\Memory\shared\` is for both: the one line for heavy work and the key.
-- The hidden `.video-app` under the user folder is gone. Nothing of the app makes a folder under the user folder any more, but older kinds of video still look for programs there (`raw-work`, `mc-film`, `kinds-work`).
-- **To give him what was built**: commit, then `python tools/give_version.py`. It copies only what the app needs, starts the copy once to see that it answers, and it opens the next time he opens the app. `--back` = the version before, `--list`. Do it only when the checks are green and he wants the new version. Never change anything in `D:\Video app\App\versions\`.
-- **The app writes nothing into its own folder.** `python tools/test_workspace.py` watches it. Ask `engine/places.py` for every path, build none by hand.
+## Where things lie (28 December 2026, on the owner's word; `for the builders/notes/WHERE THINGS LIE.md`)
+**There is ONE app, `D:\App`, and he uses it. ALL data lies in ONE folder, `D:\App data`.** Never a second copy of the app for him, never another folder beside these two.
+| In `D:\App data` | What |
+|---|---|
+| `Workspace\` | his projects, materials, footage |
+| `Memory\` | the app's memory: settings, his talks in the app, logs, caches, `taken apart\`, the key |
+| `References\` | other people's finished videos he learns from |
+| `Old things\` | the archive of 28 December 2026 (test videos, films of that night), the first trial film |
+| `Trying out\` | what chats need for a while: their copies of the app, their tests |
 
-**The workspace** (the same shape for both):
+**NEVER CHANGE THE APP IN `D:\App`: he may have it open.** `engine/`, `preview/`, `phone/`, `tools/`, `resources/`, `crew/`, `format/`, `.claude/` are changed only like this:
+1. `python tools/change_app.py new <name>`: a copy in `D:\App data\Trying out\<name>`, with a workspace and memory of its own (an app started there says "(a chat's copy)"; start it with `python engine/app.py --no-open`).
+2. Work, run the checks and commit in the copy.
+3. `python tools/change_app.py finish <name>`: brought in whole, or refused with the reason; the copy and its data are removed. Is his app open, the change waits and comes in the next time he opens it (`engine/start.py`): tell him so. Then push as it says.
+- Notes the app does not read (this file, `for the builders/`, reports) may be written here directly; commit them at once.
+- Never close his app, never test in his workspace. A real run for a test belongs into the workspace of a copy.
+- **The app writes nothing into its own folder.** `test_workspace.py` and `test_one_app.py` watch it. Ask `engine/places.py` for every path, build none by hand.
+- In Settings, General, he sees where his data lies, opens and moves it (`engine/move_data.py`). To a new PC: copy both folders.
+- Older kinds of video still look for programs in the user folder (`raw-work`, `mc-film`, `kinds-work`).
+
+**The workspace:**
 | | |
 |---|---|
 | `Projects\<Project>\` | `workflow.flow` (the agents and their texts, signed by this PC), `Code\` (tools and checks of this workflow only, `engine/own_code.py`), `Materials\`, `Shelf\`, `Videos\` |
@@ -42,8 +48,8 @@ It is for you, not for the agents of the app: never put it into a skill, a workf
 | **THE APP** | `engine/`, `preview/`, `phone/`, `relay/`, `crew/`, `resources/`, `format/`, `tools/` (its free checks and helpers), `Open the app.cmd` | what runs |
 | **FOR THOSE WHO BUILD IT** | `CLAUDE.md` (this file), `USER.md` (the index of the owner's notes), `for the builders/the owner/` (his structure, how he thinks, the corrections), `for the builders/notes/` (reports, logs, hand-overs, `NEXT MORNING.md`), `research/` (every test and its report), `design/` (mocks and pictures), `.claude/skills/` (skills for Claude Code) | never shown to a user |
 - New notes, reports and plans go under `for the builders/` or `research/`, never to the top of the folder and never into `engine/`.
-- Not clean yet: tools of older kinds of video still take files out of `research/` (`for the builders/notes/APP STILL READS FROM RESEARCH.md`); `give_version.py` copies just those folders. Do not move `research/` before that list is empty.
-- **The old workflows and projects are out** (he said: old tests, they do not matter). In git at the tag `before-the-workspace`, folder `skills/`; the test videos and the films of the night of 28 December in `D:\App old, 28 December 2026`. The engine code that only served them still stands: `for the builders/notes/CODE OF THE OLD WORKFLOWS.md`; he decides what goes.
+- Not clean yet: tools of older kinds of video still take files out of `research/` (`for the builders/notes/APP STILL READS FROM RESEARCH.md`). Do not move `research/` before that list is empty.
+- **The old workflows and projects are out** (he said: old tests, they do not matter). In git at the tag `before-the-workspace`, folder `skills/`; the test videos and the films of the night of 28 December in `D:\App data\Old things\28 December 2026`. The engine code that only served them still stands: `for the builders/notes/CODE OF THE OLD WORKFLOWS.md`; he decides what goes.
 
 ## What it is
 **It is a product for other people (a SaaS), not the owner's private tool** (his words, 2026-12-23): accounts and billing
@@ -194,7 +200,7 @@ The owner's word of the day: everything is made and tried INSIDE the app, in his
 | `preview\` | the pages (TypeScript, compiled by the server): `app.ts` the frame and the addresses, `bar.ts` the left bar (marks, count, narrow), `list.ts` Projects, `lead.ts` the assistant (one element: its own place, or the panel at the right), `skill.ts`, `video.ts`, `graph.ts` the drawing, `settings.ts`; the player, the timeline strip and the chat are `player.ts`, `strip.ts`, `chat.ts` |
 | `preview\place_*.ts` | the places of the bar, one file each: `place_lead`, `place_notifications`, `place_activity`, `place_usage`, `place_profile` (each exports `title()`, `open(given)` and, if it wants the engine's messages, `news(message)`; the types are in `place.ts`); `place_search.ts` is the search field. `place_start.ts` is the first run; `name.ts` the product's name |
 | `tools\things for the checks\among us short\` | a small workflow of the checks' own (`tools\flow_build.py` builds it in a check's workspace only) |
-| `tools\give_version.py` | gives the owner a new version of the app he uses |
+| `engine\start.py`, `tools\change_app.py`, `engine\move_data.py` | what the starter calls (a finished change comes in first); how a chat changes the app; the data folder to another place |
 | `design\` | the clickable mock the owner approved (`index.html`) and its pictures |
 | `cache\short-log\REAL BUILD.md` | the brief of the build: the owner's words, the model, the messages between pages and engine |
 | `for the builders/notes/` (`REPORT.md`, `WORKFLOW LOG.md`, `MODEL NOTES.md`, `NEXT MORNING.md`, `BACKEND HANDOVER.md`) | long history; read only the part you need |
@@ -209,14 +215,14 @@ One piece of 25 seconds made again and again: by one Opus, by Opus over Sonnets,
 
 ## The free checks (no model, nothing paid)
 **`python tools\check_all.py`** runs all of them one after the other (about half an hour), one line each: passed, failed, skipped with the reason. A new `tools\test_*` is taken in by itself. The last line is ALL GREEN or NOT GREEN. It also says whether anything in the app's own folder
-or in the test workspace changed. With a part of a name it runs only those: `python tools\check_all.py desk lead`.
+or in his workspace changed (also when he works in the app meanwhile). With a part of a name it runs only those: `python tools\check_all.py desk lead`.
 Every check works in a folder of its own (Windows' temp folder) and deletes nothing outside it, so checks may run side by side. The older ones were counted on 23 December, those marked * on 25 December:
 `test_flow.py` 311 (engine; counted 27 December after the merge), `test_runs.py` 81* (which pieces of a crew a remark is for; a run broken off: Stop ends the programs, half-done edits are told and never laid twice, what was used is counted, finished crew pieces are kept; the lock for heavy work; one app for one folder of videos), `test_lead.py` 70 (assistant), `test_phone.py` 106 (phone door), `test_one_truth.py` 37 (one run through every state, all places agree), `test_words.py` 13 (one word for one thing on screen), `test_desk.py` 86* (the bar's routes, trash, report, a project as one file),
 `test_relay.py` 60, `test_security.py` 66 (hostile requests; what is closed and what not: `for the builders/notes/BACKEND HANDOVER.md` 4.1), `test_money.py` 20 (dollars in his material stay, the app's costs are credits), `test_tools.py` 15 (three code tools really at work; what is left: `research\code read\TOOLS WITHOUT A CHECK.md`), `test_check_all.py` 19, `test_sound.py` 124, `crew_check.py`, `test_skills.py` 66, `test_flowpages.mjs` 303 (pages on a stand-in), `test_flowpages.mjs 8799 --count` 60
 (build 2's pages on the real engine; its ceiling part depends on timing and has failed with nothing wrong: "nothing to click: Go without", run it again), `test_phone_page.mjs` 61, `test_away_page.mjs` 37 (through the relay), `test_settings_page.mjs` 30,
 `test_place_activity.mjs` 32, `test_place_notifications.mjs` 37, `test_place_profile.mjs` 33, `test_place_projects.mjs` 43 (rows), `test_place_first_video.mjs` 19 (a new PC, first screen to finished run).
 - **New on 28 December**: `test_workspace.py` 34 (the three places, a footage analysed once, three videos at once, a rename, a move to another PC, a project's own code, nothing written into the app).
-- **New for the one folder**: `test_one_folder.py` 11 (the app as he uses it is opened, works, is copied to another place, the old one is gone, everything runs there).
+- **New for the one app**: `test_one_app.py` 25 (a chat changes the app while it is open; the data folder moves; a minute and a half).
 - **New for the page that makes a workflow**: `test_layered.py` 31 (the tools of the layers with stand-in models, a small film really filmed), `test_apart_page.mjs` 23 (the page from the drop to the opened agent).
 - **New on 25 December**, run one by one: `test_short.py` 51 (Minecraft shorts), `test_bench_talk.py` 18, `test_bench_split.py` 14, `test_grow.py` 69 (store, shadow, switch), `test_block.py` 64, `test_block_design.py` 79,
   `test_build_from_reference.py` 24, `test_build_add_agent.py` 36, `test_watch_reference.py` 18, `test_supplier.py` 34 (GPT), `test_studio.py` 30, `test_resources.py` 70, `test_bench.py` 20.
@@ -244,6 +250,6 @@ and `example\i_solved_it`, which lie only on the first PC (`D:\Claude\App`); on 
 - `D:\Claude\Among us (2)` is read only.
 - Heavy jobs (renders, stills, speech-to-text) go through the engine's line (`python engine\safe.py` shows it). Memory and graphics memory stay under 80%,
   the processor too: ffmpeg `-threads 6`. The fine cut-out model takes 14 GB on the card: only on the processor, or alone.
-- Other people's video, sound and stills lie only in `D:\Video app\References\`, in the app's memory (`D:\App memory\`) or in a workspace, never in a project of his, never in this folder, in git, in a skill or a report.
+- Other people's video, sound and stills lie only in `D:\App data\` (`References\`, the memory, a workspace, `Old things\`), never in a project of his, never in this folder, in git, in a skill or a report.
 - Git: commit and push to GitHub (`origin`); the owner removed the old "never push" line on 2026-12-23. Stop only programs you started. **The repository on GitHub is PUBLIC** (seen 28 December).
 - Never say the sound is good: measure it, and listen by transcript.

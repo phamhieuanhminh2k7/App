@@ -5,7 +5,7 @@
 import os, re, sys, json, time, glob, uuid, copy, hmac, hashlib, ctypes
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); sys.path.insert(0, HERE)
 import safe, places
-LOCKS = os.path.join(places.STATE, "locks"); KEYF = os.path.join(places.STATE if places.COPY else places.SHARED, "this PC.json")      # the locks and the key are the app's own: they do not travel with his workspace alone, only with the whole folder of the app. One key for the PC: a project copied from the test workspace into his is trusted there
+LOCKS = os.path.join(places.STATE, "locks"); KEYF = os.path.join(places.STATE if places.COPY else places.SHARED, "this PC.json")      # the locks and the key are the app's own: they do not travel with his workspace alone, only with the whole data folder. One key for the PC: a project copied from the test workspace into his is trusted there
 MODELS = ("fable", "opus", "sonnet", "haiku"); EFFORTS = ("low", "medium", "high"); KEEP_HISTORY = 60; MAX_FILE = 4 << 20; MAIN = "main"
 class SkillError(ValueError): pass
 def now(): return time.strftime("%Y-%m-%d %H:%M")

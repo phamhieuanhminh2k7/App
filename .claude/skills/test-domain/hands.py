@@ -23,7 +23,7 @@ import collections, glob, json, os, re, subprocess, sys, time, urllib.error, url
 sys.stdout.reconfigure(encoding="utf-8")
 APP = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
 sys.path.insert(0, os.path.join(APP, "engine")); import places
-NOTE = places.NOTE; HEARD = os.path.join(places.STATE, "test-domain")      # the app where it is built, with its test workspace: never the copy the owner uses
+NOTE = places.NOTE; HEARD = os.path.join(places.STATE, "test-domain")      # of the temporary copy this runs in (tools/change_app.py): never the owner's own
 
 def call(path, body=None, wait=120):
     try: k = json.load(open(NOTE, encoding="utf-8"))

@@ -1,5 +1,5 @@
 # On another PC the app itself asks once "Trust the projects in this workspace?". This does the same from a chat, for the workspace of THIS copy of the app
-# (where the app is built: the test workspace). Only for projects you know: their instructions and their own code run afterwards.
+# (in a chat's copy: that copy's own). Only for projects you know: their instructions and their own code run afterwards.
 #   python tools/trust_skill.py --look     -> only says which are trusted here and which are not
 #   python tools/trust_skill.py            -> signs those that came from another PC
 import os, sys
