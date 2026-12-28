@@ -5,7 +5,7 @@
 import os, re, sys, json, glob, time, uuid, stat, shutil, socket, hashlib, platform, threading, contextlib, unicodedata, zipfile
 from datetime import datetime, timezone
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); sys.path.insert(0, HERE); import places
-import check, credits as C, diary, library, safe, flow, standing, flow_skill as FS, flow_tools, skills as OLD, skills_ui as SU
+import check, credits as C, diary, library, safe, flow, standing, project_files, flow_skill as FS, flow_tools, skills as OLD, skills_ui as SU
 Refused = check.Refused; NO = (Refused, ValueError, OSError); ME = {"id": "desk"}
 there = lambda i: places.at(f"projects/{i}")                                  # the folder of a video
 STOPS = ("failed", "file_failed", "stuck", "stopped", "parked")                 # what "Stops and failures" shows
@@ -442,6 +442,7 @@ class Desk:
                 f = FS.path(i) if what == "project" else OLD.path(i)
                 if not os.path.isfile(f) or what == "project" and i not in FS.names(): raise Refused("This project is not there any more.")
                 V, title, project, moves = [v for v in self.videos() if v["project"] == i] if what == "project" else [], i, i, [{"from": self.written(os.path.dirname(f) if what == "project" or not os.path.isfile(FS.path(i)) else f), "in": "0"}]; l = fl.learners.get(i)
+                if what == "project": fl.aparts.let_go(i)
                 if what == "project" and (l and l.works or any(t.d.get("skill") == i for t in list(fl.tests.values())) or any(k[0] == i and c.at_work() for k, c in list(fl.chats.items()))): raise Refused(f"An agent of {i} is at work. Wait until it is done.")
             else: raise Refused("what is video or project")
             moves += [{"from": f"projects/{v['id']}", "in": f"0/{places.VIDEOS}/{os.path.basename(there(v['id']))}" if moves else "0", "video": v["id"], "title": v["title"], "project": v["project"], **({"inside": True} if moves else {})} for v in V]      # the videos of a project lie in its folder and go with it
@@ -469,6 +470,32 @@ class Desk:
             if what == "project":
                 fl.drop_chats(i); l = fl.learners.pop(i, None); l and l.close()
             self.after("put", e); return e["id"]
+    def put_file(self, project, what, i):
+        """one thing that lies in a project goes to the trash: a recording, a material, a finished video a workflow was made from -> the id of what lies there"""
+        import footage; fl = self.app.flows
+        with self.guard:
+            if what == "recording":
+                c = next((c for c in footage.cards(project) if c["name"] == i), None)
+                if not c or not footage.there(c): raise Refused("This recording is not there any more.")
+                if c.get("at"): raise Refused("This recording lies outside the project. The app does not touch it there.")
+                p = footage.path(c)
+                for d in footage.used(project).get(i, []):
+                    if (r := fl.runs.get(same(d))) and r.at_work(): raise Refused(f"\"{flow_tools.title_of(r)}\" is being made with this recording at this moment.")
+            elif what == "material":
+                top = places.project(project, places.FIXED); p = os.path.join(top, *i.split("/"))
+                if not i or not safe.inside(p, top) or not os.path.isfile(p): raise Refused("This is not there any more.")
+            elif what == "reference":
+                a = next((a for a in fl.aparts.those(project) if os.path.basename(a.folder) == i), None)
+                if not a: raise Refused("This video is not there any more.")
+                if a.alive: raise Refused("This video is being taken apart. Wait until it is done, or press Stop.")
+                p = a.folder
+            else: raise Refused("this cannot go to the trash")
+            e = {"id": uuid.uuid4().hex[:12], "what": what, "old": False, "name": i, "title": os.path.basename(p), "project": project, "at": round(time.time(), 2), "moves": [{"from": self.written(p), "in": "0"}], "size": os.path.getsize(p) if os.path.isfile(p) else library.size(p)}; base = os.path.join(places.TRASH, e["id"])
+            safe.write_json(os.path.join(base, "about.json"), e)
+            try: self.shift_all([(p, os.path.join(base, "0"))])
+            except Refused: self.rid(base); raise
+            if what == "recording": c["cleared"] = footage.now(); footage.write(c)
+            self.after("put", e); return e["id"]
     @staticmethod
     def rid(base):
         """an entry that holds nothing any more. Never with something in it"""
@@ -478,15 +505,19 @@ class Desk:
         diary.note("trash", do=do, thing=e["what"], title=e["title"], project=e["project"], copy=places.COPY); self.app.tell({"type": "flow_skill", "name": e["project"]}); self.told("trash")
     def restore(self, i):
         with self.guard:
-            e = self.entry(i); base = os.path.join(places.TRASH, e["id"]); home = self.home_of(e); P = [(os.path.join(base, m["in"]), places.new_video(e["name"], home) if m.get("video") else self.place(m["from"])) for m in e["moves"] if not m.get("inside")]; P = [(a, b) for a, b in P if os.path.exists(a)]
+            e = self.entry(i); base = os.path.join(places.TRASH, e["id"]); home = self.home_of(e)
+            if e["what"] in THINGS:
+                if home not in FS.names(): raise Refused(f"Its project {e['project']} is not there. Bring that back first." if self.thrown(e["project"]) else f"Its project {e['project']} is not there any more.")
+                e["moves"][0]["from"] = f"workspace/Projects/{home}/" + e["moves"][0]["from"].split("/", 3)[3]      # it may have got another name meanwhile
+            P = [(os.path.join(base, m["in"]), places.new_video(e["name"], home) if m.get("video") else self.place(m["from"])) for m in e["moves"] if not m.get("inside")]; P = [(a, b) for a, b in P if os.path.exists(a)]
             if e["what"] == "project" and any(os.path.exists(b) for a, b in P): raise Refused(f"There is another project named {e['name']} now. Rename that one first.")
-            if any(os.path.exists(b) for _, b in P) or e["what"] == "video" and places.video(e["name"]): raise Refused("Another video lies in its place now. Move that one to the trash first.")
+            if any(os.path.exists(b) for _, b in P) or e["what"] == "video" and places.video(e["name"]): raise Refused("Another file lies in its place now. Give that one another name first." if e["what"] in THINGS else "Another video lies in its place now. Move that one to the trash first.")
             if e["what"] == "video" and e["project"] and e["project"] not in FS.names() and self.thrown(e["project"]): raise Refused(f"Its project {e['project']} is in the trash too. Bring that back first.")
             with self.app.flows.guard:
                 self.shift_all(P)
                 for _, b in P: self.app.flows.runs.pop(same(b), None)
             self.rid(base); places._seen.clear(); e["what"] == "video" and self.follow(e, home); self.after("restore", e)
-            return {"ok": True, "what": e["what"], **({"video": e["name"]} if e["what"] == "video" else {"project": e["name"]})}
+            return {"ok": True, "what": e["what"], **({"video": e["name"]} if e["what"] == "video" else {"project": home if e["what"] in THINGS else e["name"]})}
     @staticmethod
     def home_of(e):
         """the project a thing of the trash goes back to: it may have got another name meanwhile"""
@@ -572,8 +603,12 @@ class Desk:
             to = got[0]
         else: to = self.app.may(a["folder"], True) if a.get("folder") else places.SPACE
         d = {**{k: json.loads(json.dumps(d[k])) for k in ("resources", "agents", "branches", "numbers", "shape") if k in d}, "kind": "flow", "format": 2, "name": n, "version": 1, "history": []}; F, lack = {}, []; never = {same(SU.key_state()["path"]), same(OLD.KEYF)}; roots = {}      # F: {path in the file: path here}
+        own = places.project(n, places.FIXED); mats = f"{PACK}/0/{places.FIXED}"; mine = lambda f: f"{mats}/{os.path.relpath(f, own)}".replace("\\", "/")
+        for f in project_files.usable(n): F[mine(f)] = f                        # all its materials go with it
+        if F: roots["materials"] = mats
         def take(f):
             if same(f) in never or not os.path.exists(f): return None
+            if safe.inside(f, own) and self.inside(mine(f), F): return mine(f)
             if same(f) not in roots:
                 k = f"{PACK}/{len(roots)}"; lib = os.path.isfile(f) and os.path.basename(f) == "index.json"; top = os.path.dirname(f) if lib else f      # a library: its list, and everything beside it that the list names
                 if os.path.isfile(f) and not lib: F[f"{k}/{os.path.basename(f)}"] = f
@@ -605,11 +640,11 @@ class Desk:
                     with open(src, "rb") as r, z.open(q, "w", force_zip64=True) as w:
                         while b := r.read(1 << 20): h.update(b); w.write(b)
                     H[q] = h.hexdigest()
-                s = json.dumps(d, ensure_ascii=False, indent=1); z.writestr("skill.flow", s); z.writestr("project.json", json.dumps({"kind": "project file", "format": 1, "name": n, "app": self.version(), "skill": hashlib.sha256(s.encode()).hexdigest(), "files": H, **({"shelf": shelf} if shelf else {})}, ensure_ascii=False, indent=1))
+                s = json.dumps(d, ensure_ascii=False, indent=1); z.writestr("skill.flow", s); z.writestr("project.json", json.dumps({"kind": "project file", "format": 1, "name": n, "app": self.version(), "skill": hashlib.sha256(s.encode()).hexdigest(), "files": H, **({"shelf": shelf} if shelf else {}), **({"materials": mats} if "materials" in roots else {})}, ensure_ascii=False, indent=1))
             os.rename(tmp, f)
         finally:
             with contextlib.suppress(OSError): os.remove(tmp)
-        diary.note("project file", do="export", skill=n); self.exported.add(f.replace("\\", "/")); return {"ok": True, "file": f.replace("\\", "/"), "name": os.path.basename(f), "holds": [f"{len(d['agents'])} agents, their instructions and rules", *([f"{len(F)} files of theirs"] if F else []), *(["the things its videos built"] if shelf else [])], "left_out": list(dict.fromkeys(lack))}
+        diary.note("project file", do="export", skill=n); self.exported.add(f.replace("\\", "/")); return {"ok": True, "file": f.replace("\\", "/"), "name": os.path.basename(f), "holds": [f"{len(d['agents'])} agents, their instructions and rules", *([f"{len(F)} files of its materials and code"] if F else []), *(["the things its videos built"] if shelf else [])], "left_out": list(dict.fromkeys(lack))}
     @staticmethod
     def shelves(n):
         """where a project keeps what its videos built: one file of things as code (engine/shot_shelf.py), one folder of drawn ones"""
@@ -704,10 +739,12 @@ class Desk:
                     while f"{base} {k}".lower() in [x.lower() for x in FS.names()]: k += 1
                     return {"ok": False, "why": f"There is a project named {name} already.", "exists": name, "as": f"{base} {k}", "file": str(f).replace("\\", "/")}
                 if self.thrown(name): raise Refused(f"A project named {name} lies in the trash. Choose another name.")
-                home = places.project(name, places.FIXED, f"from a file {uuid.uuid4().hex[:6]}"); lack = []; whose = m.get("shelf") or {}; own_ = isinstance(whose, dict) and "own code" in whose      # its own tools are only known once he trusts it
+                home = places.project(name, places.FIXED, f"from a file {uuid.uuid4().hex[:6]}"); mats = m.get("materials"); own_things = lambda q: isinstance(mats, str) and q.startswith(mats + "/")
+                if mats is not None and (mats != f"{PACK}/0/{places.FIXED}" or not all(project_files.kind(q) for q in H if own_things(q))): raise broken
+                lie = lambda q: places.project(name, places.FIXED, *q[len(mats) + 1:].split("/")) if own_things(q) else os.path.join(home, *q.split("/")[1:]); lack = []; whose = m.get("shelf") or {}; own_ = isinstance(whose, dict) and "own code" in whose      # its own tools are only known once he trusts it
                 for g in [g for o in (d, *B.values()) for g in o["agents"]]:
                     for x in [*g["fixed"], *g["examples"]]:                     # either may name files in either way (flow_skill.named, flow_work.own_things): only what lies in this very file is kept
-                        had = [*(x.pop("files", None) or []), *([x["file"]] if "file" in x else [])]; one = "file" in x; x.pop("file", None); F = [self.written(os.path.join(home, q[len(PACK) + 1:])) for q in had if self.inside(q, H)]
+                        had = [*(x.pop("files", None) or []), *([x["file"]] if "file" in x else [])]; one = "file" in x; x.pop("file", None); F = [self.written(lie(q)) for q in had if self.inside(q, H)]
                         if len(F) < len(had): lack.append(x["name"])
                         if F: x.update({"file": F[0]} if one and len(had) == 1 else {"files": F})
                     lack += [f"the tool {t}" for t in [g.get("tool"), *(s.get("tool") for s in g.get("steps") or [])] if t and t not in flow_tools.TOOLS and not own_] + [f"the code {t}" for k, there in (("before", flow_tools.BEFORE), ("check", flow_tools.CHECKS)) for s in g.get("steps") or [] for t in self.listed(s.get(k)) if t not in there and not own_]
@@ -716,15 +753,15 @@ class Desk:
                 laid = []
                 try:
                     for q, h in H.items():
-                        to = os.path.join(home, *q.split("/")[1:]); os.makedirs(os.path.dirname(to), exist_ok=True); x = hashlib.sha256()
+                        to = lie(q); own_things(q) and laid.append(to); os.makedirs(os.path.dirname(to), exist_ok=True); x = hashlib.sha256()
                         with z.open(q) as r, open(to, "xb") as w:
                             while b := r.read(1 << 20): x.update(b); w.write(b)
                         if x.hexdigest() != h: raise broken
-                    laid = self.lay_shelf(name, m.get("shelf") or {}, H, home)
+                    laid += self.lay_shelf(name, m.get("shelf") or {}, H, home)
                     n = FS.new(name, d, outside={"at": FS.now(), "file": os.path.basename(str(f))[:120]})
                 except BaseException:
                     shutil.rmtree(home, ignore_errors=True)
-                    for p in laid: shutil.rmtree(p, ignore_errors=True) if os.path.isdir(p) else os.remove(p)
+                    for p in laid: shutil.rmtree(p, ignore_errors=True) if os.path.isdir(p) else os.path.exists(p) and os.remove(p)
                     for p in (os.path.dirname(home), places.project(name, places.SHELF), places.project(name)):
                         with contextlib.suppress(OSError): os.rmdir(p)          # empty now, when it was made for this one
                     raise
@@ -742,6 +779,7 @@ class Desk:
     def profile(self):
         p = self.app.phone.view(); return {"name": self.app.settings.d.get("user_name") or "", **account(), "pc": socket.gethostname(), "version": self.version(), "phone": {"on": p["on"], "paired": len(p["phones"]), "phones": p["phones"]}}
 
+THINGS = ("recording", "material", "reference")                                  # what lies in a project and can go to the trash alone (put_file)
 def holds(name):
     """a new video never takes the folder's name of one that lies in the trash: it could not come back"""
     return any(m["from"].lower() == f"projects/{name}".lower() for e in Desk.entries() for m in e["moves"])

@@ -10,18 +10,18 @@ For another Claude chat to read. His orders in his own words stand at the end. *
 ```
 D:\App                     the app (git, branch main)
 D:\App data\
-   Workspace\              Projects\  Materials\  Footage\  Trash\  What is here.md
-   Memory\                 settings, his talks with Claude in the app, logs, caches, what was found in the videos taken apart, the key
-   References\             other people's finished videos
+   Workspace\              Projects\  Trash\
+   Memory\                 settings, his talks with Claude in the app, logs, caches, the key
+   References\             finished videos that belong to no project yet
    Old things\             the archive of 28 December 2026, the first trial film, a test
    Trying out\             the temporary copies of chats, each with data of its own
 ```
 The workspace inside:
 ```
-Projects\<Project>\   workflow.flow   Code\   Materials\   Shelf\
+Projects\<Project>\   workflow.flow   Earlier workflows\   Code\   Materials\   Shelf\   What is here.md
+                      Reference videos\<title>\   the video, and what was found in it
+                      Footage\Raw\   Footage\Analysis\<name>\card.json, <what>\
                       Videos\<video>\   Given\   Made\   Finished\
-Materials\            his own things, for every project
-Footage\<name>\       the file   card.json   Analysis\<what>\
 ```
 
 ## How a chat changes the app
@@ -50,7 +50,7 @@ Settings, General, "Your data": where it lies, **Open**, **Move...** (`engine/mo
 - **The memory** remembers where it lay (`memory.json`); lies it elsewhere at a start, every path in it is written anew, once (`workspace.moved`). The key lies in the memory; the copies of chats use the same key and the same line for heavy work.
 - **A talk with Claude goes on after a move.** Claude Code keeps its own record of a talk in the user folder, by folder: the app lays it where it is looked for (`memory.bring`; tried with two real Haiku calls). On a new PC that record is missing: the talk starts anew and is told what was said (not tried with a real model).
 - **The folder's name is the project's name.** He can see in Windows what is what. A rename moves the folder; it is refused while something in it works.
-- **A footage is known by its size and parts of its content, not its name.** Given twice it lies there once. On the same disk no second copy is made. Files that are no footage go to the video's `Given`.
+- **A recording is known by its size and parts of its content, not its name.** Given twice it lies in its project once (since 29 December each project has its own). On the same disk no second copy is made. Files that are no footage go to the video's `Given`.
 - **Analysed once** holds for each footage and each set of instructions: other instructions look at it again and lie beside the old result. An agent's step says it with `"once": true`; a code tool with `analysis=True` (set so far: the ears of the talk cut).
 - **An agent finds things by the list** (the give `workspace_list`), writes names, and code fetches exactly those (`workspace_take`). It never reads the whole workspace.
 - **A project may carry its own code** in `Code\`. It runs only while the project is trusted, and the question names it.

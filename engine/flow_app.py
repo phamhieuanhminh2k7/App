@@ -7,7 +7,7 @@ from chat import program
 from edit import Edit
 from preview import Show
 from skill_chat import SkillChat
-import places, workspace, footage, take_apart
+import places, workspace, footage, take_apart, project_files
 SHOWN = {"mp4": "video", "mov": "video", "webm": "video", "jpg": "image", "jpeg": "image", "png": "image"}      # what the preview of a video shows of a resource, by the end of the file's name
 def same(p): return os.path.normcase(os.path.abspath(p))
 def raw_items(p): return {x["id"]: json.dumps({k: v for k, v in x.items() if k != "parts"}, sort_keys=True) for t in (p or {}).get("tracks", []) for i in t["items"] for x in [i] + i.get("parts", [])}
@@ -70,6 +70,64 @@ class Flows:
         """the watchers are done: a project without agents gets its workflow at once; one that has agents waits for the button"""
         if not FS.read(a.project)["agents"]: self.make(a.project)
     def make(self, name): self.chat(name, None, None).begin(); return {"ok": True}
+    # ---------- what lies in a project (engine/project_files.py) ----------
+    def look_for(self, project):
+        """recordings he renamed or moved in Windows are known again, and what names them follows as soon as nothing of the project is at work"""
+        if not any(c.get("was") for c in footage.cards(project)): return
+        open_ = self.app.show; mine = open_ and places.project_of(open_.dir) == project; back = places.name(open_.path) if mine else None
+        with self.app.change:
+            try: self.emptied(project)
+            except check.Refused: return                                       # the next look does it
+            if mine: self.app.shut()
+            footage.settle_paths(project)
+            if back and os.path.isfile(places.at(back)): self.app.open(places.at(back))
+        self.listed(); self.told(project)
+    def files(self, a):
+        """what he does on the page Files"""
+        n = FS.read(str(a.get("name") or ""))["name"]; do, i = a.get("do"), str(a.get("id") or "")
+        if do == "add":                                                        # recordings or materials: chosen in the window of Windows, or dropped on the page (POST /upload)
+            L = [self.app.files.pop(x)["path"] for x in a.get("files") or [] if x in self.app.files] if a.get("files") else self.app.pick("recordings" if a.get("to") == "recordings" else "materials"); clips = [f for f in L if a.get("to") == "recordings" and f.lower().endswith(footage.CLIPS)]
+            if a.get("to") == "recordings":
+                if len(clips) < len(L): raise check.Refused("Only films can be recordings.")
+                for f in clips: footage.take(n, f)
+            else: project_files.add_materials(n, L)
+        elif do == "point":                                                    # where a missing recording lies now
+            L = self.app.pick("recording", os.path.dirname(footage.path(next((c for c in footage.known(n) if c["name"] == i), {"project": n}))))
+            if not L: return project_files.view(self, n)
+            try: footage.point(n, i, L[0])
+            except (ValueError, OSError) as e: raise check.Refused(str(e))
+            self.look_for(n)
+        elif do == "clear":                                                    # recordings, to have the room back
+            for x in a.get("ids") or []: self.app.desk.put_file(n, "recording", str(x))
+        elif do == "throw": self.app.desk.put_file(n, str(a.get("what")), i)
+        elif do == "show": self.aparts.choose(n, i)
+        elif do == "bring_back":
+            if self.chats.get((n, FS.MAIN, "")) and self.chats[(n, FS.MAIN, "")].at_work(): raise check.Refused("The workflow is being made at this moment. Wait until it is done, or press Stop.")
+            flow_maker.bring_back(n, i); self.told(n)
+        else: raise check.Refused("this cannot be done with files")
+        diary.note("files", project=n, do=do, what=a.get("what") or a.get("to"), id=i or a.get("ids")); project_files._room.pop(n, None); self.listed(); return project_files.view(self, n)
+    def drop_in(self, project, to, name, length, read):
+        """a file dropped on the page Files: copied piece by piece into the project itself, then it is a recording or a material of it"""
+        n = FS.read(project)["name"]; name = os.path.basename(str(name).replace("\\", "/")).strip(" .")
+        if not name or safe.device(name) or re.search(r'[<>:"/\\|?*\x00-\x1f]', name): raise check.Refused("This name cannot be used for a file.")
+        if to == "recordings" and not name.lower().endswith(footage.CLIPS): raise check.Refused("Only films can be recordings.")
+        if to != "recordings" and not project_files.kind(name): raise check.Refused(f"Not taken: {name}. Pictures, clips, sounds, fonts and texts can be used.")
+        if length > (safe.free_bytes(places.SPACE) or 0) - 2e9: raise check.Refused("There is not enough free space on the disk for this file.")
+        d = places.project(n, "Footage", "arriving " + uuid.uuid4().hex[:6]); os.makedirs(d); f = os.path.join(d, name)
+        try:
+            with open(f, "wb") as h:
+                while length > 0:
+                    b = read(min(length, 1 << 20))
+                    if not b: raise OSError("the file did not come through completely")
+                    h.write(b); length -= len(b)
+            if to == "recordings": footage.take(n, f, True)
+            else: q, had = footage.beside(places.project(n, places.FIXED), f); had or footage.lay(f, q, True)
+        finally: shutil.rmtree(d, ignore_errors=True)
+        diary.note("files", project=n, do="add", what=to, id=name); project_files._room.pop(n, None); self.listed(); return project_files.view(self, n)
+    def gone(self, r):
+        """the recordings of a video that are not where they were, and that something of it still has to read -> [their names]"""
+        want = {x for a in r.skill["agents"] for k in range(len(a["steps"])) if (s := r.S.get(f"{a['id']}.{k}")) and s["state"] != "done" for x in r.needs(f"{a['id']}.{k}")}; given = {m for x in want for m in (r.R.get(x) or {}).get("given") or []}
+        return [m["name"] for m in r.d["materials"] if m["id"] in given and m["path"].lower().endswith(footage.CLIPS) and not os.path.isfile(m["path"])]
     # ---------- the videos ----------
     def folder(self, name):
         try: return library.folder(APP, name if "/" in str(name) else f"projects/{name}")
@@ -147,7 +205,7 @@ class Flows:
         given = {}
         for i, x in r.R.items():
             for m in x.get("given") or []: given.setdefault(m, i)
-        return {"variable": [{"id": m["id"], "name": m["name"], "length": m.get("length"), "given": given.get(m["id"])} for m in r.d["materials"]], "fixed": [{"name": f["name"], "agent": a["name"], "count": FS.count(f)} for a in r.skill["agents"] for f in a["fixed"]]}
+        return {"variable": [{"id": m["id"], "name": os.path.basename(m["path"]) or m["name"], "length": m.get("length"), "given": given.get(m["id"]), **({"gone": True} if not os.path.isfile(m["path"]) else {})} for m in r.d["materials"]], "fixed": [{"name": f["name"], "agent": a["name"], "count": FS.count(f)} for a in r.skill["agents"] for f in a["fixed"]]}
     def video(self, name):
         r = self.run(name); r.refresh(); d = r.d; return {"video": {"name": r.name, "title": flow_tools.title_of(r), "skill": d["skill"], "branch": d.get("branch") or FS.MAIN}, "skill": FS.view(d["skill"], d.get("branch")), "run": {**r.view(), "now": self.now(r), "inside": self.inside(r), "assigned": self.assigned(r)}, "materials": self.materials(r)}
     def new_video(self, a, show=True):
@@ -155,12 +213,12 @@ class Flows:
         folder = os.path.dirname(self.app.new(str(a.get("title") or "").strip() or f"Video {n}", shape=d.get("shape") or FS.SHAPES[0], show=show, project=d["name"])); safe.write_json(os.path.join(folder, "flow.json"), {"skill": d["name"], "branch": b, "materials": []}); diary.note("flow video", video="projects/" + os.path.basename(folder), skill=d["name"], branch=b)
         self.app.tell({"type": "flow_skill", "name": d["name"]}); return {"ok": True, "video": "projects/" + os.path.basename(folder)}
     def add(self, r, files, sent=None):
-        """files for a video: footage goes to the footage of the workspace, once for all projects; what lies elsewhere on this PC comes into the video's Given (engine/footage.py). sent: the phone's own mark -> the ids of the materials"""
+        """files for a video: a recording goes to the footage of its project, once for all its videos; anything else into the video's Given (engine/footage.py). sent: the phone's own mark -> the ids of the materials"""
         L, out = [], []
         for f in files:
             if os.path.isfile(f):
                 try: L.append(footage.receive(f, r.folder))
-                except OSError as e: raise check.Refused(e.strerror if e.errno == 28 else f"{os.path.basename(f)} could not be brought into the workspace: another program is using it. Try again.")
+                except OSError as e: raise check.Refused(e.strerror if e.errno == 28 else f"{os.path.basename(f)} could not be brought into the project: another program is using it. Try again.")
         with r.lock:
             for f, new in L:
                 m = next((m for m in r.d["materials"] if same(m["path"]) == same(f)), None)
@@ -221,7 +279,7 @@ class Flows:
             if mine: self.app.shut()
             try: n = FS.apply(name, branch, ops, did)
             except OSError as e: print("rename:", repr(e), flush=True); raise check.Refused("Another program is using one of the project's files, so it keeps its name. Close what shows it and try again.")
-        self.moved(lambda v: v["skill"] == n, {"skill": n}); self.aparts.renamed(name, n)
+        self.moved(lambda v: v["skill"] == n, {"skill": n})
         if back and os.path.isfile(places.at(back)): self.app.open(places.at(back))
         self.listed(); return self.changed(name, n, branch, ops)
     def emptied(self, project=None):
@@ -229,6 +287,7 @@ class Flows:
         with self.guard:
             R = {k: r for k, r in self.runs.items() if project in (None, r.d.get("skill"))}; C = {k: c for k, c in self.chats.items() if project in (None, k[0])}; l = {k: x for k, x in self.learners.items() if project in (None, k)}
             if any(r.at_work() for r in R.values()) or any(c.at_work() for c in C.values()) or any(x.works for x in l.values()) or any(project in (None, r.d.get("skill")) for r in self.tests.values()): raise check.Refused(f"{'Something' if project is None else project} is at work. Wait until it is done, or press Stop, then try again.")
+            self.aparts.let_go(project)
             for k, r in R.items(): r.rest(); r.stamp = None; self.runs.pop(k, None)
             for k, c in C.items(): self.chats.pop(k, None); c.close()
             for k, x in l.items(): self.learners.pop(k, None); x.close()
@@ -240,13 +299,15 @@ class Flows:
             if k[0] == n and c.alive() and not c.at_work(): c.close()          # the next message starts it with the new instructions
         self.told(n, name if n != name else None); diary.note("flow skill changed", skill=n, branch=branch or FS.MAIN, ops=[o.get("op") for o in ops]); return n
     def pick(self, name, branch, aid, to):
-        """files for an agent's own resources or its examples, chosen in the window of Windows: they stay where they are"""
+        """files for an agent's own resources or its examples, chosen in the window of Windows: they come into the project's Materials, so the project stays whole"""
         if to not in ("fixed", "examples"): raise check.Refused("to is fixed or examples")
         a = next((a for a in FS.on(FS.read(name), branch)["agents"] if a["id"] == aid), None)
         if not a: raise check.Refused(f"there is no agent '{aid}' in this project")
         return {"ok": True, "skill": self.take_files(name, branch, a, to, [f.replace("\\", "/") for f in self.app.pick("files")])}
     def take_files(self, name, branch, a, to, F):
         if F:
+            for k, f in enumerate(F):
+                if not safe.inside(f, places.project(name)): q, had = footage.beside(places.project(name, places.FIXED), f); had or footage.lay(f, q, link=False); F[k] = q.replace("\\", "/")
             have = {x["name"] for x in a[to]}
             def free(n):
                 k, base = 2, n
@@ -421,6 +482,8 @@ class Flows:
             if what == "grow": return {**flow_grow.view(q.get("name", "")), "works": self.grower.works, "wrong": self.grower.wrong}
             if what == "grow/store": return {"text": flow_grow.readable(q.get("name", ""))}
             if what == "apart": x = self.aparts.of(q.get("name", "")); return {"apart": x.view() if x else None}
+            if what == "files": n = FS.read(q.get("name", ""))["name"]; self.look_for(n); return project_files.view(self, n)
+            if what == "room": return {"room": {n: project_files.room(n)["total"] for n in FS.names()}}
             if what == "tools": return {"tools": flow_tools.listing(q.get("name") or "")}
             if what == "skill/chat": c = self.chat(q.get("name", ""), q.get("branch"), q.get("agent")); return {"lines": c.lines(), "busy": c.standing()}
             if what == "video": return self.video(q.get("name", ""))
@@ -468,6 +531,7 @@ class Flows:
             if what == "tools/fresh":                                          # the code of the studio's tools as it is on the disk now, without closing the app: other videos may be at work in it. What runs at this moment ends with the old code
                 import importlib, flow_tools_studio; importlib.reload(flow_tools_studio); return {"ok": True}
             if what == "apart": return self.apart(name, a.get("do"))
+            if what == "files": return self.files(a)
             if what == "skill/build": return self.build(name, a)
             if what == "proposal": return self.proposal(name, str(a.get("id") or ""), a.get("do"))
             if what == "skill/chat": c = self.chat(name, branch, a.get("agent")); c.on = a.get("on"); c.tell_it(str(text or "")); return {"ok": True}
@@ -482,7 +546,10 @@ class Flows:
             if do == "add":                                                  # what was dropped on the page (POST /upload copied it into the video), or files named by their place on this PC (they stay where they are, as with the file window)
                 F = [self.app.files.pop(i)["path"] for i in a.get("files") or [] if i in self.app.files] + [os.path.abspath(q) for q in [self.app.may(p) for p in a.get("paths") or []] if os.path.isfile(q)]; self.add(r, F); return {"materials": self.materials(r)}
             if do == "give": r.give(str(a.get("resource") or ""), a.get("material"), a.get("add"))
-            elif do == "run": r.start()
+            elif do == "run":
+                self.look_for(r.d["skill"]); r = self.run(r.name)
+                if (g := self.gone(r)): raise check.Refused(f"{g[0]} is not where it was. Open the project's Files and show where it lies.")
+                r.start()
             elif do == "stop": r.stop()
             elif do == "approve": r.approve(str(a.get("resource") or ""))
             elif do == "note": r.note(str(a.get("on") or ""), text, a.get("at"), a.get("reach"), a.get("when"), a.get("reason"), a.get("pieces"))

@@ -11,11 +11,13 @@ It lies in the owner's workspace (Settings, General, Workspace), one folder for 
 |---|---|
 | `workflow.flow` | the agents with their texts, the resources, the branches, the history. Signed by this PC: never write it by hand, a file changed outside the app does not run |
 | `Code\` | tools and checks that belong to this workflow only (`from flow_tools import tool, check_hook`); they run only while the project is trusted |
-| `Materials\` | the fixed things its agents hold |
+| `Materials\` | stickers, memes, music, and the fixed things its agents hold |
+| `Footage\Raw\`, `Footage\Analysis\` | its recordings, and what was found in each |
+| `Reference videos\` | the finished videos its workflow was made from |
 | `Shelf\` | what its videos built for the next ones |
 | `Videos\<video>\` | `Given` (from him), `Made` (what the agents made, version by version), `Finished` (the film) |
 
-Beside the projects: `Materials\` (his own, for every project), `Footage\<name>\` (each footage once, with `card.json` and `Analysis\`), and `What is here.md`, one line for each thing. Read that list first and open only what you need.
+Nothing is shared between projects. `What is here.md` in the project has one line for each thing: read that list first and open only what you need.
 
 - **Resources** are what agents read and give. *Variable*: he gives it for each video. *Made*: an agent gives it. An agent reads resources, never another agent.
 - **An agent** has a name, a model (or it is a tool: code), its text, what it reads, its works in order, what it gives.

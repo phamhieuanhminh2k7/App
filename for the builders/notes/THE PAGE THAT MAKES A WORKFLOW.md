@@ -13,7 +13,7 @@ A project without agents shows one place: "A finished video", a button, or drop 
 
 A click on the video at the left goes back to the taking apart. "Another video" and "Make the workflow anew" ask first when a workflow stands there already; the old one is kept in the app's memory (`workflows before\`).
 
-The given video and everything found in it lie in the app's memory (`taken apart\`). In the project lies only `workflow.flow`.
+The given video and everything found in it lie in the project's `Reference videos\` (since 29 December; before, in the app's memory).
 
 ## How the workflow is made
 | Who | What | File |

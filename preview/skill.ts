@@ -75,6 +75,7 @@ export function start(p: Post, note: (t: string) => void) {
   G = new Graph(el("sview"), el("smini"), true); G.fixed = true; G.onPick = id => choose(id);
   el("newvideo").onclick = () => S && void list.newVideo(S.name); el("trustb").onclick = async () => { if (await list.trust(name)) await open(name); };
   const n = el<HTMLInputElement>("sname"); n.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); n.blur(); } }; n.onchange = async () => { if (!S) return; const was = S.name, to = n.value.trim(); if (!to || to === was) { n.value = was; return; } const a = await post("flow/skill", { name: was, branch: "main", ops: [{ op: "rename", to }] }); if (!a?.ok) { n.value = was; say(a?.why ?? "Not renamed"); return; } if (T.a) T.a.project = a.skill.name; name = T.project = a.skill.name; S = a.skill; await list.load(); list.go("skill", a.skill.name); };
+  el("filesb").onclick = () => { if (S) location.hash = `files/${encodeURIComponent(S.name)}`; };
   el("legendb").onclick = () => { if (legendBox) { legendBox.remove(); legendBox = null; } else { legendBox = legend(); el("build").append(legendBox); } el("legendb").classList.toggle("on", !!legendBox); };
   el("talksend").onclick = () => void send(); el("talksay").onkeydown = e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); void send(); } }; el("talkstop").onclick = () => void post("flow/skill/chat_stop", { name });
   page.addEventListener("drop", e => { const f = e.dataTransfer?.files?.[0]; if (!f || !S) return; e.preventDefault(); void T.send(f); });

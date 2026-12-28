@@ -1,7 +1,7 @@
 # The video app (`D:\App`)
 
 Read this instead of reading the app. Keep it current: when you change something it describes, change the line here in the
-same piece of work, and move the date. Last brought up to date: 2026-12-28, night (ONE app, `D:\App`, and ONE data folder, `D:\App data`; chats change the app in a temporary copy; the page where a workflow is made from a finished video; the old workflows are out). Lines about days before that tell of the app as it was then: a path in them that begins with `skills\`, `projects\` or `cache\` is an OLD one (see "Where things lie").
+same piece of work, and move the date. Last brought up to date: 2026-12-29 (every project is complete by itself; ONE app, `D:\App`, and ONE data folder, `D:\App data`; chats change the app in a temporary copy; the page where a workflow is made from a finished video; the old workflows are out). Lines about days before that tell of the app as it was then: a path in them that begins with `skills\`, `projects\` or `cache\` is an OLD one (see "Where things lie").
 
 The owner is not a programmer: plain words, short, results as pictures. He designs the app; discuss before big building.
 **If you are Claude talking with the owner, read `USER.md` beside this file (a short index) and the three files it names under `for the builders/the owner/` before you answer him or design anything**:
@@ -13,8 +13,8 @@ It is for you, not for the agents of the app: never put it into a skill, a workf
 | In `D:\App data` | What |
 |---|---|
 | `Workspace\` | his projects, materials, footage |
-| `Memory\` | the app's memory: settings, his talks in the app, logs, caches, `taken apart\`, the key |
-| `References\` | other people's finished videos he learns from |
+| `Memory\` | the app's memory: settings, his talks in the app, logs, caches, the key |
+| `References\` | finished videos that belong to no project yet (he decides); the app does not use this folder |
 | `Old things\` | the archive of 28 December 2026 (test videos, films of that night), the first trial film |
 | `Trying out\` | what chats need for a while: their copies of the app, their tests |
 
@@ -29,18 +29,24 @@ It is for you, not for the agents of the app: never put it into a skill, a workf
 - In Settings, General, he sees where his data lies, opens and moves it (`engine/move_data.py`). To a new PC: copy both folders.
 - Older kinds of video still look for programs in the user folder (`raw-work`, `mc-film`, `kinds-work`).
 
-**The workspace:**
-| | |
+**The workspace: EVERY PROJECT IS COMPLETE BY ITSELF, NOTHING IS SHARED BETWEEN PROJECTS** (his word, 29 December 2026; `for the builders/notes/REPORT 1, FILES BY PROJECT.md`). A project can be deleted or given away and nothing else breaks.
+| In `Projects\<Project>\` | |
 |---|---|
-| `Projects\<Project>\` | `workflow.flow` (the agents and their texts, signed by this PC), `Code\` (tools and checks of this workflow only, `engine/own_code.py`), `Materials\`, `Shelf\`, `Videos\` |
-| `Projects\<Project>\Videos\<video>\` | `Given\` (from him), `Made\` (the agents' things, version by version), `Finished\` (the film), and the video's own files |
-| `Materials\` | his own memes, stickers, music, for every project |
-| `Footage\<name>\` | one folder for each footage: the file, `card.json` (what it is, how long), `Analysis\<what>\`. Given twice it is there once; analysed once (`engine/footage.py`) |
-| `What is here.md` | one line for each footage, material and project. An agent gets it as the give `workspace_list`; the code tool `workspace_take` fetches what it names; `footage_describe` writes on a card |
-| `Trash\` | what he threw away |
+| `workflow.flow` | the agents and their texts, signed by this PC; the ones before it: `Earlier workflows\` |
+| `Reference videos\<title>\` | a finished video the workflow was made from, with all that was found in it (`engine/take_apart.py`) |
+| `Footage\Raw\` | the recordings. He may rename and move them: a card knows its file by its content |
+| `Footage\Analysis\<name>\` | `card.json` (which raw file, how long) and what was found in it. Given twice it is there once, analysed once (`engine/footage.py`) |
+| `Materials\` | stickers, memes, music, fonts of this project |
+| `Code\`, `Shelf\` | tools and checks of this workflow only (`engine/own_code.py`); what its videos built for the next ones |
+| `Videos\<video>\` | `Given\` (from him), `Made\` (the agents' things, version by version), `Finished\` (the film), and the video's own files |
+| `What is here.md` | one line for each recording and material. An agent gets it as the give `workspace_list`; the code tool `workspace_take` fetches what it names; `footage_describe` writes on a card |
+- **The page Files** (`#files/<project>`; button on the project's page and in its row): the room it takes, which recording belongs to which video, a missing one and "Show where it is...", clearing, materials, reference videos, earlier workflows. `preview/place_files.ts`, `engine/project_files.py`.
+- **Export** carries workflow, skills, own code, materials and the shelf; never recordings, videos or reference videos (`engine/desk.py`).
+- `Trash\` beside the projects: what he threw away or cleared.
+- What lay beside the projects before is brought in at a start (`engine/by_project.py`); what belongs to nobody stays and is told by `by_project.left()`.
 - The folder's name IS the project's name, the folder a video lies in says whose it is. In the code a video is still called `projects/<its folder>` everywhere; `places.at()` finds it.
 - **One project, many videos, several at once. A test is another VIDEO in the same project, never a new project.**
-- A step that only looks at a footage: `"once": true` in the skill (an agent), `analysis=True` at the tool (code). Then it works once for each footage.
+- A step that only looks at a recording: `"once": true` in the skill (an agent), `analysis=True` at the tool (code). Then it works once for each recording.
 - A workspace from another PC: the app asks once whether its projects are trusted.
 
 **In this folder**
@@ -76,8 +82,8 @@ The owner's app for making videos with agents, on this PC (a Python server and p
 
 ## 28 December 2026: the page where a workflow is made (`for the builders/notes/THE PAGE THAT MAKES A WORKFLOW.md`)
 He gives a finished video (a file), watches it being taken apart, and a workflow of agents comes out by itself. **There is no hand editing of agents or resources any more, on his word**: the drawing is to look at, a click on an agent shows what it does and its skill; who wants something changed tells the chat (that part is not built out yet: "not now").
-- **Taking apart**: `engine\take_apart.py`. Code measures (words, cuts, movement, sound), Haiku watchers answer one question on one stretch each, Sonnet readers read one layer over the whole video. Everything goes to the page as it comes (event `apart`, routes `flow/apart`, `/apart/still`, `/apart/video`; the upload carries `X-Reference`). The video and all that was found lie in the app's memory, `taken apart\`, never in the project. Sound is only measured and says so.
-- **The maker**: `engine\flow_maker.py`, the chat of the page: ONE Opus, outside the workflow. What it knows: `engine\kinds\maker\skill.md` (general: how to go from a video taken apart to agents and their skills; nothing of one video in it) and `form.md` (how it is written down). Its tools: `found`, `stills`, `closer`, `make_workflow`, `write_skill`. Code checks the drawing, lays it out, refuses a skill that holds words of the one video, and sends Opus back while a skill is missing. It starts by itself when the project has no agents; else he presses "Make the workflow anew" (the old one is kept in the memory, `workflows before\`).
+- **Taking apart**: `engine\take_apart.py`. Code measures (words, cuts, movement, sound), Haiku watchers answer one question on one stretch each, Sonnet readers read one layer over the whole video. Everything goes to the page as it comes (event `apart`, routes `flow/apart`, `/apart/still`, `/apart/video`; the upload carries `X-Reference`). The video and all that was found lie in the project's `Reference videos\`. Sound is only measured and says so.
+- **The maker**: `engine\flow_maker.py`, the chat of the page: ONE Opus, outside the workflow. What it knows: `engine\kinds\maker\skill.md` (general: how to go from a video taken apart to agents and their skills; nothing of one video in it) and `form.md` (how it is written down). Its tools: `found`, `stills`, `closer`, `make_workflow`, `write_skill`. Code checks the drawing, lays it out, refuses a skill that holds words of the one video, and sends Opus back while a skill is missing. It starts by itself when the project has no agents; else he presses "Make the workflow anew" (the old one is kept in the project; the page Files brings it back).
 - **What such a workflow runs on**: `engine\layered.py` + `flow_tools_layered.py` (tools `film_...`), texts in `engine\kinds\layers\`. Each seen thing is one agent (Sonnet) that writes one LAYER of the film as code on a page (`stage.js`); it reads the logs of the layers before it; one seat assigns who works at which moment and stops for his yes; code joins, films and lays the sound. An agent the plan does not name is not called.
 - Pages: `preview\apart.ts` (the timeline of what was found), `skill.ts` (the page), `graph.ts` (the drawing).
 - **The preview of a video shows what a workflow made as a file**: the finished film plays there, stills stand under their words (`video.ts` `paper`, route `/made`, only files inside the workspace); the old timeline is hidden then.
@@ -222,7 +228,7 @@ Every check works in a folder of its own (Windows' temp folder) and deletes noth
 `test_relay.py` 60, `test_security.py` 66 (hostile requests; what is closed and what not: `for the builders/notes/BACKEND HANDOVER.md` 4.1), `test_money.py` 20 (dollars in his material stay, the app's costs are credits), `test_tools.py` 15 (three code tools really at work; what is left: `research\code read\TOOLS WITHOUT A CHECK.md`), `test_check_all.py` 19, `test_sound.py` 124, `crew_check.py`, `test_skills.py` 66, `test_flowpages.mjs` 303 (pages on a stand-in), `test_flowpages.mjs 8799 --count` 60
 (build 2's pages on the real engine; its ceiling part depends on timing and has failed with nothing wrong: "nothing to click: Go without", run it again), `test_phone_page.mjs` 61, `test_away_page.mjs` 37 (through the relay), `test_settings_page.mjs` 30,
 `test_place_activity.mjs` 32, `test_place_notifications.mjs` 37, `test_place_profile.mjs` 33, `test_place_projects.mjs` 43 (rows), `test_place_first_video.mjs` 19 (a new PC, first screen to finished run).
-- **New on 28 December**: `test_workspace.py` 34 (the three places, a footage analysed once, three videos at once, a rename, a move to another PC, a project's own code, nothing written into the app).
+- **New on 28 December**: `test_workspace.py` 52 (the three places, a project complete by itself, the page Files: renamed, moved, missing, cleared; a recording analysed once, three videos at once, a rename, a move to another PC, a project's own code, nothing written into the app).
 - **New for the one app**: `test_one_app.py` 25 (a chat changes the app while it is open; the data folder moves; a minute and a half).
 - **New for the page that makes a workflow**: `test_layered.py` 31 (the tools of the layers with stand-in models, a small film really filmed), `test_apart_page.mjs` 23 (the page from the drop to the opened agent).
 - **New on 25 December**, run one by one: `test_short.py` 51 (Minecraft shorts), `test_bench_talk.py` 18, `test_bench_split.py` 14, `test_grow.py` 69 (store, shadow, switch), `test_block.py` 64, `test_block_design.py` 79,
@@ -251,6 +257,6 @@ and `example\i_solved_it`, which lie only on the first PC (`D:\Claude\App`); on 
 - `D:\Claude\Among us (2)` is read only.
 - Heavy jobs (renders, stills, speech-to-text) go through the engine's line (`python engine\safe.py` shows it). Memory and graphics memory stay under 80%,
   the processor too: ffmpeg `-threads 6`. The fine cut-out model takes 14 GB on the card: only on the processor, or alone.
-- Other people's video, sound and stills lie only in `D:\App data\` (`References\`, the memory, a workspace, `Old things\`), never in a project of his, never in this folder, in git, in a skill or a report.
+- Other people's video, sound and stills lie only in `D:\App data\` (a project's `Reference videos\` and `Materials\`, `References\`, `Old things\`), never in this folder, in git, in a skill or a report.
 - **Git: commit, but NEVER push to GitHub unless he tells you to in that moment** (his word, 28 December 2026, night; the older line that allowed it is gone). Stop only programs you started. **The repository on GitHub is PUBLIC** (seen 28 December).
 - Never say the sound is good: measure it, and listen by transcript.

@@ -51,7 +51,7 @@ try:
     run("git", "init", "-q", "-b", "main"); run("git", "add", "-A"); c, s = run("git", "commit", "-qm", "the app"); assert not c, s
     before = prints(APP); json.dump({"writer": "=== text ===\nA cow on a hill."}, open(ENV["FLOW_STAND_IN"], "w"))
     # ---------- one app, one folder ----------
-    a = Open(); w = a.ask("folder"); t("the app takes its one data folder beside it without a question", same(w["work"], DATA, "Workspace") and w["there"] and sorted(os.listdir(BOX)) == ["App", "App data"] and set(os.listdir(DATA)) == {"Memory", "References", "Workspace"}, (w, os.listdir(BOX), os.listdir(DATA)))
+    a = Open(); w = a.ask("folder"); t("the app takes its one data folder beside it without a question", same(w["work"], DATA, "Workspace") and w["there"] and sorted(os.listdir(BOX)) == ["App", "App data"] and set(os.listdir(DATA)) == {"Memory", "Workspace"}, (w, os.listdir(BOX), os.listdir(DATA)))
     t("  ... its window has the app's plain name", "<title>Video app</title>" in a.ask("")); t("  ... and no other workspace can be chosen", "refused" in a.ask("folder", {"path": T}))
     D = {"resources": [{"id": "topic", "name": "Topic", "type": "variable", "kind": "text"}, {"id": "text", "name": "Text", "kind": "text"}], "agents": [{"id": "writer", "name": "Writer", "reads": ["topic"], "instructions": "Write.", "steps": [{"works": ["write"], "gives": ["text"]}]}]}
     c, s = run(sys.executable, "-B", "-c", "import sys, json; sys.path.insert(0, 'engine'); import flow_skill as FS; FS.new('Farm Shorts', json.loads(sys.argv[1]))", json.dumps(D)); assert not c, s; t("a video is made", a.film("One"))

@@ -20,6 +20,7 @@ import * as placeActivity from "./place_activity.js";
 import * as placeUsage from "./place_usage.js";
 import * as placeProfile from "./place_profile.js";
 import * as placeStart from "./place_start.js";
+import * as placeFiles from "./place_files.js";
 import { make, menu, choice, close, question } from "./menu.js";
 import { NAME } from "./name.js";
 
@@ -70,7 +71,7 @@ async function take(s: State) {
 }
 // ---------- the pages: the address says which one ----------
 let page = "", wanted = "", beside = false;
-const PLACES: Record<string, Place> = { lead: placeLead, notifications: placeNotifications, activity: placeActivity, usage: placeUsage, profile: placeProfile, start: placeStart }, OWN = ["home", "settings", "history", ...Object.keys(PLACES)];
+const PLACES: Record<string, Place> = { lead: placeLead, notifications: placeNotifications, activity: placeActivity, usage: placeUsage, profile: placeProfile, start: placeStart, files: placeFiles }, OWN = ["home", "settings", "history", ...Object.keys(PLACES)];
 const get = async (route: string) => { try { const r = await fetch(`/${route}`); return r.ok ? await r.json() : null; } catch { return null; } };
 /** the assistant is one element: its place, or a panel at the right of every other page. Beside a place it stays as the user left it; over a skill or a video it opens when it is asked for */
 function aside(on: boolean, fresh = true) {
@@ -78,20 +79,20 @@ function aside(on: boolean, fresh = true) {
 }
 const at = () => { const [k, ...n] = location.hash.slice(1).split("/"); let name = n.join("/"); try { name = decodeURIComponent(name); } catch { /* a name with a bare % */ } return { k, name }; };
 async function route() {
-  let { k, name } = at(); close(); if (["skill", "video"].includes(k) ? !name : !OWN.includes(k)) { k = "home"; name = ""; if (location.hash !== "#home") window.history.replaceState(null, "", "#home"); }
+  let { k, name } = at(); close(); if (["skill", "video", "files"].includes(k) ? !name : !OWN.includes(k)) { k = "home"; name = ""; if (location.hash !== "#home") window.history.replaceState(null, "", "#home"); }
   if (k === "home" && !name && placeStart.needed()) k = "start";
   if (page === "skill" && k !== "skill") skill.leave(); if (page === "video" && k !== "video") { video.leave(); if (player.plan) player.play(false); setFull(false); } page = k; document.body.dataset.page = k; const place = PLACES[k], plain = OWN.includes(k); document.body.classList.toggle("placed", plain); el("homepage").hidden = el("newproject").hidden = k !== "home"; el("place").hidden = !place || k === "lead"; el("listb").hidden = plain; el("skillpage").hidden = k !== "skill"; el("videopage").hidden = k !== "video"; el("prefs").hidden = k !== "settings" && k !== "history"; bar.at(k === "start" ? "home" : k); aside(plain && localStorage.getItem("beside") === "1"); el("tools").replaceChildren(); el("placebody").replaceChildren(); el("list").hidden = true; el("export").hidden = k !== "video"; wanted = k === "video" ? name : "";
   if (k === "skill" && name) { list.at(name, ""); await skill.open(name); }
   else if (k === "video") { const v = list.videoOf(name), s = list.skills().find(s => s.videos.some(x => x.name === name)); list.at(s?.name ?? "", name); search.opened(name); if (name !== project && !await openVideo(name)) return; await video.open(name); if (!v) void list.load(); dispatchEvent(new Event("resize")); requestAnimationFrame(chat.toEnd); }
   // a place gets its own box each time: what comes late from one that was left is seen nowhere
-  else if (k === "home") list.at("", ""); else if (place) { const box = make("div"), tools = make("div", "tools"); el("placebody").append(box); el("tools").append(tools); void (async () => place.open({ box, tools, get, post, note }))().catch(e => note(String(e))); } else if (k === "settings") settings.draw(); else if (k === "history") void history.draw(el("prefs"), () => { location.hash = "settings"; }).catch(() => note("History cannot be read"));
+  else if (k === "home") list.at("", ""); else if (place) { if (k === "files") list.at(name, ""); const box = make("div"), tools = make("div", "tools"); el("placebody").append(box); el("tools").append(tools); void (async () => place.open({ box, tools, get, post, note }))().catch(e => note(String(e))); } else if (k === "settings") settings.draw(); else if (k === "history") void history.draw(el("prefs"), () => { location.hash = "settings"; }).catch(() => note("History cannot be read"));
   titled();
 }
 /** the server opens the video: another video means another conversation, so nothing that still works is stopped without a word */
 async function openVideo(name: string) { if (await leave() && await folder.ready(post, false) && await post("open", { name })) return true; if (project) list.go("video", project); else location.hash = ""; return false; }
 /** where the owner is, above the page */
 function titled() {
-  const c = el("crumbs"), { k, name } = at(), v = list.videoOf(name), s = k === "video" ? list.skills().find(x => x.videos.some(y => y.name === name))?.name ?? "" : k === "skill" ? name : "", link = (t: string, f: () => void) => { const b = make("button", "crumb", t); b.onclick = f; return b; }, P: HTMLElement[] = k === "skill" || k === "video" ? [link("Projects", () => { location.hash = "home"; })] : k === "history" ? [link("Settings", () => { location.hash = "settings"; }), make("b", "", "History")] : [make("b", "", k === "settings" ? "Settings" : PLACES[k]?.title() ?? "Projects")];
+  const c = el("crumbs"), { k, name } = at(), v = list.videoOf(name), s = k === "video" ? list.skills().find(x => x.videos.some(y => y.name === name))?.name ?? "" : k === "skill" ? name : "", link = (t: string, f: () => void) => { const b = make("button", "crumb", t); b.onclick = f; return b; }, P: HTMLElement[] = k === "skill" || k === "video" ? [link("Projects", () => { location.hash = "home"; })] : k === "files" ? [link("Projects", () => { location.hash = "home"; }), link(name, () => list.go("skill", name)), make("b", "", "Files")] : k === "history" ? [link("Settings", () => { location.hash = "settings"; }), make("b", "", "History")] : [make("b", "", k === "settings" ? "Settings" : PLACES[k]?.title() ?? "Projects")];
   if (k === "video") { if (s) P.push(link(s, () => list.go("skill", s))); P.push(make("b", "cut", v?.title ?? name)); } else if (k === "skill") { if (name) P.push(make("b", "cut", name)); }
   c.replaceChildren(...P.flatMap((x, i) => i ? [make("span", "faint", "/"), x] : [x])); document.title = k === "video" ? `${v?.title ?? name} - ${NAME}` : k === "skill" && name ? `${name} - ${NAME}` : NAME; el("listb").classList.toggle("on", !el("list").hidden);
 }

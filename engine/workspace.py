@@ -53,7 +53,7 @@ def rename(name, to):
 def settle(folder=None):
     """the folders are there, a workspace that came from elsewhere is put right, two videos never have one name -> what was done, in words"""
     s = os.path.abspath(folder or places.space()); did = []; f = os.path.join(s, MARK)
-    for d in ("Projects", "Materials", "Footage"): os.makedirs(os.path.join(s, d), exist_ok=True)
+    os.makedirs(os.path.join(s, "Projects"), exist_ok=True)
     m = safe.read_json(f, {}) or {}; here = s.replace("\\", "/")
     if m.get("at") and m["at"] != here:
         n = follow(s, m["at"], here); did.append(f"it lay at {m['at']} before: {n} files were put right")
@@ -68,6 +68,7 @@ def settle(folder=None):
             if was and mine: follow(to, os.path.join(places.project(was), places.VIDEOS, i), to)
             follow(to, d, to); did.append(f"{i} of {mine or places.LOOSE} is called {i}_{n} now: the name was there twice"); seen[f"{k}_{n}"] = to; places._seen.clear()
         else: seen[k] = d
+    import by_project; did += by_project.bring()
     write_list(); return did
 def moved():
     """the app's memory names files of its own and of the workspace beside it by their full path. When the data folder came to lie elsewhere, they are written anew, once, before anything of it is read -> how many files"""
@@ -101,29 +102,27 @@ def trust_all(names):
 # ---------- the list to find things by ----------
 clock = lambda s: "" if not s else f"{int(s) // 60}:{int(s) % 60:02d}" if s < 3600 else f"{int(s) // 3600}:{int(s) % 3600 // 60:02d}:{int(s) % 60:02d}"
 line = lambda t, n=160: (lambda x: x if len(x) <= n else x[:n - 3].rstrip() + "...")(" ".join(str(t or "").split()))
-def materials():
-    """his own files for every project -> [their names below Materials/]"""
-    top = places.MATERIALS; out = []
+def materials(project):
+    """the project's own files -> [their names below Materials/]"""
+    top = places.project(project, places.FIXED); out = []
     for d, dirs, files in os.walk(top):
         dirs[:] = sorted(x for x in dirs if not x.startswith("."))
         out += [os.path.relpath(os.path.join(d, f), top).replace("\\", "/") for f in sorted(files) if not f.startswith(".") and f.lower() not in ("desktop.ini", "thumbs.db")]
     return out
-def told():
-    """one line for each thing: a cheap model reads this and opens only what it needs"""
+def told(project):
+    """one line for each thing of a project: a cheap model reads this and opens only what it needs"""
     import footage
-    out = ["# What is here", "One line for each thing, written by the app. Open only what you need.", "", "## Footage", "Footage/<name>/: the file, card.json, Analysis/"]
-    for c in footage.cards(): out.append(f"- {c['name']} | {clock(c.get('seconds')) or c.get('kind') or 'file'} | {line(c.get('what')) or 'not described yet'} | analysis: {', '.join(a['what'] for a in c.get('analysis') or []) or 'none'}")
-    out += ["", "## Materials", "Materials/<name>"] + [f"- {f}" for f in materials()] + ["", "## Projects", "Projects/<name>/: workflow.flow, Code/, Materials/, Videos/<video>/Given, Made, Finished"]
-    for p in places.projects():
-        V = places.videos(p); T = [str((safe.read_json(os.path.join(d, "project.json"), {}) or {}).get("title") or os.path.basename(d)) + f" ({os.path.basename(d)})" for d in V]
-        if p != places.LOOSE or V: out.append(f"- {p} | {len(V)} {'video' if len(V) == 1 else 'videos'}" + (f": {line(', '.join(T), 400)}" if T else ""))
+    out = ["# What is here", "One line for each thing of this project, written by the app. Open only what you need.", "", "## Footage", "Footage/<name>, Footage/<name>/Analysis/<what>"]
+    for c in footage.cards(project): f = os.path.basename(footage.path(c)); s = footage.state(c); out.append(f"- {c['name']} | {clock(c.get('seconds')) or 'film'} | {line(c.get('what')) or 'not described yet'}" + (f" | file: {f}" if os.path.splitext(f)[0] != c["name"] else "") + f" | analysis: {', '.join(a['what'] for a in c.get('analysis') or []) or 'none'}" + ("" if s == "here" else " | the recording itself is not here any more"))
+    out += ["", "## Materials", "Materials/<name>"] + [f"- {f}" for f in materials(project)]; V = places.videos(project)
+    out += ["", "## Videos"] + [f"- {(safe.read_json(os.path.join(d, 'project.json'), {}) or {}).get('title') or os.path.basename(d)} ({os.path.basename(d)})" for d in V]
     return "\n".join(out) + "\n"
-def write_list():
-    """written only when something in it is different"""
-    f = os.path.join(places.SPACE, LIST); t = told()
-    try:
-        with open(f, encoding="utf-8") as h: same = h.read() == t
-    except OSError: same = False
-    if not same and os.path.isdir(places.SPACE): safe.write_text(f, t)
-    return t
-if __name__ == "__main__": sys.stdout.reconfigure(encoding="utf-8"); print(write_list())
+def write_list(project=None):
+    """into each project, written only when something in it is different"""
+    for p in [project] if project else places.projects():
+        f = places.project(p, LIST); t = told(p)
+        try:
+            with open(f, encoding="utf-8") as h: same = h.read() == t
+        except OSError: same = False
+        if not same and os.path.isdir(places.project(p)): safe.write_text(f, t)
+if __name__ == "__main__": sys.stdout.reconfigure(encoding="utf-8"); write_list(); print("written")

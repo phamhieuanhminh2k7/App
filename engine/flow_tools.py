@@ -174,9 +174,9 @@ class AnalysisRun(crew.Run):
 def analysis(job, maker):
     run = job.run; rec = next((f for x in job.reads for f in job.read(x).get("files") or []), "")
     if not os.path.isfile(rec): raise Broke(f"the recording is not there: {rec or 'none was given'}", True)
-    name = os.path.splitext(os.path.basename(rec))[0] + " - state.md"; import footage; F = footage.of(rec); work = footage.home(F, "Analysis", "among us") if F else os.path.join(run.folder, "Made", "analysis"); st = None      # it lies with the recording: any video of any project finds it there
+    name = os.path.splitext(os.path.basename(rec))[0] + " - state.md"; import footage; F = footage.of(rec); work = footage.home(*F, "among us") if F else os.path.join(run.folder, "Made", "analysis"); st = None      # it lies with the recording: any video of the project finds it there
     if not job.again:                                                         # analysed before, for this video or another one: not paid twice
-        L = [f for f in (os.path.join(os.path.dirname(rec), name), os.path.join(work, name)) if os.path.isfile(f)] or [f for d in places.videos() for f in glob.glob(os.path.join(glob.escape(d), "Made", "analysis", glob.escape(name)))]
+        L = [f for f in (os.path.join(os.path.dirname(rec), name), os.path.join(work, name)) if os.path.isfile(f)] or (glob.glob(os.path.join(glob.escape(work), "* - state.md")) if F else []) or [f for d in places.videos(footage.of_run(run)) for f in glob.glob(os.path.join(glob.escape(d), "Made", "analysis", glob.escape(name)))]
         st = max(L, key=os.path.getmtime) if L else None
     if not st:
         f = next((f for f in crew.flows() if f["id"] == "analyze"), None)
@@ -472,7 +472,7 @@ BEFORE["animation_slots"] = lambda job: ""
 # ---------- what an agent is given ----------
 def get(name, job):
     """one of the crew's gives (engine/crew.py Gives), of this video as it is now -> text, pictures or both; '' when there is nothing yet"""
-    if name == "workspace_list": import workspace; return workspace.told()
+    if name == "workspace_list": import workspace, footage; return workspace.told(footage.of_run(job.run))
     m = job.run.maker
     if m.spec is not None and not m.spec.get("hooks"): return ""
     b = bench(job)

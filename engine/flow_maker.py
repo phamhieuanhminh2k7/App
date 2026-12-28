@@ -3,7 +3,7 @@
 #   what it knows: engine/kinds/maker/skill.md (general, for any kind of video) and form.md (how it is written down here), and the catalogue below, taken from the tools themselves
 #   code: checks the drawing and says what is wrong with it, turns "does" into the steps the engine runs, lays the drawing out, refuses a skill that holds this one video, and sends it back to work while a skill is missing
 import json, os, re, shutil, time
-import check, diary, places, safe, flow_skill as FS
+import check, diary, places, safe, flow_skill as FS, skills as S
 HERE = os.path.dirname(os.path.abspath(__file__)); KIND = os.path.join(HERE, "kinds", "maker"); MODEL, EFFORT = "opus", "high"
 DOES = ("picture", "assign", "choose", "sounds", "text", "review", "code"); PART = 60_000                                                         # letters of one answer of the tool found
 TOOLS = "found,stills,closer,make_workflow,write_skill,skill_ops"
@@ -102,10 +102,25 @@ def laid(R, A):
         want = lambda x: [y[q] for q in (x["reads"] if "steps" in x else [made[x["id"]]] if x["id"] in made else []) if q in y]; Q = sorted(enumerate(L[k]), key=lambda e: (sum(w) / len(w) if (w := want(e[1])) else e[0] * HIGH, e[0])); top = 60
         for _, x in Q: w = want(x); x["x"] = 0 if not k else (k - 1) // 2 * PAIR + 290 + (0 if k % 2 else OWN); x["y"] = y[x["id"]] = max(top, round(sum(w) / len(w)) if w and len(Q) < 3 else top); top = x["y"] + HIGH
     return R, A
+def set_aside(name):
+    q = places.project(name, places.EARLIER); os.makedirs(q, exist_ok=True); t, k = time.strftime("%Y-%m-%d %H.%M.%S"), 2; to = os.path.join(q, t + ".flow")
+    while os.path.exists(to): to = os.path.join(q, f"{t} {k}.flow"); k += 1
+    shutil.copy2(FS.path(name), to); os.utime(to)
+def bring_back(name, file):
+    """an earlier workflow of the project becomes its workflow again; the one that stood is kept in its place"""
+    f = os.path.join(places.project(name, places.EARLIER), os.path.basename(str(file))); o = safe.read_json(f)
+    if not isinstance(o, dict) or not o.get("agents"): raise FS.SkillError("this earlier workflow is not there any more")
+    if not S.trusted(o): raise FS.SkillError("this earlier workflow was changed outside the app, so it is not used")
+    n = {k: json.loads(json.dumps(o[k])) for k in ("resources", "agents")}; FS.no_circle(FS.check(FS.tidy(n)))
+    with FS._locked(name):
+        d = FS.read(name)
+        if d["agents"]: set_aside(name)
+        d.update(n); d["branches"] = o.get("branches") or {}; d["shape"] = o.get("shape") or d.get("shape") or FS.SHAPES[0]; FS.write(name, d, "an earlier workflow was brought back")
+    os.remove(f); return name
 def put(name, o):
-    """the new drawing in place of what stood in the project. The old file is kept in the app's memory"""
+    """the new drawing in place of what stood in the project. The old one is kept in the project (Earlier workflows; the page Files brings it back)"""
     d = FS.read(name); f = FS.path(d["name"])
-    if d["agents"]: q = os.path.join(places.STATE, "workflows before", FS.slug(d["name"])); os.makedirs(q, exist_ok=True); shutil.copyfile(f, os.path.join(q, time.strftime("%Y-%m-%d %H.%M.%S") + ".flow"))
+    if d["agents"]: set_aside(d["name"])
     R, A = steps(o); n = {"resources": [{"id": r["id"], **FS.resource(r)} for r in R], "agents": [{"id": a["id"], **FS.agent(a)} for a in A]}; FS.no_circle(FS.check(FS.tidy(n)))
     with FS._locked(name): d = FS.read(name); d.update(n); d["branches"] = {}; d["shape"] = o["shape"]; FS.write(name, d, "made from a finished video")
     return d["name"]

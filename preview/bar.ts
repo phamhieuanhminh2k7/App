@@ -9,7 +9,7 @@ function shape() {
   for (const b of all()) b.title = n ? b.querySelector("span")!.textContent ?? "" : "";
 }
 /** the open place; a skill, a video belong to Projects, the history to the settings */
-export function at(k: string) { page = k; const p = k === "skill" || k === "video" ? "home" : k === "history" ? "settings" : k; for (const b of all()) { const on = b.dataset.go === p; b.classList.toggle("on", on); if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); } shape(); }
+export function at(k: string) { page = k; const p = k === "skill" || k === "video" || k === "files" ? "home" : k === "history" ? "settings" : k; for (const b of all()) { const on = b.dataset.go === p; b.classList.toggle("on", on); if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); } shape(); }
 export function named() { el("tolead").querySelector("span")!.textContent = lead.name(); el("tolead").querySelector(".works")!.classList.toggle("run", lead.working()); el("askname").textContent = lead.name(); shape(); }
 /** the user's name; nothing while nobody is signed in */
 export function who(name: string) { el("toprofile").querySelector("span")!.textContent = name || "Not signed in"; shape(); }

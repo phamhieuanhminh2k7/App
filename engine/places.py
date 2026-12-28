@@ -2,12 +2,14 @@
 #   APP    the app itself: engine, pages, tools. It is only read.
 #   STATE  the app's own memory: settings, talks, logs, caches, locks, the key.
 #   SPACE  his workspace, everything of his:
-#            Projects\<Project>\  workflow.flow (the agents and their texts), Code\, Materials\, Shelf\ (what its videos built for the next ones)
-#            Projects\<Project>\Videos\<video>\  Given\ (from him), Made\ (what the agents make), Finished\, and the video's own files
-#            Materials\  his own, for every project      Footage\<name>\  one folder for each footage (footage.py)
-#            Trash\      What is here.md, the list to find things by (workspace.py)
+#            Projects\<Project>\  everything of this project; NOTHING is shared between projects:
+#               workflow.flow (the agents and their texts), Code\, Materials\ (stickers, memes, music), Shelf\ (what its videos built for the next ones)
+#               Footage\Raw\ and Footage\Analysis\ (footage.py), Reference videos\<title>\ (take_apart.py), Earlier workflows\
+#               Videos\<video>\  Given\ (from him), Made\ (what the agents make), Finished\, and the video's own files
+#               What is here.md, the list to find things by (workspace.py)
+#            Trash\
 # There is ONE app, and beside it ONE folder with all data (DATA, "App data"; one day a database on a server takes its place):
-#     Workspace\   Memory\   References\ (other people's finished videos: the app never writes there)   Old things\   Trying out\ (what chats need)
+#     Workspace\   Memory\   Old things\   Trying out\ (what chats need)
 # He may move it (Settings; move_data.py): then POINTER, a small file in his user folder, says where it lies. Without that file it lies beside the app.
 # A chat changes the app in a temporary copy, a git worktree (TRIAL, tools/change_app.py), which has data of its own in Trying out.
 # A TEST COPY (APP_NOTE is set) has its memory beside its note, and its workspace there too as long as none is chosen (WORKSPACE names one).
@@ -46,6 +48,7 @@ LOGS = os.path.abspath(os.environ["LOGS_HOME"]) if os.environ.get("LOGS_HOME") e
 sys.pycache_prefix = os.environ.setdefault("PYTHONPYCACHEPREFIX", os.path.join(MEMORY, "python"))      # Python would write its cache into the app's folder
 
 WORKFLOW, CODE, FIXED, SHELF, VIDEOS = "workflow.flow", "Code", "Materials", "Shelf", "Videos"      # inside a project
+REFERENCES, EARLIER = "Reference videos", "Earlier workflows"
 GIVEN, MADE, FINISHED = "Given", "Made", "Finished"                            # inside a video
 LOOSE = "Without a project"                                                    # the folder of videos that belong to none
 _same = lambda p: os.path.normcase(os.path.abspath(p))
@@ -66,7 +69,7 @@ def proposed():
     """the workspace is a part of the data folder. Only a test copy is told another one"""
     return "" if COPY else os.path.join(DATA, "Workspace")
 def space(): return os.path.abspath(os.environ.get("WORKSPACE") or proposed() or _chosen[0] or noted() or os.path.join(STATE, "workspace"))
-_tops = {"SPACE": (), "PROJECTS": ("Projects",), "FOOTAGE": ("Footage",), "MATERIALS": ("Materials",), "TRASH": ("Trash",)}
+_tops = {"SPACE": (), "PROJECTS": ("Projects",), "TRASH": ("Trash",)}
 def __getattr__(n):
     """places.PROJECTS and the others are asked anew each time: he may choose another workspace while the app is open"""
     if n in _tops: return os.path.join(space(), *_tops[n])

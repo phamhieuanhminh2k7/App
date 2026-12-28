@@ -12,7 +12,7 @@ import type { Skill, Agent, Res, Run, Ask, Question, Request } from "./graph.js"
 
 
 type Post = (what: string, body: object) => Promise<any | null>;
-type Material = { id: string; name: string; length?: number };
+type Material = { id: string; name: string; length?: number; gone?: boolean };
 type Video = { video: { name: string; title: string; skill: string; branch: string }; skill: Skill; run: Run; materials: { variable: Material[]; fixed: { name: string; agent: string; count: number }[] } };
 const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 let post: Post, note: (t: string) => void, V: Video | null = null, G: Graph, name = "", sel = "", at: number | null = null, follow = true, turn = 0, legendBox: HTMLElement | null = null, round = 0, runs = 0;
@@ -87,7 +87,7 @@ function tab(t: string) { for (const b of document.querySelectorAll<HTMLElement>
 const long = (m: Material) => typeof m.length === "number" && m.length > 0 ? clock(m.length) : "";
 function materials() {
   if (!V) return; const M = V.materials, box = el("mat"), imp = make("button", "import", "Import..."); imp.onclick = () => void bring(); box.replaceChildren(imp); if (M.variable.length) box.append(make("div", "grp", "This video (variable)"));
-  for (const m of M.variable) { const d = make("div", "item"); d.draggable = true; d.dataset.material = m.id; d.append(make("i"), make("span", "cut", m.name), make("small", "", long(m))); d.title = m.name; d.ondragstart = e => { e.dataTransfer!.setData("text/material", m.id); e.dataTransfer!.effectAllowed = "copy"; }; d.ondblclick = () => { const r = wants(); if (r) void give(r.id, m.id); }; box.append(d); }
+  for (const m of M.variable) { const d = make("div", "item"); d.draggable = true; d.dataset.material = m.id; const say = make("small", m.gone ? "missing" : "", m.gone ? "missing" : long(m)); d.append(make("i"), make("span", "cut", m.name), say); d.title = m.name; if (m.gone) { d.classList.add("gone"); d.title = `${m.name} is not where it was`; d.onclick = () => { location.hash = `files/${encodeURIComponent(V!.video.skill)}`; }; } d.ondragstart = e => { e.dataTransfer!.setData("text/material", m.id); e.dataTransfer!.effectAllowed = "copy"; }; d.ondblclick = () => { const r = wants(); if (r) void give(r.id, m.id); }; box.append(d); }
   if (M.fixed.length) box.append(make("div", "grp", "In the project (fixed)")); for (const f of M.fixed) { const d = make("div", "item fixed"); d.append(make("i"), make("span", "cut", f.count > 1 ? `${f.name} (${f.count})` : f.name), make("small", "", f.agent)); box.append(d); }
 }
 /** recordings dropped from Windows on the materials or on the workflow: they are taken in, and one that is missing is given */

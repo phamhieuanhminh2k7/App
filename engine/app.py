@@ -14,7 +14,7 @@ from changes import History
 from chat import Chat, FIRST, same, program, size, in_words
 from claude_info import Info
 from library import Settings
-import safe, render, workspace, footage, library, diary, crew, credits, skills, workflow, skills_ui as SU, flow_app, phone_app, lead, desk
+import safe, render, workspace, footage, project_files, library, diary, crew, credits, skills, workflow, skills_ui as SU, flow_app, phone_app, lead, desk
 from skill_chat import SkillChat
 CHAT_EVENTS = ("chat", "chat_all", "busy", "live", "behind", "resume", "choice")
 from media import font
@@ -47,7 +47,7 @@ class App:
         try: d = json.load(open(NOTE, encoding="utf-8"))
         except (OSError, ValueError): d = {}
         self.work = places.proposed().replace("\\", "/") or d.get("work") or ""; self.recent = [self.work] if places.proposed() else d.get("recent") or ([self.work] if self.work else [])      # his workspace (places.SPACE, where Claude works too), and the ones before it
-        if places.proposed(): [os.makedirs(x, exist_ok=True) for x in (self.work, os.path.join(places.DATA, "References"))]
+        if places.proposed(): os.makedirs(self.work, exist_ok=True)
         self.strange = []
         if self.work and os.path.isdir(self.work): self.settled()
         self.info = Info(os.path.join(os.path.dirname(NOTE), "claude.json"), program, lambda: self.work if self.work and os.path.isdir(self.work) else places.STATE, self.tell); self.info.ask()
@@ -62,9 +62,10 @@ class App:
     def videos(self):
         on = self.name() if self.chat and (self.chat.at_work() or self.chat.waits_for_limit()) else None; return [{**v, "working": v["name"] == on} for v in library.projects(APP)]
     def recordings(self):
-        """the footage of the workspace, newest first: where a new video can begin"""
+        """the recordings of the open video's project, newest first"""
         out = []
-        for c in footage.cards(): f = footage.home(c["name"], c["file"]); out.append({"name": c["name"], "path": f.replace("\\", "/"), "at": os.path.getmtime(f), "size": os.path.getsize(f), "analyzed": bool(c.get("analysis"))})
+        for c in footage.cards(places.project_of(self.show.dir)) if self.show and places.project_of(self.show.dir) else []:
+            if footage.there(c): f = footage.path(c); out.append({"name": c["name"], "path": f.replace("\\", "/"), "at": os.path.getmtime(f), "size": os.path.getsize(f), "analyzed": bool(c.get("analysis"))})
         return sorted(out, key=lambda x: -x["at"])[:30]
     def there(self, name):
         hit = next((v for v in self.videos() if v["name"] == name), None)
@@ -561,6 +562,7 @@ class App:
         elif what == "reveal":
             if a.get("workspace"): self.reveal(places.SPACE)
             elif a.get("data"): self.reveal(places.DATA)
+            elif a.get("project"): self.reveal(places.project(flow_app.FS.read(str(a["project"]))["name"]))
             elif a.get("out"): os.makedirs(self.out(), exist_ok=True); self.reveal(self.out())      # the open video's finished films
             elif a.get("project_file"):                                      # a project he has just exported (engine/desk.py), and no other file
                 f = str(a["project_file"]).replace("\\", "/")
@@ -691,8 +693,10 @@ class Answer(BaseHTTPRequestHandler):
             elif part == ["folder"]: self.give({"work": a.work, "there": bool(a.work) and os.path.isdir(a.work), "usual": a.usual(), "strange": a.strange})
             elif part[0] == "flow" and len(part) > 1:
                 o = a.flows.get("/".join(part[1:]), {k: v[0] for k, v in q.items()}); self.give(o if o is not None else b"", code=200 if o is not None else 404)
+            elif part == ["thing"]:                                            # the picture of a recording or a material on the page Files
+                f = project_files.thing(q.get("name", [""])[0], q.get("of", [""])[0], q.get("id", [""])[0], places.STATE); self.piece(f) if f else self.give(b"", "text/plain", code=404)
             elif part == ["made"]: self.made(a, {k: v[0] for k, v in q.items()})
-            elif part[0] == "apart" and len(part) == 2: self.apart(a, part[1], {k: v[0] for k, v in q.items()})      # the reference video of a project and its stills: they lie in the app's memory only
+            elif part[0] == "apart" and len(part) == 2: self.apart(a, part[1], {k: v[0] for k, v in q.items()})      # the reference video of a project and its stills: they lie in the project
             elif part == ["lead"]: self.give(a.lead.page())
             elif part[0] == "desk" and len(part) == 2: o = a.desk.get(part[1], {k: v[0] for k, v in q.items()}); self.give(o if o is not None else b"", code=200 if o is not None else 404)
             elif part == ["skills"]: self.give(skills.listing())
@@ -728,7 +732,7 @@ class Answer(BaseHTTPRequestHandler):
         if m and (m[1] or m[2]): lo, hi = (int(m[1]), min(n - 1, int(m[2] or n - 1))) if m[1] else (max(0, n - int(m[2])), n - 1)
         if lo > hi: return self.give(b"", "text/plain", code=416)
         self.send_response(206 if m else 200); end = path.rsplit(".", 1)[-1].lower()
-        for k, v in (("Content-Type", {"webm": "video/webm", "mov": "video/quicktime", "jpg": "image/jpeg", "png": "image/png"}.get(end, "video/mp4")), ("Content-Length", str(hi - lo + 1)), ("Accept-Ranges", "bytes"), ("Cache-Control", "no-store"), *([("Content-Range", f"bytes {lo}-{hi}/{n}")] if m else [])): self.send_header(k, v)
+        for k, v in (("Content-Type", {"webm": "video/webm", "mov": "video/quicktime", "jpg": "image/jpeg", "jpeg": "image/jpeg", "png": "image/png", "gif": "image/gif", "webp": "image/webp", "bmp": "image/bmp"}.get(end, "video/mp4")), ("Content-Length", str(hi - lo + 1)), ("Accept-Ranges", "bytes"), ("Cache-Control", "no-store"), *([("Content-Range", f"bytes {lo}-{hi}/{n}")] if m else [])): self.send_header(k, v)
         self.end_headers()
         with open(path, "rb") as f:
             f.seek(lo); left = hi - lo + 1
@@ -761,7 +765,10 @@ class Answer(BaseHTTPRequestHandler):
             if n is None: return self.give(b"", "text/plain", code=400)
             if self.app.moving: return self.give(b"Your data is being moved. Wait until it is done.", "text/plain", code=400)
             of = unquote(self.headers.get("X-Reference", ""))                  # a finished video to make a project's workflow from (engine/take_apart.py); without it a file for the open video
-            try: return self.give(self.app.flows.reference(of, unquote(self.headers.get("X-Name", "")), n, self.rfile.read) if of else self.app.take_in(unquote(self.headers.get("X-Name", "")), n, self.rfile.read))
+            to = unquote(self.headers.get("X-Project", ""))                    # a recording or a material for a project (the page Files)
+            try:
+                if to: return self.give(self.app.flows.drop_in(to, self.headers.get("X-To", ""), unquote(self.headers.get("X-Name", "")), n, self.rfile.read))
+                return self.give(self.app.flows.reference(of, unquote(self.headers.get("X-Name", "")), n, self.rfile.read) if of else self.app.take_in(unquote(self.headers.get("X-Name", "")), n, self.rfile.read))
             except (BrokenPipeError, ConnectionError): return
             except Exception as e: return self.sorry(e)
         n = self.length(BODY)                                                  # who asks and how much: looked at before anything is read

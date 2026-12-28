@@ -11,6 +11,7 @@ export type Listed = { name: string; title: string; state: string; branch: strin
 type Row = { name: string; branches: string[]; videos: Listed[]; problem?: string; proposals?: number; outside?: boolean };
 export const SAYS: Record<string, string> = { new: "not started", working: "working", waits: "waits for you", stopped: "stopped", failed: "stopped by a problem", finished: "finished", parked: "resting" };      // the words of engine/standing.py
 let post: Post, L: Row[] = [], others: Listed[] = [], here = { skill: "", video: "" }, asked = 0, changed: () => void = () => {}, tell: Tell = () => {};
+const room = new Map<string, number>();      // how much of the disk each project takes
 const news = new Map<string, number>();      // how many new proposals the learner of a project has
 const open = new Set<string>(JSON.parse(sessionStorage.getItem("open") || "[]"));
 export const skills = () => L;
@@ -20,11 +21,12 @@ export const videoOf = (name: string) => all().find(v => v.name === name);
 export const all = () => [...L.flatMap(s => s.videos), ...others];
 export const go = (kind: "skill" | "video", name: string) => { location.hash = `${kind}/${encodeURIComponent(name)}`; };
 
+export const files = (name: string) => { location.hash = `files/${encodeURIComponent(name)}`; };
 const get = async (u: string) => { try { const r = await fetch(u); return r.ok ? await r.json() : null; } catch { return null; } };
 export async function load() {
   const n = ++asked, [a, v] = await Promise.all([get("/flow/skills"), get("/videos")]); if (n !== asked) return;
   if (a?.skills) L = a.skills; const all = new Set(L.flatMap(s => s.videos.map(x => x.name)));
-  if (Array.isArray(v)) others = v.filter((x: any) => !all.has(x.name) && !x.example).map((x: any) => ({ name: x.name, title: x.title, state: "", branch: "", waits: 0 })); if (inside()) void look(); paint(); changed();
+  if (Array.isArray(v)) others = v.filter((x: any) => !all.has(x.name) && !x.example).map((x: any) => ({ name: x.name, title: x.title, state: "", branch: "", waits: 0 })); if (inside()) void look(); paint(); changed(); void get("/flow/room").then(r => { if (!r?.room) return; room.clear(); for (const [k, x] of Object.entries(r.room)) room.set(k, x as number); if (atHome()) paintHome(); });
   await Promise.all(L.map(async s => { if (typeof s.proposals === "number") { news.set(s.name, s.proposals); return; } const p = (await get(`/flow/project?name=${encodeURIComponent(s.name)}`))?.project; news.set(s.name, (p?.proposals ?? []).filter((x: any) => x.state === "new").length); })); if (n === asked) paint();
 }
 /** the dot of a video follows its run without asking the server again */
@@ -63,13 +65,13 @@ function project(name: string, videos: Listed[], skill: Row | null) {
   const key = skill ? name : "", on = shown.has(key), r = make("div", "proj"), ar = make("button", `ar${on ? " open" : ""}`), t = make("button", "name cut", name), n = videos.reduce((n, v) => n + v.waits, 0), w = make("span", "waits"), side = make("span", "pstat"), c = skill ? news.get(name) ?? 0 : 0, out: HTMLElement[] = [r]; r.dataset.project = key;
   const flip = () => { if (on) shown.delete(key); else shown.add(key); localStorage.setItem("shown", JSON.stringify([...shown])); paint(); [...document.querySelectorAll<HTMLElement>("#projects .proj")].find(p => p.dataset.project === key)?.querySelector<HTMLElement>(".ar")?.focus(); };
   ar.setAttribute("aria-label", `Videos of ${name}`); ar.setAttribute("aria-expanded", String(on)); r.onclick = flip; if (skill) r.oncontextmenu = e => { e.preventDefault(); doing(name, t); }; if (n) w.append(make("span", "state waits"), `${n} ${n === 1 ? "waits" : "wait"} for you`); if (n) side.append(w)
-  r.append(ar, t, make("span", "cnt", `${videos.length} ${videos.length === 1 ? "video" : "videos"}`), skill?.problem ? make("span", "wrong cut", skill.problem) : side); if (!on) return out;
-  if (skill) { const d = make("div", "pdo"), a = make("button", "", "Open the project"), b = make("button", "", "New video"); a.onclick = () => go("skill", name); b.onclick = () => void newVideo(name); d.append(a, b); if (skill.outside) d.append(trustButton(name)); out.push(d); }
+  r.append(ar, t, make("span", "cnt", `${videos.length} ${videos.length === 1 ? "video" : "videos"}`), make("span", "cnt", skill && room.get(name) ? size(room.get(name)!) : ""), skill?.problem ? make("span", "wrong cut", skill.problem) : side); if (!on) return out;
+  if (skill) { const d = make("div", "pdo"), a = make("button", "", "Open the project"), b = make("button", "", "New video"), f = make("button", "", "Files"); a.onclick = () => go("skill", name); b.onclick = () => void newVideo(name); f.onclick = () => files(name); d.append(a, b, f); if (skill.outside) d.append(trustButton(name)); out.push(d); }
   for (const v of videos) { const b = make("button", "pvid"), s = make("span", "word", SAYS[v.state] ?? ""); b.dataset.video = v.name; b.append(make("span", `state ${v.state || "none"}`), make("span", "cut", v.title), make("span", "cut faint", v.branch && v.branch !== "main" ? v.branch : ""), s); b.onclick = () => go("video", v.name); b.oncontextmenu = e => { e.preventDefault(); things(v, b); }; out.push(b); } return out;
 }
 /** the menu of a project (right click) */
 function doing(name: string, from: HTMLElement) {
-  menu(from, 230, box => box.append(choice({ label: "Open the project", run: () => go("skill", name) }), choice({ label: "New video", run: () => void newVideo(name) }), choice({ label: "Rename...", run: async () => {
+  menu(from, 230, box => box.append(choice({ label: "Open the project", run: () => go("skill", name) }), choice({ label: "New video", run: () => void newVideo(name) }), choice({ label: "Files", run: () => files(name) }), choice({ label: "Rename...", run: async () => {
     const to = await question("Rename", "", "Rename", "Name", name); if (!to || to === name) return; const a = await post("flow/skill", { name, branch: "main", ops: [{ op: "rename", to }] }); if (!a) return; if (!a.ok) { tell(a.why ?? "Not renamed"); return; }
     for (const [S, k] of [[shown, "shown"], [open, ""]] as [Set<string>, string][]) if (S.delete(name)) { S.add(to); if (k) localStorage.setItem(k, JSON.stringify([...S])); else keep(); } const row = L.find(x => x.name === name); if (row) row.name = to;
     void load(); } }),
@@ -105,7 +107,8 @@ async function bring(from: HTMLButtonElement) {
 }
 const atHome = () => !document.getElementById("homepage")!.hidden, drawToolsIfHome = () => { if (atHome()) drawTools(); };
 // ---------- the trash ----------
-type Thrown = { id: string; what: "video" | "project"; name: string; project: string; at: string; from: string; size: number; videos: number };
+const THING: Record<string, string> = { video: "Video", project: "Project", recording: "Recording", material: "Material", reference: "Reference" };
+type Thrown = { id: string; what: string; name: string; project: string; at: string; from: string; size: number; videos: number };
 let thrown: Thrown[] | null | undefined;      // undefined: not asked yet, null: no answer
 async function look() { const a = await get("/desk/trash"); thrown = Array.isArray(a?.items) ? a.items : null; if (inside()) paintHome(); }
 async function toTrash(what: "video" | "project", id: string, title: string) {
@@ -120,10 +123,10 @@ const when = (t: string) => { const d = new Date(t), n = Math.round((new Date().
 function trash() {
   const head = make("div", "phead"); head.append(goBack(), make("h2", "", "Trash")); if (thrown === undefined) return [head]; if (!thrown?.length) return [head, make("p", "nothing", thrown ? "The trash is empty." : "The trash cannot be read.")];
   return [head, ...thrown.map(e => {
-    const r = make("div", "gone"), a = make("button", "", "Restore") as HTMLButtonElement, b = make("button", "quiet", "Delete for good") as HTMLButtonElement, name = make("span", "cut", e.name), from = make("span", "cut soft", e.what === "video" ? e.project || LOOSE : many(e.videos, "video")); r.dataset.gone = e.id; name.title = e.name; from.title = e.from; a.dataset.key = `restore ${e.id}`; b.dataset.key = `delete ${e.id}`;
+    const r = make("div", "gone"), a = make("button", "", "Restore") as HTMLButtonElement, b = make("button", "quiet", "Delete for good") as HTMLButtonElement, name = make("span", "cut", e.name), from = make("span", "cut soft", e.what === "project" ? many(e.videos, "video") : e.project || LOOSE); r.dataset.gone = e.id; name.title = e.name; from.title = e.from; a.dataset.key = `restore ${e.id}`; b.dataset.key = `delete ${e.id}`;
     a.onclick = async () => { a.disabled = b.disabled = true; if (await back(e.id)) tell(`"${e.name}" is back.`); else a.disabled = b.disabled = false; };
     b.onclick = async () => { if (!await question(`Delete "${e.name}" for good?`, e.what === "project" && e.videos ? `Its ${many(e.videos, "video")} ${e.videos === 1 ? "goes" : "go"} with it. This cannot be undone.` : "This cannot be undone.", "Delete for good")) return; if (await post("desk/trash", { do: "empty", id: e.id })) void look(); };
-    r.append(make("span", "faint", e.what === "video" ? "Video" : "Project"), name, from, make("span", "soft", when(e.at)), make("span", "soft num", size(e.size)), a, b); return r;
+    r.append(make("span", "faint", THING[e.what] ?? ""), name, from, make("span", "soft", when(e.at)), make("span", "soft num", size(e.size)), a, b); return r;
   })];
 }
 function goBack() { const b = make("button", "quiet back", "‹"); b.setAttribute("aria-label", "Projects"); b.title = "Projects"; b.dataset.key = "back"; b.onclick = () => { location.hash = "home"; }; return b; }
@@ -138,7 +141,7 @@ const STYLE = `
 #projects .soft, #projects .cnt, #projects .nothing { color: var(--soft); } #projects .nothing { margin: 10px 6px; } #projects .wrong { color: var(--bad); }
 #projects .props { flex: none; padding: 1px 9px; border-radius: 10px; font-size: 12px; }
 .phead { display: flex; align-items: center; gap: 10px; min-height: 32px; padding: 0 6px 8px 0; } .phead h2 { margin: 0; font-size: 15px; font-weight: 600; } .phead .back { font-size: 20px; line-height: 1; padding: 0 9px 3px; height: 28px; } .phead button { border-radius: 6px; }
-.gone { display: grid; grid-template-columns: 60px minmax(0, 320px) minmax(0, 200px) 130px 70px auto auto; justify-content: start; align-items: center; gap: 0 12px; height: 38px; padding: 0 8px; border-radius: 6px; } .gone:hover { background: var(--lift); } .gone .num { text-align: right; font-variant-numeric: tabular-nums; } .gone button { padding: 2px 10px; border-radius: 6px; font-size: 12.5px; }
+.gone { display: grid; grid-template-columns: 74px minmax(0, 320px) minmax(0, 200px) 130px 70px auto auto; justify-content: start; align-items: center; gap: 0 12px; height: 38px; padding: 0 8px; border-radius: 6px; } .gone:hover { background: var(--lift); } .gone .num { text-align: right; font-variant-numeric: tabular-nums; } .gone button { padding: 2px 10px; border-radius: 6px; font-size: 12.5px; }
 `;
 function paint() { paintHome(); for (const host of document.querySelectorAll<HTMLElement>("#rows, #list")) { const top = host.scrollTop; host.replaceChildren(...L.flatMap(s => group(s.name, s.videos, s)), ...(others.length ? group(LOOSE, others, null) : [])); host.scrollTop = top; } }
 export function start(p: Post, onChange: () => void, note: Tell) { post = p; changed = onChange; tell = note; const st = make("style"); st.id = "list-style"; st.textContent = STYLE; document.head.append(st); }
