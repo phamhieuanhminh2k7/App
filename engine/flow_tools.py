@@ -623,3 +623,4 @@ import flow_tools_explains                                                    # 
 import flow_tools_resources                                                   # the app's own resource database: an agent asks in plain words, gets cards; what it chooses is laid into the video with its rights (resources/README.md)
 import flow_tools_workspace                                                   # the list to find things by, for agents: footage and materials by their names (engine/workspace.py)
 import flow_tools_night                                                       # words on screen with Haiku workers, run inside the app (research/night of roles/in the app)
+import flow_tools_layered                                                     # the general tools of a film made of layers: every workflow made from a finished video stands on them (engine/layered.py)

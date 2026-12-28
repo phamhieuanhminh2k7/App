@@ -544,6 +544,7 @@ INFO = {"type": "claude", "models": [{"value": "opus", "id": "claude-opus-5-6", 
 def get(path, q):
     if path == "flow/skills": return {"skills": [{"name": n, "branches": list(b), "videos": [{"name": v.name, "title": v.title, "state": v.word(), "branch": v.branch, "waits": len(v.now()["waits"])} for v in VIDEOS.values() if v.skill == n], "proposals": sum(x["state"] == "new" for x in project(n)["proposals"])} for n, b in list(SKILLS.items())]}
     if path == "flow/skill": return {"skill": skill(q.get("name"), q.get("branch"))}
+    if path == "flow/apart": return {"apart": None}
     if path == "flow/skill/chat": return {"lines": CHATS.get((q.get("name"), q.get("branch") or "main", q.get("agent") or None), [])}
     if path == "flow/project": return {"project": outside(project(q.get("name")))}
     if path == "flow/video":

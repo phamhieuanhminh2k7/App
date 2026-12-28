@@ -2,7 +2,7 @@
 # what the runs need of the app (a project that need not be the open one, a model at work, the tools of an agent), and the chat with one agent.
 import os, re, sys, json, glob, time, uuid, shutil, threading, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); sys.path.insert(0, HERE)
-import check, crew, diary, library, safe, supplier, flow, flow_skill as FS, flow_work, flow_tools, flow_learn as FL, flow_grow, standing
+import check, crew, diary, library, safe, supplier, flow, flow_skill as FS, flow_work, flow_tools, flow_learn as FL, flow_grow, flow_maker, standing
 from chat import program
 from edit import Edit
 from preview import Show
@@ -65,7 +65,10 @@ class Flows:
         elif do == "go": a.start()
         else: raise check.Refused("do is stop or go")
         return {"ok": True}
-    def taken_apart(self, a): pass
+    def taken_apart(self, a):
+        """the watchers are done: a project without agents gets its workflow at once; one that has agents waits for the button"""
+        if not FS.read(a.project)["agents"]: self.make(a.project)
+    def make(self, name): self.chat(name, None, None).begin(); return {"ok": True}
     # ---------- the videos ----------
     def folder(self, name):
         try: return library.folder(APP, name if "/" in str(name) else f"projects/{name}")
@@ -193,7 +196,7 @@ class Flows:
                     d = safe.read_json(g)
                     if isinstance(d, dict): safe.write_json(g, {**d, **new})
     def once(self, i, do):
-        """a page that got no answer sends the same change again, with the same id (preview/saving.ts): it is done one time, and the answer is the one it had"""
+        """a page that got no answer sends the same change again, with the same id: it is done one time, and the answer is the one it had"""
         if not isinstance(i, str) or not 8 <= len(i) <= 64: return do()
         with self.saving:
             if i not in self.saved:
@@ -341,7 +344,7 @@ class Flows:
     def chat(self, name, branch, agent):
         d = FS.read(name); b = branch or FS.MAIN; o = FS.on(d, b); k = (d["name"], b, agent or "")
         if agent and agent != FL.ME and not any(a["id"] == agent for a in o["agents"]): raise check.Refused(f"there is no agent '{agent}' in this project")
-        if k not in self.chats: self.chats[k] = (LearnerChat if agent == FL.ME else FlowChat)(self.app, d["name"], b, agent or None)
+        if k not in self.chats: self.chats[k] = (LearnerChat if agent == FL.ME else FlowChat if agent else flow_maker.chat_class())(self.app, d["name"], b, agent or None)
         return self.chats[k]
     # ---------- the tools an agent uses ----------
     def tool(self, name, a, who):
@@ -361,6 +364,9 @@ class Flows:
                 return self.app.look(a["at"], a.get("in"), s)
             raise check.Refused(f"there is no tool '{name}' here")
         n, b, agent = L
+        if name in ("found", "stills", "closer", "make_workflow", "write_skill"):
+            if agent: raise check.Refused("only the chat of the project makes its workflow")
+            return self.chat(n, b, None).tool(name, a)
         if name == "propose":
             if agent != FL.ME: raise check.Refused("only the learner proposes")
             L = a.get("proposals"); L = json.loads(L) if isinstance(L, str) else L; made = FL.take_in(n, L, FL.before(places.project(n, places.VIDEOS, "_"), n)); self.heard_of(n)
@@ -409,7 +415,7 @@ class Flows:
     def get(self, what, q):
         try:
             if what == "skills": return self.skills()
-            if what == "skill": return {"skill": FS.view(q.get("name", ""), q.get("branch"))}
+            if what == "skill": s = FS.view(q.get("name", ""), q.get("branch")); [a.update(code=(flow_tools.found("TOOLS", a["tool"], s["name"]) or {}).get("about", "")) for a in s["agents"] if a["kind"] == "tool"]; return {"skill": s}
             if what == "project": return self.project(q.get("name", ""))
             if what == "grow": return {**flow_grow.view(q.get("name", "")), "works": self.grower.works, "wrong": self.grower.wrong}
             if what == "grow/store": return {"text": flow_grow.readable(q.get("name", ""))}
@@ -459,7 +465,8 @@ class Flows:
             if what == "apart": return self.apart(name, a.get("do"))
             if what == "skill/build": return self.build(name, a)
             if what == "proposal": return self.proposal(name, str(a.get("id") or ""), a.get("do"))
-            if what == "skill/chat": self.chat(name, branch, a.get("agent")).tell_it(str(text or "")); return {"ok": True}
+            if what == "skill/chat": c = self.chat(name, branch, a.get("agent")); c.on = a.get("on"); c.tell_it(str(text or "")); return {"ok": True}
+            if what == "skill/make": return self.make(name)
             if what == "skill/chat_stop": c = self.chat(name, branch, None); c.stop(); return {"ok": True}
             if what == "skill/pick": return self.pick(name, branch, str(a.get("id") or ""), a.get("to"))
             if what == "skill/test": self.test(name, branch or FS.MAIN, str(a.get("agent") or ""), a.get("video")); return {"ok": True}

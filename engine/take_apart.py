@@ -274,7 +274,7 @@ class Apart:
     def found(self, layer=None, a=None, b=None):
         """everything about one layer (or all) in one place: the reader's words, code's numbers, every row"""
         code = safe.read_json(os.path.join(self.watch, "code.json"), {}) or {}; o = []
-        if not layer: w = self.d.get("whole") or {}; v = self.d["video"]; o.append(f"# THE VIDEO: {v['seconds']} s, {v['width']}x{v['height']}, {v['fps']} pictures a second\n" + "\n".join(f"{k}: {json.dumps(x, ensure_ascii=False)}" for k, x in w.items()) + "\n\n## The spoken words\n" + (spoken(code) if code.get("sound") else ""))
+        if not layer or layer == "?": w = self.d.get("whole") or {}; v = self.d["video"]; o.append(f"# THE VIDEO: {v['seconds']} s, {v['width']}x{v['height']}, {v['fps']} pictures a second\n" + "\n".join(f"{k}: {json.dumps(x, ensure_ascii=False)}" for k, x in w.items()) + "\n\n## The spoken words\n" + (spoken(code) if code.get("sound") else ""))
         for i in [layer] if layer in LAYERS else LAYERS if not layer else []:
             x = self.d["layers"].get(i) or {}; o.append(f"# {LAYERS[i]['name'].upper()}\nMEASURED: {self.measured(i, code) if code.get('sound') else ''}\nOVER THE WHOLE VIDEO (a reader who saw all stills):\n" + "\n".join(f"{k}: {json.dumps(y, ensure_ascii=False)}" for k, y in x.items()) + "\nMOMENT BY MOMENT (watchers who saw a few stills each; the reader's corrections go before them):\n" + self.rows_of(i, a, b))
         if layer in (None, "", SOUND): o.append("# SOUND, only measured, nobody heard it\n" + "\n".join((self.d.get("code", {}).get("sound") or {}).get("told") or []))
@@ -283,6 +283,17 @@ class Apart:
         with self.guard: im = W.still(self.watch, max(0, t))
         if 40 <= wide < im.width: im = im.resize((wide, round(im.height * wide / im.width)))
         import io; b = io.BytesIO(); im.save(b, "JPEG", quality=82); return b.getvalue()
+    def short(self):
+        """what the whole video is, its words, and how much was found in each layer: the first thing the one who makes a workflow reads"""
+        return self.found("?") .strip() + "\n\n# WHAT ELSE WAS FOUND\n" + "\n".join(f"- {i} ({LAYERS[i]['name']}): {len(self.rows_of(i)) // 1000 + 1},000 letters; {LAYERS[i]['what'][:200]}" for i in LAYERS) + f"\n- {SOUND}: measured, nobody heard it"
+    def pictures_at(self, at):
+        import io
+        with self.guard: s = W.sheet(self.watch, at, wide=1560, high=1500)
+        b = io.BytesIO(); s.save(b, "JPEG", quality=86); return b.getvalue()
+    def closer(self, at, question):
+        """one more look, by a watcher: a question of the one who makes the workflow"""
+        with self.guard: s = W.sheet(self.watch, at)
+        t = "(stand-in)" if os.environ.get("FLOW_STAND_IN") else W.ask("haiku", [s], f"Stills of a finished video at the seconds {', '.join(f'{x:.2f}' for x in at)}, in this order. Answer only from what you see, in at most 120 words, and say what you cannot tell.\n\n{question}", self.watch, "closer", tries=1, timeout=300); worth = last_worth(os.path.join(self.watch, "ledger.jsonl"), "closer"); worth and self.paid("haiku", worth * 1000); return t or "The watcher gave no answer."
     def view(self): return {**self.d, "address": os.path.basename(self.folder)}
 
 JOIN = lambda r, c: f"""Four stills around second {r['from']} of a video, in order: before the change, as it begins, in the middle of it, after it. HOW DOES ONE PICTURE BECOME THE NEXT?

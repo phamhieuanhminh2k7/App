@@ -31,7 +31,7 @@ export function write(to: HTMLElement, text: string) {
     if (l.startsWith("```")) { if (code) code = null; else { code = make("pre"); to.append(code); } list = null; continue; }
     if (code) { code.append(l + "\n"); continue; }
     const b = /^\s*(?:[-*]|(\d+)\.)\s+(.*)/.exec(l), h = /^#+\s+(.*)/.exec(l);
-    if (b) { if (!list) { list = make(b[1] ? "ol" : "ul"); to.append(list); } const li = make("li"); words(li, b[2]); list.append(li); continue; }
+    if (b) { if (!list) { list = make(b[1] ? "ol" : "ul"); to.append(list); } const li = make("li"); if (b[1]) (li as HTMLLIElement).value = +b[1]; words(li, b[2]); list.append(li); continue; }
     list = null; if (!l.trim()) continue; const p = make("p"); if (h) p.append(make("b", "", h[1])); else words(p, l); to.append(p);
   }
 }

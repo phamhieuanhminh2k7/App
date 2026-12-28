@@ -18,7 +18,7 @@ const list = (x: unknown): Any[] => Array.isArray(x) ? x.filter(i => i && typeof
 
 export class Taken {
   /** the chat can make a workflow from it */
-  can = false; a: Apart | null = null; at = 0; zoom = 1; has = false; maker = "";
+  can = true; a: Apart | null = null; at = 0; zoom = 1; has = false; maker = "";
   private box: HTMLElement; private o: Around; private video = document.createElement("video"); private shape = ""; private drawn = 0; private strips = ""; private open = new Set<string>(); private loading = 0;
   private track = make("div", "tk"); private scroll = make("div", "tkscroll"); private left = make("div", "tkl"); private right = make("div", "tkr"); private head = make("div", "head"); private now = make("div", "body rnow"); private all = make("div", "body rall"); private line = make("div", "tkat"); private rows = make("div", "tkrows");
   constructor(box: HTMLElement, o: Around) {

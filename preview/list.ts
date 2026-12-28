@@ -12,8 +12,6 @@ type Row = { name: string; branches: string[]; videos: Listed[]; problem?: strin
 export const SAYS: Record<string, string> = { new: "not started", working: "working", waits: "waits for you", stopped: "stopped", failed: "stopped by a problem", finished: "finished", parked: "resting" };      // the words of engine/standing.py
 let post: Post, L: Row[] = [], others: Listed[] = [], here = { skill: "", video: "" }, asked = 0, changed: () => void = () => {}, tell: Tell = () => {};
 const news = new Map<string, number>();      // how many new proposals the learner of a project has
-/** the page of a skill opens on its learner when it is come to from the count of its proposals */
-export const wish = { learner: "" };
 const open = new Set<string>(JSON.parse(sessionStorage.getItem("open") || "[]"));
 export const skills = () => L;
 export const videosOf = (skill: string) => L.find(s => s.name === skill)?.videos ?? [];
@@ -64,7 +62,7 @@ const LOOSE = "Without a project", shown = new Set<string>((() => { try { return
 function project(name: string, videos: Listed[], skill: Row | null) {
   const key = skill ? name : "", on = shown.has(key), r = make("div", "proj"), ar = make("button", `ar${on ? " open" : ""}`), t = make("button", "name cut", name), n = videos.reduce((n, v) => n + v.waits, 0), w = make("span", "waits"), side = make("span", "pstat"), c = skill ? news.get(name) ?? 0 : 0, out: HTMLElement[] = [r]; r.dataset.project = key;
   const flip = () => { if (on) shown.delete(key); else shown.add(key); localStorage.setItem("shown", JSON.stringify([...shown])); paint(); [...document.querySelectorAll<HTMLElement>("#projects .proj")].find(p => p.dataset.project === key)?.querySelector<HTMLElement>(".ar")?.focus(); };
-  ar.setAttribute("aria-label", `Videos of ${name}`); ar.setAttribute("aria-expanded", String(on)); r.onclick = flip; if (skill) r.oncontextmenu = e => { e.preventDefault(); doing(name, t); }; if (n) w.append(make("span", "state waits"), `${n} ${n === 1 ? "waits" : "wait"} for you`); if (n) side.append(w); if (c) { const b = make("button", "props", `${c} ${c === 1 ? "proposal" : "proposals"}`); b.onclick = e => { e.stopPropagation(); wish.learner = name; go("skill", name); }; side.append(b); }
+  ar.setAttribute("aria-label", `Videos of ${name}`); ar.setAttribute("aria-expanded", String(on)); r.onclick = flip; if (skill) r.oncontextmenu = e => { e.preventDefault(); doing(name, t); }; if (n) w.append(make("span", "state waits"), `${n} ${n === 1 ? "waits" : "wait"} for you`); if (n) side.append(w)
   r.append(ar, t, make("span", "cnt", `${videos.length} ${videos.length === 1 ? "video" : "videos"}`), skill?.problem ? make("span", "wrong cut", skill.problem) : side); if (!on) return out;
   if (skill) { const d = make("div", "pdo"), a = make("button", "", "Open the project"), b = make("button", "", "New video"); a.onclick = () => go("skill", name); b.onclick = () => void newVideo(name); d.append(a, b); if (skill.outside) d.append(trustButton(name)); out.push(d); }
   for (const v of videos) { const b = make("button", "pvid"), s = make("span", "word", SAYS[v.state] ?? ""); b.dataset.video = v.name; b.append(make("span", `state ${v.state || "none"}`), make("span", "cut", v.title), make("span", "cut faint", v.branch && v.branch !== "main" ? v.branch : ""), s); b.onclick = () => go("video", v.name); b.oncontextmenu = e => { e.preventDefault(); things(v, b); }; out.push(b); } return out;
