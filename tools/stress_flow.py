@@ -17,7 +17,7 @@ class App:
         self.T = tempfile.mkdtemp(prefix="stress_"); self.note = os.path.join(self.T, "state", "app.json"); os.makedirs(os.path.dirname(self.note)); os.makedirs(os.path.join(self.T, "work"))
         json.dump({"work": os.path.join(self.T, "work").replace("\\", "/")}, open(self.note, "w")); self.answers({}); self.made, self.p, self.ev, self.wait, self.pids = [], None, [], "0.15", []
         self.env = {**os.environ, "STRESS_HOME": self.T, "SKILLS_HOME": os.path.join(self.T, "skills"), "FLOW_STAND_IN": os.path.join(self.T, "answers.json"), "VOICE_CACHE": os.path.join(self.T, "voices"), "VOICE_STANDIN": "limit", "APP_NOTE": self.note, "RESOURCES_HOME": os.path.join(self.T, "res"),
-                    "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1", "PYTHONIOENCODING": "utf-8", "HEAVY_LOCK": os.path.join(APP, "cache", "heavy.lock")}
+                    "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1", "PYTHONIOENCODING": "utf-8"}
     def answers(self, d): json.dump(d, open(os.path.join(self.T, "answers.json"), "w", encoding="utf-8"), ensure_ascii=False)
     def start(self):
         try: d = json.load(open(self.note)); d.pop("key", None); json.dump(d, open(self.note, "w"))

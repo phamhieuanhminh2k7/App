@@ -399,7 +399,7 @@ class Flows:
             if what == "project": return self.project(q.get("name", ""))
             if what == "grow": return {**flow_grow.view(q.get("name", "")), "works": self.grower.works, "wrong": self.grower.wrong}
             if what == "grow/store": return {"text": flow_grow.readable(q.get("name", ""))}
-            if what == "tools": return {"tools": flow_tools.listing()}
+            if what == "tools": return {"tools": flow_tools.listing(q.get("name") or "")}
             if what == "skill/chat": c = self.chat(q.get("name", ""), q.get("branch"), q.get("agent")); return {"lines": c.lines()}
             if what == "video": return self.video(q.get("name", ""))
             if what == "video/resource":

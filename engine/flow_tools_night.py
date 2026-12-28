@@ -298,7 +298,7 @@ def build(job):
     tf = os.path.join(d, "times.json"); safe.write_json(os.path.join(run, "meta.json"), {"times": os.path.relpath(tf, run).replace("\\", "/")})
     R = L.Run.__new__(L.Run); R.dir = run; R.times_file = tf; R.T = json.load(open(tf, encoding="utf-8")); R.W = R.T["words"]; R.U = L.units(R.W)
     R.build(); sf = os.path.join(run, "score.json"); sc = json.load(open(sf, encoding="utf-8")); safe.write_text(sf, json.dumps(sc, ensure_ascii=False, indent=1))
-    sc["code"] = os.path.relpath(os.path.join(MINE, "night_pictures.py"), run).replace("\\", "/"); safe.write_text(sf, json.dumps(sc, ensure_ascii=False, indent=1))
+    sc["code"] = safe.short(os.path.join(MINE, "night_pictures.py"), run); safe.write_text(sf, json.dumps(sc, ensure_ascii=False, indent=1))
     K = sys.modules["kinetic"]; bad, cross = R.check(); log = []
     notes += [f"phrase {n}: the placer chose '{w}'; not moved (these drawings have no place for a spoken word; taking it out of the text breaks the sentence)" for n, w in T["picture.place"].items() if w]; left = clean(run, log); bad2, _ = K.Film(sf).check()
     return run, notes, bad2 + cross, left, log

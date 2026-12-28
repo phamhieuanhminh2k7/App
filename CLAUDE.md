@@ -1,27 +1,53 @@
-# The video app (`D:\Claude\App`)
+# The video app (`D:\App`)
 
 Read this instead of reading the app. Keep it current: when you change something it describes, change the line here in the
-same piece of work, and move the date. Last brought up to date: 2026-12-28 (the night of 28 December: who tells whom); before that 2026-12-27 (the two versions merged: `build-2` now holds "only when named" and is the main version).
+same piece of work, and move the date. Last brought up to date: 2026-12-28, midday (the app, its memory and the workspace lie apart; the old workflows are out; the owner uses a copy). Lines about days before that tell of the app as it was then: a path in them that begins with `skills\`, `projects\` or `cache\` is an OLD one (see "Where things lie").
 
 The owner is not a programmer: plain words, short, results as pictures. He designs the app; discuss before big building.
 **If you are Claude talking with the owner, read `USER.md` beside this file (a short index) and the three files it names under `for the builders/the owner/` before you answer him or design anything**:
 how he thinks, how to take apart what he says, the words he uses in his own sense, what he assumes you already see.
 It is for you, not for the agents of the app: never put it into a skill, a workflow or an agent's instructions.
 
-## Two kinds of things lie in this folder (arranged 26 December 2026, on the owner's word)
+## Where things lie (28 December 2026, on the owner's word; `for the builders/notes/THE THREE PLACES.md`)
+**Two copies of the app. You work in this one, never in his.**
+| | The copy HE uses | The place where chats build (this folder) |
+|---|---|---|
+| The app | `D:\Video app\versions\<date n>\`; he opens `D:\Video app\Open the app.cmd` | `D:\App` (git, branch `main`); `Open the app.cmd` here opens it, its window says "(building)" |
+| Its memory: settings, logs, caches | `C:\Users\<name>\.video-app\app\` | `...\.video-app\building\` (a git worktree: `building <folder>`) |
+| The workspace | the folder he chose (proposed: `D:\Video workspace`) | `D:\App test workspace`, taken without a question |
+- `...\.video-app\shared\` is for both: the one line for heavy work, this PC's key, Python's cache.
+- **To give him what was built**: commit, then `python tools/give_version.py`. It copies only what the app needs, starts the copy once to see that it answers, and it opens the next time he opens the app. `--back` = the version before, `--list`. Do it only when the checks are green and he wants the new version. Never change anything in `D:\Video app\versions\`.
+- **The app writes nothing into its own folder.** `python tools/test_workspace.py` watches it. Ask `engine/places.py` for every path, build none by hand.
+
+**The workspace** (the same shape for both):
+| | |
+|---|---|
+| `Projects\<Project>\` | `workflow.flow` (the agents and their texts, signed by this PC), `Code\` (tools and checks of this workflow only, `engine/own_code.py`), `Materials\`, `Shelf\`, `Videos\` |
+| `Projects\<Project>\Videos\<video>\` | `Given\` (from him), `Made\` (the agents' things, version by version), `Finished\` (the film), and the video's own files |
+| `Materials\` | his own memes, stickers, music, for every project |
+| `Footage\<name>\` | one folder for each footage: the file, `card.json` (what it is, how long), `Analysis\<what>\`. Given twice it is there once; analysed once (`engine/footage.py`) |
+| `What is here.md` | one line for each footage, material and project. An agent gets it as the give `workspace_list`; the code tool `workspace_take` fetches what it names; `footage_describe` writes on a card |
+| `Trash\` | what he threw away |
+- The folder's name IS the project's name, the folder a video lies in says whose it is. In the code a video is still called `projects/<its folder>` everywhere; `places.at()` finds it.
+- **One project, many videos, several at once. A test is another VIDEO in the same project, never a new project.**
+- A step that only looks at a footage: `"once": true` in the skill (an agent), `analysis=True` at the tool (code). Then it works once for each footage.
+- A workspace from another PC: the app asks once whether its projects are trusted.
+
+**In this folder**
 | | Folders and files | What |
 |---|---|---|
-| **THE APP** | `engine/`, `preview/`, `phone/`, `relay/`, `skills/` (the app's own skills and their things), `crew/`, `resources/`, `format/`, `tools/` (its free checks and helpers), `Open the app.cmd`; made by the app: `projects/`, `logs/`, `cache/` | what runs, and what a user of the app has |
-| **FOR THOSE WHO BUILD IT** | `CLAUDE.md` (this file), `USER.md` (the index of the owner's notes), `for the builders/the owner/` (his structure, how he thinks, the corrections), `for the builders/notes/` (reports, logs, hand-overs, `NEXT MORNING.md`), `research/` (every test and its report), `design/` (mocks and pictures), `.claude/skills/` (skills for Claude Code) | never needed to run the app; never shown to a user |
-- New notes, reports and plans go under `for the builders/` or `research/`, never to the top of the folder and never into `engine/` or `skills/`.
-- Not clean yet: some engine files still take a file out of `research/`; the list is `for the builders/notes/APP STILL READS FROM RESEARCH.md`. Do not move `research/` before that list is empty.
+| **THE APP** | `engine/`, `preview/`, `phone/`, `relay/`, `crew/`, `resources/`, `format/`, `tools/` (its free checks and helpers), `Open the app.cmd` | what runs |
+| **FOR THOSE WHO BUILD IT** | `CLAUDE.md` (this file), `USER.md` (the index of the owner's notes), `for the builders/the owner/` (his structure, how he thinks, the corrections), `for the builders/notes/` (reports, logs, hand-overs, `NEXT MORNING.md`), `research/` (every test and its report), `design/` (mocks and pictures), `.claude/skills/` (skills for Claude Code) | never shown to a user |
+- New notes, reports and plans go under `for the builders/` or `research/`, never to the top of the folder and never into `engine/`.
+- Not clean yet: tools of older kinds of video still take files out of `research/` (`for the builders/notes/APP STILL READS FROM RESEARCH.md`); `give_version.py` copies just those folders. Do not move `research/` before that list is empty.
+- **The old workflows and projects are out** (he said: old tests, they do not matter). In git at the tag `before-the-workspace`, folder `skills/`; the test videos and the films of the night of 28 December in `D:\App old, 28 December 2026`. The engine code that only served them still stands: `for the builders/notes/CODE OF THE OLD WORKFLOWS.md`; he decides what goes.
 
 ## What it is
 **It is a product for other people (a SaaS), not the owner's private tool** (his words, 2026-12-23): accounts and billing
 come later; today it runs on his own Claude subscription. Design every screen as a stranger's app. A phone app is
 planned: the PC stays the workplace, the phone uploads, previews, answers and teaches the agents.
 The owner's app for making videos with agents, on this PC (a Python server and pages in a window). The idea in his words:
-"for power user"; a PROJECT is a skill: one workflow of agents that makes one kind of video; each VIDEO runs that workflow.
+"for power user"; a PROJECT is one workflow of agents that makes one kind of video, with its videos; each VIDEO runs that workflow.
 - **Resources** are what agents read and give (the footage, the script, the voice...). An agent links to resources only, never
   to another agent. A resource is *variable* (the owner gives it per video) or *made*; an agent's own *fixed* resources
   (approved scripts, effects, music) live inside the agent.
@@ -39,18 +65,11 @@ The owner's app for making videos with agents, on this PC (a Python server and p
   also after his yes (twice at most); what he had approved after a note and that changes then waits for his yes again.
 - Nothing asks before it spends credits. Money on screen is credits (1000 = 1 dollar).
 
-## 25 December 2026: inside the app (read this first)
+## 25 December 2026: inside the app
 The owner's word of the day: everything is made and tried INSIDE the app, in his own app too (no asking for Trust on projects Claude built).
 **His method now: first ONE Opus does the whole job and reaches the level; the split into single-work agents is made from how it worked, on Sonnet; then Haiku.**
 
-**The projects in his own app**
-| Project | Where it stands | Report (`research\inside the app\...`) |
-|---|---|---|
-| Talk Short (Opus) | A raw talk becomes a short: an Opus Editor plans, he says yes, an Opus Maker draws. Two films finished (11,713 and 10,229 credits). **He saw both first cuts: "both video looks good"**; the job now is to bring the cost down. Two more shorts are being made | `talk\REPORT.md`, `talk\capture\` |
-| Talk Short, Talk Short (few) | The breakdown of it on Sonnet, IN WORK at 20:15 | `breakdown\PLAN.md`, `PROGRESS.md` |
-| Level Test (Opus alone) | One Opus drew a whole example film again (11,638 credits): it reaches the level in most moments, but it is a redraw without a plan of its own | `level\REPORT.md` |
-| Minecraft Short | 16 boxes, split by role, six videos finished; 11.65 dollars a minute for the first, 3.76 for the fourth, 6.62 and 4.31 for the last two. He has judged none; one note of his (one fixed subtitle row) is in | `user\REPORT.md`, `own app\REPORT.md`, `watched\REPORT.md` (every picture looked at) |
-| Studio Explainer | **REJECTED by him** ("not even close": topic and feeling lead, the level is far higher). Do not build on its design | `style\REPORT.md` |
+**The projects of those days** (all taken out on 28 December; the reports stay in `research\inside the app\...`): Talk Short (Opus), two films, **he saw both first cuts: "both video looks good"** (`talk\REPORT.md`); its breakdown on Sonnet (`breakdown\PLAN.md`); Level Test (`level\REPORT.md`); Minecraft Short, six videos, none judged (`user\REPORT.md`); Studio Explainer, **REJECTED by him** ("not even close": topic and feeling lead, the level is far higher; `style\REPORT.md`): do not build on its design.
 
 **What the engine can do since today**
 - **A workbench for one maker** (`engine\bench.py`, `bench_work.py`, `flow_tools_bench.py`; for talks `bench_talk.py`, `bench_talk_work.py`, `flow_tools_talkshort.py`): the agent looks at footage, writes a page, films it and looks at itself until it is done.
@@ -58,7 +77,7 @@ The owner's word of the day: everything is made and tried INSIDE the app, in his
 - **Change logs** are how picture agents tell those after them what lies where; code measures the places (`engine\flow_tools_short.py`).
 - **The store, the shadow, the switch** (`engine\flow_grow.py`; `cheaper\REPORT.md`): what each agent keeps from every video; a cheap way that works unseen beside Sonnet and takes over, or goes back at a note. Proven: the store. The switch happened once and lasted one video.
 - **The block and its ways** (`engine\flow_block.py`, `block_design.py`; `talking\REPORT.md`): small workers inside one agent. Best: each owns one table with names agreed beforehand, one after the other, code joins them.
-- **The shelf** (`engine\shot_shelf.py`: `skills\<Name> shelf.json`; drawn things: `skills\<Name> (its things)\`): what videos built, for the next ones. The export of a project carries it, never its videos.
+- **The shelf** (`engine\shot_shelf.py`: the project's `Shelf\things.json`; drawn things: `Shelf\drawn\`): what videos built, for the next ones. The export of a project carries it, never its videos.
 - **GPT through Codex** (`engine\supplier.py`, `gpt_models.json`; `gpt\REPORT.md`): an agent may name a `gpt-...` model. Proven only with a stand-in program: Codex is not installed here.
 - **The same films built once by one Opus** cost 1.6 to 2 times as much to a first film and were faster (`one time\REPORT.md`).
 - Two new skills: `test-domain` (tests a whole field of video inside the app) and `minecraft-shorts-domain`. Tried on paper only (`test command\TESTS.md`).
@@ -73,7 +92,7 @@ The owner's word of the day: everything is made and tried INSIDE the app, in his
 **Not proven**: nobody has heard any of these films, and Claude looks at stills, not at movement; the repair of the height was proven on the job file, not in the game; the breakdown to Sonnet and Haiku; a real GPT; `/test-domain` for real. Claude's marks for "consistent" use its own guess of how far a number may differ.
 
 ## Older state that still holds (22 and 23 December)
-- The pages: home = the projects, each opening to its videos; the skill page = the builder; the video page = materials, preview, chat, the timeline
+- The pages: home = the projects as rows, like folders, each opening in place to its videos (the picture cards are gone, 28 December, his word); the skill page = the builder; the video page = materials, preview, chat, the timeline
   under the preview, the running workflow with a row of the agents and their states.
 - "Among Us Short" made one whole video with real models ("I Guarded a Dead Button", 7,780 credits): script, notes, gates, the stop at Google's daily
   voice limit and the going on, a restart in the middle, the reviewer sending back. The owner has not judged it. His real videos are still made in their
@@ -103,7 +122,7 @@ The owner's word of the day: everything is made and tried INSIDE the app, in his
 ## The assistant (2026-12-23)
 - ONE agent of the whole app, "Lead" until the owner names it (Settings, Assistant; also its model: Sonnet 5.6 or Opus 5.6). `engine\lead.py`:
   its instructions, its nine tools, its lines. A chat like the others (`chat.py`); its tools are in `tools.py`, only for `EDITOR_WHO=Lead`.
-- On the PC a panel beside the projects (`preview\lead.ts`), on the phone the second button: one talk, kept in `cache\lead\chat.json`.
+- On the PC a panel beside the projects (`preview\lead.ts`), on the phone the second button: one talk, kept in `lead\chat.json` in the app's memory.
 - Lines about what happened (started, waits, asks, stopped, ready) are read from the runs, no model. A note leaves "Told the ...: his words".
 - **What it may not do stands in the code, not only in its instructions:** a yes needs his latest message, a word of yes in it and the name of
   the thing; a note goes on word for word and reaches this video unless his own words say more; nothing starts without his words.
@@ -113,7 +132,7 @@ The owner's word of the day: everything is made and tried INSIDE the app, in his
 - It never shows a program's own error: `human()` in `lead.py` makes one plain sentence of it, the raw words go to the log and stay in Activity's Details.
 
 ## The desktop's left bar (2026-12-23)
-- Top to bottom: search (Ctrl+K), Lead (the assistant), Notifications (what waits for the owner, with its count), Projects (pictures or rows; import,
+- Top to bottom: search (Ctrl+K), Lead (the assistant), Notifications (what waits for the owner, with its count), Projects (rows; import,
   export, trash), Activity (what ran, what stopped and why), Usage (credits), then recent videos, Settings and the profile.
 - Notifications are the phone's own inbox: an answer on one is an answer on both. "Not yet" (one thing) asks what should change, or puts it off without a note; "Rest this video" (all of it).
 - How a video stands (its state, what waits for him, whether Stop is offered) is worked out ONLY in `engine\standing.py`; its words too: change them there, in `list.ts` and in `phone\h\app.js`.
@@ -145,15 +164,15 @@ The owner's word of the day: everything is made and tried INSIDE the app, in his
 ## Where things are
 | Place | What |
 |---|---|
-| `Open the app.cmd` | starts the app (its address and key are then in `cache\app.json`) |
+| `Open the app.cmd` | starts the app (its address and key are then in `app.json` in its memory) |
 | `engine\flow.py` | the rules of a run: steps, gates, notes, adjusting, sending back, breaking, going on |
-| `engine\flow_skill.py` | a skill in format 2 (`skills\<Name>.flow`, signed; branches hold only what differs; history) |
+| `engine\flow_skill.py` | a workflow in format 2 (`Projects\<Project>\workflow.flow`, signed; branches hold only what differs; history) |
 | `engine\programs.py`, `safe.py` | the ONE way a tool starts a program (`programs.run`: Stop ends it with all it started); `safe.heavy`, the line for heavy jobs: at most three of different sorts side by side while memory stays under 80%, held while their owner lives, in the order of asking (`python engine\safe.py` says who works and who waits) |
 | `engine\flow_work.py` | what an agent is told and how its answer is read; one model, a crew; the free stand-ins. A crew's shared texts stand in the system part. A one-answer call without tools may be the STRIPPED one (no thinking and effort low on Haiku, nothing cached unless three or more of a crew share a long system part, then one goes first): a crew member on Haiku by itself, else `answers_once` in the skill |
 | `engine\flow_tools.py`, `voice.py`, `voice_pace.py` | the code tools: the analysis, the voice maker (character line, pace step), the cut, captions, music, the fit check |
 | `engine\flow_app.py`, `app.py` | the server: the routes `/flow/...`, the events, the chats |
-| `engine\places.py` | where the videos, skills, logs and the app's state lie; a test copy (`APP_NOTE` set) gets its own beside its note. Nobody builds these paths by hand |
-| `engine\desk.py` | the places of the desktop's left bar: notifications (the phone's inbox, same code), activity with errors in human words (`WHY`), usage, search, the trash (`trash\`, things are only renamed into it), a problem reported (one zip in `logs\`), a project as one file, the profile (`account()` is the seam for real accounts). Its routes: `engine\DESK ROUTES.md` |
+| `engine\places.py`, `workspace.py`, `footage.py`, `own_code.py` | the three places and every path; the workspace made ready, moved, renamed, trusted, its list; the footage, its cards and what was analysed; a project's own code |
+| `engine\desk.py` | the places of the desktop's left bar: notifications (the phone's inbox, same code), activity with errors in human words (`WHY`), usage, search, the trash (the workspace's `Trash\`, things are only moved into it), a problem reported (one zip in the logs), a project as one file, the profile (`account()` is the seam for real accounts). Its routes: `engine\DESK ROUTES.md` |
 | `engine\kinds\` | the orders of the agents of a kind (`minecraft\`, `talk\`) |
 | `resources\` | the app's own store of music, sounds, pictures and kits, with their rights |
 | `engine\phone_app.py` | the phone door: a second server, off until Settings turns it on; serves the chosen page of `phone\` (design H by default, `phone\h`, joined to the real runs) and the routes `/phone/...` (`phone\BACKEND.md`). After a change of the page: `python tools\phone_single.py` |
@@ -161,37 +180,38 @@ The owner's word of the day: everything is made and tried INSIDE the app, in his
 | `engine\crew.py`, `crew_slots.py`, `workflow.py`, `skills.py` | the older engine, still used by the tools above; the old skill file `.skill` |
 | `preview\` | the pages (TypeScript, compiled by the server): `app.ts` the frame and the addresses, `bar.ts` the left bar (marks, count, narrow), `list.ts` Projects, `lead.ts` the assistant (one element: its own place, or the panel at the right), `skill.ts`, `video.ts`, `graph.ts` the drawing, `settings.ts`; the player, the timeline strip and the chat are `player.ts`, `strip.ts`, `chat.ts` |
 | `preview\place_*.ts` | the places of the bar, one file each: `place_lead`, `place_notifications`, `place_activity`, `place_usage`, `place_profile` (each exports `title()`, `open(given)` and, if it wants the engine's messages, `news(message)`; the types are in `place.ts`); `place_search.ts` is the search field. `place_start.ts` is the first run; `name.ts` the product's name |
-| `skills\among us short (first draft)\` | the agents' texts the skill is built from (`python tools\flow_build.py`) |
-| `projects\<video>\` | a video: `project.json`, `flow.json` (its run), `flow\` (every resource, version by version) |
+| `tools\things for the checks\among us short\` | a small workflow of the checks' own (`tools\flow_build.py` builds it in a check's workspace only) |
+| `tools\give_version.py` | gives the owner a new version of the app he uses |
 | `design\` | the clickable mock the owner approved (`index.html`) and its pictures |
 | `cache\short-log\REAL BUILD.md` | the brief of the build: the owner's words, the model, the messages between pages and engine |
 | `for the builders/notes/` (`REPORT.md`, `WORKFLOW LOG.md`, `MODEL NOTES.md`, `NEXT MORNING.md`, `BACKEND HANDOVER.md`) | long history; read only the part you need |
 
 ## 28 December 2026: how Opus, Sonnet and Haiku talk to each other (`research\inside the app\who tells whom\REPORT.md`)
 One piece of 25 seconds made again and again: by one Opus, by Opus over Sonnets, by Opus over Sonnet managers over Haikus. The owner has judged none of the films; nobody has seen them move or heard them.
-- **The boxes**: `engine\flow_tools_piece.py` (the tools `piece_...`), `piece_team.py` (plan, questions, one Sonnet a layer, the checks, the reviewer, old against new), `piece_crew.py` (a manager writes jobs, Haikus build, code runs each; **no Sonnet ever writes a piece**, his word), `piece_work.py`, `bench_piece.py`; their texts: `engine\kinds\piece\`. The projects "Intro Piece ..." and "Load test" in `skills\`. What such a project does differently stands in its resource "way" as lines (`way:`, `plan form:`, `managers:`, `takes:`, `same plan as:` ...).
-- **The record** (`engine\record.py`): every call of any block goes to `cache\record\<video>\` (the whole text it got, what it gave, credits, seconds), beside every check, review and the models' own reasons. `tools\logs.py` in the report's folder makes plain files of it.
-- `engine\by_hand.py` lets a Claude chat answer the app's calls when Claude Code is not signed in; off while `cache\by hand\OFF` exists.
+- **The boxes**: `engine\flow_tools_piece.py` (the tools `piece_...`), `piece_team.py` (plan, questions, one Sonnet a layer, the checks, the reviewer, old against new), `piece_crew.py` (a manager writes jobs, Haikus build, code runs each; **no Sonnet ever writes a piece**, his word), `piece_work.py`, `bench_piece.py`; their texts: `engine\kinds\piece\`. The projects "Intro Piece ..." and "Load test" (out since midday, at the tag `before-the-workspace`). What such a project does differently stands in its resource "way" as lines (`way:`, `plan form:`, `managers:`, `takes:`, `same plan as:` ...).
+- **The record** (`engine\record.py`): every call of any block goes to `record\<video>\` in the app's memory (the whole text it got, what it gave, credits, seconds), beside every check, review and the models' own reasons. `tools\logs.py` in the report's folder makes plain files of it.
+- `engine\by_hand.py` lets a Claude chat answer the app's calls when Claude Code is not signed in; off while `by hand\OFF` exists in the app's memory.
 - `flow_work.plain(..., cache=True)`: several workers share one long system text, paid once.
 - `piece_load.py`: measures how much one Haiku can carry.
 
 ## The free checks (no model, nothing paid)
-**`python tools\check_all.py`** runs all of them one after the other (about half an hour), one line each: passed, failed, skipped with the reason. A new `tools\test_*` is taken in by itself. The last line is ALL GREEN or NOT GREEN. It also says whether anything in the real
-`projects\`, `skills\`, `logs\`, `trash\` or `cache\` changed. With a part of a name it runs only those: `python tools\check_all.py desk lead`.
+**`python tools\check_all.py`** runs all of them one after the other (about half an hour), one line each: passed, failed, skipped with the reason. A new `tools\test_*` is taken in by itself. The last line is ALL GREEN or NOT GREEN. It also says whether anything in the app's own folder
+or in the test workspace changed. With a part of a name it runs only those: `python tools\check_all.py desk lead`.
 Every check works in a folder of its own (Windows' temp folder) and deletes nothing outside it, so checks may run side by side. The older ones were counted on 23 December, those marked * on 25 December:
 `test_flow.py` 311 (engine; counted 27 December after the merge), `test_runs.py` 81* (which pieces of a crew a remark is for; a run broken off: Stop ends the programs, half-done edits are told and never laid twice, what was used is counted, finished crew pieces are kept; the lock for heavy work; one app for one folder of videos), `test_lead.py` 70 (assistant), `test_phone.py` 106 (phone door), `test_one_truth.py` 37 (one run through every state, all places agree), `test_words.py` 13 (one word for one thing on screen), `test_desk.py` 86* (the bar's routes, trash, report, a project as one file),
 `test_relay.py` 60, `test_security.py` 65 (hostile requests; what is closed and what not: `for the builders/notes/BACKEND HANDOVER.md` 4.1), `test_money.py` 20 (dollars in his material stay, the app's costs are credits), `test_tools.py` 15 (three code tools really at work; what is left: `research\code read\TOOLS WITHOUT A CHECK.md`), `test_check_all.py` 19, `test_sound.py` 124, `crew_check.py`, `test_skills.py` 66, `test_flowpages.mjs` 340 (pages on a stand-in), `test_flowpages.mjs 8799 --count` 100
 (build 2's pages on the real engine; its ceiling part depends on timing and has failed with nothing wrong: "nothing to click: Go without", run it again), `test_phone_page.mjs` 61, `test_away_page.mjs` 37 (through the relay), `test_settings_page.mjs` 30,
-`test_place_activity.mjs` 32, `test_place_notifications.mjs` 37, `test_place_profile.mjs` 33, `test_place_projects.mjs` 50, `test_place_saving.mjs` 22 (the builder while the app does not answer), `test_place_first_video.mjs` 19 (a new PC, first screen to finished run).
+`test_place_activity.mjs` 32, `test_place_notifications.mjs` 37, `test_place_profile.mjs` 33, `test_place_projects.mjs` 43 (rows), `test_place_saving.mjs` 22 (the builder while the app does not answer), `test_place_first_video.mjs` 19 (a new PC, first screen to finished run).
+- **New on 28 December**: `test_workspace.py` 34 (the three places, a footage analysed once, three videos at once, a rename, a move to another PC, a project's own code, nothing written into the app).
 - **New on 25 December**, run one by one: `test_short.py` 51 (Minecraft shorts), `test_bench_talk.py` 18, `test_bench_split.py` 14, `test_grow.py` 69 (store, shadow, switch), `test_block.py` 64, `test_block_design.py` 79,
   `test_build_from_reference.py` 24, `test_build_add_agent.py` 36, `test_watch_reference.py` 18, `test_supplier.py` 34 (GPT), `test_studio.py` 30, `test_resources.py` 70, `test_bench.py` 20.
   At 20:20 two of them were red while other leads were changing the workbench: `test_bench.py` breaks off, `test_bench_split.py` 13 of 14. `test_sound.py` 123 of 124: `test_bench_talk.py` makes a sine tone for its test film, which the rules forbid. A whole `check_all.py` was NOT run on this day.
 - A project from a file does not run until the owner presses Trust. A new file of tools that runs what an agent wrote says `RUNS_CODE = True`, so the question tells him.
 - Skipped on the second PC: `test_flowpages.mjs 8798 --engine` and parts of `test_flow` and `test_skills` (they need real voice takes and `example\i_solved_it`).
 - A new check: set `APP_NOTE` to a file in its own folder BEFORE anything of `engine\` is imported; the rest follows from it. The app refuses to start otherwise.
-- `run_in_app*.py` in `research\` are no checks but paid runs: they name the real `projects\` on purpose (`PROJECTS_HOME`).
+- `run_in_app*.py` in `research\` are no checks but paid runs from before 28 December: `PROJECTS_HOME` and `SKILLS_HOME` do not exist any more (one name now: `WORKSPACE`).
 
-**The seconds of the words are repaired (24 December, `engine\measure.py`)**: numbers are heard as words and matched, a word after a pause begins where the sound begins, and a word whose second was shared out carries `estimated` (not heard at all: also `guessed`). Check: `python tools\test_measure.py` (what the listener heard is kept in `tools\test_measure_heard.json`). Takes timed before keep their old `<take>.words.json` in `cache\voices` until that file is deleted.
+**The seconds of the words are repaired (24 December, `engine\measure.py`)**: numbers are heard as words and matched, a word after a pause begins where the sound begins, and a word whose second was shared out carries `estimated` (not heard at all: also `guessed`). Check: `python tools\test_measure.py` (what the listener heard is kept in `tools\test_measure_heard.json`). 
 
 **Which pieces of a crew work again (24 December)**: a reviewer's remark on a crew's work carries the field `pieces` (names like "Shot 3", or "all"); its words decide nothing. A wrong or missing field is asked for once; still missing, nobody works again and the video's talk says so. The owner's note takes the same field (`pieces`, route `video/note`, the assistant's tool `note`); without it his words are read as before, else all get it.
 
@@ -209,6 +229,6 @@ and `example\i_solved_it`, which lie only on the first PC (`D:\Claude\App`); on 
 - `D:\Claude\Among us (2)` is read only.
 - Heavy jobs (renders, stills, speech-to-text) go through the engine's line (`python engine\safe.py` shows it). Memory and graphics memory stay under 80%,
   the processor too: ffmpeg `-threads 6`. The fine cut-out model takes 14 GB on the card: only on the processor, or alone.
-- Other people's video, sound and stills lie only under `cache\` (never in git, never in a skill or a report).
-- Git: commit and push to GitHub (`origin`); the owner removed the old "never push" line on 2026-12-23. Stop only programs you started.
+- Other people's video, sound and stills lie only in the app's memory (`.video-app\building\`) or in a workspace, never in this folder, in git, in a skill or a report.
+- Git: commit and push to GitHub (`origin`); the owner removed the old "never push" line on 2026-12-23. Stop only programs you started. **The repository on GitHub is PUBLIC** (seen 28 December).
 - Never say the sound is good: measure it, and listen by transcript.

@@ -60,9 +60,9 @@ def one(f, more, log, env):
         return open(log, encoding="utf-8", errors="replace").read(), code
     finally: box and shutil.rmtree(box, ignore_errors=True)
 def real():
-    """every file of the owner's that no check may touch: name -> (size, time)"""
+    """what no check may touch: the app itself (it writes nothing into its own folder), and the workspace of the place where it is built -> name -> (size, time)"""
     out = {}
-    for d in ("projects", "skills", "logs", "trash", "cache"):
+    for d in ("engine", "preview", "crew", "format", "resources", "projects", "skills", "logs", "trash", "cache", APP + " test workspace"):
         for p, dirs, files in os.walk(os.path.join(APP, d)):
             out[os.path.relpath(p, APP)] = "folder"
             if os.path.basename(p) == "heavy.lock.line": continue
@@ -103,8 +103,8 @@ def main(want):
     if not want:
         for f, w in NOT.items():
             if os.path.isfile(os.path.join(HERE, f)): S += 1; print(f"skip  {f:42} not run\n         skipped: the whole check: {w}")
-    after = real(); moved = sorted(k for k in before.keys() | after.keys() if before.get(k) != after.get(k)); print(f"{'ok  ' if not moved else 'FAIL'}  the real projects, skills, logs, trash and cache: {'nothing changed' if not moved else str(len(moved)) + ' changed (by a check, or by the app if it is open): ' + ', '.join(moved[:8])}   ({len(before)} looked at)")
-    lock.close(); red = [x for x in (f"{F} cases failed" if F else "", f"did not run to their end: {', '.join(broke)}" if broke else "", f"missing: {', '.join(missing)}" if missing else "", f"skipped without a reason in: {', '.join(dict.fromkeys(silent))}" if silent else "", "the real folders changed" if moved else "") if x]
+    after = real(); moved = sorted(k for k in before.keys() | after.keys() if before.get(k) != after.get(k)); print(f"{'ok  ' if not moved else 'FAIL'}  the app's own folder and the test workspace: {'nothing changed' if not moved else str(len(moved)) + ' changed (by a check, or by the app if it is open): ' + ', '.join(moved[:8])}   ({len(before)} looked at)")
+    lock.close(); red = [x for x in (f"{F} cases failed" if F else "", f"did not run to their end: {', '.join(broke)}" if broke else "", f"missing: {', '.join(missing)}" if missing else "", f"skipped without a reason in: {', '.join(dict.fromkeys(silent))}" if silent else "", "the app's own folder changed" if moved else "") if x]
     sums = f"{ran} checks ran, {P} cases passed, {F} failed, {S} skipped" + (" (each with its reason above)" if S and not silent else "")
     print(f"NOT GREEN: {'; '.join(red)}. {sums}" if red else f"ALL GREEN: {sums}" if not want else f"Green, but only what was asked for: {sums}"); return 1 if red else 0
 if __name__ == "__main__": sys.stdout.reconfigure(encoding="utf-8", errors="replace"); sys.exit(main(sys.argv[1:]))

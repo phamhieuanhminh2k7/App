@@ -46,7 +46,7 @@ def walked(job, O):
     """the order really done on the page, once for the same order -> {ok, wrong, faults, notes, log, dir, file}"""
     n = f"{work(job)} {mark(json.dumps(O, sort_keys=True))}"; f = os.path.join(own(job), n + ".json"); keep = os.path.join(own(job), n + " walked.json"); old = safe.read_json(keep)
     if old and os.path.isdir(old["dir"]): return old
-    safe.write_json(f, O); job.tell("Walks through the page"); rel = os.path.relpath(f, APP); code, out = run(job, "try", rel); d = os.path.join(WORK, n).replace("\\", "/")
+    safe.write_json(f, O); job.tell("Walks through the page"); rel = safe.short(f, APP); code, out = run(job, "try", rel); d = os.path.join(WORK, n).replace("\\", "/")
     if code and re.search(r"Chrome did not start|ERR_|did not finish loading", out): code, out = run(job, "try", rel)      # the net or the PC, not the order: once more
     L = out.splitlines(); wrong = [l for l in L if re.match(r"(ORDER WRONG|FAILED|STOPPED)", l) and "was not filmed to the end" not in l] or ([out[-500:]] if code else [])
     R = {"ok": code == 0, "wrong": wrong, "faults": [l[5:].strip() for l in L if l.startswith("FAULT")], "notes": [l[5:].strip() for l in L if l.startswith("NOTE step")], "done": [l for l in L if re.match(r"step \d+ ok", l)], "dir": d, "file": rel, "log": []}
@@ -63,14 +63,14 @@ def text_of(job, *names):
 @tool("tut_map", "The page of a tutorial (the idea names it) -> what stands on it, with the names an order may use, and a picture")
 def tut_map(job, maker):
     page, stage = idea(job); safe.write_json(os.path.join(own(job), "page.json"), {"page": page, "stage": stage}); f = os.path.join(own(job), f"{work(job)} map.json"); safe.write_json(f, {"title": "map", "start": page, "stage": stage, "steps": [{"say": "Look.", "do": "look"}]}); job.tell("Opens the page")
-    code, out = run(job, "map", os.path.relpath(f, APP), seconds=150)
+    code, out = run(job, "map", safe.short(f, APP), seconds=150)
     if code: raise Broke("the page could not be read: " + out[-300:])
     pic = os.path.join(own(job), "page.jpg"); shutil.copyfile(re.search(r"picture: (.+)$", out, re.M)[1].strip(), pic)      # before the next map writes over it
     # what every button does: each is pressed once on a fresh page, so that nobody has to guess what comes after it
     G = safe.read_json(os.path.join(re.search(r"picture: (.+)$", out, re.M)[1].strip().rsplit(os.sep, 1)[0], "map.json")) or {}; T = [t for t in G.get("things", []) if t["clickable"] and not t.get("out") and t["kind"].split(":")[0] in ("button", "label", "summary", "select", "input") and "submit" not in t["kind"]][:MOST_TRIED]; at0 = {t["find"][0] for t in G.get("things", [])}; tried = []
     for k, t in enumerate(T):
         if t["kind"] == "select" or t["kind"].startswith("input:") and t["kind"] not in ("input:checkbox", "input:radio", "input:button"): continue
-        job.tell(f"Tries {t['find'][0]}", (k + 1) / (len(T) + 1)); safe.write_json(f, {"title": "map", "start": page, "stage": stage, "steps": [{"say": "Look *here*.", "do": "click", "at": t["find"][0], "see": {"js": "(window.__asked = (window.__asked || 0) + 1) > 1"}, "look": "all"}]}); c2, o2 = run(job, "map", os.path.relpath(f, APP), "1", seconds=150)
+        job.tell(f"Tries {t['find'][0]}", (k + 1) / (len(T) + 1)); safe.write_json(f, {"title": "map", "start": page, "stage": stage, "steps": [{"say": "Look *here*.", "do": "click", "at": t["find"][0], "see": {"js": "(window.__asked = (window.__asked || 0) + 1) > 1"}, "look": "all"}]}); c2, o2 = run(job, "map", safe.short(f, APP), "1", seconds=150)
         if c2: tried.append(f"{t['find'][0]}: could not be pressed ({o2.splitlines()[0][:160] if o2 else 'no answer'})"); continue
         N = safe.read_json(os.path.join(re.search(r"picture: (.+)$", o2, re.M)[1].strip().rsplit(os.sep, 1)[0], "map.json"))["things"]; new = [t2["find"][0] + (f" [{t2['kind']}]" if t2["clickable"] else "") + (" (below: scroll to it)" if t2.get("out") else "") for t2 in N if t2["find"][0] not in at0]; tried.append(f"after {t['find'][0]}: new: {'; '.join(new)[:3500] or 'nothing with a name'}. Gone: {len(at0 - {t2['find'][0] for t2 in N})} things")
     L = [l for l in out.splitlines() if re.match(r"(CLICK|      )", l)]
@@ -158,7 +158,7 @@ def tut_film(job, maker):
     if w: raise Broke(w, True)
     say = [(O.get("open") or {}).get("say", "")] + [s["say"] for s in O["steps"]] + [(O.get("end") or {}).get("say", "")]; text = " ".join(" ".join(x.replace("\\*", "\u2217").replace("*", "").replace("\u2217", "*").split()) for x in (re.sub(r"(^|\s)\^", r"\1", t) for t in say) if x).strip(); sound = speak(job, text)
     n = f"{work(job)} film {mark(json.dumps(O, sort_keys=True), sound[:6])}"; f = os.path.join(own(job), n + ".json"); mp4 = os.path.join(own(job), n + ".mp4"); safe.write_json(f, O); job.tell("Films the page and draws the film", 0.3)
-    code, out = run(job, "make", os.path.relpath(f, APP), os.path.relpath(mp4, APP), seconds=2400)
+    code, out = run(job, "make", safe.short(f, APP), safe.short(mp4, APP), seconds=2400)
     if code or not os.path.isfile(mp4): raise Broke("the film could not be made: " + out[-400:])
     long = float(programs.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", mp4], 60, "reading the film", job).stdout.strip() or 0); F = [l[5:].strip() for l in out.splitlines() if l.startswith("FAULT")]; got = "with the voice" in out
     if sound.startswith("with") and not got: F.append("the voice is there but was not laid in: its words and the order's differ")

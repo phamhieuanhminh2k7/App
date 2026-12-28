@@ -7,7 +7,7 @@ import bench as B, safe, places
 safe.heavy.SORTS.setdefault("cutout", (6500, 100))                              # an app that was open before this sort was written down (engine/safe.py)
 from bench import No, say, spec, s_, n_, b_, WHEN
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = B.APP
-def root(video, *more): d = os.path.join(places.STATE, "talk short", re.sub(r"[^\w \-().]", "_", os.path.basename(str(video))), *more); os.makedirs(d, exist_ok=True); return d
+def root(video, *more): d = os.path.join(B.bench_of(video), *more); os.makedirs(d, exist_ok=True); return d
 setup = lambda d: safe.read_json(os.path.join(d, "bench.json"), {}) or {}
 def tool(n): return dict(next(t for t in B.TOOLS if t["name"] == n))
 CROP = {"crop": {**WHEN["crop"], "description": "[x, y, width, height] in the points of the picture: only that part, enlarged"}}; WHEN = {**WHEN, **CROP}

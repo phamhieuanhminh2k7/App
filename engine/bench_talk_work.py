@@ -203,7 +203,7 @@ def make(job, maker):
     finally: over.set(); w.close()
     out = {}
     for g in job.gives:
-        n = (job.run.Q[g]["name"] + g).lower(); out[g] = content(B.log_text(d)) if "record" in n else content(list_ + "\n\nCounted by the app\n" + W.told(d)) if "work" in n else content(f"{said}\n\nThe page lies in {os.path.relpath(d, APP)}, state {B.state(d)}:\n" + "\n".join(B.page_files(d)[:200]), [], {"home": d, "state": B.state(d), "plan_v": job.used.get("plan")})
+        n = (job.run.Q[g]["name"] + g).lower(); out[g] = content(B.log_text(d)) if "record" in n else content(list_ + "\n\nCounted by the app\n" + W.told(d)) if "work" in n else content(f"{said}\n\nThe page lies in {places.name(d)}, state {B.state(d)}:\n" + "\n".join(B.page_files(d)[:200]), [], {"home": d, "state": B.state(d), "plan_v": job.used.get("plan")})
     return {**out, "said": said}
 
 # ---------- the film ----------

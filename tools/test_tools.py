@@ -4,7 +4,7 @@
 #   python tools/test_tools.py [talk | voice | film ...]      about a minute; the film waits while another heavy job runs on this PC
 import os, sys, json, glob, time, types, shutil, tempfile, subprocess, traceback
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); T = tempfile.mkdtemp(prefix="test_tools_"); note = os.path.join(T, "state", "app.json"); os.makedirs(os.path.dirname(note))
-os.environ.setdefault("HEAVY_LOCK", os.path.join(APP, "cache", "heavy.lock"))      # the PC's own lock, not one of this check: a film drawn here is as heavy as any other
+# the PC's one lock for heavy work (.video-app/shared) holds here too
 os.environ.update(WORKSPACE=os.path.join(T, "workspace"), VOICE_CACHE=os.path.join(T, "voices"), VOICE_STANDIN="limit", APP_NOTE=note, RESOURCES_HOME=os.path.join(T, "res"), MAP_WORK=os.path.join(T, "map"))
 sys.path[:0] = [os.path.join(APP, "engine"), HERE]
 import flow_tools as FT, flow_tools_talk as TK, flow_tools_map as MP, voice as V, flow, safe

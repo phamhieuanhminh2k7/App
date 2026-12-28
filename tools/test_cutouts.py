@@ -20,7 +20,7 @@
 import os, sys, re, json, time, glob, argparse, difflib
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); sys.path[:0] = [os.environ.get("CUTOUT_ENGINE") or os.path.join(APP, "engine"), HERE]      # CUTOUT_ENGINE: another copy of the engine (the baseline: the app as it was)
-os.environ.setdefault("HEAVY_LOCK", os.path.join(APP if os.path.basename(os.path.dirname(APP)) != "cache" else os.path.dirname(os.path.dirname(APP)), "cache", "heavy.lock"))
+# the PC's one lock for heavy work (.video-app/shared) holds here too
 from PIL import Image, ImageDraw, ImageFont
 import find as F
 if os.path.basename(os.path.dirname(APP)) == "cache": F.CACHE = os.path.join(os.path.dirname(os.path.dirname(APP)), "cache", "find")      # a worktree reads what the app read before

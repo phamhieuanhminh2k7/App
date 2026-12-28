@@ -1,6 +1,7 @@
 # Who tells whom: how Opus, Sonnet and Haiku talk inside a workflow
 The night of 28 December 2026. Written while it happens; the state of each part stands at its head. For another Claude chat to read and sum up for the owner.
 **[mine]** marks a judgement that was Claude's, not the owner's.
+**Since midday of 28 December the films and records named here as `cache/...` lie in `D:\App old, 28 December 2026\cache\...`; the workflows are in git at the tag `before-the-workspace`.**
 
 ## The short version (written last, 05:35, about four hours after the start)
 **What each step cost, one film, exact credits (1,000 = 1 dollar):**

@@ -42,7 +42,7 @@ try:
         v = app.flows.new_video({"skill": "Count shorts", "title": title}, show=False)["video"]; r = app.flows.run(v); r.give("idea", {"text": "How many blocks?"}); r.give("clip", None); r.start(); until(lambda: r.R["script"]["state"] == "approval"); return r
     def picture(r, seconds=6):
         """something to see in it: one word"""
-        return app.flows.edit(r, [{"do": "style", "name": "plain", "font": "Arial Bold", "size": 80, "color": [255, 255, 255]}, {"do": "add", "to": "over_frame", "kind": "text", "id": "word", "style": "plain", "text": "One", "start": 0, "end": 2, "place": {"x": 540, "y": 900}}], "you")[1]
+        return app.flows.edit(r, [{"do": "end", "at": 3}, {"do": "style", "name": "plain", "font": "Arial Bold", "size": 80, "color": [255, 255, 255]}, {"do": "add", "to": "over_frame", "kind": "text", "id": "word", "style": "plain", "text": "One", "start": 0, "end": 2, "place": {"x": 540, "y": 900}}], "you")[1]
     a = new("How high is the tower"); a.approve("script"); until(lambda: a.r["state"] == "finished"); kind = picture(a)
     b = new(LONG); b.approve("script"); until(lambda: b.S["filmer.0"]["state"] == "failed")
     door.d["since"] = 1; app.phone.hand({"do": "on"}); json.dump({"address": door.address(), "code": door.code["code"], "app": app.port, "key": app.key, "videos": [os.path.basename(x.folder) for x in (a, b)], "picture": kind}, open(os.path.join(T, "copy.tmp"), "w")); os.replace(os.path.join(T, "copy.tmp"), os.path.join(T, "copy.json"))

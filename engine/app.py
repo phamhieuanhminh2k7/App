@@ -103,8 +103,8 @@ class App:
         folder = os.path.abspath(str(folder)).replace("\\", "/")
         if not os.path.isdir(folder): raise check.Refused(f"there is no folder {folder}")
         with self.change:
-            if same(folder) == same(self.work): return
-            if same(folder).startswith(same(APP)) or same(folder).startswith(same(places.HOME)): raise check.Refused("This is the app's own folder. Your workspace lies outside it.")
+            if self.work and same(folder) == same(self.work): return
+            if any(safe.inside(folder, x) or safe.inside(x, folder) for x in (APP, places.HOME)): raise check.Refused("The app itself lies here. Choose a folder outside it.")
             if self.working(): raise check.Refused("Something is still being made. Wait until it is done, or press Stop, then change the workspace.")
             self.shut(); self.flows.emptied()
             for c in list(self.skill_chats.values()): c.close()

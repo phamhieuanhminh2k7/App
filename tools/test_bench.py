@@ -29,6 +29,6 @@ try:
             ok("it is asked for its kinds of work, with the count", "| look | 1 |" in t); return "looking; writing"
     job = types.SimpleNamespace(run=types.SimpleNamespace(name="projects/a film", Q=Q), agent={"id": "maker", "name": "Maker", "fixed": [], "examples": []}, used={"reference": 1}, notes=[], step={"works": ["the whole picture"]}, gives=["page", "work_log", "kinds"], read=lambda x: {"text": text[x], "files": []}, tell=told.append, check=lambda: None, procs=[])
     r = W.work(job, Maker()); ok("the page, the log and the kinds of work are given", "index.html" in r["page"]["text"] and "reference: 1 s" in r["work_log"]["text"] and "Counted by the app" in r["kinds"]["text"]); ok("the tokens are laid to a kind of work", B.lines(B.home("a film"), "messages.jsonl")[0]["does"] == ["look"])
-    job.gives = ["video", "sheet", "code"]; r = W.film(job, Maker()); V = r["video"]["files"]; ok("three films: green, black, both", len(V) == 3 and all(os.path.getsize(f) > 1000 for f in V)); ok("a pair for every second", len(r["sheet"]["files"]) == 1); ok("nothing of it lies in the video's own folder", "level test" in V[0])
+    job.gives = ["video", "sheet", "code"]; r = W.film(job, Maker()); V = r["video"]["files"]; ok("three films: green, black, both", len(V) == 3 and all(os.path.getsize(f) > 1000 for f in V)); ok("a pair for every second", len(r["sheet"]["files"]) == 1); ok("it lies on the workbench", "workbench" in V[0])
 finally: shutil.rmtree(T, ignore_errors=True)
 print(f"\n{good} ok, {bad} wrong"); sys.exit(bad > 0)

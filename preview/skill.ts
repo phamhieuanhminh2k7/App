@@ -28,6 +28,7 @@ export async function open(n: string, branch?: string) {
     if (!r.ok) { say((await r.text()) || "This project cannot be read"); return; } s = (await r.json()).skill; if (mine !== round) return;
   } catch { if (mine === round) say("The app does not answer"); return; }
   take(s, true); if (saving.lost()) queue.forEach(shownHere); sessionStorage.setItem("branches", JSON.stringify({ ...branchKept(), [n]: S!.branch })); if (other) G.home(); talkAt = ""; void talk(); void project();
+  void fetch(`/flow/tools?name=${encodeURIComponent(n)}`).then(r => r.ok ? r.json() : null).then(a => { if (mine === round) tools = a?.tools ?? []; }).catch(() => {});      // the app's and the project's own
 }
 /** what the learner of this project proposes, and what was done with it */
 async function project() { const n = name; let p: Project | null = null; try { const r = await fetch(`/flow/project?name=${encodeURIComponent(n)}`); if (r.ok) p = (await r.json()).project; } catch { /* the button stays without a count */ } if (n !== name) return; const same = JSON.stringify(p) === JSON.stringify(P); P = p; badge(); if (learner && !same) edit(); }
@@ -256,7 +257,7 @@ function branches(from: HTMLElement) {
 export function start(p: Post) {
   post = p; saving.start(el("ssaved"), lost => { if (lost) queue.forEach(shownHere); else if (!S && name && !el("skillpage").hidden) void open(name); });
   addEventListener("beforeunload", e => { if (saving.lost() && queue.length) e.preventDefault(); });
-  void fetch("/flow/tools").then(r => r.ok ? r.json() : null).then(a => { tools = a?.tools ?? []; }).catch(() => {}); G = new Graph(el("sview"), el("smini"), true); G.onPick = press; G.onMoved = (id, x, y) => ops([{ op: "move", id, x, y }], false);
+  G = new Graph(el("sview"), el("smini"), true); G.onPick = press; G.onMoved = (id, x, y) => ops([{ op: "move", id, x, y }], false);
   { const b = make("button", "learner"); b.id = "learner"; b.append(make("i"), make("span", "", "Learner"), make("small")); b.onclick = learn; el("smini").append(b); }
   el("newskill").onclick = () => void list.newSkill(); el("newvideo").onclick = () => S && void list.newVideo(S.name, S.branch); el("branch").onclick = () => branches(el("branch"));
   el("up").onclick = async () => { if (!S) return; const a = await post("flow/branch", { name: S.name, do: "up", branch: S.branch }); if (a) { await list.load(); void open(name, "main"); } };

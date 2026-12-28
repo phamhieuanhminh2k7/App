@@ -6,7 +6,7 @@
 # His settings, logs and caches lie in <his home>\.video-app\app, his videos in his workspace: neither is touched by this.
 import os, re, sys, io, json, time, shutil, tarfile, tempfile, subprocess, urllib.request
 APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); HOME = os.path.abspath(os.environ.get("VIDEO_APP") or os.path.join(os.path.splitdrive(APP)[0] + os.sep, "Video app")); KEEP = 5
-PARTS = ["engine", "preview", "phone", "relay", "resources", "crew", "format", "tools", "Open the app.cmd", ".claude/skills/video-editor", ".claude/skills/workflow"]
+PARTS = ["engine", "preview", "phone", "relay", "resources", "crew", "format", "tools", ".claude/skills/video-editor", ".claude/skills/workflow"]
 # the tools of the older kinds of video still take their code from research/ (for the builders/notes/APP STILL READS FROM RESEARCH.md); these folders and nothing else of it
 FOLDERS = ["night of roles/tools for the speaker", "night of roles/design to film/floor", "night of roles/objects", "kinds by skill/data story/kit", "kinds by skill/animation 2d/kit", "kinds by skill/words as a part/tool", "kinds by skill/words on screen/tool", "kinds by skill/words on screen/voice",
            "kinds by skill/map story/tool", "kinds by skill/screen tutorial/tool", "raw to short/kit", "raw to short/explains/tool", "raw to short/fault/tool", "raw to short/watch/tool"]

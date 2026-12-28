@@ -1,16 +1,10 @@
-# On another PC: makes this PC trust the projects (skill files) that came with the copy from GitHub.
-# A skill file is signed with the key of the PC that wrote it (skills/.machine, never shared), so on a new PC it opens but does not run.
-# This signs every skills/*.flow and skills/*.skill again with THIS PC's own key. Run it once after the copy, and only on files you trust:
-#   python tools/trust_skill.py            -> signs them all and says which
+# On another PC the app itself asks once "Trust the projects in this workspace?". This does the same from a chat, for the workspace of THIS copy of the app
+# (where the app is built: the test workspace). Only for projects you know: their instructions and their own code run afterwards.
 #   python tools/trust_skill.py --look     -> only says which are trusted here and which are not
-import os, sys, json, glob
-APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(APP, "engine")); sys.stdout.reconfigure(encoding="utf-8")
-import skills as S
-look = "--look" in sys.argv
-for f in sorted(glob.glob(os.path.join(S.SKILLS, "*.flow")) + glob.glob(os.path.join(S.SKILLS, "*.skill"))):
-    d = json.load(open(f, encoding="utf-8")); d.pop("trusted", None); was = S.trusted(d)
-    if d.get("outside") and not was: print("from a file:     " + os.path.basename(f) + " (trust it in the app: there it says what will run)"); continue
-    if not was and not look:
-        d["sig"] = S._sig(d); tmp = f + ".tmp"
-        json.dump(d, open(tmp, "w", encoding="utf-8"), ensure_ascii=False, indent=1); os.replace(tmp, f)
-    print(("trusted already: " if was else "NOT trusted:     " if look else "signed now:      ") + os.path.basename(f))
+#   python tools/trust_skill.py            -> signs those that came from another PC
+import os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "engine")); sys.stdout.reconfigure(encoding="utf-8")
+import places, workspace, flow_skill as FS
+print("workspace:", places.SPACE); L = workspace.strangers()
+if "--look" not in sys.argv: print("signed now:", ", ".join(workspace.trust_all(L)) or "nothing")
+for n in FS.names(): print("trusted    " if FS.read(n)["trusted"] else "NOT trusted", n, "(from another PC)" if n in L else "")

@@ -2,7 +2,7 @@
 #   things  the Drawer: only what the plan calls "new: ..." (nobody is called when there is none)        make  the Maker: film.js on the stage of engine/kinds/talkfew/stage, in a new and short talk each time it is asked
 #   stills  five stills a row for the Eye, and what the stage itself saw (a word on a face, out of the picture, two words on each other)
 import glob, json, os, re, shutil, sys, time
-import bench as B, bench_talk as K, bench_talk_work as TW, bench_work as W, safe
+import bench as B, bench_talk as K, bench_talk_work as TW, bench_work as W, safe, places
 from flow import Broke, content
 HERE = os.path.dirname(os.path.abspath(__file__)); KIND = os.path.join(HERE, "kinds", "talkfew"); STAGE = os.path.join(KIND, "stage"); FPS = 30
 def text_of(f):
@@ -88,7 +88,7 @@ def make(job, maker):
             if len(re.findall(r"^\s*row\(", text_of(f), re.M)) >= len(P) and (again or "draw" in text_of(f)): break
             said = maker.talk(job, w, "film.js does not hold every row of the plan yet. Write the whole of it.")
     finally: over.set(); w.close()
-    return {**{g: content(f"{said}\n\nThe page lies in {os.path.relpath(d, os.path.dirname(HERE))}, state {B.state(d)}", [], {"home": d, "state": B.state(d)}) for g in job.gives}, "said": said}
+    return {**{g: content(f"{said}\n\nThe page lies in {places.name(d)}, state {B.state(d)}", [], {"home": d, "state": B.state(d)}) for g in job.gives}, "said": said}
 
 def stills(job, maker):
     d, plan = TW.data(job, "home"), TW.data(job, "plan"); S = K.setup(d); up = S["h"] > S["w"]; n = int(round(S["seconds"] * FPS)); R = TW.rows(plan); L, seen, P = [], [], {}

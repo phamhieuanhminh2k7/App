@@ -1,6 +1,6 @@
 # What the boxes of engine/flow_tools_bench.py do. The workbench itself (the tools the agent calls) is engine/bench.py.
 import collections, glob, json, os, re, shutil, threading, time
-import bench as B, safe, programs
+import bench as B, safe, programs, places
 from flow import Broke, content
 APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); TURNS = 1500
 def given(job):
@@ -67,7 +67,7 @@ def work(job, maker):
     finally: over.set(); w.close()
     out = {}
     for g in job.gives:
-        n = (run.Q[g]["name"] + g).lower(); out[g] = content(kinds + "\n\nCounted by the app\n" + told(d)) if "kind" in n else content(B.log_text(d)) if "log" in n else content(f"{said}\n\nThe page lies in {os.path.relpath(d, APP)}, state {B.state(d)}:\n" + "\n".join(B.page_files(d)[:200]), [], {"home": d, "state": B.state(d)})
+        n = (run.Q[g]["name"] + g).lower(); out[g] = content(kinds + "\n\nCounted by the app\n" + told(d)) if "kind" in n else content(B.log_text(d)) if "log" in n else content(f"{said}\n\nThe page lies in {places.name(d)}, state {B.state(d)}:\n" + "\n".join(B.page_files(d)[:200]), [], {"home": d, "state": B.state(d)})
     return {**out, "said": said}
 def film(job, maker):
     from PIL import Image

@@ -286,7 +286,7 @@ def on(d, branch=None):
 # ---------- the file ----------
 def read(name):
     f = path(name)
-    if not os.path.isfile(f): bad(f"there is no skill '{name}'")
+    if not os.path.isfile(f): bad(f"there is no project '{name}'")
     if os.path.getsize(f) > MAX: bad(f"the file of '{name}' is too large to be a skill")
     for k in range(20):
         try:

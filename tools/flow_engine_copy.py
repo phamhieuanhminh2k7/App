@@ -13,7 +13,7 @@ def ready(o): json.dump(o, open(os.path.join(T, "copy.tmp"), "w", encoding="utf-
 import project_standin as PS
 why = PS.ready()
 if why: ready({"skip": why}); sys.exit(0)
-os.environ.setdefault("HEAVY_LOCK", os.path.join(PS.main_app(), "cache", "heavy.lock"))      # the PC has one lock for heavy jobs, whichever copy works
+# the PC's one lock for heavy work (.video-app/shared) holds here too
 json.dump({}, open(os.environ["FLOW_STAND_IN"], "w"))
 import flow_skill as FS, flow_build, flow_standin, voice as V
 box = PS.box(os.path.join(T, "work", "material")); json.dump({"work": os.path.join(T, "work").replace("\\", "/")}, open(note, "w", encoding="utf-8")); WHO = "A calm narrator, for the test."; S = flow_build.build()

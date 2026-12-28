@@ -501,14 +501,14 @@ def finished(run):
         try: shot_shelf.harvest(run)
         except Exception as e: print("flow: shelf", repr(e), flush=True)
 def hand_over(run):
-    """the film a workflow made as a file, under the video's title in Finished. The one nobody in the workflow works on any further; a film that is another one than last time gets a number, nothing is written over.
+    """the film a workflow made as a file (in this video's own folder: a footage it only passes on is none), under the video's title in Finished. The one nobody in the workflow works on any further; a film that is another one than last time gets a number, nothing is written over.
     (A video with a timeline gets its file at Export: the same folder.)"""
     import footage, flow; read = {x for a in run.skill["agents"] for s in a["steps"] for x in [*(a.get("reads") or []), *(s.get("reads") or [])]}; L = []
     for i, q in run.Q.items():
         r = run.R.get(i) or {}
         if run.loose(i) or not r.get("v"): continue
         for f in (run.load_content(i, r["v"]) or {}).get("files") or []:
-            if f.rsplit(".", 1)[-1].lower() in flow.CLIPS and os.path.isfile(f): L.append((i not in read, q["kind"] == "video", os.path.getmtime(f), f))
+            if f.rsplit(".", 1)[-1].lower() in flow.CLIPS and os.path.isfile(f) and safe.inside(f, run.folder): L.append((i not in read, q["kind"] == "video", os.path.getmtime(f), f))
     if not L: return ""
     f = max(L)[-1]; d = os.path.join(run.folder, places.FINISHED); stem = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "", title_of(run)).strip(" .")[:100] or os.path.basename(run.folder); ext = os.path.splitext(f)[1].lower(); to, n = os.path.join(d, stem + ext), 2; had = [os.path.join(d, x) for x in os.listdir(d)] if os.path.isdir(d) else []
     if any(os.path.isfile(x) and os.path.getsize(x) == os.path.getsize(f) and footage.print_of(x) == footage.print_of(f) for x in had): return ""

@@ -322,6 +322,10 @@ def inside(path, root):
     try: p, r = os.path.normcase(os.path.realpath(path)), os.path.normcase(os.path.realpath(root))
     except (OSError, ValueError): return False
     return p == r or p.startswith(r.rstrip("\\/") + os.sep)
+def short(path, start):
+    """the path as seen from start; whole when the two lie on different drives (the app on one, the workspace on another)"""
+    try: return os.path.relpath(path, start).replace("\\", "/")
+    except ValueError: return os.path.abspath(path).replace("\\", "/")
 # ---------- what comes from outside: an address, a name, a path (checks: tools/test_security.py) ----------
 DEVICES = {"con", "prn", "aux", "nul", "conin$", "conout$", *(f"{a}{n}" for a in ("com", "lpt") for n in "123456789¹²³")}      # names that Windows keeps for itself, whatever stands after the dot
 SERVED = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_. -]*")

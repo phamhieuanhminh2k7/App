@@ -2,7 +2,7 @@
 # The agent looks at a film it is given (any second, any size, consecutive pictures), writes the page that draws its own picture, has it filmed, sees its own stills beside the film's
 # at the same second, corrects, and keeps a log of its work. It calls these tools itself, as often as it wants, until it says that it is done (the step: engine/flow_tools_bench.py).
 # They run beside the agent (engine/tools.py), not in the app: a new version of this file counts from the next agent on, without closing the app.
-#   HOME of a video's bench: cache/level test/<video>/ (never in git: it holds pictures of a film that may be other people's)
+#   HOME of a video's bench: Made/workbench/ in the video's folder
 #     bench.json  what it works on      page/    the page it writes, with its pictures       kept/     every version of every file it wrote
 #     looked/     every picture it saw  frames/  the filmed pictures, by the page's state     calls.jsonl  every call   messages.jsonl  the tokens   log.jsonl  its production record
 import base64, concurrent.futures, glob, hashlib, io, json, math, os, re, shutil, subprocess, sys, time
@@ -12,9 +12,12 @@ class No(ValueError): """the agent asked for something that cannot be: told to i
 EXTRA, LINES, REMIND = {}, {}, 25                                              # another bench on the same tools (engine/bench_talk.py) adds its own here: its tools, the words over its pictures, after how many calls the record is asked for
 def home(video, agent=None):
     """agent: a video of raw talk has a bench for each agent (engine/bench_talk_work.py made its folder)"""
-    n = re.sub(r"[^\w \-().]", "_", os.path.basename(str(video))); t = os.path.join(places.STATE, "talk short", n, str(agent or ""))
+    top = bench_of(video); t = os.path.join(top, str(agent or ""))
     if agent and os.path.isdir(t): return t
-    d = os.path.join(places.STATE, "level test", n); os.makedirs(d, exist_ok=True); return d
+    os.makedirs(top, exist_ok=True); return top
+def bench_of(video):
+    """the workbench of a video lies with the things its agents make; one of no video (a trial by hand) in the app's memory"""
+    n = os.path.basename(str(video)); v = places.video(n); return os.path.join(v, places.MADE, "workbench") if v else os.path.join(places.STATE, "workbench", re.sub(r"[^\w \-().]", "_", n))
 def dims(d): S = safe.read_json(os.path.join(d, "bench.json"), {}) or {}; return int(S.get("w") or W), int(S.get("h") or H)
 
 s_, n_, b_ = {"type": "string"}, {"type": "number"}, {"type": "boolean"}; many = {"type": "array", "items": n_, "maxItems": 16}

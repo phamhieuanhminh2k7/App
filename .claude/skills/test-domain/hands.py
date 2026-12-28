@@ -22,7 +22,8 @@ Run from the app's folder:  python .claude/skills/test-domain/hands.py <what> ..
 import collections, glob, json, os, re, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
 sys.stdout.reconfigure(encoding="utf-8")
 APP = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
-NOTE = os.path.join(APP, "cache", "app.json"); HEARD = os.path.join(APP, "cache", "test-domain")
+sys.path.insert(0, os.path.join(APP, "engine")); import places
+NOTE = places.NOTE; HEARD = os.path.join(places.STATE, "test-domain")      # the app where it is built, with its test workspace: never the copy the owner uses
 
 def call(path, body=None, wait=120):
     try: k = json.load(open(NOTE, encoding="utf-8"))
@@ -38,9 +39,9 @@ def alive():
     except (OSError, ValueError, KeyError): return False
 
 def run_of(v): return call("flow/video?name=" + urllib.parse.quote(v))["run"]
-def folder(v): return os.path.join(APP, "projects", v.split("/", 1)[-1])
+def folder(v): return places.at(v)
 def flat(t, n): return str(t).replace("\n", " / ")[:n]
-def skill(name): return json.load(open(os.path.join(APP, "skills", name + ".flow"), encoding="utf-8"))
+def skill(name): return json.load(open(places.project(name, places.WORKFLOW), encoding="utf-8"))
 
 def follow(v, minutes):
     os.makedirs(HEARD, exist_ok=True); note = os.path.join(HEARD, os.path.basename(folder(v)) + " heard.txt")

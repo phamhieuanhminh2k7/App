@@ -27,7 +27,7 @@ def alone(job, maker):
             if not lack: break
             said = maker.talk(job, w, "Not yet: " + "; and ".join(lack) + ".")
         safe.write_text(os.path.join(d, "last words.md"), said); shutil.copytree(os.path.join(d, "page"), os.path.join(d, "page as finished"), dirs_exist_ok=True, ignore=shutil.ignore_patterns("handed down"))
-        if any("hand down: no" in job.read(x)["text"] for x in job.used): return {**{g: content(B.log_text(d)) if "log" in g else content("Not asked for in this film.") if "down" in g else content(f"{said}\n\nThe page: {os.path.relpath(d, APP)}, state {B.state(d)}", [], {"home": d}) for g in job.gives}, "said": said}
+        if any("hand down: no" in job.read(x)["text"] for x in job.used): return {**{g: content(B.log_text(d)) if "log" in g else content("Not asked for in this film.") if "down" in g else content(f"{said}\n\nThe page: {B.places.name(d)}, state {B.state(d)}", [], {"home": d}) for g in job.gives}, "said": said}
         works = maker.talk(job, w, text_of(os.path.join(KIND, "hand down.md")))
         for _ in range(3):
             lack = [f for f in ("works.json", "kit.js", "kit.md", "style.md") if not os.path.isfile(os.path.join(down, f))]
@@ -40,7 +40,7 @@ def alone(job, maker):
         shutil.copytree(down, final, dirs_exist_ok=True); shutil.rmtree(down)      # out of the page, so that the finished film is not filmed anew
     finally: over.set(); w.close()
     out = {}
-    for g in job.gives: out[g] = content(B.log_text(d)) if "log" in g else content(works, [], {"home": final}) if "down" in g else content(f"{said}\n\nThe page: {os.path.relpath(d, APP)}, state {B.state(d)}", [], {"home": d})
+    for g in job.gives: out[g] = content(B.log_text(d)) if "log" in g else content(works, [], {"home": final}) if "down" in g else content(f"{said}\n\nThe page: {B.places.name(d)}, state {B.state(d)}", [], {"home": d})
     return {**out, "said": said}
 def stage_page(d, to, layers, z, kit):
     """an index.html out of the stage, a kit and layer files (texts by id), in folder d/<to>"""
