@@ -8,7 +8,7 @@ type Rec = { id: string; name: string; seconds: number; size: number; state: "he
 type Mat = { file: string; name: string; kind: string; size: number; at: number; from?: { page?: string; site?: string; for?: string } };
 type Ref = { id: string; title: string; seconds: number; size: number; state: string; given: number; shown: boolean };
 type Old = { file: string; at: number; agents: number; names: string[] };
-type Files = { project: string; room: Record<string, number>; recordings: Rec[]; materials: Mat[]; references: Ref[]; earlier: Old[]; agents: number };
+type Files = { project: string; room: Record<string, number>; recordings: Rec[]; materials: Mat[]; references: Ref[]; earlier: Old[]; agents: number; finds: { used: number; allow: number | null } };
 let g: Given, F: Files | null = null, name = "", busy = "";
 const picked = new Set<string>();
 export const title = () => "Files";
@@ -26,6 +26,7 @@ function style() {
 .rec .in { display: flex; flex-wrap: wrap; gap: 4px; } .rec .in button { padding: 1px 9px; border-radius: 6px; font-size: 12.5px; max-width: 100%; } .rec .missing { color: var(--bad); } .rec .do { display: flex; align-items: center; gap: 8px; justify-content: flex-end; } .rec .do button { padding: 2px 10px; border-radius: 6px; font-size: 12.5px; }
 .mats { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; margin-top: 10px; } .mat1 { position: relative; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; background: var(--card); padding: 0; text-align: left; } .mat1 .pic { width: 100%; height: 86px; object-fit: contain; display: grid; place-items: center; color: var(--faint); background: repeating-conic-gradient(var(--line) 0 25%, transparent 0 50%) 0 0 / 14px 14px; } .mat1 .pic.word { background: var(--back); } .mat1 .cut { display: block; padding: 5px 8px; font-size: 12px; } .mat1 .x { position: absolute; top: 4px; right: 4px; width: 22px; height: 22px; padding: 0; border-radius: 6px; opacity: 0; } .mat1:hover .x, .mat1 .x:focus-visible { opacity: 1; }
 .fline { display: grid; grid-template-columns: minmax(150px, 1fr) 58px 70px 80px 250px; align-items: center; gap: 0 12px; min-height: 38px; padding: 2px 6px; border-radius: 8px; } .fline:hover { background: var(--lift); } .fline .n { text-align: right; color: var(--soft); font-variant-numeric: tabular-nums; } .fline .do { display: flex; align-items: center; gap: 8px; justify-content: flex-end; } .fline button { padding: 2px 10px; border-radius: 6px; font-size: 12.5px; } .fline.old { grid-template-columns: 110px 80px minmax(120px, 1fr) auto; }
+.mat1 .src { display: block; padding: 0 8px 6px; font-size: 11.5px; color: var(--accent); } .finds { display: inline-flex; align-items: center; gap: 8px; }
 .files.over { outline: 2px dashed var(--accent); outline-offset: 8px; border-radius: 8px; }`; document.head.append(s);
 }
 const COLOURS = ["var(--accent)", "#6ea8fe", "#a68bfa", "#57b583", "#5bbfc8", "var(--line3)"];
@@ -58,12 +59,18 @@ async function clear(P: Rec[]) {
   const V = [...new Set(P.flatMap(r => r.videos.filter(v => v.state !== "finished").map(v => v.title)))], one = P.length === 1; if (!await question(`Clear ${one ? `"${P[0].name}"` : many(P.length, "recording")}?`, `The ${one ? "recording goes" : "recordings go"} to the trash. The skills, the analysis and the finished films stay.${V.length ? ` Not finished yet: ${V.join(", ")}.` : ""}`, "Clear")) return;
   if (await act({ do: "clear", ids: P.map(r => r.id) })) { picked.clear(); draw(); g.note(`${many(P.length, "recording")} in the trash. The room is free when the trash is emptied.`); }
 }
+/** how much room what is found on the internet may take in this project */
+const ROOMS: [number | null, string][] = [[null, "Ask me first"], [100, "Up to 100 MB"], [200, "Up to 200 MB"], [500, "Up to 500 MB"], [1000, "Up to 1 GB"], [5000, "Up to 5 GB"]];
+function finds(f: Files) {
+  const d = make("span", "finds"), a = f.finds.allow, L = ROOMS.some(([n]) => n === a) ? ROOMS : [...ROOMS, [a, `Up to ${size((a ?? 0) * 1e6)}`] as [number, string]], b = button(L.find(([n]) => n === a)![1], () => menu(b, 200, box => box.append(...L.map(([n, t]) => choice({ label: t, on: n === a, run: () => void act({ do: "room", mb: n }) })))), "quiet"); b.setAttribute("aria-label", "How much the Finder may download");
+  d.append(make("span", "soft", `Found on the internet: ${size(f.finds.used)}`), b); return d;
+}
 function materials(f: Files) {
-  const d = part("Materials", f.materials.length ? `${f.materials.length}` : "", button("Add...", b => void adding(b, "materials"), "main")), box = make("div", "mats"); if (!f.materials.length) { d.append(make("p", "none", "No material yet.")); return d; }
+  const room = f.agents ? [finds(f)] : [], d = part("Materials", f.materials.length ? `${f.materials.length}` : "", ...room, button("Add...", b => void adding(b, "materials"), "main")), box = make("div", "mats"); if (!f.materials.length) { d.append(make("p", "none", "No material yet.")); return d; }
   for (const m of f.materials) {
-    const t = make("div", "mat1"), x = button("×", () => void throwAway("material", m.file, m.name), "x"), n = make("span", "cut", m.name); t.dataset.material = m.file; t.title = `${m.file}\n${size(m.size)}${m.from?.site ? `\nfrom ${m.from.site}` : ""}`; x.setAttribute("aria-label", `Move ${m.name} to the trash`);
+    const t = make("div", "mat1"), x = button("×", () => void throwAway("material", m.file, m.name), "x"), n = make("span", "cut", m.name); t.dataset.material = m.file; t.title = `${m.file}\n${size(m.size)}${m.from?.site ? `\nfrom ${m.from.site}\nfor: ${m.from.for ?? ""}` : ""}`; x.setAttribute("aria-label", `Move ${m.name} to the trash`);
     if (m.kind === "picture") { const i = make("img", "pic") as HTMLImageElement; i.alt = ""; i.loading = "lazy"; i.src = thumb("material", m.file); t.append(i); } else if (m.kind === "video") { const v = make("video", "pic") as HTMLVideoElement; v.muted = v.loop = true; v.preload = "metadata"; v.src = thumb("material", m.file); t.onpointerenter = () => void v.play().catch(() => {}); t.onpointerleave = () => v.pause(); t.append(v); } else t.append(make("span", "pic word", m.kind || "file"));
-    t.append(n, x); box.append(t);
+    if (m.from?.site && /^https:\/\//.test(m.from.page ?? "")) { const a = make("a", "src", m.from.site) as HTMLAnchorElement; a.href = m.from.page!; a.target = "_blank"; a.rel = "noreferrer noopener"; t.append(n, a, x); } else t.append(n, x); box.append(t);
   }
   d.append(box); return d;
 }

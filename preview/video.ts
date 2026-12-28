@@ -13,7 +13,8 @@ import type { Skill, Agent, Res, Run, Ask, Question, Request } from "./graph.js"
 
 type Post = (what: string, body: object) => Promise<any | null>;
 type Material = { id: string; name: string; length?: number; gone?: boolean };
-type Video = { video: { name: string; title: string; skill: string; branch: string }; skill: Skill; run: Run; materials: { variable: Material[]; fixed: { name: string; agent: string; count: number }[] } };
+type Video = { video: { name: string; title: string; skill: string; branch: string }; skill: Skill; run: Run; materials: { variable: Material[]; fixed: { name: string; agent: string; count: number }[]; needs?: Need[] } };
+type Need = { id: string; need: string; kind: string; from: number; to: number; state: "missing" | "searching" | "found" | "none" | "out"; file?: string; site?: string; page?: string; title?: string; why: string };
 const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 let post: Post, note: (t: string) => void, V: Video | null = null, G: Graph, name = "", sel = "", at: number | null = null, follow = true, turn = 0, legendBox: HTMLElement | null = null, round = 0, runs = 0;
 const said = new Map<string, HTMLElement>(), papers = new Map<string, string>();
@@ -29,7 +30,7 @@ export async function open(n: string) {
 }
 /** the run as it is now */
 export function news(video: string, r: Run) {
-  if (video !== name || !V) return; const was = V.run, s = V.skill; V.run = r; runs++; G.paint(r); status(); says(); reaches();
+  if (video !== name || !V) return; const was = V.run, s = V.skill; V.run = r; runs++; G.paint(r); status(); says(); reaches(); if (["finder", "stickers"].some(i => { const a = agentOf(s, i); return a && JSON.stringify(stepsOf(r, a).map(k => [k.state, k.now])) !== JSON.stringify(stepsOf(was, a).map(k => [k.state, k.now])); })) void needs();
   const typing = writes(), gone = (x: string, st: string) => resState(r, x).state === st && resState(was, x).state !== st;
   const stop = s.resources.find(x => gone(x.id, "approval")), give = s.resources.find(x => gone(x.id, "give")), broke = s.agents.find(a => ["failed", "asked", "held"].includes(stateOf(r, a)) && stateOf(was, a) !== stateOf(r, a) && !stepsOf(r, a).some(k => k.waits?.for === "request"));
   const starts = s.agents.find(a => stepsOf(r, a).some((k, i) => k.state === "working" && stepsOf(was, a)[i].state !== "working")), end = r.state === "finished" && was.state !== "finished" ? [...s.resources].reverse().find(x => x.type === "made" && !s.agents.some(a => a.reads.includes(x.id))) : undefined, go = stop ?? broke ?? end;
@@ -88,8 +89,26 @@ const long = (m: Material) => typeof m.length === "number" && m.length > 0 ? clo
 function materials() {
   if (!V) return; const M = V.materials, box = el("mat"), imp = make("button", "import", "Import..."); imp.onclick = () => void bring(); box.replaceChildren(imp); if (M.variable.length) box.append(make("div", "grp", "This video (variable)"));
   for (const m of M.variable) { const d = make("div", "item"); d.draggable = true; d.dataset.material = m.id; const say = make("small", m.gone ? "missing" : "", m.gone ? "missing" : long(m)); d.append(make("i"), make("span", "cut", m.name), say); d.title = m.name; if (m.gone) { d.classList.add("gone"); d.title = `${m.name} is not where it was`; d.onclick = () => { location.hash = `files/${encodeURIComponent(V!.video.skill)}`; }; } d.ondragstart = e => { e.dataTransfer!.setData("text/material", m.id); e.dataTransfer!.effectAllowed = "copy"; }; d.ondblclick = () => { const r = wants(); if (r) void give(r.id, m.id); }; box.append(d); }
+  box.append(notThere(M.needs ?? []));
   if (M.fixed.length) box.append(make("div", "grp", "In the project (fixed)")); for (const f of M.fixed) { const d = make("div", "item fixed"); d.append(make("i"), make("span", "cut", f.count > 1 ? `${f.name} (${f.count})` : f.name), make("small", "", f.agent)); box.append(d); }
 }
+// ---------- what the video needs and the project does not have ----------
+const SIGN: Record<Need["state"], string> = { missing: "Missing", searching: "Looking for it...", found: "Found", none: "Nothing found", out: "Left out" };
+/** each thing that was missing: where it is wanted, what was found for it, where that came from; and what he can do about it */
+function notThere(L: Need[]) {
+  const d = make("div", "needs"), open = L.filter(n => n.state !== "found" && n.state !== "out").length, t = document.querySelector<HTMLElement>("#left .tabs button[data-tab=mat]"); if (t) { t.querySelector(".mark")?.remove(); if (open) { const m = make("b", "mark", String(open)); m.title = `${open} missing`; t.append(m); } }
+  if (!L.length) return d; d.append(make("div", "grp", "What was missing"));
+  for (const n of L) {
+    const c = make("div", `need ${n.state}`), pic = make("div", "pic"), w = make("div", "w"), s = make("div", "s"), b = make("div", "b"); c.dataset.need = n.id; const src = n.file ? `/thing?name=${encodeURIComponent(V!.video.skill)}&of=material&id=${encodeURIComponent(n.file)}` : "";
+    if (src && /\.(mp4|webm|mov|m4v)$/i.test(n.file!)) { const v = make("video") as HTMLVideoElement; v.muted = v.loop = true; v.preload = "metadata"; v.src = src; c.onpointerenter = () => void v.play().catch(() => {}); c.onpointerleave = () => v.pause(); pic.append(v); } else if (src) { const i = make("img") as HTMLImageElement; i.alt = ""; i.src = src; pic.append(i); } else pic.append(make("span", "", n.state === "searching" ? "" : "?"));
+    const about = make("div", "about", n.need); about.title = n.need; s.append(make("i"), make("span", "", SIGN[n.state] + (n.state === "found" ? n.site ? " at " : ", your own file" : ""))); if (n.state === "found" && n.site && /^https:\/\//.test(n.page || "")) { const a = make("a", "", n.site) as HTMLAnchorElement; a.href = n.page!; a.target = "_blank"; a.rel = "noreferrer noopener"; a.title = n.page!; s.append(a); } else if (n.site) s.append(make("span", "", n.site)); if (n.state === "none" && n.why) { const y = make("div", "why", n.why); y.title = n.why; b.append(y); }
+    const go = (label: string, what: string) => { const x = make("button", "", label) as HTMLButtonElement; x.onclick = async () => { x.disabled = true; const a = await act("need", { id: n.id, what }); x.disabled = false; if (a?.materials && V) { V.materials = a.materials; materials(); } }; b.append(x); };
+    if (n.state !== "searching") { go(n.state === "found" ? "Find another" : "Look for it", "again"); go("Use my own...", "own"); if (n.state !== "out") go("Leave it out", "out"); }
+    w.append(make("small", "", `${clock(n.from)} to ${clock(n.to)}, ${n.kind}`), about, s, b); c.append(pic, w); d.append(c);
+  } return d;
+}
+/** the run moved: what was missing may be found by now */
+async function needs() { const mine = name, r = await fetch(`/flow/video/needs?name=${encodeURIComponent(name)}`).catch(() => null); if (!r?.ok || mine !== name || !V) return; const L = (await r.json()).needs as Need[]; if (JSON.stringify(L) === JSON.stringify(V.materials.needs ?? [])) return; V.materials.needs = L; materials(); }
 /** recordings dropped from Windows on the materials or on the workflow: they are taken in, and one that is missing is given */
 async function dropped(L: File[], at = "") {
   const ids: string[] = []; for (const f of L) { note(`${f.name}...`); const r = await fetch("/upload", { method: "POST", headers: { "Content-Type": "application/octet-stream", "X-Name": encodeURIComponent(f.name) }, body: f }).catch(() => null); if (r?.ok) ids.push((await r.json()).id); else { note(r ? await r.text() : `${f.name} could not be added`); return; } }

@@ -37,8 +37,8 @@ def view(flows, project):
     n = FS.read(project)["name"]; C = F.cards(n); U = F.used(n); state = {v["name"]: v["state"] for v in flows.videos()}
     vid = lambda d: {"name": f"projects/{os.path.basename(d)}", "title": title(d), "state": state.get(f"projects/{os.path.basename(d)}", "")}
     R = [{"id": c["name"], "name": os.path.basename(F.path(c)), "seconds": c.get("seconds"), "size": c.get("size") or 0, "state": F.state(c), "added": c.get("added") or "", "what": c.get("what") or "", "outside": F.path(c).replace("\\", "/") if c.get("at") else "", "analysis": [a["what"] for a in c.get("analysis") or []], "videos": [vid(d) for d in U.get(c["name"], [])]} for c in C]
-    import take_apart
-    return {"files": {"project": n, "room": room(n, True), "recordings": sorted(R, key=lambda x: x["added"]), "materials": materials(n), "references": flows.aparts.all(n), "earlier": earlier(n), "agents": len(FS.read(n)["agents"])}}
+    import take_apart, finds
+    return {"files": {"project": n, "room": room(n, True), "recordings": sorted(R, key=lambda x: x["added"]), "materials": materials(n), "finds": {"used": round(finds.used(n) * 1e6), "allow": finds.allowed(n)}, "references": flows.aparts.all(n), "earlier": earlier(n), "agents": len(FS.read(n)["agents"])}}
 def thing(project, what, i, state_dir):
     """the picture of a thing on that page -> its file, or None. Never a path from outside"""
     n = FS.read(project)["name"]

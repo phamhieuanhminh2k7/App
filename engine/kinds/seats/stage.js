@@ -22,7 +22,7 @@ function kit(w, h, c) {
       const e = document.createElement("canvas"); e.dataset.name = o.name || name; const clip = F.clips[name], one = F.pictures[name]; if (!clip && !one) throw Error(`there is no picture "${name}"`);
       e.style.cssText = `position:absolute;object-fit:${o.fit || "cover"};` + css; parent.appendChild(e); const g = e.getContext("2d");
       const lay = i => { if (!i) return; if (e.width !== i.naturalWidth) { e.width = i.naturalWidth; e.height = i.naturalHeight; } g.clearRect(0, 0, e.width, e.height); g.drawImage(i, 0, 0); };
-      if (one) STAGE.ready.push(load(one).then(lay)); else { let was = 0; c.each.push(async t => { const k = 1 + Math.floor(t * F.fps + .5) % clip.n; if (k !== was) { was = k; lay(await load(`${clip.folder}/f${five(k)}.jpg`)); } }); }
+      if (one) STAGE.ready.push(load(one).then(lay)); else { let was = 0; c.each.push(async t => { const k = 1 + Math.floor(t * F.fps + .5) % clip.n; if (k !== was) { was = k; lay(await load(`${clip.folder}/f${five(k)}.${clip.ext || "jpg"}`)); } }); }
       return e;
     },
     part: (t, a, b) => b <= a ? +(t >= a) : Math.min(1, Math.max(0, (t - a) / (b - a))), mix: (a, b, p) => a + (b - a) * p, ease: E,

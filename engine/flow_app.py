@@ -2,7 +2,7 @@
 # what the runs need of the app (a project that need not be the open one, a model at work, the tools of an agent), and the chat with one agent.
 import os, re, sys, json, glob, time, uuid, shutil, threading, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); sys.path.insert(0, HERE)
-import check, crew, diary, library, safe, supplier, flow, flow_skill as FS, flow_work, flow_tools, flow_learn as FL, flow_grow, flow_maker, standing
+import check, crew, diary, finds, library, safe, supplier, flow, flow_skill as FS, flow_work, flow_tools, flow_learn as FL, flow_grow, flow_maker, standing
 from chat import program
 from edit import Edit
 from preview import Show
@@ -101,12 +101,16 @@ class Flows:
         elif do == "clear":                                                    # recordings, to have the room back
             for x in a.get("ids") or []: self.app.desk.put_file(n, "recording", str(x))
         elif do == "throw": self.app.desk.put_file(n, str(a.get("what")), i)
+        elif do == "room": self.room(n, a.get("mb"))                         # how much what is found on the internet may take (none: it asks first)
         elif do == "show": self.aparts.choose(n, i)
         elif do == "bring_back":
             if self.chats.get((n, FS.MAIN, "")) and self.chats[(n, FS.MAIN, "")].at_work(): raise check.Refused("The workflow is being made at this moment. Wait until it is done, or press Stop.")
             flow_maker.bring_back(n, i); self.told(n)
         else: raise check.Refused("this cannot be done with files")
         diary.note("files", project=n, do=do, what=a.get("what") or a.get("to"), id=i or a.get("ids")); project_files._room.pop(n, None); self.listed(); return project_files.view(self, n)
+    def room(self, n, mb):
+        try: finds.allow(n, mb)
+        except ValueError as e: raise check.Refused(str(e))
     def drop_in(self, project, to, name, length, read):
         """a file dropped on the page Files: copied piece by piece into the project itself, then it is a recording or a material of it"""
         n = FS.read(project)["name"]; name = os.path.basename(str(name).replace("\\", "/")).strip(" .")
@@ -206,7 +210,7 @@ class Flows:
         given = {}
         for i, x in r.R.items():
             for m in x.get("given") or []: given.setdefault(m, i)
-        return {"variable": [{"id": m["id"], "name": os.path.basename(m["path"]) or m["name"], "length": m.get("length"), "given": given.get(m["id"]), **({"gone": True} if not os.path.isfile(m["path"]) else {})} for m in r.d["materials"]], "fixed": [{"name": f["name"], "agent": a["name"], "count": FS.count(f)} for a in r.skill["agents"] for f in a["fixed"] if f["name"] != "kit"]}
+        return {"variable": [{"id": m["id"], "name": os.path.basename(m["path"]) or m["name"], "length": m.get("length"), "given": given.get(m["id"]), **({"gone": True} if not os.path.isfile(m["path"]) else {})} for m in r.d["materials"]], "fixed": [{"name": f["name"], "agent": a["name"], "count": FS.count(f)} for a in r.skill["agents"] for f in a["fixed"] if f["name"] != "kit"], "needs": finds.shown(r)}
     def video(self, name):
         r = self.run(name); r.refresh(); d = r.d; return {"video": {"name": r.name, "title": flow_tools.title_of(r), "skill": d["skill"], "branch": d.get("branch") or FS.MAIN}, "skill": FS.view(d["skill"], d.get("branch")), "run": {**r.view(), "now": self.now(r), "inside": self.inside(r), "assigned": self.assigned(r)}, "materials": self.materials(r)}
     def new_video(self, a, show=True):
@@ -488,6 +492,7 @@ class Flows:
             if what == "tools": return {"tools": flow_tools.listing(q.get("name") or "")}
             if what == "skill/chat": c = self.chat(q.get("name", ""), q.get("branch"), q.get("agent")); return {"lines": c.lines(), "busy": c.standing()}
             if what == "video": return self.video(q.get("name", ""))
+            if what == "video/needs": return {"needs": finds.shown(self.run(q.get("name", "")))}
             if what == "video/resource":
                 r = self.run(q.get("name", "")); i = q.get("id", ""); x = r.R.get(i)
                 if not x: raise check.Refused("there is no such resource in this workflow")
@@ -544,6 +549,12 @@ class Flows:
             if what == "video/new": return self.new_video(a, show=a.get("open") is not False)      # open: false = it is made and run, and what is open on the PC stays open (as from the phone); then no folder has to be chosen first
             if not what.startswith("video/"): return None
             r = self.run(a.get("video") or a.get("name") or ""); do = what[6:]
+            if do == "need":                                                 # what the video needs and the project does not have: his own file, another one, or none
+                w = a.get("what"); F = ([self.app.files.pop(i)["path"] for i in a.get("files") or [] if i in self.app.files] or self.app.pick("materials")) if w == "own" else []
+                try: did = finds.change(r, str(a.get("id") or ""), w, F)
+                except ValueError as e: raise check.Refused(str(e))
+                if did: project_files._room.pop(r.d["skill"], None); self.app.tell({"type": "files", "name": r.d["skill"]}); (r.S["finder.0"]["state"] in ("done", "failed", "check", "left") or r.r["state"] == "finished") and r.again("finder")
+                return {"materials": self.materials(r)}
             if do == "pick": self.add(r, self.app.pick("files")); return {"materials": self.materials(r)}
             if do == "add":                                                  # what was dropped on the page (POST /upload copied it into the video), or files named by their place on this PC (they stay where they are, as with the file window)
                 F = [self.app.files.pop(i)["path"] for i in a.get("files") or [] if i in self.app.files] + [os.path.abspath(q) for q in [self.app.may(p) for p in a.get("paths") or []] if os.path.isfile(q)]; self.add(r, F); return {"materials": self.materials(r)}

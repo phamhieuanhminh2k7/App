@@ -15,7 +15,9 @@ def seat_person(job, maker): return Z.person(job, maker)
 def seat_lay(job, maker): return Z.lay(job, maker)
 @tool("seat_film", "Films every picture and lays voice, music and sounds: the finished video")
 def seat_film(job, maker): return Z.film(job, maker)
+@tool("seat_find", "Looks on the internet for what the project does not have; a second model looks at each file; code brings it into the materials and lays it")
+def seat_find(job, maker): import finds; return finds.find(job, maker)
 BEFORE["seat_script"] = Z.script_told; BEFORE["seat_slots"] = Z.plan_told; BEFORE["seat_fit"] = Z.fit
 CHECKS["seat_script"] = lambda job, out: Z.script_faults(job, first(out))
 CHECKS["seat_slots"] = lambda job, out: Z.plan_faults(job, first({g: v for g, v in out.items() if g == "slots"} or out))
-VIEWS["seat_slots"] = Z.slots_view; VIEWS["seat_log"] = Z.log_view
+VIEWS["seat_slots"] = Z.slots_view; VIEWS["seat_log"] = Z.log_view; VIEWS["seat_found"] = Z.found_view

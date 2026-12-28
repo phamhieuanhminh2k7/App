@@ -35,10 +35,11 @@ def workflow(k, i):
     logs = []
     for s in M:
         after = [] if s in FIRST else [f"{x}_places" for x in FIRST if x in M]; n, about, works = SAY[s]; logs.append(res(f"{s}_log", f"{n}: change log", "log", "All it did, and why.", view="seat_log")); res(f"{s}_places", f"{n}: what stands where", about="Only what the agents after it need."); agent(s, n, about, ["slots", base, *after], {"works": works, "gives": [f"{s}_places", f"{s}_log"], "tool": "seat_lay"}, fixed=own)
+    if "stickers" in M: logs.append(res("finder_log", "Finder: what was found", "log", "What was missing, what was found for it and where.", view="seat_found")); agent("finder", "Finder", "It finds on the internet what the project does not have.", ["stickers_places", base], {"works": ["look for what is missing", "check what was found"], "gives": ["finder_log"], "tool": "seat_find"})
     agent("workflow_reviewer", "Workflow reviewer", "It reads every change log and finds what lies on something else.", ["slots", *logs], {"works": ["read every change log", "find what lies on something else"], "gives": [res("review", "Review")], "before": ["seat_fit"]}, finds="send_back", back=list(M), instructions=text_of("reviewer.md"))
     code("film", "Film", "Code films every picture and lays the sound.", [base, "review", *logs], "seat_film", ["film every picture", "lay voice, music and sounds"], res("video", "Video", "video"), res("stills", "The video in stills", "list"))
     agent("final_reviewer", "Final reviewer", "It sees only the finished video, like a stranger.", ["stills"], {"works": ["look at the finished video"], "gives": [res("final", "Final review")]}, sees=["stills"], fresh=True, effort="medium"); return R, A
-WRITTEN = lambda a: a["kind"] != "tool" and a["id"] != "workflow_reviewer"                     # whose skill the one who makes the workflow writes; the reviewer's work is the same in every kind
+WRITTEN = lambda a: a["kind"] != "tool" and a["id"] not in ("workflow_reviewer", "finder")      # whose skill the one who makes the workflow writes; the work of these two is the same in every kind
 
 # ---------- the film as data ----------
 def project_of(job): return job.run.d.get("skill") or ""
@@ -238,6 +239,12 @@ def log_view(t):
         except ValueError: w = ""
         out.append(f"- {m(q[1])} to {m(q[2])}  {q[5] or q[3].replace('_', ' ')}" + (f" ({w})" if w else ""))
     return "\n".join(out)
+def found_view(t):
+    """how he reads what the Finder did"""
+    out = []
+    for l in t.split("HOW IT LIES IN THE FILM")[0].splitlines()[1:]:
+        if (q := re.match(r"- ([\d.]+) to [\d.]+ s: (FOUND|MISSING)(.*?) \| (.*)$", l)): a = float(q[1]); out.append(f"- {int(a // 60)}:{a % 60:04.1f}  {'Found' if q[2] == 'FOUND' else 'Missing'}{q[3]}: {q[4]}")
+    return "\n".join(out) or t
 def words_in(f, a, b): return " ".join(w for w, x, _ in f["words"] if a - .05 <= x < b - .05)
 def slots_told(f): return "\n".join(f"- {s['id']} | {s['kind']} | {s['from']:.2f} to {s['to']:.2f} s | {s['note']} | said: \"{words_in(f, s['from'], s['to'])}\"" for s in f["slots"])
 def black(f, w, h): from PIL import Image; Image.new("RGB", (w, h)).save(f, quality=60)
@@ -302,13 +309,34 @@ def used_pictures(p, o):
             if s["is"] == "picture" and v.get(n): out.append(v[n])
             if s["is"] == "rows": [go(s["of"], q) for q in v.get(n) or []]
     go(p["slots"], o); return out
+def moving(x):
+    """a sticker that moves (an animated webp or gif): how many pictures it has, else 0"""
+    if not x.lower().endswith((".webp", ".gif")): return 0
+    from PIL import Image
+    try:
+        with Image.open(x) as im: n = getattr(im, "n_frames", 1); return n if n > 1 else 0
+    except OSError: return 0
+def unroll(x, to):
+    """its pictures, see-through where it is, one for each picture of the film"""
+    from PIL import Image
+    shutil.rmtree(to, ignore_errors=True); os.makedirs(to); k = 0
+    with Image.open(x) as im:
+        at = 0
+        for n in range(min(im.n_frames, 360)):
+            im.seek(n); q = im.convert("RGBA"); at += max(20, int(im.info.get("duration") or 80)) / 1000
+            while k < at * FPS and k < FPS * 12: k += 1; q.save(os.path.join(to, f"f{k:05d}.png"), compress_level=1)
+    return k
 def bring(job, d, f, names, have):
     """the chosen materials made ready for the page"""
     import watch_reference as W
     for n in dict.fromkeys(names):
         x = have.get(n)
         if not x or n in f["pictures"] or n in f["clips"]: continue
-        if x.lower().endswith(Y.PICTURE): f["pictures"][n] = uri(x)
+        if (m := moving(x)):
+            to = os.path.join("clips", n); q = os.path.join(d, to)
+            if not (os.path.isdir(q) and os.path.getmtime(q) > os.path.getmtime(x)): m = unroll(x, q)
+            m = len(glob.glob(os.path.join(glob.escape(q), "*.png"))); f["clips"][n] = {"folder": "../" + to.replace("\\", "/"), "n": m, "w": 0, "h": 0, "ext": "png"}
+        elif x.lower().endswith(Y.PICTURE): f["pictures"][n] = uri(x)
         else:
             i = W.probe(x); z = min(1, 1280 / max(i["width"], i["height"])); w, h = round(i["width"] * z / 2) * 2, round(i["height"] * z / 2) * 2; to = os.path.join("clips", n); q = os.path.join(d, to)
             m = len(glob.glob(os.path.join(glob.escape(q), "*.jpg"))) if os.path.isdir(q) and os.path.getmtime(q) > os.path.getmtime(x) else Y.pictures_of(d, x, to, w, h); f["clips"][n] = {"folder": "../" + to.replace("\\", "/"), "n": min(m, FPS * 60), "w": w, "h": h}
@@ -344,7 +372,7 @@ def taken(seat, t, f, k, have):
         if seat == "stickers" and "need" in o:
             a, b = o.get("from"), o.get("to")
             if not (num(a) and num(b) and 0 <= a < b <= end + .1) or len(str(o["need"]).split()) < 2: bad.append(f"{w}: a need says what is missing, from and to"); continue
-            out["needs"].append({"need": str(o["need"])[:200], "kind": "clip" if o.get("kind") == "clip" else "picture", "from": a, "to": b, "why": why, "piece": o.get("piece") if o.get("piece") in P else None}); continue
+            out["needs"].append({"need": str(o["need"])[:200], "kind": "clip" if o.get("kind") == "clip" else "picture", "from": a, "to": b, "why": why, "piece": o.get("piece") if o.get("piece") in P else None, "with": o["with"] if isinstance(o.get("with"), dict) else {}}); continue
         p = P.get(o.pop("piece", None))
         if not p: bad.append(f"{w}: it names no piece of your kit; there are: {', '.join(P) or 'none'}"); continue
         if seat == "animation":
@@ -385,7 +413,7 @@ def logs(seat, own, M, f):
 def grid(f): return sorted({round(n * .5 + .25, 2) for n in range(int(f["seconds"] * 2))})
 ONLY = "Answer only with the lines that change or are new; a line with the same slot or id takes the place of the old one, {\"drop\": \"<its id>\"} takes one away. Every other line stays as it is; do not write it again."
 def lay(job, maker):
-    import flow_work as FW
+    import finds, flow_work as FW
     seat = job.agent["id"]; i, k = way(job); d, f = Y.home(job), Y.film_of(job); unpack(d); before = [s for s in FIRST if s != seat and f"{s}_places" in job.used]; have = materials(job); own = kept(d, seat); P = [p for p in k["pieces"] if p["seat"] == seat]; turns = [s["from"] for s in f["slots"][1:]]; os.makedirs(os.path.join(d, "calls"), exist_ok=True); file = os.path.join(d, "calls", seat + ".json")
     mark = hashlib.sha1(json.dumps([f["slots"], f["words"], f["mark"], i, sorted(have) if seat == "stickers" else []]).encode()).hexdigest()
     def new(o): form = lambda c: json.dumps([c["piece"], c["from"], c["to"], c["o"]], sort_keys=True); was = {form(c) for c in own.get("calls") or []}; return [c for c in o.get("calls") or [] if form(c) not in was]
@@ -407,6 +435,7 @@ def lay(job, maker):
     if seat == "stickers": text.append("WHAT LIES IN THE PROJECT'S MATERIALS (their names; the picture shows them)\n" + ("\n".join(f"- {n}{' (a clip)' if not x.lower().endswith(Y.PICTURE) else ''}" for n, x in have.items()) or "nothing yet"))
     note = lambda x: "- " + (f"at {x['at']} s: " if x.get("at") is not None else "") + str(x.get("text") or x.get("problem")) + (f" What to do: {x['fix']}" if x.get("fix") else "")
     if own.get("answer"): text.append("WHAT YOU LAID BEFORE\n" + own["answer"])
+    if seat == "stickers" and (w_ := finds.told(d, project_of(job), own.get("needs") or [])): text.append("WHAT CAME OF YOUR NEEDS (code lays what was found, exactly where the need says. To have one elsewhere, smaller or with another light, write its need again with the same seconds and the same words and other values under \"with\"; never lay the found picture yourself for the same moment)\n" + w_)
     if job.problems: text.append("THE WORKFLOW REVIEWER SENDS THIS BACK\n" + "\n".join(map(note, job.problems)))
     text += FW.standing(job)
     if job.notes: text.append("THE USER'S NOTE\n" + "\n".join(map(note, job.notes)))
@@ -444,7 +473,7 @@ def shown(job, d, have):
     return [Y.sheet(d, C[q:q + 40], 5, 290, f"materials {q // 40 + 1}") for q in range(0, len(C), 40)]
 
 # ---------- after the makers ----------
-def makers(job): return [s for s in MAKERS if s in job.run.A]
+def makers(job): return [s for s in (*MAKERS, "finder") if s in job.run.A]
 def fit(job):
     """what code finds when everything lies together: for the workflow reviewer, before it reads the logs"""
     i, k = way(job); d = Y.home(job); unpack(d); f = safe.read_json(os.path.join(d, "film.json")); g = together(job, d, f, k, makers(job)); page = stage(d, g, codes(job, i, g), "page"); _, said, M = seen(d, g, page, [], "fit", grid(f)); bad = [f"the page said: {x[:200]}" for x in said][:8] + faults(g, M, None, [s["from"] for s in f["slots"][1:]]); L = [c for c in g["calls"] if c["id"] == "captions"]

@@ -4,6 +4,8 @@ description: How an agent looks ONLINE for one resource a video lacks (a font, a
 ---
 # Finding one resource online
 
+**Stickers, memes, reaction clips and pictures of a video in a seat workflow are NOT for this skill (since 29 December 2026): the Finder of the app brings them (`engine/finds.py`; `for the builders/notes/REPORT 3, THE FINDER.md`), with the owner's word that there is no restriction on their kind. What follows holds for the shared database, for fonts and for sounds.**
+
 **The order, always:** 1. our database (`python engine/flow_tools_resources.py find "plain words"`), 2. the user's own things, 3. draw it yourself from simple forms, 4. only then this skill. What is found belongs to THAT ONE VIDEO.
 
 ## Where you may look
