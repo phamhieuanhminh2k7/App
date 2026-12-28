@@ -1,0 +1,7 @@
+[
+  {"id": "places", "name": "Places and passages", "work": "The ground of every scene (a graded clip, a white wall, a doorway into a hall full of people), how the camera moves in it, and the passage from each scene to the next. Needed at every moment; works first.", "z": 10, "after": []},
+  {"id": "man", "name": "The man at the microphone", "work": "The speaking man cut out of his clip: where he stands, how large, in colour or in black and white with a white line round him. Needed wherever he is seen; keeps his lips on the voice.", "z": 40, "after": ["places"]},
+  {"id": "things", "name": "Photographs and people", "work": "What shows the thing a word names: small living photographs out of the clips, black figures and crowds that gather, a simple drawn thing when no clip has it. Needed at words that name something one can see.", "z": 30, "after": ["places", "man"]},
+  {"id": "words", "name": "Words on the picture", "work": "Large words behind the man's head or over a place, labels that open with the voice and roll to the next word, the band with the running sentence. Needed at nearly every moment, each word at the second it is said.", "z": 35, "after": ["places", "man", "things"]},
+  {"id": "light", "name": "Light and grain", "work": "What makes all layers one photograph: darker edges, coloured light from a side, a glow, the film grain over everything. Needed through the whole film; works last.", "z": 60, "after": ["places", "man", "things", "words"]}
+]

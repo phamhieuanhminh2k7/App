@@ -109,6 +109,7 @@ LEAN = "\n\nYou have no tools. Answer with only what the message asks for, no pr
 class Worker:
     """a small Claude Code that stays open, so it can be asked again without learning everything anew"""
     def __init__(self, who, a, server, program, heard):
+        self.told_who, self.told_model, self.told_effort, self.told_system = who, a["model"], a["effort"], a["prompt"]      # for the record (engine/record.py)
         self.heard, self.worth, self.use, self.last = heard, 0.0, {"new": 0, "read": 0, "out": 0}, ""; self.settled, self.parts, self.part = (0.0, dict(self.use)), {}, None; tools = ["mcp__editor__" + t for t in a["tools"]]
         lean, cache = bool(a.get("lean")), bool(a.get("cache"))              # lean: one question, one text back, no tools (engine/flow_work.py)
         mcp = {"mcpServers": {"editor": {"command": sys.executable.replace("pythonw.exe", "python.exe"), "args": [os.path.join(HERE, "tools.py")], "env": {"EDITOR_APP": server[0], "EDITOR_KEY": server[1], "EDITOR_WHO": who, "EDITOR_TOOLS": ",".join(a["tools"])}}} if tools else {}}
@@ -140,7 +141,13 @@ class Worker:
         for l in self.p.stderr:
             if l.strip(): self.last = l.strip()[:300]
     def ask(self, text, pictures=()):
-        """-> what it answered at the end. Raises when it could not work"""
+        """-> what it answered at the end, and one line in the record (engine/record.py). Raises when it could not work"""
+        import record
+        t0, before, pictures = time.time(), (self.worth, dict(self.use)), list(pictures); got, bad = "", ""
+        try: got = self._ask(text, pictures); return got
+        except BaseException as e: bad = repr(e)[:300]; raise
+        finally: record.call(self, text, pictures, got, bad, t0, before)
+    def _ask(self, text, pictures=()):
         c = [{"type": "text", "text": text}] + [{"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": base64.b64encode(b).decode()}} for b in pictures]
         try: self.p.stdin.write(json.dumps({"type": "user", "message": {"role": "user", "content": c}}, ensure_ascii=False) + "\n"); self.p.stdin.flush()
         except OSError: raise RuntimeError(self.last or "it could not be started")
@@ -157,7 +164,7 @@ class Worker:
                 if o.get("is_error"): raise RuntimeError(str(o.get("result") or o.get("subtype"))[:300])
                 return o.get("result") or ""
             self.count(o)
-            if o.get("type") != "stream_event": self.heard(o)
+            if o.get("type") != "stream_event": import record; record.heard(self, o); self.heard(o)
         self.reckon(); raise RuntimeError(self.last or "it stopped")
     def count(self, o):
         """what the answer has used so far, message by message: the sum of Claude Code comes only with its end, and an agent that is stopped never gets there. The end puts the exact sum in its place"""

@@ -1,7 +1,7 @@
 # The video app (`D:\Claude\App`)
 
 Read this instead of reading the app. Keep it current: when you change something it describes, change the line here in the
-same piece of work, and move the date. Last brought up to date: 2026-12-27 (the two versions merged: `build-2` now holds "only when named" and is the main version).
+same piece of work, and move the date. Last brought up to date: 2026-12-28 (the night of 28 December: who tells whom); before that 2026-12-27 (the two versions merged: `build-2` now holds "only when named" and is the main version).
 
 The owner is not a programmer: plain words, short, results as pictures. He designs the app; discuss before big building.
 **If you are Claude talking with the owner, read `USER.md` beside this file (a short index) and the three files it names under `for the builders/the owner/` before you answer him or design anything**:
@@ -166,6 +166,14 @@ The owner's word of the day: everything is made and tried INSIDE the app, in his
 | `design\` | the clickable mock the owner approved (`index.html`) and its pictures |
 | `cache\short-log\REAL BUILD.md` | the brief of the build: the owner's words, the model, the messages between pages and engine |
 | `for the builders/notes/` (`REPORT.md`, `WORKFLOW LOG.md`, `MODEL NOTES.md`, `NEXT MORNING.md`, `BACKEND HANDOVER.md`) | long history; read only the part you need |
+
+## 28 December 2026: how Opus, Sonnet and Haiku talk to each other (`research\inside the app\who tells whom\REPORT.md`)
+One piece of 25 seconds made again and again: by one Opus, by Opus over Sonnets, by Opus over Sonnet managers over Haikus. The owner has judged none of the films; nobody has seen them move or heard them.
+- **The boxes**: `engine\flow_tools_piece.py` (the tools `piece_...`), `piece_team.py` (plan, questions, one Sonnet a layer, the checks, the reviewer, old against new), `piece_crew.py` (a manager writes jobs, Haikus build, code runs each; **no Sonnet ever writes a piece**, his word), `piece_work.py`, `bench_piece.py`; their texts: `engine\kinds\piece\`. The projects "Intro Piece ..." and "Load test" in `skills\`. What such a project does differently stands in its resource "way" as lines (`way:`, `plan form:`, `managers:`, `takes:`, `same plan as:` ...).
+- **The record** (`engine\record.py`): every call of any block goes to `cache\record\<video>\` (the whole text it got, what it gave, credits, seconds), beside every check, review and the models' own reasons. `tools\logs.py` in the report's folder makes plain files of it.
+- `engine\by_hand.py` lets a Claude chat answer the app's calls when Claude Code is not signed in; off while `cache\by hand\OFF` exists.
+- `flow_work.plain(..., cache=True)`: several workers share one long system text, paid once.
+- `piece_load.py`: measures how much one Haiku can carry.
 
 ## The free checks (no model, nothing paid)
 **`python tools\check_all.py`** runs all of them one after the other (about half an hour), one line each: passed, failed, skipped with the reason. A new `tools\test_*` is taken in by itself. The last line is ALL GREEN or NOT GREEN. It also says whether anything in the real

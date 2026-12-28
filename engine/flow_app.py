@@ -16,7 +16,9 @@ class Flows:
     def __init__(self, app): self.app, self.runs, self.shows, self.guard, self.chats, self.tests = app, {}, {}, threading.RLock(), {}, {}; self.learners, self.trials = {}, set(); self.grower = flow_grow.Grower(self); self.did = {}; self.saved, self.saving = {}, threading.Lock()
     address = property(lambda s: s.app.address); key = property(lambda s: s.app.key)
     # ---------- what a run needs of the app ----------
-    def worker(self, who, a, heard): return supplier.Worker(who, a, (self.app.address, self.app.key), heard) if supplier.is_gpt(a["model"]) else crew.Worker(who, a, (self.app.address, self.app.key), program(), heard)
+    def worker(self, who, a, heard):
+        if os.environ.get("BY_HAND") == "1": import by_hand; return by_hand.Worker(who, a, (self.app.address, self.app.key), None, heard)      # engine/by_hand.py: only when the app was started so
+        return supplier.Worker(who, a, (self.app.address, self.app.key), heard) if supplier.is_gpt(a["model"]) else crew.Worker(who, a, (self.app.address, self.app.key), program(), heard)
     def show(self, run):
         """the run's own project, read as it is now: the open one, or one of its own beside it"""
         path = os.path.join(run.folder, "project.json"); s = self.app.show

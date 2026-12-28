@@ -1,0 +1,638 @@
+{
+ "resources": [
+  {
+   "id": "reference",
+   "name": "Reference piece",
+   "type": "variable",
+   "kind": "text",
+   "gate": false,
+   "about": "the film whose level is wanted",
+   "x": 0,
+   "y": 60,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "material",
+   "name": "Free footage",
+   "type": "variable",
+   "kind": "text",
+   "gate": false,
+   "about": "clips, figures and letters from free sources",
+   "x": 0,
+   "y": 230,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "handed_down",
+   "name": "Handed down",
+   "type": "variable",
+   "kind": "text",
+   "gate": false,
+   "about": "skills, kit and style by the Opus of step 1",
+   "x": 0,
+   "y": 400,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "way",
+   "name": "Way of ordering",
+   "type": "variable",
+   "kind": "text",
+   "gate": false,
+   "about": "how the orchestrator writes its orders",
+   "x": 0,
+   "y": 570,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "plan",
+   "name": "Plan and orders",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "what every moment shows and who makes which part",
+   "x": 1040,
+   "y": 60,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "log_places",
+   "name": "Places and passages: where it stands",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "the layer and its change log, measured by code",
+   "x": 3120,
+   "y": 60,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "log_man",
+   "name": "The man at the microphone: where it stands",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "the layer and its change log, measured by code",
+   "x": 3120,
+   "y": 230,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "log_things",
+   "name": "Photographs and people: where it stands",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "the layer and its change log, measured by code",
+   "x": 3120,
+   "y": 400,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "log_words",
+   "name": "Words on the picture: where it stands",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "the layer and its change log, measured by code",
+   "x": 3120,
+   "y": 570,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "log_light",
+   "name": "Light and grain: where it stands",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "the layer and its change log, measured by code",
+   "x": 3120,
+   "y": 740,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "stills",
+   "name": "Stills beside the reference",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "three of every moment",
+   "x": 4160,
+   "y": 60,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "review",
+   "name": "What was sent back",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "faults named by the reviewer, mended by the agents",
+   "x": 5200,
+   "y": 60,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "video",
+   "name": "The film",
+   "type": "made",
+   "kind": "video",
+   "gate": false,
+   "about": "with the reference's own sound",
+   "x": 6240,
+   "y": 60,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "sheet",
+   "name": "Side by side",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "one pair for every second",
+   "x": 6240,
+   "y": 230,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "seen",
+   "name": "Seen by code",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "standstills, wrong pictures",
+   "x": 6240,
+   "y": 400,
+   "asked_by": null,
+   "view": null
+  }
+ ],
+ "agents": [
+  {
+   "id": "lead",
+   "name": "Orchestrator",
+   "kind": "one",
+   "model": "opus",
+   "reads": [
+    "reference",
+    "material",
+    "handed_down",
+    "way"
+   ],
+   "fixed": [],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "plan the film",
+      "write an order for every agent it needs"
+     ],
+     "gives": [
+      "plan"
+     ],
+     "after": null,
+     "tool": "piece_lead"
+    }
+   ],
+   "crew": null,
+   "tool": null,
+   "breaks": "retry_once",
+   "finds": null,
+   "instructions": "You are the orchestrator of a short piece of video that is made anew with free footage: the words, the sound and the feeling of the reference stay, the picture is made by your agents. Under you work agents with one kind of work each. They are smaller models: good craftsmen who do what stands in their order, see none of each other's work while they make it, and cannot guess what you had in mind. You decide what every moment shows and who makes which part of it; they decide how it is built.\n\n- The words and the feeling lead. A picture exists because a sentence needs it: it shows what is being said, at the word that says it.\n- The level is the reference's: its layers, light, letters, density, how things arrive, settle and leave, its rhythm. Not its pictures one by one: you have other footage, so find the picture that says the sentence with what you have.\n- Call only the agents the film needs, and in a moment only those the moment needs.\n- The man at the microphone stands for the speaker. His lips will not fit the words; that is known.\n- You make nothing that is heard.\n",
+   "examples": [],
+   "checks": [],
+   "rules": [],
+   "x": 520,
+   "y": 60,
+   "back": [],
+   "waits": [],
+   "gets": [],
+   "tools": null,
+   "effort": "high",
+   "sees": [],
+   "mender": null
+  },
+  {
+   "id": "places",
+   "name": "Places and passages",
+   "kind": "one",
+   "model": "sonnet",
+   "reads": [
+    "plan"
+   ],
+   "fixed": [],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "The ground of every scene (a graded clip, a white wall, a doorway into a hall full of people), how the camera moves in it, and the passage from each scene to the next. Needed at every moment; works fi"
+     ],
+     "gives": [
+      "log_places"
+     ],
+     "after": null,
+     "tool": "piece_agent"
+    }
+   ],
+   "crew": null,
+   "tool": null,
+   "breaks": "retry_once",
+   "finds": null,
+   "instructions": "# Places and passages\n\nYou make what lies behind everything and you own the passages. All others put their things on your ground and lose them at your passages, so your seconds are the frame of the film.\n\n**Before you begin you must know** (from the orchestrator): the scenes with begin and end in seconds, the idea of each in half a sentence, what stands in front of it (the man, large words, photographs, nothing), which clips there are and what is seen in them.\n\n**Step by step**\n1. Write the passages first: one for each change of scene, at the second the plan names. A passage begins about 0.3 s BEFORE the first word of the new scene is said, so that the word falls on a picture that is already open.\n2. One ground for each scene, `from` = the second of its passage exactly (the first scene: 0). No `to`. A scene without a ground shows the old one until the passage is over and then black.\n3. Choose by what stands in front. The man in the studio: a clip with depth, `still: true`, `look: 'dim'`, `blur` 5 to 8. The running band: `look: 'olive'`, `blur` 14 to 16. Large words over a place: the clip sharp, `look: 'warm'`, and `crop` or `zoom` so that a calm dark part lies under the words. Figures and the man in black and white: `K.wall`. \"Many come into my room\": `K.doorway`.\n4. Give every ground one movement. The opening of the film: `zoom` from 1.12 to 1.02 in 0.9 s and `light` from 1.6 to 0.8, then slowly on. Everywhere else 1 to 1.05 over the scene.\n5. Change the kind of passage: `round` for \"now imagine\", `slit` out of the band, `fade` for a return to something known (0.7 to 0.9 s), `cut` only on a hard word.\n\n**What went wrong and what cured it**\n- A bare clip as a scene looked like bought footage. Cured by grading (less colour, warmer, darker corners), cropping and a moving camera, all three.\n- The bedroom had a picture on its wall exactly where the words came: the words could not be read. Look at what lies under the words; crop it away or choose another second of the clip.\n- The camera through the doorway began too late and was too even. It has to stand almost still for 0.4 s, cover most of the way in 0.6 s and end softly; `K.doorway` does it if you give it at least 1.2 s before the next passage and set `out` so that the hall is open when the word \"people\" is said (about 1 s after `out`).\n- People inside the door opening looked like slabs. Leave the opening empty: the bright room in it is the point.\n- A lamp in a clip shines only if it is the brightest spot: give the doorway `glow` at the lamps.\n- `out` too close to `from`: nobody understands the room. It needs 1 to 1.4 s alone.\n\n**It is good when** each scene is recognised in a quarter of a second without any word; two scenes that follow each other differ in brightness or colour at first sight; the ground is never the brightest thing where a word or a face stands; no edge of a picture is ever seen at the border; the last picture before a passage and the first after it both make a good still.\n\nExample:\n```js\nLAYER(\"places\", (box, K) => K.all(\n  K.passage({at: 2.8, kind: 'round', dur: 0.65}),\n  K.clip(box, {src: 'woman_cleans_face', from: 0, still: true, start: 0.5, look: 'dim', blur: 6, zoom: [[0, 1.12], [0.9, 1.02], [3.4, 1.05]], light: [[0, 1.6], [0.8, 0.85]], name: 'studio'}),\n  K.doorway(box, {src: 'bedroom_lamps', from: 2.8, out: 4.0, glow: [[780, 330, 300]], name: 'bedroom'})\n));\n```\n",
+   "examples": [],
+   "checks": [],
+   "rules": [],
+   "x": 2600,
+   "y": 60,
+   "back": [],
+   "waits": [],
+   "gets": [],
+   "tools": null,
+   "effort": "medium",
+   "sees": [],
+   "mender": null
+  },
+  {
+   "id": "man",
+   "name": "The man at the microphone",
+   "kind": "one",
+   "model": "sonnet",
+   "reads": [
+    "plan",
+    "log_places"
+   ],
+   "fixed": [],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "The speaking man cut out of his clip: where he stands, how large, in colour or in black and white with a white line round him. Needed wherever he is seen; keeps his lips on the voice."
+     ],
+     "gives": [
+      "log_man"
+     ],
+     "after": null,
+     "tool": "piece_agent"
+    }
+   ],
+   "crew": null,
+   "tool": null,
+   "breaks": "retry_once",
+   "finds": null,
+   "instructions": "# The man at the microphone\n\nYou place the one who speaks. He is why a stranger believes the film: his lips must be on the voice and he must stand IN the place, not on it.\n\n**Before you begin you must know**: in which stretches he is seen; for each stretch the second of HIS CLIP that belongs to its first second (the plan gives it; if the piece's voice is the voice of the clip from its beginning, `start` = `from`); which side the words stand on; whether the scene is in colour or in black and white. From the finished places: the seconds of the passages and what ground he stands on.\n\n**Step by step**\n1. One `K.man` for each stretch. `from` = the second of the passage that opens it; the passage brings him in, so he needs no arriving of his own. If he is seen across a passage without a break, write ONE call with `through: true` and a `to`: he then stands while the world changes round him. Two calls would make him half transparent in the middle of the passage.\n2. Size: with words behind the head 0.88 to 0.9; alone in the white scene 0.93 to 1; never below 0.75, he becomes a sticker.\n3. Place: middle (x 600 to 640) when words or figures stand on both sides; x 880 to 900 when a quiet scene has its words at the left. Move him there with keys over 1.2 to 1.4 s, starting when the new thought starts.\n4. Give him the camera of the ground, stronger: `size` 1.05 down to 0.89 in the first 0.85 s of the film, then up by 0.025 over the stretch. Near things move more than far ones; that alone makes depth.\n5. The white scene: `grey` 1 and `line` 1. Going back to colour: `line` to 0 in 0.5 s, `grey` to 0 in 0.7 s, both on the passage.\n\n**What went wrong and what cured it**\n- He was as dark as his ground and sank into it. `light` 1.3 in the dark studio; the kit makes him brighter still when he is grey.\n- In grey the holes of the cut-out in his hair showed white. The kit closes them by itself when `grey` is above 0; do not use a CSS filter of your own for grey.\n- The microphone of the clip hid his mouth's side and was cut badly; the kit leaves it out and draws microphone and arm again. So keep `mic: true`; without it there is a cut edge at his side.\n- A wrong `start` is not seen in stills. Work it out twice: `start` + (second of a word - `from`) must be the second at which the clip says that word.\n- His hands are never in the picture. Do not promise gestures; if a stretch is longer than 4 s, let him move (x or size) or leave the change to words and figures.\n\n**It is good when** he is the brightest and sharpest thing beside the word being said; nothing cuts his head at the top (his hair stays below y 30, unless he comes near on purpose); he is never half transparent; he is larger than any figure behind him.\n\nExample:\n```js\nLAYER(\"man\", (box, K) => K.all(\n  K.man(box, {from: 0, start: 0, x: 594, size: [[0, 1.04], [0.85, 0.885], [3.4, 0.91]], name: 'man in the studio'}),\n  K.man(box, {from: 10.7, to: 24.9, through: true, start: 2.7, x: [[17.1, 640], [18.5, 892]], size: [[10.7, 1.17], [11.7, 1.17], [12.2, 0.93], [17, 0.96]], grey: [[17.1, 1], [17.8, 0]], line: [[17.1, 1], [17.6, 0]], name: 'man'})\n));\n```\n",
+   "examples": [],
+   "checks": [],
+   "rules": [],
+   "x": 2600,
+   "y": 230,
+   "back": [],
+   "waits": [],
+   "gets": [],
+   "tools": null,
+   "effort": "medium",
+   "sees": [],
+   "mender": null
+  },
+  {
+   "id": "things",
+   "name": "Photographs and people",
+   "kind": "one",
+   "model": "sonnet",
+   "reads": [
+    "plan",
+    "log_places",
+    "log_man"
+   ],
+   "fixed": [],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "What shows the thing a word names: small living photographs out of the clips, black figures and crowds that gather, a simple drawn thing when no clip has it. Needed at words that name something one ca"
+     ],
+     "gives": [
+      "log_things"
+     ],
+     "after": null,
+     "tool": "piece_agent"
+    }
+   ],
+   "crew": null,
+   "tool": null,
+   "breaks": "retry_once",
+   "finds": null,
+   "instructions": "# Photographs and people\n\nYou show what a word names, at the second it is said. Nothing of yours is decoration: if you cannot say which word a thing belongs to, leave it out.\n\n**Before you begin you must know**: the words with their seconds, and which of them the plan gives to you with the idea (a photograph, figures, a drawn thing); the clips and at which second of each clip what is seen; from the finished places and the man: the passages, where his head is, whether a band runs through (its middle and height); where the words will stand.\n\n**Photographs**\n1. One for each thing that is named, `from` = the second of its word minus 0.05. Several in a row: 0.25 to 0.9 s apart, on the words, never evenly.\n2. Choose crop and second so that ONE thing fills the photograph: a hand under the tap, a brush in powder. Seen for one second at 230 px, a whole room is mud. Crop at least 280 px wide.\n3. Places: around the band, half over its edge, by turns above and below, left and right: (300,178) (905,590) (262,520) (1085,262) (742,150) (552,602) are proven. Never two that touch; never over the middle of the band, where the word being said is lit (x 400 to 720).\n4. They must lie above the band: put them in a layer of their own with z 37.\n5. The same clip twice only with another crop and a second at least 1.5 s away.\n6. Grey clips: `look: 'cold2warm'`; all others 'photo'. No clip shows the thing: take what stands beside it (a tap for \"brushed your teeth\") or draw it with `K.draw`, simple, dark, two or three shapes. Never a clip that shows something else.\n\n**People**\n1. White scene: two stand there from the start, one on each side, then the number grows with the sentence. `K.crowd` with `gather` from the first word about them to the word that ends the thought: for \"a hundred people\" 18 to 24. Less looks like a queue, more like a wall.\n2. `keep` = his x - 250 and x + 260. Nobody behind his head: a black figure at his hair eats the white line round him.\n3. Single persons that matter: `K.figure`, h 400 to 430, head at y 196 to 216, feet between 610 and 640. Nearer = larger AND feet lower.\n4. Do not let the same shape stand beside itself; mirror it or take another.\n\n**What went wrong and what cured it**\n- Outline drawings alone looked like icons. Half of the near ones are now cut out of real footage (the shapes from behind); the kit mixes them.\n- An orange rim round people in warm light: came from lightening half-transparent edges. Use `tone`, no filter of your own.\n- All arrived at once: dead after one second. Spread the arrivals over the whole sentence.\n- Photographs that only faded in looked like a slide show. They spring from 0.4 to full size; the kit does it, do not add anything.\n\n**It is good when** the sound is off and one still guesses the word; at every second something of yours has arrived less than a second ago, or nothing of yours is meant to be there; nothing lies over his face or over a word; the picture has a rest somewhere, one side or corner without a thing.\n\nExample:\n```js\nLAYER(\"things\", (box, K) => K.all(\n  K.photo(box, {src: 'tap_water', from: 7.68, start: 0.4, crop: [330, 60, 560, 470], look: 'cold2warm', x: 300, y: 178, name: 'tap'}),\n  K.photo(box, {src: 'makeup_brush', from: 9.86, start: 6.2, crop: [560, 40, 520, 420], x: 742, y: 150, h: 190, name: 'brush'})\n), 37);\nLAYER(\"things\", (box, K) => K.crowd(box, {from: 10.7, count: 20, gather: [12.2, 15], keep: [390, 900]}));\n```\n",
+   "examples": [],
+   "checks": [],
+   "rules": [],
+   "x": 2600,
+   "y": 400,
+   "back": [],
+   "waits": [],
+   "gets": [],
+   "tools": null,
+   "effort": "medium",
+   "sees": [],
+   "mender": null
+  },
+  {
+   "id": "words",
+   "name": "Words on the picture",
+   "kind": "one",
+   "model": "sonnet",
+   "reads": [
+    "plan",
+    "log_places",
+    "log_man",
+    "log_things"
+   ],
+   "fixed": [],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "Large words behind the man's head or over a place, labels that open with the voice and roll to the next word, the band with the running sentence. Needed at nearly every moment, each word at the second"
+     ],
+     "gives": [
+      "log_words"
+     ],
+     "after": null,
+     "tool": "piece_agent"
+    }
+   ],
+   "crew": null,
+   "tool": null,
+   "breaks": "retry_once",
+   "finds": null,
+   "instructions": "# Words on the picture\n\nThe words lead this kind of film. You do not write subtitles: you choose the few words that carry the thought, make them large, and let them come exactly when they are said.\n\n**Before you begin you must know**: every word with its second; which words the plan wants to see, and which of them is the point of each scene; the passages; the finished places of the man (his `x`, his size) and of photographs and figures.\n\n**Step by step**\n1. For each scene choose ONE loud line (1 to 3 words) and at most two quiet ones. What is neither is not shown.\n2. Copy the seconds of the words out of the list, one for each word of the text, into `at`. Count: three words, three numbers. Never invent one, never round to tenths.\n3. Take the sort:\n   - Behind the head (studio): `K.words`, font 'wide', size 85, white, hot, `glow: 1`, in the main layer (z 35 lies behind him). Two words: two calls, the left one `align: 'left', x: 54`, the right one `align: 'right', x: 1226`, so that the head stands between them.\n   - Over a place: `K.words`, 'tall', 105 to 125, and the second half of the sentence 56 below it.\n   - The connecting words before and after the loud one: `K.label`, orange, on the same edge, 120 px above or 25 px below the loud word.\n   - A list of things (\"brushed, washed, put on\"): `K.band` with the whole sentence, every word in it.\n   - One statement that changes (\"a report, a message\"): one `K.label` with `then`, not several labels.\n   - The point of the film: 'serif' in an orange label, once.\n4. Labels lie in front of the man: write them in a second LAYER with z 50.\n5. Two lines: y of the second = y of the first + its size + 30.\n6. No `to` when the line may leave with the scene. Give a `to` when the next line takes its place: 0.05 s before the next one's first word.\n\n**What went wrong and what cured it**\n- Words that came as a block, a moment late, made the film feel like a presentation. Letter by letter and on the voice cured it; the kit starts 0.04 s before the second you give, so give the true second.\n- White words over a bright wall could not be read. Cream with the dark shadow, larger, or ask for nothing: move them to the dark part of the ground.\n- The band's edge cut the lower line of the scene before. Before a band the lines stand above y 280.\n- A label over his mouth: labels in front of him begin at y 520.\n- Rolling labels that rolled late: `then` carries the second of the new word itself.\n- A text wider than `max` is made smaller silently: 'tall' at 105 holds about 20 letters with the spaces, at 125 about 17, at 56 about 38; 'wide' at 85 about 13.\n\n**It is good when** the loud words alone, read one after the other, tell the film; at any moment there are at most two sizes and one label; each word can be read for at least 0.6 s after its last letter; no word is hidden by more than one letter; switching the sound on and off, the words fall on the voice.\n\nExample:\n```js\nLAYER(\"words\", (box, K) => K.all(\n  K.words(box, {text: 'YOUR', at: [0.5], font: 'wide', size: 85, align: 'left', x: 54, y: 249, color: K.COLOR.white, hot: K.COLOR.hot, glow: 1}),\n  K.words(box, {text: 'PHONE', at: [0.8], font: 'wide', size: 85, align: 'right', x: 1226, y: 249, color: K.COLOR.white, hot: K.COLOR.hot, glow: 1})\n));\nLAYER(\"words\", (box, K) => K.label(box, {text: \"DON'T LOOK AT\", at: [0.04, 0.38, 0.55], x: 58, y: 162}), 50);\n```\n",
+   "examples": [],
+   "checks": [],
+   "rules": [],
+   "x": 2600,
+   "y": 570,
+   "back": [],
+   "waits": [],
+   "gets": [],
+   "tools": null,
+   "effort": "medium",
+   "sees": [],
+   "mender": null
+  },
+  {
+   "id": "light",
+   "name": "Light and grain",
+   "kind": "one",
+   "model": "sonnet",
+   "reads": [
+    "plan",
+    "log_places",
+    "log_man",
+    "log_things",
+    "log_words"
+   ],
+   "fixed": [],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "What makes all layers one photograph: darker edges, coloured light from a side, a glow, the film grain over everything. Needed through the whole film; works last."
+     ],
+     "gives": [
+      "log_light"
+     ],
+     "after": null,
+     "tool": "piece_agent"
+    }
+   ],
+   "crew": null,
+   "tool": null,
+   "breaks": "retry_once",
+   "finds": null,
+   "instructions": "# Light and grain\n\nClips, a cut-out man, drawn walls and flat strips come from five hands. You lay one light and one grain over them, so that a stranger believes one camera saw it all. You are the last; what you do should be missed when it is taken away, and not noticed when it is there.\n\n**Before you begin you must know**: the scenes with their seconds and their passages; for each scene its feeling and whether its ground is dark, warm or white; where the words and his face stand (from the finished places); where a lamp or a window is in the ground.\n\n**Step by step**\n1. The grain first: one `K.grain` in a layer of its own with z 90, from the first picture to the last. In a white scene lower it to 0.05 with keys.\n2. For each scene one `edges`: 0.55 to 0.65 in dark and warm places, 0.1 to 0.15 in the white scene, none above 0.7. `from` = the second of its passage; it goes with the scene.\n3. A quiet or serious scene: `side` in brown #46200a from the side where the words stand, `amount` 0.9, `soft` 0.8. It is also what makes the words readable; begin it before their first word. Put it in a layer with z 20, UNDER the words and the man, or it will dull both.\n4. A lamp in the ground: one `glow` in #ff9a46, r 260 to 420, amount 0.15 to 0.3, also z 20, over the lamp and nowhere else.\n5. Then stop. Two lights in a scene are enough.\n\n**What went wrong and what cured it**\n- Corners darkened too much ate the labels at the edge. Words within 100 px of the border: `edges` at most 0.45.\n- The dark side over the man turned his face to mud. Under him (z 20), and `reach` no farther than his shoulder (his x - 100).\n- Coloured light in the white scene made it look dirty. No colour there.\n- Light that was switched on with the scene was seen as an effect. Let it come over 0.5 to 0.8 s, except with a passage, which brings it by itself: then `soft: 0`.\n- A grain that stood still looked like dirt on the glass; above 0.08 it looked like an old television.\n\n**It is good when** in every scene the eye goes first to the word or the face; blacks are brown, not grey and not blue; the cut-out man and his ground seem lit by the same lamp; with your layer off the same picture looks cheaper, and nobody can say why.\n\nExample:\n```js\nLAYER(\"light\", (box, K) => K.all(\n  K.light(box, {from: 0, kind: 'edges', amount: 0.6, soft: 0}),\n  K.light(box, {from: 2.8, kind: 'edges', amount: 0.55, soft: 0})\n));\nLAYER(\"light\", (box, K) => K.light(box, {from: 17.5, kind: 'side', side: 'left', color: '#46200a', amount: 0.9, reach: 860, soft: 0.8}), 20);\nLAYER(\"light\", (box, K) => K.grain(box, {amount: 0.06}), 90);\n```\n",
+   "examples": [],
+   "checks": [],
+   "rules": [],
+   "x": 2600,
+   "y": 740,
+   "back": [],
+   "waits": [],
+   "gets": [],
+   "tools": null,
+   "effort": "medium",
+   "sees": [],
+   "mender": null
+  },
+  {
+   "id": "join",
+   "name": "All layers together",
+   "kind": "tool",
+   "model": null,
+   "reads": [
+    "log_places",
+    "log_man",
+    "log_things",
+    "log_words",
+    "log_light"
+   ],
+   "fixed": [],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "put all layers on one stage, measure them, take stills"
+     ],
+     "gives": [
+      "stills"
+     ],
+     "after": null
+    }
+   ],
+   "crew": null,
+   "tool": "piece_join",
+   "breaks": "retry_once",
+   "finds": null,
+   "instructions": "",
+   "examples": [],
+   "checks": [],
+   "rules": [],
+   "x": 3640,
+   "y": 60,
+   "back": [],
+   "waits": [],
+   "gets": [],
+   "tools": null,
+   "effort": "high",
+   "sees": [],
+   "mender": null
+  },
+  {
+   "id": "eye",
+   "name": "Reviewer",
+   "kind": "one",
+   "model": "sonnet",
+   "reads": [
+    "stills"
+   ],
+   "fixed": [],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "look at the stills, name the faults and whose they are, have them mended"
+     ],
+     "gives": [
+      "review"
+     ],
+     "after": null,
+     "tool": "piece_eye"
+    }
+   ],
+   "crew": null,
+   "tool": null,
+   "breaks": "retry_once",
+   "finds": null,
+   "instructions": "You see a short piece of video for the first time, in stills: always the reference above (the level that is wanted, with the same words) and ours below, made with other footage by several agents, each with one layer. Whoever made it is not present. You say what is wrong and whose it is.\n\n- Look first as a viewer: does the picture show what the sentence says? What is missing, empty, unreadable, covered, cut off, in the wrong place, wrongly cut out? What gives ours away as the cheaper one beside the reference: flat light, bare footage, letters that sit on the picture instead of in it, nothing behind, too little?\n- Then the plan: is what was ordered there, at its second?\n- Only what you see. You see stills: say nothing about movement or sound. The man's lips do not matter, nor that the footage is another one.\n- Each fault goes to the ONE agent whose layer has to change. \"at\" is a second that is among the stills.\n- \"wanted\" says what has to be seen afterwards, exactly enough to be built without asking (places in points of the 1280 x 720 picture, sizes, which thing), and must be possible with what the agent has.\n- \"began\": where the fault comes from as far as you can tell: \"plan\" (the order asks for it, or does not say it), \"agent\" (the order was clear and was not done), \"between\" (each did its own right, together it is wrong).\n- \"weight\": \"big\" (a viewer would stumble over it) or \"small\". At most 8 faults; the biggest first. None is a good answer when none is there.\nAnswer with one ```json block: {\"faults\": [{\"at\": 4.2, \"agent\": \"id\", \"seen\": \"...\", \"wanted\": \"...\", \"began\": \"...\", \"weight\": \"...\"}], \"good\": \"one sentence: what works best and must not be touched\"}\n",
+   "examples": [],
+   "checks": [],
+   "rules": [],
+   "x": 4680,
+   "y": 60,
+   "back": [],
+   "waits": [],
+   "gets": [],
+   "tools": null,
+   "effort": "medium",
+   "sees": [],
+   "mender": null
+  },
+  {
+   "id": "film",
+   "name": "Film and sound",
+   "kind": "tool",
+   "model": null,
+   "reads": [
+    "review"
+   ],
+   "fixed": [],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "film every picture, lay the reference's own sound under it"
+     ],
+     "gives": [
+      "video",
+      "sheet",
+      "seen"
+     ],
+     "after": null
+    }
+   ],
+   "crew": null,
+   "tool": "piece_film",
+   "breaks": "retry_once",
+   "finds": null,
+   "instructions": "",
+   "examples": [],
+   "checks": [],
+   "rules": [],
+   "x": 5720,
+   "y": 60,
+   "back": [],
+   "waits": [],
+   "gets": [],
+   "tools": null,
+   "effort": "high",
+   "sees": [],
+   "mender": null
+  }
+ ],
+ "kind": "flow",
+ "format": 2,
+ "branches": {},
+ "history": [
+  {
+   "at": "2026-12-28 02:25",
+   "did": "made"
+  },
+  {
+   "at": "2026-12-28 02:25",
+   "did": "Reference piece added; Free footage added; Handed down added; Way of ordering added; Plan and orders added; Places and passages: where it stands added; The man at the microphone: where it stands added; Photographs and people: where it stands added; Words on the picture: where it stands added; Light ; the numbers: warn 1000, stop 1000; the shape of the videos: wide"
+  }
+ ],
+ "name": "Intro Piece 2a (Sonnet, prose)",
+ "version": 3,
+ "numbers": {
+  "warn": 1000,
+  "stop": 1000
+ },
+ "shape": "wide",
+ "learn": {
+  "videos": [
+   {
+    "video": "projects/intro_piece_2a_sonnet_prose",
+    "title": "Intro Piece 2a (Sonnet, prose)",
+    "branch": "main",
+    "at": 1798400837.62,
+    "steps": {
+     "lead.0": [
+      516.5,
+      269.0
+     ],
+     "places.0": [
+      159.1,
+      75.0
+     ],
+     "man.0": [
+      112.9,
+      41.7
+     ],
+     "things.0": [
+      181.0,
+      94.2
+     ],
+     "words.0": [
+      212.2,
+      109.1
+     ],
+     "light.0": [
+      136.1,
+      53.5
+     ],
+     "join.0": [
+      0,
+      13.7
+     ],
+     "eye.0": [
+      959.0,
+      542.6
+     ],
+     "film.0": [
+      0,
+      77.4
+     ]
+    },
+    "need": {},
+    "used": {},
+    "happened": 0,
+    "told": "- Orchestrator, step 1: 517 credits, 269 s\n- Places and passages, step 1: 159 credits, 75 s\n- The man at the microphone, step 1: 113 credits, 42 s\n- Photographs and people, step 1: 181 credits, 94 s\n- Words on the picture, step 1: 212 credits, 109 s\n- Light and grain, step 1: 136 credits, 54 s\n- All layers together, step 1: 0 credits, 14 s\n- Reviewer, step 1: 959 credits, 543 s\n- Film and sound, step 1: 0 credits, 77 s\n- Film and sound said at the end: Version 1",
+    "notes": []
+   }
+  ]
+ },
+ "sig": "2bf37fbd00f6b6abbd72e1972241f88537c6f915b57bf2cd5df8b2cd83cdc589"
+}

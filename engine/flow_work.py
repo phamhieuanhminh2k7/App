@@ -516,11 +516,11 @@ class Maker:
         if self.lean(a, tools): d.update(lean=True, bare=True, cache=cache, effort="low" if d["model"] == "haiku" else d["effort"])
         if self.spec is not None: s = StandIn(job, self.spec, piece); s.d = d; StandIn.made.append((job.key, d)); return s
         w = at["w"] = self.host.worker(who or f"Flow {json.dumps([job.run.name, a['id'], *([piece] if piece else [])], ensure_ascii=False)}", d, heard); w.at = at; w.by = d["model"]; return w
-    def plain(self, job, model, prompt, who, why, effort=None):
+    def plain(self, job, model, prompt, who, why, effort=None, cache=False):
         """a small worker of a block (engine/flow_block.py): the stripped call, on a model of its own, one question and no tools. In a free check the answers are those of "<agent>.<n>/<who>[:<why>]" """
         job.check()
         if self.spec is not None: w = StandIn(job, self.spec); w.names = [f"{job.key}/{who}:{why}", f"{job.key}/{who}"]
-        else: w = self.host.worker(f"Block {json.dumps([job.run.name, job.agent['id'], who, why], ensure_ascii=False)}", {"id": job.agent["id"], "title": job.agent["name"], "model": model, "effort": "low" if effort == "still" else effort or ("low" if model == "haiku" else "medium"), "tools": [], "turns": 1, "prompt": prompt, "lean": True, "still": effort == "still"}, lambda o: None)
+        else: w = self.host.worker(f"Block {json.dumps([job.run.name, job.agent['id'], who, why], ensure_ascii=False)}", {"id": job.agent["id"], "title": job.agent["name"], "model": model, "effort": "low" if effort == "still" else effort or ("low" if model == "haiku" else "medium"), "tools": [], "turns": 1, "prompt": prompt, "lean": True, "still": effort == "still", "cache": cache}, lambda o: None)      # cache: several calls share this long system part word for word, or the talk goes on for several questions
         w.by = model; return w
     def settle(self, job, w):
         """what it used since it was last asked goes to the step"""

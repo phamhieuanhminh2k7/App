@@ -341,7 +341,7 @@ class Block:
         s = p.s; was = k.get("earlier"); v, bad = read(self.ask(model, sys_ or self.system(s), self.body(p, **k), p.key, why, s.get("effort"), self.heard(s, wish=k.get("wish"), faults="\n".join(k.get("faults") or ()), earlier=shown(was) if was else ""), CODE[s["sees"]]({**self.ctx, "_job": self.job}) if s.get("sees") else ()), s.get("answers", "json"))
         if bad and s.get("into") and "without a function" in bad: bad = ""     # a checker that finds nothing changes nothing
         if s.get("patch") and isinstance(was, dict) and was and not bad: v = lay(was, v)
-        F = self.faults(p, v, bad); return v, F + (["nothing was changed: the wish is not carried out"] if why == "note" and k.get("wish") and v == was and not bad and not self.all_hear else [])
+        F = self.faults(p, v, bad); import record; record.check(self.run.name, self.job.agent["id"], p.key, why, F); return v, F + (["nothing was changed: the wish is not carried out"] if why == "note" and k.get("wish") and v == was and not bad and not self.all_hear else [])
     def climb(self, p, v=None, F=None, wish="", first=True, why=""):
         """one piece up its ladder -> (its best answer, the faults left in it). v, F: where it stands already"""
         s, model, how = p.s, p.s.get("model", "haiku"), p.s.get("answers", "json"); sys_ = self.system(s); best = (v, F) if F is not None else None

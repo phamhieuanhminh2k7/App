@@ -827,3 +827,4 @@ import flow_tools_talkshort                                                   # 
 import importlib, sys as _sys; importlib.reload(_sys.modules["flow_tools_talkshort"])      # so the route tools/fresh renews these boxes too
 import flow_tools_talkfew; importlib.reload(_sys.modules["flow_tools_talkfew"])      # the same short by the fewest agents (research/inside the app/breakdown few)
 import flow_tools_talkform3; importlib.reload(_sys.modules["flow_tools_talkform3"])      # the same short, form 3: a team inside every agent (research/inside the app/structure)
+import flow_tools_piece; importlib.reload(_sys.modules["flow_tools_piece"])      # a piece of a reference in three forms (research/inside the app/who tells whom)

@@ -1,0 +1,7 @@
+- the ground: a clip filling the picture, graded, blurred or held still, slowly moving in; a white tiled wall with a grey floor.
+- a room with a door: the clip of a room fills the picture, then the camera goes back through its door into a dark wooden hall where up to 52 people, seen from behind, look in and begin to walk.
+- the change from one scene to the next: a fade, a round edge that wipes, a slit that opens to a band across the middle or from it.
+- the man, cut out, with his microphone: any place and size, in colour or in black and white with a white line round him, gliding from one state to the other.
+- small living photographs out of the clips, which spring up and drift; black figures one by one; a black crowd that gathers at both sides in three rows.
+- large words letter by letter, behind his head or over a place; labels: coloured strips that open and whose word can roll over to the next; a band across the picture through which a whole sentence runs with the spoken word lit.
+- darker edges, a coloured light from one side, a glow, film grain.

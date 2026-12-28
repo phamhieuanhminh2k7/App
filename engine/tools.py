@@ -65,6 +65,7 @@ if os.environ.get("EDITOR_WHO") == "Lead":                                     #
         {"name": "settle", "description": "One thing that waits for him, by its item id, when his latest message settles it and names it. do: approve (his yes to something that waits for his approval) | answer (choice: one of its choices, or text: his own words) | not_now (he wants to leave it for later).", "inputSchema": obj(["item", "do", "his_words"], item=s_, do={"enum": ["approve", "answer", "not_now"]}, choice=s_, text=s_, his_words=HIS)},
         {"name": "ask", "description": "One short question to him when you cannot go on, with two to four choices he can tap; each is sent as his message, so it must be a full sentence that names the thing. Then end your turn.", "inputSchema": obj(["question"], question=s_, choices={"type": "array", "maxItems": 4, "items": s_})}]
 BENCH = {"reference": "bench", "talk": "bench_talk", "footage": "bench_talk"}.get(os.environ.get("EDITOR_TOOLS", "").split(",")[0])      # an agent that makes a whole picture by itself: its workbench (engine/bench.py), done here, beside the agent
+if "material" in os.environ.get("EDITOR_TOOLS", "").split(","): BENCH = "bench_piece"      # the same bench with free clips to look at (engine/bench_piece.py)
 if BENCH: import importlib; bench = importlib.import_module(BENCH); TOOLS = list(bench.TOOLS)
 ONLY = [x for x in os.environ.get("EDITOR_TOOLS", "").split(",") if x]          # an agent of the crew gets only what its job needs
 if ONLY: TOOLS = [t for t in TOOLS if t["name"] in ONLY]

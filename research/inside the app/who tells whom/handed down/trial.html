@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#000;overflow:hidden"><div id="stage" style="position:relative;width:1280px;height:720px;overflow:hidden;isolation:isolate"></div>
+<!-- Not handed down: a small page to try kit.js with the real pictures. Agents' files go where the example stands. -->
+<script src="kit.js"></script>
+<script>
+const LS=[],Z={places:10,man:40,things:30,words:35,light:60};
+function LAYER(id,fn,z){const d=document.createElement('div');d.dataset.layer=id;d.style.cssText='position:absolute;left:0;top:0;width:1280px;height:720px;z-index:'+(z??Z[id]??10);document.getElementById('stage').appendChild(d);LS.push(fn(d,K))}
+window.ready=K.ready;async function seek(t){for(const f of LS)await f(t)}
+</script>
+<script>
+LAYER("places",(box,K)=>K.clip(box,{src:'woman_cleans_face',from:0,still:true,start:0.5,look:'dim',blur:6}));
+LAYER("man",(box,K)=>K.man(box,{from:0,x:594,size:0.885}));
+</script></body>

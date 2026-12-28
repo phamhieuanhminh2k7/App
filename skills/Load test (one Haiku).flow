@@ -1,0 +1,149 @@
+{
+ "resources": [
+  {
+   "id": "reference",
+   "name": "Reference piece",
+   "type": "variable",
+   "kind": "text",
+   "gate": false,
+   "about": "",
+   "x": 0,
+   "y": 60,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "material",
+   "name": "Free footage",
+   "type": "variable",
+   "kind": "text",
+   "gate": false,
+   "about": "",
+   "x": 0,
+   "y": 230,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "handed_down",
+   "name": "Handed down",
+   "type": "variable",
+   "kind": "text",
+   "gate": false,
+   "about": "",
+   "x": 0,
+   "y": 400,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "way",
+   "name": "Whose jobs",
+   "type": "variable",
+   "kind": "text",
+   "gate": false,
+   "about": "",
+   "x": 0,
+   "y": 570,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "found",
+   "name": "What one worker carried",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "counted by code",
+   "x": 1040,
+   "y": 60,
+   "asked_by": null,
+   "view": null
+  }
+ ],
+ "agents": [
+  {
+   "id": "load",
+   "name": "Load test",
+   "kind": "one",
+   "model": "haiku",
+   "reads": [
+    "handed_down",
+    "way"
+   ],
+   "fixed": [],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "the same orders: one job, an agent's jobs, the whole film"
+     ],
+     "gives": [
+      "found"
+     ],
+     "after": null,
+     "tool": "piece_load"
+    }
+   ],
+   "crew": null,
+   "tool": null,
+   "breaks": "retry_once",
+   "finds": null,
+   "instructions": "Code gives the orders.",
+   "examples": [],
+   "checks": [],
+   "rules": [],
+   "x": 520,
+   "y": 60,
+   "back": [],
+   "waits": [],
+   "gets": [],
+   "tools": null,
+   "effort": "low",
+   "sees": [],
+   "mender": null
+  }
+ ],
+ "kind": "flow",
+ "format": 2,
+ "branches": {},
+ "history": [
+  {
+   "at": "2026-12-28 04:34",
+   "did": "made"
+  },
+  {
+   "at": "2026-12-28 04:34",
+   "did": "Reference piece added; Free footage added; Handed down added; Whose jobs added; What one worker carried added; Load test added; the numbers: warn 1000, stop 1000; the shape of the videos: wide"
+  }
+ ],
+ "name": "Load test (one Haiku)",
+ "version": 3,
+ "numbers": {
+  "warn": 1000,
+  "stop": 1000
+ },
+ "shape": "wide",
+ "learn": {
+  "videos": [
+   {
+    "video": "projects/load_test_one_haiku",
+    "title": "Load test (one Haiku)",
+    "branch": "main",
+    "at": 1798407601.94,
+    "steps": {
+     "load.0": [
+      136.4,
+      328.7
+     ]
+    },
+    "need": {},
+    "used": {},
+    "happened": 0,
+    "told": "- Load test, step 1: 136 credits, 329 s",
+    "notes": []
+   }
+  ]
+ },
+ "sig": "832613f6a643f35a5f031a538c7329e08e37138603451d440d07753c28d5bc80"
+}

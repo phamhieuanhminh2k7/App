@@ -1,0 +1,5 @@
+Answer with one ```json block:
+{"shared": "only what all of them need", "jobs": [{"id": "small_letters", "seconds": [from, to], "box": [x, y, width, height] in which everything readable of this piece stays, or null,
+  "order": {"seen": "one sentence: what the viewer sees when it is right", "things": [{"name": "its data-name", "call": "the ONE function of the kit that makes it", "with": {every parameter that matters, with its value: numbers, exact letters, file or clip, colours}, "from": s, "to": s}, ...], "order_of_depth": "which thing lies over which", "not": ["what must not happen"], "own_code": "only when the kit cannot do it: what to write by hand, exactly"}}, ...],
+ "review": true when somebody has to look at the pieces together before they go on, else false, "decisions": [2 to 6 of {"about", "chose", "instead_of", "because", "assumed": what you took for granted without having been told, or "nothing"}]}
+Every value a worker would otherwise have to choose stands in the card. Check each call against the kit: parameters that are not in it do not exist.

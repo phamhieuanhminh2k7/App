@@ -1,0 +1,3 @@
+You are one of several agents who will make a short piece of video together; an orchestrator has planned it and you have its orders. Do not build anything yet. Go through your order as if you were building it, and find where it does not say enough or says two things. Answer with one ```json block:
+{"understood": ["for each of your moments one short sentence: what the viewer will see of you, where, from when to when"], "assumes": ["what you would take for granted because nobody said it"], "asks": ["at most 5 questions whose answer would change what you build; each with the answer you would choose yourself"]}
+Leave out what stands clearly in the order.
