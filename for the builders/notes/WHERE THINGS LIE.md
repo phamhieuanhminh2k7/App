@@ -59,7 +59,18 @@ Settings, General, "Your data": where it lies, **Open**, **Move...** (`engine/mo
 - The checks have a small workflow of their own: `tools\things for the checks\`.
 
 ## How the old places were brought together (28 December, night) [mine]
-@@MOVED@@
+| From | To (in `D:\App data`) |
+|---|---|
+| `App memory` (the app he worked in) | `Memory` |
+| `Video app\Memory` (only opened once) | its key and its 5 lines of the log: into `Memory`; the rest the app makes by itself |
+| `App test workspace\Projects\Nice animation`, with its video | `Workspace\Projects\Nice animation` |
+| the trash of both workspaces | `Workspace\Trash` |
+| `App test workspace\Trial of 28 December` | `Old things\Trial film, 28 December 2026` |
+| a test of Claude's (one footage, one project from the trash) | `Old things\Test of the places, 28 December 2026` |
+| `Video app\References`, `Good videos\intro.mp4` | `References` |
+| `App old, 28 December 2026`, and `cache`, `logs` that were left in `D:\App` | `Old things\28 December 2026` |
+
+Everything was moved by a rename on the same disk and compared after (name and size, for all but the archive of 27,630 files also the content). Then the paths inside were put right (5 files) and the app was opened once from there: the project, its talk, the video taken apart and Video 1 are there. The five versions in `Video app\App` were deleted: each is a commit on `main` (1b03a746, 9353d1ff, b4056254, f7724660, c7f0fdac). The old folders were removed when empty; `Among us games` had been empty all along.
 
 ## What was deleted
 - From the app: the whole folder `skills\` (27 workflows and what belonged to them, 1,451 files). Saved first: commit `088952ac`, tag `before-the-workspace`, both on GitHub. One of them, "Among us", was made by the owner himself that morning at 08:31; it was empty.
@@ -73,7 +84,7 @@ Settings, General, "Your data": where it lies, **Open**, **Move...** (`engine/mo
 - `test-domain` and `minecraft-shorts-domain` (skills for chats) got the new places at their head; the rest of their text is from before.
 
 ## The checks
-**For the one app and the one data folder:** `test_one_app.py` 25 (new, about a minute and a half): the app is opened as he opens it, a chat changes it meanwhile in a copy, the change waits and comes in at the next opening, a copy that does not start is refused, the data folder is moved while the app is open, the disk with the data is missing. The rest: @@CHECKS@@
+**For the one app and the one data folder:** `test_one_app.py` 25 (new, about a minute and a half): the app is opened as he opens it, a chat changes it meanwhile in a copy, the change waits and comes in at the next opening, a copy that does not start is refused, the data folder is moved while the app is open, the disk with the data is missing. The rest: `test_flowpages.mjs` 303 and `--count` 60, `test_flow.py` 311, runs 81, phone 106, desk 86, block 64, block_design 79, resources 70, lead 70, grow 69, skills 66, security 66, relay 60, phone page 61, projects 43, away 37, one truth 37, notifications 37, workspace 34, supplier 34, profile 33, activity 32, layered 31, settings 30, build_from_reference 24, apart 23, first video 20, bench 20, money 20, check_all 19, bench_split 14, words 13, measure 10, sound 113. Not run: `test_short.py`, `test_tools.py` and the others in the table below that cannot run on this PC.
 
 **From the morning:**
 **Green:** 34 cases of the new `test_workspace.py`, and every older check that can run on this PC. The large ones: flow 311, pages on the stand-in 380, pages joined to the engine 100, phone 106, phone page 61, assistant 70, places of the bar 86, security 65, projects 43.
