@@ -138,13 +138,22 @@ function ofRes(d: HTMLElement, x: Res) {
 }
 
 // ---------- the preview: the video, or the words of what is chosen ----------
-const WORDS = ["text", "list", "log"];
+const WORDS = ["text", "list", "log"], SEE = ["video", "image"];
 async function text(id: string, v: number) { const k = `${id}/${v}`; if (!papers.has(k)) { const mine = name; try { const r = await fetch(`/flow/video/resource?name=${encodeURIComponent(name)}&id=${encodeURIComponent(id)}&v=${v}`); if (!r.ok) return null; const t = String((await r.json()).text ?? ""); if (mine === name) papers.set(k, t); return t; } catch { return null; } } return papers.get(k)!; }
+/** what a resource holds beside its words: films and pictures, in their order */
+async function files(id: string, v: number): Promise<string[]> { try { const r = await fetch(`/flow/video/resource?name=${encodeURIComponent(name)}&id=${encodeURIComponent(id)}&v=${v}`); return r.ok ? (await r.json()).files ?? [] : []; } catch { return []; } }
+function seen(f: string, src: string) { const e = f === "video" ? document.createElement("video") : document.createElement("img"); if (e instanceof HTMLVideoElement) { e.controls = true; e.preload = "metadata"; } e.src = src; return e; }
+/** the preview was drawn anew */
+export const redrawn = () => void paper();
+/** the page is left: nothing goes on playing behind another one */
+export const leave = () => document.querySelectorAll<HTMLVideoElement>("#paper video").forEach(e => e.pause());
 async function paper() {
-  const box = el("paper"), r = V && resOf(V.skill, sel), q = r && resState(V!.run, r.id), what = el("pwhat"); what.textContent = r && (q!.v || WORDS.includes(r.kind)) ? `${r.name}${q!.v > 1 ? ` v${q!.v}` : ""}` : "";
-  const show = !!r && !!q && q.v > 0 && WORDS.includes(r.kind); document.body.classList.toggle("reading", show); if (!show) { box.hidden = true; box.dataset.of = ""; return; } const k = `${name}/${r.id}/${q.v}`; if (box.dataset.of === k) { box.hidden = false; return; }
+  const bare = !el("empty").hidden, box = el("paper"), film = () => bare && V ? V.skill.resources.filter(x => x.type === "made" && x.kind === "video" && resState(V!.run, x.id).v > 0).at(-1) : undefined, r = V && (resOf(V.skill, sel) ?? film()), q = r && resState(V!.run, r.id), what = el("pwhat"); what.textContent = r && (q!.v || WORDS.includes(r.kind)) ? `${r.name}${q!.v > 1 ? ` v${q!.v}` : ""}` : "";
+  const show = !!r && !!q && q.v > 0 && (WORDS.includes(r.kind) || bare && SEE.includes(r.kind)); document.body.classList.toggle("reading", show); if (!show) { document.body.classList.remove("filmed"); box.hidden = true; box.dataset.of = ""; box.querySelectorAll("video").forEach(e => e.pause()); return; } const k = `${name}/${r.id}/${q.v}`; if (box.dataset.of === k) { box.hidden = false; document.body.classList.toggle("filmed", SEE.includes(r.kind)); return; }
+  const mine = sel, of = name, made = await files(r.id, q.v), src = (n: number) => `/made?name=${encodeURIComponent(name)}&id=${encodeURIComponent(r.id)}&v=${q.v}&n=${n}`; if (mine !== sel || of !== name || !V) return; box.classList.toggle("seen", SEE.includes(r.kind)); document.body.classList.toggle("filmed", SEE.includes(r.kind));
+  if (SEE.includes(r.kind)) { box.dataset.of = k; box.hidden = false; box.replaceChildren(...made.map((f, i) => seen(f, src(i)))); return; }
   const [now, was] = await Promise.all([text(r.id, q.v), q.v > 1 && makerOf(V!.skill, r.id) ? text(r.id, q.v - 1) : null]); if (sel !== r.id || !V) return; box.dataset.of = k; box.hidden = false; box.scrollTop = 0; const old = was === null ? null : new Set(was.split("\n").map(l => l.trim()));
-  box.replaceChildren(...(now === null ? [make("div", "faint", "Cannot be read")] : now.split("\n").map(l => { const h = /^(#+)\s+(.*)/.exec(l), b = /^\s*[-*]\s+(.*)/.exec(l), p = make("div", `p${h ? " h" : b ? " b" : ""}${old && l.trim() && !old.has(l.trim()) ? " new" : ""}`, (h ? h[2] : b ? b[1] : l).replace(/\*\*/g, "")); return p; })));
+  box.replaceChildren(...(now === null ? [make("div", "faint", "Cannot be read")] : now.split("\n").map(l => { const h = /^(#+)\s+(.*)/.exec(l), b = /^\s*[-*]\s+(.*)/.exec(l), p = make("div", `p${h ? " h" : b ? " b" : ""}${old && l.trim() && !old.has(l.trim()) ? " new" : ""}`, (h ? h[2] : b ? b[1] : l).replace(/\*\*/g, "")); return p; })), ...(r.type === "made" ? made.map((f, i) => seen(f, src(i))) : []));
 }
 
 // ---------- what the run says, in the chat ----------

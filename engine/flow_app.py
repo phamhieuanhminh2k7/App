@@ -8,6 +8,7 @@ from edit import Edit
 from preview import Show
 from skill_chat import SkillChat
 import places, workspace, footage, take_apart
+SHOWN = {"mp4": "video", "mov": "video", "webm": "video", "jpg": "image", "jpeg": "image", "png": "image"}      # what the preview of a video shows of a resource, by the end of the file's name
 def same(p): return os.path.normcase(os.path.abspath(p))
 def raw_items(p): return {x["id"]: json.dumps({k: v for k, v in x.items() if k != "parts"}, sort_keys=True) for t in (p or {}).get("tracks", []) for i in t["items"] for x in [i] + i.get("parts", [])}
 
@@ -426,9 +427,13 @@ class Flows:
             if what == "video/resource":
                 r = self.run(q.get("name", "")); i = q.get("id", ""); x = r.R.get(i)
                 if not x: raise check.Refused("there is no such resource in this workflow")
-                v = int(q.get("v") or x["v"]); c = r.load_content(i, v) if 0 < v <= x["v"] else None; return {"kind": r.Q[i]["kind"], "v": v if c else 0, "text": flow_tools.view(r, i, c) + ("\n\n" + more if v == x["v"] and (more := flow_work.closing(r, i)) else "") if c else ""}
+                v = int(q.get("v") or x["v"]); c = r.load_content(i, v) if 0 < v <= x["v"] else None; return {"kind": r.Q[i]["kind"], "v": v if c else 0, "files": [k for f in (c or {}).get("files") or [] if (k := SHOWN.get(f.rsplit(".", 1)[-1].lower()))], "text": flow_tools.view(r, i, c) + ("\n\n" + more if v == x["v"] and (more := flow_work.closing(r, i)) else "") if c else ""}
         except (FS.SkillError, flow.Refused, TimeoutError) as e: raise check.Refused(str(e))
         return None
+    def made_file(self, name, i, v, n):
+        """the file behind a film or picture that the page shows of a resource: the n-th of those it was told (video/resource, files)"""
+        r = self.run(name); c = r.load_content(i, v) if i in r.R and 0 < v <= r.R[i]["v"] else None; L = [f for f in (c or {}).get("files") or [] if f.rsplit(".", 1)[-1].lower() in SHOWN]
+        return self.app.may(L[n]) if 0 <= n < len(L) and os.path.isfile(L[n]) else None
     def build(self, name, a):
         """a project from a watched reference (engine/build_from_reference.py), in two steps like the talk with him: do "read" -> what the app sees in it and its questions; do "make" with his answers -> the project"""
         import build_from_reference as B

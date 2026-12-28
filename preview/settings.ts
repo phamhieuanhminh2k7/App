@@ -22,6 +22,7 @@ const kept = (): Partial<Look> => { try { return JSON.parse(localStorage.getItem
 apply(kept()); light.addEventListener("change", () => apply(S.theme ? S as Look : kept()));
 /** the settings from the server: at the start and after every change */
 export function settings(s: Record<string, any>) {
+  if ((s.phone_door?.at ?? 0) < (S.phone_door?.at ?? 0)) s = { ...s, phone_door: S.phone_door };      // overtaken by a newer message
   S = { ...S, ...s }; setRate(S.credits_per_dollar); apply(S as Look); localStorage.setItem("look", JSON.stringify({ theme: S.theme, accent: S.accent, text: S.text })); again();
 }
 /** draws the page anew, but not under his fingers: while he writes in a field it waits until he leaves it */

@@ -33,4 +33,6 @@ LAYER("{ID}", (box, K) => {
 ## Rules
 - Make what your orders say, in the seconds they say, and nothing that is ordered from another agent.
 - Read what the others have put there already: you stand with their things, not on them.
+- What stands on or beside a thing of another agent leaves together with it: look in the logs when that picture ends, not only when your order ends. Nothing of yours lies on the next picture unless the order says so.
+- A ground or shade you lay beside something has no visible edge: let it run out softly.
 - Letters stay whole inside the picture and off the person's face, unless the order says they lie behind him.

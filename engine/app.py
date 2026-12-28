@@ -679,6 +679,7 @@ class Answer(BaseHTTPRequestHandler):
             elif part == ["folder"]: self.give({"work": a.work, "there": bool(a.work) and os.path.isdir(a.work), "usual": a.usual(), "strange": a.strange})
             elif part[0] == "flow" and len(part) > 1:
                 o = a.flows.get("/".join(part[1:]), {k: v[0] for k, v in q.items()}); self.give(o if o is not None else b"", code=200 if o is not None else 404)
+            elif part == ["made"]: self.made(a, {k: v[0] for k, v in q.items()})
             elif part[0] == "apart" and len(part) == 2: self.apart(a, part[1], {k: v[0] for k, v in q.items()})      # the reference video of a project and its stills: they lie in the app's memory only
             elif part == ["lead"]: self.give(a.lead.page())
             elif part[0] == "desk" and len(part) == 2: o = a.desk.get(part[1], {k: v[0] for k, v in q.items()}); self.give(o if o is not None else b"", code=200 if o is not None else 404)
@@ -703,13 +704,21 @@ class Answer(BaseHTTPRequestHandler):
         x = a.flows.aparts.of(q.get("name", ""))
         if what == "still" and x: return self.give(x.still(float(q.get("t") or 0), int(q.get("w") or 0)), "image/jpeg", True)
         if what != "video" or not x or not os.path.isfile(x.file()): return self.give(b"", "text/plain", code=404)
-        n = os.path.getsize(x.file()); m = re.fullmatch(r"bytes=(\d*)-(\d*)", self.headers.get("Range", "")); lo, hi = 0, n - 1      # a player asks for pieces, so that it can jump
+        self.piece(x.file())
+    def made(self, a, q):
+        """a film or a picture that an agent of a workflow made: the file of one version of a resource, never a path from outside"""
+        try: f = a.flows.made_file(q.get("name", ""), q.get("id", ""), int(q.get("v") or 0), int(q.get("n") or 0))
+        except (ValueError, check.Refused): f = None
+        if not f: return self.give(b"", "text/plain", code=404)
+        self.piece(f)
+    def piece(self, path):
+        n = os.path.getsize(path); m = re.fullmatch(r"bytes=(\d*)-(\d*)", self.headers.get("Range", "")); lo, hi = 0, n - 1      # a player asks for pieces, so that it can jump
         if m and (m[1] or m[2]): lo, hi = (int(m[1]), min(n - 1, int(m[2] or n - 1))) if m[1] else (max(0, n - int(m[2])), n - 1)
         if lo > hi: return self.give(b"", "text/plain", code=416)
-        self.send_response(206 if m else 200); end = x.file().rsplit(".", 1)[-1].lower()
-        for k, v in (("Content-Type", {"webm": "video/webm", "mov": "video/quicktime"}.get(end, "video/mp4")), ("Content-Length", str(hi - lo + 1)), ("Accept-Ranges", "bytes"), ("Cache-Control", "no-store"), *([("Content-Range", f"bytes {lo}-{hi}/{n}")] if m else [])): self.send_header(k, v)
+        self.send_response(206 if m else 200); end = path.rsplit(".", 1)[-1].lower()
+        for k, v in (("Content-Type", {"webm": "video/webm", "mov": "video/quicktime", "jpg": "image/jpeg", "png": "image/png"}.get(end, "video/mp4")), ("Content-Length", str(hi - lo + 1)), ("Accept-Ranges", "bytes"), ("Cache-Control", "no-store"), *([("Content-Range", f"bytes {lo}-{hi}/{n}")] if m else [])): self.send_header(k, v)
         self.end_headers()
-        with open(x.file(), "rb") as f:
+        with open(path, "rb") as f:
             f.seek(lo); left = hi - lo + 1
             while left > 0 and (b := f.read(min(left, 1 << 18))): self.wfile.write(b); left -= len(b)
     def events(self):

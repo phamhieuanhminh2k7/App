@@ -89,10 +89,10 @@ class Phone:
     def pages(self): return [x for x in "abcdefgh" if os.path.isfile(os.path.join(PAGES, x, "index.html"))]
     def view(self):
         """for the settings page of the PC"""
-        link = self.link.view()                                                # asked for before the door's own lock is taken: the two locks are never held together
+        n = time.time(); link = self.link.view()                               # n: how old this is, an answer that was overtaken never covers a newer message; asked for before the door's own lock is taken: the two locks are never held together
         with self.guard:
             c = self.code if self.code and self.code["until"] > time.time() else None
-            return {"on": bool(self.server), "address": self.address(), "code": c["code"] if c else "", "until": c["until"] if c else 0, "page": self.d["page"], "pages": self.pages(), "lead": self.d["lead"], "problem": self.problem, "link": link, "phones": [{"id": p["id"], "name": p["name"], "at": p["at"], "seen": p.get("seen") or p["at"]} for p in self.d["phones"]]}
+            return {"at": n, "on": bool(self.server), "address": self.address(), "code": c["code"] if c else "", "until": c["until"] if c else 0, "page": self.d["page"], "pages": self.pages(), "lead": self.d["lead"], "problem": self.problem, "link": link, "phones": [{"id": p["id"], "name": p["name"], "at": p["at"], "seen": p.get("seen") or p["at"]} for p in self.d["phones"]]}
     def new_code(self, until=None):
         """until: another code in the place of one that was guessed at, by the door itself. Without it he asked for one at the PC: then the counts begin anew"""
         if not until: self.missed = 0; self.sources = {}

@@ -154,16 +154,33 @@ def cut(job, maker):
     g = {**f, "seconds": round(m / FPS, 3), "n": m, "video": "cut.mp4", "sound": "cut.wav" if snd else "", "footage": "footage cut", "words": W_, "faces": F, "person": "", "cut": []}; g.pop("long", None); return out(job, d, keep(job, g, time.time()), f"{len(P)} passages, {m / FPS:.1f} s")
 
 # ---------- the person without his background ----------
+def whole_faces(d, f, q, N):
+    """the quick tool loses a dark beard or an open mouth before a dark room: inside the face, whose place is known, the person is whole"""
+    import numpy as np
+    from PIL import Image, ImageDraw, ImageFilter
+    B_ = [(x[0], max(x[1:], key=lambda b: b[2] * b[3])) for x in f["faces"]]; A = np.array([t for t, _ in B_])
+    if not len(A): return
+    def one(k):
+        t = (k - 1) / FPS; i = int(np.searchsorted(A, t)); near = [B_[j] for j in (i - 1, i) if 0 <= j < len(B_) and abs(B_[j][0] - t) <= .6]
+        if not near: return
+        (t0, a), (t1, b) = near[0], near[-1]; s = (t - t0) / (t1 - t0) if t1 > t0 else 0; x, y, w, h = (p + (r - p) * s if abs(b[0] - a[0]) < a[2] else p for p, r in zip(a, b)); p = os.path.join(q, f"f{k:05d}.png")
+        with Image.open(p) as im: P = np.asarray(im.convert("RGBA")).copy()
+        H, W = P.shape[:2]; z = W / f["w"]; m = Image.new("L", (W, H)); ImageDraw.Draw(m).ellipse([(x + w * .04) * z, (y + h * .03) * z, (x + w * .96) * z, (y + h * .97) * z], fill=255); m = np.asarray(m.filter(ImageFilter.GaussianBlur(max(1, h * z * .012)))); hole = m > P[..., 3]
+        if not hole.any(): return
+        with Image.open(os.path.join(d, f["footage"], f"f{k:05d}.jpg")) as im: C = np.asarray(im.convert("RGB").resize((W, H)))
+        P[..., :3][hole] = C[hole]; P[..., 3] = np.maximum(P[..., 3], m); Image.fromarray(P).save(p + ".new", "PNG", compress_level=1); os.replace(p + ".new", p)
+    with concurrent.futures.ThreadPoolExecutor(4) as X: list(X.map(one, N))
 def person(job, maker):
     f = film_of(job); d = home(job)
     if not f["footage"]: raise Broke("there is no footage to cut a person out of", True)
     import bench_talk as BT
-    mark = hashlib.sha1(json.dumps([f["video"], f["n"], f["seconds"], os.path.getsize(os.path.join(d, f["video"]))]).encode()).hexdigest()[:10]; to = f"person {mark}"; q = os.path.join(d, to); os.makedirs(q, exist_ok=True); have = lambda: [k + 1 for k in range(f["n"]) if os.path.isfile(os.path.join(q, f"f{k + 1:05d}.png"))]
+    mark = hashlib.sha1(json.dumps([f["video"], f["n"], f["seconds"], os.path.getsize(os.path.join(d, f["video"])), "whole faces"]).encode()).hexdigest()[:10]; to = f"person {mark}"; q = os.path.join(d, to); os.makedirs(q, exist_ok=True); have = lambda: [k + 1 for k in range(f["n"]) if os.path.isfile(os.path.join(q, f"f{k + 1:05d}.png"))]
     todo = [k for k in range(f["n"]) if not os.path.isfile(os.path.join(q, f"f{k + 1:05d}.png"))]; job.tell("Cuts the person out")
     if todo:
         half = [todo[:len(todo) // 2], todo[len(todo) // 2:]] if len(todo) > 200 else [todo]; one = lambda L: programs.run([BT.CUT_PY, os.path.join(HERE, "bench_cutout.py"), "quick", os.path.join(d, f["video"]), q, "1500", str(os.getpid()), *map(str, L)], 1800, "cutting the person out") if L else None
         with safe.heavy("cutting the person out", sort="stills"), concurrent.futures.ThreadPoolExecutor(2) as X: R = [r for r in X.map(one, half) if r]
         if not have(): raise Broke("the person could not be cut out: " + (R[0].stderr or R[0].stdout or "")[-300:])
+        with safe.heavy("making the faces whole", sort="stills"): whole_faces(d, f, q, [k + 1 for k in todo if os.path.isfile(os.path.join(q, f"f{k + 1:05d}.png"))])
     got = have(); g = keep(job, {**f, "person": to, "cut": got}, time.time())
     from PIL import Image
     C = []
