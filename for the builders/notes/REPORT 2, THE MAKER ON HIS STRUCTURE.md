@@ -73,3 +73,5 @@ All free checks that can run on this PC, green. New: `test_seats.py` (62). On th
 - In your old workflow the Allocator could make a pause in the voice. Here it cannot yet.
 - The old way (one agent for each thing) still stands in the code, because "Nice animation" and your earlier workflows run on it.
 
+
+The last sentence in the chat of "Among us" still describes the workflow before; the drawing beside it is the new one.
