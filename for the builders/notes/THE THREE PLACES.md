@@ -67,11 +67,15 @@ A workspace copied alone still works: the app asks once whether its projects are
 - Only one code tool is marked as "once for each footage". Whoever builds the next workflow marks its looking steps.
 - The app has no button for `"once"`, for a card's text or for the materials: a chat sets them.
 - `test-domain` and `minecraft-shorts-domain` (skills for chats) got the new places at their head; the rest of their text is from before.
-- `D:\App\cache` and `D:\App\logs` hold a few files of the old window that is still open. After it is closed both can be deleted.
+- `D:\App\cache` and `D:\App\logs` hold a few files of an old window (in git's ignore list). Nothing uses them; they were left for him to decide.
 
 ## The checks
+**After the move into one folder:** `test_one_folder.py` 11 (new), `test_workspace.py` 34, flow 311, runs 81, desk 86, lead 70, phone 106, skills 66, security 66, sound 113, layered 31, one truth 37, resources 70, relay 60, check_all 19, words 13, money 20; pages: first video 20, profile 33, settings 30, apart 23, projects 43, activity 32. Not run again: the long walks `test_flowpages.mjs`, `test_phone_page.mjs`, `test_away_page.mjs`, `test_place_notifications.mjs`, and the checks of the older kinds.
+**Really moved and compared file by file:** the versions (7,983 files), the references (3), the building memory (629; 4 of them then had their paths put right). Both copies were opened once from their new places without a window. The hidden folder was removed after that.
+
+**From the morning:**
 **Green:** 34 cases of the new `test_workspace.py`, and every older check that can run on this PC. The large ones: flow 311, pages on the stand-in 380, pages joined to the engine 100, phone 106, phone page 61, assistant 70, places of the bar 86, security 65, projects 43.
-**Red, and red before for the same reason:** `test_away_page.mjs`, one case of 37 (the words "Connected since" for the relay; the way through the relay works).
+`test_away_page.mjs` was red in one case then; repaired the same day (37).
 **No longer run, or never did on this PC:**
 | Check | Why |
 |---|---|
@@ -86,7 +90,7 @@ A workspace copied alone still works: the app asks once whether its projects are
 Two faults were found on the way and repaired: tools broke when the app and the workspace lie on two different drives; and the app's own folder could be taken as a workspace when none was chosen yet.
 
 ## What could not be checked
-- **A real second PC.** The move was played on this one: another folder, another key, the paths put right, the one question.
+- **A real second PC.** The move was played on this one: the whole folder in another place, and a workspace alone with another key.
 - Real sign-in, the voice service, a real phone.
 - A real workflow with footage, voice and a film. The real run was three steps long: Haiku chose a footage from the list, code fetched it, Haiku wrote a line; two videos at once.
 - Two copies working hard at the same time. They were open side by side, and they share the line for heavy work.
