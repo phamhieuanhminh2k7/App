@@ -8,6 +8,10 @@ import places, safe
 READY = "ready"
 def git(*a, at=APP): return subprocess.run(["git", *a], cwd=at, capture_output=True, text=True, encoding="utf-8", errors="replace", creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
 def ready(at=APP): r = git("rev-parse", "--verify", "-q", f"refs/heads/{READY}", at=at); return r.stdout.strip() if not r.returncode else ""
+def quiet():
+    """how the next program is started. Without a black window (pythonw, his double-click) nothing is said about its outputs: one that is told of a single one gets broken ones for the others and dies at its first print"""
+    try: os.fstat(sys.stdout.fileno()); return {"stdin": subprocess.DEVNULL}
+    except (AttributeError, OSError, ValueError): return {}
 def note(words):
     os.makedirs(places.LOGS, exist_ok=True)
     with open(os.path.join(places.LOGS, "changes of the app.txt"), "a", encoding="utf-8") as f: f.write(f"{time.strftime('%Y-%m-%d %H:%M:%S')}  {words}\n")
@@ -45,6 +49,6 @@ def main():
         while safe.alive(int(a[1])) and time.time() - t < 60: time.sleep(0.2)
         a = a[2:]
     try: take()
-    except Exception as e: print("change:", repr(e)) if sys.stdout else None    # the app opens all the same
-    env = {**os.environ, "PYTHONPYCACHEPREFIX": os.path.join(places.MEMORY, "python")}; subprocess.Popen([sys.executable, os.path.join(HERE, "app.py"), *a], cwd=APP, env=env, stdin=subprocess.DEVNULL)
+    except Exception as e: note(f"a change could not be looked for: {e!r}") if os.path.isdir(places.STATE) else None      # the app opens all the same
+    env = {**os.environ, "PYTHONPYCACHEPREFIX": os.path.join(places.MEMORY, "python")}; subprocess.Popen([sys.executable, os.path.join(HERE, "app.py"), *a], cwd=APP, env=env, **quiet())
 if __name__ == "__main__": main()

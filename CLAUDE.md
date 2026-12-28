@@ -21,9 +21,10 @@ It is for you, not for the agents of the app: never put it into a skill, a workf
 **NEVER CHANGE THE APP IN `D:\App`: he may have it open.** `engine/`, `preview/`, `phone/`, `tools/`, `resources/`, `crew/`, `format/`, `.claude/` are changed only like this:
 1. `python tools/change_app.py new <name>`: a copy in `D:\App data\Trying out\<name>`, with a workspace and memory of its own (an app started there says "(a chat's copy)"; start it with `python engine/app.py --no-open`).
 2. Work, run the checks and commit in the copy.
-3. `python tools/change_app.py finish <name>`: brought in whole, or refused with the reason; the copy and its data are removed. Is his app open, the change waits and comes in the next time he opens it (`engine/start.py`): tell him so. Then push as it says.
+3. `python tools/change_app.py finish <name>`: brought in whole, or refused with the reason; the copy and its data are removed. Is his app open, the change waits and comes in the next time he opens it (`engine/start.py`): tell him so. Do not push (see the rules).
 - Notes the app does not read (this file, `for the builders/`, reports) may be written here directly; commit them at once.
 - Never close his app, never test in his workspace. A real run for a test belongs into the workspace of a copy.
+- Try a change of the start the way he starts it: by `Open the app.cmd`, without a black window (`pythonw`). From a console it can work and still be dead for him (28 December).
 - **The app writes nothing into its own folder.** `test_workspace.py` and `test_one_app.py` watch it. Ask `engine/places.py` for every path, build none by hand.
 - In Settings, General, he sees where his data lies, opens and moves it (`engine/move_data.py`). To a new PC: copy both folders.
 - Older kinds of video still look for programs in the user folder (`raw-work`, `mc-film`, `kinds-work`).
@@ -251,5 +252,5 @@ and `example\i_solved_it`, which lie only on the first PC (`D:\Claude\App`); on 
 - Heavy jobs (renders, stills, speech-to-text) go through the engine's line (`python engine\safe.py` shows it). Memory and graphics memory stay under 80%,
   the processor too: ffmpeg `-threads 6`. The fine cut-out model takes 14 GB on the card: only on the processor, or alone.
 - Other people's video, sound and stills lie only in `D:\App data\` (`References\`, the memory, a workspace, `Old things\`), never in a project of his, never in this folder, in git, in a skill or a report.
-- Git: commit and push to GitHub (`origin`); the owner removed the old "never push" line on 2026-12-23. Stop only programs you started. **The repository on GitHub is PUBLIC** (seen 28 December).
+- **Git: commit, but NEVER push to GitHub unless he tells you to in that moment** (his word, 28 December 2026, night; the older line that allowed it is gone). Stop only programs you started. **The repository on GitHub is PUBLIC** (seen 28 December).
 - Never say the sound is good: measure it, and listen by transcript.

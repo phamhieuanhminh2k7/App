@@ -29,10 +29,10 @@ Footage\<name>\       the file   card.json   Analysis\<what>\
 python tools/change_app.py new <name>       a copy in D:\App data\Trying out\<name>, with data of its own
    (work, run the checks, commit: all in the copy)
 python tools/change_app.py finish <name>    brings it in and removes the copy
-git push origin main
 ```
 - `finish` lays the change on the newest state, starts the copy once to see that it answers, and refuses what is not committed or does not start.
 - **Is the app closed, the change is in at once. Is it open, nothing in `D:\App` moves**: the change waits as the git branch `ready` and comes in when he opens the app the next time (`engine/start.py`, which the starter calls). Whole or not at all; what happened stands in `Memory\logs\changes of the app.txt`.
+- Nothing is pushed to GitHub unless he says so.
 - Two chats at once: the second change is laid on the first.
 - Notes that the app does not read (`CLAUDE.md`, `for the builders\`, reports) may be written in `D:\App` directly; commit them at once.
 

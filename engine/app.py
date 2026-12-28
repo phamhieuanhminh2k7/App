@@ -836,6 +836,8 @@ def alone(no_open=False, project=None, patience=60):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("project", nargs="?"); ap.add_argument("--port", type=int, default=8770); ap.add_argument("--no-open", action="store_true"); g = ap.parse_args(); app = None
+    try: sys.stdout and os.fstat(sys.stdout.fileno())
+    except (OSError, ValueError): sys.stdout = sys.stderr = None               # started without a black window, and with outputs that lead nowhere
     if sys.stdout: sys.stdout.reconfigure(encoding="utf-8")
     if places.lost(): say_plain(f"Your data lies in {places.lost()}, and this folder is not there now. Is the disk connected? Connect it and open the app again."); sys.exit(1)
     lock = alone(g.no_open, g.project)

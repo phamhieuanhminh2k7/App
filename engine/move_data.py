@@ -6,6 +6,9 @@ import places, safe, diary
 from edit import check
 SKIP = ("app.lock", "app.lock.door", "app.json", "app.log")                    # of the app that is open: the next one makes its own
 _long = lambda p: "\\\\?\\" + os.path.abspath(p) if os.name == "nt" and not p.startswith("\\\\") else p
+def windowless():
+    """started by his double-click, without a black window (engine/start.py, quiet)"""
+    return sys.__stdout__ is None
 def files(top):
     """every file and every folder below it -> [(name, size or None for a folder)]"""
     out = []; T = _long(top)
@@ -62,7 +65,7 @@ def carry(app, to):
             if time.time() - last > 0.3: last = time.time(); app.moving.update(done=done, all=total); say(done=done, all=total)
         safe.write_text(os.path.join(to, "Memory", "left.txt"), was); places.point(to)      # no .json: workspace.moved would write the new place into it
         say(done=total, all=total, over=True); time.sleep(0.6)
-        subprocess.Popen([sys.executable, os.path.join(places.APP, "engine", "start.py"), "--after", str(os.getpid())], cwd=places.APP, env={**os.environ, "APP_AGAIN": json.dumps({"port": app.port, "key": app.key})}, stdin=subprocess.DEVNULL); app.end()
+        subprocess.Popen([sys.executable, os.path.join(places.APP, "engine", "start.py"), "--after", str(os.getpid())], cwd=places.APP, env={**os.environ, "APP_AGAIN": json.dumps({"port": app.port, "key": app.key})}, **({} if windowless() else {"stdin": subprocess.DEVNULL})); app.end()
     except Exception as e:
         print("data:", repr(e), flush=True); places.point(was); full = isinstance(e, OSError) and getattr(e, "winerror", 0) == 112
         shutil.rmtree(_long(to), ignore_errors=True); there and os.makedirs(to, exist_ok=True); app.moving = None; app.phone.wake(); diary.note("data", did="stayed", why=repr(e))

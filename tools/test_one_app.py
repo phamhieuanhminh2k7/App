@@ -14,8 +14,8 @@ def run(*a, at=APP): r = subprocess.run(a, cwd=at, env=ENV, capture_output=True,
 def prints(top): return {os.path.relpath(os.path.join(d, f), top): os.stat(os.path.join(d, f)).st_mtime_ns for d, D, F in os.walk(top) if not (".git" in D and D.remove(".git")) for f in F}
 change = lambda *a: run(sys.executable, "-B", os.path.join(APP, "tools", "change_app.py"), *a); same = lambda x, *y: os.path.normcase(os.path.abspath(x)) == os.path.normcase(os.path.join(*y))
 class Open:
-    """opened as he opens it (start.py), only without a window"""
-    def __init__(self, data=DATA, at=APP): self.data = data; subprocess.run([sys.executable, os.path.join(at, "engine", "start.py"), "--no-open", "--port", "8900"], cwd=T, env=ENV, stdin=subprocess.DEVNULL, stdout=open(os.path.join(T, "said.txt"), "ab"), stderr=subprocess.STDOUT, timeout=60); self.k = None; self.found()
+    """opened as his double-click does it: by the starter's own line, so by pythonw and without a black window (there its first print once ended it). Only no window of the app comes up"""
+    def __init__(self, data=DATA, at=APP): self.data = data; subprocess.run(f'"{os.path.join(at, "his click.cmd")}"', shell=True, cwd=T, env=ENV, timeout=60); self.k = None; self.found()
     def found(self, but=None, s=60):
         t0 = time.time()
         while time.time() - t0 < s:
@@ -27,7 +27,7 @@ class Open:
                     if "refused" not in self.ask("folder"): PIDS.add(k["pid"]); return self
                     self.k = was
             except (OSError, ValueError, KeyError): pass
-        raise RuntimeError("no answer: " + open(os.path.join(T, "said.txt"), encoding="utf-8", errors="replace").read()[-1500:])
+        f = os.path.join(self.data, "Memory", "app.log"); raise RuntimeError("no answer: " + (open(f, encoding="utf-8", errors="replace").read()[-1500:] if os.path.isfile(f) else "it said nothing"))
     def ask(self, what, body=None):
         r = urllib.request.Request(f"{self.k['address']}/{what}", None if body is None else json.dumps(body).encode(), {"X-Key": self.k["key"], "Content-Type": "application/json"})
         try:
@@ -47,6 +47,7 @@ try:
     for f in subprocess.run(["git", "ls-files", "-z", "-co", "--exclude-standard", *PARTS], cwd=SRC, capture_output=True, check=True).stdout.decode().split("\0"):
         if f and os.path.isfile(os.path.join(SRC, f)) and not f.startswith("tools/test_"): os.makedirs(os.path.dirname(os.path.join(APP, f)), exist_ok=True); shutil.copyfile(os.path.join(SRC, f), os.path.join(APP, f))
     open(os.path.join(APP, "engine", "pick.py"), "w").write("import os\nprint(open(os.environ['PICKED'], encoding='utf-8').read())\n")      # stands in for the window of Windows
+    click = open(os.path.join(APP, "Open the app.cmd"), encoding="utf-8").read(); assert click.count(" %1") == 1, click; open(os.path.join(APP, "his click.cmd"), "w", encoding="utf-8").write(click.replace(" %1", " --no-open --port 8900"))
     run("git", "init", "-q", "-b", "main"); run("git", "add", "-A"); c, s = run("git", "commit", "-qm", "the app"); assert not c, s
     before = prints(APP); json.dump({"writer": "=== text ===\nA cow on a hill."}, open(ENV["FLOW_STAND_IN"], "w"))
     # ---------- one app, one folder ----------

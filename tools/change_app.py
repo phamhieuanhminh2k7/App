@@ -5,7 +5,7 @@
 #                                               Is the app open, the change waits (the branch "ready") and comes in the next time it is opened (engine/start.py): nothing changes under an open app
 #   python tools/change_app.py drop <name>      the copy goes without being brought in (--sure when there is work in it)
 #   python tools/change_app.py list             the copies there are, and what waits
-# Then push: git push origin main   (or, while a change waits: git push origin ready:main)
+# Nothing is pushed to GitHub unless the owner says so.
 import os, re, sys, json, stat, time, shutil, tempfile, subprocess, urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(os.path.dirname(HERE), "engine")); import places, safe
 import start as ST
@@ -59,7 +59,7 @@ def finish(n):
     try: said = "The app is open. The change waits and comes in the next time it is opened." if not lock else ("could not come in: " + why) if (why := ST.bring(MAIN)) else "The change is in the app."
     finally: lock and lock.free()
     if said.startswith("could"): raise No(f"it {said}\nIt waits (the branch {ST.READY}); the copy stays.")
-    kept = away(n); return said + kept + (" It was laid on a newer state of the app." if behind else "") + f"\nPush: git push origin {'main' if lock else ST.READY + ':main'}"
+    kept = away(n); return said + kept + (" It was laid on a newer state of the app." if behind else "")
 def away(n, all_=False):
     """the copy goes, and its data. Projects that were made in it stay until somebody looked at them -> a line about that"""
     d = os.path.join(TRY, n); git("worktree", "remove", "--force", d); gone(d); P = os.path.join(d + " data", "Workspace", "Projects"); L = os.listdir(P) if os.path.isdir(P) else []; git("worktree", "prune"); git("branch", "-D", f"change/{n}")
