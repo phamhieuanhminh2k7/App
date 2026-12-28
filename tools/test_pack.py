@@ -3,7 +3,7 @@
 #   python tools/test_pack.py      about a minute; the film waits while another heavy job runs on this PC
 import os, sys, json, time, shutil, tempfile, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); T = tempfile.mkdtemp(prefix="test_pack_")
-# the PC's one lock for heavy work (.video-app/shared) holds here too
+# the PC's one lock for heavy work (places.SHARED) holds here too
 os.environ.update(WORKSPACE=os.path.join(T, "workspace"), FLOW_STAND_IN=os.path.join(T, "answers.json"), APP_NOTE=os.path.join(T, "state", "app.json")); os.environ.pop("FLOW_STAND_IN_WAIT", None); os.makedirs(os.path.join(T, "state"))
 PACK = os.path.join(APP, "research", "raw to short", "pack"); sys.path[:0] = [os.path.join(APP, "engine"), HERE, os.path.join(PACK, "app run")]; sys.stdout.reconfigure(encoding="utf-8")
 ok = bad = 0

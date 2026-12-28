@@ -1,7 +1,7 @@
 # The video app (`D:\App`)
 
 Read this instead of reading the app. Keep it current: when you change something it describes, change the line here in the
-same piece of work, and move the date. Last brought up to date: 2026-12-28, afternoon (the page where a workflow is made from a finished video; the app, its memory and the workspace lie apart; the old workflows are out; the owner uses a copy). Lines about days before that tell of the app as it was then: a path in them that begins with `skills\`, `projects\` or `cache\` is an OLD one (see "Where things lie").
+same piece of work, and move the date. Last brought up to date: 2026-12-28, evening (everything of his lies in ONE folder, `D:\Video app`; the page where a workflow is made from a finished video; the old workflows are out; the owner uses a copy). Lines about days before that tell of the app as it was then: a path in them that begins with `skills\`, `projects\` or `cache\` is an OLD one (see "Where things lie").
 
 The owner is not a programmer: plain words, short, results as pictures. He designs the app; discuss before big building.
 **If you are Claude talking with the owner, read `USER.md` beside this file (a short index) and the three files it names under `for the builders/the owner/` before you answer him or design anything**:
@@ -12,11 +12,14 @@ It is for you, not for the agents of the app: never put it into a skill, a workf
 **Two copies of the app. You work in this one, never in his.**
 | | The copy HE uses | The place where chats build (this folder) |
 |---|---|---|
-| The app | `D:\Video app\versions\<date n>\`; he opens `D:\Video app\Open the app.cmd` | `D:\App` (git, branch `main`); `Open the app.cmd` here opens it, its window says "(building)" |
-| Its memory: settings, logs, caches | `C:\Users\<name>\.video-app\app\` | `...\.video-app\building\` (a git worktree: `building <folder>`) |
-| The workspace | the folder he chose (proposed: `D:\Video workspace`) | `D:\App test workspace`, taken without a question |
-- `...\.video-app\shared\` is for both: the one line for heavy work, this PC's key, Python's cache.
-- **To give him what was built**: commit, then `python tools/give_version.py`. It copies only what the app needs, starts the copy once to see that it answers, and it opens the next time he opens the app. `--back` = the version before, `--list`. Do it only when the checks are green and he wants the new version. Never change anything in `D:\Video app\versions\`.
+| The app | `D:\Video app\App\versions\<date n>\`; he opens `D:\Video app\Open the app.cmd` | `D:\App` (git, branch `main`); `Open the app.cmd` here opens it, its window says "(building)" |
+| Its memory: settings, logs, caches | `D:\Video app\Memory\` | `D:\App memory\` (a git worktree: `<its folder> memory` beside it) |
+| The workspace | `D:\Video app\Workspace\`, taken without a question (he may choose another) | `D:\App test workspace`, taken without a question |
+| Other people's finished videos he learns from | `D:\Video app\References\<channel>\` | the same |
+- **Everything of his is the ONE folder `D:\Video app`: copied to a new PC it opens there** (the app puts the paths in it right by itself, `workspace.moved`, `settle`; the key travels along, so nothing is asked). Its parts stay apart: the app refuses App, Memory and References as a workspace.
+- `D:\Video app\Memory\shared\` is for both: the one line for heavy work and the key.
+- The hidden `.video-app` under the user folder is gone. Nothing of the app makes a folder under the user folder any more, but older kinds of video still look for programs there (`raw-work`, `mc-film`, `kinds-work`).
+- **To give him what was built**: commit, then `python tools/give_version.py`. It copies only what the app needs, starts the copy once to see that it answers, and it opens the next time he opens the app. `--back` = the version before, `--list`. Do it only when the checks are green and he wants the new version. Never change anything in `D:\Video app\App\versions\`.
 - **The app writes nothing into its own folder.** `python tools/test_workspace.py` watches it. Ask `engine/places.py` for every path, build none by hand.
 
 **The workspace** (the same shape for both):
@@ -213,6 +216,7 @@ Every check works in a folder of its own (Windows' temp folder) and deletes noth
 (build 2's pages on the real engine; its ceiling part depends on timing and has failed with nothing wrong: "nothing to click: Go without", run it again), `test_phone_page.mjs` 61, `test_away_page.mjs` 37 (through the relay), `test_settings_page.mjs` 30,
 `test_place_activity.mjs` 32, `test_place_notifications.mjs` 37, `test_place_profile.mjs` 33, `test_place_projects.mjs` 43 (rows), `test_place_first_video.mjs` 19 (a new PC, first screen to finished run).
 - **New on 28 December**: `test_workspace.py` 34 (the three places, a footage analysed once, three videos at once, a rename, a move to another PC, a project's own code, nothing written into the app).
+- **New for the one folder**: `test_one_folder.py` 11 (the app as he uses it is opened, works, is copied to another place, the old one is gone, everything runs there).
 - **New for the page that makes a workflow**: `test_layered.py` 31 (the tools of the layers with stand-in models, a small film really filmed), `test_apart_page.mjs` 23 (the page from the drop to the opened agent).
 - **New on 25 December**, run one by one: `test_short.py` 51 (Minecraft shorts), `test_bench_talk.py` 18, `test_bench_split.py` 14, `test_grow.py` 69 (store, shadow, switch), `test_block.py` 64, `test_block_design.py` 79,
   `test_build_from_reference.py` 24, `test_build_add_agent.py` 36, `test_watch_reference.py` 18, `test_supplier.py` 34 (GPT), `test_studio.py` 30, `test_resources.py` 70, `test_bench.py` 20.
@@ -240,6 +244,6 @@ and `example\i_solved_it`, which lie only on the first PC (`D:\Claude\App`); on 
 - `D:\Claude\Among us (2)` is read only.
 - Heavy jobs (renders, stills, speech-to-text) go through the engine's line (`python engine\safe.py` shows it). Memory and graphics memory stay under 80%,
   the processor too: ffmpeg `-threads 6`. The fine cut-out model takes 14 GB on the card: only on the processor, or alone.
-- Other people's video, sound and stills lie only in the app's memory (`.video-app\building\`) or in a workspace, never in this folder, in git, in a skill or a report.
+- Other people's video, sound and stills lie only in `D:\Video app\References\`, in the app's memory (`D:\App memory\`) or in a workspace, never in a project of his, never in this folder, in git, in a skill or a report.
 - Git: commit and push to GitHub (`origin`); the owner removed the old "never push" line on 2026-12-23. Stop only programs you started. **The repository on GitHub is PUBLIC** (seen 28 December).
 - Never say the sound is good: measure it, and listen by transcript.

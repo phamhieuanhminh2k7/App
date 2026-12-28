@@ -1,23 +1,30 @@
 # Where everything lies. Everybody asks here, nobody builds these paths by hand. Three places, kept apart:
 #   APP    the app itself: engine, pages, tools. It is only read.
-#   STATE  the app's own memory on this PC: settings, talks, logs, caches, locks, this PC's key. <his home>\.video-app\...
-#          app\ of the copy he uses, building\ of the folder where the app is built (it has a .git), so the two never touch each other.
-#   SPACE  his workspace, one folder he chooses. Copied to another PC, everything of his is there:
+#   STATE  the app's own memory: settings, talks, logs, caches, locks, the key.
+#   SPACE  his workspace, everything of his:
 #            Projects\<Project>\  workflow.flow (the agents and their texts), Code\, Materials\, Shelf\ (what its videos built for the next ones)
 #            Projects\<Project>\Videos\<video>\  Given\ (from him), Made\ (what the agents make), Finished\, and the video's own files
 #            Materials\  his own, for every project      Footage\<name>\  one folder for each footage (footage.py)
 #            Trash\      What is here.md, the list to find things by (workspace.py)
+# The copy he uses has them side by side in ONE folder (HOME, D:\Video app), which is all he has to copy to a new PC:
+#     Open the app.cmd   App\versions\<version>\   Memory\   Workspace\   References\ (other people's finished videos: the app never writes there)
+# Where the app is built (it has a .git) they lie beside it: D:\App, D:\App memory, D:\App test workspace. So the two never touch each other.
 # A TEST COPY (APP_NOTE is set) has its memory beside its note, and its workspace there too as long as none is chosen (WORKSPACE names one).
 # A video is called "projects/<its folder's name>" everywhere (pages, phone, tools): the name says nothing about its project, video() finds it.
 import os, sys, json, hashlib
 APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); COPY = bool(os.environ.get("APP_NOTE"))
 BUILDING = not COPY and os.path.exists(os.path.join(APP, ".git"))
-HOME = os.path.join(os.path.expanduser("~"), ".video-app"); SHARED = os.path.join(HOME, "shared")      # shared: the one line for heavy work of this PC, and Python's own cache
-_mine = "app" if not BUILDING else "building" if os.path.isdir(os.path.join(APP, ".git")) else f"building {os.path.basename(APP)}"      # a git worktree has a memory of its own too
-NOTE = os.path.abspath(os.environ["APP_NOTE"]) if COPY else os.path.join(HOME, _mine, "app.json")
+def home_of(app):
+    """the one folder a version of the app lies in, "" when it lies in none (as where the app is built)"""
+    v = os.path.dirname(app); a = os.path.dirname(v); return os.path.dirname(a) if (os.path.basename(a).lower(), os.path.basename(v).lower()) == ("app", "versions") else ""
+HOME = home_of(APP); USED = HOME or os.path.abspath(os.environ.get("VIDEO_APP") or os.path.join(os.path.splitdrive(APP)[0] + os.sep, "Video app"))      # USED: the folder of the copy he uses, asked from where the app is built
+MEMORY = os.path.join(HOME, "Memory") if HOME else APP + " memory"
+SHARED = os.path.join(USED if os.path.isdir(os.path.join(USED, "Memory")) else MEMORY, *(["Memory"] if os.path.isdir(os.path.join(USED, "Memory")) else []), "shared")      # for both: the one line for heavy work of this PC, and the key
+NOTE = os.path.abspath(os.environ["APP_NOTE"]) if COPY else os.path.join(MEMORY, "app.json")
 STATE = os.path.dirname(NOTE)
+CLOSED = (APP, STATE, MEMORY, SHARED, *((os.path.join(HOME, x) for x in ("App", "References")) if HOME else ()))      # none of these can be his workspace, nor a folder in or around one
 LOGS = os.path.abspath(os.environ["LOGS_HOME"]) if os.environ.get("LOGS_HOME") else os.path.join(STATE, "logs")
-sys.pycache_prefix = os.environ.setdefault("PYTHONPYCACHEPREFIX", os.path.join(SHARED, "python"))      # Python would write its cache into the app's folder
+sys.pycache_prefix = os.environ.setdefault("PYTHONPYCACHEPREFIX", os.path.join(MEMORY, "python"))      # Python would write its cache into the app's folder
 
 WORKFLOW, CODE, FIXED, SHELF, VIDEOS = "workflow.flow", "Code", "Materials", "Shelf", "Videos"      # inside a project
 GIVEN, MADE, FINISHED = "Given", "Made", "Finished"                            # inside a video
@@ -37,8 +44,8 @@ def noted():
     except (OSError, ValueError, AttributeError): return ""
     return _read[1]
 def proposed():
-    """the workspace that is taken without a question: only where the app is built"""
-    return APP + " test workspace" if BUILDING else ""
+    """the workspace that is taken without a question: the one in the one folder, or where the app is built the test workspace"""
+    return "" if COPY else os.path.join(HOME, "Workspace") if HOME else APP + " test workspace" if BUILDING else ""
 def space(): return os.path.abspath(os.environ.get("WORKSPACE") or _chosen[0] or noted() or proposed() or os.path.join(STATE, "workspace"))
 _tops = {"SPACE": (), "PROJECTS": ("Projects",), "FOOTAGE": ("Footage",), "MATERIALS": ("Materials",), "TRASH": ("Trash",)}
 def __getattr__(n):

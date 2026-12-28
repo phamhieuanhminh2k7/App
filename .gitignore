@@ -6,7 +6,7 @@ projects/
 logs/
 trash/
 
-# Since 28 December 2026 the app writes nothing into this folder: projects, footage and videos lie in the workspace, settings, logs and caches in <home>/.video-app.
+# Since 28 December 2026 the app writes nothing into this folder: projects, footage and videos lie in the workspace, settings, logs and caches in the app's memory (engine/places.py).
 # The names above and these two stay here so that something old never gets in by mistake.
 skills/* resources/
 skills/.machine

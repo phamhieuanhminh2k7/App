@@ -169,6 +169,8 @@ class Chat:
         if self.model: cmd += ["--model", self.model]
         level = self.info.level(self.model, self.effort)
         if level: cmd += ["--effort", level]
+        if self.session and not memory.bring(self.work, self.session):         # the talk came along from another PC, Claude Code's own record of it did not: it starts anew and is told what was said
+            L = [f"{'THEY' if x['kind'] == 'you' else 'YOU'}: {short(x.get('text') or '', 1500)}" for x in self.log if x["kind"] in ("you", "claude") and x.get("text")]; self.session, self.fork = None, False; i = cmd.index("--append-system-prompt") + 1; cmd[i] += "\n\nWhat was said in this talk before, oldest first:\n" + "\n".join(L[-24:])
         if self.session: cmd += ["--resume", self.session, *(["--fork-session"] if self.fork else [])]
         env = environment(); env["MCP_TOOL_TIMEOUT"] = "7200000"      # bringing in forty voice takes takes minutes
         self.meter = {}; self.diary("claude starts", model=self.model or self.info.d["usual"]["model"], effort=level, mode=self.mode, folder=self.work, goes_on=bool(self.session)); self.waiting.clear(); self.proc = subprocess.Popen(cmd, cwd=self.work, env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="replace", bufsize=1, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))

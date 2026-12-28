@@ -95,6 +95,7 @@ class App:
     def folders(self): return {"type": "folder", "work": self.work, "recent": [self.work] if self.work else [], "elsewhere": []}
     def usual(self):
         """the folder that is proposed while none was chosen. It is made only when it is taken"""
+        if places.HOME: return os.path.join(places.HOME, "Workspace").replace("\\", "/")
         here = os.path.splitdrive(APP)[0]; top = os.path.expanduser("~") if here.lower() == os.path.splitdrive(os.path.expanduser("~"))[0].lower() else here + os.sep      # on the disk he put the app on
         return os.path.join(top, "Video workspace").replace("\\", "/")
     def work_in(self, folder):
@@ -104,7 +105,7 @@ class App:
         if not os.path.isdir(folder): raise check.Refused(f"there is no folder {folder}")
         with self.change:
             if self.work and same(folder) == same(self.work): return
-            if any(safe.inside(folder, x) or safe.inside(x, folder) for x in (APP, places.HOME)): raise check.Refused("The app itself lies here. Choose a folder outside it.")
+            if any(safe.inside(folder, x) or safe.inside(x, folder) for x in places.CLOSED): raise check.Refused("The app itself lies here. Choose a folder outside it.")
             if self.working(): raise check.Refused("Something is still being made. Wait until it is done, or press Stop, then change the workspace.")
             self.shut(); self.flows.emptied()
             for c in list(self.skill_chats.values()): c.close()
@@ -830,7 +831,7 @@ def main():
         try: server = Server(("127.0.0.1", port), Answer); break
         except OSError: continue
     else: raise SystemExit("no free port was found")
-    lock.tell(port=port)
+    lock.tell(port=port); workspace.moved()
     app = Answer.app = App(port); app.stays = g.no_open; diary.note("app starts", address=app.address, copy=places.COPY)
     app.remember(); app.phone.wake()
     if g.project and os.path.exists(g.project) and app.work: app.open(g.project)

@@ -2,7 +2,7 @@
 # of it has to be taken in again, which for a long one costs more than the work itself. Then the app starts a new conversation
 # with these notes instead: what the owner and Claude said, every step in one line, and the last steps in full.
 # Made from the file Claude Code itself keeps. No model is asked for it.
-import os, re, json, datetime
+import os, re, glob, json, shutil, datetime
 MOVED = 60_000                                                              # a conversation that moves on to another video: notes are worth it from here
 RESTS, LONG = 3480, 120_000                                                 # seconds a conversation stays ready (an hour, less a little), and from how many tokens on notes are worth it
 
@@ -10,6 +10,12 @@ def place(work, session):
     """the file in which Claude Code keeps this conversation, or None"""
     home = os.environ.get("CLAUDE_CONFIG_DIR") or os.path.join(os.path.expanduser("~"), ".claude"); f = os.path.join(home, "projects", re.sub(r"[^A-Za-z0-9]", "-", os.path.abspath(work)), f"{session}.jsonl")
     return f if session and os.path.exists(f) else None
+def bring(work, session):
+    """the folder the talk belongs to lies elsewhere now: Claude Code keeps a talk by its folder, so the file is laid where it looks for it. False: this PC does not have the talk"""
+    if place(work, session): return True
+    home = os.environ.get("CLAUDE_CONFIG_DIR") or os.path.join(os.path.expanduser("~"), ".claude"); L = glob.glob(os.path.join(glob.escape(home), "projects", "*", f"{glob.escape(str(session))}.jsonl"))
+    if not L: return False
+    to = os.path.join(home, "projects", re.sub(r"[^A-Za-z0-9]", "-", os.path.abspath(work))); os.makedirs(to, exist_ok=True); shutil.copy2(max(L, key=os.path.getmtime), to); return True
 
 def lines(path):
     with open(path, encoding="utf-8", errors="replace") as f:

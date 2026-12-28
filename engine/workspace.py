@@ -2,7 +2,7 @@
 # renamed with everything in it, and the list to find things by.
 # His files name other files of his by their full path (a video its footage, a step what it made). When the workspace, or one project, comes to
 # lie elsewhere, those paths are written anew here, by code (follow), so nothing has to be given again.
-import os, re, sys, json, glob, time, uuid
+import os, re, sys, json, glob, time, uuid, hashlib
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import places, safe
 LIST, MARK = "What is here.md", "workspace.json"
@@ -69,9 +69,19 @@ def settle(folder=None):
             follow(to, d, to); did.append(f"{i} of {mine or places.LOOSE} is called {i}_{n} now: the name was there twice"); seen[f"{k}_{n}"] = to; places._seen.clear()
         else: seen[k] = d
     write_list(); return did
+def moved():
+    """the app's memory names files of its own and of the workspace beside it by their full path. When the one folder (or the memory alone) came to lie elsewhere, they are written anew, once, before anything of it is read -> how many files"""
+    f = os.path.join(places.STATE, "memory.json"); top = places.STATE if places.COPY or not places.HOME else places.HOME; here = top.replace("\\", "/"); was = (safe.read_json(f, {}) or {}).get("at"); n = 0
+    if was and was != here:
+        old = os.path.normpath(was); n = follow(places.STATE, was, here); S = os.path.join(places.STATE, "videos"); key = lambda d: hashlib.sha1(_same(d).encode()).hexdigest()[:6]
+        a, b = os.path.join(S, key(os.path.join(old, "Workspace"))), os.path.join(S, key(os.path.join(top, "Workspace")))
+        if top != places.STATE and os.path.isdir(a) and not os.path.exists(b): shift(a, b)      # the previews are kept by the workspace's place (places.cache)
+        print(f"memory: it lay at {was} before: {n} files were put right", flush=True)
+    if was != here: safe.write_json(f, {"kind": "memory of the video app", "at": here})
+    return n
 def _pc():
     """this PC, told by its key and without giving the key away"""
-    import hashlib, skills as S; return hashlib.sha256(b"which pc" + S._key()).hexdigest()[:16]
+    import skills as S; return hashlib.sha256(b"which pc" + S._key()).hexdigest()[:16]
 def strangers():
     """projects whose workflow this PC has not signed and that are no import waiting for his yes: they came with the workspace from another PC.
     Asked only while the workspace still says it was used on another PC: a workflow changed behind the app's back on this one is never offered for a yes"""

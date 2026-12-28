@@ -1,8 +1,9 @@
-# The app, its memory, the workspace (28 December 2026)
+# The app, its memory, the workspace, the references (28 December 2026; in ONE folder since the evening)
 For another Claude chat to read. The owner's order in his own words stands at the end. **[mine]** = decided by Claude, not by him.
 
 ## In short
-- The app writes nothing into its own folder any more. Everything of his lies in one folder, the workspace. Settings, logs and caches lie in a third place.
+- **Everything that belongs to his app lies in ONE folder, `D:\Video app`**, and inside it four that stay apart: the app, its memory, his workspace, the references. To a new PC he copies this one folder.
+- The app writes nothing into its own folder.
 - He uses a copy of the app that nobody changes. Chats build in `D:\App`, with a test workspace of their own.
 - A project is one folder with its workflow and all its videos. Several videos of it run at once. A footage lies there once and is analysed once.
 - All old workflows and projects are out of the app. They are in git at the tag `before-the-workspace`.
@@ -11,11 +12,12 @@ For another Claude chat to read. The owner's order in his own words stands at th
 ## What lies where
 | | The copy he uses | Where chats build |
 |---|---|---|
-| The app | `D:\Video app\versions\<date n>\`, opened by `D:\Video app\Open the app.cmd` | `D:\App` (branch `main`) |
-| Its memory | `C:\Users\<name>\.video-app\app\` | `C:\Users\<name>\.video-app\building\` |
-| Workspace | he chooses it at the first start; proposed is `D:\Video workspace` | `D:\App test workspace` |
+| The app | `D:\Video app\App\versions\<date n>\`, opened by `D:\Video app\Open the app.cmd` | `D:\App` (branch `main`) |
+| Its memory | `D:\Video app\Memory\` | `D:\App memory\` |
+| Workspace | `D:\Video app\Workspace\` | `D:\App test workspace` |
+| References | `D:\Video app\References\` | the same |
 
-Both share `C:\Users\<name>\.video-app\shared\`: the one line for heavy work and this PC's key.
+Both share `D:\Video app\Memory\shared\`: the one line for heavy work and the key.
 
 The workspace:
 ```
@@ -28,10 +30,21 @@ Trash\
 ```
 
 **A new version for him:** commit, then `python tools/give_version.py`. It starts the copy once before it counts; `--back` brings the version before. The newest five stay.
-**A new PC:** install the app, sign in, copy the workspace over, choose it. The app asks once whether its projects are trusted, and puts every path right.
+**A new PC:** close the app, copy `D:\Video app` over (any disk, any place), open `Open the app.cmd` in it. It puts its paths right at the first start and asks for no trust, because the key came along. What does not travel, because it is no part of the app: Python, ffmpeg, Node and Claude Code (`NEW PC SETUP 28 December.md`), the sign-in, the voice key file.
+A workspace copied alone still works: the app asks once whether its projects are trusted.
+
+## The move into one folder (28 December, evening) [mine, but the order]
+1. **The name is `Video app`, not "App data".** He opens the app there already, so the starter keeps its place; "App data" would stand beside `D:\App` and sound like Windows' hidden `AppData`.
+2. **The workspace in it is taken without a question.** In the settings he may still choose another.
+3. **The memory remembers where it lay** (`memory.json`). Lies it elsewhere at a start, every path in it is written anew, once (`workspace.moved`).
+4. **The key travels with the whole folder**, not with a workspace alone.
+5. **A talk with Claude goes on after a move.** Claude Code keeps its record of a talk by folder: the app lays it where it is looked for (`memory.bring`; tried with two real Haiku calls). On a new PC that record is missing: the talk starts anew and is told what was said (not tried with a real model).
+6. **The building memory lies in `D:\App memory`**, beside `D:\App` and its test workspace.
+7. **Versions from before this move are kept but not opened any more** (`--back` passes them over): they would look for the old places. They fall away by themselves as new ones come; all are in git.
+8. Python's cache lies in each memory, no longer in a shared place.
 
 ## What was decided and why [mine]
-1. **The memory lies in `<home>\.video-app`, not in AppData.** Folders that a program started from the Claude app makes in AppData are seen by that app only.
+1. **The memory lies in no hidden folder** (until the evening it was `<home>\.video-app`), and never in AppData: folders that a program started from the Claude app makes there are seen by that app only.
 2. **The steady copy is a plain folder for each version**, made out of git. No installer, no second branch. Simplest thing that works, and going back is one line.
 3. **The building place takes its test workspace without asking**, so a chat can never land in his.
 4. **The folder's name is the project's name.** He can see in Windows what is what. A rename moves the folder; it is refused while something in it works.
@@ -81,5 +94,6 @@ Two faults were found on the way and repaired: tools broke when the app and the 
 ## For the owner to know
 **The repository on GitHub (`phamhieuanhminh2k7/App`) is public**, with the notes about him in it.
 
-## His order (28 December 2026)
-Three places apart (app, memory, workspace); the workspace holds Projects, Materials, Footage (one folder for all, named, with a card and analysis files, never analysed twice) and "something small to find things by, so a cheap model reads one list and opens only what it needs"; one project, many videos, a test is another video; the list "the plain view in rows, like folders"; delete every old workflow after saving; a copy "that I use and that does not change under me". Not now: versions and branches of a workflow, the marketplace, plans, accounts. "I want something that works first."
+## His orders (28 December 2026)
+Evening: "everything that belongs to my video app to lie in ONE folder, so it is easy to manage ... They stay apart from each other inside it, as they are now ... Only the place changes. Moving to a new PC should then be: copy this one folder."
+Morning: Three places apart (app, memory, workspace); the workspace holds Projects, Materials, Footage (one folder for all, named, with a card and analysis files, never analysed twice) and "something small to find things by, so a cheap model reads one list and opens only what it needs"; one project, many videos, a test is another video; the list "the plain view in rows, like folders"; delete every old workflow after saving; a copy "that I use and that does not change under me". Not now: versions and branches of a workflow, the marketplace, plans, accounts. "I want something that works first."
