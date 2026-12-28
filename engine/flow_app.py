@@ -7,13 +7,13 @@ from chat import program
 from edit import Edit
 from preview import Show
 from skill_chat import SkillChat
-import places, workspace, footage
+import places, workspace, footage, take_apart
 def same(p): return os.path.normcase(os.path.abspath(p))
 def raw_items(p): return {x["id"]: json.dumps({k: v for k, v in x.items() if k != "parts"}, sort_keys=True) for t in (p or {}).get("tracks", []) for i in t["items"] for x in [i] + i.get("parts", [])}
 
 class Flows:
     program = staticmethod(program)
-    def __init__(self, app): self.app, self.runs, self.shows, self.guard, self.chats, self.tests = app, {}, {}, threading.RLock(), {}, {}; self.learners, self.trials = {}, set(); self.grower = flow_grow.Grower(self); self.did = {}; self.saved, self.saving = {}, threading.Lock()
+    def __init__(self, app): self.app, self.runs, self.shows, self.guard, self.chats, self.tests = app, {}, {}, threading.RLock(), {}, {}; self.learners, self.trials = {}, set(); self.grower = flow_grow.Grower(self); self.did = {}; self.saved, self.saving = {}, threading.Lock(); self.aparts = take_apart.Aparts(self)
     address = property(lambda s: s.app.address); key = property(lambda s: s.app.key)
     # ---------- what a run needs of the app ----------
     def worker(self, who, a, heard):
@@ -52,6 +52,20 @@ class Flows:
             if not (ok and e.did): return ok, said, {}
             b = raw_items(e.p); s.changed, s.who = list(dict.fromkeys(e.changed)), who; s.now()
         return ok, said, {**{i: "added" if i not in a else "changed" for i in b if a.get(i) != b[i]}, **{i: "removed" for i in a if i not in b}}
+    # ---------- a finished video a workflow is made from (engine/take_apart.py) ----------
+    def tell(self, o): self.app.tell(o)
+    def reference(self, project, name, length, read):
+        d = FS.read(project)
+        if not d["trusted"]: raise check.Refused(FS.not_run(d))
+        a = self.aparts.receive(d["name"], name, length, read); diary.note("flow", event="reference", skill=d["name"], seconds=a.d["video"]["seconds"]); return {"ok": True, "apart": a.view()}
+    def apart(self, project, do):
+        a = self.aparts.of(project)
+        if not a: raise check.Refused("There is no video here yet.")
+        if do == "stop": a.stop()
+        elif do == "go": a.start()
+        else: raise check.Refused("do is stop or go")
+        return {"ok": True}
+    def taken_apart(self, a): pass
     # ---------- the videos ----------
     def folder(self, name):
         try: return library.folder(APP, name if "/" in str(name) else f"projects/{name}")
@@ -203,7 +217,7 @@ class Flows:
             if mine: self.app.shut()
             try: n = FS.apply(name, branch, ops, did)
             except OSError as e: print("rename:", repr(e), flush=True); raise check.Refused("Another program is using one of the project's files, so it keeps its name. Close what shows it and try again.")
-        self.moved(lambda v: v["skill"] == n, {"skill": n})
+        self.moved(lambda v: v["skill"] == n, {"skill": n}); self.aparts.renamed(name, n)
         if back and os.path.isfile(places.at(back)): self.app.open(places.at(back))
         self.listed(); return self.changed(name, n, branch, ops)
     def emptied(self, project=None):
@@ -399,8 +413,9 @@ class Flows:
             if what == "project": return self.project(q.get("name", ""))
             if what == "grow": return {**flow_grow.view(q.get("name", "")), "works": self.grower.works, "wrong": self.grower.wrong}
             if what == "grow/store": return {"text": flow_grow.readable(q.get("name", ""))}
+            if what == "apart": x = self.aparts.of(q.get("name", "")); return {"apart": x.view() if x else None}
             if what == "tools": return {"tools": flow_tools.listing(q.get("name") or "")}
-            if what == "skill/chat": c = self.chat(q.get("name", ""), q.get("branch"), q.get("agent")); return {"lines": c.lines()}
+            if what == "skill/chat": c = self.chat(q.get("name", ""), q.get("branch"), q.get("agent")); return {"lines": c.lines(), "busy": c.standing()}
             if what == "video": return self.video(q.get("name", ""))
             if what == "video/resource":
                 r = self.run(q.get("name", "")); i = q.get("id", ""); x = r.R.get(i)
@@ -441,9 +456,11 @@ class Flows:
                 v = flow_grow.switch(name, a); self.told(v["name"]); return {"ok": True, **v}
             if what == "tools/fresh":                                          # the code of the studio's tools as it is on the disk now, without closing the app: other videos may be at work in it. What runs at this moment ends with the old code
                 import importlib, flow_tools_studio; importlib.reload(flow_tools_studio); return {"ok": True}
+            if what == "apart": return self.apart(name, a.get("do"))
             if what == "skill/build": return self.build(name, a)
             if what == "proposal": return self.proposal(name, str(a.get("id") or ""), a.get("do"))
             if what == "skill/chat": self.chat(name, branch, a.get("agent")).tell_it(str(text or "")); return {"ok": True}
+            if what == "skill/chat_stop": c = self.chat(name, branch, None); c.stop(); return {"ok": True}
             if what == "skill/pick": return self.pick(name, branch, str(a.get("id") or ""), a.get("to"))
             if what == "skill/test": self.test(name, branch or FS.MAIN, str(a.get("agent") or ""), a.get("video")); return {"ok": True}
             if what == "video/new": return self.new_video(a, show=a.get("open") is not False)      # open: false = it is made and run, and what is open on the PC stays open (as from the phone); then no folder has to be chosen first
@@ -537,7 +554,8 @@ THE FRAME (from the app): you talk with the owner about his project "{skill}". B
 class FlowChat(SkillChat):
     """the chat with one agent of a skill, or about the whole skill: its lines go to the page as events {type: flow_chat, name, agent, who, text}"""
     def __init__(self, app, skill, branch, agent):
-        self.seen = {}; self.out = app.tell; super().__init__(app, skill, branch, agent, self.heard_line); self.folder = os.path.join(places.STATE, "flow chats", FS.slug(skill), FS.slug(self.branch), agent or "_skill"); self.take(self.read()["talks"])
+        self.seen = {}; self.now_does = ""; self.out = app.tell; super().__init__(app, skill, branch, agent, self.heard_line); self.folder = os.path.join(places.STATE, "flow chats", FS.slug(skill), FS.slug(self.branch), agent or "_skill"); self.take(self.read()["talks"])
+    def does(self, t): return ""
     def view(self): return FS.on(FS.read(self.skill), self.branch)
     def me(self): a = next((a for a in self.view()["agents"] if a["id"] == self.agent_id), None) or {}; return {"title": a.get("name", ""), "model": a.get("model") or "sonnet", "effort": a.get("effort") or "high", "skill": a.get("instructions", ""), "a": a}
     def about(self):
@@ -550,8 +568,11 @@ class FlowChat(SkillChat):
     def name_of(self, kind): return {"you": "you", "claude": self.me()["title"] if self.agent_id else "Workflow"}.get(kind, "app")
     def heard_line(self, o):
         e = o.get("entry") if o.get("type") == "chat" else None
+        if not self.agent_id and (o.get("type") == "busy" or e and e["kind"] == "tool"):
+            self.now_does = self.does(e["text"]) if e else ""; self.out({"type": "flow_busy", "name": self.skill, **self.standing()})
         if not e or e["kind"] not in ("you", "claude", "error", "note") or not str(e.get("text") or "").strip() or self.seen.get(e["id"]) == e["text"]: return
         self.seen[e["id"]] = e["text"]; self.out({"type": "flow_chat", "name": self.skill, "agent": self.agent_id, "who": self.name_of(e["kind"]), "text": e["text"], "branch": self.branch})
+    def standing(self): return {"busy": self.at_work(), "now": self.now_does, "can_stop": self.at_work()}
     def lines(self): return [{"who": self.name_of(e["kind"]), "text": e["text"], "at": e.get("at")} for e in self.log if e["kind"] in ("you", "claude", "error", "note") and str(e.get("text") or "").strip()]
     def tell_it(self, text):
         if not text.strip(): raise check.Refused("write something first")

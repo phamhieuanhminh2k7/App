@@ -5,6 +5,7 @@
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/settings.css">
 <link rel="stylesheet" href="/flow.css">
+<link rel="stylesheet" href="/maker.css">
 <script>{ let k = {}; try { k = JSON.parse(localStorage.getItem("look") || "{}"); } catch {} const d = document.documentElement; d.dataset.theme = k.theme === "system" ? matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark" : k.theme || "dark"; d.dataset.accent = k.accent || "clay"; d.dataset.text = k.text || "normal"; }</script>
 <body>
 <div id="top"><button id="listb" title="Projects" aria-label="Projects">&#9776;</button><div id="crumbs"></div><div id="tools"></div><span id="status"></span>
@@ -27,16 +28,15 @@
 <section class="box" id="place" hidden><div class="body" id="placebody"></div></section>
 <section class="box" id="lead" hidden><div class="head"><b id="leadname" class="cut"></b><span class="sp"></span><em id="leaddot" class="works"><i></i><i></i><i></i><i></i></em><span id="leadnow" class="cut"></span></div><div class="body" id="leadlines"></div><div id="leadfiles" hidden></div>
   <div class="write"><button id="leadattach" class="quiet" title="Add files" aria-label="Add files"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg></button><textarea id="leadsay" rows="2" aria-label="Message"></textarea><button id="leadstop" title="Stop" aria-label="Stop" hidden><svg viewBox="0 0 16 16"><path d="M4 4h8v8H4z"/></svg></button><button id="leadsend" class="main" aria-label="Send">&#8593;</button></div></section>
-<div id="skillpage" hidden>
-  <section class="box" id="tree"><div class="head"><b>Projects</b><span class="sp"></span><button id="newskill">New project</button></div><div class="body" id="rows"></div></section>
-  <section class="box none" id="build">
-    <div class="head"><input id="sname" aria-label="Name of the project"><button id="branch" class="pick" aria-haspopup="true" title="Branch"><span></span></button><button id="up">Up to main</button><button id="trustb" class="main" hidden>Trust...</button><span class="vr"></span>
-      <button id="addA">+ Agent</button><button id="addR">+ Resource</button><button id="linkb" class="pick" aria-haspopup="true">Link</button><button id="gateb">Gate</button><button id="del">Delete</button>
-      <span class="sp"></span><button id="stackb" hidden>Stacked</button><button id="legendb">Legend</button><button id="newvideo" class="main">New video</button></div>
-    <div class="overview" id="smini"></div><div class="ground" id="sview"></div><div id="sstatus"></div><div id="ssaved" role="status"></div>
+<div id="skillpage" hidden data-mode="none">
+  <section class="box" id="ref" aria-label="The finished video"></section>
+  <section class="box" id="build">
+    <div class="head"><input id="sname" aria-label="Name of the project"><button id="trustb" class="main" hidden>Trust...</button><span class="sp"></span><button id="legendb">Legend</button><button id="newvideo" class="main">New video</button></div>
+    <div class="overview" id="smini"></div><div class="ground" id="sview"></div>
   </section>
-  <section class="box" id="edit"></section>
-  <section class="box" id="talk"><div class="head"><b>Chat</b><span id="talkwho" class="who"></span></div><div class="body" id="talklines"></div><div class="write"><textarea id="talksay" rows="2" aria-label="Message"></textarea><button id="talksend" class="main" aria-label="Send">&#8593;</button></div></section>
+  <section class="box" id="edit" aria-label="What it does" hidden></section>
+  <section class="box" id="talk"><div class="head"><b>Chat</b></div><div class="body" id="talklines"></div><div id="talkbusy" hidden><em class="works run"><i></i><i></i><i></i><i></i></em><span id="talknow" class="cut"></span><button id="talkstop">Stop</button></div><div class="write"><textarea id="talksay" rows="2" aria-label="Message" placeholder="Write to the chat"></textarea><button id="talksend" class="main" aria-label="Send">&#8593;</button></div></section>
+  <div id="sstatus"></div>
 </div>
 <div id="videopage" hidden>
   <section class="box" id="left"><div class="head"><div class="tabs"><button data-tab="mat" class="on">Materials</button><button data-tab="det">Details</button></div></div><div class="body" id="mat"></div><div class="body" id="det" hidden></div></section>

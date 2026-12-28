@@ -14,7 +14,7 @@ export type Did = { calls: number; credits: number; seconds: number; back: numbe
 export type Rule = { text: string; date: string; video: string; reach: "always" | "when" | "option"; when: string; reason: string };
 export type Kind = Counted & { name: string; about: string };
 export type Numbers = { asks: number; warn: number; stop: number; video: number | null };
-export type Agent = { work?: string | null; id: string; name: string; kind: "one" | "crew" | "tool"; model: string | null; reads: string[]; waits?: string[]; fixed: { name: string; count: number }[]; always: string[]; steps: Step[]; crew: { rule: string; size: string; jobs?: { name: string; text: string }[] } | null; tool: string | null; breaks: string; finds: string | null; instructions: string; named_in?: string | null; examples: string[]; checks: string[]; rules: Rule[]; questions: Kind[]; x: number; y: number } & Counted;
+export type Agent = { about?: string; work?: string | null; id: string; name: string; kind: "one" | "crew" | "tool"; model: string | null; reads: string[]; waits?: string[]; fixed: { name: string; count: number }[]; always: string[]; steps: Step[]; crew: { rule: string; size: string; jobs?: { name: string; text: string }[] } | null; tool: string | null; breaks: string; finds: string | null; instructions: string; named_in?: string | null; examples: string[]; checks: string[]; rules: Rule[]; questions: Kind[]; x: number; y: number } & Counted;
 export type Skill = { numbers: Numbers; name: string; branch: string; resources: Res[]; agents: Agent[]; back: { from: string; to: string }[]; trusted?: boolean; outside?: boolean };
 export type RunRes = { state: "empty" | "making" | "approval" | "give" | "ready" | "check"; v: number; notes: { text: string; at: number | null; v: number }[] };
 export type RunStep = { state: "todo" | "working" | "waits" | "done" | "check" | "failed" | "left"; mode: "" | "note" | "adjust" | "request"; waits: null | { for: "request" | "question" | "hold"; id: string }; expected: { credits: number; seconds: number } | null; over: "" | "warn" | "stop"; now: string; progress: number; credits: number; seconds: number; error: string; unused?: boolean };
@@ -203,6 +203,8 @@ export class Graph {
   private canvas = make("div", "canvas"); private cards = new Map<string, HTMLElement>(); private lines = new Map<Wire, { path: Element; head: Element | null; marks: Element[] }>(); private row = make("div", "names"); private chips = new Map<string, HTMLElement>(); private named = ""; private sight = ""; private later = 0; private held: string[] = []; private K: Stack[] = [];
   /** agents of one work as one box; not while a line is being drawn: a line goes to an agent */
   stacked = true; private drawn = true;
+  /** nothing is moved by hand: a drag moves the whole drawing */
+  fixed = false;
   private folded() { return this.stacked && !this.linking; }
   /** the drawn box a thing stands in: its own, or its stack */
   boxOf(id: string) { return this.K.find(k => k.agents.some(a => a.id === id))?.id ?? id; }
@@ -272,7 +274,7 @@ export class Graph {
     }
     const W = gathered(wiresOf(s), this.K); this.ways = route(W, this.BOX);
     for (const w of [...W].sort((p, q) => Number(q.kind === "back") - Number(p.kind === "back"))) {
-      const L = this.ways.get(w)!, [x, y] = L[L.length - 1], [px, py] = L[L.length - 2] ?? L[0], d = "M" + L.map(p => p.join(" ")).join("L"); if (this.edit && w.kind !== "gate" && !w.all) { const hit = svg("path", { class: "hit", d }); (hit as any).wire = w; lines.append(hit); }
+      const L = this.ways.get(w)!, [x, y] = L[L.length - 1], [px, py] = L[L.length - 2] ?? L[0], d = "M" + L.map(p => p.join(" ")).join("L"); if (this.edit && !this.fixed && w.kind !== "gate" && !w.all) { const hit = svg("path", { class: "hit", d }); (hit as any).wire = w; lines.append(hit); }
       const path = svg("path", { d }), head = w.kind === "gate" ? null : svg("path", { d: px === x ? py < y ? `M${x - 4} ${y - 7}l4 7 4-7z` : `M${x - 4} ${y + 7}l4-7 4 7z` : `M${x - 7} ${y - 4}l7 4-7 4z` }), marks = mark(w.kind, L[0][0] + 14, L[0][1]);
       lines.append(path); if (head) lines.append(head); lines.append(...marks); this.lines.set(w, { path, head, marks });
     }
@@ -330,15 +332,15 @@ export class Graph {
   private hands() {
     const v = this.view; let g: { id: string; wire: Wire | null; x: number; y: number; ox: number; oy: number; all: { id: string; x: number; y: number }[]; moved: boolean } | null = null, next = 0;
     v.addEventListener("pointerdown", e => {
-      if (e.button) return; (document.activeElement as HTMLElement | null)?.blur(); const n = (e.target as HTMLElement).closest<HTMLElement>(".card, .pill, .gate"), id = n?.dataset.id ?? "", s = this.skill, all = this.edit && id && s ? this.with(id).map(x => ({ id: x.id, x: x.x, y: x.y })) : [];
+      if (e.button) return; (document.activeElement as HTMLElement | null)?.blur(); const n = (e.target as HTMLElement).closest<HTMLElement>(".card, .pill, .gate"), id = n?.dataset.id ?? "", s = this.skill, all = this.edit && !this.fixed && id && s ? this.with(id).map(x => ({ id: x.id, x: x.x, y: x.y })) : [];
       g = { id, wire: (e.target as any).wire ?? null, x: e.clientX, y: e.clientY, ox: this.pan.x, oy: this.pan.y, all, moved: false }; e.preventDefault();
     });
     addEventListener("pointermove", e => {
       if (!g) return; const dx = e.clientX - g.x, dy = e.clientY - g.y; if (!g.moved && Math.hypot(dx, dy) < 4) return; g.moved = true; this.held = g.all.map(x => x.id); v.classList.add("drag"); this.canvas.classList.remove("glide");
-      if (this.edit && g.id && this.skill) { for (const q of g.all) { const o = agentOf(this.skill, q.id) ?? resOf(this.skill, q.id); if (o) { o.x = Math.round(q.x + dx / this.scale); o.y = Math.round(q.y + dy / this.scale); } } if (!next) next = requestAnimationFrame(() => { next = 0; this.draw(); }); }
+      if (this.edit && !this.fixed && g.id && this.skill) { for (const q of g.all) { const o = agentOf(this.skill, q.id) ?? resOf(this.skill, q.id); if (o) { o.x = Math.round(q.x + dx / this.scale); o.y = Math.round(q.y + dy / this.scale); } } if (!next) next = requestAnimationFrame(() => { next = 0; this.draw(); }); }
       else { this.pan.x = g.ox + dx; this.pan.y = g.oy + dy; this.clamp(); this.frame(); this.onPan(); }
     });
-    addEventListener("pointerup", () => { if (!g) return; const q = g; g = null; this.held = []; v.classList.remove("drag"); if (!q.moved) this.onPick(q.id, q.wire); else if (this.edit && q.id && this.skill) { this.draw(); const s = this.skill; for (const m of q.all) { const o = agentOf(s, m.id) ?? resOf(s, m.id); if (o) this.onMoved(o.id, o.x, o.y); } } });
+    addEventListener("pointerup", () => { if (!g) return; const q = g; g = null; this.held = []; v.classList.remove("drag"); if (!q.moved) this.onPick(q.id, q.wire); else if (this.edit && !this.fixed && q.id && this.skill) { this.draw(); const s = this.skill; for (const m of q.all) { const o = agentOf(s, m.id) ?? resOf(s, m.id); if (o) this.onMoved(o.id, o.x, o.y); } } });
     addEventListener("pointercancel", () => { g = null; v.classList.remove("drag"); });
     v.addEventListener("wheel", e => { e.preventDefault(); this.canvas.classList.remove("glide"); if (e.shiftKey) this.pan.y -= e.deltaY || e.deltaX; else this.pan.x -= e.deltaY || e.deltaX; this.clamp(); this.frame(); this.onPan(); }, { passive: false });
     if (this.edit) addEventListener("resize", () => { if (v.clientHeight) this.fit(0.92, 0.7); });
