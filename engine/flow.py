@@ -154,6 +154,7 @@ class FlowRun:
     def file(self): return os.path.join(self.folder, "flow.json")
     def save(self):
         with self.lock:
+            if getattr(self, "let_go", False): return                          # another one holds this video now (its files may lie elsewhere meanwhile): a late timer of this one writes nothing
             if os.path.isdir(self.folder) and not self.d.get("old"): safe.write_json(self.file(), self.d); self.kept = time.time()
     def save_soon(self, now=False):
         """in the middle of a step: what was spent or made is in the file within three seconds (now: at once), so a crash loses nothing that was paid. A disk that is full does not end the work"""

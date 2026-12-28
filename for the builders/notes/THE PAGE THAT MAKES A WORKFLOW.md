@@ -1,5 +1,7 @@
 # The page that makes a workflow (28 December 2026)
 
+**Since 29 December 2026 a finished video fills fixed seats instead of making one agent for each seen thing: read `REPORT 2, THE MAKER ON HIS STRUCTURE.md` and the section of that day in `CLAUDE.md` first. What stands here about agents, layers and Haiku is the way before; what stands about the page still holds.**
+
 For another Claude chat. What the owner asked: he gives a finished video, watches the app take it apart, and a workflow of agents comes out of it. His words of the day: one agent for each thing a viewer can see or hear and point at, one seat that assigns; each agent one Sonnet; no Haiku blocks, no single Opus making the whole video, no agent that rescues another; what code can measure stays with code; one Opus as the chat of the page, outside the workflow; nobody changes agents by hand any more.
 
 He has judged none of this yet.

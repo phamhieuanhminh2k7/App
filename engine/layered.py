@@ -144,6 +144,9 @@ def cut_faults(job, t):
 def cut(job, maker):
     f = film_of(job); d = home(job); t = next((job.read(x)["text"] for x in job.used if passages(job.read(x)["text"])), ""); P = [(max(0, a), min(b, f["seconds"])) for a, b in passages(t)]
     if not P: raise Broke("no passages were chosen", True)
+    g = cut_film(job, d, f, P); return out(job, d, keep(job, g, time.time()), f"{len(P)} passages, {g['seconds']:.1f} s")
+def cut_film(job, d, f, P):
+    """the footage cut to these passages (P: [(from, to)]) -> the film as it stands then"""
     n = [max(1, round((b - a) * FPS)) for a, b in P]; job.tell("Cuts the footage"); snd = bool(f["sound"])
     each = [x for (a, b), k in zip(P, n) for x in (["-ss", f"{a:.4f}", "-t", f"{b - a + .1:.4f}", "-i", os.path.join(d, f["video"])] + (["-ss", f"{a:.4f}", "-t", f"{k / FPS:.4f}", "-i", os.path.join(d, f["sound"])] if snd else []))]; s = 2 if snd else 1
     fc = "".join(f"[{s * i}:v]setpts=PTS-STARTPTS,trim=end_frame={k}[v{i}];" + (f"[{s * i + 1}:a]asetpts=PTS-STARTPTS,apad,atrim=end={k / FPS:.4f},afade=t=in:d=0.012,afade=t=out:st={max(0, k / FPS - .02):.4f}:d=0.02[a{i}];" if snd else "") for i, k in enumerate(n)) + "".join(f"[v{i}]" + (f"[a{i}]" if snd else "") for i in range(len(P))) + f"concat=n={len(P)}:v=1:a={int(snd)}[v]" + ("[a]" if snd else "")
@@ -151,7 +154,7 @@ def cut(job, maker):
         ff(*each, "-filter_complex", fc, "-map", "[v]", "-c:v", "libx264", "-crf", 14, "-preset", "veryfast", "-g", 15, "-pix_fmt", "yuv420p", "-r", FPS, "-threads", 6, os.path.join(d, "cut.mp4"), *(["-map", "[a]", "-c:a", "pcm_s16le", os.path.join(d, "cut.wav")] if snd else []), what="cutting the footage"); m = pictures_of(d, os.path.join(d, "cut.mp4"), "footage cut", f["w"], f["h"])
     W_, F, at = [], [], 0.0
     for (a, b), k in zip(P, n): W_ += [[w, round(max(x, a) - a + at, 3), round(min(y, b) - a + at, 3)] for w, x, y in f["words"] if a - .01 <= (x + y) / 2 < b]; F += [[round(t - a + at, 2), *L] for t, *L in f["faces"] if a <= t < b]; at += k / FPS
-    g = {**f, "seconds": round(m / FPS, 3), "n": m, "video": "cut.mp4", "sound": "cut.wav" if snd else "", "footage": "footage cut", "words": W_, "faces": F, "person": "", "cut": []}; g.pop("long", None); return out(job, d, keep(job, g, time.time()), f"{len(P)} passages, {m / FPS:.1f} s")
+    g = {**f, "seconds": round(m / FPS, 3), "n": m, "video": "cut.mp4", "sound": "cut.wav" if snd else "", "footage": "footage cut", "words": W_, "faces": F, "person": "", "cut": []}; g.pop("long", None); return g
 
 # ---------- the person without his background ----------
 def whole_faces(d, f, q, N):

@@ -153,7 +153,8 @@ async function paper() {
   const mine = sel, of = name, made = await files(r.id, q.v), src = (n: number) => `/made?name=${encodeURIComponent(name)}&id=${encodeURIComponent(r.id)}&v=${q.v}&n=${n}`; if (mine !== sel || of !== name || !V) return; box.classList.toggle("seen", SEE.includes(r.kind)); document.body.classList.toggle("filmed", SEE.includes(r.kind));
   if (SEE.includes(r.kind)) { box.dataset.of = k; box.hidden = false; box.replaceChildren(...made.map((f, i) => seen(f, src(i)))); return; }
   const [now, was] = await Promise.all([text(r.id, q.v), q.v > 1 && makerOf(V!.skill, r.id) ? text(r.id, q.v - 1) : null]); if (sel !== r.id || !V) return; box.dataset.of = k; box.hidden = false; box.scrollTop = 0; const old = was === null ? null : new Set(was.split("\n").map(l => l.trim()));
-  box.replaceChildren(...(now === null ? [make("div", "faint", "Cannot be read")] : now.split("\n").map(l => { const h = /^(#+)\s+(.*)/.exec(l), b = /^\s*[-*]\s+(.*)/.exec(l), p = make("div", `p${h ? " h" : b ? " b" : ""}${old && l.trim() && !old.has(l.trim()) ? " new" : ""}`, (h ? h[2] : b ? b[1] : l).replace(/\*\*/g, "")); return p; })), ...(r.type === "made" ? made.map((f, i) => seen(f, src(i))) : []));
+  const pics = r.type === "made" ? made.map((f, i) => seen(f, src(i))) : [], first = r.kind === "log";
+  box.replaceChildren(...(first ? pics : []), ...(now === null ? [make("div", "faint", "Cannot be read")] : now.split("\n").map(l => { const h = /^(#+)\s+(.*)/.exec(l), b = /^\s*[-*]\s+(.*)/.exec(l), p = make("div", `p${h ? " h" : b ? " b" : ""}${old && l.trim() && !old.has(l.trim()) ? " new" : ""}`, (h ? h[2] : b ? b[1] : l).replace(/\*\*/g, "")); return p; })), ...(first ? [] : pics));
 }
 
 // ---------- what the run says, in the chat ----------

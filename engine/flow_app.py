@@ -79,7 +79,8 @@ class Flows:
             try: self.emptied(project)
             except check.Refused: return                                       # the next look does it
             if mine: self.app.shut()
-            footage.settle_paths(project)
+            try: footage.settle_paths(project)
+            except PermissionError: pass                                        # another program holds one of the files: the card keeps what is to be done, the next look does it
             if back and os.path.isfile(places.at(back)): self.app.open(places.at(back))
         self.listed(); self.told(project)
     def files(self, a):
@@ -205,7 +206,7 @@ class Flows:
         given = {}
         for i, x in r.R.items():
             for m in x.get("given") or []: given.setdefault(m, i)
-        return {"variable": [{"id": m["id"], "name": os.path.basename(m["path"]) or m["name"], "length": m.get("length"), "given": given.get(m["id"]), **({"gone": True} if not os.path.isfile(m["path"]) else {})} for m in r.d["materials"]], "fixed": [{"name": f["name"], "agent": a["name"], "count": FS.count(f)} for a in r.skill["agents"] for f in a["fixed"]]}
+        return {"variable": [{"id": m["id"], "name": os.path.basename(m["path"]) or m["name"], "length": m.get("length"), "given": given.get(m["id"]), **({"gone": True} if not os.path.isfile(m["path"]) else {})} for m in r.d["materials"]], "fixed": [{"name": f["name"], "agent": a["name"], "count": FS.count(f)} for a in r.skill["agents"] for f in a["fixed"] if f["name"] != "kit"]}
     def video(self, name):
         r = self.run(name); r.refresh(); d = r.d; return {"video": {"name": r.name, "title": flow_tools.title_of(r), "skill": d["skill"], "branch": d.get("branch") or FS.MAIN}, "skill": FS.view(d["skill"], d.get("branch")), "run": {**r.view(), "now": self.now(r), "inside": self.inside(r), "assigned": self.assigned(r)}, "materials": self.materials(r)}
     def new_video(self, a, show=True):
@@ -288,7 +289,7 @@ class Flows:
             R = {k: r for k, r in self.runs.items() if project in (None, r.d.get("skill"))}; C = {k: c for k, c in self.chats.items() if project in (None, k[0])}; l = {k: x for k, x in self.learners.items() if project in (None, k)}
             if any(r.at_work() for r in R.values()) or any(c.at_work() for c in C.values()) or any(x.works for x in l.values()) or any(project in (None, r.d.get("skill")) for r in self.tests.values()): raise check.Refused(f"{'Something' if project is None else project} is at work. Wait until it is done, or press Stop, then try again.")
             self.aparts.let_go(project)
-            for k, r in R.items(): r.rest(); r.stamp = None; self.runs.pop(k, None)
+            for k, r in R.items(): r.rest(); r.save(); r.let_go = True; r.stamp = None; self.runs.pop(k, None)
             for k, c in C.items(): self.chats.pop(k, None); c.close()
             for k, x in l.items(): self.learners.pop(k, None); x.close()
             for k, s in list(self.shows.items()):
@@ -426,7 +427,7 @@ class Flows:
                 return self.app.look(a["at"], a.get("in"), s)
             raise check.Refused(f"there is no tool '{name}' here")
         n, b, agent = L
-        if name in ("found", "stills", "closer", "make_workflow", "write_skill"):
+        if name in flow_maker.TOOLS.split(",") and name != "skill_ops":
             if agent: raise check.Refused("only the chat of the project makes its workflow")
             return self.chat(n, b, None).tool(name, a)
         if name == "propose":
@@ -536,6 +537,7 @@ class Flows:
             if what == "proposal": return self.proposal(name, str(a.get("id") or ""), a.get("do"))
             if what == "skill/chat": c = self.chat(name, branch, a.get("agent")); c.on = a.get("on"); c.tell_it(str(text or "")); return {"ok": True}
             if what == "skill/make": return self.make(name)
+            if what == "skill/kit": return self.chat(name, branch, None).draw_missing()
             if what == "skill/chat_stop": c = self.chat(name, branch, None); c.stop(); return {"ok": True}
             if what == "skill/pick": return self.pick(name, branch, str(a.get("id") or ""), a.get("to"))
             if what == "skill/test": self.test(name, branch or FS.MAIN, str(a.get("agent") or ""), a.get("video")); return {"ok": True}

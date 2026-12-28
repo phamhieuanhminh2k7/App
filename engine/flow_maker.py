@@ -1,96 +1,24 @@
-# THE ONE WHO MAKES A WORKFLOW (28 December 2026): the chat of the page where a finished video is taken apart. One strong model, Opus; it stands outside the workflow and works on no video.
-#   the video was taken apart (engine/take_apart.py) -> it reads what was found, looks, decides what the video is made of, makes the agents and what they read and give, writes each agent's skill, and says in a few plain sentences what it made
-#   what it knows: engine/kinds/maker/skill.md (general, for any kind of video) and form.md (how it is written down here), and the catalogue below, taken from the tools themselves
-#   code: checks the drawing and says what is wrong with it, turns "does" into the steps the engine runs, lays the drawing out, refuses a skill that holds this one video, and sends it back to work while a skill is missing
-import json, os, re, shutil, time
-import check, diary, places, safe, flow_skill as FS, skills as S
+# THE ONE WHO MAKES A WORKFLOW (28 December 2026; its structure since 29 December): the chat of the page where a finished video is taken apart. One strong model, Opus; it stands outside the workflow and works on no video.
+#   the video was taken apart (engine/take_apart.py) -> it reads what was found, looks, and FILLS THE SEATS, which are always the same (engine/seats.py): the way of the kind, the orders for the kit of finished pieces
+#   (engine/kit.py; Sonnets draw them meanwhile), each agent's skill; it looks at the pieces, and says in a few plain sentences what it made
+#   what it knows: engine/kinds/maker/skill.md (general, for any kind of video) and form.md (how it is written down here), and the sounds and music the app owns
+#   code: checks the design and says what is wrong with it, lays the seats and the drawing out, refuses a skill that holds this one video, and sends it back to work while a skill or a piece is missing
+import json, os, re, shutil, threading, time
+import check, diary, kit as K, places, safe, flow_skill as FS, skills as S
 HERE = os.path.dirname(os.path.abspath(__file__)); KIND = os.path.join(HERE, "kinds", "maker"); MODEL, EFFORT = "opus", "high"
-DOES = ("picture", "assign", "choose", "sounds", "text", "review", "code"); PART = 60_000                                                         # letters of one answer of the tool found
-TOOLS = "found,stills,closer,make_workflow,write_skill,skill_ops"
+PART = 60_000                                                                  # letters of one answer of the tool found
+TOOLS = "found,stills,closer,make_workflow,write_skill,kit,mend_piece,skill_ops"
 def text_of(f):
     with open(os.path.join(KIND, f), encoding="utf-8") as h: return h.read()
 def catalogue():
-    import flow_tools as T
-    return "# What code can do here (does: \"code\", tool: its name)\n\n" + "\n".join(f"- `{i}`. {t['about']}. Reads {t['says']['reads']}. Gives {t['says']['gives']}. {t['says']['text']}" for i, t in T.TOOLS.items() if t.get("says")) + (
-        "\n\nThe agents that make something seen draw it with code on a page of the film's size: footage, the cut-out person, given pictures and clips, letters, shapes, drawings, light, blur, grain, anything a browser can draw at a given second. "
-        "The app makes no photographs, no filmed or generated scenes, no 3D from nothing, and nothing that is heard except the voice service's voice; sounds and music come from what it owns.")
+    import flow_tools_short as T
+    one = lambda c: f"- {c['id']}: {c['what']}. For: {c['fits']}. Not for: {c['not_for']}"; return "# What can be heard: the app owns it, nothing else exists, and nobody has listened to it\n\nSounds:\n" + "\n".join(map(one, T.cards("sounds").values())) + "\n\nMusic:\n" + "\n".join(map(one, T.cards("music").values()))
 
 # ---------- the drawing ----------
-def listed(o, what):
-    o = json.loads(o) if isinstance(o, str) else o
-    if not isinstance(o, list) or not all(isinstance(x, dict) for x in o): raise check.Refused(f"{what} is a list of objects")
-    return o
-def faults(o):
-    """what is wrong with the drawing the model gave, in plain words"""
-    import flow_tools as T
-    G, A, bad = o["given"], o["agents"], []; made = {}; code = lambda n: [a for a in A if a.get("does") == "code" and a.get("tool") == n]; of = lambda d: [a for a in A if a.get("does") == d]
-    ids = [x.get("id") for x in G + A] + [g.get("id") for a in A for g in a.get("gives") or []]
-    for i in ids:
-        if not isinstance(i, str) or not FS.ID.match(i): bad.append(f"the id {i!r}: small letters, numbers and _")
-        elif ids.count(i) > 1: bad.append(f"the id '{i}' stands for two things (an agent and what it gives need different ids)")
-    for g in G:
-        if g.get("kind") not in ("video", "list", "text"): bad.append(f"given '{g.get('id')}': kind is video, list or text")
-    for a in A:
-        n = a.get("id")
-        if a.get("does") not in DOES: bad.append(f"{n}: does is one of {', '.join(DOES)}"); continue
-        for k in ("name", "about", "works", "gives", "reads"):
-            if not a.get(k): bad.append(f"{n}: '{k}' is missing")
-        if len(str(a.get("name") or "")) > 40: bad.append(f"{n}: its name is longer than 40 letters")
-        if a["does"] == "code" and not (T.TOOLS.get(a.get("tool")) or {}).get("says"): bad.append(f"{n}: there is no tool '{a.get('tool')}' in the catalogue")
-        if a["does"] in ("picture", "assign", "choose", "sounds", "review") and len(a.get("gives") or []) != 1: bad.append(f"{n}: it gives exactly one text")
-        for g in a.get("gives") or []:
-            made[g.get("id")] = a
-            if not g.get("name"): bad.append(f"{n}: what it gives needs a name")
-            if a["does"] != "code" and (g.get("kind") or "text") != "text": bad.append(f"{n}: '{g.get('id')}' is a text")
-    for a in A:
-        for r in a.get("reads") or []:
-            if r not in made and r not in {g.get("id") for g in G}: bad.append(f"{a.get('id')} reads '{r}', which nobody gives")
-    if bad: return bad
-    first = {g["id"] for a in A if a["does"] == "code" and a["tool"] in ("film_read", "film_voice", "film_cut", "film_person") for g in a["gives"]}
-    if len(of("assign")) != 1: return [f"exactly one agent assigns; here are {len(of('assign'))}"]
-    seat = of("assign")[0]; plan = seat["gives"][0]["id"]; P = of("picture")
-    if len(P) < 2: bad.append("fewer than two agents make something the viewer sees: look again at what a viewer would point at")
-    if not code("film_read") and not code("film_voice"): bad.append("nothing reads the footage (film_read) or makes the voice (film_voice)")
-    if not first & set(seat["reads"]): bad.append(f"{seat['id']} does not read the footage")
-    for a in P:
-        if plan not in a["reads"]: bad.append(f"{a['id']} does not read the assignments")
-        if not first & set(a["reads"]): bad.append(f"{a['id']} does not read the footage")
-    if code("film_cut") and not of("choose"): bad.append("film_cut needs an agent that chooses the passages (does: choose)")
-    if len(P) > 1 and not any(made.get(r) in P for a in P for r in a["reads"]): bad.append("no agent that makes something seen reads the change log of another: they will stand on each other")
-    if len(code("film_join")) != 1 or len(code("film_make")) != 1: bad.append("film_join and film_make are needed, once each")
-    else:
-        j, m = code("film_join")[0], code("film_make")[0]
-        for a in P:
-            if a["gives"][0]["id"] not in j["reads"]: bad.append(f"film_join does not read the change log of {a['id']}")
-        if plan not in j["reads"]: bad.append("film_join does not read the assignments")
-        if not any((g.get("kind")) == "video" for g in m["gives"]): bad.append("film_make gives a video")
-        for a in of("review"):
-            if not {g["id"] for g in j["gives"]} & set(a["reads"]): bad.append(f"{a['id']} does not read the stills of film_join")
-            if a["gives"][0]["id"] not in m["reads"]: bad.append(f"film_make does not wait for {a['id']}: it reads what the reviewer gives")
-        for a in of("sounds"):
-            if a["gives"][0]["id"] not in m["reads"]: bad.append(f"film_make does not read the sounds of {a['id']}")
-        if not (set(j_ := [g["id"] for g in j["gives"]]) | {a["gives"][0]["id"] for a in of("review")}) & set(m["reads"]): bad.append("film_make reads neither the stills nor the review: it would begin before the layers stand")
-    return bad
-def steps(o):
-    """the model's drawing -> resources and agents as the engine keeps them"""
-    G, A = o["given"], o["agents"]; made = {g["id"]: a for a in A for g in a["gives"]}; P = [a for a in A if a["does"] == "picture"]; pics = {g["id"] for a in A if a["does"] == "code" for g in a["gives"]}; R, out = [], []
-    for g in G: R.append({"id": g["id"], "name": g["name"], "type": "variable", "kind": g["kind"], "about": g.get("about") or ""})
-    for a in A:
-        for g in a["gives"]: R.append({"id": g["id"], "name": g["name"], "type": "made", "kind": g.get("kind") or "text", "about": g.get("about") or "", "gate": bool(g.get("stop"))})
-        s = {"works": [str(w) for w in a["works"]], "gives": [g["id"] for g in a["gives"]], "after": None}; x = {"id": a["id"], "name": a["name"], "about": " ".join(str(a["about"]).split())[:400], "reads": list(dict.fromkeys(a["reads"])), "steps": [s], "tools": []}; d = a["does"]
-        if d == "code": out.append({**x, "kind": "tool", "tool": a["tool"], "model": None, "tools": None}); continue
-        x.update(kind="one", model="sonnet", effort="high", sees=[r for r in x["reads"] if r in pics])
-        if d == "picture": s["tool"] = "film_layer"; x["effort"] = "medium"; x["sees"] = []
-        if d == "assign": s.update(before=["film_called"], check=["film_plan"])
-        if d == "choose": s["check"] = ["film_passages"]
-        if d == "sounds": s.update(before=["film_sounds"], check=["film_sounds"]); x["sees"] = []
-        if d == "review": x.update(finds="send_back", back=[p["id"] for p in P], fresh=True)
-        out.append(x)
-    return laid(R, out)
 PAIR, OWN, HIGH = 580, 260, 150                                               # an agent and what it gives stand close; between it and the next agent is room for the lines
 def laid(R, A):
     """places on the drawing: from left to right in the order of the work; within a column near what it reads"""
-    made = {g: a["id"] for a in A for g in a["steps"][0]["gives"]}; by = {a["id"]: a for a in A}; col = {}
+    made = {g: a["id"] for a in A for s in a["steps"] for g in s["gives"]}; by = {a["id"]: a for a in A}; col = {}
     def c(i, seen=()):
         if i not in col: col[i] = 1 + max([c(made[r], (*seen, i)) + 1 for r in by[i]["reads"] if r in made and made[r] not in seen] or [0])
         return col[i]
@@ -117,20 +45,44 @@ def bring_back(name, file):
         if d["agents"]: set_aside(name)
         d.update(n); d["branches"] = o.get("branches") or {}; d["shape"] = o.get("shape") or d.get("shape") or FS.SHAPES[0]; FS.write(name, d, "an earlier workflow was brought back")
     os.remove(f); return name
-def put(name, o):
-    """the new drawing in place of what stood in the project. The old one is kept in the project (Earlier workflows; the page Files brings it back)"""
-    d = FS.read(name); f = FS.path(d["name"])
-    if d["agents"]: set_aside(d["name"])
-    R, A = steps(o); n = {"resources": [{"id": r["id"], **FS.resource(r)} for r in R], "agents": [{"id": a["id"], **FS.agent(a)} for a in A]}; FS.no_circle(FS.check(FS.tidy(n)))
-    with FS._locked(name): d = FS.read(name); d.update(n); d["branches"] = {}; d["shape"] = o["shape"]; FS.write(name, d, "made from a finished video")
-    return d["name"]
+def put(name, k):
+    """the seats filled for a kind (k: engine/kit.py) in place of what stood in the project -> (its name, the date of its kit). The old one is kept in the project (Earlier workflows; the page Files brings it back)"""
+    import seats
+    d = FS.read(name); name = d["name"]; t, n = time.strftime("%Y-%m-%d %H.%M.%S"), 2; i = t
+    while os.path.exists(K.folder(name, i)): i = f"{t} {n}"; n += 1
+    R, A = laid(*seats.workflow(k, i)); n = {"resources": [{"id": r["id"], **FS.resource(r)} for r in R], "agents": [{"id": a["id"], **FS.agent(a)} for a in A]}; FS.no_circle(FS.check(FS.tidy(n)))
+    os.makedirs(K.folder(name, i)); safe.write_json(K.folder(name, i, "kit.json"), k)
+    if d["agents"]: set_aside(name)
+    with FS._locked(name): d = FS.read(name); d.update(n); d["branches"] = {}; d["shape"] = k["shape"]; FS.write(name, d, "made from a finished video")
+    return name, i
+TAUGHT = ("model", "effort", "examples", "rules", "x", "y")                                      # of an agent: what the project owns. The rest of a seat is the app's
+def renewed(name):
+    """the app got better: the seats of a project made before follow it, by code and without a model. Skills, kit and everything taught stay. A workflow somebody built on (other agents, a branch) or that this PC never signed is left as it is -> was anything changed"""
+    import seats
+    with FS._locked(name):
+        d = FS.read(name); i = next((x for a in d["agents"] if (x := K.of_agent(a))), ""); k = K.read(name, i) if i else {}
+        if not k or not d.get("trusted") or d["branches"]: return False
+        R, A = laid(*seats.workflow(k, i)); R = [{"id": r["id"], **FS.resource(r)} for r in R]; A = [{"id": a["id"], **FS.agent(a)} for a in A]; mine, his = {a["id"]: a for a in d["agents"]}, {r["id"]: r for r in d["resources"]}
+        if set(mine) - {a["id"] for a in A} or set(his) - {r["id"] for r in R}: return False
+        same_ = set(mine) == {a["id"] for a in A}
+        for a in A:
+            if (o := mine.get(a["id"])): a.update({x: o[x] for x in TAUGHT if x in o and (same_ or x not in "xy")}, **({"instructions": o["instructions"]} if seats.WRITTEN(a) and o.get("instructions") else {}))
+        for r in R:
+            if (o := his.get(r["id"])): r.update({x: o[x] for x in ("gate", *("xy" if same_ else "")) if x in o})
+        n = {"resources": R, "agents": A}; FS.no_circle(FS.check(FS.tidy(n)))
+        if all(json.dumps(n[x], sort_keys=True) == json.dumps(d[x], sort_keys=True) for x in n): return False
+        d.update(n); FS.write(name, d, "the app's newer seats"); return True
+def renew_all():
+    for name in FS.names():
+        try: renewed(name) and print(f"workflow: {name} follows the app's newer seats", flush=True)
+        except Exception as e: print("workflow: renew", name, repr(e), flush=True)          # one broken project does not stop the start
 def own_words(a):
     """what only this one video has: its writing and its sentences, to find them in a skill"""
     c = a.d.get("code") or {}; T = [t["text"] for t in c.get("text") or []]; q = lambda s: re.findall(r"[\w']+", s.lower()); W = [q(w[0])[0] for w in (c.get("sound") or {}).get("words") or [] if q(w[0])]
     return {" ".join(x) for t in T if len(x := q(t)) >= 3 and len(" ".join(x)) >= 12}, {" ".join(W[i:i + 5]) for i in range(len(W) - 4)}
 def skill_faults(a, text, kind):
-    n = len(text.split()); bad = [] if n >= 350 else [f"it has {n} words: something of what a skill holds is missing"]
-    if n > 1700: bad.append(f"it has {n} words: rules repeat, or it is two agents")
+    n = len(text.split()); bad = [] if n >= 150 else [f"it has {n} words: something of what a skill holds is missing"]
+    if n > 1300: bad.append(f"it has {n} words: rules repeat, or it holds what the agent is told anyway")
     if a:
         T, S = own_words(a); t = " " + " ".join(re.findall(r"[\w']+", text.lower())) + " "; hit = [x for x in T | S if f" {x} " in t]
         if hit: bad.append("it holds words of this one video: " + "; ".join(f"\"{x}\"" for x in hit[:5]))
@@ -147,7 +99,7 @@ def chat_class():
     from flow_app import FlowChat
     class MakerChat(FlowChat):
         """the one chat of the page. begin(): the video is taken apart, make the workflow"""
-        def __init__(self, app, skill, branch, agent): self.making, self.tries, self.paid, self.writes = False, 0, 0.0, None; super().__init__(app, skill, branch, None); self.model, self.effort = MODEL, EFFORT; self.work = places.STATE; self.take(self.read()["talks"])      # this talk belongs to the project and not to a folder: it is there again after another workspace was chosen
+        def __init__(self, app, skill, branch, agent): self.making, self.tries, self.paid, self.writes, self.build, self.looked = False, 0, 0.0, None, None, False; super().__init__(app, skill, branch, None); self.model, self.effort = MODEL, EFFORT; self.work = places.STATE; self.take(self.read()["talks"])      # this talk belongs to the project and not to a folder: it is there again after another workspace was chosen
         apart = property(lambda s: s.app.flows.aparts.of(s.skill))
         def say(self, kind, text, **more): return super().say(kind, "Stopped." if str(text).startswith("Stopped. What Claude") else text, **more)
         def name_of(self, kind): return {"you": "you", "claude": "Opus"}.get(kind, "app")
@@ -159,8 +111,12 @@ def chat_class():
             return ABOUT.format(skill=self.skill, now=now + (" Its agents now: " + ", ".join(x["name"] for x in o["agents"]) + "." if o["agents"] else " There are no agents yet."))
         def line(self): o = self.view(); on = next((x for x in o["agents"] + o["resources"] if x["id"] == getattr(self, "on", None)), None); return f"[app: the project \"{self.skill}\"" + (f"; the person has \"{on['name']}\" ({on['id']}) open" if on else "") + "]"
         def start(self): os.environ.setdefault("MAX_MCP_OUTPUT_TOKENS", "60000"); super().start()
-        def standing(self): return {**super().standing(), "making": self.making}
-        def does_now(self, t): self.now_does = t; self.out({"type": "flow_busy", "name": self.skill, **self.standing()})
+        def standing(self): s = super().standing(); return {**s, "can_stop": s["can_stop"] or bool(self.build and not self.build.done.is_set()), "making": self.making}
+        def does_now(self, t, by=""):
+            """what the page says of its work: its own, and beside it what the pieces are at"""
+            if by: self.beside = t
+            else: self.mine = t
+            self.now_does = "; ".join(x for x in (getattr(self, "mine", ""), getattr(self, "beside", "")) if x); self.out({"type": "flow_busy", "name": self.skill, **self.standing()})
         def does(self, t): return self.now_does
         def begin(self):
             a = self.apart
@@ -168,44 +124,68 @@ def chat_class():
             if self.at_work(): raise check.Refused("It is at work already.")
             on = a.d.get("maker") == "works" and self.session                      # it was broken off (the app closed, Stop, the limit): it goes on in the same talk, nothing is read and paid twice
             if not on: self.fresh()
-            self.model, self.effort = MODEL, EFFORT; a.put("works", "maker", save=True); self.making, self.tries, self.paid = True, 0, 0.0; self.began = time.time(); diary.note("flow", event="workflow begins", skill=self.skill)
+            self.model, self.effort = MODEL, EFFORT; a.put("works", "maker", save=True); self.making, self.tries, self.paid, self.looked = True, 0, 0.0, False; self.began = time.time(); diary.note("flow", event="workflow begins", skill=self.skill)
             if os.environ.get("FLOW_STAND_IN"): return self.stand_in(a)
-            if on: self.hand_over([{"type": "text", "text": "[app: you were broken off in the middle. What you have read and made is still there; go on with the workflow.]"}]); return self.does_now("Goes on")
+            if on: self.hand_over([{"type": "text", "text": "[app: you were broken off in the middle. What you have read and made is still there; go on with the workflow. Pieces that were not drawn yet are drawn when you ask for the kit.]"}]); return self.does_now("Goes on")
             self.hand_over([{"type": "text", "text": "\n\n".join([text_of("skill.md"), catalogue(), text_of("form.md"), "# The video\n\nA finished video was taken apart just now. Make its workflow.\n\n" + a.short()])}]); self.does_now("Reads what was found")
         def heard(self, o, tools):
             super().heard(o, tools); e = o.get("event") if o.get("type") == "stream_event" and not o.get("parent_tool_use_id") else None
             if e and self.making:                                              # a skill takes a minute to be written: whose it is stands on the page from its first letters
                 b, d = e.get("content_block") or {}, e.get("delta") or {}
-                if b.get("type") == "tool_use": self.writes = [b.get("name", ""), ""]; b["name"].endswith("make_workflow") and self.does_now("Makes the agents")
+                if b.get("type") == "tool_use": self.writes = [b.get("name", ""), ""]; b["name"].endswith("make_workflow") and self.does_now("Plans the kit of finished pieces")
                 elif d.get("type") == "input_json_delta" and self.writes and self.writes[0].endswith("write_skill"):
                     self.writes[1] += d.get("partial_json", ""); m = re.search(r'"agent"\s*:\s*"(\w+)"', self.writes[1])
                     if m or len(self.writes[1]) > 4000: self.writes = None; n = next((x["name"] for x in self.view()["agents"] if m and x["id"] == m[1]), ""); n and self.does_now(f"Writes the skill of {n}")
             if o.get("type") == "result":
-                x = float(o.get("total_cost_usd") or 0); d, self.paid = x - self.paid if x >= self.paid else x, x; a = self.apart
-                if a and d > 0: a.paid("opus", d * 1000); a.save()
+                a = self.apart; x = float(o.get("total_cost_usd") or 0)               # the program tells the sum of the whole talk, also after the app was started again: what of it is counted already is kept with the video
+                if a: C_ = a.d.setdefault("counted", {}); s = str(self.session); d = x - C_.get(s, 0); C_[s] = max(x, C_.get(s, 0)); d > 0 and a.paid("opus", d * 1000); a.save()
                 if self.making: self.ended(o)
         def ended(self, o):
             """its turn is over: is everything there?"""
-            L = [x for x in self.view()["agents"]]; empty = [x["id"] for x in L if x["kind"] != "tool" and not x["instructions"].strip()]
-            if (empty or not L) and self.tries < 3 and not o.get("is_error") and not (self.begun or {}).get("stopped"):
-                self.tries += 1; return self.hand_over([{"type": "text", "text": "[app: not done yet. " + ("There is no workflow: call make_workflow." if not L else "Without a skill: " + ", ".join(empty) + ".") + "]"}])
-            self.making = False; self.does_now(""); a = self.apart; a and L and not empty and a.put("", "maker", save=True); diary.note("flow", event="workflow made", skill=self.skill, agents=len(L), without=empty, seconds=round(time.time() - getattr(self, "began", time.time())))
-        def stop(self): self.making = False; super().stop()
+            L = [x for x in self.view()["agents"]]; empty = [x["id"] for x in L if x["kind"] != "tool" and not x["instructions"].strip()]; new = bool(L) and any(K.of_agent(x) for x in L); less = new and not self.looked
+            if (empty or not L or less) and self.tries < 3 and not o.get("is_error") and not (self.begun or {}).get("stopped"):
+                self.tries += 1; return self.hand_over([{"type": "text", "text": "[app: not done yet. " + ("There is no workflow: call make_workflow." if not L else ("Without a skill: " + ", ".join(empty) + ". " if empty else "") + ("You have not looked at the pieces yet: call kit." if less else "")) + "]"}])
+            self.making = False; self.does_now(""); a = self.apart; a and L and not empty and not less and a.put("", "maker", save=True); diary.note("flow", event="workflow made", skill=self.skill, agents=len(L), without=empty, seconds=round(time.time() - getattr(self, "began", time.time())))
+        def stop(self): self.making = False; self.build and self.build.stop(); super().stop()
         def stand_in(self, a):
-            """a free check: a small workflow, no model"""
-            pic = lambda i, n, r: {"id": i, "name": n, "about": f"The viewer sees {n.lower()}.", "does": "picture", "reads": ["film", "assignments", *r], "works": [f"make {n.lower()}"], "gives": [{"id": i + "_log", "name": n + ": what stands where"}]}
-            self.make({"kind": "a stand-in", "shape": "wide", "given": [{"id": "footage", "name": "Footage", "kind": "video", "about": ""}], "agents": [{"id": "reading", "name": "Footage reading", "about": "Everybody needs the words and their seconds.", "does": "code", "tool": "film_read", "reads": ["footage"], "works": ["read the footage"], "gives": [{"id": "film", "name": "Footage read"}]},
-                {"id": "assigning", "name": "Assigning", "about": "One seat says who works where.", "does": "assign", "reads": ["film"], "works": ["say who works where"], "gives": [{"id": "assignments", "name": "Assignments", "stop": True}]}, pic("ground", "Picture", []), pic("words", "Words", ["ground_log"]),
-                {"id": "together", "name": "All layers", "about": "The reviewer needs stills.", "does": "code", "tool": "film_join", "reads": ["assignments", "ground_log", "words_log"], "works": ["lay the layers together"], "gives": [{"id": "stills", "name": "Stills", "kind": "list"}]},
-                {"id": "reviewing", "name": "Reviewer", "about": "Fresh eyes.", "does": "review", "reads": ["assignments", "stills"], "works": ["look"], "gives": [{"id": "review", "name": "Review"}]}, {"id": "filming", "name": "Film", "about": "It ends here.", "does": "code", "tool": "film_make", "reads": ["review", "stills"], "works": ["film it"], "gives": [{"id": "video", "name": "Video", "kind": "video"}]}]})
-            for x in self.view()["agents"]: x["kind"] == "tool" or self.app.flows.ops(self.skill, None, [{"op": "agent.set", "id": x["id"], "set": {"instructions": f"(stand-in) You are {x['name']}."}}])
-            self.making = False; a.put("", "maker", save=True); self.say("claude", "(stand-in) I saw a video and made its agents."); self.does_now("")
+            """a free check: a small kit, no model"""
+            S = {"word": {"is": "text", "most": 20, "what": "the word"}}; p = lambda n, s, q="film", **m: {"name": n, "seat": s, "space": q, "about": f"a stand-in called {n}", "when": "a word asks for it", "looks": "a white word on the picture", "seconds": 2, "slots": S, "example": {"word": "hello"}, "hard": {"word": "twenty letters here"}, **m}
+            self.make({"kind": "a stand-in", "shape": "wide", "told_by": "speech", "recording": True, "windows": [{"x": 0, "y": 0, "w": 1, "h": 1}], "captions": {"on": False}, "music": {}, "pieces": [p("mark", "effects"), p("scene", "animation", "window"), p("title", "subtitles"), p("reaction", "stickers")]}); self.build.done.wait(120)
+            if not self.tool("kit", {})[0]: raise RuntimeError("the pieces cannot be looked at")
+            self.tool("mend_piece", {"pieces": [{"piece": "mark", "what": "larger"}, {"piece": "title", "what": "smaller"}]})
+            for x in self.view()["agents"]: x["kind"] == "tool" or x["instructions"].strip() or self.app.flows.ops(self.skill, None, [{"op": "agent.set", "id": x["id"], "set": {"instructions": f"(stand-in) You are {x['name']}."}}])
+            self.making = False; a.put("", "maker", save=True); self.say("claude", "(stand-in) I saw a video and filled the seats."); self.does_now("")
         def make(self, a):
-            o = {"kind": str(a.get("kind") or ""), "shape": "upright" if a.get("shape") == "upright" else "wide", "given": listed(a.get("given") or [], "given"), "agents": listed(a.get("agents") or [], "agents")}; bad = faults(o)
-            if bad: raise check.Refused("nothing was made. Wrong in it:\n- " + "\n- ".join(bad[:20]))
-            try: n = put(self.skill, o)
+            L = lambda q: json.loads(q) if isinstance(q, str) else q; o = {k: L(a.get(k)) if k in ("windows", "captions", "music", "world", "pieces") else a.get(k) for k in ("kind", "shape", "told_by", "recording", "person", "windows", "captions", "music", "world", "pieces")}; o.update(shape="wide" if o["shape"] == "wide" else "upright", told_by="speech" if o["told_by"] == "speech" else "voice", person=bool(o["person"])); o["recording"] = bool(o["recording"]) or o["told_by"] == "speech"
+            if not isinstance(o["windows"], list) or not isinstance(o["pieces"], list) or not all(isinstance(x, dict) for x in o["windows"] + o["pieces"]): raise check.Refused("windows and pieces are lists of objects")
+            bad = K.faults(o)
+            if bad: raise check.Refused("nothing was made. Wrong in it:\n- " + "\n- ".join(bad[:24]))
+            try: n, i = put(self.skill, K.clean(o))
             except FS.SkillError as e: raise check.Refused(f"nothing was made: {e}")
-            x = self.apart; x and x.put({"kind": o["kind"], "at": time.time()}, "made", save=True); self.app.flows.told(n, None); need = [y["id"] for y in o["agents"] if y["does"] != "code"]; return f"The workflow stands and is seen. Skills to write now: {', '.join(need)}."
+            x = self.apart; x and x.put({"kind": o["kind"], "at": time.time()}, "made", save=True); self.app.flows.told(n, None); self.looked = False; self.draw(i); return f"The seats stand and are seen, and {len(o['pieces'])} pieces are being drawn. Skills to write now: {', '.join(y['id'] for y in self.view()['agents'] if y['kind'] != 'tool' and not y['instructions'].strip())}. Then call kit."
+        def draw(self, i): self.build = K.Build(self.skill, i, self.apart, tell=lambda t: (self.does_now(t, by="kit"), None if t else self.app.flows.told(self.skill, None)), paid=lambda m, c: self.apart and (self.apart.paid(m, c), self.apart.save())).start()
+        def draw_missing(self):
+            """the button on the page: only the pieces that are not there are drawn, nothing else of the workflow changes"""
+            i = next((k for x in self.view()["agents"] if (k := K.of_agent(x))), "")
+            if not i or not K.ready(self.skill, i): raise check.Refused("Every piece is drawn.")
+            if self.making or self.build and not self.build.done.is_set(): raise check.Refused("They are being drawn.")
+            self.draw(i); return {"ok": True}
+        def kit_now(self):
+            """the kit of the workflow that stands: its date; what was broken off is drawn"""
+            i = next((k for x in self.view()["agents"] if (k := K.of_agent(x))), "")
+            if not i: raise check.Refused("there is no kit yet: call make_workflow")
+            if not self.build or self.build.i != i: self.draw(i)
+            while not self.build.done.wait(1):
+                if (self.begun or {}).get("stopped"): self.build.stop(); break
+            return i
+        def sheet_of(self, i, names):
+            import io
+            from PIL import Image
+            self.looked = True; L = [Image.open(f).convert("RGB") for n in names if (f := K.picture(self.skill, i, n))]
+            if not L: return None
+            w = max(x.width for x in L); s = Image.new("RGB", (w, sum(x.height for x in L))); y = 0
+            for x in L: s.paste(x, (0, y)); y += x.height
+            s.thumbnail((1560, 4000)); b = io.BytesIO(); s.save(b, "JPEG", quality=82); return b.getvalue()
         def tool(self, name, a):
             x = self.apart
             if name in ("found", "stills", "closer") and not x: raise check.Refused("no finished video lies here")
@@ -218,7 +198,19 @@ def chat_class():
             if name == "closer":
                 if not at or not str(a.get("question") or "").strip(): raise check.Refused("at: a list of seconds, question: one question")
                 self.does_now(f"A watcher looks closer at {_seen(at)} s"); return x.closer(at, str(a["question"])), False
-            if name == "make_workflow": self.does_now("Makes the agents"); return self.make(a), False
+            if name == "make_workflow": self.does_now("Plans the kit of finished pieces"); return self.make(a), False
+            if name == "kit":
+                self.does_now("Waits for the pieces"); i = self.kit_now(); self.does_now("Looks at the pieces"); W = self.build.told(); part = int(a.get("part") or 1); k = K.read(self.skill, i); N = [*(["world"] if k.get("world") else []), *(p["name"] for p in k["pieces"])]; n = max(1, -(-len(N) // 6)); pic = self.sheet_of(i, N[(part - 1) * 6:part * 6]); said = f"Part {part} of {n}: " + ", ".join(N[(part - 1) * 6:part * 6]) + ", in this order. Each row: how it comes, stands and goes, and the last ones filled as full as it goes.\n" + W; return (pic, said) if pic else (said, False)
+            if name == "mend_piece":
+                import concurrent.futures as cf
+                i = self.kit_now(); Q = a.get("pieces"); Q = json.loads(Q) if isinstance(Q, str) else Q; Q = [Q] if isinstance(Q, dict) else Q or [a]; names = ["world", *(p["name"] for p in K.read(self.skill, i)["pieces"])]; W = {str(q.get("piece") or ""): str(q.get("what") or "").strip() for q in Q}
+                if not all(n in names and w for n, w in W.items()): raise check.Refused("pieces: for each its name in the kit, and what is to be different")
+                over = [n for n in W if self.build.mended.get(n, 0) >= 2]
+                if over: raise check.Refused(f"{', '.join(over)}: mended twice already. Leave it as it is.")
+                for n in W: self.build.mended[n] = self.build.mended.get(n, 0) + 1
+                self.does_now(f"Has {', '.join(W)} drawn again")
+                with cf.ThreadPoolExecutor(K.WORKERS) as X: list(X.map(lambda n: self.build.one(n, W[n]), W))
+                pic = self.sheet_of(i, list(W)[:6]); said = "\n".join(f"{n}: {self.build.state.get(n)}" + (f" ({self.build.why[n]})" if n in self.build.why else "") for n in W); return (pic, said) if pic else (said, False)
             if name == "write_skill":
                 i, t = str(a.get("agent") or ""), str(a.get("text") or "").strip(); me = next((y for y in self.view()["agents"] if y["id"] == i and y["kind"] != "tool"), None)
                 if not me: raise check.Refused("there is no such agent that has a skill; there are: " + ", ".join(y["id"] for y in self.view()["agents"] if y["kind"] != "tool"))

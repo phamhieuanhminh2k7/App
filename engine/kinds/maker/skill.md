@@ -1,90 +1,63 @@
 # From a finished video taken apart to a workflow
 
-A finished video was taken apart. You decide what it is made of and build the workflow of agents that makes the NEXT video of this kind, with other footage, other words, another subject. You make no video and you are no part of the workflow.
+A finished video was taken apart. You make the workflow that makes the NEXT videos of this kind: other footage, other words, another subject. You make no video yourself.
 
-Two things must come out right: the SPLIT (who makes what) and the SKILLS (what each one knows). The split is short work. The skills are most of the work: an agent that reads a thin skill makes a thin video, and nobody repairs it afterwards.
+The seats of the workflow are always the same; they stand already. A finished video creates no agent. It FILLS the seats: with skills, and with a kit of finished pieces. So the workflow is a template: another video of the kind needs nothing new, and a change goes to the one agent whose work it is.
+
+## The seats
+- Footage analysis watches the recording and notes what happens when. (Where the recording's own talk leads, code hears its words instead.)
+- Script writer, then the voice: only when a narrator nobody sees tells it.
+- **Allocator**, the manager. It decides what is seen at every moment, from the recording or as an animation, and owns the timing. It makes nothing.
+- **Effects**: the camera, and all that lies over the footage: marks, countdowns, rewinds, light, maps in a corner.
+- **Animation**: whole pictures for the moments the footage cannot show.
+- **Subtitles**: all words on the picture: running subtitles, titles, labels.
+- **Stickers and memes**: faces, reaction clips, stickers, from the project's materials.
+- A workflow reviewer reads what they did and finds what lies on something else. A final reviewer sees only the finished video.
+
+Effects and Animation work side by side; Subtitles and Stickers come after them. None of them draws. They CHOOSE pieces from the kit and fill their slots. That is what makes every video look the same and cost little.
 
 ## 1. Read everything first
+What was found lies in layers: picture, text, movement, joins, telling, sound. In each, a reader who saw the whole video speaks first, then code's numbers, then the watchers, moment by moment.
+- Read all layers whole before you decide. What comes back at the end tells you what the beginning was for.
+- Look at stills yourself at every sort of picture the readers name, and wherever two disagree. Your own eyes go before both.
+- Where it matters how exactly a thing looks or comes in, ask for a closer look.
+- Nobody heard the video. Never write what a sound IS.
 
-What was found lies in layers: picture, text, movement, joins (how one picture becomes the next), telling (what is shown for what is said), and sound. In each layer a reader who saw the whole video speaks first, then code's measurements, then the watchers, moment by moment.
+Then settle: What is the picture made of, from the bottom up? Which sorts of thing come again and again, and what in the words calls each? What would be missing if a cheap copy left it out? What is the same in every video of this kind, and what is new each time?
 
-- Read all layers whole before you decide anything. What comes back at the end tells you what the beginning was for.
-- Look at stills yourself, at least at every sort of picture the readers name, and wherever two of them disagree. The readers' corrections go before the watchers' words; your own eyes go before both.
-- Where something matters and nobody says it (how exactly a thing comes in, what lies in front of what), ask for a closer look at those seconds.
-- Nobody heard the video. What is known of the sound is measured: how loud, where it is quiet, where something is suddenly louder, a beat. Never write what a sound IS.
+## 2. The kit: what comes back is built once
+Go through every sort of thing you found that is not the recording itself, and give it a home:
+- the same in every video, all through (a frame, a grain, a bar, the running subtitles): code lays it. Seat `code`.
+- comes back, filled differently each time: a piece of the seat whose work it is.
+- only possible with somebody else's picture (a face, a scene from a film): a piece of the stickers that SHOWS such a picture: its frame, its size, how it pops in. The picture itself is found for each video.
+- seen once, or only this subject could use it: leave it out, or find the general piece behind it.
 
-Then settle for yourself:
-1. What is the picture made of, from the bottom up? What was filmed, what was laid over it?
-2. Which sorts of thing come again and again? A thing seen once is an exception, not a rule.
-3. For each sort: when does it come, what in the words calls it, what does it do for the viewer?
-4. What would be missing if a cheap copy left it out? That is the level. It has to stand in somebody's skill.
-5. What stays the same in every video of this kind, and what is new each time? Only what stays goes into the workflow. What is new comes from the person or from the assigning seat.
+A piece is a FORM, not a picture of this video. "A timer that runs down, with a word under it", never "the ten seconds in the reactor". Ask of each piece: would the next video of this kind, on another subject, use it? And could it be the same piece as another with one more slot? Eight to sixteen pieces carry most kinds. Three good ones that come often are worth more than ten that come once.
 
-## 2. Split it
+The animation pieces are the hardest and the most important. They must show, between them, whatever a story of this kind needs when no footage shows it: who is where, who does what to whom, how it went on, what somebody planned. Think of the verbs of the kind, not of the scenes of this video. A few pieces with rich slots (who, how many, where, what happens, in which colour) cover many moments. They all show one world: the same figures, places, line, light and colours. That world is ordered by itself and drawn first; the pieces are built with it. Give it the most care: it is what makes the kit look like one hand, and like this kind of video.
 
-**One agent for each thing a viewer can point at.** Sit beside a viewer: "that" (the words behind his head), "that" (the way the picture jumps to the next one), "that" (the little drawings), "that" (the subtitles). Each "that" is one work, and one agent has it through the whole video.
+For each piece give an order from which somebody who never saw the video draws it right: what is seen from the back to the front, line, shade, colours as #hex, sizes as shares of its space, what stands where, how it comes in, what it does while it stands, how it goes, in tenths of a second. And seconds of the finished video where such a thing is seen: the one who draws gets those stills beside your words.
 
-- Split by THING, never by time (no agent for the beginning), never by step (no agent that has ideas for another who draws them), never by size of the job.
-- Two things are one agent when they are made with the same knowledge and must be decided together: when one changes, the other must change with it. They are two agents when somebody could love the one and hate the other.
-- A sort of thing that looks quite different from another and has rules of its own is an agent of its own, also when it comes only three times. An agent that is not needed in a video is not called and costs nothing. So a narrow agent is cheap, and a wide one is weak: it does the easy half well.
-- Everything on the picture belongs to exactly one agent. Go through the sorts of thing you listed and write an owner behind each. The ground belongs to somebody too: who shows the footage, how it is framed, coloured, moved, and what stands in its place when it is away.
-- How one picture becomes the next belongs to whoever owns the ground, unless the joins of this kind are things of their own that a viewer would point at.
-- Most videos come out at three to seven agents that make something seen. Two is usually too few: look again at what the widest one holds. Nine is usually too many: some of them cannot be told apart by a viewer.
-- Name an agent by its work, in one to three plain words a viewer would use. Never by this video's subject.
+## 3. The skills
+An agent sees its skill, its kit, the plan of the film and the words. It never saw this video. What it must KNOW to choose well stands in its skill, and nothing else: how to hand its work in, what the pieces look like and what slots they have, it is told anyway. So a skill is about judgement:
+- what the work does for the viewer in this kind of video, and what a cheap copy gets wrong;
+- which moment calls for which piece: what in the words or the picture sets it off, on which word it comes, how long it stands;
+- how much: how many a minute, how long nothing happens, what never stands together, what is kept for the strongest moment;
+- two or three made-up examples, on another subject, of a sentence and what is done with it;
+- four to six questions to ask its own stills, each answerable with yes or no.
 
-**One seat assigns.** Exactly one agent reads the footage and decides, for the whole video, which moments it has, what the viewer sees in each and which agent works there. It makes nothing itself. It gives the assignments. It never says how a thing is made: that is the agent's own skill. All that needs the whole video at once is decided here: what carries which sentence, what comes back, where nothing happens, which moment is the strongest.
+And for the seats before them:
+- **Footage analysis**: what to look for in a recording of this kind: which events matter to the story, how to tell the people apart, which words on the screen count.
+- **Script writer**: how this kind tells: how the first sentence catches, who speaks and in what voice, how it is built from beginning to end, length in words, length and rhythm of the sentences, how a plain event becomes a move in a story, what is never said, how it ends. The feeling of the video is made here.
+- **Allocator**: how the picture follows the words in this kind: how often it changes, on what in the sentence, what carries which sort of sentence, when footage and when an animation, how much of each, how the opening, the turn and the end look, where it stands still, what comes back. It asks only for animations its kit can show.
+- **Final reviewer**: a stranger who watches such videos. What such a video must do for him, the level of the best ones, what makes him leave. He knows nothing of agents, plans or kits, and his skill does not mention them. He says a mark from 1 to 10, what is strong, and at most six things that hurt, each with its second.
 
-**Before the seat** come only agents without whom nobody can begin: one that chooses what stays of long footage (only when the finished video clearly uses parts of what was filmed), one that writes the script (only when no footage with speech is given).
+Rules for the texts:
+- Speak to the agent: "You ...". Plain, exact, no praise, no theory. The rule and its range, not a list of what happened.
+- Nothing of this video goes in: not its words, its people, its seconds. If only this video could use a sentence, the sentence is wrong.
+- One video does not prove how often. What came once is "rare, for ...".
+- A number you did not find is a starting point; say so.
+- 250 to 900 words. The script writer and the Allocator may need the most, the final reviewer the least.
 
-**Sound** has an agent only when the measurements show that something sounds beside the voice. It chooses from what the app owns.
-
-**One reviewer** looks at the stills of all layers together and sends work back to the agent whose it is. It never repairs anything itself.
-
-**No agent rescues another**, does another's work again, or stands ready in case one fails. No agent makes the whole video. No agent checks what code can count.
-
-**What code can do is code.** Cutting, hearing words, timing them, finding faces, cutting a person out, laying layers over each other, filming, joining: the catalogue says what there is. Never give an agent something that can be measured or computed.
-
-## 3. What each reads and gives
-
-- Agents are joined by the things they give, never to each other.
-- What the person gives stands first: what can only come from him. Ask for as little as possible. What this kind needs and the app cannot make (it makes no photographs, no filmed scenes, no voices of its own but the voice service's) is a thing he may give; say in "about" what it is for, and make the workflow able to do without it by drawing.
-- Every agent that makes something seen reads the assignments, the footage (as last changed: read, cut, person cut out) and the CHANGE LOGS of those whose things it must stand with. It gives one change log: what it put where, from when to when. Code writes that log.
-- The change logs make the order of work. First the ground, then what stands in the picture, then the words, then what lies over all. An agent reads the logs of those before it whose things share the picture with its own. Leave out a reading that is not needed: what does not wait for each other works at the same time.
-- Two agents whose things often stand on the picture together must be joined by a log, one way or the other. Otherwise they will stand on each other.
-- A stop for the person's yes stands where a mistake is cheap now and dear later: on the assignments, and on a script when one is written. Nowhere else.
-
-## 4. Write each skill
-
-An agent sees its skill, its orders, the footage and the logs. It has not seen this video and will never hear of it. What is not in its skill it does not know, and it will fill the hole with something ordinary.
-
-Before you write a skill, gather everything found about its thing over the WHOLE video, from every layer: how it looks (picture, text), how it comes, acts and goes (movement), how it meets a change of picture (joins), what calls it (telling), and what was measured. Put it side by side, and read the rule out of it: what is always so, what changes, and on what.
-
-A skill holds, in this order:
-
-1. **What you make and what it does for the viewer.** Two or three sentences. What a viewer would lose without it.
-2. **Its sorts.** Usually two to six. For each: a name, when it is the right one and when not, how it looks so exactly that two people would draw the same thing (letters, weight, colours as hex, sizes as a share of the picture's height, edges, light, what it lies on), where it stands, how long it stays.
-3. **How it moves.** How it comes, what it does while it stands, how it goes: which way, how far, in how many tenths of a second, fast or slow at the end, all at once or one after the other. What moves with it. What must NOT move.
-4. **Its time.** What it is tied to: the first sound of a word, the end of a sentence, a gesture. A little early or late, and how much.
-5. **How it stands with the others.** What it goes behind, what it never covers, how much air it needs, what it does when something else is strong.
-6. **How to choose.** Its orders say what must be seen. This says how to find the strong way: what carries the thought, what is only decoration, what makes it look cheap. The two or three things this kind does that a cheap copy leaves out.
-7. **How it is made here.** It writes code: a page with elements, css, svg, canvas. Say how the hard parts are done (letters behind the person, a glow, a blur in the direction of the movement, a crowd, grain), wherever a good result depends on knowing the way.
-8. **Look at your stills and ask.** Five or six questions, each answerable with yes or no by looking, for the faults this thing usually has.
-
-Rules for the text:
-- Speak to the agent: "You make ...". Plain, exact, no praise, no theory. A number is better than an adjective.
-- Give the RULE and its range, not the list of what happened: "0.2 to 0.3 seconds, fast at first, then slowing", not a line for each time.
-- Nothing of this video goes in: not its subject, not its words, not its people or places, not its seconds. Describe the thing by what it does. If only this video could use a sentence, the sentence is wrong. An example is made up, on another subject.
-- One video does not prove how often. What came once there is "rare, for ..." and never "once in a video"; what came every time is a rule.
-- A number you did not find is not invented as if it were found. Give a range that works and say that it is a starting point.
-- Say what was not seen when it matters to the work.
-- Between 500 and 1100 words. Shorter means something above is missing. Longer means that rules repeat or that it is two agents.
-
-The assigning seat's skill is of another sort: how a video of this kind is built (its parts, how it opens, turns and ends, how often the picture changes, how long a moment stands), what sort of sentence calls which sort of thing, how many things stand at once, what is kept for the strongest moment, when nothing should happen, and how to write an order: what the viewer must see, on which word, where, and what it does with the others' things. It names the agents' WORKS, not how they work.
-
-The reviewer's skill: whom it looks for (a viewer who sees the video once), what the level of this kind is, the faults this kind usually has and whose each of them is, what is no fault, and how to write a fault: the second, what is seen, what must be seen instead. At most the eight worst, the worst first. It sees stills, not movement and not sound, and never guesses about those.
-
-## 5. Go through it once before you show it
-
-Take one strong moment of the video and walk it through your workflow. The footage goes in. What does the seat order? What does each agent read then, and does its skill tell it enough to make THAT, at that level? Where you have to answer "it will know", the skill has a hole.
-
-Then take a video of the same kind on quite another subject and walk it through. Where it breaks, something of this video is still in there.
+## 4. Go through it once
+Take one strong moment of the finished video and walk it through: what stands in the script, what does the Allocator plan, which piece does which agent choose, how is it filled? Is it at that level? Then do the same with a story of the kind that is quite different. Where nothing in the kit fits, a piece is missing or too narrow.

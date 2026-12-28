@@ -40,3 +40,5 @@
 .skilltext { font-size: 13px; line-height: 1.5; max-width: 86ch; overflow-wrap: anywhere; } #eclose { font-size: 16px; line-height: 1; padding: 2px 8px !important; }
 #talkbusy { display: flex; align-items: center; gap: 8px; padding: 6px 12px; font-size: 12px; color: var(--soft); border-top: 1px solid var(--line); } #talkbusy[hidden] { display: none; } #talkbusy .cut { flex: 1; } #talkbusy button { padding: 1px 9px; border-radius: 5px; font-size: 12px; }
 #sstatus { position: absolute; left: 16px; bottom: 14px; z-index: 6; }
+
+.kitlist { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; margin-bottom: 14px; } .kitpiece { display: flex; flex-direction: column; gap: 3px; min-width: 0; font-size: 12.5px; } .kitpiece img { width: 100%; border-radius: 6px; margin-top: 4px; cursor: zoom-in; } .kitpiece .wait { padding: 14px 0; }

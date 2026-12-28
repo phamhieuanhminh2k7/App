@@ -303,12 +303,15 @@ def not_run(d):
 def seal(d):
     """what stands in it and in its own code, as one number: a yes holds for exactly what was shown"""
     h = hashlib.sha256(OLD._body({k: v for k, v in d.items() if k != "trusted"}).encode("utf-8"))
-    for f in code_files(d["name"]):
+    for f in [*code_files(d["name"]), *kit_files(d["name"])]:
         with open(f, "rb") as x: h.update(os.path.basename(f).encode() + b"\0" + hashlib.sha256(x.read()).digest())
     return h.hexdigest()
 def code_files(name):
     """the code that belongs to this project alone (engine/flow_tools.py own)"""
     d = places.project(name, places.CODE); return sorted(os.path.join(d, f) for f in (os.listdir(d) if os.path.isdir(d) else []) if f.lower().endswith(".py"))
+def kit_files(name):
+    """the finished pieces of its kits (engine/kit.py): code too, run on a page of its own in a browser without a window"""
+    import glob; return sorted(glob.glob(places.project(glob.escape(name), places.CODE, "kit", "*", "*.js")) + glob.glob(places.project(glob.escape(name), places.CODE, "kit", "*", "kit.json")))
 def trust(name, sign):
     """his yes to a project from a file: signed as it was shown to him, or not at all"""
     with _locked(name):
@@ -497,12 +500,18 @@ def inside(b):
     def one(t):
         t = " ".join(next((l for l in str(t or "").splitlines() if l.strip()), "").split()); t = re.split(r"(?<=[.!?])\s", t, maxsplit=1)[0]; return t if len(t) <= 160 else t[:160].rsplit(" ", 1)[0].rstrip(" ,;:") + "..."
     return [{"id": s["id"], "title": s.get("title") or s["id"], "role": s.get("role") or "worker", "model": s.get("model") or "haiku", "works": one(s.get("works"))} for s in b["steps"] if not s.get("code")]
+def pieces(name, a):
+    """the finished pieces an agent chooses from, for the page (engine/kit.py); what code lays by itself stands with the words"""
+    i = next((f.get("text") for f in a["fixed"] if f["name"] == "kit"), None)
+    if not i: return {}
+    import kit
+    k = kit.read(name, i); return {"pieces": [{"id": f"{i}/{p['name']}", "name": p["name"].replace("_", " "), "about": p["about"], "ready": bool(kit.picture(name, i, p["name"]))} for p in [*([{"name": "world", "seat": "animation", "about": "The figures, places and light all pieces share."}] if k.get("world") else []), *(k.get("pieces") or [])] if p["seat"] == a["id"] or p["seat"] == "code" and a["id"] == "subtitles"]}
 def view(name, branch_=None):
     """SKILL of the contract. More than it says: a resource's asked_by, an agent's waits, back, tools and effort, a crew's jobs, the branches"""
     d = read(name); b = branch_ or MAIN; o = on(d, b)
     def count_of(key, x): q, r, _ = quiet(d, key, x.get("off_after")); return {"off_after": x.get("off_after"), "off": {"since": r["title"], "at": time.strftime("%Y-%m-%d", time.localtime(r["at"]))} if r else None, "quiet": q}
     A = [{**{k: a.get(k, A_KEYS.get(k)) for k in ("id", "name", "about", "kind", "model", "reads", "always", "tool", "breaks", "finds", "instructions", "checks", "x", "y", "back", "waits", "tools", "effort", "fresh", "work", "named_in", "answers_once")}, **count_of(a["id"], a), "questions": [{"name": q["name"], "about": q.get("about", ""), **count_of(f"{a['id']}?{q['name']}", q)} for q in a.get("questions") or []],
           "rules": [{"text": r["text"], "date": r.get("date", ""), "video": r.get("video", ""), "reach": r.get("reach") or "always", "when": r.get("when", ""), "reason": r.get("reason", "")} for r in a["rules"]],
-          "fixed": [{"name": f["name"], "count": count(f)} for f in a["fixed"]], "steps": [{**{k: s[k] for k in ("works", "gives", "after")}, "reads": s.get("reads") or [], **({"inside": inside(s["block"])} if s.get("block") else {})} for s in a["steps"]], "crew": a["crew"], "examples": [e["name"] for e in a["examples"]]} for a in o["agents"]]
+          "fixed": [{"name": f["name"], "count": count(f)} for f in a["fixed"]], "steps": [{**{k: s[k] for k in ("works", "gives", "after")}, "reads": s.get("reads") or [], **({"inside": inside(s["block"])} if s.get("block") else {})} for s in a["steps"]], "crew": a["crew"], "examples": [e["name"] for e in a["examples"]], **pieces(d["name"], a)} for a in o["agents"]]
     return {"name": d["name"], "branch": b, "format": 2, "numbers": numbers(d), "shape": d.get("shape") or SHAPES[0], "resources": [{**{k: r.get(k, R_KEYS.get(k)) for k in ("id", "name", "type", "kind", "gate", "about", "x", "y", "asked_by")}, **count_of(r["id"], r)} for r in o["resources"]], "agents": A,
             "back": [{"from": a["id"], "to": t} for a in o["agents"] for t in a["back"]], "branches": branches(d), "trusted": d["trusted"], **({"outside": True} if d.get("outside") and not d["trusted"] else {})}

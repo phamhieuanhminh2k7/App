@@ -665,9 +665,14 @@ class Desk:
             laid.append(to)
             if k == "code": safe.write_json(to, {x: {y: v[y] for y in ("code", "sig", "size", "blocks", "from")} for x, v in D.items()})
             else:
-                if k == "own code" and any(d or not f.lower().endswith(".py") for _, d, F in os.walk(src) for f in F or [""]): raise ValueError("the code in the file is broken")
+                if k == "own code" and not self.only_code(src): raise ValueError("the code in the file is broken")
                 os.makedirs(os.path.dirname(to), exist_ok=True); shutil.move(src, to)
         return laid
+    @staticmethod
+    def only_code(src):
+        """what may lie in a project's own code: tools (.py), and kits: kit/<date>/ with kit.json, its pieces (.js) and their pictures (.jpg). Nothing else comes in"""
+        import re; F = [os.path.relpath(os.path.join(t, f), src).replace("\\", "/") for t, _, L in os.walk(src) for f in L]
+        return bool(F) and all(re.fullmatch(r"[^/]+\.py|kit/[\w .-]+/(kit\.json|[a-z][a-z0-9_]*\.(js|jpg))", f, re.I) for f in F)
     @staticmethod
     def free(f):
         stem, ext = f[:-len(".project.zip")], ".project.zip"; n = 2
@@ -683,7 +688,7 @@ class Desk:
             for g in o["agents"]: A.setdefault(g["id"], []).append(g)
         G = [g for L in A.values() for g in L]; own = lambda t: quoted(one_line(str(t).replace("\"", "'"), 40)); T = list(dict.fromkeys(t for g in G for t in [g.get("tool"), *(s.get("tool") for s in g["steps"])] if t in flow_tools.TOOLS)); H = [h for g in G for s in g["steps"] for h in [*(s.get("before") or []), *self.listed(s.get("check"))]]; mine = FS.code_files(d["name"])
         models = [own(L[0]["name"]) for L in A.values() if any(g["kind"] != "tool" for g in L)]; top = FS.numbers(d)["video"]; code = bool(mine) or any(flow_tools.runs_code(x) for x in [*T, *H])
-        say = [f"It came from a file. With your yes this can run on this PC: {names(models, 8)}, with the instructions that stand in the file" if models else "It came from a file. With your yes it can run on this PC", *([f"these tools of the app: {', '.join(pretty(t) for t in T)}"] if T else []), *([f"the program code that came with it ({names([own(os.path.basename(f)) for f in mine], 6)})"] if mine else []), f"up to {round(top):,} credits for a video" if top else "with no ceiling of credits for a video"]
+        say = [f"It came from a file. With your yes this can run on this PC: {names(models, 8)}, with the instructions that stand in the file" if models else "It came from a file. With your yes it can run on this PC", *([f"these tools of the app: {', '.join(pretty(t) for t in T)}"] if T else []), *([f"{len(P)} finished pieces that came with it (they are code, run on a page of their own)"] if (P := [f for f in FS.kit_files(d["name"]) if f.endswith(".js")]) else []), *([f"the program code that came with it ({names([own(os.path.basename(f)) for f in mine], 6)})"] if mine else []), f"up to {round(top):,} credits for a video" if top else "with no ceiling of credits for a video"]
         text = "; ".join(say) + "." + ((" It brings program code, and this PC runs it." if mine else " Its agents write program code, and this PC runs it.") + " Such code can do everything you can do here: read, change and delete your files, and send them away. Say yes only if you know who made this project." if code else "")
         return {"ok": True, "project": d["name"], "sign": FS.seal(d), "agents": len(A), "tools": T, "code": code, "say": text}
     @staticmethod

@@ -50,6 +50,9 @@ def thing(project, what, i, state_dir):
             if not F.there(c): return None
             os.makedirs(os.path.dirname(to), exist_ok=True); subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(round((c.get("seconds") or 0) * .1, 2)), *safe.SAFE_IN, "-i", F.path(c), "-frames:v", "1", "-vf", "scale=240:-2", "-threads", "2", to], timeout=60)
         return to if os.path.isfile(to) else None
+    if what == "piece":
+        import kit
+        a, _, b = str(i).partition("/"); f = kit.shown(n, os.path.basename(a), b) if a == os.path.basename(a) and a not in ("", ".", "..") else None; return f if f and safe.inside(f, places.project(n, places.CODE)) else None
     if what == "material":
         top = places.project(n, places.FIXED); p = os.path.join(top, *str(i).split("/"))
         return p if safe.inside(p, top) and os.path.isfile(p) and kind(p) in ("picture", "video") else None

@@ -52,11 +52,17 @@ function box() {
   E.classList.toggle("small", !!r); E.querySelectorAll<HTMLElement>(".cols > div").forEach((d, i) => { d.scrollTop = at[i] ?? 0; });
 }
 function ofAgent(a: Agent) {
-  const c = make("div", "cols agent"), one = make("div"), two = make("div"), none = (t: string) => make("span", "faint", t), fixed = a.fixed.map(f => make("span", "tag fixed", f.count > 1 ? `${f.name} (${f.count})` : f.name)), works = make("ol", "works1");
+  const c = make("div", "cols agent"), one = make("div"), two = make("div"), none = (t: string) => make("span", "faint", t), fixed = a.fixed.filter(f => f.name !== "kit").map(f => make("span", "tag fixed", f.count > 1 ? `${f.name} (${f.count})` : f.name)), works = make("ol", "works1");
   for (const k of a.steps) { if (k.after) works.append(make("li", "after", `after you approved ${resOf(S!, k.after)?.name ?? ""}`)); for (const w of k.works) works.append(make("li", "", w)); if (k.inside?.length) works.append(insideOf(k)); }
   const back = S!.back.filter(b => b.from === a.id).map(b => agentOf(S!, b.to)).filter(x => !!x) as Agent[];
   one.append(kv(["Works on", a.kind === "tool" ? "Code, no model" : modelName(a.model) + (a.kind === "crew" ? ", a crew" : "")], ["Reads", ...(readsOf(a).length || fixed.length ? [...readsOf(a).map(tag), ...fixed] : [none("nothing")])], ["Gives", ...givesOf(a).map(tag)], a.named_in ? ["Works when", make("span", "", "it is named in "), tag(a.named_in)] : null, back.length ? ["Sends back to", ...back.map(who)] : null), make("div", "grp", "Works"), works);
   if (a.checks?.length) { one.append(make("div", "grp", "Checked by")); for (const x of a.checks) one.append(make("p", "", x)); }
+  if (a.pieces?.length) {
+    two.append(make("div", "grp", `Its kit, ${a.pieces.length} finished ${a.pieces.length === 1 ? "piece" : "pieces"}`)); const K = make("div", "kitlist");
+    for (const p of a.pieces) { const d = make("div", "kitpiece"); d.append(make("b", "", p.name), make("span", "faint", p.about)); if (p.ready) { const i = make("img") as HTMLImageElement; i.alt = p.name; i.loading = "lazy"; i.src = `/thing?name=${encodeURIComponent(S!.name)}&of=piece&id=${encodeURIComponent(p.id)}&v=${busy.making ? round : 0}`; i.onclick = () => window.open(i.src); d.append(i); } else d.append(make("span", "faint wait", busy.making ? "being drawn" : "not drawn")); K.append(d); }
+    two.append(K);
+    if (!busy.making && !busy.now && a.pieces.some(p => !p.ready)) { const b = make("button", "bs", "Draw what is missing"); b.id = "drawmissing"; b.onclick = () => void post("flow/skill/kit", { name: S!.name }); two.append(b); }
+  }
   two.append(make("div", "grp", a.kind === "tool" ? "What the code does" : "Skill")); two.append(a.instructions?.trim() ? text(a.instructions) : none(busy.making && a.kind !== "tool" ? "being written" : a.kind === "tool" ? a.code ?? "" : "not written yet")); if (a.rules?.length) { two.append(make("div", "grp", "Learnt rules")); for (const x of a.rules) two.append(make("p", "", x.text)); } c.append(one, two); return c;
 }
 function ofResource(r: Res) { const c = make("div", "cols two"), a = make("div"), b = make("div"), m = makerOf(S!, r.id), R = S!.agents.filter(x => readsOf(x).includes(r.id)); a.append(kv(["What it is", r.about || make("span", "faint", "not said")], ["Kind", r.kind])); b.append(kv(m ? ["Made by", who(m)] : ["Given by", "you, for each video"], ["Read by", ...(R.length ? R.map(who) : [make("span", "faint", "nobody")])], r.gate ? ["Stops", `for your approval${r.off ? `; off since ${r.off.since}` : ""}`] : null)); c.append(a, b); return c; }
@@ -66,9 +72,9 @@ const lineOf = (l: Said) => { const you = l.who === "you", d = make("div", `say$
 export function told(o: { name: string; agent: string | null; who: string; text: string }) { if (o.name !== name || o.agent) return; const L = el("talklines"), low = L.scrollHeight - L.scrollTop - L.clientHeight < 60; L.append(lineOf(o)); if (low || o.who === "you") L.scrollTop = 1e6; }
 /** the chat works: on what, and whether it can be stopped */
 export function works(o: Busy & { name: string }) { if (o.name === name) took(o); }
-function took(b: Busy) { busy = b; el("talkbusy").hidden = !b.busy; el("talknow").textContent = b.now || "thinking"; el("talkstop").hidden = !b.can_stop; T.maker = b.making ? "works" : ""; T.soon(); if (S && !b.busy) box(); }
+function took(b: Busy) { busy = b; el("talkbusy").hidden = !b.busy && !b.now; el("talknow").textContent = b.now || "thinking"; el("talkstop").hidden = !b.can_stop; T.maker = b.making ? "works" : ""; T.soon(); if (S && !b.busy) box(); }
 async function send() { const t = el<HTMLTextAreaElement>("talksay"), x = t.value.trim(); if (!x || !S) return; t.value = ""; const on = agent() ?? resource(); if (!await post("flow/skill/chat", { name: S.name, branch: "main", agent: null, text: x, ...(on ? { on: on.id } : {}) })) t.value = t.value || x; }
-async function maker() { if (!S || S.agents.length && !await question("Make the workflow anew?", "The agents that stand here now are replaced.", "Make it anew")) return; if (await post("flow/skill/make", { name: S.name })) { T.maker = "works"; T.soon(); } }
+async function maker() { if (!S || S.agents.length && !await question("Make the workflow anew?", "The agents that stand here now are kept in Files.", "Make it anew")) return; if (await post("flow/skill/make", { name: S.name })) { T.maker = "works"; T.soon(); } }
 
 export function start(p: Post, note: (t: string) => void) {
   post = p; const page = el("skillpage"); T = new Taken(el("ref"), { post, note, make: () => void maker(), flow: () => { wide = false; mode(); }, wide: () => { wide = true; mode(); T.draw(true); } });

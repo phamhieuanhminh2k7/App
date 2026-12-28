@@ -1,8 +1,8 @@
-# TAKING A VIDEO APART IN FRONT OF HIM (28 December 2026): the page where a workflow is made gives a finished video; code, Haiku and Sonnet say what
+# TAKING A VIDEO APART IN FRONT OF HIM (28 December 2026): the page where a workflow is made gives a finished video; code and Sonnet say what
 # they find, each finding the moment it is there. The tools they work with are engine/watch_reference.py; here is who does what, in which order, and
 # what the page gets to see.
 #   code first      stills, where the picture becomes another one, movement; then side by side: writing on screen, the words with their seconds, the loudness
-#   the watchers    Haiku: one question about one stretch, from a few stills (QUESTIONS), as soon as code has what the question needs
+#   the watchers    Sonnet: five questions about four neighbouring stretches, from a few stills (QUESTIONS), as soon as code has what the question needs
 #   the readers     Sonnet: one LAYER over the whole video, as soon as all answers about it are there: what repeats, what it looks like, when it comes. They see the
 #                   pictures too and say where a watcher was wrong
 #   the chat        Opus (engine/flow_maker.py) reads all this afterwards; nothing here decides anything about a workflow
@@ -19,7 +19,8 @@ def folder_for(project, title):
     while os.path.exists(places.project(project, places.REFERENCES, n)): n = f"{base} {k}"; k += 1
     return places.project(project, places.REFERENCES, n)
 FILMS = ("mp4", "mov", "mkv", "webm", "avi", "m4v")
-LONGEST, SHORTEST, HAIKUS, SONNETS = 2.7, 0.6, 10, 4
+LONGEST, SHORTEST, WATCHERS, SONNETS = 2.7, 0.6, 5, 4
+WATCHER, TOGETHER = "sonnet", 4                                               # no Haiku for now (his word, 29 December): one Sonnet answers all questions about four neighbouring stretches at once, which costs about what five Haikus a stretch did
 LAYERS = {                                                                      # what a viewer can see or hear and point at; asks: the questions its reader waits for
     "picture": {"name": "Picture", "asks": ("made",), "what": "what the picture is made of, from the back to the front: filmed people and places, pictures, drawn grounds, cut-outs, cards, icons, light and colour. How often one sort is on screen and what it stands for"},
     "text": {"name": "Text on screen", "asks": ("text",), "what": "all writing that was put on the picture: which kinds of it there are, letters, sizes, colours, boxes, where it stands, whether it lies before or behind somebody, how each kind comes and goes, and how it goes with the spoken words"},
@@ -203,21 +204,20 @@ class Apart:
             """what the later questions and the readers need of the words and the writing, when both are there"""
             P["words"].wait(); P["writing"].wait()
             for k, r in enumerate(R): r["words"] = words_in(k); r["writing"] = [t for t in code.get("writing") or [] if t["from"] < r["to"] and t["to"] >= r["from"] - .01]
-        def one(j):
-            q, k = j; r = R[k]
+        groups = [G for a in range(0, len(R), TOGETHER) if (G := [k for k in range(a, min(len(R), a + TOGETHER)) if any(j[1] == k for j in jobs)])]
+        def one(G):
+            """one watcher looks at a few neighbouring stretches at once and answers every question about each"""
+            mine = [(q, k) for q, k in jobs if k in G]
             try:
-                self.check()
-                if q in ("text", "act"): finish()
-                self.check()
-                if q == "act" and not r["words"]: a = {}
-                else:
-                    c = {"before": " ".join(words_in(x) for x in range(max(0, k - 2), k)), "after": " ".join(words_in(x) for x in range(k + 1, min(len(R), k + 3))), "moving": moved(code, r)}; s = next((s for s in code["scenes"] if s["at"] == r["from"]), None)
-                    T = W.moments(r, {"text": 4, "made": 3}.get(q, W.QUESTIONS[q]["stills"])) if q != "join" else [round(max(0, s["from"] - .25), 2), round(s["from"] + .02, 2), round((s["from"] + s["to"]) / 2 + .04, 2), round(s["to"] + .3, 2)]
-                    a = self.ask("haiku", [W.sheet(self.watch, T)], (JOIN if q == "join" else W.QUESTIONS[q]["text"])(r, c), q)
-                self.check(); self.put(a if a is not None else {"missing": True}, "rows", k, q)
+                self.check(); finish(); self.check(); T = [round(max(0, x), 2) for k in G for r in [R[k]] for x in (r["from"] - .2, r["from"] + .04, r["from"] + (r["to"] - r["from"]) * .35, r["from"] + (r["to"] - r["from"]) * .65, r["to"] - .12)]
+                told = "\n".join(f"ROW {n}: {R[k]['from']} to {R[k]['to']} s. Spoken: \"{R[k]['words'] or '(nothing)'}\". A reading program saw (it makes mistakes): {json.dumps([w['text'] for w in R[k]['writing']][:8], ensure_ascii=False)}. Code measured: {moved(code, R[k])}" for n, k in enumerate(G, 1)); before = " ".join(words_in(x) for x in range(max(0, G[0] - 2), G[0]))
+                a = self.ask(WATCHER, [W.sheet(self.watch, T, across=5, wide=1560, high=1500)], EYES.format(rows=told, before=before or "(nothing)"), "eyes") or {}
+                for q, k in mine: x = a.get(str(G.index(k) + 1)); x = x.get(q) if isinstance(x, dict) else None; self.check(); self.put(({} if q == "act" and not R[k]["words"] else x) if isinstance(x, dict) or q == "act" and not R[k]["words"] else {"missing": True}, "rows", k, q)
             finally:
-                with self.guard: left[q] -= 1; n = every - sum(left.values())
-                if left[q] <= 0: ready[q].set()
+                with self.guard:
+                    for q, _ in mine: left[q] -= 1
+                    n = every - sum(left.values())
+                [ready[q].set() for q in left if left[q] <= 0]
             self.step(1, done=n, state="done" if n >= every else "works")
         def layer(i):
             for q in LAYERS[i]["asks"]: ready[q].wait()
@@ -228,9 +228,9 @@ class Apart:
             self.step(2, done=n)
         pics = threading.Lock()
         self.step(2, state="works", of=len(LAYERS) + 1, done=len(self.d["layers"]))
-        order = {"made": 0, "move": 1, "join": 1, "text": 2, "act": 3}; jobs.sort(key=lambda j: (order[j[0]], j[1])); self.sheets = None; self.pics = pics
-        with ThreadPoolExecutor(HAIKUS) as H, ThreadPoolExecutor(SONNETS) as N:
-            A = [H.submit(one, j) for j in jobs]; B = [N.submit(layer, i) for i in LAYERS]; wrong = []
+        self.sheets = None; self.pics = pics
+        with ThreadPoolExecutor(WATCHERS) as H, ThreadPoolExecutor(SONNETS) as N:
+            A = [H.submit(one, G) for G in groups]; B = [N.submit(layer, i) for i in LAYERS]; wrong = []
             for x in A + B:
                 try: x.result()
                 except Exception as e: wrong.append(e); isinstance(e, Stopped) or self.over.is_set() or self.over_by(e)
@@ -297,11 +297,25 @@ class Apart:
     def closer(self, at, question):
         """one more look, by a watcher: a question of the one who makes the workflow"""
         with self.guard: s = W.sheet(self.watch, at)
-        t = "(stand-in)" if os.environ.get("FLOW_STAND_IN") else W.ask("haiku", [s], f"Stills of a finished video at the seconds {', '.join(f'{x:.2f}' for x in at)}, in this order. Answer only from what you see, in at most 120 words, and say what you cannot tell.\n\n{question}", self.watch, "closer", tries=1, timeout=300); worth = last_worth(os.path.join(self.watch, "ledger.jsonl"), "closer"); worth and self.paid("haiku", worth * 1000); return t or "The watcher gave no answer."
+        t = "(stand-in)" if os.environ.get("FLOW_STAND_IN") else W.ask(WATCHER, [s], f"Stills of a finished video at the seconds {', '.join(f'{x:.2f}' for x in at)}, in this order. Answer only from what you see, in at most 120 words, and say what you cannot tell.\n\n{question}", self.watch, "closer", tries=1, timeout=300); worth = last_worth(os.path.join(self.watch, "ledger.jsonl"), "closer"); worth and self.paid(WATCHER, worth * 1000); return t or "The watcher gave no answer."
     def view(self): return {**self.d, "address": os.path.basename(self.folder)}
 
 JOIN = lambda r, c: f"""Four stills around second {r['from']} of a video, in order: before the change, as it begins, in the middle of it, after it. HOW DOES ONE PICTURE BECOME THE NEXT?
 {{"join":"one of: {W._closed(W.JOINS)}","how":"what happens on the way, at most 14 words: what blurs, grows, slides, darkens, and which way","before":"at most 8 words","after":"at most 8 words","stays":"what is still there afterwards, or empty","carried":"one thing that goes over from one picture into the next, or empty","contrast":"what is suddenly different, at most 10 words"}}"""
+EYES = f"""Stills of a video, five for each ROW; a row is one stretch of it, in order. The first still of a row lies just BEFORE the stretch begins, the other four lie in it, first to last. Every still has its second above it.
+{{rows}}
+Spoken before the first row: "{{before}}"
+
+Look at each row by itself, compare its stills with each other, and answer all five questions about it. Only what you see. Short: plain names, no sentences.
+Answer with one JSON object, a key for each row ("1", "2" ...):
+{{{{"1":{{{{
+"made":{{{{"layers":[{{{{"what":"plain name, at most 8 words","kind":"{W._closed(W.KINDS)}","where":"e.g. whole picture, left third","size":"share of the picture's height","look":"material, colour, line, light: at most 12 words","there":"filmed there | put in behind the person | laid on top | drawn"}}}}],"shot":"{W._closed(W.SHOTS)}","style":"at most 10 words","full":"empty | airy | full | crowded"}}}},
+"text":{{{{"writing":[{{{{"text":"exact words","job":"subtitle | big word | title | label | number | list | in the scene | mark","where":"...","size":"share of the picture's height of one line","look":"letters, colour, box or outline","set":"one line | lines of the same width | lines of different sizes | left | centred","stressed":"the word that looks different and how, or empty","comes":"{W._closed(W.WAYS)}","said":"same words as spoken | shorter | other words | not spoken"}}}}]}}}},
+"move":{{{{"camera":"{W._closed(W.CAMERA)}","things":[{{{{"what":"plain name","does":"at most 10 words","way":"{W._closed(W.WAYS)}","from_s":0.0,"to_s":0.0}}}}],"end_state":"what stands there at the end, at most 12 words","order":"what comes first, then what, at most 15 words"}}}},
+"join":{{{{"join":"{W._closed(W.JOINS)}","how":"what happens between the first still and the second, at most 12 words","before":"at most 6 words","after":"at most 6 words","stays":"or empty","carried":"one thing that goes over into the next picture, or empty","contrast":"at most 8 words"}}}},
+"act":{{{{"answer":"{W._closed(W.ANSWERS)}","word":"the spoken words the picture answers, or empty","shows":"what one sees for it, at most 12 words","why":"what the picture adds to the words, at most 12 words, or empty"}}}}
+}}}}}}}}
+"layers" from the back to the front, at most 6. Nothing written: "writing":[]. Nothing changes: "things":[]."""
 def moved(code, r):
     c = r["camera"]; m = [m for m in code["movements"] if m[0] < r["to"] and m[1] > r["from"]]
     return f"most change {r['moves_where']}; movement at " + (", ".join(f"{max(a, r['from']):.1f}-{min(b, r['to']):.1f} s" for a, b, _ in m[:5]) or "no moment") + (f"; the picture as a whole: {c['move']}, about {c['speed'] * 100:.0f}% a second" if c["speed"] else "")
@@ -339,6 +353,7 @@ def read_writing(folder, info, over, every=.25):
     return [{**o, **{k: round(float(o[k]), 3) for k in "hxy"}} for o in out]
 def stand_in(role):
     """for the free checks: the form of an answer, no model"""
+    if role == "eyes": return {str(n): {q: stand_in(q) for q in ("made", "text", "move", "join", "act")} for n in range(1, TOGETHER + 1)}
     if role == "made": return {"layers": [{"what": "a ground", "kind": "plain ground", "where": "whole picture", "size": "1", "look": "flat"}, {"what": "a word", "kind": "words", "where": "middle", "size": "0.2", "look": "white"}], "shot": "wide", "style": "flat", "full": "half full"}
     if role == "text": return {"writing": [{"text": "HELLO", "job": "big word", "where": "middle", "size": "0.2", "look": "white capitals", "comes": "grows", "said": "same words"}]}
     if role == "move": return {"camera": "still", "things": [{"what": "a word", "does": "grows", "way": "grows", "from_s": 0, "to_s": .5}], "end_state": "a word stands", "order": "the word"}

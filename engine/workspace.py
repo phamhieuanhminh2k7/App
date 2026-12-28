@@ -14,26 +14,38 @@ def _way(p):
     """a path as it can stand in a file: with / or with \\, however often it was written into a text inside a text, in any case of letters"""
     parts = [x for x in re.split(r"[\\/]+", p) if x]; one = lambda x: "(?:" + "|".join(dict.fromkeys((re.escape(x), re.escape(json.dumps(x)[1:-1])))) + ")"
     return re.compile(r"(?<![\w.])" + r"(/|\\+)".join(map(one, parts)) + r"(?![\w\-.()&',]| [\w\-(&'])", re.I) if len(parts) > 1 else None
-def follow(root, old, new):
+def read_held(p, tries=20):
+    """a text file another program holds for a moment is waited for; None: it is no text, or it is gone"""
+    for k in range(tries):
+        try:
+            with open(p, encoding="utf-8", newline="") as h: return h.read()
+        except PermissionError:
+            if k == tries - 1: raise
+            time.sleep(0.15)
+        except (OSError, UnicodeDecodeError): return None
+def follow(root, old, new, all_=False):
     """every text file under root: the folder old is called new now -> how many files were changed. A workflow this PC had signed stays signed"""
     import skills as S
-    way, n = _way(old), 0; to = [x for x in re.split(r"[\\/]+", new) if x]
+    way, n, held = _way(old), 0, None; to = [x for x in re.split(r"[\\/]+", new) if x]
     if not way or _same(old) == _same(new) and old.replace("\\", "/") == new.replace("\\", "/"): return 0
     put = lambda m: (m[1] or "/").join(to)
     for top, dirs, files in os.walk(root):
         for f in files:
             p = os.path.join(top, f)
             if not f.lower().endswith(TEXTS): continue
-            try:
-                with open(p, encoding="utf-8", newline="") as h: t = h.read()
-            except (OSError, UnicodeDecodeError): continue
+            try: t = read_held(p)
+            except PermissionError as e: held = e; continue
+            if t is None: continue
             x = way.sub(put, t)
             if x == t: continue
             if f.lower().endswith((".flow", ".skill")):
                 try: was = S.trusted(json.loads(t)); d = json.loads(x)
                 except (ValueError, AttributeError): was = False
                 if was: d["sig"] = S._sig(d); x = json.dumps(d, ensure_ascii=False, indent=1)
-            safe.write_text(p, x); n += 1
+            try: safe.write_text(p, x); n += 1
+            except PermissionError as e: held = e
+    if held: print(f"put right, but one file is held by another program: {held}", flush=True)
+    if held and all_: raise held                                               # who can come back to it later wants to know
     return n
 def shift(a, b, tries=24):
     """a folder gets another name. Windows, a player or a scanner may hold a file in it for a moment"""

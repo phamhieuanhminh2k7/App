@@ -624,3 +624,4 @@ import flow_tools_resources                                                   # 
 import flow_tools_workspace                                                   # the list to find things by, for agents: footage and materials by their names (engine/workspace.py)
 import flow_tools_night                                                       # words on screen with Haiku workers, run inside the app (research/night of roles/in the app)
 import flow_tools_layered                                                     # the general tools of a film made of layers: every workflow made from a finished video stands on them (engine/layered.py)
+import flow_tools_seats                                                       # the tools of a workflow split by kind of work: Allocator, effects, animation, subtitles, stickers (engine/seats.py)

@@ -71,7 +71,9 @@ def settle_paths(project):
     import workspace; n = 0
     with GUARD:
         for c in known(project):
-            for w in c.get("was") or []: n += workspace.follow(places.project(project), w, path(c))
+            try:
+                for w in c.get("was") or []: n += workspace.follow(places.project(project), w, path(c), all_=True)
+            except PermissionError: write(c); raise                            # its own card was put right too: what is still to be done is written down again
             if c.pop("was", None) is not None: write(c)
     return n
 def point(project, name, f):
