@@ -23,7 +23,7 @@ class SkillChat(Chat):
     def __init__(self, app, skill, branch, agent, tell):
         self.app, self.skill, self.branch, self.agent_id = app, skill, branch or skills.MAIN, agent or None; self.stops = {}
         folder = os.path.join(places.STATE, "skill chats", skills.slug(skill), skills.slug(self.branch), agent or "_workflow")
-        super().__init__(folder, app.work if app.work and os.path.isdir(app.work) else APP, [d for d in (APP, "D:/Claude") if os.path.isdir(d)], tell, app.address, app.key, app.info, None, lambda: app.settings.d)
+        super().__init__(folder, app.work if app.work and os.path.isdir(app.work) else places.STATE, [APP], tell, app.address, app.key, app.info, None, lambda: app.settings.d)
         if self.agent_id: a = self.me(); self.model, self.effort = a["model"], a.get("effort") or "high"
     def ident(self): return (self.skill, self.branch, self.agent_id or "")
     def me(self): return skills.agent(skills.read(self.skill), self.branch, self.agent_id)

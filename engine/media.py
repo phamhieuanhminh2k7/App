@@ -1,7 +1,7 @@
 # The engine's hands on the media files: footage frames, pictures, fonts. It only reads them; copies of the frames a
-# video needs are kept in the project's own "cache" folder.
+# video needs are kept in the app's memory (places.cache).
 import os; os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")                  # else numpy reserves a gigabyte of memory it never uses here
-import os, subprocess, glob, hashlib
+import os, subprocess, glob, hashlib, places
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 from PIL import Image, ImageSequence, ImageFont, ImageOps
@@ -15,7 +15,7 @@ def ff(*args, **kw): return subprocess.run(["ffmpeg", "-v", "error", "-nostdin",
 class Media:
     def __init__(self, project_file, p, measured):
         self.p, self.m = p, measured
-        self.cache = os.path.join(os.path.dirname(os.path.abspath(project_file)), "cache")
+        self.cache = places.cache(os.path.dirname(os.path.abspath(project_file)))
         self._frames, self._pics, self._open, self._home, self._mark = {}, {}, {}, {}, {}
     def path(self, rn):
         folder, rel = self.p["resources"][rn]["file"].split(":", 1)

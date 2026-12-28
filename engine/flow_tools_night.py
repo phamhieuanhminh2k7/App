@@ -22,7 +22,7 @@ def layers():
         for p in (os.path.join(APP, "tools"), os.path.join(APP, "research", "kinds by skill", "words on screen", "tool")): p in sys.path or sys.path.append(p)
         s = importlib.util.spec_from_file_location("night_layers", os.path.join(B, "layers.py")); m = importlib.util.module_from_spec(s); s.loader.exec_module(m); _mod["L"] = m
     return _mod["L"]
-def folder(job): d = os.path.join(job.run.folder, "flow", "night"); os.makedirs(d, exist_ok=True); return d
+def folder(job): d = os.path.join(job.run.folder, "Made", "night"); os.makedirs(d, exist_ok=True); return d
 def got(job, rid): return job.read(rid)["text"] if rid in job.used else ""
 def jsons(t):
     """every JSON object in a text, in order (a crew's work stands in parts under headings)"""

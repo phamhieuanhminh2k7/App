@@ -13,7 +13,7 @@ from flow import Broke, content
 from flow_tools import tool, CHECKS
 APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); KIT = os.path.join(APP, "research", "raw to short", "kit"); CLIPS = (".mp4", ".mov", ".mkv", ".webm", ".m4v", ".avi")
 RUNS_CODE = False                                                              # plans and edits are data
-def folder(job, *more): d = os.path.join(job.run.folder, "flow", "raw", *more); os.makedirs(d, exist_ok=True); return d
+def folder(job, *more): d = os.path.join(job.run.folder, "Made", "raw", *more); os.makedirs(d, exist_ok=True); return d
 def data(job, key): return next((d[key] for x in job.used for d in [job.read(x).get("data")] if isinstance(d, dict) and d.get(key)), None)
 def key_of(*a): return hashlib.sha256("|".join(map(str, a)).encode()).hexdigest()[:8]
 def kit(program, *a, ok=(0,), minutes=60):

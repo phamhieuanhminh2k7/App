@@ -366,6 +366,9 @@ class Maker:
     """does the steps of one video's run. host: the app (worker(who, agent, heard), show(run), edit(run, calls, who), look)"""
     def __init__(self, host): self.host, self.open, self.guard, self.spec, self.bench = host, {}, threading.RLock(), stand_in(), None; self.parts = {}      # open: an agent's conversation that goes on {agent id: {"w", "seen"}}
     def __call__(self, job):
+        import flow_tools as T, footage
+        i = None if job.step.get("block") else job.step.get("tool") or (job.agent["tool"] if job.agent["kind"] != "one" else None); return footage.once(job, lambda: self.made(job), i, T.found("TOOLS", i, job.run) if i else None)      # what is known of a footage already is not worked out again
+    def made(self, job):
         import flow_tools as T
         a = job.agent
         if job.step.get("block"): import flow_block; return flow_block.run(job, self)      # a subagent workflow inside this agent: cheap workers, code between them (engine/flow_block.py)
@@ -373,8 +376,8 @@ class Maker:
         if tool or a["kind"] == "tool":
             if self.spec is not None and tool not in self.spec.get("real", []): return self.fake(job)
             if not tool: raise Broke("no tool is chosen for this box; there are: " + ", ".join(T.TOOLS), True)
-            if tool not in T.TOOLS: raise Broke(f"the app has no tool '{tool}'; there are: " + ", ".join(T.TOOLS), True)
-            t = T.TOOLS[tool]; T.unknown(job, True)
+            if not T.found("TOOLS", tool, job.run): raise Broke(f"the app has no tool '{tool}'; there are: " + ", ".join(T.TOOLS), True)
+            t = T.found("TOOLS", tool, job.run); T.unknown(job, True)
             if (job.notes or job.problems or job.requests or job.decided) and not (t.get("notes") and job.notes):
                 if a["kind"] == "crew" and a["model"] and texts_of(job): return self.one(job)          # a crew's text that code put together: its model changes what the words touch
                 if job.notes: return {"unread": "this is made by code, which cannot read a note. Write it on " + " or ".join(job.run.Q[x]["name"] for x in job.used)}
@@ -388,7 +391,7 @@ class Maker:
         import flow_tools as T
         s = a["steps"][n]; tool = s.get("tool") or (a["tool"] if a["kind"] != "one" else None)
         if not tool and a["kind"] != "tool" or a["kind"] == "crew" and a["model"] and any(Q[g]["kind"] not in BY_CODE for g in s["gives"] if g in Q): return True
-        return bool((T.TOOLS.get(tool) or {}).get("faults" if faults else "notes"))
+        return bool((T.found("TOOLS", tool, getattr(self, "project", str)()) or {}).get("faults" if faults else "notes"))
     def pieces(self, run, k):
         """the pieces a crew's step gave out, as they were when it worked; [] when it is no crew, or code put its work together"""
         a, n = run.split(k); s = run.S.get(k) or {}
@@ -530,7 +533,7 @@ class Maker:
     def talk(self, job, w, text, pics=()):
         """one question -> the answer; paid at once, kept beside the run"""
         if hasattr(w, "at"): w.at["job"] = job
-        kill = w.close; job.procs.append(kill); d = os.path.join(job.run.folder, "flow", "asked"); os.makedirs(d, exist_ok=True)
+        kill = w.close; job.procs.append(kill); d = os.path.join(job.run.folder, "Made", "asked"); os.makedirs(d, exist_ok=True)
         with self.guard:
             k = len(glob.glob(os.path.join(glob.escape(d), job.key + " *.txt"))) + 1
             try:
@@ -703,7 +706,7 @@ class Maker:
         common = "\n\n".join(own_things(a) + ([shared] if shared else []))      # the same for every one of the crew: it stands in the system part, so it is paid once
         prompt = system(a, run.d.get("skill"), notes_here(run)) + ("\n\n## What every one of this crew gets\n" + common if common else "")
         if common:
-            d = os.path.join(run.folder, "flow", "asked"); os.makedirs(d, exist_ok=True)      # beside what each was asked, for his eyes
+            d = os.path.join(run.folder, "Made", "asked"); os.makedirs(d, exist_ok=True)      # beside what each was asked, for his eyes
             with open(os.path.join(d, f"system {job.key}.txt"), "w", encoding="utf-8") as h: h.write(prompt)
         named = a.get("named_in") in job.used
         cache = self.lean(a, tools) and len(prompt) >= SHARED_PAYS[0] and len(todo) >= SHARED_PAYS[1]

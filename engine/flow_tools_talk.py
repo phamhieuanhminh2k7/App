@@ -29,14 +29,14 @@ def sentences(W):
         n = i - a + 1; gap = W[i + 1]["start"] - w["end"] if i + 1 < len(W) else 9
         if w["word"][-1] in ".?!" and not w["word"].endswith("...") or gap > 1.2 or n >= LONG_LINE and (w["word"][-1] in ",;:" or gap > 0.3) or i + 1 == len(W): out.append((a, i)); a = i + 1
     return out
-@tool("talk_ears", "The words of a long recording with their times, as numbered sentences")
+@tool("talk_ears", "The words of a long recording with their times, as numbered sentences", analysis=True)
 def talk_ears(job, maker):
     f = next((f for x in job.used for f in job.read(x).get("files") or [] if f.lower().endswith(SOUND)), None)
     if not f or not os.path.isfile(f): raise Broke("no recording was given", True)
     ready = os.path.join(os.path.dirname(f), "words.json")
     if not os.path.isfile(ready): raise Broke("the words of this recording are not there yet (words.json beside it), and this tool cannot hear by itself yet", True)
     job.tell("Reads the timed words"); W = glued([w for s in json.load(open(ready, encoding="utf-8")) for w in s["words"] if w["word"]]); S = sentences(W); long = length(f)
-    d = os.path.join(job.run.folder, "flow", "talk"); os.makedirs(d, exist_ok=True); own = os.path.join(d, "words.json"); safe.write_json(own, {"source": os.path.abspath(f), "words": W, "sentences": S}, None); end = W[-1]["end"]
+    d = os.path.join(job.run.folder, "Made", "talk"); os.makedirs(d, exist_ok=True); own = os.path.join(d, "words.json"); safe.write_json(own, {"source": os.path.abspath(f), "words": W, "sentences": S}, None); end = W[-1]["end"]
     head = f"The recording is {clock(long)} long. " + (f"Only the first {clock(end)} were turned into words; nothing is known of the rest.\n" if end < long - 30 else "All of it was turned into words.\n") + "The words were heard by a small speech model: names and rare words can be wrong. Who is speaking is not marked.\nEach line: [number] minute:second of the talk (how many seconds it takes) the words. A line that does not end with a full stop goes on in the next one."
     job.tell("Looks where the talk pauses", 0.4); loud = Loud(f, end + 1); runs = [n for n, (a, b) in enumerate(S, 1) if a and not loud.pause(W[a - 1]["end"], W[a]["start"])]; del loud      # there a cut would be heard
     head += "\nA ~ before a line: it follows the line before it without a pause. No passage can begin cleanly at that line, and none can end cleanly at the line before it."
@@ -184,7 +184,7 @@ def talk_cut(job, maker):
             for was, now in F: words = re.sub(rf"(?<!\w){re.escape(was)}(?!\w)", lambda m: now, words)
             events.append(("Cap", s, e, words.replace("{", "(").replace("}", ")")))
         parts.append((start, end)); rows.append({"at": round(at, 2), "from": round(start, 2), "to": round(end, 2), "first": a["word"], "last": b["word"], "start_dB": round(loud.at(start)), "end_dB": round(loud.at(end)), "start_silent": ok0, "end_silent": ok1}); at += end - start
-    del loud; d = os.path.join(job.run.folder, "flow", "talk"); os.makedirs(d, exist_ok=True); v = len(glob.glob(os.path.join(glob.escape(d), "cut v*.mp4"))) + 1; ass, name = f"captions v{v}.ass", f"cut v{v}.mp4"
+    del loud; d = os.path.join(job.run.folder, "Made", "talk"); os.makedirs(d, exist_ok=True); v = len(glob.glob(os.path.join(glob.escape(d), "cut v*.mp4"))) + 1; ass, name = f"captions v{v}.ass", f"cut v{v}.mp4"
     safe.write_text(os.path.join(d, ass), HEAD + "".join(f"Dialogue: 0,{stamp(s)},{stamp(e)},{k},,0,0,0,,{x}\n" for k, s, e, x in events))
     C = [f"[0:a]atrim={s:.3f}:{e:.3f},asetpts=PTS-STARTPTS,afade=t=in:d={FADE},afade=t=out:st={e - s - FADE:.3f}:d={FADE}[a{i}]" for i, (s, e) in enumerate(parts)] + ["".join(f"[a{i}]" for i in range(len(parts))) + f"concat=n={len(parts)}:v=0:a=1[a]", f"[1:v]subtitles='{ass}'[v]"]
     job.tell("Joins the passages and draws the captions", 0.3)

@@ -7,8 +7,9 @@
 import os, sys, json, time, subprocess, urllib.request, urllib.parse
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); T, PORT = os.path.abspath(sys.argv[1]), int(sys.argv[2]); sys.argv = sys.argv[:1]
 os.makedirs(T, exist_ok=True); note = os.path.join(T, "state", "app.json"); os.makedirs(os.path.dirname(note), exist_ok=True)
-os.environ.update(SKILLS_HOME=os.path.join(T, "skills"), FLOW_STAND_IN=os.path.join(T, "answers.json"), APP_NOTE=note, FLOW_STAND_IN_WAIT=os.environ.get("FLOW_STAND_IN_WAIT") or "0.8", LEARN_WAIT="1")
+os.environ.update(FLOW_STAND_IN=os.path.join(T, "answers.json"), APP_NOTE=note, FLOW_STAND_IN_WAIT=os.environ.get("FLOW_STAND_IN_WAIT") or "0.8", LEARN_WAIT="1")
 sys.path[:0] = [os.path.join(APP, "engine"), HERE]
+json.dump({"work": os.path.join(T, "work").replace("\\", "/")}, open(note, "w", encoding="utf-8")); os.makedirs(os.path.join(T, "work"), exist_ok=True)      # before the engine is loaded: the project is made in this workspace
 def ready(o): json.dump(o, open(os.path.join(T, "copy.tmp"), "w", encoding="utf-8")); os.replace(os.path.join(T, "copy.tmp"), os.path.join(T, "copy.json"))
 import flow_skill as FS, flow_learn as FL, flow_standin
 N = "Count shorts"; SHOTS = 12
@@ -42,7 +43,6 @@ json.dump({
     "Count 3/cutter.0": ["=== cannot do: shots ===\nShot 4 is too short for its line.\nI offer: a cut on the word \"fall\"", C(800, "The video is cut.")],
     "Count 4/swriter.0": C(2080, SCRIPT), "Count 4/swriter.0:note": "=== script: change ===\n<<<<\nThe line of shot 3.\n====\nThe line of shot 3, shorter.\n>>>>", "Count 4/filmer.0": C(1700, "Filmed."),      # dear enough to stop in the middle, and with room for the one shot his note changes
     FL.ME: {"proposals": PROPOSALS}}, open(os.environ["FLOW_STAND_IN"], "w", encoding="utf-8"), ensure_ascii=False)
-json.dump({"work": os.path.join(T, "work").replace("\\", "/")}, open(note, "w", encoding="utf-8")); os.makedirs(os.path.join(T, "work"), exist_ok=True)
 app = subprocess.Popen([sys.executable, os.path.join(APP, "engine", "app.py"), "--no-open", "--port", str(PORT)], env={**os.environ, "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1", "PYTHONIOENCODING": "utf-8"}, cwd=APP, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
 def call(path, body=None):
     k = json.load(open(note, encoding="utf-8")); q = urllib.request.Request(k["address"] + path, None if body is None else json.dumps(body).encode(), {"X-Key": k["key"], "Content-Type": "application/json"})

@@ -1,9 +1,9 @@
 # Money on screen is CREDITS, not dollars. One place turns a cost into credits: credits(dollars, by) -> int-like float.
 # For now 1000 credits = $1 for every model and service; the table is per model or service so a rate can follow its cost later.
 # The voice is priced by the characters it reads (the voice service bills sound tokens; this table is the estimate per 1000 characters).
-import json, os
+import json, os, places
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE)
-TABLE_FILE = os.path.join(APP, "skills", "credits.json")              # optional: the owner's own rates, same shape as RATES
+TABLE_FILE = os.path.join(places.STATE, "credits.json")              # optional: the owner's own rates, same shape as RATES
 PER_DOLLAR = 1000
 RATES = {                                                             # credits for one dollar of cost, per model or service
     "default": PER_DOLLAR, "haiku": PER_DOLLAR, "sonnet": PER_DOLLAR, "opus": PER_DOLLAR, "fable": PER_DOLLAR,

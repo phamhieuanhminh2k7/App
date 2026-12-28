@@ -572,7 +572,7 @@ def session():
         with open(LOG, encoding="utf-8", errors="replace") as h: return hashed(h.read(400), GAME)
     except OSError: return ""
 def raw_of(job, name): return os.path.join(RAW, f"{slot_of(job):03d} {name}")
-def folder(job): d = os.path.join(job.run.folder, "flow", "mc"); os.makedirs(d, exist_ok=True); return d
+def folder(job): d = os.path.join(job.run.folder, "Made", "mc"); os.makedirs(d, exist_ok=True); return d
 def quick(job): return QUICK or any('"film": "quick"' in (x.get("text") or "") for a in job.run.skill["agents"] for x in a["fixed"])      # the numbers of the kind say it: filmed at the video's own size (twice as fast) while it may still change; "film": "fine" films it large and shrinks it
 def fixed_row(job): m = next((m for a in job.run.skill["agents"] for x in a["fixed"] if (m := re.search(r'"sub_fixed": *(\d+)', x.get("text") or ""))), None); return int(m[1]) if m else None
 def frames_of(job): return os.path.join(HOME, "out", "app run", f"{slot_of(job):03d} {os.path.basename(job.run.folder)}")

@@ -1,12 +1,11 @@
-# Skills: one file each (skills/<Name>.skill, JSON, data only). A skill is ONE workflow: its agents (each with its own skill text, the
+# The older skills (format 1): one file each (Projects/<Name>/workflow.skill, JSON, data only). A skill is ONE workflow: its agents (each with its own skill text, the
 # instructions the owner builds with that agent one-to-one), the links between them (the order of a run), its branches (like git: a
 # branch holds only what differs from main; "up to main" writes it into main) and its history. The file is signed by this PC: a file
 # changed outside the app opens but does not run. Every write is whole (a new file, then replaced) under the skill's lock.
 import os, re, sys, json, time, glob, uuid, copy, hmac, hashlib, ctypes
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); sys.path.insert(0, HERE)
 import safe, places
-SKILLS = places.SKILLS
-LOCKS = os.path.join(SKILLS, ".locks"); KEYF = os.path.join(SKILLS, ".machine")
+LOCKS = os.path.join(places.STATE, "locks"); KEYF = os.path.join(places.STATE if places.COPY else places.SHARED, "this PC.json")      # the locks and this PC's key are the app's own: they never travel with his workspace. One key for the PC: a project copied from the test workspace into his is trusted there
 MODELS = ("fable", "opus", "sonnet", "haiku"); EFFORTS = ("low", "medium", "high"); KEEP_HISTORY = 60; MAX_FILE = 4 << 20; MAIN = "main"
 class SkillError(ValueError): pass
 def now(): return time.strftime("%Y-%m-%d %H:%M")
@@ -19,13 +18,13 @@ def clean_branch(b):
     b = " ".join(str(b or "").split())[:40]
     if not b or b.lower() == MAIN or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9 _.-]*", b): raise SkillError("a branch's name is letters, numbers and spaces (not 'main')")
     return b
-def path(name): return os.path.join(SKILLS, clean_name(name) + ".skill")
+def path(name): return places.project(clean_name(name), "workflow.skill")
 
 # ---------- the signature: this PC's own key ----------
 def _key():
     k = safe.read_json(KEYF)
     if not k:
-        os.makedirs(SKILLS, exist_ok=True); safe.write_json(KEYF, {"key": uuid.uuid4().hex + uuid.uuid4().hex, "note": "this PC's own key: it signs the skill files; never share it"}); k = safe.read_json(KEYF)
+        safe.write_json(KEYF, {"key": uuid.uuid4().hex + uuid.uuid4().hex, "note": "this PC's own key: it signs the skill files; never share it"}); k = safe.read_json(KEYF)
     return k["key"].encode()
 def _body(d): return json.dumps({k: v for k, v in d.items() if k != "sig"}, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
 def _sig(d): return hmac.new(_key(), _body(d).encode("utf-8"), hashlib.sha256).hexdigest()
@@ -78,13 +77,13 @@ def read(name):
     if os.path.getsize(f) > MAX_FILE: raise SkillError(f"the file of '{name}' is too large to be a skill")
     try: d = json.load(open(f, encoding="utf-8"))
     except (ValueError, UnicodeDecodeError) as e: raise SkillError(f"the file of '{name}' is broken ({type(e).__name__})")
-    validate(d, os.path.basename(f)); ok = trusted(d); d.pop("sig", None); d["name"] = os.path.splitext(os.path.basename(f))[0]; d["trusted"] = ok; return d
+    validate(d, os.path.basename(f)); ok = trusted(d); d.pop("sig", None); d["name"] = os.path.basename(os.path.dirname(f)); d["trusted"] = ok; return d
 def write(name, d, did=None, **more):
     """the whole file, signed; `did` adds one line to its history"""
     d = copy.deepcopy(d); d.pop("trusted", None); d["name"] = clean_name(name); d["kind"] = "workflow"; d.setdefault("branches", {}); d.setdefault("history", [])
     if did: d["history"].append({"at": now(), "did": did, **more}); del d["history"][:-KEEP_HISTORY]
     validate(d); d["version"] = int(d.get("version") or 0) + 1; d["sig"] = _sig(d); f = path(name)
-    os.makedirs(SKILLS, exist_ok=True); tmp = f"{f}.{uuid.uuid4().hex[:6]}.new"
+    os.makedirs(os.path.dirname(f), exist_ok=True); tmp = f"{f}.{uuid.uuid4().hex[:6]}.new"
     with open(tmp, "w", encoding="utf-8", newline="\n") as h: json.dump(d, h, ensure_ascii=False, indent=1)
     os.replace(tmp, f); return f.replace("\\", "/")
 def change(name, fn, did=None, **more):
@@ -93,7 +92,7 @@ def change(name, fn, did=None, **more):
         d = read(name)
         if not d["trusted"]: raise SkillError(f"the file of '{name}' was changed outside the app: open it again with the app (Skills) before you change it")
         r = fn(d); write(name, d, did, **more); return r
-def names(): return sorted((os.path.splitext(os.path.basename(f))[0] for f in glob.glob(os.path.join(SKILLS, "*.skill"))), key=str.lower)
+def names(): return sorted((n for n in places.projects() if os.path.isfile(places.project(n, "workflow.skill"))), key=str.lower)
 def listing():
     out = []
     for n in names():
@@ -175,7 +174,7 @@ def rename(name, to):
     with _locked(name):
         if not os.path.isfile(a): raise SkillError(f"there is no skill '{name}'")
         if os.path.exists(b) and os.path.normcase(a) != os.path.normcase(b): raise SkillError(f"there is a skill '{to}' already")
-        d = read(name); ok = d["trusted"]; os.replace(a, b)
+        d = read(name); ok = d["trusted"]; os.makedirs(os.path.dirname(b), exist_ok=True); os.replace(a, b)
         if ok: write(to, d, f"renamed from {name}")
     return to
 def delete(name):

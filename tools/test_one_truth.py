@@ -5,7 +5,7 @@
 import os, re, sys, json, time, copy, shutil, tempfile, threading, http.client, urllib.parse
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8940
 T = tempfile.mkdtemp(prefix="test_truth_"); STATE = os.path.join(T, "state"); note = os.path.join(STATE, "app.json"); os.makedirs(STATE); os.makedirs(os.path.join(T, "work"))
-os.environ.update(SKILLS_HOME=os.path.join(T, "skills"), FLOW_STAND_IN=os.path.join(T, "answers.json"), VOICE_CACHE=os.path.join(T, "voices"), VOICE_STANDIN="limit", APP_NOTE=note, PHONE_BIND="127.0.0.1", HEAVY_LOCK=os.path.join(T, "heavy.lock"), LEARN_WAIT="600"); os.environ.pop("FLOW_STAND_IN_WAIT", None)
+os.environ.update(FLOW_STAND_IN=os.path.join(T, "answers.json"), VOICE_CACHE=os.path.join(T, "voices"), VOICE_STANDIN="limit", APP_NOTE=note, PHONE_BIND="127.0.0.1", HEAVY_LOCK=os.path.join(T, "heavy.lock"), LEARN_WAIT="600"); os.environ.pop("FLOW_STAND_IN_WAIT", None)
 json.dump({"work": os.path.join(T, "work").replace("\\", "/")}, open(note, "w", encoding="utf-8"))
 SCRIPT = "=== script ===\n# The count\n\n" + "\n\n".join(f"## Shot {k}\nThe line of shot {k}." for k in range(1, 5))
 A_ = {"writer.0": SCRIPT, "side.0": "=== extras ===\nextras", "filmer.0": ["=== question for the owner: button ===\nHow big is the button?\n- Fill the frame\n- Keep it far", "=== shots ===\nThe shots."], "crew.0": "=== pieces ===\nThe pieces.", "judge.0": {"fail": "The PC went to sleep."}}

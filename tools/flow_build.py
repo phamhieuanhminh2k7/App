@@ -1,14 +1,14 @@
 # Builds the skill "Among Us Short" in FORMAT 2 (engine/flow_skill.py) from its first drafts, plain files in git: the texts of
-# skills/among us short (first draft)/*.md and what format 2 adds to them (its folder "format 2"). It writes skills/Among Us Short.flow
-# once, beside the old .skill file; after that the .flow file is the truth (the owner changes it in the app), so it never writes over one.
-#   python tools/flow_build.py                -> skills/Among Us Short.flow
-#   python tools/flow_build.py --to <folder>  (a test copy: another skills folder)
+# "tools/things for the checks/among us short" and what format 2 adds to them (its folder "format 2"). It is the EXAMPLE of the free checks, no project of the app: it is built in their own workspace,
+# once, and never written over.
+#   (called by the checks)
+#   python tools/flow_build.py --to <folder>  (a workspace: <folder>/Projects/Among Us Short/workflow.flow)
 import os, sys
 APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if "--to" in sys.argv: os.environ["SKILLS_HOME"] = sys.argv[sys.argv.index("--to") + 1]
+if "--to" in sys.argv: os.environ["WORKSPACE"] = sys.argv[sys.argv.index("--to") + 1]
 sys.path.insert(0, os.path.join(APP, "engine"))
 import flow_skill as FS
-SRC = os.path.join(APP, "skills", "among us short (first draft)"); NAME = "Among Us Short"
+SRC = os.path.join(APP, "tools", "things for the checks", "among us short"); NAME = "Among Us Short"
 WORK = "D:/Claude/Among us (2)/work"                                          # the owner's approved videos: read where they lie, never copied
 def text(f, *swaps, new=False):
     t = open(os.path.join(SRC, "format 2" if new else "", f), encoding="utf-8").read().strip()

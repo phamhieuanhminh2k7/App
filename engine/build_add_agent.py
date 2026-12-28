@@ -199,7 +199,7 @@ def number_of(run, w, ask):
     if a.get("set") == "style" and way in ("word by word", "whole lines", "off"): return {"captions": "none" if way == "off" else way}
 def set_look(run, v):
     """for this video only: it lies with the video, and the film's box lays it over the project's look"""
-    f = os.path.join(run.folder, "flow", "ref", "look.json"); os.makedirs(os.path.dirname(f), exist_ok=True); B.safe.write_json(f, {**(B.safe.read_json(f) or {}), **v}); run.again(next(a for a in run.A if run.A[a].get("tool") == "ref_film"))
+    f = os.path.join(run.folder, "Made", "ref", "look.json"); os.makedirs(os.path.dirname(f), exist_ok=True); B.safe.write_json(f, {**(B.safe.read_json(f) or {}), **v}); run.again(next(a for a in run.A if run.A[a].get("tool") == "ref_film"))
 def take(name, layer, words, source, video="", base=None):
     """the three doors without his words: written down, and an agent when it is time"""
     if layer not in LAYERS: raise Refused(f"there is no layer '{layer}'")

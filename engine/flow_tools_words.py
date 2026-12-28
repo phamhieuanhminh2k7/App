@@ -13,7 +13,7 @@ for p in (os.path.join(WS, "tool"), os.path.join(WS, "voice")): p in sys.path or
 RUNS_CODE = False
 SCREENS_A_SHEET = 3
 bare = lambda w: re.sub(r"[^\w]", "", w.lower())
-def folder(job): d = os.path.join(job.run.folder, "flow", "words"); os.makedirs(d, exist_ok=True); return d
+def folder(job): d = os.path.join(job.run.folder, "Made", "words"); os.makedirs(d, exist_ok=True); return d
 def find(job, mark):
     for x in job.used:
         t = job.read(x)["text"]

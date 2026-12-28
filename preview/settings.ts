@@ -1,6 +1,8 @@
 // The settings: a list of parts at the left, the rows of the open part at the right. Every part has its address (#settings/phone); #settings alone is General. The page History opens from General.
 import { make, question } from "./menu.js";
 import { setRate } from "./credits.js";
+import { welcome } from "./folder.js";
+import { load } from "./list.js";
 
 type Look = { theme: string; accent: string; text: string };
 type Post = (what: string, body: object) => Promise<any | null>;
@@ -8,7 +10,7 @@ let post: Post, S: Record<string, any> = {}, folder = "";
 const root = document.documentElement, light = matchMedia("(prefers-color-scheme: light)"), $ = <T extends HTMLElement>(s: string) => document.querySelector(s) as T;
 const ACCENTS: [string, string][] = [["clay", "Clay"], ["blue", "Blue"], ["green", "Green"], ["violet", "Violet"], ["rose", "Rose"]];
 export function start(p: Post) { post = p; }
-/** the folder Claude works in */
+/** his workspace */
 export function folderIs(f: string) { if (folder === f) return; folder = f; if (document.querySelector("#prefs .settings")) draw(); }
 
 // ---------- the look ----------
@@ -51,9 +53,8 @@ const door = () => (S.phone_door ?? {}) as Partial<Door>, hand = async (body: ob
 
 // ---------- the parts ----------
 function general(to: HTMLElement) {
-  const see = button("Open", () => void post("reveal", { out: true }), "Open the folder of finished videos"); see.disabled = !S.out;
-  group(to, "Folders", row("Finished videos", value(S.out ?? "", button("Choose...", async () => { const a = await post("pick_out", {}); if (a?.ok && a.out) settings({ out: a.out }); }, "Choose the folder of finished videos"), see)),
-    row("Claude works in", value(folder, button("Choose...", () => void post("pick", {}), "Choose the folder Claude works in"))));
+  const see = button("Open", () => void post("reveal", { workspace: true }), "Open the workspace"); see.disabled = !folder;
+  group(to, "Workspace", row("Folder", value(folder, button("Choose...", async () => { if ((await post("pick", {}))?.ok) { await welcome(post); void load(); } }, "Choose the workspace"), see)));
   group(to, "Work", row("Stop a job at", choose([[0, "Never"], [15, "15%"], [30, "30%"], [50, "50%"]], S.guard ?? 0, v => void change("guard", v), t => `Stop a job at: ${t}`)),
     toggle("resume", "Go on after the limit resets"), toggle("small", "Light memory"), toggle("awake", "Keep the PC awake"), toggle("tell", "Windows messages"));
   group(to, "Records", row("History", button("Show", () => { location.hash = "history"; }, "Show the history")), row("Logs", button("Open", () => void post("logs", {}), "Open the logs")));

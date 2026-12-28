@@ -6,11 +6,11 @@
 # Needs the pip package winrt (winrt-runtime + winrt-Windows.Media.Ocr and its few small companions, about 350 KB; no model download).
 # Nothing leaves the PC. A stretch is read at `every` seconds (0.5 by default: about 0.2 s a frame); results are kept in cache/find/.
 import os; os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
-import sys, re, io, json, glob, time, asyncio, hashlib, subprocess, tempfile, shutil, difflib
+import places, sys, re, io, json, glob, time, asyncio, hashlib, subprocess, tempfile, shutil, difflib
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from scipy import ndimage
-APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); CACHE = os.path.join(APP, "cache", "find")
+APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); CACHE = os.path.join(places.STATE, "find")
 
 # ---------- text (Windows.Media.Ocr) ----------
 _engine = None

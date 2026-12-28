@@ -4,10 +4,10 @@
 # Kept here only: the trash (the folder trash\, one folder per thing with its about.json) and, of what was emptied, what it had cost (gone.json).
 import os, re, sys, json, glob, time, uuid, stat, shutil, socket, hashlib, platform, threading, contextlib, unicodedata, zipfile
 from datetime import datetime, timezone
-HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); sys.path.insert(0, HERE); import places; ROOT = places.PROJECTS
+HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); sys.path.insert(0, HERE); import places
 import check, credits as C, diary, library, safe, flow, standing, flow_skill as FS, flow_tools, skills as OLD, skills_ui as SU
 Refused = check.Refused; NO = (Refused, ValueError, OSError); ME = {"id": "desk"}
-TRASH = os.path.join(places.STATE if places.COPY else APP, "trash")      # a test copy of the app has its own
+there = lambda i: places.at(f"projects/{i}")                                  # the folder of a video
 STOPS = ("failed", "file_failed", "stuck", "stopped", "parked")                 # what "Stops and failures" shows
 MOST, FOUND, RECENT = int(os.environ.get("DESK_MOST") or 200), 30, 12                                             # lines of activity, hits of a search, recent videos
 PACK, BIG = "files", 2 << 30                                                  # the folder inside a project's file; the most one may hold
@@ -129,9 +129,9 @@ class Desk:
         """every video: those of a project as the app lists them, and those made without one"""
         out, have = [], set()
         for v in self.app.flows.videos(): i = short_id(v["name"]); have.add(i); out.append({"id": i, "title": v["title"], "project": v["skill"], "state": v["state"]})
-        for f in glob.glob(os.path.join(glob.escape(ROOT), "*", "project.json")):
+        for f in [os.path.join(d, "project.json") for d in places.videos()]:
             i = os.path.basename(os.path.dirname(f)); p = safe.read_json(f) if i not in have and library.NAME.match("projects/" + i) else None
-            if isinstance(p, dict) and p.get("title") and not os.path.isfile(os.path.join(ROOT, i, "flow.json")): out.append({"id": i, "title": str(p["title"]), "project": "", "state": ""})
+            if isinstance(p, dict) and p.get("title") and not os.path.isfile(os.path.join(there(i), "flow.json")): out.append({"id": i, "title": str(p["title"]), "project": "", "state": ""})
         return out
     def run(self, i):
         """the run of a video, or None: made without a project"""
@@ -199,7 +199,7 @@ class Desk:
         return None
     def happened(self, v, D):
         """one video: its run and the diary's lines about it -> [item]"""
-        i, out = v["id"], []; t = f"\"{v['title']}\""; r = self.run(i); folder = os.path.join(ROOT, i)
+        i, out = v["id"], []; t = f"\"{v['title']}\""; r = self.run(i); folder = there(i)
         try: born = os.path.getctime(folder)
         except OSError: return out
         def add(at, kind, text, agent="", who="", todo=None, detail="", key=""): at = max(at, born); out.append({"id": "a" + hashlib.sha1(f"{i}|{kind}|{key or round(at, 1)}|{agent}".encode()).hexdigest()[:12], "at": at, "video": i, "title": v["title"], "project": v["project"], "agent": agent, "agent_name": who, "kind": kind, "text": one_line(text, 300), "what_to_do": todo, "detail": str(detail or "")[:2000]})
@@ -280,7 +280,7 @@ class Desk:
         V = [v for v in self.videos() if not only or v["id"] == only]
         if only and not V: raise Refused("This video is not there any more.")
         for v in V:
-            born = os.path.getctime(os.path.join(ROOT, v["id"])) - 2 if os.path.isdir(os.path.join(ROOT, v["id"])) else 0
+            born = os.path.getctime(there(v["id"])) - 2 if os.path.isdir(there(v["id"])) else 0
             out += self.happened(v, sorted((x for x in by.get(v["id"], []) if x[0] >= born), key=lambda x: x[0])); r = self.run(v["id"]) if v["project"] else None; c = self.cannot(v, r)
             if c: bad.append({"id": "p" + v["id"], "video": v["id"], "title": v["title"], "project": v["project"], "agent": "", "agent_name": "", "kind": "stuck", "text": c[0], "what_to_do": c[1], "detail": c[2]})
         if not only:
@@ -299,7 +299,7 @@ class Desk:
         d = None
         try: d = FS.read(project)
         except (FS.SkillError, OSError):
-            e = self.thrown(project); d = safe.read_json(os.path.join(TRASH, e["id"], "0")) if e else None
+            e = self.thrown(project); d = safe.read_json(os.path.join(places.TRASH, e["id"], "0", places.WORKFLOW)) if e else None
         L = d["agents"] if isinstance(d, dict) and isinstance(d.get("agents"), list) else []; return {a["id"]: a["name"] for a in L}, {f"{a['id']}.{n}": s["gives"] for a in L for n, s in enumerate(a["steps"])}
     def cost(self, i, title, project, folder, run=None, trashed=False, L=None):
         """what one video has taken: each step's sum stands in its run; the diary dates what the models took of it -> a row, or None: nothing is known"""
@@ -319,19 +319,19 @@ class Desk:
             a = k.rsplit(".", 1)[0]; x = A.setdefault(a, {"name": N.get(a) or pretty(a), "months": {}, "expected": None}); M = x["months"]; rest = S.get(k, 0) - sum(dated.get(k, {}).values())
             for m, c in dated.get(k, {}).items(): M[m] = M.get(m, 0) + c
             if rest > 0.05:                                                    # a voice, a tool, or work from before the diary: the month its last thing was made
-                T = [os.path.getmtime(f) for g in G.get(k, []) for f in glob.glob(os.path.join(glob.escape(folder), "flow", g, "v*.json"))]; m = month(max(T) if T else end); M[m] = M.get(m, 0) + rest; loose += rest
+                T = [os.path.getmtime(f) for g in G.get(k, []) for f in glob.glob(os.path.join(glob.escape(folder), "Made", g, "v*.json"))]; m = month(max(T) if T else end); M[m] = M.get(m, 0) + rest; loose += rest
             if E.get(k) is not None: x["expected"] = (x["expected"] or 0) + E[k]
         return {"video": i, "title": title, "project": project, "trashed": trashed, "agents": A, "expected": sum(E.values()) if E else None, "loose": loose}
     def books(self):
         L, out, unknown = self.lines(), [], []
         for v in self.videos():
-            r = self.run(v["id"]) if v["project"] else None; x = self.cost(v["id"], v["title"], v["project"], os.path.join(ROOT, v["id"]), r, L=L) if r and not r.d.get("old") else None
+            r = self.run(v["id"]) if v["project"] else None; x = self.cost(v["id"], v["title"], v["project"], there(v["id"]), r, L=L) if r and not r.d.get("old") else None
             if x: out.append(x)
             elif not r or r.d.get("old"): unknown.append(v["title"])
         for e in self.entries(): out += self.cost_of(e, L)
         out = [x for x in out if any(sum(y["months"].values()) for y in x["agents"].values())]
-        return out + [x for x in safe.read_json(os.path.join(TRASH, "gone.json"), []) or [] if isinstance(x, dict) and x.get("agents")], unknown
-    def cost_of(self, e, L=None): return [x for m in e["moves"] if m.get("video") for x in [self.cost(m["video"], m["title"], m["project"], os.path.join(TRASH, e["id"], m["in"]), trashed=True, L=L)] if x]
+        return out + [x for x in safe.read_json(os.path.join(places.TRASH, "gone.json"), []) or [] if isinstance(x, dict) and x.get("agents")], unknown
+    def cost_of(self, e, L=None): return [x for m in e["moves"] if m.get("video") for x in [self.cost(m["video"], m["title"], m["project"], os.path.join(places.TRASH, e["id"], m["in"]), trashed=True, L=L)] if x]
     def usage(self, which=None):
         which = str(which or month(time.time()))
         if which != "all" and not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", which): raise Refused("month is a month like 2026-12, or all")
@@ -371,7 +371,7 @@ class Desk:
             if o["what"] == "video" and o["opened"]: opened[short_id(o["opened"])] = at
         out = []
         for v in self.videos():
-            d = os.path.join(ROOT, v["id"]); T = [os.path.getmtime(f) for f in (os.path.join(d, "flow.json"), os.path.join(d, "project.json")) if os.path.isfile(f)]
+            d = there(v["id"]); T = [os.path.getmtime(f) for f in (os.path.join(d, "flow.json"), os.path.join(d, "project.json")) if os.path.isfile(f)]
             if not T: continue
             a = opened.get(v["id"], 0); a = a if a >= os.path.getctime(d) - 2 else 0; out.append({"video": v["id"], "name": v["title"], "project": v["project"], "state": v["state"], "at": max(a, *T), "why": "opened" if a > max(T) else "changed"})
         return {"items": [{**x, "at": stamp(x["at"])} for x in sorted(out, key=lambda x: -x["at"])[:RECENT]]}
@@ -380,9 +380,9 @@ class Desk:
     @staticmethod
     def entries():
         out = []
-        for d in os.listdir(TRASH) if os.path.isdir(TRASH) else []:
-            e = safe.read_json(os.path.join(TRASH, d, "about.json")) if re.fullmatch(r"[0-9a-f]{12}", d) else None
-            if isinstance(e, dict) and e.get("id") == d and any(os.path.exists(os.path.join(TRASH, d, m["in"])) for m in e["moves"]): out.append(e)
+        for d in os.listdir(places.TRASH) if os.path.isdir(places.TRASH) else []:
+            e = safe.read_json(os.path.join(places.TRASH, d, "about.json")) if re.fullmatch(r"[0-9a-f]{12}", d) else None
+            if isinstance(e, dict) and e.get("id") == d and any(os.path.exists(os.path.join(places.TRASH, d, m["in"])) for m in e["moves"]): out.append(e)
         return sorted(out, key=lambda e: -e["at"])
     def entry(self, i):
         e = next((e for e in self.entries() if e["id"] == str(i or "")), None)
@@ -426,7 +426,7 @@ class Desk:
         if here and a.chat and (a.chat.at_work() or a.chat.waits_for_limit()) or a.crew and a.crew.running() and getattr(a.crew, "video", None) == n: return "is being worked on by Claude. Wait until it is done, or press Stop."
         if a.making and a.making["busy"] and a.making.get("project") == n: return "is being written to its file. Wait until that is done."
         if any(not u.d.get("done") and u.d["video"] == i and time.time() - u.d["at"] < 600 for u in list(a.phone.ups.values())): return "is getting a file from the phone. Wait until it has arrived."
-        if now and now.get("r") is not None and same(now["r"].folder) == same(os.path.join(ROOT, i)): return "is being copied for the phone. Try again in a moment."
+        if now and now.get("r") is not None and same(now["r"].folder) == same(there(i)): return "is being copied for the phone. Try again in a moment."
         return ""
     def put(self, what, i):
         """moves a video, or a project with its videos, into the trash -> the id of what lies there"""
@@ -441,19 +441,19 @@ class Desk:
             elif what in ("project", "old skill"):
                 f = FS.path(i) if what == "project" else OLD.path(i)
                 if not os.path.isfile(f) or what == "project" and i not in FS.names(): raise Refused("This project is not there any more.")
-                V, title, project, moves = [v for v in self.videos() if v["project"] == i] if what == "project" else [], i, i, [{"from": self.written(f), "in": "0"}]; l = fl.learners.get(i)
+                V, title, project, moves = [v for v in self.videos() if v["project"] == i] if what == "project" else [], i, i, [{"from": self.written(os.path.dirname(f) if what == "project" or not os.path.isfile(FS.path(i)) else f), "in": "0"}]; l = fl.learners.get(i)
                 if what == "project" and (l and l.works or any(t.d.get("skill") == i for t in list(fl.tests.values())) or any(k[0] == i and c.at_work() for k, c in list(fl.chats.items()))): raise Refused(f"An agent of {i} is at work. Wait until it is done.")
             else: raise Refused("what is video or project")
-            moves += [{"from": f"projects/{v['id']}", "in": str(len(moves) + k), "video": v["id"], "title": v["title"], "project": v["project"]} for k, v in enumerate(V)]
+            moves += [{"from": f"projects/{v['id']}", "in": f"0/{places.VIDEOS}/{os.path.basename(there(v['id']))}" if moves else "0", "video": v["id"], "title": v["title"], "project": v["project"], **({"inside": True} if moves else {})} for v in V]      # the videos of a project lie in its folder and go with it
             def look():
                 for v in V:
-                    why = self.busy(v["id"], fl.runs.get(same(os.path.join(ROOT, v["id"]))))
+                    why = self.busy(v["id"], fl.runs.get(same(there(v["id"]))))
                     if why: raise Refused(f"\"{v['title']}\" {why}")
             look()
             if self.app.name() in [f"projects/{v['id']}" for v in V]: self.app.shut()
             for v in V: self.run(v["id"])                                      # read now, so nobody else reads one between the look and the move
             with contextlib.ExitStack() as held:                               # no run of theirs can begin from here on
-                L = {same(os.path.join(ROOT, v["id"])): None for v in V}
+                L = {same(there(v["id"])): None for v in V}
                 for k in sorted(L):
                     L[k] = fl.runs.get(k)
                     if L[k]: held.enter_context(L[k].lock)
@@ -461,9 +461,9 @@ class Desk:
                 if any(fl.runs.get(k) is not r for k, r in L.items()): raise Refused("It is being opened at this moment. Try again.")
                 for r in L.values(): r and r.rest()                            # it is only let go, not stopped: what waited for him waits again when it is back
                 if what == "project": held.enter_context(FS._locked(i))
-                e = {"id": uuid.uuid4().hex[:12], "what": "video" if what == "video" else "project", "old": what == "old skill", "name": i, "title": title, "project": project, "at": round(time.time(), 2), "moves": moves, "size": sum(os.path.getsize(p) if os.path.isfile(p) else library.size(p) for p in (self.place(m["from"]) for m in moves))}; base = os.path.join(TRASH, e["id"])
+                e = {"id": uuid.uuid4().hex[:12], "what": "video" if what == "video" else "project", "old": what == "old skill", "name": i, "title": title, "project": project, "at": round(time.time(), 2), "moves": moves, "size": sum(os.path.getsize(p) if os.path.isfile(p) else library.size(p) for p in (self.place(m["from"]) for m in moves if not m.get("inside")))}; base = os.path.join(places.TRASH, e["id"])
                 safe.write_json(os.path.join(base, "about.json"), e)           # first the note, then the thing: whatever happens between, it can be found and put back
-                try: self.shift_all([(self.place(m["from"]), os.path.join(base, m["in"])) for m in moves])
+                try: self.shift_all([(self.place(m["from"]), os.path.join(base, m["in"])) for m in moves if not m.get("inside")])
                 except Refused: self.rid(base); raise
                 for k in L: fl.runs.pop(k, None)
             if what == "project":
@@ -478,38 +478,43 @@ class Desk:
         diary.note("trash", do=do, thing=e["what"], title=e["title"], project=e["project"], copy=places.COPY); self.app.tell({"type": "flow_skill", "name": e["project"]}); self.told("trash")
     def restore(self, i):
         with self.guard:
-            e = self.entry(i); base = os.path.join(TRASH, e["id"]); P = [(os.path.join(base, m["in"]), self.place(m["from"])) for m in e["moves"]]; P = [(a, b) for a, b in P if os.path.exists(a)]
-            if any(os.path.exists(b) and os.path.isfile(a) for a, b in P): raise Refused(f"There is another project named {e['name']} now. Rename that one first.")
-            if any(os.path.exists(b) for _, b in P): raise Refused("Another video lies in its place now. Move that one to the trash first.")
+            e = self.entry(i); base = os.path.join(places.TRASH, e["id"]); home = self.home_of(e); P = [(os.path.join(base, m["in"]), places.new_video(e["name"], home) if m.get("video") else self.place(m["from"])) for m in e["moves"] if not m.get("inside")]; P = [(a, b) for a, b in P if os.path.exists(a)]
+            if e["what"] == "project" and any(os.path.exists(b) for a, b in P): raise Refused(f"There is another project named {e['name']} now. Rename that one first.")
+            if any(os.path.exists(b) for _, b in P) or e["what"] == "video" and places.video(e["name"]): raise Refused("Another video lies in its place now. Move that one to the trash first.")
             if e["what"] == "video" and e["project"] and e["project"] not in FS.names() and self.thrown(e["project"]): raise Refused(f"Its project {e['project']} is in the trash too. Bring that back first.")
             with self.app.flows.guard:
                 self.shift_all(P)
                 for _, b in P: self.app.flows.runs.pop(same(b), None)
-            self.rid(base); e["what"] == "video" and self.follow(e); self.after("restore", e)
+            self.rid(base); places._seen.clear(); e["what"] == "video" and self.follow(e, home); self.after("restore", e)
             return {"ok": True, "what": e["what"], **({"video": e["name"]} if e["what"] == "video" else {"project": e["name"]})}
-    def follow(self, e):
-        """its project got another name while the video lay in the trash: it belongs there still"""
-        n, f = e["project"], os.path.join(ROOT, e["name"], "flow.json"); seen = set()
+    @staticmethod
+    def home_of(e):
+        """the project a thing of the trash goes back to: it may have got another name meanwhile"""
+        n, seen = e["project"], set()
         while n and n not in FS.names() and n not in seen:
             seen.add(n); n = next((x for x in FS.names() if any(h.get("did") == f"renamed from {n}" for h in FS.read(x).get("history") or [])), "")
-        d = safe.read_json(f)
-        if n and n != e["project"] and isinstance(d, dict): safe.write_json(f, {**d, "skill": n})
+        return n
+    def follow(self, e, n):
+        if not n or n == e["project"]: return
+        import workspace; to = there(e["name"]); workspace.follow(to, places.new_video(e["name"], e["project"]), to); f = os.path.join(to, "flow.json"); d = safe.read_json(f)
+        if isinstance(d, dict): safe.write_json(f, {**d, "skill": n})
     def empty(self, i):
         """gone for good: this one, and nothing else"""
         with self.guard:
-            e = self.entry(i); base = os.path.join(TRASH, e["id"])
-            if not re.fullmatch(r"[0-9a-f]{12}", e["id"]) or same(os.path.dirname(os.path.realpath(base))) != same(os.path.realpath(TRASH)): raise Refused("This is not in the trash.")
-            f = os.path.join(TRASH, "gone.json"); have = safe.read_json(f, []) or []; had = {(x["video"], x.get("entry")) for x in have}; new = [{**x, "entry": e["id"]} for x in self.cost_of(e) if (x["video"], e["id"]) not in had]; new and safe.write_json(f, have + new)      # what it cost stays in the sums, nothing else of it
+            e = self.entry(i); base = os.path.join(places.TRASH, e["id"])
+            if not re.fullmatch(r"[0-9a-f]{12}", e["id"]) or same(os.path.dirname(os.path.realpath(base))) != same(os.path.realpath(places.TRASH)): raise Refused("This is not in the trash.")
+            f = os.path.join(places.TRASH, "gone.json"); have = safe.read_json(f, []) or []; had = {(x["video"], x.get("entry")) for x in have}; new = [{**x, "entry": e["id"]} for x in self.cost_of(e) if (x["video"], e["id"]) not in had]; new and safe.write_json(f, have + new)      # what it cost stays in the sums, nothing else of it
             def force(fn, p, err):
                 with contextlib.suppress(OSError): os.chmod(p, stat.S_IWRITE | stat.S_IREAD); fn(p)
             for m in e["moves"]:
+                if m.get("inside"): continue
                 p = os.path.join(base, os.path.basename(m["in"]))
                 for _ in range(12):
                     if os.path.isdir(p): shutil.rmtree(p, onexc=force)
                     elif os.path.exists(p): force(os.remove, p, None)
                     if not os.path.exists(p): break
                     time.sleep(0.25)
-            self.rid(base)
+            self.rid(base); [shutil.rmtree(places.cache(places.new_video(m["video"], m["project"])), ignore_errors=True) for m in e["moves"] if m.get("video") and not places.video(m["video"])]
             if os.path.exists(os.path.join(base, "about.json")) and any(os.path.exists(os.path.join(base, m["in"])) for m in e["moves"]): raise Refused("Not all of it could be deleted: another program is using one of its files. Try again.")
             self.after("empty", e); return {"ok": True}
     # ---------- 6. a problem reported ----------
@@ -542,7 +547,7 @@ class Desk:
             if r:
                 with r.lock: x.update(wrong=self.scrub(r.wrong), hold=bool(r.r["hold"]), parked=bool(r.r["parked"]), stopped=(r.r.get("halted") or {}).get("why", ""), materials=len(r.d["materials"]), notes=len(r.r["notes"]), questions=[q["state"] for q in r.r["questions"]], requests=[q["state"] for q in r.r["requests"]], steps={k: {"state": s["state"], "mode": s.get("mode", ""), "credits": round(s["credits"]), "seconds": round(s["seconds"]), **({"error": plain(s["error"])[0], "raw": self.scrub(s["error"], 200)} if s.get("error") else {})} for k, s in r.S.items()}, resources={k: {"state": s["state"], "version": s["v"]} for k, s in r.R.items()})
             runs.append(x)
-        S = {k: v for k, v in self.app.settings.d.items() if library.Settings.RULES[k][1] not in (str, "name")}; js = lambda o: json.dumps(o, ensure_ascii=False, indent=1); head = [text, "", f"Written {time.strftime('%Y-%m-%d %H:%M:%S')}", f"App {self.version()}, Python {platform.python_version()}, {platform.platform()}", f"Free disk: {round((safe.free_bytes(APP) or 0) / 1e9)} GB", "", "What is in this file:", *(f"- {x}" for x in self.HOLDS)]
+        S = {k: v for k, v in self.app.settings.d.items() if library.Settings.RULES[k][1] not in (str, "name")}; js = lambda o: json.dumps(o, ensure_ascii=False, indent=1); head = [text, "", f"Written {time.strftime('%Y-%m-%d %H:%M:%S')}", f"App {self.version()}, Python {platform.python_version()}, {platform.platform()}", f"Free disk: {round((safe.free_bytes(places.SPACE) or 0) / 1e9)} GB", "", "What is in this file:", *(f"- {x}" for x in self.HOLDS)]
         os.makedirs(diary.LOGS, exist_ok=True); name = f"report {time.strftime('%Y-%m-%d %H%M%S')}.zip"; f = os.path.join(diary.LOGS, name)
         with zipfile.ZipFile(f, "x", zipfile.ZIP_DEFLATED) as z:
             for n, t in (("report.txt", "\n".join(head)), ("diary.jsonl", "\n".join(D[-6000:])), ("app.log", "\n".join(log)), ("runs.json", js(runs)), ("settings.json", js(S))): z.writestr(n, t)
@@ -562,10 +567,10 @@ class Desk:
         d = FS.read(n)
         if not d["trusted"]: raise Refused(f"The project {n} is not trusted yet: it cannot be given on." if d.get("outside") else f"The project {n} was changed outside the app: it cannot be given on.")
         if a.get("pick"):
-            got = self.app.pick("into", self.app.out() if os.path.isdir(self.app.out()) else None)
+            got = self.app.pick("into", places.SPACE)
             if not got: return {"ok": False}
             to = got[0]
-        else: to = self.app.may(a["folder"], True) if a.get("folder") else self.app.out()
+        else: to = self.app.may(a["folder"], True) if a.get("folder") else places.SPACE
         d = {**{k: json.loads(json.dumps(d[k])) for k in ("resources", "agents", "branches", "numbers", "shape") if k in d}, "kind": "flow", "format": 2, "name": n, "version": 1, "history": []}; F, lack = {}, []; never = {same(SU.key_state()["path"]), same(OLD.KEYF)}; roots = {}      # F: {path in the file: path here}
         def take(f):
             if same(f) in never or not os.path.exists(f): return None
@@ -588,7 +593,7 @@ class Desk:
                     q = take(x["file"] if os.path.isabs(x["file"]) else places.at(x["file"]))
                     if q: x["file"] = q
                     else: del x["file"]; lack.append(x["name"])
-        shelf = {k: q for k, f in self.shelves(n).items() if (q := take(f))}      # what its videos built goes with it; its videos do not
+        shelf = {k: q for k, f in self.shelves(n).items() if (not os.path.isdir(f) or os.listdir(f)) and (q := take(f))}      # what its videos built and its own code go with it; its videos do not
         total = sum(os.path.getsize(f) for f in F.values()); d["sig"] = FS._sig(d); os.makedirs(to, exist_ok=True)
         if total > BIG: raise Refused(f"The files of {n} are together larger than {BIG >> 30} GB: too much for one file.")
         if total > (safe.free_bytes(to) or 0) - 5e8: raise Refused("There is not enough free space on the disk for this file.")
@@ -608,7 +613,7 @@ class Desk:
     @staticmethod
     def shelves(n):
         """where a project keeps what its videos built: one file of things as code (engine/shot_shelf.py), one folder of drawn ones"""
-        import shot_shelf; return {"code": shot_shelf.file(n), "things": os.path.join(FS.home(), f"{n} (its things)")}
+        import shot_shelf; return {"code": shot_shelf.file(n), "things": places.project(n, places.SHELF, "drawn"), "own code": places.project(n, places.CODE)}
     def lay_shelf(self, n, S, H, home):
         """the shelf out of a project's file, laid where the project of this name looks for it -> [what was laid]. S: {code | things: its path in the file}. Checked like all of the file: only what a shelf can hold"""
         import flow_tools_mc; laid = []; there = self.shelves(n)
@@ -624,7 +629,9 @@ class Desk:
             if os.path.exists(to): os.rename(to, f"{to} before {time.strftime('%Y-%m-%d %H%M%S')}")      # left by a project of this name that is gone: kept, never mixed in
             laid.append(to)
             if k == "code": safe.write_json(to, {x: {y: v[y] for y in ("code", "sig", "size", "blocks", "from")} for x, v in D.items()})
-            else: shutil.copytree(src, to)
+            else:
+                if k == "own code" and any(d or not f.lower().endswith(".py") for _, d, F in os.walk(src) for f in F or [""]): raise ValueError("the code in the file is broken")
+                os.makedirs(os.path.dirname(to), exist_ok=True); shutil.move(src, to)
         return laid
     @staticmethod
     def free(f):
@@ -639,10 +646,10 @@ class Desk:
         A = {}
         for o in [FS.on(d, b) for b in FS.branches(d)]:
             for g in o["agents"]: A.setdefault(g["id"], []).append(g)
-        G = [g for L in A.values() for g in L]; own = lambda t: quoted(one_line(str(t).replace("\"", "'"), 40)); T = list(dict.fromkeys(t for g in G for t in [g.get("tool"), *(s.get("tool") for s in g["steps"])] if t in flow_tools.TOOLS)); H = [h for g in G for s in g["steps"] for h in [*(s.get("before") or []), *self.listed(s.get("check"))]]
-        models = [own(L[0]["name"]) for L in A.values() if any(g["kind"] != "tool" for g in L)]; top = FS.numbers(d)["video"]; code = any(flow_tools.runs_code(x) for x in [*T, *H])
-        say = [f"It came from a file. With your yes this can run on this PC: {names(models, 8)}, with the instructions that stand in the file" if models else "It came from a file. With your yes it can run on this PC", *([f"these tools of the app: {', '.join(pretty(t) for t in T)}"] if T else []), f"up to {round(top):,} credits for a video" if top else "with no ceiling of credits for a video"]
-        text = "; ".join(say) + "." + (" Its agents write program code, and this PC runs it. Such code can do everything you can do here: read, change and delete your files, and send them away. Say yes only if you know who made this project." if code else "")
+        G = [g for L in A.values() for g in L]; own = lambda t: quoted(one_line(str(t).replace("\"", "'"), 40)); T = list(dict.fromkeys(t for g in G for t in [g.get("tool"), *(s.get("tool") for s in g["steps"])] if t in flow_tools.TOOLS)); H = [h for g in G for s in g["steps"] for h in [*(s.get("before") or []), *self.listed(s.get("check"))]]; mine = FS.code_files(d["name"])
+        models = [own(L[0]["name"]) for L in A.values() if any(g["kind"] != "tool" for g in L)]; top = FS.numbers(d)["video"]; code = bool(mine) or any(flow_tools.runs_code(x) for x in [*T, *H])
+        say = [f"It came from a file. With your yes this can run on this PC: {names(models, 8)}, with the instructions that stand in the file" if models else "It came from a file. With your yes it can run on this PC", *([f"these tools of the app: {', '.join(pretty(t) for t in T)}"] if T else []), *([f"the program code that came with it ({names([own(os.path.basename(f)) for f in mine], 6)})"] if mine else []), f"up to {round(top):,} credits for a video" if top else "with no ceiling of credits for a video"]
+        text = "; ".join(say) + "." + ((" It brings program code, and this PC runs it." if mine else " Its agents write program code, and this PC runs it.") + " Such code can do everything you can do here: read, change and delete your files, and send them away. Say yes only if you know who made this project." if code else "")
         return {"ok": True, "project": d["name"], "sign": FS.seal(d), "agents": len(A), "tools": T, "code": code, "say": text}
     @staticmethod
     def listed(x): return [x] if isinstance(x, str) else list(x or [])
@@ -697,15 +704,15 @@ class Desk:
                     while f"{base} {k}".lower() in [x.lower() for x in FS.names()]: k += 1
                     return {"ok": False, "why": f"There is a project named {name} already.", "exists": name, "as": f"{base} {k}", "file": str(f).replace("\\", "/")}
                 if self.thrown(name): raise Refused(f"A project named {name} lies in the trash. Choose another name.")
-                home = os.path.join(FS.home(), f"{FS.slug(name)} resources", f"from a file {uuid.uuid4().hex[:6]}"); lack = []
+                home = places.project(name, places.FIXED, f"from a file {uuid.uuid4().hex[:6]}"); lack = []; whose = m.get("shelf") or {}; own_ = isinstance(whose, dict) and "own code" in whose      # its own tools are only known once he trusts it
                 for g in [g for o in (d, *B.values()) for g in o["agents"]]:
                     for x in [*g["fixed"], *g["examples"]]:                     # either may name files in either way (flow_skill.named, flow_work.own_things): only what lies in this very file is kept
                         had = [*(x.pop("files", None) or []), *([x["file"]] if "file" in x else [])]; one = "file" in x; x.pop("file", None); F = [self.written(os.path.join(home, q[len(PACK) + 1:])) for q in had if self.inside(q, H)]
                         if len(F) < len(had): lack.append(x["name"])
                         if F: x.update({"file": F[0]} if one and len(had) == 1 else {"files": F})
-                    lack += [f"the tool {t}" for t in [g.get("tool"), *(s.get("tool") for s in g.get("steps") or [])] if t and t not in flow_tools.TOOLS] + [f"the code {t}" for k, there in (("before", flow_tools.BEFORE), ("check", flow_tools.CHECKS)) for s in g.get("steps") or [] for t in self.listed(s.get(k)) if t not in there]
+                    lack += [f"the tool {t}" for t in [g.get("tool"), *(s.get("tool") for s in g.get("steps") or [])] if t and t not in flow_tools.TOOLS and not own_] + [f"the code {t}" for k, there in (("before", flow_tools.BEFORE), ("check", flow_tools.CHECKS)) for s in g.get("steps") or [] for t in self.listed(s.get(k)) if t not in there and not own_]
                 d["branches"] = {b: {"made": FS.now(), "changes": FS.diff({k: d[k] for k in ("resources", "agents")}, o)} for b, o in B.items()}
-                if size > (safe.free_bytes(APP) or 0) - 2e9: raise Refused("There is not enough free space on the disk for this project.")
+                if size > (safe.free_bytes(places.SPACE) or 0) - 2e9: raise Refused("There is not enough free space on the disk for this project.")
                 laid = []
                 try:
                     for q, h in H.items():
@@ -717,8 +724,9 @@ class Desk:
                     n = FS.new(name, d, outside={"at": FS.now(), "file": os.path.basename(str(f))[:120]})
                 except BaseException:
                     shutil.rmtree(home, ignore_errors=True)
-                    with contextlib.suppress(OSError): os.rmdir(os.path.dirname(home))      # empty now, when it was made for this one
                     for p in laid: shutil.rmtree(p, ignore_errors=True) if os.path.isdir(p) else os.remove(p)
+                    for p in (os.path.dirname(home), places.project(name, places.SHELF), places.project(name)):
+                        with contextlib.suppress(OSError): os.rmdir(p)          # empty now, when it was made for this one
                     raise
         except (zipfile.BadZipFile, KeyError, TypeError, AttributeError, UnicodeDecodeError, json.JSONDecodeError, NotImplementedError, RuntimeError, RecursionError, EOFError, OverflowError) as e: print("import:", repr(e), flush=True); raise broken
         except FS.SkillError as e: raise Refused(f"This project cannot be taken in: {e}.".replace("..", "."))

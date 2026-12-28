@@ -20,7 +20,7 @@ mark = lambda *x: hashlib.sha1("\n".join(map(str, x)).encode("utf-8")).hexdigest
 def run(job, *args, seconds=420):
     """tutorial.py from the app's folder -> (its number, what it said); it ends with the job and takes its Chrome with it"""
     p = programs.run([programs.PY, "-W", "ignore", TOOL, *args], seconds, "walking through the page", job, merged=True); return p.returncode, p.stdout.strip()
-def own(job): d = os.path.join(job.run.folder, "flow", "tutorial"); os.makedirs(d, exist_ok=True); return d
+def own(job): d = os.path.join(job.run.folder, "Made", "tutorial"); os.makedirs(d, exist_ok=True); return d
 def work(job): return f"app {re.sub(r'[^A-Za-z0-9]+', '-', os.path.basename(job.run.folder)).strip('-')[:30]}"
 def idea(job):
     t = "\n".join(job.read(x)["text"] for x in job.reads if job.read(x)["text"].strip()); m = re.search(r"^\s*Page:\s*(\S+)", t, re.M); z = re.search(r"^\s*Stage:\s*(\d+)\s*x\s*(\d+)", t, re.M)

@@ -6,7 +6,7 @@
 import ast, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import places, safe
-def file(skill): import flow_skill as FS; return os.path.join(FS.home(), re.sub(r"[^\w ]", "", skill) + " shelf.json")
+def file(skill): return places.project(skill or "x", places.SHELF, "things.json")
 def read(skill): return safe.read_json(file(skill), {}) or {}
 PLAIN = {"s": None, "at": (0, 0, 0), "base": (0, 0, 0), "mid": (0, 1, 0), "name": "x", "t": "x", "f": 9000, "k": 1, "x": 0, "y": 0, "z": 0, "d": 1, "n": 5, "dy": 0, "turn": 0, "cx": 0, "cz": 0, "side": 0}
 def values(fn):

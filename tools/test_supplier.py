@@ -3,7 +3,7 @@
 #   python tools/test_supplier.py      about half a minute; everything lies in a folder of its own
 import os, re, sys, json, time, types, shutil, tempfile, threading, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); T = tempfile.mkdtemp(prefix="test_supplier_"); ENG = os.path.join(APP, "engine")
-os.environ.update(SKILLS_HOME=os.path.join(T, "skills"), VOICE_CACHE=os.path.join(T, "voices"), VOICE_STANDIN="limit", APP_NOTE=os.path.join(T, "state", "app.json"), HEAVY_LOCK=os.path.join(T, "heavy.lock"), PYTHONIOENCODING="utf-8", GPT_MODELS=os.path.join(T, "models.json"), OPENAI_API_KEY="not-a-key")
+os.environ.update(WORKSPACE=os.path.join(T, "workspace"), VOICE_CACHE=os.path.join(T, "voices"), VOICE_STANDIN="limit", APP_NOTE=os.path.join(T, "state", "app.json"), HEAVY_LOCK=os.path.join(T, "heavy.lock"), PYTHONIOENCODING="utf-8", GPT_MODELS=os.path.join(T, "models.json"), OPENAI_API_KEY="not-a-key")
 os.environ.pop("FLOW_STAND_IN", None); sys.path[:0] = [ENG, HERE]
 PLAY, SEEN = os.path.join(T, "play.json"), os.path.join(T, "seen"); os.makedirs(SEEN)
 CODEX = os.path.join(T, "codex.py"); open(CODEX, "w", encoding="utf-8").write(r'''

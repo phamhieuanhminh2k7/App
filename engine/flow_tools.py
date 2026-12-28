@@ -3,6 +3,7 @@
 # id in the skill file ("tool", "gets", "before", "check"; "view" of a resource). What worked for the Among Us Shorts is not written anew: the Bench is a crew
 # run (engine/crew.py, crew_slots.py) without agents and flow, so its code steps (the voice laid, the slots placed, captions, music by
 # rule, the fit check) work on this video as they are.
+# A project's own code (Projects/<Name>/Code/*.py) adds tools, checks and preparations of its own the same way (own, below).
 # The inputs of the Among Us code are found by their ids: script, cutouts, side_ask, assign, voice_time.
 import os, re, sys, io, json, glob, time, math, shutil, hashlib, threading
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); sys.path.insert(0, HERE)
@@ -26,7 +27,7 @@ class Desk:
 class Bench(crew.Run):
     show = property(lambda s: s.app.show, lambda s, v: None)                   # always the video as it is open now
     def __init__(self, maker, run):
-        self.maker, self.flow_run, self.job_now, self.owner, self.placing, self.fit_only, self.skill = maker, run, None, None, None, True, run.d.get("skill"); self.home = os.path.join(run.folder, "flow", "bench"); os.makedirs(self.home, exist_ok=True)
+        self.maker, self.flow_run, self.job_now, self.owner, self.placing, self.fit_only, self.skill = maker, run, None, None, None, True, run.d.get("skill"); self.home = os.path.join(run.folder, "Made", "bench"); os.makedirs(self.home, exist_ok=True)
         super().__init__(Desk(maker, run), {"id": "flow", "name": run.d.get("skill") or "flow", "steps": []}, {"stickers": "none", "music": "none", "folder": self.home}, maker.host.program if hasattr(maker.host, "program") else None, run.d.get("skill") or "flow")
         self.dir, self.id = self.home, "bench"; self.data.update({k: v for k, v in (safe.read_json(os.path.join(self.home, "bench.json"), {}) or {}).items() if k in KEEP}); self.data["said"] = [tuple(x) for x in self.data.get("said") or []]; self.turn = threading.RLock()
     def keep(self): pass
@@ -111,20 +112,28 @@ def state_file(run, home):
 
 # ---------- the tools ----------
 TOOLS = {}
-def tool(i, about, notes=False, faults=False):
-    """notes: it reads the owner's notes; faults: also what a reviewer sends back (an agent of its own behind a tool step)"""
-    def f(fn): TOOLS[i] = {"fn": fn, "about": about, "notes": notes, "faults": faults}; return fn
+INTO = threading.local()                                                       # while the code that belongs to one project is read (own_code.py)
+def _put(kind, i, x):
+    """into the app's own table, or into the table of the project whose code is being read"""
+    T = getattr(INTO, "tables", None); (globals() if T is None else T)[kind][i] = x; return x
+def own(project): import own_code; return own_code.of(project)                 # engine/own_code.py
+def found(kind, i, run=None):
+    """a tool, check or preparation by its name: the project's own first, then the app's -> it, or None"""
+    p = run if isinstance(run, str) else run.d.get("skill") if run is not None else ""; return own(p)[kind].get(i) or globals()[kind].get(i) if isinstance(i, str) else None
+def tool(i, about, notes=False, faults=False, analysis=False):
+    """notes: it reads the owner's notes; faults: also what a reviewer sends back (an agent of its own behind a tool step); analysis: it looks at a footage, so it is done once for each footage and kept there (engine/footage.py)"""
+    def f(fn): _put("TOOLS", i, {"fn": fn, "about": about, "notes": notes, "faults": faults, "analysis": analysis}); return fn
     return f
 RUNS_CODE = False                                                             # a file of tools that runs what an agent wrote (code, a page, a command) says True here. One that has exec or eval in it counts as such without saying so
 def runs_code(i):
-    """does this tool, check or code run what an agent wrote on this PC? Asked before a project from a file is trusted (engine/desk.py)"""
+    """does this tool, check or code of the app run what an agent wrote on this PC? Asked before a project from a file is trusted (engine/desk.py)"""
     for T in (TOOLS, CHECKS, BEFORE):
         f = T.get(i) if isinstance(i, str) else None; f = f["fn"] if isinstance(f, dict) else f; m = sys.modules.get(getattr(f, "__module__", None) or "")
         if not m: continue
         with open(m.__file__, encoding="utf-8", errors="replace") as h: t = h.read()
         if getattr(m, "RUNS_CODE", False) or re.search(r"(?<![\w.\"'(])(exec|eval|__import__)\(|\brunpy\b|\bimportlib\b", t): return True
     return False
-def listing(): return [{"id": k, "about": v["about"]} for k, v in TOOLS.items()]
+def listing(project=None): return [{"id": k, "about": v["about"]} for k, v in {**TOOLS, **own(project)["TOOLS"]}.items()]
 def made(job, by_kind, text="", files=()):
     """a tool's results by the kind of what the step gives -> {resource id: content}"""
     Q = job.run.Q; return {g: by_kind.get(Q[g]["kind"]) or by_kind.get("*") or content(text, files) for g in job.gives}
@@ -165,9 +174,9 @@ class AnalysisRun(crew.Run):
 def analysis(job, maker):
     run = job.run; rec = next((f for x in job.reads for f in job.read(x).get("files") or []), "")
     if not os.path.isfile(rec): raise Broke(f"the recording is not there: {rec or 'none was given'}", True)
-    name = os.path.splitext(os.path.basename(rec))[0] + " - state.md"; work = os.path.join(run.folder, "flow", "analysis"); st = None
+    name = os.path.splitext(os.path.basename(rec))[0] + " - state.md"; import footage; F = footage.of(rec); work = footage.home(F, "Analysis", "among us") if F else os.path.join(run.folder, "Made", "analysis"); st = None      # it lies with the recording: any video of any project finds it there
     if not job.again:                                                         # analysed before, for this video or another one: not paid twice
-        L = [f for f in (os.path.join(os.path.dirname(rec), name), os.path.join(work, name)) if os.path.isfile(f)] or [f for top, p in ((places.PROJECTS, "*/flow/analysis"), (places.PROJECTS, "*/work/analysis"), (APP, "work/*/analysis")) for f in glob.glob(os.path.join(glob.escape(top), p, glob.escape(name)))]
+        L = [f for f in (os.path.join(os.path.dirname(rec), name), os.path.join(work, name)) if os.path.isfile(f)] or [f for d in places.videos() for f in glob.glob(os.path.join(glob.escape(d), "Made", "analysis", glob.escape(name)))]
         st = max(L, key=os.path.getmtime) if L else None
     if not st:
         f = next((f for f in crew.flows() if f["id"] == "analyze"), None)
@@ -257,7 +266,7 @@ def voice_maker(job, maker):
             d = {k: b[k] for k in ("say", "how", "pace", "loud", "gap", "keep") if k in b and b[k] != a.get(k)}
             if d: over[norm(a["say"])] = d
     blocks = mine(blocks); S = settings(job.agent["instructions"]); voice = S.get("voice", "Orus").split()[0].strip(".,") ; voice = voice if voice in V.Google.VOICES or os.environ.get("VOICE_STANDIN") else "Orus"; pitch, pace_k, keep = number(S.get("pitch"), P.PITCH), number(S.get("pace"), P.PACE_K), number(S.get("pauses"), P.KEEP)
-    who = character(run, text); takes = os.path.join(run.folder, "flow", "takes"); os.makedirs(takes, exist_ok=True); slug = FS.slug(run.d.get("skill") or ""); lines, left = [], []
+    who = character(run, text); takes = os.path.join(run.folder, "Made", "takes"); os.makedirs(takes, exist_ok=True); slug = FS.slug(run.d.get("skill") or ""); lines, left = [], []
     for k, b in enumerate(blocks, 1):
         job.tell(f"Line {k} of {len(blocks)}", (k - 1) / (len(blocks) + 1))
         if not_recorded(b):
@@ -403,14 +412,14 @@ def readable_slots(text):
 # ---------- what runs before an agent ----------
 BEFORE = {}
 def before_hook(i):
-    def f(fn): BEFORE[i] = fn; return fn
+    def f(fn): return _put("BEFORE", i, fn)
     return f
 def unknown(job, code=False):
     """a check, code or a hand that the skill names and the app does not have: the step stops before anything is asked or paid. code: the step itself is a tool"""
     m = job.run.maker
     if m.spec is not None and not m.spec.get("hooks"): return
     c = job.step.get("check") or []; c = [c] if isinstance(c, str) else c; b = job.step.get("before") or []; hands = job.agent["tools"] or []
-    L = [f"the check '{x}'" for x in c if x not in CHECKS] + [f"the code '{x}'" for x in b if x not in BEFORE] + ([] if code else [f"the hand '{x}' (an agent's hands are edit and look)" for x in hands if x not in ("edit", "look")])
+    L = [f"the check '{x}'" for x in c if not found("CHECKS", x, job.run)] + [f"the code '{x}'" for x in b if not found("BEFORE", x, job.run)] + ([] if code else [f"the hand '{x}' (an agent's hands are edit and look)" for x in hands if x not in ("edit", "look")])
     if L: raise Broke(f"the app does not have {', '.join(L)}. Nothing was asked and nothing paid: build it first, or take it out of this agent", True)
     if code and (b or c): raise Broke(f"{', '.join([*b, *c])} cannot run here: this step is code itself, and only an agent's work is checked or prepared by other code", True)
     if not code and "edit" in hands and not any(job.run.Q[g]["kind"] in ("change", "video") for s in job.agent["steps"] for g in s["gives"] if g in job.run.Q): raise Broke("it has the hand 'edit', but nothing it gives is a change of the video, so it could not use it: let it give one, or take the hand away", True)
@@ -419,8 +428,9 @@ def before(job):
     if m.spec is not None and not m.spec.get("hooks"): return ""
     out = []
     for h in job.step.get("before") or []:
-        if h not in BEFORE: raise Broke(f"the app has no code '{h}'", True)
-        out.append(BEFORE[h](job) or "")
+        fn = found("BEFORE", h, job.run)
+        if not fn: raise Broke(f"the app has no code '{h}'", True)
+        out.append(fn(job) or "")
     return "\n".join(x for x in out if x)
 def owned(job, fn, title, heavy=None):
     b = bench(job); b.owner = job.agent["id"]; card = b.card(job, title)
@@ -462,6 +472,7 @@ BEFORE["animation_slots"] = lambda job: ""
 # ---------- what an agent is given ----------
 def get(name, job):
     """one of the crew's gives (engine/crew.py Gives), of this video as it is now -> text, pictures or both; '' when there is nothing yet"""
+    if name == "workspace_list": import workspace; return workspace.told()
     m = job.run.maker
     if m.spec is not None and not m.spec.get("hooks"): return ""
     b = bench(job)
@@ -482,11 +493,27 @@ def around(job, table, *a):
     for h in [c] if isinstance(c, str) else c or []:
         if h in table: return table[h](job, *a)
 def finished(run):
-    """a video is finished: what its shots built goes onto the project's shelf"""
+    """a video is finished: its film lies in Finished, and what its shots built goes onto the project's shelf"""
+    try: hand_over(run)
+    except Exception as e: print("flow: the finished video", repr(e), flush=True)
     if any("ms_anim" in str(s.get("check") or "") for a in run.skill["agents"] for s in a["steps"]):
         import shot_shelf
         try: shot_shelf.harvest(run)
         except Exception as e: print("flow: shelf", repr(e), flush=True)
+def hand_over(run):
+    """the film a workflow made as a file, under the video's title in Finished. The one nobody in the workflow works on any further; a film that is another one than last time gets a number, nothing is written over.
+    (A video with a timeline gets its file at Export: the same folder.)"""
+    import footage, flow; read = {x for a in run.skill["agents"] for s in a["steps"] for x in [*(a.get("reads") or []), *(s.get("reads") or [])]}; L = []
+    for i, q in run.Q.items():
+        r = run.R.get(i) or {}
+        if run.loose(i) or not r.get("v"): continue
+        for f in (run.load_content(i, r["v"]) or {}).get("files") or []:
+            if f.rsplit(".", 1)[-1].lower() in flow.CLIPS and os.path.isfile(f): L.append((i not in read, q["kind"] == "video", os.path.getmtime(f), f))
+    if not L: return ""
+    f = max(L)[-1]; d = os.path.join(run.folder, places.FINISHED); stem = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "", title_of(run)).strip(" .")[:100] or os.path.basename(run.folder); ext = os.path.splitext(f)[1].lower(); to, n = os.path.join(d, stem + ext), 2; had = [os.path.join(d, x) for x in os.listdir(d)] if os.path.isdir(d) else []
+    if any(os.path.isfile(x) and os.path.getsize(x) == os.path.getsize(f) and footage.print_of(x) == footage.print_of(f) for x in had): return ""
+    while os.path.exists(to): to = os.path.join(d, f"{stem} {n}{ext}"); n += 1
+    footage.lay(f, to, link=False); return to
 def shelf_told(job):
     """to who films the shots: the things earlier videos of the project built already (engine/shot_shelf.py)"""
     if job.step.get("check") != "ms_anim" or job.run.maker.spec is not None: return []
@@ -495,7 +522,7 @@ def trimmed(job): return around(job, TRIM) if job.mode in ("adjust", "note", "re
 def merged(job, out): return (around(job, MERGE, out) or out) if out else out
 FINISH = {}                                                                   # beside a check of the same name: code's last hand on an answer (the numbers of a change log, engine/flow_tools_short.py): fn(job, out) -> out
 def check_hook(i):
-    def f(fn): CHECKS[i] = fn; return fn
+    def f(fn): return _put("CHECKS", i, fn)
     return f
 def check(job, out):
     """-> what is wrong with it, in plain words"""
@@ -503,7 +530,7 @@ def check(job, out):
     if m.spec is not None and not m.spec.get("hooks"): return []
     c = job.step.get("check"); L = [c] if isinstance(c, str) else c or []; res = []
     for h in L:
-        try: res += CHECKS[h](job, out) if h in CHECKS else []
+        try: fn = found("CHECKS", h, job.run); res += fn(job, out) if fn else []
         except Exception as e: print("flow: check", h, repr(e), flush=True)
     return res
 def one_of(job, out, g): return out.get(g) if g in out else latest(job.run, g)
@@ -512,7 +539,7 @@ def script_lists(job, out):
     """the cuts, the real events and the side footage against the notes of the game (engine/script_check.py)"""
     import script_check as SC
     if not {"cutouts", "side_ask"} & set(out): return []
-    run = job.run; t = "\n\n".join(x for x in (latest(run, "script"), one_of(job, out, "cutouts"), one_of(job, out, "side_ask")) if x); st = state_file(run, os.path.join(run.folder, "flow", "bench")); rec = (run.d.get("game") or {}).get("recording")
+    run = job.run; t = "\n\n".join(x for x in (latest(run, "script"), one_of(job, out, "cutouts"), one_of(job, out, "side_ask")) if x); st = state_file(run, os.path.join(run.folder, "Made", "bench")); rec = (run.d.get("game") or {}).get("recording")
     if not st: return []
     return [f"{x['at']}: {x['problem']} What to do: {x.get('fix', 'your choice')}" for x in SC.check(t, st, rec if rec and os.path.isfile(rec) else None)["issues"] if not str(x["at"]).startswith(("part", "script"))]
 @check_hook("voice_words")
@@ -594,4 +621,5 @@ import flow_tools_steps                                                       # 
 import flow_tools_watch                                                       # just watch, and do as my body does: footage in which hardly anybody speaks (research/raw to short/watch)
 import flow_tools_explains                                                    # one person explains: what the picture lacks is drawn, where the person's own videos put it (research/raw to short/explains)
 import flow_tools_resources                                                   # the app's own resource database: an agent asks in plain words, gets cards; what it chooses is laid into the video with its rights (resources/README.md)
+import flow_tools_workspace                                                   # the list to find things by, for agents: footage and materials by their names (engine/workspace.py)
 import flow_tools_night                                                       # words on screen with Haiku workers, run inside the app (research/night of roles/in the app)

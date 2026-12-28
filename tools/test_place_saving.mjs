@@ -11,7 +11,7 @@ const APP = resolve(decodeURIComponent(new URL("..", import.meta.url).pathname).
 const PY = String.raw`
 import os, sys, json, time, threading, socket
 T, PORT = sys.argv[1], int(sys.argv[2]); APP = os.getcwd(); STATE = os.path.join(T, "state"); W = os.path.join(T, "work"); os.makedirs(STATE); os.makedirs(W); note = os.path.join(STATE, "app.json")
-os.environ.update(SKILLS_HOME=os.path.join(T, "skills"), FLOW_STAND_IN=os.path.join(T, "answers.json"), VOICE_CACHE=os.path.join(T, "voices"), VOICE_STANDIN="limit", APP_NOTE=note, PHONE_BIND="127.0.0.1", HEAVY_LOCK=os.path.join(T, "heavy.lock"), LEARN_WAIT="600", USERPROFILE=os.path.join(T, "home")); os.makedirs(os.path.join(T, "home"))
+os.environ.update(FLOW_STAND_IN=os.path.join(T, "answers.json"), VOICE_CACHE=os.path.join(T, "voices"), VOICE_STANDIN="limit", APP_NOTE=note, PHONE_BIND="127.0.0.1", HEAVY_LOCK=os.path.join(T, "heavy.lock"), LEARN_WAIT="600", USERPROFILE=os.path.join(T, "home")); os.makedirs(os.path.join(T, "home"))
 json.dump({"work": W.replace("\\", "/")}, open(note, "w", encoding="utf-8")); json.dump({}, open(os.environ["FLOW_STAND_IN"], "w"))
 sys.argv = sys.argv[:1]; sys.path.insert(0, os.path.join(APP, "engine"))
 import app as AP, flow_skill as FS

@@ -1,7 +1,7 @@
 # Resources: the files a video is made of that the app did not draw. Two kinds:
 #   per video  - the footage and what belongs to one video, in the video's own folder: <video>/resources/
 #   per skill  - the style's own: sound effects, music, meme and reaction pictures or clips, a watermark:
-#                skills/<Name> resources/ beside the skill file. The skill file's `material` list points into it.
+#                Projects/<Name>/Materials/ beside the workflow. The skill file's `material` list points into it.
 # Each folder has index.json: {"items": [{id, kind, tags, for, source{site,url,page,title,author}, licence, size, length,
 #   loudness, peak, attack_ms, description, listened, file, added, scope}]}.
 # A skill has an ALLOWANCE, set before it is built: storage in MB, a source option, credits per video. Every download and
@@ -12,7 +12,6 @@ import os, sys, json, time, re, glob, hashlib, shutil, uuid
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); sys.path[:0] = [HERE]
 import safe, places, credits as C
 
-SKILLS = places.SKILLS
 GLOBAL_HOME = os.environ.get("RESOURCES_HOME") or places.STATE         # tests: a folder of their own
 GLOBAL_LEDGER = os.path.join(GLOBAL_HOME, "ledger.jsonl")              # spending that belongs to no skill
 KINDS = ("sound", "music", "picture", "clip", "watermark", "footage", "voice")
@@ -27,7 +26,9 @@ def now(): return time.strftime("%Y-%m-%d %H:%M:%S")
 def slug(x): return re.sub(r"[^a-z0-9_]+", "_", str(x).lower()).strip("_")[:60] or "x"
 
 # ---------- where ----------
-def skill_folder(name): return os.path.join(SKILLS, f"{slug(name)} resources")
+def skill_folder(name):
+    """the fixed materials of a project, found by its name or by the short form of it"""
+    return places.project(next((n for n in places.projects() if slug(n) == slug(name)), slug(name)), places.FIXED)
 def video_folder(video): return os.path.join(video, "resources")
 def folder_of(scope, owner): return skill_folder(owner) if scope == "skill" else video_folder(owner)
 def index_file(scope, owner): return os.path.join(folder_of(scope, owner), "index.json")
@@ -54,7 +55,7 @@ def folder_mb(path):
     return round(n / 1e6, 2)
 
 # ---------- the allowance ----------
-def _skill_file(name): return os.path.join(SKILLS, f"{slug(name)}.skill")
+def _skill_file(name): return os.path.join(os.path.dirname(skill_folder(name)), "workflow.skill")
 def allowance(name):
     """the skill's allowance: in the skill file (`allowance`), else in its resources folder (set before the file existed), else the defaults"""
     a = None

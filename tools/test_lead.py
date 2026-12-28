@@ -4,7 +4,7 @@
 import os, sys, json, time, shutil, tempfile, threading, urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8890
 T = tempfile.mkdtemp(prefix="test_lead_"); note = os.path.join(T, "state", "app.json"); os.makedirs(os.path.dirname(note)); os.makedirs(os.path.join(T, "work"))
-os.environ.update(SKILLS_HOME=os.path.join(T, "skills"), FLOW_STAND_IN=os.path.join(T, "answers.json"), VOICE_CACHE=os.path.join(T, "voices"), VOICE_STANDIN="limit", APP_NOTE=note, PHONE_BIND="127.0.0.1", HEAVY_LOCK=os.path.join(T, "heavy.lock"), LEARN_WAIT="600"); os.environ.pop("FLOW_STAND_IN_WAIT", None); os.environ.pop("LEAD_REAL", None)
+os.environ.update(FLOW_STAND_IN=os.path.join(T, "answers.json"), VOICE_CACHE=os.path.join(T, "voices"), VOICE_STANDIN="limit", APP_NOTE=note, PHONE_BIND="127.0.0.1", HEAVY_LOCK=os.path.join(T, "heavy.lock"), LEARN_WAIT="600"); os.environ.pop("FLOW_STAND_IN_WAIT", None); os.environ.pop("LEAD_REAL", None)
 json.dump({"work": os.path.join(T, "work").replace("\\", "/")}, open(note, "w", encoding="utf-8"))
 SCRIPT = "=== script ===\n# The count\n\n## Shot 1\nThe line of shot 1.\n\n## Shot 2\nThe line of shot 2."
 SPEC = {"writer.0": SCRIPT, "filmer.0": "=== shots ===\nThe shots.", "judge.0": "=== review ===\nfine",
@@ -122,13 +122,13 @@ try:
         with urllib.request.urlopen(q, timeout=30) as a: return json.loads(a.read() or b"null")
     call("/phone", {"do": "lead", "name": " Mai "}); t("the name setting", call("/lead")["name"] == "Mai" and "You are Mai" in app.lead.chat.about() and app.choices()["phone_door"]["lead"] == "Mai" and wait(lambda: any(e["type"] == "lead" and e["name"] == "Mai" for e in EV)))
     call("/settings", {"lead_model": "opus"}); t("the model setting: Sonnet, or Opus", app.lead.chat.want() == ("Mai", "opus")); call("/settings", {"lead_model": "haiku"}); t("  ... and no other", app.lead.chat.want()[1] == "opus"); answers([{"when": "", "text": "Good evening."}]); t("the page's routes: say, and the state with busy", call("/lead", {"do": "say", "text": "Good evening, Mai"}) == {"ok": True} and wait(lambda: texts()[-1] == "Good evening.") and call("/lead")["busy"] is False)
-    was = app.lead.state(); app.flows.end(); app = fresh(p); now = app.lead.state(); K = lambda s: [(l["who"], l["text"]) for l in s["lines"] if "stopped" not in l["text"] and "wait" not in l["text"]]; t("the talk and the name survive a restart", K(now)[-12:] == K(was)[-12:] and now["name"] == "Mai" and len(now["lines"]) > 20, (K(was)[-4:], K(now)[-4:])); app.lead.heard({"type": "flow_skill"}); shutil.rmtree(os.path.join(AP.places.PROJECTS, a), ignore_errors=True); t("a video that is gone takes its lines along", wait(lambda: not any("Red Boats\" is" in x for x in texts())), texts())
+    was = app.lead.state(); app.flows.end(); app = fresh(p); now = app.lead.state(); K = lambda s: [(l["who"], l["text"]) for l in s["lines"] if "stopped" not in l["text"] and "wait" not in l["text"]]; t("the talk and the name survive a restart", K(now)[-12:] == K(was)[-12:] and now["name"] == "Mai" and len(now["lines"]) > 20, (K(was)[-4:], K(now)[-4:])); app.lead.heard({"type": "flow_skill"}); shutil.rmtree(AP.places.at(f"projects/{a}"), ignore_errors=True); t("a video that is gone takes its lines along", wait(lambda: not any("Red Boats\" is" in x for x in texts())), texts())
 except Exception:
     import traceback; traceback.print_exc(); bad += 1
 finally:
     try: app.flows.end(); app.lead.close()
     except Exception as e: print(repr(e))
     main and main.shutdown(); time.sleep(0.5)
-    for n in MADE: away(os.path.join(AP.places.PROJECTS, n))
+    for n in MADE: away(AP.places.at(f"projects/{n}"))
     away(T)
 print(f"{ok} passed, {bad} failed"); sys.stdout.flush(); os._exit(1 if bad else 0)

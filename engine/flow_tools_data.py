@@ -120,7 +120,7 @@ def plain(files, d, name):
         with open(f, "rb") as h: m = hashlib.sha1(h.read()).hexdigest()[:8]
         to = os.path.join(d, f"{name} {i} {m}.png"); os.path.isfile(to) or shutil.copyfile(f, to); out.append(to.replace("\\", "/"))
     return out
-def own(job): d = os.path.join(job.run.folder, "flow", "data"); os.makedirs(d, exist_ok=True); return d
+def own(job): d = os.path.join(job.run.folder, "Made", "data"); os.makedirs(d, exist_ok=True); return d
 @tool("data_draft", "Sheets of the moments of a data story that matter (after each change, in the middle of each movement, before the next change), and what code found")
 def data_draft(job, maker):
     d = story(job); job.tell("Draws the stills"); ok, F, out = kit(job, d, "stills", 700)

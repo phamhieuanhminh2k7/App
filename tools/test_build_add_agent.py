@@ -2,7 +2,7 @@
 #   python tools/test_build_add_agent.py
 import os, sys, json, time, tempfile, shutil
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); T = tempfile.mkdtemp(prefix="test_build_add_"); ANS = os.path.join(T, "answers.json")
-os.environ.update(SKILLS_HOME=os.path.join(T, "skills"), PROJECTS_HOME=os.path.join(T, "projects"), LOGS_HOME=os.path.join(T, "logs"), FLOW_STAND_IN=ANS, APP_NOTE=os.path.join(T, "state", "app.json"), HEAVY_LOCK=os.path.join(T, "heavy.lock"), LEARN_WAIT="99999"); os.environ.pop("FLOW_STAND_IN_WAIT", None)
+os.environ.update(WORKSPACE=os.path.join(T, "workspace"), LOGS_HOME=os.path.join(T, "logs"), FLOW_STAND_IN=ANS, APP_NOTE=os.path.join(T, "state", "app.json"), HEAVY_LOCK=os.path.join(T, "heavy.lock"), LEARN_WAIT="99999"); os.environ.pop("FLOW_STAND_IN_WAIT", None)
 sys.path[:0] = [os.path.join(APP, "engine")]; sys.stdout.reconfigure(encoding="utf-8"); json.dump({}, open(ANS, "w"))
 import flow, flow_skill as FS, flow_work, flow_tools, build_from_reference as B, build_add_agent as N
 ok = bad = 0

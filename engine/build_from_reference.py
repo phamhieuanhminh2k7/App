@@ -205,10 +205,10 @@ def asker(folder):
     return ask
 
 # ---------- 6. the tools ----------
-def home(job, *more): d = os.path.join(job.run.folder, "flow", "ref", *more); os.makedirs(d, exist_ok=True); return d
+def home(job, *more): d = os.path.join(job.run.folder, "Made", "ref", *more); os.makedirs(d, exist_ok=True); return d
 def look(job):
     """the look of the workflow; a reader of the film's box may have a newer one"""
-    a = next((a for a in job.run.skill["agents"] if a.get("tool") == "ref_film"), job.agent); return {**json.loads(next((x["text"] for x in a["fixed"] if x["name"] == "The look"), "{}")), **(safe.read_json(os.path.join(job.run.folder, "flow", "ref", "look.json")) or {})}      # what he changed in this video lies with the video
+    a = next((a for a in job.run.skill["agents"] if a.get("tool") == "ref_film"), job.agent); return {**json.loads(next((x["text"] for x in a["fixed"] if x["name"] == "The look"), "{}")), **(safe.read_json(os.path.join(job.run.folder, "Made", "ref", "look.json")) or {})}      # what he changed in this video lies with the video
 def of(job, key): return next((d[key] for x in job.used for d in [job.read(x).get("data")] if isinstance(d, dict) and d.get(key) is not None), None)
 def give(job, text, files=(), data=None, said=""): return {**{g: content(text, files, data) for g in job.gives}, "said": said}
 @T.tool("ref_eyes", "Watches the clips somebody gave: code, then one cheap look at each stretch -> a table with seconds")

@@ -11,7 +11,7 @@ const APP = resolve(decodeURIComponent(new URL("..", import.meta.url).pathname).
 const PY = String.raw`
 import os, sys, json, time, shutil, threading
 T, PORT = sys.argv[1], int(sys.argv[2]); APP = os.getcwd(); STATE = os.path.join(T, "state"); W = os.path.join(T, "work"); os.makedirs(STATE); os.makedirs(W); note = os.path.join(STATE, "app.json")
-os.environ.update(SKILLS_HOME=os.path.join(T, "skills"), FLOW_STAND_IN=os.path.join(T, "answers.json"), VOICE_CACHE=os.path.join(T, "voices"), VOICE_STANDIN="limit", APP_NOTE=note, PHONE_BIND="127.0.0.1", HEAVY_LOCK=os.path.join(T, "heavy.lock"), LEARN_WAIT="600")
+os.environ.update(FLOW_STAND_IN=os.path.join(T, "answers.json"), VOICE_CACHE=os.path.join(T, "voices"), VOICE_STANDIN="limit", APP_NOTE=note, PHONE_BIND="127.0.0.1", HEAVY_LOCK=os.path.join(T, "heavy.lock"), LEARN_WAIT="600")
 json.dump({"work": W.replace("\\", "/")}, open(note, "w", encoding="utf-8")); script = "=== script ===\n# Why the tower fell\n\n" + "\n\n".join(f"## Shot {k}\nBlock {k * 40} goes on, and the whole tower leans a little further over the old map. **Nobody** looks up." for k in range(1, 25)) + "\n\n- The last line of the script."
 Q = "=== question for the owner ===\nHow big should the button look?\nFrom far away it is one pixel wide on a phone.\n- Fill the frame\n- Keep it far, add a figure for size\n- Leave it\nMy guess: Fill the frame"
 json.dump({"writer.0": script, "filmer.0": [Q + "\n\n=== shots ===\nThe shots.", "=== shots ===\nThe shots."], "judge.0": ["=== question for the owner ===\nIs the ending too sudden?\n- Keep it\n- One second more", "=== review ===\nfine"], "Every boat is wrong/filmer.0": {"fail": "it did not answer for ten minutes"}}, open(os.environ["FLOW_STAND_IN"], "w", encoding="utf-8"))

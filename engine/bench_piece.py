@@ -3,7 +3,7 @@
 import json, os, time
 import bench as B, safe, places
 from bench import No, say, spec, s_, n_, b_
-MAT = os.path.join(B.APP, "cache", "night28", "materials")
+MAT = os.path.join(B.places.STATE, "night28", "materials")
 def materials(): return safe.read_json(os.path.join(MAT, "materials.json"), {}) or {}
 def tool(n): return dict(next(t for t in B.TOOLS if t["name"] == n))
 WHEN = {**B.WHEN, "crop": {**B.WHEN["crop"], "description": "[x, y, width, height] in the 1280 x 720 picture: only that part, enlarged"}}

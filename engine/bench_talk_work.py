@@ -11,7 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); 
 def ff(*a, seconds=1800, what="the picture program"):
     r = programs.run(["ffmpeg", "-y", "-v", "error", "-nostdin", *a], seconds, what)
     if r.returncode: raise Broke(f"{what}: " + (r.stderr or "")[-300:])
-def store_of(run): d = os.path.join(places.SKILLS, f"{run.d.get('skill')} (its things)", "store"); return os.path.abspath(d) if os.path.isdir(d) else ""
+def store_of(run): d = places.project(run.d.get("skill") or "x", places.SHELF, "drawn", "store"); return os.path.abspath(d) if os.path.isdir(d) else ""
 def data(job, key):
     for x in job.used:
         c = job.read(x).get("data")

@@ -2,7 +2,7 @@
 # the workers are played here. Everything lies in a folder of its own.      python tools/test_block.py [make | ladder | note | broken | skill ...]
 import os, re, sys, json, time, types, shutil, tempfile, threading
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); T = tempfile.mkdtemp(prefix="test_block_"); ENG = os.path.join(APP, "engine")
-os.environ.update(SKILLS_HOME=os.path.join(T, "skills"), FLOW_STAND_IN=os.path.join(T, "answers.json"), APP_NOTE=os.path.join(T, "state", "app.json"), HEAVY_LOCK=os.path.join(T, "heavy.lock"), PYTHONIOENCODING="utf-8", CLAUDE_CODE_DISABLE_AUTO_MEMORY="1"); os.environ.pop("FLOW_STAND_IN_WAIT", None)
+os.environ.update(WORKSPACE=os.path.join(T, "workspace"), FLOW_STAND_IN=os.path.join(T, "answers.json"), APP_NOTE=os.path.join(T, "state", "app.json"), HEAVY_LOCK=os.path.join(T, "heavy.lock"), PYTHONIOENCODING="utf-8", CLAUDE_CODE_DISABLE_AUTO_MEMORY="1"); os.environ.pop("FLOW_STAND_IN_WAIT", None)
 open(os.environ["FLOW_STAND_IN"], "w").write("{}"); sys.path[:0] = [ENG, HERE]
 import safe, flow_skill as FS, flow, flow_work, flow_app, flow_block as B, crew
 ok = bad = 0; n_ = [0]; J = lambda **k: json.dumps(k)
@@ -38,7 +38,7 @@ def video(block, play, more=(), res=(), out=("plan",), go=True, gate=False, chan
     if go: r.start()
     return r, calls
 end = lambda r, s=10: wait(lambda: r.r["state"] in ("finished",) or any(x["state"] == "failed" for x in r.S.values()) or any(x["state"] == "approval" for x in r.R.values()), s)
-said = lambda r: " / ".join(x["text"] for x in r.r["says"]); who = lambda C, a=0: [f"{x.who}:{x.why}" + ("" if x.model == "haiku" else f"@{x.model}") for x in C[a:]]; made = lambda r, g="plan": json.loads(r.load_content(g, r.R[g]["v"])["text"]); ledger = lambda r: [json.loads(l) for l in open(os.path.join(r.folder, "flow", "ledger.jsonl"), encoding="utf-8")]; cr = lambda r: r.S["maker.0"]["credits"]
+said = lambda r: " / ".join(x["text"] for x in r.r["says"]); who = lambda C, a=0: [f"{x.who}:{x.why}" + ("" if x.model == "haiku" else f"@{x.model}") for x in C[a:]]; made = lambda r, g="plan": json.loads(r.load_content(g, r.R[g]["v"])["text"]); ledger = lambda r: [json.loads(l) for l in open(os.path.join(r.folder, "Made", "ledger.jsonl"), encoding="utf-8")]; cr = lambda r: r.S["maker.0"]["credits"]
 # two steps: when each word shows, and where; the second is cut row by row
 WHEN = {"id": "when", "works": "Decide when each word shows.", "form": "{\"times\": [{\"id\", \"from\", \"to\"}]}", "rules": ["no two at once"], "checks": [{"check": "table", "table": "times", "min": 3, "need": ["from", "to"]}, {"check": "times", "table": "times", "apart": True, "end": 9}]}
 WHERE = {"id": "where", "works": "Place the word.", "reads": ["when"], "form": "{\"places\": [{\"id\", \"x\", \"y\", \"w\", \"h\"}]}", "each": {"of": "when", "table": "times"}, "checks": [{"check": "numbers", "table": "places", "column": "x", "min": 0, "max": 540}]}
@@ -121,7 +121,7 @@ def skill():
 
 def talking():
     """how the workers talk (the keys beside, hears, into, sends, patch, follow) and the ways as data (engine/block_design.py)"""
-    talk = lambda r: [json.loads(l) for l in open(os.path.join(r.folder, "flow", "talk.jsonl"), encoding="utf-8")]; J_ = lambda *a, **k: json.dumps(k or a[0]); seat = lambda **k: json.dumps({"to": [k]})
+    talk = lambda r: [json.loads(l) for l in open(os.path.join(r.folder, "Made", "talk.jsonl"), encoding="utf-8")]; J_ = lambda *a, **k: json.dumps(k or a[0]); seat = lambda **k: json.dumps({"to": [k]})
     W = lambda b: "; ".join(B.wrong(b, reads=["idea"])); A = {"id": "a", "works": "a", "reads": ["idea"]}
     t("what cannot be is refused: reading what is made beside it, writing into what is not there, orders of nobody", "beside the step before" in W({"steps": [A, {"id": "b", "works": "b", "reads": ["a"], "beside": True}]}) and "not there before it" in W({"steps": [{**A, "into": "z"}]}) and "hears needs" in W({"steps": [{**A, "hears": {"of": "z"}}]}))
     at = {}; meet = threading.Barrier(2, timeout=5)

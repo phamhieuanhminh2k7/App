@@ -292,9 +292,10 @@ class Lead:
     def fill(self, r, files, words="", to=""):
         """what he gave takes the place that is empty for it, when there is only one it can be"""
         go = lambda i, m: self.app.flows.post("video/give", {"video": r.name, "resource": i, "material": m}); said, ph = [], self.app.phone
-        if files: self.app.flows.add(r, files); self.app.tell({"type": "flow_skill", "name": r.d["skill"]})
-        for f in files:
-            m = next(m for m in r.d["materials"] if os.path.normcase(os.path.abspath(m["path"])) == os.path.normcase(os.path.abspath(f))); E = [i for i in ph.missing(r) if flow.fits(r.Q[i]["kind"], f)]; E = [i for i in E if r.Q[i]["kind"] not in ("text", "list")] or E; E = [self.thing(r, to)] if to else E
+        files = [f for f in files if os.path.isfile(f)]; ids = self.app.flows.add(r, files) if files else []
+        if files: self.app.tell({"type": "flow_skill", "name": r.d["skill"]})
+        for f, k in zip(files, ids):                                        # it lies in the workspace now, under this id
+            m = next(m for m in r.d["materials"] if m["id"] == k); E = [i for i in ph.missing(r) if flow.fits(r.Q[i]["kind"], f)]; E = [i for i in E if r.Q[i]["kind"] not in ("text", "list")] or E; E = [self.thing(r, to)] if to else E
             if len(E) == 1: go(E[0], m["id"]); said.append(f"{m['name']} is given as {r.Q[E[0]]['name']}")
             else: said.append(f"{m['name']} lies in the video's materials" + (f"; it could be {' or '.join(r.Q[i]['name'] for i in E)}" if E else ""))
         if words:

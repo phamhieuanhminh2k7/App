@@ -4,7 +4,7 @@
 import os, sys, json, time, shutil, tempfile, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); T = tempfile.mkdtemp(prefix="test_pack_")
 os.environ.setdefault("HEAVY_LOCK", os.path.join(APP, "cache", "heavy.lock"))      # the PC's own lock: a film drawn here is as heavy as any other
-os.environ.update(SKILLS_HOME=os.path.join(T, "skills"), FLOW_STAND_IN=os.path.join(T, "answers.json"), APP_NOTE=os.path.join(T, "state", "app.json")); os.environ.pop("FLOW_STAND_IN_WAIT", None); os.makedirs(os.path.join(T, "state"))
+os.environ.update(WORKSPACE=os.path.join(T, "workspace"), FLOW_STAND_IN=os.path.join(T, "answers.json"), APP_NOTE=os.path.join(T, "state", "app.json")); os.environ.pop("FLOW_STAND_IN_WAIT", None); os.makedirs(os.path.join(T, "state"))
 PACK = os.path.join(APP, "research", "raw to short", "pack"); sys.path[:0] = [os.path.join(APP, "engine"), HERE, os.path.join(PACK, "app run")]; sys.stdout.reconfigure(encoding="utf-8")
 ok = bad = 0
 def t(name, cond, more=""):
@@ -63,7 +63,7 @@ class Host:
 def film(name, d, title, words):
     dump(os.environ["FLOW_STAND_IN"], {"hooks": True, "real": ["pack_see", "pack_script", "pack_reading", "pack_cut", "pack_film"], "eyes.0": "=== stills_said ===\n1 | a bench\n2 | a hand on a hinge", "reader.0": ["=== marks ===\n1 | talk | | bench |", "=== marks ===\n" + MARKS], "cutter.0": "=== keep ===\nKEEP 1, 3-7 | all but the false start"}); flow_work.StandIn.used.clear()
     raw = json.load(open(os.path.join(d, "seen.json"), encoding="utf-8"))["source"]; home = os.path.join(T, "projects", title); os.makedirs(home); dump(os.path.join(home, "flow.json"), {"skill": name, "branch": "main", "materials": [{"id": "m1", "name": "raw.mp4", "path": raw, "length": LONG}]})
-    into = os.path.join(home, "flow", "raw", "seen " + key_of((raw, os.path.getsize(raw)))); shutil.copytree(d, into); shutil.rmtree(os.path.join(into, "reading"), ignore_errors=True); os.makedirs(os.path.join(into, "stills")); os.makedirs(os.path.join(into, "reading")); shutil.copy(PIC, os.path.join(into, "reading", "sheet 1.jpg")); dump(os.path.join(into, "reading", "stills.json"), [{"n": 1, "t": 2.}, {"n": 2, "t": 8.}]); open(os.path.join(into, "seen.txt"), "w").write("RAW\nnine words")      # seen already: the ear and the face finder are not what is checked here
+    into = os.path.join(home, "Made", "raw", "seen " + key_of((raw, os.path.getsize(raw)))); shutil.copytree(d, into); shutil.rmtree(os.path.join(into, "reading"), ignore_errors=True); os.makedirs(os.path.join(into, "stills")); os.makedirs(os.path.join(into, "reading")); shutil.copy(PIC, os.path.join(into, "reading", "sheet 1.jpg")); dump(os.path.join(into, "reading", "stills.json"), [{"n": 1, "t": 2.}, {"n": 2, "t": 8.}]); open(os.path.join(into, "seen.txt"), "w").write("RAW\nnine words")      # seen already: the ear and the face finder are not what is checked here
     m = flow_work.Maker(Host()); r = flow.FlowRun(home, m, lambda *a: None); r.closed.append(m.shut); r.give("raw", ["m1"]); r.give("settings", {"text": words} if words else None); r.start(); t0 = time.time()
     while time.time() - t0 < 7200 and r.r["state"] != "finished" and not any(s["state"] == "failed" for s in r.S.values()): time.sleep(.2)
     return r
@@ -74,7 +74,7 @@ try:
         if r.r["state"] != "finished": continue
         c = lambda i: r.load_content(i, r.R[i]["v"]); f = c("video")["files"][0]; long, size = probe(f); L = json.load(open(f[:-4] + ".places.json", encoding="utf-8")); K = [x for x in L["log"] if x["what"] != "caption"]; words = " ".join(x["words"] for x in L["captions"])
         t("  ... upright, shorter than the footage, every kept word in the subtitles, the wrongly heard one corrected", size == (1080, 1920) and long < LONG - 1 and all(w in words for w in ("workbench", "paid", "mend", "today")) and "Wait" not in words, (size, long, words))
-        t("  ... the reader was asked once more for the lines it left out", len([x for x in os.listdir(os.path.join(r.folder, "flow", "asked")) if x.startswith("reader.0")]) == 2)
+        t("  ... the reader was asked once more for the lines it left out", len([x for x in os.listdir(os.path.join(r.folder, "Made", "asked")) if x.startswith("reader.0")]) == 2)
         t("  ... no fault by the kit's check", "FAULT" not in c("checked")["text"], c("checked")["text"])
         if kind == "none": t("  ... and nothing is added", not K, K)
         else: S = json.load(open(json.load(open(f[:-4] + ".places.json", encoding="utf-8"))["base"][:-4] + ".json", encoding="utf-8"))["words"]; sad = next(w["s"] for w in S if w["w"] == "sad"); t("  ... something little is added: not in the first 3 seconds, not on the feeling", 1 <= len(K) <= 2 and all(x["from"] >= 2.6 and not x["from"] <= sad <= x["to"] for x in K), K)

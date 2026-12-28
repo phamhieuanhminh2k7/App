@@ -3,7 +3,7 @@
 #   python tools/test_runs.py [lock | beside | stop | edits | credits | crew | named | app ...]      about a minute; everything lies in a folder of its own, also the lock for heavy work
 import os, re, sys, json, time, types, shutil, tempfile, threading, subprocess, urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); T = tempfile.mkdtemp(prefix="test_runs_"); ENG = os.path.join(APP, "engine")
-os.environ.update(SKILLS_HOME=os.path.join(T, "skills"), FLOW_STAND_IN=os.path.join(T, "answers.json"), VOICE_CACHE=os.path.join(T, "voices"), VOICE_STANDIN="limit", APP_NOTE=os.path.join(T, "state", "app.json"), HEAVY_LOCK=os.path.join(T, "heavy.lock"), PYTHONIOENCODING="utf-8", PHONE_BIND="127.0.0.1", CLAUDE_CODE_DISABLE_AUTO_MEMORY="1"); os.environ.pop("FLOW_STAND_IN_WAIT", None)
+os.environ.update(WORKSPACE=os.path.join(T, "workspace"), FLOW_STAND_IN=os.path.join(T, "answers.json"), VOICE_CACHE=os.path.join(T, "voices"), VOICE_STANDIN="limit", APP_NOTE=os.path.join(T, "state", "app.json"), HEAVY_LOCK=os.path.join(T, "heavy.lock"), PYTHONIOENCODING="utf-8", PHONE_BIND="127.0.0.1", CLAUDE_CODE_DISABLE_AUTO_MEMORY="1"); os.environ.pop("FLOW_STAND_IN_WAIT", None)
 open(os.environ["FLOW_STAND_IN"], "w").write("{}"); sys.path[:0] = [ENG, HERE]
 import places, safe, programs, flow_skill as FS, flow, flow_work, flow_tools, flow_app, crew, diary
 from edit import Edit

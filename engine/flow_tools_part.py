@@ -15,7 +15,7 @@ APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); PART = os.pat
 PART in sys.path or sys.path.append(PART)
 RUNS_CODE = False                                                              # a score is data; one that names code is refused by the reader of scores
 FILMS = (".mp4", ".mov", ".mkv", ".webm"); SOUNDS = (".wav", ".mp3", ".m4a", ".ogg", ".flac", ".aac", ".opus")
-def folder(job): d = os.path.join(job.run.folder, "flow", "parts"); os.makedirs(d, exist_ok=True); return d
+def folder(job): d = os.path.join(job.run.folder, "Made", "parts"); os.makedirs(d, exist_ok=True); return d
 def data(job, key):
     for x in job.used:
         d = job.read(x).get("data")

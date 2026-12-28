@@ -4,7 +4,7 @@
 import glob, json, os, re, shutil, threading, time
 import bench as B, bench_piece as P, bench_work as W, record, safe, programs
 from flow import Broke, content
-APP = B.APP; HERE = os.path.dirname(os.path.abspath(__file__)); KIND = os.path.join(HERE, "kinds", "piece"); NIGHT = os.path.join(APP, "cache", "night28")
+APP = B.APP; HERE = os.path.dirname(os.path.abspath(__file__)); KIND = os.path.join(HERE, "kinds", "piece"); NIGHT = os.path.join(B.places.STATE, "night28")
 def text_of(f):
     with open(f, encoding="utf-8") as h: return h.read()
 PIECE = {"video": os.path.join(NIGHT, "ref", "piece.mp4"), "words": os.path.join(NIGHT, "ref", "words.json"), "seconds": 24.9, "fps": 30, "w": 1280, "h": 720}

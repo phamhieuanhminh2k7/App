@@ -1,9 +1,9 @@
 # What every writer of the app's own files shares, so a file is whole or not there, two processes never interleave, a full disk says so
-# in plain words, a killed process is seen as gone, and heavy jobs run side by side only as far as the PC's memory allows (cache/heavy.lock, .2, .3: held while
+# in plain words, a killed process is seen as gone, and heavy jobs run side by side only as far as the PC's memory allows (heavy.lock, .2, .3, one for the whole PC: held while
 # the owner lives, a line in the order of asking). Who works, who waits and how full the PC is, in words: python engine/safe.py
 import os, re, json, time, errno, uuid, ctypes, threading, contextlib, places
 from urllib.parse import unquote
-APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); TMP = os.path.join(places.STATE, "tmp"); HEAVY = os.environ.get("HEAVY_LOCK") or os.path.join(APP, "cache", "heavy.lock")        # a test copy in a worktree shares the PC's one lock
+APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); TMP = os.path.join(places.STATE, "tmp"); HEAVY = os.environ.get("HEAVY_LOCK") or os.path.join(places.SHARED, "heavy.lock")        # one line for the whole PC: the copy he uses, the one being built and every test copy stand in it
 class DiskFull(OSError): pass
 def _full(e): return getattr(e, "errno", None) == errno.ENOSPC or getattr(e, "winerror", None) in (112, 39)
 FAIL = None                                                                    # tests: a function(path) that raises, to play a full disk

@@ -82,7 +82,7 @@ class Edit(Changes):
         self.m["resources"][id] = {**self.m["resources"][id], "marks": marks, "moments": rows}; self.did.append(f"{id}: {len(rows)} moments to search with find, {len(marks)} meetings")
     def measured(self, path, type, text):
         """a file that did not change is never measured twice"""
-        s = os.stat(path); key = hashlib.sha1(line([os.path.abspath(path), s.st_size, s.st_mtime, type, text]).encode()).hexdigest()[:16]; before, kept = (os.path.join(d, "measured", key + ".json") for d in (os.path.join(self.dir, "cache"), places.STATE))      # kept for all videos of the app
+        s = os.stat(path); key = hashlib.sha1(line([os.path.abspath(path), s.st_size, s.st_mtime, type, text]).encode()).hexdigest()[:16]; before, kept = (os.path.join(d, "measured", key + ".json") for d in (places.cache(self.dir), places.STATE))      # kept for all videos of the app
         for k in (kept, before):
             if os.path.exists(k): return check.read(k)
         try: out = measure.facts(path, type, text)
@@ -90,9 +90,9 @@ class Edit(Changes):
         os.makedirs(os.path.dirname(kept), exist_ok=True); save(kept, line(out)); return out
     def take_over(self, names=None, **more):
         """the looks and the files of another video, already measured: from (its name), names (only these). Not its recordings and voice takes, unless named"""
-        self.need(); src = more.pop("from", None); home = os.path.dirname(HERE)
+        self.need(); src = more.pop("from", None)
         if more or not src: raise Refused("take_over takes: from (the name of a video), names (styles or resources; left out = all looks, pictures, music and sounds)")
-        path = next((f for f in (os.path.join(places.at(src), "project.json"), os.path.join(places.PROJECTS, src, "project.json"), os.path.join(home, "example", src, "project.json"), src) if os.path.isfile(f)), None)
+        path = next((f for f in (os.path.join(places.at(src), "project.json"), os.path.join(places.at(f"projects/{src}"), "project.json"), src) if os.path.isfile(f)), None)
         if not path: raise Refused(f"there is no video '{src}'")
         p = check.read(path); m = check.read(os.path.join(os.path.dirname(path), p["measured"]))["resources"]; R = p["resources"]; looks, files = [], []
         for n in names or list(p["styles"]) + [n for n, r in R.items() if r["type"] != "voice" and not (r["type"] == "footage" and "regions" in r)]:

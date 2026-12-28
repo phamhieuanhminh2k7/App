@@ -6,7 +6,7 @@
 import os, sys, json, glob, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); HOME = os.path.join(APP, "cache", "breakdown")
 os.makedirs(os.path.join(HOME, "skills"), exist_ok=True)
-os.environ.update(SKILLS_HOME=os.path.join(HOME, "skills"), APP_NOTE=os.path.join(HOME, "app.json"))
+os.environ.update(WORKSPACE=os.path.join(HOME, "workspace"), APP_NOTE=os.path.join(HOME, "app.json"))
 sys.path.insert(0, os.path.join(APP, "engine")); sys.stdout.reconfigure(encoding="utf-8")
 import flow_skill as FS
 for f in glob.glob(os.path.join(HOME, "skills", "*.flow")): os.remove(f)     # only this folder's own copies, made here before

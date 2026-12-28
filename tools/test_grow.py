@@ -2,9 +2,9 @@
 # nothing is paid, no sound: the workers are played here. Everything lies in a folder of its own.      python tools/test_grow.py
 import os, re, sys, json, time, types, shutil, tempfile, threading
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); T = tempfile.mkdtemp(prefix="test_grow_")
-os.environ.update(SKILLS_HOME=os.path.join(T, "skills"), FLOW_STAND_IN=os.path.join(T, "answers.json"), APP_NOTE=os.path.join(T, "state", "app.json"), HEAVY_LOCK=os.path.join(T, "heavy.lock"), GROW_WAIT="0.05", LEARN_WAIT="99999"); os.environ.pop("FLOW_STAND_IN_WAIT", None)
+os.environ.update(WORKSPACE=os.path.join(T, "workspace"), FLOW_STAND_IN=os.path.join(T, "answers.json"), APP_NOTE=os.path.join(T, "state", "app.json"), HEAVY_LOCK=os.path.join(T, "heavy.lock"), GROW_WAIT="0.05", LEARN_WAIT="99999"); os.environ.pop("FLOW_STAND_IN_WAIT", None)
 open(os.environ["FLOW_STAND_IN"], "w").write("{}"); sys.path[:0] = [os.path.join(APP, "engine"), HERE]
-import flow_skill as FS, flow, flow_work as FW, flow_app, flow_grow as G, flow_learn as FL
+import places, flow_skill as FS, flow, flow_work as FW, flow_app, flow_grow as G, flow_learn as FL
 ok = bad = 0
 def t(name, cond, more=""):
     global ok, bad
@@ -43,7 +43,7 @@ def project(name, on=True, **k):
     n = FS.new(name, SKILL(**k)); on and G.switch(n, {"do": "on", "set": {"split": "two", "checker": True, "above": "look", "parts": True, **PLUS}}); return n
 def video(skill, title, play=usual, more=None, grow=True):
     """one video from its topic to the end, and what the app does after it"""
-    PLAY[0] = play; CALLS.clear(); d = os.path.join(T, "state", "projects", title); os.makedirs(d, exist_ok=True); json.dump({"title": title}, open(os.path.join(d, "project.json"), "w")); json.dump({"skill": skill, "branch": "main", "materials": []}, open(os.path.join(d, "flow.json"), "w"))
+    PLAY[0] = play; CALLS.clear(); d = places.new_video(title, skill); os.makedirs(d, exist_ok=True); json.dump({"title": title}, open(os.path.join(d, "project.json"), "w")); json.dump({"skill": skill, "branch": "main", "materials": []}, open(os.path.join(d, "flow.json"), "w"))
     r = flow.FlowRun(d, FW.Maker(F)); r.give("topic", {"text": title}); r.start(); wait(lambda: r.r["state"] == "finished" or any(s["state"] == "failed" for s in r.S.values()))
     if more: more(r)
     if grow: G.grow(r, FW.Maker(F))
@@ -73,8 +73,8 @@ t("the second video: Sonnet is told the first one's approved work", "YOUR LAST A
 t("the shadow: two makers, the manager, a second Sonnet as the yardstick, each of the two read alone; no checker while there is no rule", sorted(x.who for x in W) == ["again", "judge", "judge", "maker", "maker", "manager"], [x.who for x in W])
 t("  ... the shadow never sees this video's own work", all("What if Boats" not in x.text for x in W if x.who in ("maker", "again")))
 t("  ... its price is beside the video, not in it", r.S["writer.0"]["credits"] == 40 and R["shadow"]["credits"] == 5 and R["learning"] == 5 + 40 + 6, R)
-t("  ... each call is in the ledger as learning", {json.loads(l)["for"] for l in open(os.path.join(r.folder, "flow", "ledger.jsonl"))} == {"learning"})
-t("  ... the yardstick and what was compared are kept, the works lie beside the video", R["yard"] and R["near"] == {"text": 1.0} and os.path.isfile(os.path.join(r.folder, "flow", "grow", "writer.0.json")) and R["steady"] > 0.9, R)
+t("  ... each call is in the ledger as learning", {json.loads(l)["for"] for l in open(os.path.join(r.folder, "Made", "ledger.jsonl"))} == {"learning"})
+t("  ... the yardstick and what was compared are kept, the works lie beside the video", R["yard"] and R["near"] == {"text": 1.0} and os.path.isfile(os.path.join(r.folder, "Made", "grow", "writer.0.json")) and R["steady"] > 0.9, R)
 t("nothing goes over after one good shadow", B(N, "writer.0")["who"] == "sonnet" and "1 of 2" in B(N, "writer.0")["why"], B(N, "writer.0")["why"])
 r = video(N, "Doors 3"); t("two in a row, and the videos are alike: both agents go over, the history says it", (B(N, "writer.0")["who"], B(N, "planner.0")["who"]) == ("cheap", "cheap") and any("goes over" in h["did"] for h in FS.read(N)["history"]), B(N, "planner.0")["why"])
 
@@ -155,13 +155,13 @@ M = project("Eyes"); G.EYES["planner.0"] = lambda run, k, out: [b"jpg"]; [video(
 import flow_tools_short as MS
 M = project("Films"); r = video(M, "Cake a"); r.store("script", {"text": "The video has 60 pictures. a@1 b@30", "files": []}); P1 = "Received: ok\n## Places\n- yard: (grass) a yard\n\n## Shot 1 | 1-30 | place: yard\nWords: a\n\n## Shot 2 | 31-60 | place: yard\nWords: b\n"; r.store("plan", {"text": P1, "files": []}); r.S["planner.0"]["used"] = {"script": r.R["script"]["v"], "plan": r.R["plan"]["v"]}; seen = []; was = MC.mc_places, MS.ms_stills
 MC.mc_places = lambda j, m: (seen.append(("places", j.run.folder, j.read("places")["text"], j.read("plan")["text"])), {"pics": {"text": "", "files": ["p.png"], "data": {"places": {"yard": "h"}}}})[1]; MS.ms_stills = lambda j, m: (seen.append(("shots", j.run.folder, j.read("shots")["text"], j.read("plan")["text"], j.read("seconds")["text"], dict(j.run.R))), {"stills": {"text": "", "files": ["s.png"]}})[1]
-a_ = G.stills_of(r, "planner.0", {"x": "def place_yard(p):\n    pass"}, "one"); b_ = G.stills_of(r, "planner.0", {"x": "def shot_02(f, s):\n    pass"}, "two", places="def place_yard(p):\n    p.x()", only=[2]); MC.mc_places, MS.ms_stills = was; own = os.path.join(r.folder, "flow", "grow")
+a_ = G.stills_of(r, "planner.0", {"x": "def place_yard(p):\n    pass"}, "one"); b_ = G.stills_of(r, "planner.0", {"x": "def shot_02(f, s):\n    pass"}, "two", places="def place_yard(p):\n    p.x()", only=[2]); MC.mc_places, MS.ms_stills = was; own = os.path.join(r.folder, "Made", "grow")
 t("the eyes of a shadow: its places are built and pictured in a folder of its own", a_ == {"places": ["p.png"]} and seen[0][1] == os.path.join(own, "one") and "def place_yard" in seen[0][2], (a_, seen[:1]))
 t("  ... its shots stand in the places that are given, only the shots asked for, and nothing of the video is written", b_ == {"places": ["p.png"], "shots": ["s.png"]} and "p.x()" in seen[1][2] and "def shot_02" in seen[2][2] and "Shot 2" in seen[2][3] and "Shot 1" not in seen[2][3] and "## Places" in seen[2][3] and "a@1" in seen[2][4] and seen[2][5] == {} and r.R["plan"]["v"] == 2, seen[1:])
 M = project("Broken"); video(M, "Cake a"); r = video(M, "Boats b", lambda x: RuntimeError("no net") if "~" in x.key and x.who == "maker" else usual(x)); b = B(M, "writer.0"); t("a shadow that breaks spoils nothing: the work is kept, it is written down", len(b["works"]) == 2 and "no net" in b["runs"][-1]["broke"] and r.r["state"] == "finished", b["runs"][-1])
-M = project("By itself"); F.post("grow", {"name": M, "do": "set", "set": {"need": 1}}); d = os.path.join(T, "state", "projects"); 
+M = project("By itself"); F.post("grow", {"name": M, "do": "set", "set": {"need": 1}}); d = places.project(M, "Videos"); 
 import places
-PLAY[0] = usual; os.makedirs(os.path.join(places.PROJECTS, "Cake z"), exist_ok=True); json.dump({"title": "Cake z"}, open(os.path.join(places.PROJECTS, "Cake z", "project.json"), "w")); json.dump({"skill": M, "branch": "main", "materials": []}, open(os.path.join(places.PROJECTS, "Cake z", "flow.json"), "w")); r = F.run("projects/Cake z"); r.give("topic", {"text": "Cake"}); r.start()
+PLAY[0] = usual; os.makedirs(os.path.join(places.new_video("Cake z", M)), exist_ok=True); json.dump({"title": "Cake z"}, open(os.path.join(places.new_video("Cake z", M), "project.json"), "w")); json.dump({"skill": M, "branch": "main", "materials": []}, open(os.path.join(places.new_video("Cake z", M), "flow.json"), "w")); r = F.run("projects/Cake z"); r.give("topic", {"text": "Cake"}); r.start()
 t("in the app it works by itself after a finished video, and the routes show it", wait(lambda: G.mine(FS.read(M), "planner.0").get("works") and not F.grower.works) and F.get("grow", {"name": M})["settings"]["need"] == 1 and "Approved: Cake z" in F.get("grow/store", {"name": M})["text"], F.grower.wrong)
 try: G.switch(M, {"do": "set", "set": {"need": "x"}}); t("a wrong setting is refused", False)
 except FS.SkillError: t("a wrong setting is refused", True)

@@ -188,7 +188,7 @@ try:
     for x in (pa, pb): x.stdin.close(); x.wait(10)
     # ---------- the real door, started as tools/test_phone.py starts it ----------
     print("--- the real phone door"); note = os.path.join(T, "state", "app.json"); os.makedirs(os.path.dirname(note), exist_ok=True); os.makedirs(os.path.join(T, "work"), exist_ok=True)
-    os.environ.update(SKILLS_HOME=os.path.join(T, "skills"), FLOW_STAND_IN=os.path.join(T, "answers.json"), VOICE_CACHE=os.path.join(T, "voices"), VOICE_STANDIN="limit", APP_NOTE=note, PHONE_BIND="127.0.0.1", HEAVY_LOCK=os.path.join(T, "heavy.lock"), LEARN_WAIT="600", FLOW_STAND_IN_WAIT="1.5")
+    os.environ.update(FLOW_STAND_IN=os.path.join(T, "answers.json"), VOICE_CACHE=os.path.join(T, "voices"), VOICE_STANDIN="limit", APP_NOTE=note, PHONE_BIND="127.0.0.1", HEAVY_LOCK=os.path.join(T, "heavy.lock"), LEARN_WAIT="600", FLOW_STAND_IN_WAIT="1.5")
     json.dump({"work": os.path.join(T, "work").replace("\\", "/")}, open(note, "w", encoding="utf-8")); json.dump({"writer.0": "=== script ===\nThe line.\n=== question for the owner: opening ===\nWhich opening?\n- The number first\n- The fall first\nMy guess: The number first"}, open(os.environ["FLOW_STAND_IN"], "w", encoding="utf-8"))
     import app as AP, flow_skill as FS
     AP.Info.ask = lambda self: None; p = free(); main = AP.Server(("127.0.0.1", p), AP.Answer); assert AP.places.PROJECTS.startswith(T); app = AP.Answer.app = AP.App(p)

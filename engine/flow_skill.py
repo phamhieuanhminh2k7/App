@@ -32,7 +32,7 @@ WHO, MODELS, BREAKS, FINDS = ("one", "crew", "tool"), ("opus", "sonnet", "haiku"
 R_KEYS = {"name": "", "type": "variable", "kind": "text", "gate": False, "about": "", "x": 0, "y": 0, "asked_by": None, "view": None, "off_after": None}
 A_KEYS = {"name": "", "kind": "one", "model": "opus", "reads": [], "fixed": [], "always": [], "steps": [], "crew": None, "tool": None, "breaks": "retry_once", "finds": None, "instructions": "",
           "examples": [], "checks": [], "rules": [], "x": 0, "y": 0, "back": [], "waits": [], "gets": [], "tools": None, "effort": "high", "off_after": None, "questions": [], "fresh": False, "sees": [], "mender": None, "work": None, "named_in": None, "answers_once": None}      # work: agents of the same work (one for each type or style of it) are one stack in the drawing
-HIDDEN = ("tool", "before", "check", "block")                                          # of a step: the pages do not know them, so a new list of steps keeps them
+HIDDEN = ("tool", "before", "check", "block", "once")                                          # of a step: the pages do not know them, so a new list of steps keeps them. once: this work looks at one footage and is done one time for it, whatever video needs it next (engine/footage.py)
 S_KEYS, C_KEYS = ("works", "gives", "after", "reads", *HIDDEN), ("rule", "size", "jobs")
 NUMBERS = {"asks": 2, "warn": 2, "stop": 5, "video": None}                    # requests a step may make; times the expected credits: a warning, the ceiling; the sum for a whole video
 SHAPES = ("short", "upright", "wide")                                         # of a video, as engine/app.py SHAPES has them: short = upright with the picture in a band and a blurred copy around it; upright and wide = the picture fills it
@@ -40,8 +40,7 @@ REACH = ("always", "when", "option")
 MAX = 4 << 20
 LONG = 60                                                                     # letters of a name: the drawing has no room for more
 ID = re.compile(r"^[a-z][a-z0-9_]{0,39}$")
-def home(): return OLD.SKILLS
-def path(name): return os.path.join(home(), clean_name(name) + ".flow")
+def path(name): return places.project(clean_name(name), places.WORKFLOW)
 def bad(why): raise SkillError(why)
 
 # ---------- the shape ----------
@@ -296,13 +295,19 @@ def read(name):
             if k == 19: raise
             time.sleep(0.05 * (k + 1))
         except (ValueError, UnicodeDecodeError) as e: bad(f"the file of '{name}' is broken ({type(e).__name__})")
-    validate(d, os.path.basename(f)); ok = trusted(d); d.pop("sig", None); d["name"] = os.path.splitext(os.path.basename(f))[0]; d["trusted"] = ok; return d
+    validate(d, os.path.basename(f)); ok = trusted(d); d.pop("sig", None); d["name"] = os.path.basename(os.path.dirname(f)); d["trusted"] = ok; return d
 def not_run(d):
     """why a project that is not signed does not run. outside: it came from a file (engine/desk.py, bring) and nobody has said yes to it yet"""
     return f"The project {d['name']} came from a file and is not trusted yet, so it does not run: open it and press Trust." if d.get("outside") else f"the file of the skill '{d['name']}' was changed outside the app: it cannot be changed and does not run"
 def seal(d):
-    """what stands in it, as one number: a yes holds for exactly what was shown"""
-    return hashlib.sha256(OLD._body({k: v for k, v in d.items() if k != "trusted"}).encode("utf-8")).hexdigest()
+    """what stands in it and in its own code, as one number: a yes holds for exactly what was shown"""
+    h = hashlib.sha256(OLD._body({k: v for k, v in d.items() if k != "trusted"}).encode("utf-8"))
+    for f in code_files(d["name"]):
+        with open(f, "rb") as x: h.update(os.path.basename(f).encode() + b"\0" + hashlib.sha256(x.read()).digest())
+    return h.hexdigest()
+def code_files(name):
+    """the code that belongs to this project alone (engine/flow_tools.py own)"""
+    d = places.project(name, places.CODE); return sorted(os.path.join(d, f) for f in (os.listdir(d) if os.path.isdir(d) else []) if f.lower().endswith(".py"))
 def trust(name, sign):
     """his yes to a project from a file: signed as it was shown to him, or not at all"""
     with _locked(name):
@@ -315,7 +320,7 @@ def write(name, d, did=None, outside=None, **more):
     """outside: {at, file} for a project out of a file: it is kept WITHOUT this PC's signature, so nothing of it runs"""
     d = copy.deepcopy(d); d.pop("trusted", None); d.pop("outside", None); d.pop("sig", None); d["name"] = clean_name(name); d.update(kind="flow", format=2); d.setdefault("branches", {}); d.setdefault("history", [])
     if did: d["history"].append({"at": now(), "did": did, **more}); del d["history"][:-OLD.KEEP_HISTORY]
-    validate(d); d["version"] = int(d.get("version") or 0) + 1; d.update({"outside": outside} if outside else {"sig": _sig(d)}); f = path(name); os.makedirs(home(), exist_ok=True); tmp = f"{f}.{uuid.uuid4().hex[:6]}.new"
+    validate(d); d["version"] = int(d.get("version") or 0) + 1; d.update({"outside": outside} if outside else {"sig": _sig(d)}); f = path(name); os.makedirs(os.path.dirname(f), exist_ok=True); tmp = f"{f}.{uuid.uuid4().hex[:6]}.new"
     with open(tmp, "w", encoding="utf-8", newline="\n") as h: json.dump(d, h, ensure_ascii=False, indent=1)
     for k in range(20):
         try: os.replace(tmp, f); break
@@ -331,7 +336,7 @@ def change(name, fn, did=None, **more):
         d = read(name)
         if not d["trusted"]: bad(not_run(d))
         r = fn(d); write(name, d, did, **more); return r
-def names(): return sorted((os.path.splitext(os.path.basename(f))[0] for f in glob.glob(os.path.join(glob.escape(home()), "*.flow"))), key=str.lower)
+def names(): return sorted((n for n in places.projects() if os.path.isfile(places.project(n, places.WORKFLOW))), key=str.lower)
 def new(name, d=None, outside=None):
     n = clean_name(name)
     with _locked(n):
@@ -347,7 +352,7 @@ def rename(name, to):
         d = read(name)
         if os.path.exists(b) and os.path.normcase(a) != os.path.normcase(b): bad(f"there is a skill '{to}' already")
         if not d["trusted"]: bad(not_run(d))
-        os.replace(a, b); write(to, d, f"renamed from {name}")
+        import workspace; workspace.rename(d["name"], to); write(to, read(to) if os.path.normcase(a) != os.path.normcase(b) else d, f"renamed from {name}")
     return to
 def branch(name, do, b, source=None):
     """new, up, delete -> the branches there are now"""

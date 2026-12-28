@@ -95,7 +95,7 @@ class SkillRun(Run):
         made = os.path.join(folder, "analysis", os.path.splitext(os.path.basename(g.get("recording") or "-"))[0] + " - state.md")      # analysed in this folder before: not analysed again
         if not g.get("state") and os.path.isfile(made): g["state"] = made
         if not g.get("state") and g.get("recording"):                          # the same recording analysed for another video: its notes are used, it is not analysed (and paid) again
-            old = [f for top, p in ((APP, "work/*/analysis"), (places.PROJECTS, "*/work/analysis")) for f in glob.glob(os.path.join(glob.escape(top), p, glob.escape(os.path.basename(made))))]
+            old = [f for d in places.videos() for f in glob.glob(os.path.join(glob.escape(d), "Made", "analysis", glob.escape(os.path.basename(made))))]
             if old: g["state"] = max(old, key=os.path.getmtime)
         self.waiting = None; self.answered = threading.Event(); self.answer_text = None; self.note = ""
         super().__init__(app, {"id": "skill", "name": self.skill, "steps": steps, "video": True}, g, program, f"{self.skill}" + (f": {self.defs[only]['title']} alone" if only else ""))

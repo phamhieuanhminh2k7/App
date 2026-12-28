@@ -561,7 +561,7 @@ ROOM = {"length_s": .12, "shot_s": .2, "shot_longest_s": .3, "camera": .3, "word
 def earlier_videos(run):
     """the measures of the videos of this project made before this one -> [(title, measures)], the oldest first"""
     out = []; made = lambda d: os.path.getctime(os.path.join(d, "project.json"))
-    for f in glob.glob(os.path.join(glob.escape(places.PROJECTS), "*", "flow", "mc", "measures.json")):
+    for f in [x for d in places.videos() if os.path.isfile(x := os.path.join(d, "Made", "mc", "measures.json"))]:
         d = os.path.dirname(os.path.dirname(os.path.dirname(f)))
         try:
             if os.path.normcase(d) != os.path.normcase(run.folder) and (safe.read_json(os.path.join(d, "flow.json"), {}) or {}).get("skill") == run.d.get("skill") and made(d) < made(run.folder): out.append((made(d), os.path.basename(d), safe.read_json(f)))

@@ -3,16 +3,16 @@
 import os, re, json, shutil, subprocess, ctypes, places
 from ctypes import wintypes
 
-NAME = re.compile(r"^(projects|example)/[\w\- .()]+\Z")
-LEFT_OUT = {"cache", "history", "marks", "chat.json", "video.mp4"}          # what a copy does not take along
+NAME = re.compile(r"^projects/[\w\- .()]+\Z")
+LEFT_OUT = {"cache", "history", "marks", "chat.json", "video.mp4", places.FINISHED}          # what a copy does not take along
 
 
 def folder(app, name):
-    """the project folder of a name from the page, or ValueError"""
+    """the folder of a video by its name from the page, or ValueError"""
     if not isinstance(name, str) or not NAME.match(name) or name.endswith((".", " ")) or "/.." in name: raise ValueError(f"not a video: {name!r}")
-    root = os.path.realpath(places.top(app, name.split("/")[0])); d = os.path.realpath(os.path.join(places.top(app, name.split("/")[0]), name.split("/")[1]))
-    if os.path.dirname(d) != root or not os.path.isfile(os.path.join(d, "project.json")): raise ValueError(f"not a video: {name!r}")
-    return d
+    d = places.video(name.split("/")[1])
+    if not d or not os.path.isfile(os.path.join(d, "project.json")): raise ValueError(f"not a video: {name!r}")
+    return os.path.realpath(d)
 
 
 def read(path):
@@ -41,7 +41,7 @@ def size(d):
 def length(d, p):
     """seconds, cheaply: what the server noted with the cover, else a plain number as the end, else None"""
     try:
-        n = read(os.path.join(d, "cache", "cover.json")).get("length")
+        n = read(os.path.join(places.cache(d), "cover.json")).get("length")
         if isinstance(n, (int, float)): return round(n, 2)
     except (OSError, ValueError): pass
     e = p.get("end"); return round(e, 2) if isinstance(e, (int, float)) and not isinstance(e, bool) and e > 1 else None
@@ -49,33 +49,29 @@ def length(d, p):
 
 def projects(app):
     out = []
-    for kind in ("projects", "example"):
-        top = places.top(app, kind)
-        try: names = os.listdir(top)
-        except OSError: continue
-        for n in names:
-            d = os.path.join(top, n); f = os.path.join(d, "project.json")
-            try:
-                if not NAME.match(f"{kind}/{n}"): continue
-                st = os.stat(f); p = read(f); c = p.get("canvas", {})
-                out.append({"name": f"{kind}/{n}", "path": f, "title": str(p["title"]), "at": st.st_mtime, "made": os.stat(d).st_ctime, "length": length(d, p),
-                            "width": c.get("width"), "height": c.get("height"), "size": size(d), "example": kind == "example"})
-            except (OSError, ValueError, KeyError, TypeError, AttributeError): continue
+    for d in places.videos():
+        n = os.path.basename(d); f = os.path.join(d, "project.json")
+        try:
+            if not NAME.match(f"projects/{n}"): continue
+            st = os.stat(f); p = read(f); c = p.get("canvas", {})
+            out.append({"name": f"projects/{n}", "path": f, "title": str(p["title"]), "at": st.st_mtime, "made": os.stat(d).st_ctime, "length": length(d, p),
+                        "width": c.get("width"), "height": c.get("height"), "size": size(d), "example": False})
+        except (OSError, ValueError, KeyError, TypeError, AttributeError): continue
     return sorted(out, key=lambda v: v["at"], reverse=True)
 
 
 def keep_cover(project_dir, jpeg, length=None):
     """the server calls this when the preview changed: the start page shows this picture"""
-    c = os.path.join(project_dir, "cache"); os.makedirs(c, exist_ok=True)
+    c = places.cache(project_dir); os.makedirs(c, exist_ok=True)
     with open(os.path.join(c, "cover.jpg.new"), "wb") as f: f.write(jpeg)
     os.replace(os.path.join(c, "cover.jpg.new"), os.path.join(c, "cover.jpg"))
     if length is not None: save(os.path.join(c, "cover.json"), {"length": length})
 
 
 def cover(app, name):
-    d = folder(app, name); c = os.path.join(d, "cache", "cover.jpg"); v = os.path.join(d, "video.mp4")
+    d = folder(app, name); c = os.path.join(places.cache(d), "cover.jpg"); v = os.path.join(d, "video.mp4")
     if not os.path.isfile(c):                                            # the picture the phone door made of it (engine/phone_app.py, Posters)
-        try: p = os.path.join(d, "cache", "phone", os.path.basename(str(read(os.path.join(d, "cache", "phone", "poster.json"))["file"]))); c = p if os.path.isfile(p) else c
+        try: p = os.path.join(places.cache(d), "phone", os.path.basename(str(read(os.path.join(places.cache(d), "phone", "poster.json"))["file"]))); c = p if os.path.isfile(p) else c
         except (OSError, ValueError, KeyError, TypeError): pass
     if not os.path.isfile(c) and os.path.isfile(v):
         os.makedirs(os.path.dirname(c), exist_ok=True)
@@ -104,8 +100,8 @@ def copy(app, name):
     old = folder(app, name); p = read(os.path.join(old, "project.json")); first = re.sub(r" \(copy(?: \d+)?\)$", "", p["title"])[:68]; there = {v["title"] for v in projects(app)}; title, k = f"{first} (copy)", 2
     while title in there: title = f"{first} (copy {k})"; k += 1
     base = re.sub(r"[^a-z0-9]+", "_", title.lower()).strip("_")[:40] or "video"; n, k = base, 2
-    home = places.top(app, "projects")
-    while os.path.exists(os.path.join(home, n)): n = f"{base}_{k}"; k += 1
+    home = os.path.dirname(old)                                         # in the same project
+    while places.video(n) or os.path.exists(os.path.join(home, n)): n = f"{base}_{k}"; k += 1
     new = os.path.join(home, n); os.makedirs(home, exist_ok=True)
     shutil.copytree(old, new, ignore=lambda d, names: [x for x in names if os.path.samefile(d, old) and x in LEFT_OUT])
     o = os.path.normcase(os.path.realpath(old))
@@ -116,7 +112,7 @@ def copy(app, name):
         else: p["folders"][k2] = os.path.join(new, os.path.relpath(full, os.path.realpath(old))).replace("\\", "/").rstrip("/.") or new.replace("\\", "/")
     p["title"] = title; save(os.path.join(new, "project.json"), p, True)
     for f in ("cover.jpg", "cover.json"):                                # it looks the same until it is changed
-        if os.path.exists(os.path.join(old, "cache", f)): os.makedirs(os.path.join(new, "cache"), exist_ok=True); shutil.copyfile(os.path.join(old, "cache", f), os.path.join(new, "cache", f))
+        if os.path.exists(os.path.join(places.cache(old), f)): os.makedirs(places.cache(new), exist_ok=True); shutil.copyfile(os.path.join(places.cache(old), f), os.path.join(places.cache(new), f))
     return f"projects/{n}"
 
 
@@ -137,7 +133,7 @@ def bin(app, name):
 class Settings:
     ACCENTS = ["clay", "blue", "green", "violet", "rose"]
     RULES = {"theme": ("dark", ["system", "dark", "light"]), "accent": ("clay", ACCENTS), "text": ("normal", ["small", "normal", "large"]),
-             "out": ("", str), "small": (True, bool), "resume": (True, bool), "awake": (True, bool), "tell": (False, bool), "guard": (0, [0, 15, 30, 50]), "phone": (False, bool), "voice_key_file": ("", str), "lead_model": ("sonnet", ["sonnet", "opus"]), "agent_model": ("opus", ["opus", "sonnet", "haiku"]), "user_name": ("", "name"), "phone_days": (30, [7, 30, 90, 365])}
+             "small": (True, bool), "resume": (True, bool), "awake": (True, bool), "tell": (False, bool), "guard": (0, [0, 15, 30, 50]), "phone": (False, bool), "voice_key_file": ("", str), "lead_model": ("sonnet", ["sonnet", "opus"]), "agent_model": ("opus", ["opus", "sonnet", "haiku"]), "user_name": ("", "name"), "phone_days": (30, [7, 30, 90, 365])}
 
     def __init__(self, file):
         self.file = file; self.d = {k: v[0] for k, v in self.RULES.items()}

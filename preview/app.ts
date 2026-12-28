@@ -102,8 +102,8 @@ let wasAtWork = false;
 function busyAt() {
   const w = chat.atWork(); if (wasAtWork && !w) tellOwner(chat.restsUntil() ? "Limit reached" : "Claude is done."); wasAtWork = w;
   if (S.tell && "Notification" in window && Notification.permission === "default") void Notification.requestPermission(); }
-type Settings = { out: string; tell?: boolean; phone?: boolean; [k: string]: unknown };
-let S: Settings = { out: "" }, exporting = "", made: Made | null = null; type Made = { busy: boolean; text: string; share: number; file: string; project?: string };
+type Settings = { tell?: boolean; phone?: boolean; [k: string]: unknown };
+let S: Settings = {}, exporting = "", made: Made | null = null; type Made = { busy: boolean; text: string; share: number; file: string; project?: string };
 const when = (s: number) => { const d = new Date(s * 1000), n = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(d).setHours(0, 0, 0, 0)) / 864e5); return n === 0 ? `today at ${d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}` : n === 1 ? "yesterday" : d.toLocaleDateString("en-GB", { day: "numeric", month: "short" }); };
 /** another video means another conversation: nothing that still works is stopped without a word */
 const leave = async () => { const ok = (composer.empty() || !!await question("Throw away the unsent message?", "", "Throw it away")) && (!project || !(chat.atWork() || chat.restsUntil()) || !!await question("Stop Claude?", "", "Stop it and go")); if (ok && !composer.empty()) composer.clear(); return ok; };
@@ -119,8 +119,8 @@ function makeFile() {
   let name = (nameOf(project) || "video").replace(/[<>:"/\\|?*]/g, "");
   menu(el("export"), 360, box => {
     const n = make("input") as HTMLInputElement, where = make("button", "goal"), go = make("button", "main", "Export") as HTMLButtonElement, row = make("div", "row"); n.value = name; n.maxLength = 120; n.setAttribute("aria-label", "Name"); n.oninput = () => { name = n.value; go.disabled = !name.trim(); };
-    where.append(make("span", "", S.out), make("small", "", "Choose...")); where.title = S.out; where.onclick = async () => { const a = await post("pick_out", {}); if (a?.out) { S.out = a.out; where.querySelector("span")!.textContent = a.out; } };
-    go.onclick = () => { close(); void post("export", { name, folder: S.out, phone: small.checked }); }; n.onkeydown = e => { if (e.key === "Enter" && name.trim()) go.click(); };
+    let to = ""; where.append(make("span", "", "Finished"), make("small", "", "Choose...")); where.title = "The folder Finished of this video"; where.onclick = async () => { const a = await post("pick_out", {}); if (a?.out) { to = where.title = a.out; where.querySelector("span")!.textContent = a.out; } };
+    go.onclick = () => { close(); void post("export", { name, folder: to, phone: small.checked }); }; n.onkeydown = e => { if (e.key === "Enter" && name.trim()) go.click(); };
     const small = make("input") as HTMLInputElement, tick = make("label", "tick"), t = make("span", "", "Phone copy"); small.type = "checkbox"; small.checked = !!S.phone; small.onchange = () => { S.phone = small.checked; void post("settings", { phone: small.checked }); }; tick.append(small, t);
     row.append(go); box.append(make("div", "caption", "Name"), n, make("div", "caption", "Where"), where, tick, row);
   });
@@ -134,7 +134,7 @@ function connect() {
 /** a message while something of the workflow is chosen goes to the agent that made it, as a note */
 async function talk(what: string, body: any) { if (what !== "say") return post(what, body); const n = await video.noted(body.text, body.mentions ?? []); return n.mine ? n.ok ? { ok: true } : null : post(what, body); }
 const go = () => { if (player.plan) player.play(!player.now().playing); };
-strip.start(el<HTMLCanvasElement>("strip")); marks.start(); chat.start(talk, context, marks.choices, note); settings.start(post); list.start(post, () => { titled(); if (!el("lead").hidden) lead.draw(); search.draw(); PLACES[page]?.news?.({ type: "list" }); }, note); lead.start(post, () => { bar.named(); if (page === "lead") titled(); }); void lead.open(); bar.start(); search.start(); skill.start(post); video.start(post, note); marks.onPoint(composer.point); player.onChange(label); void list.load().then(() => { addEventListener("hashchange", () => void route()); connect(); });
+strip.start(el<HTMLCanvasElement>("strip")); marks.start(); chat.start(talk, context, marks.choices, note); settings.start(post); list.start(post, () => { titled(); if (!el("lead").hidden) lead.draw(); search.draw(); PLACES[page]?.news?.({ type: "list" }); }, note); lead.start(post, () => { bar.named(); if (page === "lead") titled(); }); void lead.open(); bar.start(); search.start(); skill.start(post); video.start(post, note); marks.onPoint(composer.point); player.onChange(label); void list.load().then(() => { addEventListener("hashchange", () => void route()); connect(); void folder.welcome(post).then(y => y && void list.load()); });
 { const v = el("loud").querySelector("input")!, kept = localStorage.getItem("loud"); v.value = kept ?? "100"; player.loud(Number(v.value) / 100); v.oninput = () => { player.loud(Number(v.value) / 100); localStorage.setItem("loud", v.value); }; v.onchange = () => v.blur(); }
 el("noting").onclick = () => { if (isFull()) setFull(false); marks.noteHere(); }; { const g = el("guide"), set = () => g.classList.toggle("on", marks.guided()); g.onclick = () => { marks.setGuide(!marks.guided()); set(); }; set(); }
 el("snap").onclick = async () => { const a = await post("picture", { at: player.now().at }); if (a?.ok) note(a.name, ["Show", () => void post("reveal", { out: true })]); };

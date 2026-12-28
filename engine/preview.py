@@ -5,12 +5,12 @@ from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); PAGE = os.path.join(os.path.dirname(HERE), "preview")
 from draw import Drawer
 from changes import History
-import plan, sound
+import plan, sound, places
 
 class Show:
     """the project as it is now. It reads the file again whenever it changes."""
     def __init__(self, path, tell=lambda: None):
-        self.path = os.path.abspath(path); self.dir = os.path.dirname(self.path); self.folder = os.path.join(self.dir, "cache", "preview"); shutil.rmtree(self.folder, ignore_errors=True); self.tell = tell
+        self.path = os.path.abspath(path); self.dir = os.path.dirname(self.path); self.folder = os.path.join(places.cache(self.dir), "preview"); shutil.rmtree(self.folder, ignore_errors=True); self.tell = tell
         self.version, self.problem, self.plan, self.sound, self.dr, self.stamp = 0, "", None, 0, None, None; self.left = 0; self.runs, self.locks, self.guard = [], {}, threading.Lock(); self.drawing, self.reading, self.mixing = threading.Lock(), threading.Lock(), threading.Lock()
         self.known, self.over, self.changed, self.who = {}, False, [], ""   # known: what was worked out before; over: another project is open now
     def steps(self): h = History(self.dir); return max(0, h.at), len(h.steps) - 1 - h.at

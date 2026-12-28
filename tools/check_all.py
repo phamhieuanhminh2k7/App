@@ -86,7 +86,7 @@ def main(want):
     if lost: print(f"FAIL  no check is called {', '.join(lost)}. There are:"); [print("      ", n) for n in names]; return 1
     lock = alone()
     if not lock: print("FAIL  the checks already run in another window: two at once would make videos at the same time. Nothing was run."); return 1
-    env = {k: v for k, v in os.environ.items() if k not in ("APP_NOTE", "PROJECTS_HOME", "SKILLS_HOME", "LOGS_HOME", "CHECKS_OUT")}; env["PYTHONIOENCODING"] = "utf-8"
+    env = {k: v for k, v in os.environ.items() if k not in ("APP_NOTE", "WORKSPACE", "LOGS_HOME", "CHECKS_OUT")}; env["PYTHONIOENCODING"] = "utf-8"
     before, ran, P, F, S, broke, missing, silent = real(), 0, 0, 0, 0, [], [], []
     for (f, more, needs), name in zip(A, names):
         if want and not any(w in name for w in want): continue

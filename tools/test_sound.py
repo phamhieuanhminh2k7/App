@@ -4,7 +4,7 @@
 import os, sys, json, shutil, tempfile, io, urllib.error
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE)
 T = tempfile.mkdtemp(prefix="test_sound_")
-os.environ["SKILLS_HOME"] = os.path.join(T, "skills"); os.environ["VOICE_CACHE"] = os.path.join(T, "voices"); os.environ["RESOURCES_HOME"] = os.path.join(T, "app"); os.environ["APP_NOTE"] = os.path.join(T, "own", "app.json")
+os.environ["WORKSPACE"] = os.path.join(T, "workspace"); os.environ["VOICE_CACHE"] = os.path.join(T, "voices"); os.environ["RESOURCES_HOME"] = os.path.join(T, "app"); os.environ["APP_NOTE"] = os.path.join(T, "own", "app.json")
 sys.path[:0] = [os.path.join(APP, "engine"), HERE]
 import numpy as np
 import credits as C, resources as R, voice as V, skill_sound as SS, sound
@@ -46,7 +46,7 @@ t("spent per video counted", R.used("demo")["by_video"]["v1"] == 4.0)
 src = os.path.join(T, "x.png")
 from PIL import Image; Image.new("RGBA", (8, 8), (255, 0, 0, 255)).save(src)
 e = R.file_in("skill", "demo", src, "picture", tags=["Reaction"], for_="a test", source={"site": "test"}, licence="CC0", description="a red square")
-t("filed in the skill's folder", os.path.isfile(e["path"]) and "demo resources" in e["path"] and R.items("skill", "demo", "picture", ["reaction"]))
+t("filed in the skill's folder", os.path.isfile(e["path"]) and os.path.join("Projects", "Demo", "Materials").lower() in e["path"].lower() and R.items("skill", "demo", "picture", ["reaction"]))
 u = R.update("skill", "demo", e["id"], feeling="shock", file="evil/../x", kind="sound")
 t("an entry can be annotated later, never moved or re-kinded", u and u["feeling"] == "shock" and u["file"] == e["file"] and u["kind"] == "picture" and R.items("skill", "demo")[0]["feeling"] == "shock" and R.update("skill", "demo", "nope", a=1) is None)
 t("material points into the resources", R.material_refs("demo")[0]["resource"].startswith("picture/"))

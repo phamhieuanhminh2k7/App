@@ -24,7 +24,7 @@ def style(run):
     t = next((x.get("text") for a in run.skill["agents"] for x in a["fixed"] if x["name"] == "The numbers of this kind" and x.get("text")), "{}")
     try: return {**STYLE, **json.loads(t)}
     except ValueError: return dict(STYLE)
-def home(job, *more): d = os.path.join(job.run.folder, "flow", "studio", *more); os.makedirs(d, exist_ok=True); return d
+def home(job, *more): d = os.path.join(job.run.folder, "Made", "studio", *more); os.makedirs(d, exist_ok=True); return d
 def key(t): return re.sub(r"[^a-z0-9]", "", str(t or "").lower())
 def num(v, d=0.0):
     try: return float(v)
@@ -43,7 +43,7 @@ def font_css(f, size, colour, more=""): return f"font-family:{FONT[f][2]};{FONT[
 def esc(t): return html.escape(str(t))
 
 # ---------- the shelf of clay things: the app's own, and what this project's videos made ----------
-def kept(run): d = os.path.join(places.SKILLS, run.d.get("skill") or "x"); d += " (its things)"; return d
+def kept(run): return places.project(run.d.get("skill") or "x", places.SHELF, "drawn")
 def shelf(run):
     """-> {name: {"what", "views": {front|turned: {"file", "picture", "object", "corners"}}, "mine"}}"""
     out = {}
@@ -756,7 +756,7 @@ def measures(C, tiny, wpm):
             "changes_a_s": round(len(ev) / long, 2), "moving": round(float(D.mean()), 3), "light": round(float(f.mean()), 3), "colour_strength": round(float((f.max(3) - f.min(3)).mean()), 3), "things_a_page": round(sum(n["m"] in pages and solid(n) for n in C["anim"]) / max(1, len(pages)), 2), "sounds_a_10s": round(len(C["sounds"]) / long * 10, 2), "colours": WR.colours(T, 6, .02)}
 def earlier_videos(run):
     out = []; made = lambda d: os.path.getctime(os.path.join(d, "project.json"))
-    for f in glob.glob(os.path.join(glob.escape(places.PROJECTS), "*", "flow", "studio", "measures.json")):
+    for f in [x for d in places.videos() if os.path.isfile(x := os.path.join(d, "Made", "studio", "measures.json"))]:
         d = os.path.dirname(os.path.dirname(os.path.dirname(f)))
         try:
             if os.path.normcase(d) != os.path.normcase(run.folder) and (safe.read_json(os.path.join(d, "flow.json"), {}) or {}).get("skill") == run.d.get("skill") and made(d) < made(run.folder): out.append((made(d), os.path.basename(d), safe.read_json(f)))

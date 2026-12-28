@@ -1,16 +1,16 @@
-# Builds a skill file from its first drafts (plain files in git): skills/<name> (first draft)/workflow.json (the agents' names,
+# Builds a skill file from its first drafts (plain files in git): "tools/things for the checks/<name>/workflow.json" (the agents' names,
 # models and places, the links) and <agent id>.md (each agent's skill text). The .skill file it writes is not in git: after this it
 # is the truth, and the owner changes it with each agent in the app. So it never writes over a skill file that is there.
-#   python tools/skill_build.py "among us short (first draft)"            -> skills/Among Us Short.skill
-#   python tools/skill_build.py "among us short (first draft)" --to <dir>  (a test copy: another skills folder)
+#   python tools/skill_build.py "among us short"            -> an old skill file, for the checks
+#   python tools/skill_build.py "among us short" --to <workspace>
 import os, sys, json
 APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if "--to" in sys.argv: os.environ["SKILLS_HOME"] = sys.argv[sys.argv.index("--to") + 1]
+if "--to" in sys.argv: os.environ["WORKSPACE"] = sys.argv[sys.argv.index("--to") + 1]
 sys.path.insert(0, os.path.join(APP, "engine"))
 import skills
 
 def build(folder):
-    src = folder if os.path.isabs(folder) else os.path.join(APP, "skills", folder)
+    src = folder if os.path.isabs(folder) else os.path.join(APP, "tools", "things for the checks", folder)
     w = json.load(open(os.path.join(src, "workflow.json"), encoding="utf-8")); A = []
     for a in w["agents"]:
         f = os.path.join(src, a["id"] + ".md")

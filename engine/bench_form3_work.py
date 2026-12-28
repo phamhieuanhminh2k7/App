@@ -108,7 +108,7 @@ def moments_told(M):
     return ("moment" + "s" * (len(L_) > 1) + " " + ", ".join(str(a) if a == b else f"{a}-{b}" for a, b in G)) if L_ else ""
 def assigned(run, new):
     """who was assigned for what: {agent: {"part", "workers": [step ids]}}"""
-    with DRAW: f = os.path.join(run.folder, "flow", "assigned.json"); os.makedirs(os.path.dirname(f), exist_ok=True); D = safe.read_json(f, {}) or {}; [D.__setitem__(k, {**(D.get(k) or {}), **v}) for k, v in new.items()]; safe.write_json(f, D)
+    with DRAW: f = os.path.join(run.folder, "Made", "assigned.json"); os.makedirs(os.path.dirname(f), exist_ok=True); D = safe.read_json(f, {}) or {}; [D.__setitem__(k, {**(D.get(k) or {}), **v}) for k, v in new.items()]; safe.write_json(f, D)
 
 # ---------- what a block sees ----------
 class See:
@@ -381,7 +381,7 @@ def after(ctx):
     if j.run.d.get("testing") and s.d:                                         # the test's copy is thrown away: what each call cost and said is kept beside its pages
         import shutil
         for f in ("ledger.jsonl", "talk.jsonl"):
-            if os.path.isfile(a := os.path.join(j.run.folder, "flow", f)): shutil.copyfile(a, os.path.join(s.d, f"test {s.id} {f}"))
+            if os.path.isfile(a := os.path.join(j.run.folder, "Made", f)): shutil.copyfile(a, os.path.join(s.d, f"test {s.id} {f}"))
     if s.k == "things":
         N = [file_of(r["id"]) for r in L(ctx.get("todo"), "new")]; F = thing_files(ctx); return {g: content("Made now, and in the store from now on: " + ", ".join(N), F, {"made": N, "of": order_of(s)}) for g in j.gives}
     if s.k == "eye":

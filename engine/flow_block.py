@@ -239,7 +239,7 @@ class Block:
             job.landed(me)
             if w: w.close(); self.line(who, model, why, w, time.time() - t0, ok, heard, a)
     def note(self, name, x):
-        f = os.path.join(self.run.folder, "flow", name)
+        f = os.path.join(self.run.folder, "Made", name)
         with self.guard:
             try:
                 os.makedirs(os.path.dirname(f), exist_ok=True)

@@ -4,7 +4,7 @@
 import os, sys, json, time, shutil, tempfile, threading, types
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE)
 T = tempfile.mkdtemp(prefix="test_skills_")
-os.environ["SKILLS_HOME"] = os.path.join(T, "skills"); os.environ["SKILL_RUNS"] = os.path.join(T, "runs"); os.environ["APP_NOTE"] = os.path.join(T, "own", "app.json")
+os.environ["WORKSPACE"] = os.path.join(T, "workspace"); os.environ["SKILL_RUNS"] = os.path.join(T, "runs"); os.environ["APP_NOTE"] = os.path.join(T, "own", "app.json")
 sys.path[:0] = [os.path.join(APP, "engine"), HERE]
 import skills as S, crew, workflow as W
 crew.OWN = os.path.join(T, "crew_own.json")
@@ -196,7 +196,7 @@ import project_standin as PS, subprocess, urllib.request, urllib.error, safe
 why = PS.ready(); made = []
 if why: print("skip ", "a run in a project:", why)
 else:
-    import skill_build; skill_build.build("among us short (first draft)"); SK = "Among Us Short"
+    import skill_build; skill_build.build("among us short"); SK = "Among Us Short"
     note = os.path.join(T, "state", "app.json"); os.makedirs(os.path.dirname(note)); M = PS.box(os.path.join(T, "work", "material"))      # inside the folder Claude works in: the app reads it
     json.dump({"work": os.path.join(T, "work").replace("\\", "/")}, open(note, "w", encoding="utf-8"))
     PORT = (lambda s: (s.bind(("127.0.0.1", 0)), s.getsockname()[1], s.close())[1])(__import__("socket").socket()); env = {**os.environ, "APP_NOTE": note, "SKILL_STAND_IN": M["answers"], "SKILL_STAND_IN_WAIT": "1.5", "VOICE_STANDIN": "limit", "VOICE_CACHE": os.path.join(T, "voices"), "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1", "PYTHONIOENCODING": "utf-8", "HEAVY_LOCK": safe.HEAVY}

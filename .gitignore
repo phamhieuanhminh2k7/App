@@ -6,13 +6,9 @@ projects/
 logs/
 trash/
 
-# Resources of skills (downloaded media, made voices) and their ledgers: never committed
+# Since 28 December 2026 the app writes nothing into this folder: projects, footage and videos lie in the workspace, settings, logs and caches in <home>/.video-app.
+# The names above and these two stay here so that something old never gets in by mistake.
 skills/* resources/
-skills/credits.json
-
-# The skill files (skills/<Name>.flow, .skill) ARE saved since 2026-12-22, so another PC has the projects: there run `python tools/trust_skill.py` once.
-# This PC's own key (skills/.machine) is never saved or shared.
-skills/.locks/
 skills/.machine
 
 # the old formats (removed 2026-12-20): their runs and examples are left on disk, untracked

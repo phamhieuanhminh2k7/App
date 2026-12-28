@@ -7,7 +7,7 @@
 import os, sys, json, time, shutil, subprocess, urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); T, PORT = os.path.abspath(sys.argv[1]), int(sys.argv[2]); sys.argv = sys.argv[:1]
 os.makedirs(T, exist_ok=True); note = os.path.join(T, "state", "app.json"); os.makedirs(os.path.dirname(note), exist_ok=True)
-os.environ.update(SKILLS_HOME=os.path.join(T, "skills"), FLOW_STAND_IN=os.path.join(T, "answers.json"), VOICE_CACHE=os.path.join(T, "voices"), VOICE_STANDIN="limit", APP_NOTE=note, FLOW_STAND_IN_WAIT=os.environ.get("FLOW_STAND_IN_WAIT") or "0.8")
+os.environ.update(FLOW_STAND_IN=os.path.join(T, "answers.json"), VOICE_CACHE=os.path.join(T, "voices"), VOICE_STANDIN="limit", APP_NOTE=note, FLOW_STAND_IN_WAIT=os.environ.get("FLOW_STAND_IN_WAIT") or "0.8")
 sys.path[:0] = [os.path.join(APP, "engine"), HERE]
 def ready(o): json.dump(o, open(os.path.join(T, "copy.tmp"), "w", encoding="utf-8")); os.replace(os.path.join(T, "copy.tmp"), os.path.join(T, "copy.json"))
 import project_standin as PS

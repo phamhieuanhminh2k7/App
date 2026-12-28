@@ -1,4 +1,4 @@
-// The first run. Three faces of one place: signing in (nobody has a name yet, or it was asked for from Profile), the folder Claude works in (none is chosen yet), and the app without any project: New project, Import a project.
+// The first run. Three faces of one place: signing in (nobody has a name yet, or it was asked for from Profile), his workspace (none is chosen yet), and the app without any project: New project, Import a project.
 import { NAME } from "./name.js";
 import type { Given } from "./place.js";
 import { line } from "./place.js";
@@ -36,7 +36,7 @@ function sign(name: string) {
 /** after the name: the folder, only while there is none */
 async function next(mine: Given) {
   const usual = await folder.lacks(); if (g !== mine) return; if (usual === null) { projects(); return; }
-  face = "folder"; const p = make("div", "first two"), s = folder.step(usual, mine.post, () => { if (g === mine) projects(); }); p.append(s.h, s.p, s.use, s.other); mine.box.replaceChildren(p); s.use.focus();
+  face = "folder"; const p = make("div", "first two"), s = folder.step(usual, mine.post, async () => { await list.load(); if (g !== mine) return; if (needed()) projects(); else route(); }); p.append(s.h, s.p, s.use, s.other); mine.box.replaceChildren(p); s.use.focus();
 }
 function projects() {
   face = "projects"; const p = make("div", "first two"), a = make("button", "main", "New project"), b = make("button", "", "Import a project") as HTMLButtonElement; a.onclick = () => void list.newSkill(); b.onclick = async () => { b.disabled = true; try { await bring(); } catch { g.note("The app does not answer."); } finally { b.disabled = false; } };

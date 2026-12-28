@@ -5,7 +5,7 @@
 import os, re, sys, json, time, shutil, threading
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); T, PORT = os.path.abspath(sys.argv[1]), int(sys.argv[2]); note = os.path.join(T, "state", "app.json")
 for d in ("state", "work"): os.makedirs(os.path.join(T, d), exist_ok=True)
-os.environ.update(SKILLS_HOME=os.path.join(T, "skills"), FLOW_STAND_IN=os.path.join(T, "answers.json"), VOICE_CACHE=os.path.join(T, "voices"), VOICE_STANDIN="limit", APP_NOTE=note, PHONE_BIND="127.0.0.1", HEAVY_LOCK=os.path.join(T, "heavy.lock"), LEARN_WAIT="600", FLOW_STAND_IN_WAIT="1.5")
+os.environ.update(FLOW_STAND_IN=os.path.join(T, "answers.json"), VOICE_CACHE=os.path.join(T, "voices"), VOICE_STANDIN="limit", APP_NOTE=note, PHONE_BIND="127.0.0.1", HEAVY_LOCK=os.path.join(T, "heavy.lock"), LEARN_WAIT="600", FLOW_STAND_IN_WAIT="1.5")
 json.dump({"work": os.path.join(T, "work").replace("\\", "/")}, open(note, "w", encoding="utf-8"))
 SHOTS = 6; SCRIPT = "=== script ===\n# The count\nHow high can it go?\n\n" + "\n\n".join(f"## Shot {k}\nThe line of shot {k}." for k in range(1, SHOTS + 1))
 LONG = "The one time nobody in the whole lobby noticed that the counter had been running backwards"
@@ -41,10 +41,7 @@ try:
     def new(title):
         v = app.flows.new_video({"skill": "Count shorts", "title": title}, show=False)["video"]; r = app.flows.run(v); r.give("idea", {"text": "How many blocks?"}); r.give("clip", None); r.start(); until(lambda: r.R["script"]["state"] == "approval"); return r
     def picture(r, seconds=6):
-        """something to see in it: the silent zip animation made on this PC when it is here, else one word"""
-        f = os.path.join(APP, "projects", "animation_test_1", "project.json"); to = os.path.join(r.folder, "project.json"); d = json.load(open(to, encoding="utf-8"))
-        if os.path.isfile(f):
-            z = json.load(open(f, encoding="utf-8")); m = os.path.join(os.path.dirname(f), z.get("measured") or "measured.json"); os.path.isfile(m) and shutil.copyfile(m, os.path.join(r.folder, os.path.basename(m))); json.dump({**z, "title": d["title"]}, open(to, "w", encoding="utf-8")); return "zip"
+        """something to see in it: one word"""
         return app.flows.edit(r, [{"do": "style", "name": "plain", "font": "Arial Bold", "size": 80, "color": [255, 255, 255]}, {"do": "add", "to": "over_frame", "kind": "text", "id": "word", "style": "plain", "text": "One", "start": 0, "end": 2, "place": {"x": 540, "y": 900}}], "you")[1]
     a = new("How high is the tower"); a.approve("script"); until(lambda: a.r["state"] == "finished"); kind = picture(a)
     b = new(LONG); b.approve("script"); until(lambda: b.S["filmer.0"]["state"] == "failed")

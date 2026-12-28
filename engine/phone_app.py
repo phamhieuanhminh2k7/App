@@ -247,7 +247,7 @@ class Phone:
         return one, inbox, self.talks(r, i, says, notes)
     def bare(self, i, v):
         """a video whose workflow cannot be read any more (its skill is gone): what its own files still say"""
-        d = os.path.join(places.PROJECTS, i); k = safe.read_json(os.path.join(d, "flow.json"), {}) or {}; S = (k.get("run") or {}).get("steps") or {}
+        d = places.at(f"projects/{i}"); k = safe.read_json(os.path.join(d, "flow.json"), {}) or {}; S = (k.get("run") or {}).get("steps") or {}
         try: at = max(os.path.getmtime(f) for f in (os.path.join(d, "flow.json"), os.path.join(d, "project.json")) if os.path.isfile(f))
         except ValueError: at = 0
         try: r = self.app.flows.run(f"projects/{i}"); src = self.copies.source(r); ready = self.copies.ready(r); long = self.seconds(r, src)
@@ -444,7 +444,7 @@ class Phone:
             u = self.ups.get(f)
             if u and u.d.get("done") and u.d["phone"] == me["id"]: out.append(u.d["name"]); continue
             if not video: raise no
-            d = os.path.join(self.run(video).folder, "files"); here_ = safe.inside(os.path.join(d, f), d) and os.path.isfile(os.path.join(d, f))
+            d = os.path.join(self.run(video).folder, places.GIVEN); here_ = safe.inside(os.path.join(d, f), d) and os.path.isfile(os.path.join(d, f))
             if not here_ and not any(u.d.get("done") and u.d["video"] == video and u.d["name"] == f for u in list(self.ups.values())): raise no
             out.append(f)
         return out or None
@@ -586,11 +586,11 @@ class Upload:
         finally: self.closing = False
     def take_in(self):
         """it becomes a material of the video, as a dropped file does, and fills what it was sent for. "done" is written last: broken off anywhere before, it is done again"""
-        ph, name = self.phone, self.d["name"]; r = ph.run(self.d["video"]); to = os.path.join(r.folder, "files", self.d.get("file") or "")
+        ph, name = self.phone, self.d["name"]; r = ph.run(self.d["video"]); to = os.path.join(r.folder, places.GIVEN, self.d.get("file") or "")
         if os.path.isfile(self.part):
             if not self.d.get("file") or os.path.exists(to): to = ph.app.place_for(r.folder, name, 0); self.d["file"] = os.path.basename(to); self.save()
             os.replace(self.part, to)
-        fl = ph.app.flows; fl.add(r, [to]); same = os.path.normcase(os.path.abspath(to)); m = next((m for m in r.d["materials"] if os.path.normcase(os.path.abspath(m["path"])) == same), None)
+        fl = ph.app.flows; got = fl.add(r, [to], self.d["id"]); m = next((m for m in r.d["materials"] if m["id"] in got or m.get("sent") == self.d["id"]), None)      # a film goes on to the footage, so it is known by who sent it
         if not m: raise RuntimeError("the file is not in the video's materials")
         self.d["material"] = m["id"]
         if self.d["need"]:
@@ -614,7 +614,7 @@ class Upload:
 class Copies:
     """the small copies for the phone, one at a time: the project as it is now, made by the app's own render, else the newest video file an agent gave"""
     def __init__(self, phone): self.phone, self.guard, self.line, self.now, self.proc, self.bad, self.over, self.lengths, self.has = phone, threading.Lock(), [], None, None, {}, False, {}, {}
-    def folder(self, r): return os.path.join(r.folder, "cache", "phone")
+    def folder(self, r): return os.path.join(places.cache(r.folder), "phone")
     def stop(self):
         self.over = True; p = self.proc
         if p and p.poll() is None: p.kill()

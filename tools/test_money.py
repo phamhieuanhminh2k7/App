@@ -4,7 +4,7 @@
 import os, re, sys, json, time, shutil, tempfile, threading, queue, http.client, urllib.parse
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8860
 T = tempfile.mkdtemp(prefix="test_money_"); note = os.path.join(T, "state", "app.json"); os.makedirs(os.path.dirname(note)); os.makedirs(os.path.join(T, "work"))
-os.environ.update(SKILLS_HOME=os.path.join(T, "skills"), FLOW_STAND_IN=os.path.join(T, "answers.json"), VOICE_CACHE=os.path.join(T, "voices"), VOICE_STANDIN="limit", APP_NOTE=note, PHONE_BIND="127.0.0.1", HEAVY_LOCK=os.path.join(T, "heavy.lock"), LEARN_WAIT="600"); os.environ.pop("FLOW_STAND_IN_WAIT", None); os.environ.pop("LEAD_REAL", None)
+os.environ.update(FLOW_STAND_IN=os.path.join(T, "answers.json"), VOICE_CACHE=os.path.join(T, "voices"), VOICE_STANDIN="limit", APP_NOTE=note, PHONE_BIND="127.0.0.1", HEAVY_LOCK=os.path.join(T, "heavy.lock"), LEARN_WAIT="600"); os.environ.pop("FLOW_STAND_IN_WAIT", None); os.environ.pop("LEAD_REAL", None)
 json.dump({"work": os.path.join(T, "work").replace("\\", "/")}, open(note, "w", encoding="utf-8"))
 SUMS = ("$3 billion", "$5", "5 dollars", "$1,200.50"); SAID = "It cost $3 billion, then $5, then 5 dollars, then $1,200.50."; ASKED = "Is it $3 billion, $5, 5 dollars or $1,200.50?"
 ANSWERS = {"writer.0": f"=== script ===\n# The deal\n\n## Shot 1\n{SAID}", "filmer.0": [f"=== question for the owner: sum ===\n{ASKED}\n- Write $5\n- Write 5 dollars", f"=== shots ===\n{SAID}"], "judge.0": "=== review ===\nfine"}
@@ -50,7 +50,7 @@ try:
     kept("the assistant reads the script", lead("overview", video=i, read="The script")); kept("the assistant reads what waits", lead("overview", video=i)); kept("its own words in the talk", app.lead.state()["lines"][-1]["text"]); kept("  ... on the phone", ask("GET", "/phone/state", port=app.phone.port, X_Phone=tok)[1]["lead"]["lines"][-1]["text"])
     app.phone.act("answer", {"id": q["id"], "choice": "Write $5"}, {"id": "x"}); wait(lambda: r.r["state"] == "finished"); L = pc("GET", f"/desk/activity?video={i}")[1]["items"]; t("his answer in Activity", any("Write $5" in x["text"] and "credits" not in x["text"] for x in L), [x["text"] for x in L])
     kept("an agent's instructions in the builder", pc("GET", "/flow/skill?name=Money Shorts")[1])
-    app.flows.edit(r, [{"do": "style", "name": "plain", "font": "Arial Bold", "size": 80, "color": [255, 255, 255]}, {"do": "add", "to": "over_frame", "kind": "text", "id": "word", "style": "plain", "text": SAID, "start": 0, "end": 1, "place": {"x": 540, "y": 900}}], "you"); app.open(os.path.join(AP.places.PROJECTS, i, "project.json"))
+    app.flows.edit(r, [{"do": "style", "name": "plain", "font": "Arial Bold", "size": 80, "color": [255, 255, 255]}, {"do": "add", "to": "over_frame", "kind": "text", "id": "word", "style": "plain", "text": SAID, "start": 0, "end": 1, "place": {"x": 540, "y": 900}}], "you"); app.open(os.path.join(AP.places.at(f"projects/{i}"), "project.json"))
     o = app.tool("edit", {"calls": [{"do": "show", "what": "word"}]}); kept("what the tool edit answers an agent", o["content"][0]["text"])
     while not ear.empty(): ear.get()
     app.tell({"type": "a line", "text": SAID}); kept("an event to the window", ear.get(timeout=5))

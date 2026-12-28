@@ -169,7 +169,7 @@ def stills_of(run, k, out, name="shadow", places=None, only=None, tell=None, hal
     import flow_tools_mc as M, flow_tools_short as S
     a, n = run.split(k); used = run.S[k].get("used") or {x: run.R[x]["v"] for x in run.needs(k)}; own = {x: run.load_content(x, v) for x, v in used.items() if v}; text = "\n\n".join(out.values()); has = lambda t, w: re.search(rf"^def {w}_", t or "", re.M)
     plan = next((c for c in own.values() if c and re.search(r"^## Shot \d+", c["text"], re.M)), None) or Broke_("there is no shot plan to film by"); secs = next((c for c in own.values() if c and M.WORD.search(c["text"])), None) or next((c for x in run.R if (c := run.load_content(x, run.R[x]["v"])) and run.Q[x]["kind"] == "text" and M.WORD.search(c["text"])), content(none=True))
-    P = text if has(text, "place") else places or next((c["text"] for x in run.R if (c := run.load_content(x, run.R[x]["v"])) and has(c["text"], "place")), ""); b = Beside(run, os.path.join(run.folder, "flow", "grow", name)); os.makedirs(b.folder, exist_ok=True); got = {}
+    P = text if has(text, "place") else places or next((c["text"] for x in run.R if (c := run.load_content(x, run.R[x]["v"])) and has(c["text"], "place")), ""); b = Beside(run, os.path.join(run.folder, "Made", "grow", name)); os.makedirs(b.folder, exist_ok=True); got = {}
     j = FilmJob(b, a, {"plan": plan, "places": content(P)}, ["pics"], tell, halt); built = twice(lambda: M.mc_places(j, None))["pics"]; got["places"] = built["files"]
     if not has(text, "shot"): return got
     if only: H = {q["n"]: q for q in M.shots_of(plan["text"])}; plan = content("\n\n".join([plan["text"][:plan["text"].index(H[min(H)]["text"][:20])], *(H[q]["text"] for q in only if q in H)]))
@@ -306,7 +306,7 @@ def quiet(job, apart):
     if apart: j.agent = {**job.agent, "fresh": True}; j.earlier = lambda g: None      # fresh: it is not told the owner's notes of this very video
     return j
 def line(j, who, model, why, w, seconds, ok):
-    u = w.use or {}; f = os.path.join(j.run.folder, "flow", "ledger.jsonl"); x = {"at": round(time.time(), 2), "agent": j.agent["id"], "step": j.key.split("~")[0], "worker": who, "model": model, "why": why, "for": "learning" if j.apart else "video", "credits": C.credits(w.worth, model), "seconds": round(seconds, 1), "in": u.get("new", 0) + u.get("read", 0), "out": u.get("out", 0), "ok": ok}
+    u = w.use or {}; f = os.path.join(j.run.folder, "Made", "ledger.jsonl"); x = {"at": round(time.time(), 2), "agent": j.agent["id"], "step": j.key.split("~")[0], "worker": who, "model": model, "why": why, "for": "learning" if j.apart else "video", "credits": C.credits(w.worth, model), "seconds": round(seconds, 1), "in": u.get("new", 0) + u.get("read", 0), "out": u.get("out", 0), "ok": ok}
     with LEDGER:
         try:
             os.makedirs(os.path.dirname(f), exist_ok=True)
@@ -576,7 +576,7 @@ def shadow(run, k, m, d, final, notes, halt):
             except FW.BadAnswer as e: print("grow: yardstick", e, flush=True)
             finally:
                 if w: w.close(); line(q, "second sonnet", "sonnet", "yardstick", w, time.time() - t1, True)
-    q.key = f"{k}~judge"; J = judged(q, m, b, {w: V[w] for w in ("cheap", "first" if one else "again") if w in V}, notes); f = os.path.join(run.folder, "flow", "grow", f"{k}.json"); os.makedirs(os.path.dirname(f), exist_ok=True); N = near(x["out"])
+    q.key = f"{k}~judge"; J = judged(q, m, b, {w: V[w] for w in ("cheap", "first" if one else "again") if w in V}, notes); f = os.path.join(run.folder, "Made", "grow", f"{k}.json"); os.makedirs(os.path.dirname(f), exist_ok=True); N = near(x["out"])
     out = {"shadow": {"credits": round(sum(cost.values()), 2), "by": cost, "seconds": secs}, "near": N, "stages": [[n, mean(near(o).values())] for n, o in x["stages"]], "caught": None if x["caught"] is None else len(x["caught"]), "left": len(x["left"]), "judged": J, "yard": yard, "learning": round(sum(C.credits(v, y) for z in (j, q) for y, v in z.paid_by.items()), 2)}
     safe.write_json(f, {**out, "video": run.name, "works": V, "manager said": x["caught"], "code still finds": x["left"], "stages": x["stages"]}); return out
 KEEPER = """You keep the short list of rules one worker of a video workshop has learnt from the owner's notes. You are given the list, and new notes with what was changed after them. Write each note as ONE general rule for the next videos: what he wants, not what this video was about; no title, name or subject of this video in it. At most 25 words.

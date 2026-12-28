@@ -16,7 +16,7 @@ ABOUT = """You are in the chat panel of the owner's own video app. Left of this 
 - The owner's plan has a limit, and everything you read or write counts, pictures most (one large picture is about 5,000 tokens). So: read only the part of a file you need, put several moments in one `look`, make contact sheets no wider than 1400 px, put changes that belong together in one `edit`, and do not look again at what did not change.
 - A whole video of a kind the owner has a skill for (an Among Us Short) is made by that skill's workflow, on the page Skills (its Run, its chat): skill `workflow`. Here you change the video that is open.
 - The panel is narrow and the owner is not a programmer: answer in a few short plain sentences, no tables, no code, no file paths unless they ask. After a change, say what changed and at which second."""
-FIRST = "D:/Claude/Among us (2)"                                            # where Claude works until the owner chooses another folder: their games, their rules and their skills
+FIRST = ""                                                                   # talks from before a folder could be chosen
 MODES = ("default", "acceptEdits", "auto")
 PARTS = {"system_prompt": "Claude's own instructions", "system_tools": "Its tools", "mcp_tools": "The app's tools", "memory_files": "Your rules and notes", "skills": "Skills", "custom_agents": "Helpers", "agents": "Helpers", "messages": "This conversation", "autocompact_buffer": "Kept free to shorten it"}
 def picture(path, most=1568):
@@ -72,7 +72,7 @@ class Chat:
         return d
     def take(self, talks):
         """goes on with the conversation that belongs to the folder"""
-        self.talks = talks; t = talks.get(same(self.work), {}); self.session, self.fork = t.get("session"), bool(t.get("fork")); self.context = t.get("context"); self.last, self.warm, self.notes_from = t.get("last") or 0, t.get("warm") or "", t.get("notes_from"); self.log = [x for x in t.get("log") or [] if x["kind"] != "ask" or x.get("done")]
+        self.talks = talks = {same(t.get("work") or k): t for k, t in talks.items()}; t = talks.get(same(self.work), {}); self.session, self.fork = t.get("session"), bool(t.get("fork")); self.context = t.get("context"); self.last, self.warm, self.notes_from = t.get("last") or 0, t.get("warm") or "", t.get("notes_from"); self.log = [x for x in t.get("log") or [] if x["kind"] != "ask" or x.get("done")]
         for e in self.log:
             if e.get("helper", {}).get("state") == "run": e["helper"].update(state="stopped", now="")      # the program ended while it worked
         self.wait_until(t.get("resume") or 0, False)

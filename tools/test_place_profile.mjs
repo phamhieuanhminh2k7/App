@@ -17,10 +17,10 @@ const LINES = [[`import * as placeProfile from "./place_profile.js";`, `import *
 const SERVER = `
 import os, sys, json, time, threading
 T, APP, PORT = sys.argv[1], sys.argv[2], int(sys.argv[3]); S = os.path.join(T, "state"); W = os.path.join(T, "work"); os.makedirs(S); os.makedirs(W); note = os.path.join(S, "app.json"); json.dump({"work": W.replace(os.sep, "/")}, open(note, "w", encoding="utf-8"))
-os.environ.update(SKILLS_HOME=os.path.join(T, "skills"), FLOW_STAND_IN=os.path.join(T, "answers.json"), APP_NOTE=note, PHONE_BIND="127.0.0.1", LEARN_WAIT="600"); open(os.environ["FLOW_STAND_IN"], "w").write("{}"); sys.argv = sys.argv[:1]; sys.path.insert(0, os.path.join(APP, "engine"))
+os.environ.update(FLOW_STAND_IN=os.path.join(T, "answers.json"), APP_NOTE=note, PHONE_BIND="127.0.0.1", LEARN_WAIT="600"); open(os.environ["FLOW_STAND_IN"], "w").write("{}"); sys.argv = sys.argv[:1]; sys.path.insert(0, os.path.join(APP, "engine"))
 import preview, app as AP, flow_skill as FS, desk as DK, diary
 AP.PAGE = preview.PAGE = os.path.join(T, "preview"); diary.LOGS = os.path.join(T, "logs"); os.makedirs(diary.LOGS); AP.Info.ask = lambda self: None; AP.App.reveal = lambda self, f, *a: open(os.path.join(T, "revealed.txt"), "w", encoding="utf-8").write(str(f))
-assert DK.TRASH.startswith(T), DK.TRASH
+import places; assert places.TRASH.startswith(T), places.TRASH
 for PORT in range(PORT, PORT + 20):
     try: main = AP.Server(("127.0.0.1", PORT), AP.Answer); break
     except OSError: continue

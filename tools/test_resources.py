@@ -2,7 +2,7 @@
 #   python tools/test_resources.py
 import os, sys, json, shutil, tempfile, types
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); T = tempfile.mkdtemp(prefix="test_resources_"); S = os.path.join(T, "shelf")
-os.environ.update(SKILLS_HOME=os.path.join(T, "skills"), PROJECTS_HOME=os.path.join(T, "projects"), APP_NOTE=os.path.join(T, "state", "app.json"), SHELF_HOME=S); os.environ.pop("RESOURCES_HOME", None); os.makedirs(os.path.join(T, "state")); sys.path[:0] = [os.path.join(APP, "engine"), HERE]; sys.stdout.reconfigure(encoding="utf-8")
+os.environ.update(WORKSPACE=os.path.join(T, "workspace"), APP_NOTE=os.path.join(T, "state", "app.json"), SHELF_HOME=S); os.environ.pop("RESOURCES_HOME", None); os.makedirs(os.path.join(T, "state")); sys.path[:0] = [os.path.join(APP, "engine"), HERE]; sys.stdout.reconfigure(encoding="utf-8")
 ok = bad = 0
 def t(name, cond, more=""):
     global ok, bad

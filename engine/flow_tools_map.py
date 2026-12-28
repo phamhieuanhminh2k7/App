@@ -35,7 +35,7 @@ def map_tool(job, *args, seconds=240):
 def folder(job):
     """where the tool works: a folder without accents, one for each video of each copy of the app"""
     n = re.sub(r"[^A-Za-z0-9]+", "-", os.path.basename(job.run.folder)).strip("-")[:40] or "video"; d = os.path.join(WORK, f"{n} {hashed(os.path.abspath(job.run.folder))}"); os.makedirs(d, exist_ok=True); return d.replace("\\", "/")
-def own(job): d = os.path.join(job.run.folder, "flow", "map"); os.makedirs(d, exist_ok=True); return d
+def own(job): d = os.path.join(job.run.folder, "Made", "map"); os.makedirs(d, exist_ok=True); return d
 
 # ---------- the words ----------
 bare = lambda s: re.sub(r"[^\w]|_", "", str(s).lower())

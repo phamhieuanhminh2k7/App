@@ -73,7 +73,7 @@ function lay(n, a, b, name, code) {
   scene(a, b, (g, t) => { if (wrong) return red(g, wrong); g.c.save(); try { f(g, t, a, b); } catch (e) { g.c.restore(); g.c.save(); g.c.setTransform(1, 0, 0, 1, 0, 0); red(g, "second " + t.toFixed(2) + ": " + String(e && e.message || e)); } finally { g.c.restore(); } });
 }
 """
-def folder(job, *more): d = os.path.join(job.run.folder, "flow", "explainer", *more); os.makedirs(d, exist_ok=True); return d
+def folder(job, *more): d = os.path.join(job.run.folder, "Made", "explainer", *more); os.makedirs(d, exist_ok=True); return d
 def laid(d, T, cast, shots):
     """writes the folder film.mjs draws from. shots: [{a, b, name, code}] in their order: the first is scene 1"""
     json.dump(T, open(os.path.join(d, "times.json"), "w", encoding="utf-8")); open(os.path.join(d, "parts.js"), "w", encoding="utf-8").write(cast)

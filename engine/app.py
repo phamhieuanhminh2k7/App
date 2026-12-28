@@ -14,19 +14,18 @@ from changes import History
 from chat import Chat, FIRST, same, program, size, in_words
 from claude_info import Info
 from library import Settings
-import safe, render, library, diary, crew, credits, skills, workflow, skills_ui as SU, flow_app, phone_app, lead, desk
+import safe, render, workspace, footage, library, diary, crew, credits, skills, workflow, skills_ui as SU, flow_app, phone_app, lead, desk
 from skill_chat import SkillChat
 CHAT_EVENTS = ("chat", "chat_all", "busy", "live", "behind", "resume", "choice")
 from media import font
 
-OUT = "D:/Claude/Finished videos" if os.path.isdir("D:/Claude") else os.path.join(os.path.expanduser("~"), "Videos").replace("\\", "/")      # where finished videos go until the owner chooses
-EXTRA = (APP, "D:/Claude")                                                  # what else it may read without asking (this folder also holds the skill video-editor, so Claude has it in every folder)
+EXTRA = (APP,)                                                              # what else it may read without asking (the app's folder also holds the skill video-editor, so Claude has it in every folder)
 PLAIN = {"fps": 30, "zones": {}, "picture_zone": "frame"}
 SHAPES = {"upright": {"width": 1080, "height": 1920, **PLAIN}, "wide": {"width": 1920, "height": 1080, **PLAIN}}
 SHORT = {"width": 1080, "height": 1920, "fps": 30, "zones": {"band": [0, 388, 1080, 1137]}, "picture_zone": "band", "outside": {"fill": "blurred_copy", "of": "band", "brightness": 0.8}}
 KIND = {".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8"}
 
-NO_FOLDER = "Choose the folder Claude works in: Settings, General."
+NO_FOLDER = "Choose your workspace first: Settings, General."
 KINDS = {"picture": ("jpg", "jpeg", "png", "webp", "gif", "bmp"), "video": ("mp4", "mov", "mkv", "webm", "avi", "m4v"), "sound": ("mp3", "wav", "m4a", "ogg", "flac", "aac"), "PDF": ("pdf",)}
 def version():
     """of the program itself: an app that was left open from before a change is not the same one"""
@@ -44,8 +43,11 @@ class App:
         self.show = self.chat = self.making = None; self.seen = time.time(); self.stays = False; self.picking = threading.Lock(); self.version = version(); self.files = {}; self.settings = Settings(os.path.join(os.path.dirname(NOTE), "settings.json")); self.covered = (None, 0); self.crew = None; self.news = []; self.mine = []; self.awake = False; self.picked = set(); self.folders_picked = set(); self.skill_chats = {}; self.panel_key = None; self.flows = flow_app.Flows(self); self.phone = phone_app.Phone(self, os.path.dirname(NOTE)); self.lead = lead.Lead(self, os.path.dirname(NOTE)); self.desk = desk.Desk(self, os.path.dirname(NOTE))
         try: d = json.load(open(NOTE, encoding="utf-8"))
         except (OSError, ValueError): d = {}
-        self.work = d.get("work") or ""; self.recent = d.get("recent") or ([self.work] if self.work else [])      # the folder Claude works in, and the ones before it
-        self.info = Info(os.path.join(os.path.dirname(NOTE), "claude.json"), program, lambda: self.work if self.work and os.path.isdir(self.work) else APP, self.tell); self.info.ask()
+        self.work = d.get("work") or ""; self.recent = d.get("recent") or ([self.work] if self.work else [])      # his workspace (places.SPACE, where Claude works too), and the ones before it
+        if not self.work and places.proposed(): self.work = places.proposed().replace("\\", "/"); os.makedirs(self.work, exist_ok=True)
+        self.strange = []
+        if self.work and os.path.isdir(self.work): self.settled()
+        self.info = Info(os.path.join(os.path.dirname(NOTE), "claude.json"), program, lambda: self.work if self.work and os.path.isdir(self.work) else places.STATE, self.tell); self.info.ask()
     # ---------- telling the window ----------
     def tell(self, o):
         s = json.dumps(o, ensure_ascii=False)             # as it was written: "$5" in a script or an agent's words is content (the app says its own costs in credits where it makes them)
@@ -57,12 +59,9 @@ class App:
     def videos(self):
         on = self.name() if self.chat and (self.chat.at_work() or self.chat.waits_for_limit()) else None; return [{**v, "working": v["name"] == on} for v in library.projects(APP)]
     def recordings(self):
-        """the raw recordings in the folder Claude works in, newest first: where a new video can begin"""
+        """the footage of the workspace, newest first: where a new video can begin"""
         out = []
-        if not self.work: return out
-        for place, done in (("footage", False), ("analyzed footage/*", True)):
-            for f in glob.glob(os.path.join(glob.escape(self.work), place, "*.*")):
-                if f.rsplit(".", 1)[-1].lower() in KINDS["video"]: out.append({"name": os.path.splitext(os.path.basename(f))[0], "path": f.replace("\\", "/"), "at": os.path.getmtime(f), "size": os.path.getsize(f), "analyzed": done})
+        for c in footage.cards(): f = footage.home(c["name"], c["file"]); out.append({"name": c["name"], "path": f.replace("\\", "/"), "at": os.path.getmtime(f), "size": os.path.getsize(f), "analyzed": bool(c.get("analysis"))})
         return sorted(out, key=lambda x: -x["at"])[:30]
     def there(self, name):
         hit = next((v for v in self.videos() if v["name"] == name), None)
@@ -92,11 +91,12 @@ class App:
                 if self.chat: self.chat.close()
                 self.chat = Chat(self.show.dir, self.work, [d for d in EXTRA if os.path.isdir(d)], self.video_tell, self.address, self.key, self.info, self.chat, lambda: self.settings.d)
             diary.note("video", opened=self.name(), by="the skill's run" if by_run else "Claude" if keep_chat else "you"); self.remember(); self.tell(self.state()); self.panel_key or self.tell({"type": "chat_all", **self.chat.state()}); self.tell(self.folders())
-    # ---------- the folder Claude works in ----------
-    def folders(self): return {"type": "folder", "work": self.work, "recent": [f for f in self.recent if f == self.work or os.path.isdir(f)], "elsewhere": self.chat.elsewhere() if self.chat else []}
+    # ---------- his workspace: the folder with everything of his, in which Claude works too ----------
+    def folders(self): return {"type": "folder", "work": self.work, "recent": [self.work] if self.work else [], "elsewhere": []}
     def usual(self):
         """the folder that is proposed while none was chosen. It is made only when it is taken"""
-        name = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "", places.product_name()).strip(" .") or "Claude"; return os.path.join(os.path.expanduser("~"), "Videos", name).replace("\\", "/")
+        here = os.path.splitdrive(APP)[0]; top = os.path.expanduser("~") if here.lower() == os.path.splitdrive(os.path.expanduser("~"))[0].lower() else here + os.sep      # on the disk he put the app on
+        return os.path.join(top, "Video workspace").replace("\\", "/")
     def work_in(self, folder):
         """stays until the owner chooses another one, also after the app was closed"""
         if safe.network(folder) and not self.chosen(folder) and str(folder).replace("\\", "/") not in self.recent: raise check.Refused("Choose this folder in the window.")
@@ -104,8 +104,19 @@ class App:
         if not os.path.isdir(folder): raise check.Refused(f"there is no folder {folder}")
         with self.change:
             if same(folder) == same(self.work): return
-            if self.chat and self.chat.at_work(): raise check.Refused("Claude is still working. Wait until it is done, or press Stop, then change the folder.")
-            self.work = folder; self.recent = [folder, *(f for f in self.recent if same(f) != same(folder))][:8]; self.remember(); self.chat and self.chat.move(folder); self.tell(self.folders())
+            if same(folder).startswith(same(APP)) or same(folder).startswith(same(places.HOME)): raise check.Refused("This is the app's own folder. Your workspace lies outside it.")
+            if self.working(): raise check.Refused("Something is still being made. Wait until it is done, or press Stop, then change the workspace.")
+            self.shut(); self.flows.emptied()
+            for c in list(self.skill_chats.values()): c.close()
+            self.skill_chats.clear(); self.work = folder; self.recent = [folder, *(f for f in self.recent if same(f) != same(folder))][:8]; self.settled(); self.remember(); self.tell(self.folders()); self.tell({"type": "flow_skill", "name": ""}); self.desk.told("workspace")
+    def settled(self):
+        """the workspace is made ready; projects that came with it from another PC wait for his one yes (trust_them)"""
+        places.choose(self.work)
+        try:
+            for x in workspace.settle(self.work): print("workspace:", x, flush=True); diary.note("workspace", did=x)
+        except OSError as e: print("workspace:", repr(e), flush=True)
+        self.strange = workspace.strangers()
+    def trust_them(self): n = workspace.trust_all(self.strange); self.strange = []; diary.note("workspace", did="trusted", projects=n); [self.flows.told(x) for x in n]; return n
     def pick(self, what, begin=None):
         """the window of Windows to choose a folder, or files"""
         if not self.picking.acquire(blocking=False): raise check.Refused("The window to choose is already open; it may be behind this one.")
@@ -115,13 +126,13 @@ class App:
         got = [x for x in r.stdout.splitlines() if x.strip()]; self.picked |= {same(y) for x in got for y in (x, os.path.realpath(x))}; self.folders_picked |= {same(y) for x in got if os.path.isdir(x) for y in (x, os.path.realpath(x))}; return got
     def may(self, path, writing=False):
         """nothing outside the app's folders, the chosen work folder, or what the owner chose in a window of Windows is read or written because a page or a tool said so
-        (writing: only the app's skills folder, the work folder, or a place chosen in the window "Save a copy")"""
+        (writing: only his workspace, or a place chosen in the window "Save a copy")"""
         p = str(path or "").strip().strip('"')
         if not p: raise check.Refused("choose a file first")
-        no = check.Refused(f"I only use files from this app, from the folder Claude works in, or ones you choose in the window: {os.path.basename(p) or p}")
+        no = check.Refused(f"I only use files from this app, from your workspace, or ones you choose in the window: {os.path.basename(p) or p}")
         if safe.network(p) and not self.chosen(p) and not (self.work and safe.network(self.work) and same(p).startswith(same(self.work).rstrip("\\/") + os.sep)): raise no      # told from the text: only to look would make Windows call the other machine
         q = same(os.path.realpath(os.path.abspath(p)))
-        roots = [places.SKILLS, *([self.work] if self.work else [])] if writing else [APP, places.PROJECTS, places.SKILLS, *([self.work] if self.work else [])]
+        roots = [places.SPACE] if writing else [APP, places.SPACE]
         inside = lambda r: q == r or q.startswith(r.rstrip("\\/") + os.sep)
         if self.secret(q): raise no
         if any(inside(same(os.path.realpath(r))) for r in roots) or q in self.picked or any(inside(d) for d in self.picked if os.path.isdir(d)): return p.replace("\\", "/")
@@ -147,7 +158,7 @@ class App:
         f = {"id": i, "name": os.path.basename(path), "kind": kind, "size": os.path.getsize(path), "path": path, "copied": copied, "thumb": i + ".jpg" if os.path.exists(thumb) else ""}; self.files[i] = f; return f
     def place_for(self, d, name, length):
         """where a file that is copied into the video's folder d goes: a clean name, never over one that is there"""
-        name = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "_", os.path.basename(str(name).replace("\\", "/"))).strip(" .")[-120:].strip(" .") or "file"; name = f"_{name}" if safe.device(name) else name; folder = os.path.join(d, "files"); os.makedirs(folder, exist_ok=True)
+        name = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "_", os.path.basename(str(name).replace("\\", "/"))).strip(" .")[-120:].strip(" .") or "file"; name = f"_{name}" if safe.device(name) else name; folder = os.path.join(d, places.GIVEN); os.makedirs(folder, exist_ok=True)
         if length > shutil.disk_usage(folder).free - 2e9: raise check.Refused(f"There is not enough free space on the disk for {name} ({size(length)}).")
         stem, ext = os.path.splitext(name); path, n = os.path.join(folder, name), 2
         while os.path.exists(path): path = os.path.join(folder, f"{stem} {n}{ext}"); n += 1
@@ -168,12 +179,12 @@ class App:
         """not this one after all. Only a copy the app made itself is deleted"""
         f = self.files.pop(i, None)
         if f and f["copied"] and os.path.exists(f["path"]): os.remove(f["path"])
-    def new(self, title, keep_chat=False, shape="short", by_run=False, show=True):
-        """show=False: made from the phone, so what is open on the PC stays open"""
+    def new(self, title, keep_chat=False, shape="short", by_run=False, show=True, project=""):
+        """project: whose video it is. show=False: made from the phone, so what is open on the PC stays open"""
         if show and not self.work: raise check.Refused(NO_FOLDER)      # only a video that is opened here needs it: the pages ask for it before (preview/folder.ts)
         title = " ".join(str(title).split())[:80] or "New video"; base = re.sub(r"[^a-z0-9]+", "_", title.lower()).strip("_")[:40] or "video"; name, n = base, 2
-        while os.path.exists(os.path.join(places.PROJECTS, name)) or desk.holds(name): name = f"{base}_{n}"; n += 1
-        path = os.path.join(places.PROJECTS, name, "project.json"); ok, a = Edit(path).run([{"do": "new", "title": title, **SHAPES.get(shape, SHORT)}], "you")
+        while places.video(name) or os.path.exists(places.new_video(name, project)) or desk.holds(name): name = f"{base}_{n}"; n += 1
+        path = os.path.join(places.new_video(name, project), "project.json"); shutil.rmtree(places.cache(os.path.dirname(path)), ignore_errors=True); ok, a = Edit(path).run([{"do": "new", "title": title, **SHAPES.get(shape, SHORT)}], "you")
         if not ok: raise check.Refused(a)
         if show: self.open(path, keep_chat, by_run)
         return path
@@ -201,7 +212,9 @@ class App:
         with s.drawing: f = render.look(s.dr, [min(max(0.0, float(t)), s.dr.total - 1e-3) for t in at[:12]], os.path.join(s.folder, "look.jpg"))
         with open(f, "rb") as x: return x.read(), ""
     # ---------- the finished file ----------
-    def out(self): return self.settings.d["out"] or OUT
+    def out(self):
+        """the finished video lies with its video"""
+        return (os.path.join(self.show.dir, places.FINISHED) if self.show else places.SPACE).replace("\\", "/")
     def export(self, folder=None, name=None, phone=None):
         """makes the finished file and puts it where the owner wants it: never over a file that is there already"""
         if self.making and self.making["busy"]: return f"It is being made: {self.making['text']}"
@@ -224,7 +237,7 @@ class App:
         def wait(line): self.making.update(text=line or "getting ready"); self.tell({"type": "making", **self.making})
         with safe.heavy("the finished video", say=wait, sort="render"): self._made(path, folder, name, phone)
     def _made(self, path, folder, name, phone):
-        m, tmp = self.making, os.path.join(os.path.dirname(path), "cache", "finished.mp4"); last = ""; t0 = time.time()
+        m, tmp = self.making, os.path.join(places.cache(os.path.dirname(path)), "finished.mp4"); last = ""; t0 = time.time()
         p = subprocess.Popen([sys.executable.replace("pythonw.exe", "python.exe"), os.path.join(HERE, "render.py"), path, "--out", tmp], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace", creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         for l in p.stdout:
             last = l.strip() or last; g = re.match(r"picture (\d+) of (\d+)", l); done = int(g[1]) / int(g[2]) if g else m["share"]; left = (time.time() - t0) * (1 - done) / done if g and done > 0.04 else 0
@@ -538,10 +551,11 @@ class App:
             return {"ok": True, "id": self.desk.put("video", a["name"])}      # the app's own trash (engine/desk.py)
         elif what == "settings": self.settings.change({k: v for k, v in a.items() if k != "voice_key_file"}); self.tell({"type": "settings", "settings": self.choices()})
         elif what == "pick_out":
-            for f in self.pick("out", self.out() if os.path.isdir(self.out()) else None)[:1]: self.settings.change({"out": f.replace("\\", "/")}); self.tell({"type": "settings", "settings": self.choices()})
-            return {"ok": True, "out": self.out()}
+            for f in self.pick("out", self.out() if os.path.isdir(self.out()) else None)[:1]: return {"ok": True, "out": f.replace("\\", "/")}      # for this one file
+            return {"ok": True}
         elif what == "reveal":
-            if a.get("out"): os.makedirs(self.out(), exist_ok=True); self.reveal(self.out())
+            if a.get("workspace"): self.reveal(places.SPACE)
+            elif a.get("out"): os.makedirs(self.out(), exist_ok=True); self.reveal(self.out())      # the open video's finished films
             elif a.get("project_file"):                                      # a project he has just exported (engine/desk.py), and no other file
                 f = str(a["project_file"]).replace("\\", "/")
                 if f not in self.desk.exported: raise check.Refused("This file was not exported here.")
@@ -564,6 +578,7 @@ class App:
         elif what == "stop_helper": self.chat.stop_helper(a.get("id"))
         elif what == "fresh": self.chat.fresh()
         elif what == "folder":
+            if "trust" in a: return {"ok": True, "projects": self.trust_them() if a["trust"] else []}
             if a.get("usual"): os.makedirs(self.usual(), exist_ok=True)
             self.work_in(self.usual() if a.get("usual") else a["path"])
         elif what == "pick":
@@ -577,7 +592,7 @@ class App:
             threading.Timer(0.3, self.end).start()
         else: return None
         return {"ok": True}
-    def choices(self): return {**self.settings.d, "out": self.out(), "credits_per_dollar": credits.PER_DOLLAR, "voice_key": SU.key_state(), "phone_door": self.phone.view()}
+    def choices(self): return {**self.settings.d, "credits_per_dollar": credits.PER_DOLLAR, "voice_key": SU.key_state(), "phone_door": self.phone.view()}
     def working(self): return bool((self.chat and (self.chat.at_work() or self.chat.waits_for_limit())) or any(c.at_work() for c in self.skill_chats.values()) or (self.crew and self.crew.running()) or self.flows.at_work() or self.lead.at_work() or (self.making and self.making["busy"]))
     def cover(self):
         """a small picture of the open video for the start page, a while after it changed"""
@@ -649,7 +664,9 @@ class Answer(BaseHTTPRequestHandler):
         def file(path, kind, keep=False):
             with open(path, "rb") as f: self.give(f.read(), kind, keep)
         try:
-            if part == [""]: file(os.path.join(PAGE, "index.html"), KIND[".html"])
+            if part == [""]:
+                with open(os.path.join(PAGE, "index.html"), "rb") as f: b = f.read()
+                self.give(b.replace(b"</title>", b" (building)</title>", 1) if places.BUILDING else b, KIND[".html"])      # where the app is built its window says so: beside it stands the copy he uses
             elif len(part) == 1 and re.fullmatch(r"[a-z_]+\.js", part[0]) and os.path.exists(os.path.join(PAGE, part[0][:-3] + ".ts")): self.give(script(part[0][:-3] + ".ts"), "text/javascript; charset=utf-8")
             elif len(part) == 1 and re.fullmatch(r"[a-z]+\.css", part[0]) and os.path.exists(os.path.join(PAGE, part[0])): file(os.path.join(PAGE, part[0]), KIND[".css"])
             elif part == ["events"]: self.events()
@@ -659,7 +676,7 @@ class Answer(BaseHTTPRequestHandler):
             elif part == ["days"]: self.give(diary.days())
             elif part[0] == "day" and len(part) == 2 and part[1] in diary.days(): self.give(diary.told(part[1], in_words, {os.path.basename(v["name"]): v["title"] for v in library.projects(APP)}))
             elif part == ["recordings"]: self.give(a.recordings())
-            elif part == ["folder"]: self.give({"work": a.work, "there": bool(a.work) and os.path.isdir(a.work), "usual": a.usual()})
+            elif part == ["folder"]: self.give({"work": a.work, "there": bool(a.work) and os.path.isdir(a.work), "usual": a.usual(), "strange": a.strange})
             elif part[0] == "flow" and len(part) > 1:
                 o = a.flows.get("/".join(part[1:]), {k: v[0] for k, v in q.items()}); self.give(o if o is not None else b"", code=200 if o is not None else 404)
             elif part == ["lead"]: self.give(a.lead.page())

@@ -9,10 +9,10 @@
 #   it he is warned, at the ceiling the work pauses at the next place where it can.
 #   a step that is stopped or breaks leaves its half-done edits in the video (they are paid, others may have built on them) and is told exactly which
 #   when it starts again (S[k]["half"], engine/flow_work.py). What was spent and each finished piece of a crew is kept at once, not only at the end.
-# Kept in the video's own folder: flow.json (the state) and flow/<resource>/v<n>.json (every version of every resource).
+# Kept in the video's own folder: flow.json (the state) and Made/<resource>/v<n>.json (every version of every resource).
 import os, re, sys, json, time, uuid, threading
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-import safe, credits as C, flow_skill as FS
+import places, safe, credits as C, flow_skill as FS
 ROUNDS = 2                                                                    # how often ONE reviewer may send ONE thing back by itself. Counted anew when the owner writes a note on that thing (what he then approves is not sent back at all), or when the run has finished
 SAYS = 300
 class Stopped(RuntimeError): pass
@@ -133,7 +133,9 @@ class FlowRun:
         """folder: the video's own. maker(job) -> {resource id: content, "issues": [...], "said": text}. tell(event)"""
         self.folder, self.maker, self.out = os.path.abspath(folder), maker, tell; self.name = name or "projects/" + os.path.basename(self.folder); self.lock = threading.RLock(); self.jobs = {}; self.sent = 0.0; self.later = None; self.closed = []; self.kept, self.keeping, self.ending = 0.0, None, set()      # ending: jobs that were stopped and whose thread has not ended yet. closed: what to call when the run rests
         # usual: what the steps usually cost (None: to be read again); finished: what to call when the video is finished
-        d = start or safe.read_json(self.file(), {}) or {}; self.d = d; self.numbers, self.usual, self.finished = dict(FS.NUMBERS), None, []; self.d.setdefault("materials", []); r = d.setdefault("run", {}); self.r = r
+        d = start or safe.read_json(self.file(), {}) or {}; self.d = d; at = places.project_of(self.folder); d.update({"skill": at} if at else {})      # it belongs to the project it lies in
+        if maker is not None: maker.project = lambda: self.d.get("skill") or ""
+        self.numbers, self.usual, self.finished = dict(FS.NUMBERS), None, []; self.d.setdefault("materials", []); r = d.setdefault("run", {}); self.r = r
         if "requests" not in r and (r.get("ended") or r.get("state") == "finished"): r["before"] = True      # finished before the app could learn: it is counted, and learnt from only when he asks
         for k, v in (("state", "new"), ("resources", {}), ("steps", {}), ("notes", []), ("backs", []), ("says", []), ("sent", {}), ("mending", {}), ("asleep", []), ("parked", None), ("word", ""), ("off", []), ("hold", None), ("requests", []), ("questions", []), ("used", {}), ("looked", {}), ("went_back", [])): r.setdefault(k, v)
         r.pop("rounds", None); r["ended"] = bool(r.get("ended") or r["state"] == "finished")      # ended: it was finished once, so what the skill gets later sleeps in it
@@ -163,7 +165,7 @@ class FlowRun:
             c, self.keeping = self.keeping, None; c and c.cancel()
             try: self.save()
             except OSError as e: print("flow: save", repr(e), flush=True)
-    def content_file(self, rid, v): return os.path.join(self.folder, "flow", rid, f"v{v}.json")
+    def content_file(self, rid, v): return os.path.join(self.folder, "Made", rid, f"v{v}.json")
     def load_content(self, rid, v): return safe.read_json(self.content_file(rid, v)) if v else None
     def store(self, rid, c):
         r = self.R[rid]; r["v"] += 1; safe.write_json(self.content_file(rid, r["v"]), c); return r["v"]

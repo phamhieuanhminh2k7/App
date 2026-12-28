@@ -9,10 +9,10 @@
 import os, sys, re, json, time, shutil, subprocess, tempfile, socket, ipaddress, urllib.request, urllib.parse, urllib.error
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); sys.path[:0] = [HERE]
 import numpy as np
-import safe, credits as C, resources as R
+import safe, places, credits as C, resources as R
 
 UA = "video-app-finder/1.0"
-TMP = os.path.join(APP, "cache", "fetch_tmp")
+TMP = os.path.join(places.STATE, "fetch_tmp")
 MAX_FILE_MB = 60                             # one download never bigger than this
 FREE = {"cc0": "public domain (CC0)", "pdm": "public domain", "by": "CC BY (name the author)", "by-sa": "CC BY-SA (name the author, share alike)"}
 PICTURE_MAX = {"still": 640, "animated": 256}               # the longest side a picture is kept at (a filed 4000-pixel sticker was 20 MB)
@@ -49,7 +49,7 @@ def _line(x, n):
     """a web text made one plain line (a title can never forge a new line in an agent's task)"""
     return " ".join(re.sub(r"[\x00-\x1f\x7f\u2028\u2029]", " ", str(x or "")).split())[:n]
 
-SEEN = os.path.join(APP, "cache", "fetch_search")              # answers of the libraries, kept a day (they limit how often one may ask)
+SEEN = os.path.join(places.STATE, "fetch_search")              # answers of the libraries, kept a day (they limit how often one may ask)
 def _blocked_file(url): return os.path.join(SEEN, "blocked_" + re.sub(r"[^a-z0-9]", "_", (urllib.parse.urlsplit(url).hostname or "x").lower()) + ".json")
 def _get_json(url, timeout=25):
     """a library's answer as a dict, kept a day. When a library says "too many requests, come back in N seconds" with a long N (its daily limit),

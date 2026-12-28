@@ -1,7 +1,7 @@
 # Free check of the Minecraft short split by role: engine/build_split.py and engine/flow_tools_short.py. No model, no game, no net, nothing heard; Windows' temp folder.
 #   python tools/test_short.py
 import json, os, shutil, sys, tempfile, types
-HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); BOX = tempfile.mkdtemp(prefix="test_short_"); os.environ.update(APP_NOTE=os.path.join(BOX, "app.json"), SKILLS_HOME=os.path.join(BOX, "skills"), FLOW_STAND_IN=os.path.join(BOX, "answers.json")); json.dump({}, open(os.environ["FLOW_STAND_IN"], "w")); sys.path.insert(0, os.path.join(APP, "engine")); sys.stdout.reconfigure(encoding="utf-8")
+HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); BOX = tempfile.mkdtemp(prefix="test_short_"); os.environ.update(APP_NOTE=os.path.join(BOX, "app.json"), WORKSPACE=os.path.join(BOX, "workspace"), FLOW_STAND_IN=os.path.join(BOX, "answers.json")); json.dump({}, open(os.environ["FLOW_STAND_IN"], "w")); sys.path.insert(0, os.path.join(APP, "engine")); sys.stdout.reconfigure(encoding="utf-8")
 import flow_skill as FS, flow_tools as T, flow_tools_mc as M, flow_tools_short as S, build_from_reference as B, build_split as BS
 ok = bad = 0
 def t(name, good, more=""):

@@ -482,7 +482,7 @@ def more():
     tell({"type": "flow_skill", "name": n})
 add(Video("projects/video_6", "Video 6", "Among Us Short")); add(Video("projects/video_5", "Video 5", "Among Us Short", "shorter hook", True)); add(Video("projects/video_4", "Video 4", "Among Us Short", done=True)); add(Video("projects/video_3", "Video 3", "Among Us Short", done=True))
 add(Video("projects/mandarin_2", "Video 2", "Slow Mandarin story", done=True)); add(Video("projects/mandarin_1", "Video 1", "Slow Mandarin story", done=True)); add(Video("projects/old_test", "A first test", None))
-SHOWN = None; SETTINGS = {"out": "D:/Finished videos", "theme": "dark", "accent": "clay", "text": "normal", "tell": False, "phone": False, "small": True, "resume": True, "awake": True, "guard": 30, "credits_per_dollar": 1000, "voice_key": {"path": "", "there": False, "default": True}, "lead_model": "sonnet", "phone_door": {"on": False, "lead": "Lead"}}
+SHOWN = None; SETTINGS = {"theme": "dark", "accent": "clay", "text": "normal", "tell": False, "phone": False, "small": True, "resume": True, "awake": True, "guard": 30, "credits_per_dollar": 1000, "voice_key": {"path": "", "there": False, "default": True}, "lead_model": "sonnet", "phone_door": {"on": False, "lead": "Lead"}}
 LEAD = []
 def lead(): return {"name": SETTINGS["phone_door"]["lead"], "state": "idle", "now": "1 thing waits for you", "busy": False, "lines": [{**x, **({} if n == len(LEAD) - 1 else {"choices": []})} for n, x in enumerate(LEAD)]}
 def video(n):
