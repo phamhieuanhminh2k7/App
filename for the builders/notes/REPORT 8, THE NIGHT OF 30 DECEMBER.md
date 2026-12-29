@@ -1,11 +1,46 @@
-# The night of 30 December 2026: the log as it was written (not finished yet)
+# Report 8: the night of 30 December 2026
 
-Films: D:/App data/Trying out/structure data/Workspace/Projects (Among us; Minecraft shorts), the test film in Trying out/simple data. Do not remove these copies before the films are saved.
+His list: fix the structure, let the app end what hangs, then one "Among us" video with his real footage and three new Minecraft videos, without waiting for his yes.
 
-1. Send while files still load: Enter does nothing and says nothing; the message has to be sent again.
-1b. Repaired: sent while files load, it goes by itself when they are in; a message could also leave without its last file.
+## The videos (all in his workspace)
+| Video | Project | Length | Credits |
+|---|---|---|---|
+| What If ONE Letter Changed EVERYTHING In Minecraft? (the test video, "First video") | Minecraft shorts | 0:54 | 42,911 |
+| What If Every Carrot DOUBLED This Pig? | Minecraft shorts | 0:55 | 29,626 |
+| What If Your Minecraft Map Controlled The World? | Minecraft shorts | 0:57 | 32,889 |
+| What If Your Shadow Was REAL In Minecraft? | Minecraft shorts | 0:58 | 33,888 |
+| Green Won the Vote And Lost the Game ("The Engineer's Case") | Among us | 2:52 | 22,205 |
 
-# Night of 30 December (his list "TONIGHT, WHILE I AM AWAY")
+Looked at: 48 stills of each Minecraft video, 96 of "Among us". Measured: loudness, black, frozen and silent places. The four new ones were also heard by transcript. Nobody has watched them in motion or listened to them.
+
+## Fixed in the app (his app has all of it)
+1. The structure stands once, in his words (`engine/kinds/structure.md`); the app refuses a workflow that breaks it. Code puts the video together (`together.py`).
+2. The app ends what hangs (`hangs.py`). In the four new videos nothing hung, so it was proven only by its checks (programs that really hang), not in a real run.
+3. The Allocator named its cut recording in a line "file:", so nothing would have lain under the animations. Such a thing goes back to the agent now, with the reason.
+4. The Animation agent named the whole cut again among its pieces: it would have hidden all 64 effects. What the Assignments lay is not laid twice any more.
+5. White flashes and signs would have been hidden under the pictures of an agent working side by side. See-through pieces lie on top now.
+
+## Not fixed, he decides
+1. "Among us": the loudest moment of the sound goes to +0.5 dB; the app aims at -1.2. It does not measure again after the last encoding.
+2. The voice is slow when a little is changed: all of it is listened to again. 37 minutes for the "Among us" voice.
+3. Videos of one project share the animator's workshop, so they are animated one after the other. A minute of Minecraft takes the animator an hour and more.
+4. Starting a video by an empty "give" (only possible without the page) blocks its recording.
+5. `test_workspace.py` fails now and then at "Held.mp4", in the unchanged app too. `test_phone_page` fails under heavy load, alone it is green. Some old checks cannot run on this PC, files are missing.
+6. Rights: nearly all sounds and much of the Minecraft music come from YouTube with unknown rights; the faces in "Among us" are from Death Note; its music (Kevin MacLeod) needs the credit line that stands in the change log of Side things.
+7. To listen to: "slap" at 12.4 s and "Hi" at 52.7 s in the shadow video, "nobody move" at 19 s in the map video: the transcript heard other words.
+8. The test video was made on the old chain. Its page shows the agents of the new workflow as not begun, and not the film; the film lies in its folder `Finished`. Start there would make it anew.
+
+## Done without being asked
+1. Approved in his place: the script and the Assignments of "Among us", the Assignments of the three Minecraft videos (the third by a small program, read afterwards).
+2. Gave no subjects for the three Minecraft videos: the writer chose them.
+3. Set the size of the new Minecraft videos to 1080 x 1920; the test video is 1440 x 2560.
+4. Moved the finished projects into his workspace with the animator's mod and notes, the three example videos into the memory beside the Minecraft project's chat, and brought his "Among us" project back onto the structure. As it was before: `D:\App data\Trying out\bring\his Among us before`, and Earlier workflows.
+5. Three repairs more than the two he named (3 to 5 above), because they would have spoiled the video.
+6. Started a copy of the app on the address of his own app by mistake, for two minutes, while his was closed.
+7. Left the copies `structure` and `simple` in `D:\App data\Trying out` until he has seen the videos. They can go then.
+
+## The log as it was written
+### Night of 30 December (his list "TONIGHT, WHILE I AM AWAY")
 - He asked: 1 structure, 2 the app ends what hangs; then 3 one Among us video with D:\Recording 2026-12-29 213748.mp4, 4 three new Minecraft videos. No waiting for his yes. Morning: videos, problems+fixes, anything not asked. Then shut down the PC.
 - My own first start of the copy's app took the address his app uses (8770) for two minutes; moved to 8834.
 - Both fixes in his app 00:42 (99069dec). His "Among us" back on the structure (back.py), earlier one kept; the 2 scripts lie with the project's chat (given).
@@ -38,3 +73,6 @@ Films: D:/App data/Trying out/structure data/Workspace/Projects (Among us; Minec
   - Faces at 123.5 (partly covers Banana's close shot), blur in the laugh 167.2: left by the agents.
 - 03:14 the usage limit of the plan is reached (free again 03:50). The app holds Minecraft videos 2 and 3 and should go on by itself then. PC not shut down: the work is not finished.
 - LEFT: Minecraft 2 (animator at work), Minecraft 3 (waits for the animator); check and send both; full-size films from the copy into his workspace; REPORT 8 in plain form; then shut down the PC.
+- 05:47 NEW MINECRAFT VIDEO 2 (map) FINISHED: 56.8 s, 1080x1920, 60 fps, 32,889 credits, -14.0 LUFS, peak -0.9; no black/silent place, one still of 0.4 s at 35 s (the map table). 48 stills looked at, every word heard ("nobody move" is heard as "moved"). Small copy sent. After the usage limit (03:14 to 03:50) the app went on by itself, as it should.
+- 05:50 NEW MINECRAFT VIDEO 3 (shadow) FINISHED: 57.9 s, 1080x1920, 60 fps, about 33,900 credits, -14.0 LUFS, peak -1.0; no black, silent or frozen place. 48 stills looked at. Heard: all words, but "slap" (12.4 s) is heard as "slot" and "Hi" (52.7 s) as "Bye"/"Tie": he should listen there. Small copy sent.
+- 06:00 the finished projects moved into his workspace (his app closed): "Minecraft shorts" (4 videos, mod, notes, materials) and "Among us" (the video, footage, workshops). Checked: 5 videos, no missing path, workflows signed and on the structure, the agents' talks came along. What his "Among us" was before: Trying out\bring\his Among us before.

@@ -111,6 +111,7 @@ The owner's app for making videos with agents, on this PC (a Python server and p
 - **"Among us"** has nine such agents since then: the knowledge of its skills stayed, the kit of drawn pieces and the Finder are out (the old workflow: Files, Earlier workflows). Assignments and script still wait for his yes. Side things lays headline, faces, music and sounds.
 - **The voice key** lies in `D:\App data\Memory\google_voice_key.txt` (`voice.DEFAULT_KEY_FILE`).
 - **YouTube** refuses downloads from this PC ("confirm you're not a bot"): not gone around. He gives such videos as files.
+- **The night of 30 December** (`for the builders/notes/REPORT 8, THE NIGHT OF 30 DECEMBER.md`): five videos made in the app, now in his workspace (`Minecraft shorts`: four, with the animator's mod and notes in `Code\animator`; `Among us`: "The Engineer's Case"). He has judged none yet; what is open stands in the report.
 - **He wants to run Minecraft himself, as a user**: nothing about it is prepared from outside, the old Minecraft tools are not used, what goes wrong is noted and repaired afterwards.
 - Checks: `test_structure.py` (39), `test_hangs.py` (10), `test_hands.py` (32), `test_chat_page.mjs` (21).
 
