@@ -1,5 +1,5 @@
 # The page "Files" of a project: everything that lies in it, how much room it takes, and what he can do with it there.
-#   recordings (footage.py) with the videos that use them, the materials, the finished videos the workflow was made from, the workflows before this one
+#   recordings (footage.py) with the videos that use them, the materials, the workflows before this one
 #   what he clears or throws away goes to the trash of the workspace (engine/desk.py, put_file): the room is free when it is emptied there
 import os, sys, glob, time, hashlib, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
@@ -14,7 +14,7 @@ def room(project, fresh=False):
     """how much of the disk a project takes, by its parts"""
     had = _room.get(project)
     if had and not fresh and time.time() - had[0] < 60: return had[1]
-    top = places.project(project); part = {"Footage/Raw": "recordings", "Footage/Analysis": "analysis", places.VIDEOS: "videos", places.REFERENCES: "references", places.FIXED: "materials"}; out = dict.fromkeys([*part.values(), "workflow"], 0)
+    top = places.project(project); part = {"Footage/Raw": "recordings", "Footage/Analysis": "analysis", places.VIDEOS: "videos", places.FIXED: "materials"}; out = dict.fromkeys([*part.values(), "workflow"], 0)
     for x in os.listdir(top) if os.path.isdir(top) else []:
         if x == "Footage":
             for y in ("Raw", "Analysis"): out[part[f"Footage/{y}"]] += size(os.path.join(top, x, y))
@@ -31,14 +31,14 @@ SOURCES = "sources.json"                                                       #
 def earlier(project):
     out = []
     for f in sorted(glob.glob(places.project(glob.escape(project), places.EARLIER, "*.flow")), key=os.path.getmtime, reverse=True):
-        d = safe.read_json(f, {}) or {}; out.append({"file": os.path.basename(f), "at": os.path.getmtime(f), "agents": len(d.get("agents") or []), "names": [str(a.get("name") or "") for a in d.get("agents") or []][:30]})
+        d = safe.read_json(f, {}) or {}; out.append({"file": os.path.basename(f), "at": os.path.getmtime(f), "agents": len(d.get("agents") or []), "from": str(d.get("made_from") or ""), "names": [str(a.get("name") or "") for a in d.get("agents") or []][:30]})
     return out
 def view(flows, project):
     n = FS.read(project)["name"]; C = F.cards(n); U = F.used(n); state = {v["name"]: v["state"] for v in flows.videos()}
     vid = lambda d: {"name": f"projects/{os.path.basename(d)}", "title": title(d), "state": state.get(f"projects/{os.path.basename(d)}", "")}
     R = [{"id": c["name"], "name": os.path.basename(F.path(c)), "seconds": c.get("seconds"), "size": c.get("size") or 0, "state": F.state(c), "added": c.get("added") or "", "what": c.get("what") or "", "outside": F.path(c).replace("\\", "/") if c.get("at") else "", "analysis": [a["what"] for a in c.get("analysis") or []], "videos": [vid(d) for d in U.get(c["name"], [])]} for c in C]
-    import take_apart, finds
-    return {"files": {"project": n, "room": room(n, True), "recordings": sorted(R, key=lambda x: x["added"]), "materials": materials(n), "finds": {"used": round(finds.used(n) * 1e6), "allow": finds.allowed(n)}, "references": flows.aparts.all(n), "earlier": earlier(n), "agents": len(FS.read(n)["agents"])}}
+    import finds; w = FS.read(n)
+    return {"files": {"project": n, "room": room(n, True), "recordings": sorted(R, key=lambda x: x["added"]), "materials": materials(n), "finds": {"used": round(finds.used(n) * 1e6), "allow": finds.allowed(n)}, "earlier": earlier(n), "agents": len(w["agents"]), "from": str(w.get("made_from") or "")}}
 def thing(project, what, i, state_dir):
     """the picture of a thing on that page -> its file, or None. Never a path from outside"""
     n = FS.read(project)["name"]

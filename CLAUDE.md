@@ -1,7 +1,7 @@
 # The video app (`D:\App`)
 
 Read this instead of reading the app. Keep it current: when you change something it describes, change the line here in the
-same piece of work, and move the date. Last brought up to date: 2026-12-29 (a workflow is split by kind of work and fills his seats; every project is complete by itself; ONE app, `D:\App`, and ONE data folder, `D:\App data`; chats change the app in a temporary copy; the old workflows are out). Lines about days before that tell of the app as it was then: a path in them that begins with `skills\`, `projects\` or `cache\` is an OLD one (see "Where things lie").
+same piece of work, and move the date. Last brought up to date: 2026-12-29 (a reference video is not kept any more; a workflow is split by kind of work and fills his seats; every project is complete by itself; ONE app, `D:\App`, and ONE data folder, `D:\App data`; chats change the app in a temporary copy; the old workflows are out). Lines about days before that tell of the app as it was then: a path in them that begins with `skills\`, `projects\` or `cache\` is an OLD one (see "Where things lie").
 
 The owner is not a programmer: plain words, short, results as pictures. He designs the app; discuss before big building.
 **If you are Claude talking with the owner, read `USER.md` beside this file (a short index) and the three files it names under `for the builders/the owner/` before you answer him or design anything**:
@@ -33,15 +33,15 @@ It is for you, not for the agents of the app: never put it into a skill, a workf
 | In `Projects\<Project>\` | |
 |---|---|
 | `workflow.flow` | the agents and their texts, signed by this PC; the ones before it: `Earlier workflows\` |
-| `Reference videos\<title>\` | a finished video the workflow was made from, with all that was found in it (`engine/take_apart.py`) |
+| `made from.json` | which finished video was given, by its NAME only, and what making the workflow cost. **Nothing of a reference video lies in a project** (his word, 29 December 2026, evening; `for the builders/notes/REPORT 4, REFERENCE VIDEOS.md`) |
 | `Footage\Raw\` | the recordings. He may rename and move them: a card knows its file by its content |
 | `Footage\Analysis\<name>\` | `card.json` (which raw file, how long) and what was found in it. Given twice it is there once, analysed once (`engine/footage.py`) |
 | `Materials\` | stickers, memes, music, fonts of this project |
 | `Code\`, `Shelf\` | tools and checks of this workflow only (`engine/own_code.py`); what its videos built for the next ones |
 | `Videos\<video>\` | `Given\` (from him), `Made\` (the agents' things, version by version), `Finished\` (the film), and the video's own files |
 | `What is here.md` | one line for each recording and material. An agent gets it as the give `workspace_list`; the code tool `workspace_take` fetches what it names; `footage_describe` writes on a card |
-- **The page Files** (`#files/<project>`; button on the project's page and in its row): the room it takes, which recording belongs to which video, a missing one and "Show where it is...", clearing, materials, reference videos, earlier workflows. `preview/place_files.ts`, `engine/project_files.py`.
-- **Export** carries workflow, skills, own code, materials and the shelf; never recordings, videos or reference videos (`engine/desk.py`).
+- **The page Files** (`#files/<project>`; button on the project's page and in its row): the room it takes, which recording belongs to which video, a missing one and "Show where it is...", clearing, materials, earlier workflows, and the name of the video each workflow was made from (`made_from` in the workflow file, not exported). `preview/place_files.ts`, `engine/project_files.py`.
+- **Export** carries workflow, skills, own code, materials and the shelf; never recordings or videos (`engine/desk.py`).
 - `Trash\` beside the projects: what he threw away or cleared.
 - What lay beside the projects before is brought in at a start (`engine/by_project.py`); what belongs to nobody stays and is told by `by_project.left()`.
 - The folder's name IS the project's name, the folder a video lies in says whose it is. In the code a video is still called `projects/<its folder>` everywhere; `places.at()` finds it.
@@ -87,6 +87,7 @@ He gives a finished video (a file), watches it being taken apart, and a workflow
 - **The kit** (`engine\kit.py`; `Code\kit\<date>\` in the project, so an earlier workflow keeps its own and an export carries it): what comes back in every video, built once. `kit.json` (the look, windows, camera, captions by rule, music by rule, each piece with its slots), `world.js` (figures, places, light: drawn first, all pieces are built with it), a `.js` and pictures for each piece. A Sonnet draws each piece, code runs it filled as a rule and as full as it goes. In a run nobody draws: a maker writes lines (which piece, when, its slots filled), code lays, films, measures and says what lies on what.
 - **The maker**: `engine\flow_maker.py`, ONE Opus, the chat of the page. What it knows: `engine\kinds\maker\skill.md` and `form.md`. Its tools: `found`, `stills`, `closer`, `make_workflow` (the orders for the kit), `write_skill`, `kit` (looks at the pieces), `mend_piece`. Code refuses a skill that holds words of the one video. "Draw what is missing" on an agent draws only pieces that are not there.
 - **Texts all such workflows share**: `engine\kinds\seats\` (the form of each seat's answer, the reviewer, how a piece and the world are drawn; `stage.js` = the page a film is played on). The tools: `flow_tools_seats.py` (`seat_...`).
+- **The reference video is looked at once and not kept**: the page hands over a copy (a browser does not say where a file lies), it lies in the memory (`taken apart\<print of the film>\`) while it is looked at and goes when that is done; the film he gave is never touched. What was found stays there small (about 11 MB for three minutes: three pictures a second, 800 points), known again by the film's content in every project, never paid twice; he clears it in Settings, General, "Found in finished videos" (`flow/aparts`). Then the workflow and its name stay; to make it anew he gives the video again. What lay in projects before is brought there at a start or out of the trash (`take_apart.bring`): a copy goes only when the same film lies in `References\`, else it is laid there.
 - **Taking apart**: `engine\take_apart.py`. Code measures (words, cuts, movement, sound), Sonnet watchers answer five questions on four stretches at once, Sonnet readers read one layer over the whole video. Everything goes to the page as it comes (event `apart`, routes `flow/apart`, `/apart/still`, `/apart/video`; the upload carries `X-Reference`). Sound is only measured and says so.
 - It starts by itself when the project has no agents; else he presses "Make the workflow anew" (the old one: Files, Earlier workflows, "Bring back").
 - For checks only: `FILM_SILENT=1` lets the voice step give the words their seconds without any sound.
@@ -236,7 +237,7 @@ Every check works in a folder of its own (Windows' temp folder) and deletes noth
 `test_place_activity.mjs` 32, `test_place_notifications.mjs` 37, `test_place_profile.mjs` 33, `test_place_projects.mjs` 43 (rows), `test_place_first_video.mjs` 19 (a new PC, first screen to finished run).
 - **New on 28 December**: `test_workspace.py` 55 (the three places, a project complete by itself, the page Files: renamed, moved, missing, cleared; a recording analysed once, three videos at once, a rename, a move to another PC, a project's own code, nothing written into the app).
 - **New for the one app**: `test_one_app.py` 25 (a chat changes the app while it is open; the data folder moves; a minute and a half).
-- **New for the page that makes a workflow**: `test_seats.py` 83 (kit, seats, film and Finder with stand-in models and a stand-in library, really filmed), `test_layered.py` 31 (the way before), `test_apart_page.mjs` 24 (the page from the drop to the opened agent).
+- **New for the page that makes a workflow**: `test_reference.py` 31 (what becomes of a finished video: no copy stays, known again, broken off, cleared, brought over from before), `test_seats.py` 83 (kit, seats, film and Finder with stand-in models and a stand-in library, really filmed), `test_layered.py` 31 (the way before), `test_apart_page.mjs` 35 (the page from the drop to the opened agent, Files, clearing in Settings).
 - **New on 25 December**, run one by one: `test_short.py` 51 (Minecraft shorts), `test_bench_talk.py` 18, `test_bench_split.py` 14, `test_grow.py` 69 (store, shadow, switch), `test_block.py` 64, `test_block_design.py` 79,
   `test_build_from_reference.py` 24, `test_build_add_agent.py` 36, `test_watch_reference.py` 18, `test_supplier.py` 34 (GPT), `test_studio.py` 30, `test_resources.py` 70, `test_bench.py` 20.
   At 20:20 two of them were red while other leads were changing the workbench: `test_bench.py` breaks off, `test_bench_split.py` 13 of 14. `test_sound.py` 123 of 124: `test_bench_talk.py` makes a sine tone for its test film, which the rules forbid. A whole `check_all.py` was NOT run on this day.
@@ -263,6 +264,6 @@ and `example\i_solved_it`, which lie only on the first PC (`D:\Claude\App`); on 
 - `D:\Claude\Among us (2)` is read only.
 - Heavy jobs (renders, stills, speech-to-text) go through the engine's line (`python engine\safe.py` shows it). Memory and graphics memory stay under 80%,
   the processor too: ffmpeg `-threads 6`. The fine cut-out model takes 14 GB on the card: only on the processor, or alone.
-- Other people's video, sound and stills lie only in `D:\App data\` (a project's `Reference videos\` and `Materials\`, `References\`, `Old things\`), never in this folder, in git, in a skill or a report.
+- Other people's video, sound and stills lie only in `D:\App data\` (a project's `Materials\`, `References\`, `Memory\taken apart\`, `Old things\`), never in this folder, in git, in a skill or a report.
 - **Git: commit, but NEVER push to GitHub unless he tells you to in that moment** (his word, 28 December 2026, night; the older line that allowed it is gone). Stop only programs you started. **The repository on GitHub is PUBLIC** (seen 28 December).
 - Never say the sound is good: measure it, and listen by transcript.

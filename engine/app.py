@@ -720,22 +720,28 @@ class Answer(BaseHTTPRequestHandler):
         x = a.flows.aparts.of(q.get("name", ""))
         if what == "still" and x: return self.give(x.still(float(q.get("t") or 0), int(q.get("w") or 0)), "image/jpeg", True)
         if what != "video" or not x or not os.path.isfile(x.file()): return self.give(b"", "text/plain", code=404)
-        self.piece(x.file())
+        self.piece(x.file(), held=False)                                      # the copy goes as soon as it was looked at: a player that waits must not hold it
     def made(self, a, q):
         """a film or a picture that an agent of a workflow made: the file of one version of a resource, never a path from outside"""
         try: f = a.flows.made_file(q.get("name", ""), q.get("id", ""), int(q.get("v") or 0), int(q.get("n") or 0))
         except (ValueError, check.Refused): f = None
         if not f: return self.give(b"", "text/plain", code=404)
         self.piece(f)
-    def piece(self, path):
+    def piece(self, path, held=True):
         n = os.path.getsize(path); m = re.fullmatch(r"bytes=(\d*)-(\d*)", self.headers.get("Range", "")); lo, hi = 0, n - 1      # a player asks for pieces, so that it can jump
         if m and (m[1] or m[2]): lo, hi = (int(m[1]), min(n - 1, int(m[2] or n - 1))) if m[1] else (max(0, n - int(m[2])), n - 1)
         if lo > hi: return self.give(b"", "text/plain", code=416)
         self.send_response(206 if m else 200); end = path.rsplit(".", 1)[-1].lower()
         for k, v in (("Content-Type", {"webm": "video/webm", "mov": "video/quicktime", "jpg": "image/jpeg", "jpeg": "image/jpeg", "png": "image/png", "gif": "image/gif", "webp": "image/webp", "bmp": "image/bmp"}.get(end, "video/mp4")), ("Content-Length", str(hi - lo + 1)), ("Accept-Ranges", "bytes"), ("Cache-Control", "no-store"), *([("Content-Range", f"bytes {lo}-{hi}/{n}")] if m else [])): self.send_header(k, v)
         self.end_headers()
+        left = hi - lo + 1
+        while not held and left > 0:
+            with open(path, "rb") as f: f.seek(hi - left + 1); b = f.read(min(left, 1 << 18))
+            if not b: return
+            self.wfile.write(b); left -= len(b)
+        if left <= 0: return
         with open(path, "rb") as f:
-            f.seek(lo); left = hi - lo + 1
+            f.seek(lo)
             while left > 0 and (b := f.read(min(left, 1 << 18))): self.wfile.write(b); left -= len(b)
     def events(self):
         a = self.app; q = queue.Queue(); self.send_response(200); self.send_header("Content-Type", "text/event-stream"); self.send_header("Cache-Control", "no-store"); self.send_header("Connection", "close"); self.end_headers(); self.close_connection = True

@@ -55,10 +55,19 @@ const dot = (good: boolean) => make("span", `dot ${good ? "made" : "bad"}`), whe
 type Door = { on: boolean; address: string; code: string; until: number; page: string; pages: string[]; lead: string; problem: string; link?: { relay: string; connected: boolean; since: number; problem: string; open: string; key: string }; phones: { id: string; name: string; at: number; seen: number }[] };
 const door = () => (S.phone_door ?? {}) as Partial<Door>, hand = async (body: object) => { const a = await post("phone", body); if (a?.phone) settings({ phone_door: a.phone }); return !!a?.phone; };
 
+type Kept = { title: string; size: number };
+/** what the app remembers of finished videos that were taken apart: never the films themselves */
+async function foundIn(to: HTMLElement, had?: Kept[]) {
+  const L: Kept[] = had ?? await fetch("/flow/aparts").then(r => r.ok ? r.json() : { kept: [] }, () => ({ kept: [] })).then(a => a.kept ?? []), n = L.reduce((x, k) => x + k.size, 0), names = L.map(k => k.title).join("\n"), w = value(L.length ? `${L.length} video${L.length === 1 ? "" : "s"}, ${room(n)}` : ""); w.firstElementChild!.className = "said"; (w.firstElementChild as HTMLElement).title = names; w.id = "keptfound";
+  if (L.length) w.append(button("Clear", async () => { if (!await question("Clear what was found in finished videos?", `${L.map(k => k.title).join(", ")}. The workflows made from them stay. To make one anew, give the video again: it is analysed and paid once more.`, "Clear")) return; const a = await post("flow/aparts", { do: "clear" }); if (a?.kept) void foundIn(to, a.kept); }, "Clear what was found in finished videos"));
+  to.replaceChildren(row("Found in finished videos", w));
+}
+
 // ---------- the parts ----------
 function general(to: HTMLElement) {
   const m = S.moving as { to: string; done: number; all: number } | null, open = button("Open", () => void post("reveal", { data: true }), "Open the folder with your data");
-  group(to, "Your data", row("Folder", m ? said(value(`${room(m.done)} of ${room(m.all)} moved to ${m.to}`)) : value(S.data ?? "", open, button("Move...", () => void move(), "Move your data"))));
+  const kept = make("div"); void foundIn(kept);
+  group(to, "Your data", row("Folder", m ? said(value(`${room(m.done)} of ${room(m.all)} moved to ${m.to}`)) : value(S.data ?? "", open, button("Move...", () => void move(), "Move your data"))), kept);
   group(to, "Work", row("Stop a job at", choose([[0, "Never"], [15, "15%"], [30, "30%"], [50, "50%"]], S.guard ?? 0, v => void change("guard", v), t => `Stop a job at: ${t}`)),
     toggle("resume", "Go on after the limit resets"), toggle("small", "Light memory"), toggle("awake", "Keep the PC awake"), toggle("tell", "Windows messages"));
   group(to, "Records", row("History", button("Show", () => { location.hash = "history"; }, "Show the history")), row("Logs", button("Open", () => void post("logs", {}), "Open the logs")));

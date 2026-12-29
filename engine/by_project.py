@@ -1,4 +1,4 @@
-# FROM THE DAYS BEFORE 29 DECEMBER 2026: footage and materials lay beside the projects, the finished videos a workflow was made from in the app's memory.
+# FROM THE DAYS BEFORE 29 DECEMBER 2026: footage and materials lay beside the projects, the workflows before in the app's memory.
 # At a start each thing goes into the project it belongs to: moved by a rename or, when several projects use it, laid into each. What belongs to no project, or
 # cannot be told, stays where it lies and is written down (left()): nothing is guessed. Once all is in its project this does nothing.
 import os, re, sys, glob, time, shutil
@@ -12,11 +12,8 @@ def _empty(d):
         except OSError: pass
 def bring():
     import workspace
-    did = []; s = places.space(); names = {p.lower(): p for p in places.projects()}
-    for d in sorted(glob.glob(os.path.join(glob.escape(places.STATE), "taken apart", "*"))):      # the videos that were taken apart
-        a = safe.read_json(os.path.join(d, "apart.json"), {}) or {}; p = names.get(str(a.get("project")).lower())
-        if not p: continue
-        import take_apart; to = take_apart.folder_for(p, (a.get("video") or {}).get("title") or ""); os.makedirs(os.path.dirname(to), exist_ok=True); workspace.shift(d, to); did.append(f"the finished video \"{os.path.basename(to)}\" lies in {p} now")
+    did = []; s = places.space()
+    import take_apart; did += take_apart.bring()                                 # the finished videos a workflow was made from: no copy of them is kept
     import flow_skill as FS
     for d in glob.glob(os.path.join(glob.escape(places.STATE), "workflows before", "*")):
         P = [p for p in places.projects() if FS.slug(p) == os.path.basename(d)]
@@ -35,7 +32,7 @@ def bring():
             F.write({**c, "project": p, "name": name, "file": F.rel(p, to), "size": os.path.getsize(to)}); here = places.project(p)
             workspace.follow(here, os.path.join(d, "Analysis"), F.home(p, name)); workspace.follow(here, f, to); did.append(f"the recording \"{n}\" lies in {p} now")
         os.remove(os.path.join(d, "card.json")); _empty(d)
-    for d in (top, os.path.join(s, "Materials"), os.path.join(places.STATE, "taken apart"), os.path.join(places.STATE, "workflows before")): _empty(d)
+    for d in (top, os.path.join(s, "Materials"), os.path.join(places.STATE, "workflows before")): _empty(d)
     if os.path.isfile(f := os.path.join(s, workspace.LIST)): os.remove(f)      # the list lies in each project now
     return did
 def _text(d):
@@ -47,4 +44,4 @@ def _text(d):
     return "\n".join(out)
 def left():
     """what lies there still and belongs to no project -> [its path]"""
-    return [f.replace("\\", "/") for d in (os.path.join(places.space(), "Footage"), os.path.join(places.space(), "Materials"), os.path.join(places.STATE, "taken apart"), os.path.join(places.STATE, "workflows before")) for f in sorted(glob.glob(os.path.join(glob.escape(d), "*")))]
+    return [f.replace("\\", "/") for d in (os.path.join(places.space(), "Footage"), os.path.join(places.space(), "Materials"), os.path.join(places.STATE, "workflows before")) for f in sorted(glob.glob(os.path.join(glob.escape(d), "*")))]

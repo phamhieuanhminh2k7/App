@@ -39,8 +39,24 @@ def keep_stills(video, info, folder):
     subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-threads", "6", "-i", video, "-vf", f"fps={STILLS},scale={w}:{h}", "-q:v", "3", os.path.join(d, "%05d.jpg")], capture_output=True, check=True, creationflags=NO_WINDOW)
 
 def still(folder, t):
-    n = still.many.get(folder) or still.many.setdefault(folder, len(glob.glob(os.path.join(folder, "stills", "*.jpg"))))
-    return Image.open(os.path.join(folder, "stills", f"{min(n, max(1, int(t * STILLS + 0.5) + 1)):05d}.jpg")).convert("RGB")
+    """the picture at that second, or the nearest one that is kept (once a video is taken apart only a few a second are: small_stills)"""
+    n = int(t * STILLS + 0.5) + 1
+    for k in range(6):
+        N = still.many.get(folder) or still.many.setdefault(folder, sorted((int(m[1]), x) for x in os.listdir(os.path.join(folder, "stills")) if (m := re.match(r"(\d+)\.(?:jpg|webp)$", x))))
+        try: return Image.open(os.path.join(folder, "stills", min(N, key=lambda x: abs(x[0] - n))[1])).convert("RGB")
+        except (FileNotFoundError, PermissionError):                            # they are being made small at this moment
+            still.many.pop(folder, None)
+            if k == 5: raise
+            time.sleep(.1)
+def small_stills(folder, a_second=3, long=800):
+    """what is kept of the pictures once everything was found: fewer and smaller, enough to look at a moment again"""
+    d, to = os.path.join(folder, "stills"), os.path.join(folder, "stills small"); shutil.rmtree(to, ignore_errors=True); F = {int(os.path.basename(f)[:-4]): f for f in glob.glob(os.path.join(glob.escape(d), "*.jpg"))}
+    if not F: return
+    os.makedirs(to); want = {int(k * STILLS / a_second + .5) + 1 for k in range(int(max(F) / STILLS * a_second) + 1)} | {max(F)}
+    def one(n):
+        with Image.open(F[n]) as im: im = im.convert("RGB"); im.thumbnail((long, long)); im.save(os.path.join(to, f"{n:05d}.webp"), quality=72, method=2)
+    with ThreadPoolExecutor(4) as X: list(X.map(one, [n for n in F if n in want]))
+    old = os.path.join(folder, "stills old"); shutil.rmtree(old, ignore_errors=True); os.rename(d, old); os.rename(to, d); still.many.pop(folder, None); shutil.rmtree(old, ignore_errors=True)
 still.many = {}
 
 def changes(F, fps):

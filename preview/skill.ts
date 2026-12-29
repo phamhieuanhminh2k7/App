@@ -21,7 +21,7 @@ export async function open(n: string) {
   const other = n !== name, mine = ++round; name = n; if (other) { S = null; G.sel = ""; G.set(null); T.project = n; T.has = false; T.maker = ""; T.set(null); wide = false; took({ busy: false, now: "", can_stop: false }); el("talklines").replaceChildren(); box(); mode(); }
   const get = async (u: string) => { const r = await fetch(`/flow/${u}?name=${encodeURIComponent(n)}`); if (!r.ok) throw new Error(await r.text()); return r.json(); };
   try {
-    const [s, a, c] = await Promise.all([get("skill"), get("apart"), get("skill/chat")]); if (mine !== round) return; say(""); T.project = n; take(s.skill); if (other || T.a?.id !== a.apart?.id) T.set(a.apart); took(c.busy ?? busy); if (other) { mode(); G.home(); }
+    const [s, a, c] = await Promise.all([get("skill"), get("apart"), get("skill/chat")]); if (mine !== round) return; say(""); T.project = n; T.from = a.from ?? ""; take(s.skill); if (other || T.a?.id !== a.apart?.id) T.set(a.apart); took(c.busy ?? busy); if (other) { mode(); G.home(); }
     el("talklines").replaceChildren(...(c.lines as Said[]).map(lineOf)); el("talklines").scrollTop = 1e6;
   } catch (e) { if (mine === round) say((e as Error).message || "The app does not answer"); }
 }

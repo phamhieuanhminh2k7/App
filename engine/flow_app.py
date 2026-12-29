@@ -63,9 +63,16 @@ class Flows:
         a = self.aparts.of(project)
         if not a: raise check.Refused("There is no video here yet.")
         if do == "stop": a.stop()
-        elif do == "go": a.start()
+        elif do == "go": self.aparts.go(a)
         else: raise check.Refused("do is stop or go")
         return {"ok": True}
+    def clear_found(self, do):
+        """Settings: what was found in finished videos is cleared. The workflows made from them stay"""
+        if do != "clear": raise check.Refused("do is clear")
+        if any(getattr(c, "making", False) for c in self.chats.values()): raise check.Refused("A workflow is being made from a video. Wait until it is done, or press Stop.")
+        P = list(self.aparts.open); n = self.aparts.clear(); diary.note("flow", event="found cleared", videos=n)
+        for p in P: self.told(p)
+        return {"ok": True, "kept": self.aparts.kept()}
     def taken_apart(self, a):
         """the watchers are done: a project without agents gets its workflow at once; one that has agents waits for the button"""
         if not FS.read(a.project)["agents"]: self.make(a.project)
@@ -102,7 +109,6 @@ class Flows:
             for x in a.get("ids") or []: self.app.desk.put_file(n, "recording", str(x))
         elif do == "throw": self.app.desk.put_file(n, str(a.get("what")), i)
         elif do == "room": self.room(n, a.get("mb"))                         # how much what is found on the internet may take (none: it asks first)
-        elif do == "show": self.aparts.choose(n, i)
         elif do == "bring_back":
             if self.chats.get((n, FS.MAIN, "")) and self.chats[(n, FS.MAIN, "")].at_work(): raise check.Refused("The workflow is being made at this moment. Wait until it is done, or press Stop.")
             flow_maker.bring_back(n, i); self.told(n)
@@ -486,7 +492,8 @@ class Flows:
             if what == "project": return self.project(q.get("name", ""))
             if what == "grow": return {**flow_grow.view(q.get("name", "")), "works": self.grower.works, "wrong": self.grower.wrong}
             if what == "grow/store": return {"text": flow_grow.readable(q.get("name", ""))}
-            if what == "apart": x = self.aparts.of(q.get("name", "")); return {"apart": x.view() if x else None}
+            if what == "apart": n = q.get("name", ""); x = self.aparts.of(n); return {"apart": x.view() if x else None, "from": "" if x or n not in FS.names() else FS.read(n).get("made_from") or take_apart.told(n).get("title") or ""}
+            if what == "aparts": return {"kept": self.aparts.kept()}
             if what == "files": n = FS.read(q.get("name", ""))["name"]; self.look_for(n); return project_files.view(self, n)
             if what == "room": return {"room": {n: project_files.room(n)["total"] for n in FS.names()}}
             if what == "tools": return {"tools": flow_tools.listing(q.get("name") or "")}
@@ -537,6 +544,7 @@ class Flows:
             if what == "tools/fresh":                                          # the code of the studio's tools as it is on the disk now, without closing the app: other videos may be at work in it. What runs at this moment ends with the old code
                 import importlib, flow_tools_studio; importlib.reload(flow_tools_studio); return {"ok": True}
             if what == "apart": return self.apart(name, a.get("do"))
+            if what == "aparts": return self.clear_found(a.get("do"))
             if what == "files": return self.files(a)
             if what == "skill/build": return self.build(name, a)
             if what == "proposal": return self.proposal(name, str(a.get("id") or ""), a.get("do"))

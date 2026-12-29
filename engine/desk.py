@@ -5,7 +5,7 @@
 import os, re, sys, json, glob, time, uuid, stat, shutil, socket, hashlib, platform, threading, contextlib, unicodedata, zipfile
 from datetime import datetime, timezone
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); sys.path.insert(0, HERE); import places
-import check, credits as C, diary, library, safe, flow, standing, project_files, flow_skill as FS, flow_tools, skills as OLD, skills_ui as SU
+import check, credits as C, diary, library, safe, flow, standing, project_files, take_apart, flow_skill as FS, flow_tools, skills as OLD, skills_ui as SU
 Refused = check.Refused; NO = (Refused, ValueError, OSError); ME = {"id": "desk"}
 there = lambda i: places.at(f"projects/{i}")                                  # the folder of a video
 STOPS = ("failed", "file_failed", "stuck", "stopped", "parked")                 # what "Stops and failures" shows
@@ -484,11 +484,6 @@ class Desk:
             elif what == "material":
                 top = places.project(project, places.FIXED); p = os.path.join(top, *i.split("/"))
                 if not i or not safe.inside(p, top) or not os.path.isfile(p): raise Refused("This is not there any more.")
-            elif what == "reference":
-                a = next((a for a in fl.aparts.those(project) if os.path.basename(a.folder) == i), None)
-                if not a: raise Refused("This video is not there any more.")
-                if a.alive: raise Refused("This video is being taken apart. Wait until it is done, or press Stop.")
-                p = a.folder
             else: raise Refused("this cannot go to the trash")
             e = {"id": uuid.uuid4().hex[:12], "what": what, "old": False, "name": i, "title": os.path.basename(p), "project": project, "at": round(time.time(), 2), "moves": [{"from": self.written(p), "in": "0"}], "size": os.path.getsize(p) if os.path.isfile(p) else library.size(p)}; base = os.path.join(places.TRASH, e["id"])
             safe.write_json(os.path.join(base, "about.json"), e)
@@ -516,7 +511,7 @@ class Desk:
             with self.app.flows.guard:
                 self.shift_all(P)
                 for _, b in P: self.app.flows.runs.pop(same(b), None)
-            self.rid(base); places._seen.clear(); e["what"] == "video" and self.follow(e, home); self.after("restore", e)
+            self.rid(base); places._seen.clear(); e["what"] == "video" and self.follow(e, home); e["what"] in ("project", "reference") and take_apart.bring(home if e["what"] == "reference" else e["name"]); self.after("restore", e)
             return {"ok": True, "what": e["what"], **({"video": e["name"]} if e["what"] == "video" else {"project": home if e["what"] in THINGS else e["name"]})}
     @staticmethod
     def home_of(e):

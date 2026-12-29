@@ -1,14 +1,13 @@
 // The page Files of a project (#files/<project>): everything that lies in it and how much room it takes. The recordings with the videos they belong to, the materials,
-// the finished videos the workflow was made from, the workflows before this one. What is cleared goes to the trash. Behind it: engine/project_files.py.
+// the workflows before this one, and by its name the video each was made from. What is cleared goes to the trash. Behind it: engine/project_files.py.
 import type { Given } from "./place.js";
 import { make, menu, choice, question } from "./menu.js";
 import * as list from "./list.js";
 type Vid = { name: string; title: string; state: string };
 type Rec = { id: string; name: string; seconds: number; size: number; state: "here" | "missing" | "cleared"; added: string; what: string; outside: string; analysis: string[]; videos: Vid[] };
 type Mat = { file: string; name: string; kind: string; size: number; at: number; from?: { page?: string; site?: string; for?: string } };
-type Ref = { id: string; title: string; seconds: number; size: number; state: string; given: number; shown: boolean };
-type Old = { file: string; at: number; agents: number; names: string[] };
-type Files = { project: string; room: Record<string, number>; recordings: Rec[]; materials: Mat[]; references: Ref[]; earlier: Old[]; agents: number; finds: { used: number; allow: number | null } };
+type Old = { file: string; at: number; agents: number; names: string[]; from: string };
+type Files = { project: string; room: Record<string, number>; recordings: Rec[]; materials: Mat[]; earlier: Old[]; agents: number; from: string; finds: { used: number; allow: number | null } };
 let g: Given, F: Files | null = null, name = "", busy = "";
 const picked = new Set<string>();
 export const title = () => "Files";
@@ -16,7 +15,7 @@ export const size = (n: number) => n >= 1e9 ? `${(n / 1e9).toFixed(1)} GB` : n >
 const clock = (s: number) => s >= 3600 ? `${Math.floor(s / 3600)}:${String(Math.floor(s % 3600 / 60)).padStart(2, "0")}:${String(Math.floor(s % 60)).padStart(2, "0")}` : `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`, many = (n: number, one: string) => `${n} ${one}${n === 1 ? "" : "s"}`;
 const day = (t: number | string) => { const d = new Date(typeof t === "number" ? t * 1000 : t.replace(" ", "T")); return isNaN(+d) ? "" : d.toLocaleDateString("en-GB", { day: "numeric", month: "short", ...(d.getFullYear() !== new Date().getFullYear() ? { year: "numeric" } : {}) }); };
 const thumb = (of: string, id: string) => `/thing?name=${encodeURIComponent(name)}&of=${of}&id=${encodeURIComponent(id)}`;
-const PARTS: [string, string][] = [["recordings", "Recordings"], ["videos", "Videos"], ["references", "Reference videos"], ["materials", "Materials"], ["analysis", "Analysis"], ["workflow", "Workflow"]];
+const PARTS: [string, string][] = [["recordings", "Recordings"], ["videos", "Videos"], ["materials", "Materials"], ["analysis", "Analysis"], ["workflow", "Workflow"]];
 
 function style() {
   if (document.getElementById("filescss")) return; const s = make("style"); s.id = "filescss"; s.textContent = `
@@ -27,9 +26,10 @@ function style() {
 .mats { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; margin-top: 10px; } .mat1 { position: relative; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; background: var(--card); padding: 0; text-align: left; } .mat1 .pic { width: 100%; height: 86px; object-fit: contain; display: grid; place-items: center; color: var(--faint); background: repeating-conic-gradient(var(--line) 0 25%, transparent 0 50%) 0 0 / 14px 14px; } .mat1 .pic.word { background: var(--back); } .mat1 .cut { display: block; padding: 5px 8px; font-size: 12px; } .mat1 .x { position: absolute; top: 4px; right: 4px; width: 22px; height: 22px; padding: 0; border-radius: 6px; opacity: 0; } .mat1:hover .x, .mat1 .x:focus-visible { opacity: 1; }
 .fline { display: grid; grid-template-columns: minmax(150px, 1fr) 58px 70px 80px 250px; align-items: center; gap: 0 12px; min-height: 38px; padding: 2px 6px; border-radius: 8px; } .fline:hover { background: var(--lift); } .fline .n { text-align: right; color: var(--soft); font-variant-numeric: tabular-nums; } .fline .do { display: flex; align-items: center; gap: 8px; justify-content: flex-end; } .fline button { padding: 2px 10px; border-radius: 6px; font-size: 12.5px; } .fline.old { grid-template-columns: 110px 80px minmax(120px, 1fr) auto; }
 .mat1 .src { display: block; padding: 0 8px 6px; font-size: 11.5px; color: var(--accent); } .finds { display: inline-flex; align-items: center; gap: 8px; }
+.files .from { color: var(--soft); margin: 9px 6px; } .files .from.small { margin: 1px 0 0; font-size: 12px; color: var(--faint); } .fline.old { padding-top: 5px; padding-bottom: 5px; }
 .files.over { outline: 2px dashed var(--accent); outline-offset: 8px; border-radius: 8px; }`; document.head.append(s);
 }
-const COLOURS = ["var(--accent)", "#6ea8fe", "#a68bfa", "#57b583", "#5bbfc8", "var(--line3)"];
+const COLOURS = ["var(--accent)", "#6ea8fe", "#57b583", "#5bbfc8", "var(--line3)"];
 const button = (t: string, run: (b: HTMLButtonElement) => void, cls = "") => { const b = make("button", cls, t) as HTMLButtonElement; b.onclick = () => run(b); return b; };
 async function act(body: object) { const a = await g.post("flow/files", { name, ...body }); if (a?.files) { F = a.files; draw(); } return a; }
 
@@ -74,13 +74,10 @@ function materials(f: Files) {
   }
   d.append(box); return d;
 }
-function references(f: Files) {
-  const d = part("Reference videos", f.references.length ? String(f.references.length) : ""); if (!f.references.length) d.append(make("p", "none", "No reference video yet."));
-  for (const r of f.references) { const l = make("div", "fline"), D = make("div", "do"), t = make("span", "cut", r.title); t.title = r.title; l.dataset.reference = r.id; if (r.shown) D.append(make("span", "faint", "On the project's page")); else D.append(button("Use this one", b => void waits(b, act({ do: "show", id: r.id })))); D.append(button("To the trash", () => void throwAway("reference", r.id, r.title), "quiet")); l.append(t, make("span", "n", clock(r.seconds || 0)), make("span", "n", size(r.size)), make("span", "n", day(r.given)), D); d.append(l); } return d;
-}
+const madeFrom = (n: string) => { const p = make("div", "from cut", `Made from: ${n}`); p.title = n; return p; };
 function workflow(f: Files) {
-  const d = part("Workflow", many(f.agents, "agent")); if (!f.earlier.length) d.append(make("p", "none", "No earlier workflow."));
-  for (const o of f.earlier) { const l = make("div", "fline old"), t = make("span", "cut soft", o.names.join(", ")); t.title = o.names.join("\n"); l.dataset.earlier = o.file; l.append(make("span", "", new Date(o.at * 1000).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })), make("span", "soft", many(o.agents, "agent")), t, button("Bring back", async b => { if (await question("Bring this workflow back?", f.agents ? "The one that stands now is kept here in its place." : "", "Bring it back")) await waits(b, act({ do: "bring_back", id: o.file })); })); d.append(l); } return d;
+  const d = part("Workflow", many(f.agents, "agent")); if (f.from) d.append(madeFrom(f.from)); if (!f.earlier.length) d.append(make("p", "none", "No earlier workflow."));
+  for (const o of f.earlier) { const l = make("div", "fline old"), t = make("span", "cut soft", o.names.join(", ")); t.title = o.names.join("\n"); const cell = make("span", "cut"); t.style.display = "block"; cell.append(t); if (o.from) { const m = madeFrom(o.from); m.classList.add("small"); cell.append(m); } l.dataset.earlier = o.file; l.append(make("span", "", new Date(o.at * 1000).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })), make("span", "soft", many(o.agents, "agent")), cell, button("Bring back", async b => { if (await question("Bring this workflow back?", f.agents ? "The one that stands now is kept here in its place." : "", "Bring it back")) await waits(b, act({ do: "bring_back", id: o.file })); })); d.append(l); } return d;
 }
 async function throwAway(what: string, id: string, t: string) { if (await question(`Move "${t}" to the trash?`, "", "Move to the trash")) await act({ do: "throw", what, id }); }
 async function adding(b: HTMLButtonElement, to: string) { await waits(b, act({ do: "add", to })); }
@@ -97,7 +94,7 @@ async function drop(L: File[], to: string) {
 const status = () => { const s = g.box.querySelector(".arrives"); if (s) s.textContent = busy; };
 function draw() {
   const b = g.box, top = b.parentElement?.parentElement?.scrollTop ?? 0; b.className = "files"; if (!F) { b.replaceChildren(make("p", "none", "This cannot be read now.")); return; }
-  b.replaceChildren(roomOf(F), make("span", "arrives soft", busy), recordings(F), materials(F), references(F), workflow(F)); if (b.parentElement?.parentElement) b.parentElement.parentElement.scrollTop = top;
+  b.replaceChildren(roomOf(F), make("span", "arrives soft", busy), recordings(F), materials(F), workflow(F)); if (b.parentElement?.parentElement) b.parentElement.parentElement.scrollTop = top;
 }
 export async function load() { const n = name, a = await g.get(`flow/files?name=${encodeURIComponent(n)}`); if (n !== name) return; F = a?.files ?? null; if (F) name = F.project; draw(); }
 export async function open(given: Given) {

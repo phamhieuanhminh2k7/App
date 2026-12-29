@@ -43,17 +43,17 @@ def bring_back(name, file):
     with FS._locked(name):
         d = FS.read(name)
         if d["agents"]: set_aside(name)
-        d.update(n); d["branches"] = o.get("branches") or {}; d["shape"] = o.get("shape") or d.get("shape") or FS.SHAPES[0]; FS.write(name, d, "an earlier workflow was brought back")
+        d.update(n); d["branches"] = o.get("branches") or {}; d["shape"] = o.get("shape") or d.get("shape") or FS.SHAPES[0]; d["made_from"] = o.get("made_from") or ""; FS.write(name, d, "an earlier workflow was brought back")
     os.remove(f); return name
-def put(name, k):
+def put(name, k):      # made_from: the video by its name, nothing else of it
     """the seats filled for a kind (k: engine/kit.py) in place of what stood in the project -> (its name, the date of its kit). The old one is kept in the project (Earlier workflows; the page Files brings it back)"""
-    import seats
+    import seats, take_apart
     d = FS.read(name); name = d["name"]; t, n = time.strftime("%Y-%m-%d %H.%M.%S"), 2; i = t
     while os.path.exists(K.folder(name, i)): i = f"{t} {n}"; n += 1
     R, A = laid(*seats.workflow(k, i)); n = {"resources": [{"id": r["id"], **FS.resource(r)} for r in R], "agents": [{"id": a["id"], **FS.agent(a)} for a in A]}; FS.no_circle(FS.check(FS.tidy(n)))
     os.makedirs(K.folder(name, i)); safe.write_json(K.folder(name, i, "kit.json"), k)
     if d["agents"]: set_aside(name)
-    with FS._locked(name): d = FS.read(name); d.update(n); d["branches"] = {}; d["shape"] = k["shape"]; FS.write(name, d, "made from a finished video")
+    with FS._locked(name): d = FS.read(name); d.update(n); d["branches"] = {}; d["shape"] = k["shape"]; d["made_from"] = take_apart.told(name).get("title") or ""; FS.write(name, d, "made from a finished video")
     return name, i
 TAUGHT = ("model", "effort", "examples", "rules", "x", "y")                                      # of an agent: what the project owns. The rest of a seat is the app's
 def renewed(name):

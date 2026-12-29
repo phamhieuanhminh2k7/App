@@ -13,7 +13,7 @@ It lies in the owner's workspace (Settings, General, Workspace), one folder for 
 | `Code\` | tools and checks that belong to this workflow only (`from flow_tools import tool, check_hook`); they run only while the project is trusted |
 | `Materials\` | stickers, memes, music, and the fixed things its agents hold |
 | `Footage\Raw\`, `Footage\Analysis\` | its recordings, and what was found in each |
-| `Reference videos\` | the finished videos its workflow was made from |
+| `made from.json` | the name of the finished video its workflow was made from; the video itself is never kept |
 | `Shelf\` | what its videos built for the next ones |
 | `Videos\<video>\` | `Given` (from him), `Made` (what the agents made, version by version), `Finished` (the film) |
 

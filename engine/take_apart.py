@@ -6,18 +6,48 @@
 #   the readers     Sonnet: one LAYER over the whole video, as soon as all answers about it are there: what repeats, what it looks like, when it comes. They see the
 #                   pictures too and say where a watcher was wrong
 #   the chat        Opus (engine/flow_maker.py) reads all this afterwards; nothing here decides anything about a workflow
-# The video is other people's: it lies in the project's folder "Reference videos", each in its own with all that was found in it, and is never given away with the project.
+# The video is looked at once and then not needed any more. The one he gives stays where he has it: the app never touches it. The page hands over a copy, which lies in the app's memory
+# (HOME) while it is looked at and is removed when that is done. What was found stays there, small, under the print of the film: given again, in any project, it is not paid again. He
+# clears it in Settings. In the project lies only which video it was, by its name (FROM), with what its workflow cost.
 # Nobody hears: the row "sound" holds what is measured, and says so.
-import os, re, sys, json, glob, time, uuid, math, shutil, difflib, threading, subprocess
+import os, re, sys, json, glob, time, uuid, math, shutil, difflib, hashlib, threading, subprocess
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path.join(os.path.dirname(HERE), "tools")]
 import places, safe, check, diary, watch_reference as W
-def folder_for(project, title):
-    """a free folder in the project for one finished video, named so that he knows it again"""
-    n = " ".join(re.sub(r"[^\w \-().&,']+", " ", str(title)).split())[:50].strip(" .") or "Video"; n = f"_{n}" if safe.device(n) else n; base, k = n, 2
-    while os.path.exists(places.project(project, places.REFERENCES, n)): n = f"{base} {k}"; k += 1
-    return places.project(project, places.REFERENCES, n)
+def HOME(*p): return os.path.join(places.STATE, "taken apart", *p)
+FROM, OWN = "made from.json", ("given", "maker", "made", "counted", "credits")      # OWN: what belongs to the project that gave the video, not to what was found in it
+def told(project): return safe.read_json(places.project(project, FROM), {}) or {}
+def tell_project(project, d):
+    if os.path.isdir(places.project(project)): safe.write_json(places.project(project, FROM), d)
+def print_of(f):
+    h = hashlib.sha256()
+    with open(f, "rb") as x:
+        while b := x.read(1 << 20): h.update(b)
+    return h.hexdigest()[:16]
+def found_in(i): return safe.read_json(HOME(i, "apart.json"), {}) or {}
+def film_in(d): return next(iter(glob.glob(os.path.join(glob.escape(d), "video.*"))), "")
+def free(d, tries=12):
+    """the copy of the film goes. A player may still hold it for a moment"""
+    for k in range(tries):
+        f = film_in(d)
+        if not f: return True
+        try: os.remove(f)
+        except PermissionError: time.sleep(.25)
+        except FileNotFoundError: pass
+    return not film_in(d)
+TIDY = threading.Lock()
+def tidy():
+    """at a start: no copy of a film outlives its looking, also when the app was closed in the middle of it"""
+    with TIDY:
+        for d in glob.glob(HOME("*")):
+            try:
+                old = time.time() - os.path.getmtime(d if "arriving" in os.path.basename(d) else os.path.join(d, "apart.json"))
+                if "arriving" in os.path.basename(d): old > 3600 and shutil.rmtree(d, ignore_errors=True); continue
+                a = found_in(os.path.basename(d)); done = a.get("state") == "done"
+                if done or old > 86400: free(d, 2)
+                if done: W.small_stills(os.path.join(d, "watch"))
+            except OSError as e: print("taken apart, tidy:", repr(e), flush=True)
 FILMS = ("mp4", "mov", "mkv", "webm", "avi", "m4v")
 LONGEST, SHORTEST, WATCHERS, SONNETS = 2.7, 0.6, 5, 4
 WATCHER, TOGETHER = "sonnet", 4                                               # no Haiku for now (his word, 29 December): one Sonnet answers all questions about four neighbouring stretches at once, which costs about what five Haikus a stretch did
@@ -107,16 +137,16 @@ def sound_told(s, S, seconds):
 # ---------- one video being taken apart ----------
 class Stopped(Exception): pass
 class Apart:
-    def __init__(self, host, folder):
-        self.host, self.folder, self.guard, self.over, self.alive = host, folder, threading.RLock(), threading.Event(), False
-        self.d = safe.read_json(os.path.join(folder, "apart.json"), {}) or {}; self.watch = os.path.join(folder, "watch"); self.saving = 0.0
+    def __init__(self, host, project, i):
+        self.host, self.project, self.id, self.folder, self.guard, self.over, self.alive = host, project, i, HOME(i), threading.RLock(), threading.Event(), False; folder = self.folder
+        self.d = found_in(i); own = told(project); self.d.update({k: own[k] for k in OWN if k in own}); self.d["video"] = {**(self.d.get("video") or {}), **({"title": own["title"]} if own.get("title") else {})}; self.watch = os.path.join(folder, "watch"); self.saving = 0.0
         if self.d.get("state") == "working": self.d["state"] = "stopped"; self.d["why"] = "The app was closed while it worked."
-    project = property(lambda s: os.path.basename(os.path.dirname(os.path.dirname(s.folder))))      # the project it lies in
-    def file(self): return os.path.join(self.folder, self.d.get("file") or "")
+    def file(self): return film_in(self.folder)
     def save(self, now=True):
         with self.guard:
             if not now and time.time() - self.saving < 2: return
-            self.saving = time.time(); os.makedirs(self.folder, exist_ok=True); safe.write_json(os.path.join(self.folder, "apart.json"), self.d)
+            self.saving = time.time(); os.makedirs(self.folder, exist_ok=True); safe.write_json(os.path.join(self.folder, "apart.json"), {k: v for k, v in self.d.items() if k not in OWN})
+            if (own := told(self.project)).get("id") == self.id: tell_project(self.project, {**own, **{k: self.d[k] for k in OWN if k in self.d}})
     def put(self, value, *path, save=False):
         """one finding: kept, and sent to the page as it is"""
         with self.guard:
@@ -142,7 +172,11 @@ class Apart:
         if self.over.is_set(): raise Stopped()
     def run(self):
         over = self.over
-        try: self.work(); over.is_set() or self.put("done", "state", save=True)
+        try:
+            self.work(); self.check(); free(self.folder, 1); self.put(False, "film")
+            try: W.small_stills(self.watch)
+            except OSError as e: print("take apart, small:", repr(e), flush=True)      # the next start does it
+            over.is_set() or self.put("done", "state", save=True)
         except Stopped: pass
         except Exception as e:
             import traceback; print("take apart:", traceback.format_exc().encode("ascii", "backslashreplace").decode(), flush=True)
@@ -150,6 +184,7 @@ class Apart:
         finally:
             with self.guard: self.d["took"] = round(self.d.get("took", 0) + time.time() - self.at, 1); self.alive = False
             self.put(self.d["took"], "took", save=True)
+        if self.d["state"] == "done" or self.d.get("read"): self.put(False, "film"); free(self.folder)      # code has read all of it: nothing needs the film again, also not to go on
         if self.d["state"] == "done" and not over.is_set(): self.host.taken_apart(self)
     def human(self, e):
         t = str(e)
@@ -160,6 +195,10 @@ class Apart:
         d, f = self.d, self.file(); v = d["video"]; info = {**v, "fps": v["fps"] or 25.0}; fps = min(30.0, info["fps"]); L = info["seconds"]; P = {q: threading.Event() for q in ("words", "writing")}
         kept = os.path.join(self.watch, "code.json"); code = safe.read_json(kept) if d.get("code") and d["rows"] else None
         self.step(0, state="works", of=4, done=4 if code else 0)
+        if not (code and "sound" in code) and not f: raise check.Refused("The video is not here any more. Give it once more.")
+        def read():
+            """code has heard and read everything: kept at once, before the watchers write into it, so that nothing needs the film again"""
+            if "sound" in code and "writing" in code: safe.write_json(kept, code); self.d["read"] = True
         if not code:
             safe_heavy = safe.heavy("taking a video apart"); os.makedirs(self.watch, exist_ok=True)
             with safe_heavy: W.keep_stills(f, info, self.watch); self.check(); F = W.small_frames(f, info, fps)
@@ -174,10 +213,12 @@ class Apart:
         for m in ("scipy.linalg", "measure", "faster_whisper", "find"):        # loaded here, one after the other: two threads that load them at once block each other
             try: __import__(m)
             except Exception as e: print("take apart:", m, repr(e), flush=True)
-        R = code["stretches"]; hands = ThreadPoolExecutor(3)
+        one = threading.Lock(); R = code["stretches"]; hands = ThreadPoolExecutor(3)
         def writing():
             if "writing" not in code:
-                try: code["writing"] = read_writing(self.watch, info, self.over)
+                try:
+                    w = read_writing(self.watch, info, self.over); self.check()
+                    with one: code["writing"] = w; read()
                 finally: P["writing"].set()
                 self.put(code["writing"], "code", "read"); self.step(0, done=self.d["steps"][0]["done"] + 1)
             P["writing"].set()
@@ -186,7 +227,7 @@ class Apart:
                 try:
                     try: s = W.hearing(f, self.watch) if info.get("has_sound") else {"silent": True, "words": [], "db": []}
                     except (OSError, ValueError, RuntimeError) as e: print("take apart, hearing:", repr(e), flush=True); s = {"silent": True, "words": [], "db": [], "lost": True}
-                    code["sound"] = s
+                    with one: code["sound"] = s; read()
                 finally: P["words"].set()
                 self.put({**{k: s.get(k) for k in ("words", "hits", "pauses", "silent", "lost")}, "db": s["db"][::2], "every": .1, "told": sound_told(s, code["scenes"], L) if not s.get("lost") else ["The sound could not be measured."]}, "code", "sound"); self.step(0, done=self.d["steps"][0]["done"] + 1)
             P["words"].set()
@@ -298,7 +339,7 @@ class Apart:
         """one more look, by a watcher: a question of the one who makes the workflow"""
         with self.guard: s = W.sheet(self.watch, at)
         t = "(stand-in)" if os.environ.get("FLOW_STAND_IN") else W.ask(WATCHER, [s], f"Stills of a finished video at the seconds {', '.join(f'{x:.2f}' for x in at)}, in this order. Answer only from what you see, in at most 120 words, and say what you cannot tell.\n\n{question}", self.watch, "closer", tries=1, timeout=300); worth = last_worth(os.path.join(self.watch, "ledger.jsonl"), "closer"); worth and self.paid(WATCHER, worth * 1000); return t or "The watcher gave no answer."
-    def view(self): return {**self.d, "address": os.path.basename(self.folder)}
+    def view(self): return {**self.d, "project": self.project, "film": bool(self.file())}
 
 JOIN = lambda r, c: f"""Four stills around second {r['from']} of a video, in order: before the change, as it begins, in the middle of it, after it. HOW DOES ONE PICTURE BECOME THE NEXT?
 {{"join":"one of: {W._closed(W.JOINS)}","how":"what happens on the way, at most 14 words: what blurs, grows, slides, darkens, and which way","before":"at most 8 words","after":"at most 8 words","stays":"what is still there afterwards, or empty","carried":"one thing that goes over from one picture into the next, or empty","contrast":"what is suddenly different, at most 10 words"}}"""
@@ -364,51 +405,114 @@ def stand_in(role):
 
 # ---------- all of them ----------
 class Aparts:
-    """host: tell(event), taken_apart(an Apart that is done)"""
+    """the video of each project. host: tell(event), taken_apart(an Apart that is done)"""
     def __init__(self, host): self.host, self.open, self.guard = host, {}, threading.RLock()
-    def those(self, project):
-        """every finished video of a project, the one the page shows first"""
-        if not project: return []
+    def of(self, project):
+        """what was found in the video the project was made from; None when it was given none, or when he cleared it"""
+        if not project: return None
         with self.guard:
-            F = glob.glob(os.path.join(glob.escape(places.project(project, places.REFERENCES)), "*", "apart.json"))
-            for f in [f for f in self.open if not os.path.isfile(f)]: self.open.pop(f)
-            for f in F:
-                if f not in self.open: self.open[f] = Apart(self.host, os.path.dirname(f))
-            return sorted((self.open[f] for f in F), key=lambda a: -(a.d.get("chosen") or a.d.get("given") or 0))
-    def of(self, project): return next(iter(self.those(project)), None)
-    def all(self, project):
-        import library
-        return [{"id": os.path.basename(a.folder), "title": (a.d.get("video") or {}).get("title") or os.path.basename(a.folder), "seconds": (a.d.get("video") or {}).get("seconds"), "size": library.size(a.folder), "state": a.d.get("state", ""), "given": a.d.get("given"), "shown": not k, "made": bool(a.d.get("made"))} for k, a in enumerate(self.those(project))]
-    def choose(self, project, i):
-        """another of its finished videos is the one the page shows and the maker reads"""
-        L = self.those(project); a = next((a for a in L if os.path.basename(a.folder) == i), None)
-        if not a: raise check.Refused("This video is not there any more.")
-        if any(x.alive for x in L): raise check.Refused("A video is being taken apart. Wait until it is done, or press Stop.")
-        with a.guard: a.d["chosen"] = time.time()
-        a.save(); return a
+            a = self.open.get(project)
+            if a and a.alive: return a
+            i = str(told(project).get("id") or "")
+            if a and a.id == i and os.path.isfile(HOME(i, "apart.json")): return a
+            self.open.pop(project, None)
+            if not re.fullmatch(r"\w+", i) or not found_in(i): return None
+            a = self.open[project] = Apart(self.host, project, i); return a
     def let_go(self, project):
         """nothing of a project (None: of all) is held any more: its folder is about to lie elsewhere"""
         with self.guard:
-            L = [f for f, a in self.open.items() if project in (None, a.project)]
-            if any(self.open[f].alive for f in L): raise check.Refused("A video is being taken apart. Wait until it is done, or press Stop.")
-            for f in L: self.open.pop(f)
+            L = [p for p in self.open if project in (None, p)]
+            if any(self.open[p].alive for p in L): raise check.Refused("A video is being taken apart. Wait until it is done, or press Stop.")
+            for p in L: self.open.pop(p)
+    def at_work(self, i, but=None): return next((a.project for a in self.open.values() if a.id == i and a.alive and a is not but), "")
+    def go(self, a):
+        with self.guard:
+            if (p := self.at_work(a.id, a)): raise check.Refused(f"This video is being taken apart in {p} at this moment.")
+            a.start()
+    def kept(self):
+        """what the app's memory holds of finished videos -> [{title, size}]"""
+        import library
+        return [{"title": (found_in(os.path.basename(d)).get("video") or {}).get("title") or "", "size": library.size(d)} for d in sorted(glob.glob(HOME("*")), key=os.path.getmtime, reverse=True)]
+    def clear(self):
+        with self.guard:
+            self.let_go(None); L = glob.glob(HOME("*"))
+            for d in L: W.still.many.pop(os.path.join(d, "watch"), None); shutil.rmtree(d, ignore_errors=True)
+            return len(L)
     def receive(self, project, name, length, read):
-        """the video itself, copied piece by piece into the project; the taking apart begins at once. The ones given before stay there"""
+        """a copy of the video, piece by piece from the page into the app's memory; the taking apart begins at once. A film that was taken apart before is known by its content: nothing is looked at and paid again"""
         end = name.rsplit(".", 1)[-1].lower() if "." in name else ""
         if end not in FILMS: raise check.Refused("This is not a video. Give an mp4, mov, mkv, webm, avi or m4v.")
-        if any(a.alive for a in self.those(project)): raise check.Refused("A video is being taken apart already. Stop it first.")
-        d = folder_for(project, os.path.splitext(os.path.basename(name))[0]); os.makedirs(d); f = os.path.join(d, "video." + end)
+        if (b := self.open.get(project)) and b.alive: raise check.Refused("A video is being taken apart already. Stop it first.")
+        d = HOME("arriving " + uuid.uuid4().hex[:8]); os.makedirs(d); f = os.path.join(d, "video." + end); h_ = hashlib.sha256()
         try:
             with open(f, "wb") as h:
                 while length > 0:
                     b = read(min(length, 1 << 20))
                     if not b: raise OSError("the file did not come through completely")
-                    h.write(b); length -= len(b)
+                    h.write(b); h_.update(b); length -= len(b)
             try: info = W.probe(f)
             except (subprocess.CalledProcessError, StopIteration, ValueError, KeyError): raise check.Refused("This file could not be read as a video.")
             if info["seconds"] > 15 * 60: raise check.Refused("This video is longer than 15 minutes. Give a shorter one for now.")
             if info["seconds"] < 1.5: raise check.Refused("This video is too short to take apart.")
-        except BaseException: shutil.rmtree(d, ignore_errors=True); raise
-        a = Apart(self.host, d); a.d.update(id=uuid.uuid4().hex[:10], project=project, file=os.path.basename(f), video={**info, "title": os.path.splitext(os.path.basename(name))[0][:80]}, state="new", given=time.time())
-        with self.guard: self.open[os.path.join(d, "apart.json")] = a
-        a.save(); a.start(); return a
+            i = h_.hexdigest()[:16]; title = os.path.splitext(os.path.basename(name))[0][:80]
+            with self.guard:
+                if (p := self.at_work(i)): raise check.Refused(f"This video is being taken apart in {p} at this moment.")
+                before = str(told(project).get("id") or ""); had = found_in(i); known = had.get("state") == "done" and os.path.isdir(HOME(i, "watch", "stills"))
+                for p in [p for p, a in self.open.items() if a.id == i or p == project]: self.open.pop(p)
+                if not known:
+                    os.makedirs(HOME(i), exist_ok=True)
+                    if not had.get("read"): free(HOME(i)); shutil.move(f, HOME(i))
+                    safe.write_json(HOME(i, "apart.json"), {**had, "id": i, "video": {**info, "title": title}, "state": had.get("state") or "new"})
+                tell_project(project, {"id": i, "title": title, "seconds": info["seconds"], "given": time.time()}); a = self.open[project] = Apart(self.host, project, i)
+                if before != i and re.fullmatch(r"\w+", before) and not self.at_work(before): free(HOME(before), 2)      # one he never finished: its copy goes too
+        finally: shutil.rmtree(d, ignore_errors=True)
+        if known: self.host.tell({"type": "apart", "name": project, "all": a.view()}); threading.Thread(target=self.host.taken_apart, args=(a,), daemon=True).start()
+        else: a.start()
+        return a
+
+# ---------- from before 29 December 2026, evening: the video and all its pictures lay in the project (or, older, whole in the app's memory) ----------
+def keep_film(f, title):
+    """a film that may be the only one there is, is never lost: the same film lies among his finished videos (places.DATA, References), or it is laid there -> where"""
+    top = os.path.join(places.DATA, "References"); n, own = os.path.getsize(f), print_of(f)
+    for p, _, F in os.walk(top):
+        for x in F:
+            if os.path.getsize(q := os.path.join(p, x)) == n and print_of(q) == own: return q
+    os.makedirs(top, exist_ok=True); base = " ".join(re.sub(r"[^\w \-().&,']+", " ", str(title)).split())[:80].strip(" .") or "Video"; base = f"_{base}" if safe.device(base) else base; end, k = os.path.splitext(f)[1], 2; to = os.path.join(top, base + end)
+    while os.path.exists(to): to = os.path.join(top, f"{base} {k}{end}"); k += 1
+    shutil.copy2(f, to)
+    if print_of(to) != own: raise OSError(f"{to} is not the same film")
+    return to
+def from_before(d, project=None, shown=True):
+    """one such folder: what was found goes into the memory, the copy of the film goes, the project keeps its name -> what was done, in words"""
+    a = safe.read_json(os.path.join(d, "apart.json"), {}) or {}; title = (a.get("video") or {}).get("title") or os.path.basename(d); f = film_in(d); i = print_of(f) if f else re.sub(r"\W", "", str(a.get("id") or "")) or uuid.uuid4().hex[:16]; lies = keep_film(f, title) if f else ""; new = not found_in(i)
+    if os.path.normcase(os.path.abspath(d)) == os.path.normcase(HOME(i)): safe.write_json(HOME(i, "apart.json"), {k: v for k, v in a.items() if k not in (*OWN, "project", "chosen", "file")})
+    elif new:
+        os.makedirs(HOME(i), exist_ok=True)
+        for x in ("watch", *([os.path.basename(f)] if f and a.get("state") != "done" else [])):
+            if os.path.exists(os.path.join(d, x)): shutil.move(os.path.join(d, x), HOME(i, x))
+        safe.write_json(HOME(i, "apart.json"), {**{k: v for k, v in a.items() if k not in (*OWN, "project", "chosen", "file")}, "id": i})
+    if project and shown:
+        tell_project(project, {"id": i, "title": title, "seconds": (a.get("video") or {}).get("seconds"), **{k: a[k] for k in OWN if k in a}})
+        if a.get("made"):
+            import flow_skill as FS
+            with FS._locked(project):
+                q = FS.read(project)
+                if q["trusted"] and q["agents"] and not q.get("made_from"): q["made_from"] = title; FS.write(project, q)
+    if os.path.normcase(os.path.abspath(d)) != os.path.normcase(HOME(i)): shutil.rmtree(d)
+    return f"\"{title}\" was taken apart, so its copy is gone" + (f"; the film lies at {lies}" if lies else "")
+def bring(project=None):
+    """what lies there from before, of one project or of all -> [what was done]. Done once, then there is nothing"""
+    did = []; P = [project] if project else places.projects(); L = []
+    for p in P:
+        F = [os.path.dirname(f) for f in glob.glob(os.path.join(glob.escape(places.project(p, places.REFERENCES)), "*", "apart.json"))]; when = lambda d: (q := safe.read_json(os.path.join(d, "apart.json"), {}) or {}).get("chosen") or q.get("given") or 0; F.sort(key=when, reverse=True); L += [(d, p, not k and not told(p)) for k, d in enumerate(F)]
+    if not project:
+        for d in glob.glob(HOME("*")):
+            a = safe.read_json(os.path.join(d, "apart.json"), {}) or {}
+            if "project" in a: p = next((p for p in P if p.lower() == str(a["project"]).lower()), None); L.append((d, p, bool(p) and not told(p) and not any(x[1] == p for x in L)))
+    for d, p, shown in L:
+        try: did.append(from_before(d, p, shown))
+        except (OSError, ValueError) as e: print("taken apart, from before:", repr(e), flush=True)      # it stays as it is, the next start tries again
+    for p in P:
+        try: os.rmdir(places.project(p, places.REFERENCES))
+        except OSError: pass
+    threading.Thread(target=tidy, daemon=True).start(); return did

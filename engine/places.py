@@ -4,7 +4,7 @@
 #   SPACE  his workspace, everything of his:
 #            Projects\<Project>\  everything of this project; NOTHING is shared between projects:
 #               workflow.flow (the agents and their texts), Code\, Materials\ (stickers, memes, music), Shelf\ (what its videos built for the next ones)
-#               Footage\Raw\ and Footage\Analysis\ (footage.py), Reference videos\<title>\ (take_apart.py), Earlier workflows\
+#               Footage\Raw\ and Footage\Analysis\ (footage.py), Earlier workflows\, made from.json (the name of the video the workflow was made from; what was found in it lies in STATE, take_apart.py)
 #               Videos\<video>\  Given\ (from him), Made\ (what the agents make), Finished\, and the video's own files
 #               What is here.md, the list to find things by (workspace.py)
 #            Trash\
@@ -48,7 +48,7 @@ LOGS = os.path.abspath(os.environ["LOGS_HOME"]) if os.environ.get("LOGS_HOME") e
 sys.pycache_prefix = os.environ.setdefault("PYTHONPYCACHEPREFIX", os.path.join(MEMORY, "python"))      # Python would write its cache into the app's folder
 
 WORKFLOW, CODE, FIXED, SHELF, VIDEOS = "workflow.flow", "Code", "Materials", "Shelf", "Videos"      # inside a project
-REFERENCES, EARLIER = "Reference videos", "Earlier workflows"
+REFERENCES, EARLIER = "Reference videos", "Earlier workflows"                  # the first one: only until the evening of 29 December 2026 (take_apart.bring)
 GIVEN, MADE, FINISHED = "Given", "Made", "Finished"                            # inside a video
 LOOSE = "Without a project"                                                    # the folder of videos that belong to none
 _same = lambda p: os.path.normcase(os.path.abspath(p))

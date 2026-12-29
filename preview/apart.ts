@@ -6,7 +6,7 @@ import { credits } from "./credits.js";
 type Any = Record<string, any>;
 type Row = { n: number; from: number; to: number; begins: string; colours: [string, number][] } & Any;
 export type Apart = { id: string; project: string; state: "new" | "working" | "done" | "stopped" | "failed"; why?: string; took: number; began: number; video: { title: string; seconds: number; width: number; height: number; fps: number; has_sound: boolean };
-  steps: { id: string; name: string; state: "waits" | "works" | "done"; done: number; of: number }[]; rows: Row[]; layers: Any; whole?: Any; code: Any; credits: Record<string, number>; strip?: number[] };
+  steps: { id: string; name: string; state: "waits" | "works" | "done"; done: number; of: number }[]; rows: Row[]; layers: Any; whole?: Any; code: Any; credits: Record<string, number>; strip?: number[]; film?: boolean };
 type Post = (what: string, body: object) => Promise<any | null>;
 /** what the page around it does: make the workflow from it, go to the drawing; has: agents stand there already; maker: what the chat does with it */
 export type Around = { post: Post; make: () => void; flow: () => void; wide: () => void; note: (t: string) => void };
@@ -19,7 +19,7 @@ const list = (x: unknown): Any[] => Array.isArray(x) ? x.filter(i => i && typeof
 export class Taken {
   /** the chat can make a workflow from it */
   can = true; a: Apart | null = null; at = 0; zoom = 1; has = false; maker = "";
-  private box: HTMLElement; private o: Around; private video = document.createElement("video"); private shape = ""; private drawn = 0; private strips = ""; private open = new Set<string>(); private loading = 0;
+  private box: HTMLElement; private o: Around; private video = document.createElement("video"); private pic = new Image(); private pics = 0; private shape = ""; private drawn = 0; private strips = ""; private open = new Set<string>(); private loading = 0;
   private track = make("div", "tk"); private scroll = make("div", "tkscroll"); private left = make("div", "tkl"); private right = make("div", "tkr"); private head = make("div", "head"); private now = make("div", "body rnow"); private all = make("div", "body rall"); private line = make("div", "tkat"); private rows = make("div", "tkrows");
   constructor(box: HTMLElement, o: Around) {
     this.box = box; this.o = o; this.video.controls = true; this.video.preload = "auto"; this.video.playsInline = true; this.scroll.append(this.track); this.track.append(this.rows, this.line);
@@ -31,13 +31,15 @@ export class Taken {
     this.scroll.addEventListener("wheel", e => { if (!e.ctrlKey) return; e.preventDefault(); this.zoomed(this.zoom * (e.deltaY < 0 ? 1.4 : 1 / 1.4), e.clientX); }, { passive: false });
     new ResizeObserver(() => { if (this.scroll.clientWidth) this.soon(); }).observe(this.scroll);
   }
-  set(a: Apart | null) { const other = a?.id !== this.a?.id; this.a = a; if (other) { this.at = 0; this.zoom = 1; this.shape = ""; this.strips = ""; this.open.clear(); if (a) this.video.src = `/apart/video?name=${encodeURIComponent(a.project)}&v=${a.id}`; else { this.video.removeAttribute("src"); this.video.load(); } } this.draw(true); }
+  set(a: Apart | null) { const other = a?.id !== this.a?.id; this.a = a; if (other) { this.at = 0; this.zoom = 1; this.shape = ""; this.strips = ""; this.open.clear(); this.source(); } this.draw(true); }
+  /** the film itself is there only while it is looked at; afterwards its kept pictures stand in its place */
+  private source() { if (this.a?.film) this.video.src = `/apart/video?name=${encodeURIComponent(this.a.project)}&v=${this.a.id}`; else if (this.video.hasAttribute("src")) { this.video.removeAttribute("src"); this.video.load(); } }
   /** one finding came */
   news(o: { path?: (string | number)[]; value?: any; all?: Apart }) {
-    if (o.all) { this.set(o.all); return; } if (!this.a || !o.path?.length) return; let x: any = this.a; for (const k of o.path.slice(0, -1)) x = x[k] ??= {}; x[o.path[o.path.length - 1]] = o.value; this.soon();
+    if (o.all) { this.set(o.all); return; } if (!this.a || !o.path?.length) return; let x: any = this.a; for (const k of o.path.slice(0, -1)) x = x[k] ??= {}; x[o.path[o.path.length - 1]] = o.value; if (o.path[0] === "film" && !o.value) this.source(); this.soon();
   }
   soon() { if (!this.drawn) this.drawn = requestAnimationFrame(() => { this.drawn = 0; this.draw(); }); }
-  jump(t: number, play = false) { if (!this.a) return; this.at = Math.max(0, Math.min(this.a.video.seconds - .02, t)); this.video.currentTime = this.at; this.place(); this.moment(); if (play) void this.video.play(); }
+  jump(t: number, play = false) { if (!this.a) return; this.at = Math.max(0, Math.min(this.a.video.seconds - .02, t)); if (this.a.film) this.video.currentTime = this.at; this.place(); this.moment(); if (play && this.a.film) void this.video.play(); }
   rest() { this.video.pause(); }
   private still(t: number, w: number) { return `/apart/still?name=${encodeURIComponent(this.a!.project)}&v=${this.a!.id}&t=${t.toFixed(2)}&w=${w}`; }
 
@@ -47,21 +49,21 @@ export class Taken {
     if (!small) d.append(make("div", "frame"), make("b", "", "A finished video")); if (this.loading) { const p = make("div", "load"), f = make("i"); f.style.width = `${Math.round(this.loading * 100)}%`; p.append(f); d.append(p); } else d.append(b, i); if (!small && !this.loading) d.append(make("span", "faint", "or drop it here")); return d;
   }
   async send(f: File) {
-    if (this.loading) return; if (this.a?.state === "working") { this.o.note("Stop the one that is being taken apart first"); return; } if (this.a && !await question(`Take "${f.name}" apart?`, "The one that is here now stays in Files.", "Take it apart")) return;
+    if (this.loading) return; if (this.a?.state === "working") { this.o.note("Stop the one that is being taken apart first"); return; } if (this.a && !await question(`Take "${f.name}" apart?`, "This page shows the new one then.", "Take it apart")) return;
     const name = this.a?.project ?? this.project; this.rest(); this.loading = .01; this.draw(true);
     const r = await new Promise<{ ok: boolean; text: string }>(done => { const x = new XMLHttpRequest(); x.open("POST", "/upload"); x.setRequestHeader("Content-Type", "application/octet-stream"); x.setRequestHeader("X-Name", encodeURIComponent(f.name)); x.setRequestHeader("X-Reference", encodeURIComponent(name)); x.upload.onprogress = e => { if (e.lengthComputable) { this.loading = Math.max(.01, e.loaded / e.total); const i = this.box.querySelector<HTMLElement>(".load i"); if (i) i.style.width = `${Math.round(this.loading * 100)}%`; } }; x.onload = () => done({ ok: x.status === 200, text: x.responseText }); x.onerror = () => done({ ok: false, text: "The app does not answer" }); x.send(f); });
     this.loading = 0; if (!r.ok) { this.o.note(r.text || "This file could not be taken"); this.draw(true); return; } const a = JSON.parse(r.text).apart as Apart; if (this.a?.id !== a.id) this.set(a); this.o.wide();
   }
-  project = "";
+  project = ""; /** the name of the video the workflow was made from, when what was found in it was cleared */ from = "";
 
   // ---------- drawing ----------
   draw(whole = false) {
-    const m = document.getElementById("skillpage")!.dataset.mode!, k = `${m}|${this.a?.id ?? ""}|${this.loading ? 1 : 0}`; if (whole || k !== this.shape) { this.shape = k; this.frame(m); } if (!this.a) return;
+    const m = document.getElementById("skillpage")!.dataset.mode!, k = `${m}|${this.a?.id ?? ""}|${this.a?.film ? 1 : 0}|${this.from}|${this.loading ? 1 : 0}`; if (whole || k !== this.shape) { this.shape = k; this.frame(m); } if (!this.a) return;
     if (m === "flow") { this.narrow(); return; } this.heading(); this.tracks(); this.place(); this.moment(true); this.over();
   }
   private frame(m: string) {
-    const B = this.box; B.replaceChildren(); if (!this.a || this.loading) { const h = make("div", "head"); h.append(make("b", "", "Video")); B.append(h, this.give(m === "flow")); return; }
-    if (m === "flow") return; const top = make("div", "rtop"), v = make("div", "rvid"), tl = make("div", "rtl"), low = make("div", "rlow"); v.classList.toggle("up", this.a.video.height > this.a.video.width); v.append(this.video);
+    const B = this.box; B.replaceChildren(); if (!this.a || this.loading) { const h = make("div", "head"); const from = m === "flow" && !this.a && this.from; h.append(make("b", "", from ? "Made from" : "Video")); B.append(h); if (from) { const n = make("p", "madefrom cut", from); n.title = from; B.append(n); } B.append(this.give(m === "flow")); return; }
+    if (m === "flow") return; const top = make("div", "rtop"), v = make("div", "rvid"), tl = make("div", "rtl"), low = make("div", "rlow"); v.classList.toggle("up", this.a.video.height > this.a.video.width); if (this.a.film) v.append(this.video); else { this.pic.alt = ""; this.pic.draggable = false; this.pic.className = "rpic"; this.pic.removeAttribute("src"); this.pic.dataset.at = ""; v.append(this.pic); }
     const t = make("div", "rname"); t.append(make("b", "cut", this.a.video.title), make("span", "faint", `${clock(this.a.video.seconds)} · ${this.a.video.width} × ${this.a.video.height}`)); v.append(t); tl.append(this.left, this.scroll, this.right); top.append(v, tl);
     const n = make("section", "rbox"), a = make("section", "rbox"), nh = make("div", "rhead"), ah = make("div", "rhead"); nh.append(make("span", "", "At"), make("b", "rat")); ah.append(make("span", "", "Over the whole video")); n.append(nh, this.now); a.append(ah, this.all); low.append(n, a); B.append(this.head, top, low); this.now.dataset.k = "";
   }
@@ -104,7 +106,11 @@ export class Taken {
     { const D: number[] = sound?.db ?? []; const r = row("sound", "Sound", 40, sound ? [D.length ? waves(D, sound.every, L, V, sound.hits ?? []) : make("span", "none", sound.lost ? "not measured" : "none")] : waits(), sound ? "measured, not heard" : ""); void r; }
     const s = this.scroll.scrollLeft; this.rows.replaceChildren(...out); this.left.replaceChildren(...names); this.right.replaceChildren(...says); this.scroll.scrollLeft = s;
   }
-  private place() { const a = this.a; if (!a) return; this.line.style.left = `${this.at / a.video.seconds * 100}%`; const b = this.box.querySelector(".rat"); if (b) b.textContent = clock(this.at, true); if (this.zoom > 1 && !this.video.paused) { const x = this.at / a.video.seconds * this.scroll.scrollWidth, s = this.scroll; if (x < s.scrollLeft || x > s.scrollLeft + s.clientWidth - 40) s.scrollLeft = x - 60; } }
+  private place() { const a = this.a; if (!a) return; this.line.style.left = `${this.at / a.video.seconds * 100}%`; this.seen(); const b = this.box.querySelector(".rat"); if (b) b.textContent = clock(this.at, true); if (this.zoom > 1 && !this.video.paused) { const x = this.at / a.video.seconds * this.scroll.scrollWidth, s = this.scroll; if (x < s.scrollLeft || x > s.scrollLeft + s.clientWidth - 40) s.scrollLeft = x - 60; } }
+  /** without the film: the kept picture of this moment. One is asked for after the other, so that pulling along the line stays quick */
+  private seen() {
+    if (!this.a || this.a.film || !this.a.strip || !this.pic.isConnected || this.pics) return; const t = Math.round(this.at * 3) / 3, k = t.toFixed(2); if (this.pic.dataset.at === k) return; this.pic.dataset.at = k; const id = ++this.pics; const next = () => { if (this.pics === id) { this.pics = 0; this.seen(); } }; this.pic.onload = this.pic.onerror = next; window.setTimeout(next, 1500); this.pic.src = this.still(t, 800);
+  }
   /** everything that was found at this moment */
   private moment(fresh = false) {
     const a = this.a; if (!a || !this.now.isConnected) return; const t = this.at, C = a.code ?? {}, r = (a.rows ?? []).find(r => t >= r.from && t < r.to) ?? a.rows?.[a.rows.length - 1], V: [string, number, number][] = C.sound?.words ?? [], w = V.findIndex(x => t < x[2]), text = list(C.text).filter(x => t >= x.from - .05 && t <= x.to + .05), key = [r?.n, w, text.map(x => x.text).join("|"), Math.round(t * 5)].join("/"); if (!fresh && key === this.now.dataset.k) return; this.now.dataset.k = key;

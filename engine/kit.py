@@ -113,7 +113,7 @@ class Build:
         with self.guard: self.state[n] = "works"; self.tell("Draws " + ", ".join(x for x, s in self.state.items() if s == "works"))
         try: self.draw(p, wish); self.state[n] = "done"; self.why.pop(n, None)
         except Exception as e: self.state[n] = "failed"; self.why[n] = str(e)[:300]; print(f"kit: {n}: {type(e).__name__}: {e}", flush=True)
-        with self.guard: self.tell("Draws " + (", ".join(x for x, s in self.state.items() if s == "works") or "the pieces"))
+        with self.guard: now = ", ".join(x for x, s in self.state.items() if s == "works"); self.tell("Draws " + (now or "the pieces") if now or not self.done.is_set() else "")      # a piece that is mended later: nothing is said once it stands
     def world(self):
         """the shared world, tried out like a piece: a sheet that shows its parts"""
         w = self.k["world"]; return {"name": "world", "seat": "animation", "space": "window", "about": "The figures, places and light all pieces share.", "when": "", "looks": w["looks"], "seconds": 3.0, "slots": {}, "example": {}, "hard": {}, "behind": False, "seen_at": w["seen_at"]}
