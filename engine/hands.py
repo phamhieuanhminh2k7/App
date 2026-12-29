@@ -97,6 +97,8 @@ def lacking(job, out):
         if k == "change" or g == structure.BOX:                                # pieces with their places: code puts the video together
             import together; L, bad = together.read(t, folder(job.run, job.agent["id"]), together.size(job.run), together.of(job.run, g))
             if bad: return f"{g}: " + "; ".join(bad[:8])
+            if lost := [f for f in files_in(job, t)[0] if finder.media_type(f) in (("video",) if g == structure.BOX else ("video", "picture", "sound")) and not any(os.path.normcase(os.path.abspath(p["file"])) == os.path.normcase(os.path.abspath(f)) for p in L)]:      # 30 December: a cut recording named as a file only, and nothing lay under the animations
+                return f"{g}: {os.path.basename(lost[0])} stands in a line `file:`, and such a line lays nothing into the video. If it is to be seen or heard in it, give it a line of its own, piece: <file> | from <second> | to <second> (or sound: <file> | from <second>). If it is only for others to look at, name it in a sentence, without `file:`"
             if k == "change" and not L and not re.search(r"\bnothing\b", t, re.I): return f"{g}: it names no piece. One line for each: piece: <file> | from <second> | to <second>, or sound: <file> | from <second>. If there is nothing to change in this video, say: nothing"
             continue
         F, no = files_in(job, t)
