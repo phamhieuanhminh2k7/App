@@ -14,9 +14,12 @@ def holds_for(o):
     return any(a.get("hands") for a in o["agents"]) or any((s.get("tool") or "").startswith("seat_") for a in o["agents"] for s in a["steps"])
 def makers(o):
     """the agents with assigned work, in the order in which their changes lie on each other: who reads another's log lies on top of it"""
+    return [a for L in levels(o) for a in L]
+def levels(o):
+    """the same agents in groups, from the bottom to the top: those of one group work side by side, none of them reads another's log"""
     kind = {r["id"]: r["kind"] for r in o["resources"]}; L = [a for a in o["agents"] if not code(a) and not a.get("rests") and any(kind.get(g) in ("change", "log") for g in gives(a))]; by = {g: a["id"] for a in L for g in gives(a)}; deep = {}
     def d(a, seen=()): return deep.setdefault(a["id"], max([1 + d(b, (*seen, a["id"])) for b in L if b["id"] not in seen and b is not a and any(by.get(x) == b["id"] for x in reads(a))], default=0))
-    return sorted(L, key=lambda a: d(a))                                       # the same depth: as they stand in the workflow
+    return [[a for a in L if d(a) == n] for n in sorted({d(a) for a in L})]        # inside a group: as they stand in the workflow
 def wrong(o):
     """what breaks the structure, in plain words, each with the agent it is about -> [text]"""
     if not o["agents"] or not holds_for(o): return []
