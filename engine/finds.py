@@ -231,8 +231,8 @@ def hunt(job, maker, project, needs, k, d):
     finally: w.close(); eye.close()
 
 def find(job, maker):
-    """what the stickers' agent found missing -> found, brought into the Materials and laid where it was wanted"""
-    import layered as Y, seats as Z, kit as K
+    """what the agents before it found missing -> found, brought into the Materials and standing where it was wanted"""
+    import layered as Y, seats as Z
     i, k = Z.way(job); d, f = Y.home(job), Y.film_of(job); Z.unpack(d); project = Z.project_of(job); needs = {key(n): n for x in job.used if isinstance((c := job.read(x)).get("data"), dict) for n in c["data"].get("needs") or []}; b = book(d)
     for x in job.answers: x.get("what") == "question" and answered(project, d, x.get("answer") or "")
     todo = {q: n for q, n in needs.items() if not there(project, b.get(q)) and (b.get(q) or {}).get("state") not in ("out", "none")}
@@ -256,33 +256,26 @@ def find(job, maker):
                 if r.get("path"): c = r["c"]; rel = keep(project, c, r["path"], r["name"], x["need"], job.run.name); note_down(d, **{q: {**had, "state": "found", "file": rel, "site": c["site"], "page": c["page"], "title": c["title"], "url": c["url"], "note": r["note"]}})
                 else: note_down(d, **{q: {**had, "state": "none", "why": r["why"]}})
             shutil.rmtree(tmp, ignore_errors=True)
-    # ---------- laid where it was wanted, by code ----------
-    b = book(d); have = Z.materials(job); names = {os.path.normcase(os.path.abspath(p)): n for n, p in have.items()}; S = [p for p in k["pieces"] if p["seat"] == "stickers"]; pic = lambda p: next((n for n, s in p["slots"].items() if s["is"] == "picture"), None); calls, told = [], []; laid = [(x, c["from"], c["to"]) for c in Z.kept(d, "stickers").get("calls") or [] for pp in S if pp["name"] == c["piece"] for x in Z.used_pictures(pp, c["o"])]; m = lambda x: f"{x:.2f}"
-    for q, x in needs.items():
-        r = b.get(q) or {}; ok = there(project, r); p = next((p for p in S if p["name"] == x.get("piece") and pic(p)), None) or next((p for p in S if pic(p)), None); at = f"{m(x['from'])} to {m(x['to'])} s"
-        name = names.get(os.path.normcase(os.path.abspath(places.project(project, places.FIXED, *r["file"].split("/"))))) if ok else None
-        if ok and p and not any(y == name and a_ < x["to"] and x["from"] < b_ for y, a_, b_ in laid):      # (the agent of the stickers may have laid it there itself)
-            name = names.get(os.path.normcase(os.path.abspath(places.project(project, places.FIXED, *r["file"].split("/"))))); base = {n: v for n, v in p["example"].items() if n != pic(p)}
-            for o in ({**base, **(x.get("with") or {}), pic(p): name}, {**base, pic(p): name}):
-                if name and not K.filled_faults("x", p["slots"], o, have): calls.append({"id": f"found_{q[:5]}", "piece": p["name"], "from": x["from"], "to": min(x["to"], f["seconds"]), "o": o, "why": x["need"]}); break
-        told.append(f"- {at}: FOUND {os.path.basename(r['file'])}, from {r.get('site') or 'your own files'} | {x['need']}" if ok else f"- {at}: MISSING | {x['need']}" + (f" | {r['why']}" if r.get("why") else ""))
-    safe.write_json(os.path.join(d, "calls", "finder.json"), {"calls": calls, "views": {}, "words": {}, "needs": []}); files = []; where = ""
-    if calls:
-        g = Z.together(job, d, f, k, Z.makers(job)); page_ = Z.stage(d, g, Z.codes(job, i, g), "try finder"); T = sorted({round((c["from"] + c["to"]) / 2, 2) for c in calls}); P, _, M = Z.seen(d, g, page_, T, "finder", Z.grid(f)); where = Z.logs("stickers", {"calls": calls}, M, f)[1]; up = f["H"] > f["W"]
-        files = [Y.sheet(d, [(P[t], f"{int(t // 60)}:{t % 60:04.1f}") for t in T[y:y + 16] if t in P], min(4 if up else 3, len(T) - y), 300 if up else 420, f"finder seen {time.time_ns() // 10 ** 6} {y}") for y in range(0, len(T), 16)]
-    from flow import content
-    n = sum(there(project, b.get(q)) for q in needs); return {**{g: content(("WHAT WAS MISSING, AND WHAT WAS FOUND FOR IT\n" + "\n".join(told) + ("\n\nHOW IT LIES IN THE FILM\n" + where if where else "")) if needs else "Nothing was missing.", files, {"finds": True}) for g in job.gives}, "said": f"{n} of {len(needs)} found" if needs else "nothing was missing"}
+    # ---------- what came of it. The lines of who missed a picture stand already: what was found takes its place in them, by code ----------
+    b = book(d); L = []; m = lambda x: f"{x:.2f}"
+    for q, x in needs.items(): r = b.get(q) or {}; at = f"{m(x['from'])} to {m(x['to'])} s"; L.append(f"- {at}: FOUND {os.path.basename(r['file'])}, from {r.get('site') or 'your own files'} | {x['need']}" if there(project, r) else f"- {at}: MISSING | {x['need']}" + (f" | {r['why']}" if r.get("why") else ""))
+    return Z.found_laid(job, maker, L, list(needs.values()))
+def found_here(project, d, have):
+    """-> find(need): the name of what was found for it among the materials, or None"""
+    b = book(d); names = {os.path.normcase(os.path.abspath(p)): n for n, p in have.items()}
+    def find(x): r = b.get(key(x)) or {}; return names.get(os.path.normcase(os.path.abspath(places.project(project, places.FIXED, *str(r["file"]).split("/"))))) if there(project, r) else None
+    return find
 
 def told(d, project, needs):
-    """for the agent of the stickers, when it works again: what came of its needs"""
+    """for an agent that works again: what came of its needs"""
     b = book(d); return "\n".join(f"- {n['from']:.2f} to {n['to']:.2f} s: " + (f"found and laid there by code ({os.path.splitext(os.path.basename(r['file']))[0]})" if there(project, r) else "left out by the user" if r.get("state") == "out" else "nothing found") + f", for: {n['need'][:90]}" for n in needs if (r := b.get(key(n)) or {}))
 # ---------- what he sees on the video's page ----------
 def shown(run):
     """every thing this video needed and the project did not have: where it is wanted, what was found, where it came from"""
     import bench as B
     if "finder" not in run.A: return []
-    project = run.d.get("skill"); r = run.R.get("stickers_places") or {}; c = run.load_content("stickers_places", r["v"]) if r.get("v") else None; b = book(os.path.join(B.bench_of(run.name), "film")); s = run.S.get("finder.0") or {}; out = []
-    for x in ((c or {}).get("data") or {}).get("needs") or []:
+    project = run.d.get("skill"); b = book(os.path.join(B.bench_of(run.name), "film")); s = run.S.get("finder.0") or {}; out = []
+    for x in [y for i, r in run.R.items() if i.endswith("_log") and i != "finder_log" and r.get("v") for y in ((run.load_content(i, r["v"]) or {}).get("data") or {}).get("needs") or []]:
         q = key(x); v = b.get(q) or {}; ok = there(project, v)
         out.append({"id": q, "need": x["need"], "kind": x["kind"], "from": x["from"], "to": x["to"], "state": "found" if ok else "searching" if s.get("state") == "working" and v.get("state") not in ("out", "none") else v["state"] if v.get("state") in ("out", "none") else "missing", **({y: v.get(y) or "" for y in ("file", "site", "page", "title")} if ok else {}), "why": "" if ok else v.get("why") or ""})
     return out

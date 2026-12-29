@@ -7,7 +7,7 @@ OWN, LOADS = {}, threading.RLock()
 def of(project):
     """the tools, checks and preparations of a project's own code. Read when the project is trusted, and again when a file of it changed.
     A file there says `from flow_tools import tool, check_hook, before_hook, content, made` and stands alone (it imports no other file of Code/). Its names count in this project only"""
-    d = places.project(project, places.CODE) if project else ""; F = sorted(glob.glob(os.path.join(glob.escape(d), "*.py"))) if d else []; empty = {"TOOLS": {}, "CHECKS": {}, "BEFORE": {}}
+    d = places.project(project, places.CODE) if project else ""; F = sorted(glob.glob(os.path.join(glob.escape(d), "*.py"))) if d else []; empty = {"TOOLS": {}, "CHECKS": {}, "BEFORE": {}, "THEN": {}}
     if not F: return empty
     stamp = [d, *((f, os.stat(f).st_mtime_ns) for f in F)]
     with LOADS:

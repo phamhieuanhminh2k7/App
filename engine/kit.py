@@ -7,12 +7,19 @@
 import concurrent.futures, glob, io, json, os, re, threading, time
 import places, safe
 HERE = os.path.dirname(os.path.abspath(__file__)); KIND = os.path.join(HERE, "kinds", "seats"); SIZE = {"upright": (1080, 1920), "short": (1080, 1920), "wide": (1920, 1080)}
-SEATS = ("effects", "animation", "subtitles", "stickers", "code"); DEPTH = {"code": 5, "effects": 30, "animation": 10, "stickers": 60, "subtitles": 70}; MOST = 24; WORKERS = 4; TRIES = 5
+SEATS = ("effects", "animation", "side", "words", "code"); DEPTH = {"code": 5, "effects": 30, "animation": 10, "side": 60, "words": 70}; MOST = 24; WORKERS = 4; TRIES = 5
 IS = ("text", "number", "choice", "colour", "picture", "place", "yes", "list", "rows"); NAME = re.compile(r"^[a-z][a-z0-9_]{1,30}$")
 def text_of(f):
     with open(os.path.join(KIND, f), encoding="utf-8") as h: return h.read()
 def folder(project, i, *more): return places.project(project, places.CODE, "kit", i, *more)
-def read(project, i): return safe.read_json(folder(project, i, "kit.json"), {}) or {}
+def read(project, i): return as_now(safe.read_json(folder(project, i, "kit.json"), {}) or {})
+def as_now(k):
+    """a kit made before 29 December 2026, evening, called two seats otherwise: stickers and memes, and words where they do not run through the whole video, are one agent now"""
+    for p in k.get("pieces") or []:
+        if p["seat"] == "stickers" or p["seat"] == "subtitles" and not (k.get("captions") or {}).get("on"): p["seat"] = "side"
+        elif p["seat"] == "subtitles": p["seat"] = "words"
+    return k
+def picture_slots(S): return [n for n, s in S.items() if s["is"] == "picture"] + [n for n, s in S.items() if s["is"] == "rows" and any(q["is"] == "picture" for q in s["of"].values())]
 def of_agent(a): return next((x.get("text", "").strip() for x in a.get("fixed") or [] if x["name"] == "kit"), "")
 def of_run(run): return next((k for a in run.A.values() if (k := of_agent(a))), "")
 def window(k): W = k["windows"][-1]; w, h = SIZE[k["shape"]]; return round(W["w"] * w), round(W["h"] * h)
@@ -28,7 +35,7 @@ def slot_faults(name, s, deep=0):
         else: bad += [x for n, q in s["of"].items() for x in slot_faults(f"{name}.{n}", q, 1)]
     return bad
 def told_slot(n, s):
-    T = {"text": f"text, at most {s.get('most', 40)} letters", "number": f"number {s.get('from', 0)} to {s.get('to', 100)}", "choice": "one of " + ", ".join(map(str, s.get("of") or [])) if s["is"] == "choice" else "", "colour": "colour as #hex", "picture": "name of a picture or clip that lies here", "place": "[x, y], shares of its space from 0 to 1", "yes": "true or false",
+    T = {"text": f"text, at most {s.get('most', 40)} letters", "number": f"number {s.get('from', 0)} to {s.get('to', 100)}", "choice": "one of " + ", ".join(map(str, s.get("of") or [])) if s["is"] == "choice" else "", "colour": "colour as #hex", "picture": "name of a picture or clip of the project, or {need} (what is missing)", "place": "[x, y], shares of its space from 0 to 1", "yes": "true or false",
          "list": f"list of texts, at most {s.get('most', 6)}", "rows": f"list of at most {s.get('most', 8)} " + "{" + "; ".join(told_slot(a, b) for a, b in s["of"].items()) + "}" if s["is"] == "rows" else ""}[s["is"]]
     return f"{n}: {T}" + (", may be left out" if s.get("can_miss") else "") + f" ({s.get('what', '')})"
 def told(p): return f"- {p['name']}{'' if p['space'] == 'window' else ', over the whole film'}: {p['about']} WHEN: {p['when']}" + (f" Stands {p['seconds']:g} s as a rule." if p["seat"] != "code" else "") + "".join(f"\n    {told_slot(n, s)}" for n, s in p["slots"].items())
@@ -39,6 +46,7 @@ def value_faults(where, n, s, v, have=None):
     if i == "number": return bad("is a number") if isinstance(v, bool) or not isinstance(v, (int, float)) else bad(f"is {v}; it goes from {s.get('from', 0)} to {s.get('to', 100)}") if not s.get("from", 0) <= v <= s.get("to", 100) else []
     if i == "choice": return [] if v in s["of"] else bad(f"is '{v}'; there are: {', '.join(map(str, s['of']))}")
     if i == "colour": return [] if isinstance(v, str) and re.fullmatch(r"#[0-9a-fA-F]{6}", v) else bad("is a colour like #22AA88")
+    if i == "picture" and isinstance(v, dict): return [] if len(str(v.get("need") or "").split()) >= 2 and have is not None else bad("names a need: {\"need\": \"what is seen, in a few words\", \"kind\": \"clip\" or \"picture\"}")
     if i == "picture": return [] if have is None or v in have else bad(f"is '{v}', which does not lie here" + (f"; there are: {', '.join(list(have)[:40])}" if have else "; no pictures lie here"))
     if i == "place": return [] if isinstance(v, list) and len(v) == 2 and all(isinstance(q, (int, float)) and 0 <= q <= 1 for q in v) else bad("is [x, y], each from 0 to 1")
     if i == "yes": return [] if isinstance(v, bool) else bad("is true or false")
@@ -71,6 +79,7 @@ def faults(k):
         if p.get("seat") not in SEATS: bad.append(f"{i}: its seat is one of {', '.join(SEATS)}"); continue
         if p.get("space") not in ("window", "film"): bad.append(f"{i}: space is window or film")
         if p["seat"] == "animation" and p.get("space") != "window": bad.append(f"{i}: an animation fills the window")
+        if p["seat"] == "animation" and any(s.get("is") == "picture" and not s.get("can_miss") for s in (p.get("slots") or {}).values() if isinstance(s, dict)): bad.append(f"{i}: a picture in an animation can_miss: the moment must still stand when nobody finds it")
         for q in ("about", "looks") + (("when",) if p["seat"] != "code" else ()):
             if len(str(p.get(q) or "").split()) < 3: bad.append(f"{i}: '{q}' is missing")
         if not n(p.get("seconds", 2), .2, 30): bad.append(f"{i}: seconds is how long it stands as a rule, 0.2 to 30")
@@ -78,6 +87,11 @@ def faults(k):
         S = p.get("slots") or {}; w = [x for q, s in S.items() for x in slot_faults(q, s)]; bad += [f"{i}: {x}" for x in w]
         if not w and i != "captions":
             for e in ("example", "hard"): bad += filled_faults(f"{i}, its {e}", S, p.get(e) or {})
+    for s, q in (k.get("seats") or {}).items():
+        if s not in SEATS[:4] or not isinstance(q, dict) or not 0 < len(str(q.get("name") or "")) <= 24 or not isinstance(q.get("does"), list) or not 1 <= len(q["does"]) <= 3 or not all(isinstance(x, str) and 0 < len(x) <= 30 for x in q["does"]): bad.append(f"seats, {s}: one of {', '.join(SEATS[:4])}, with name (at most 24 letters) and does (one to three things, at most 30 letters each)")
+    for x in k.get("over") or []:
+        if not isinstance(x, list) or sorted(map(str, x)) != ["animation", "effects"]: bad.append("over: [[\"effects\", \"animation\"]] when effects lie on animations in this kind, or the other way round; else leave it out")
+    if any(p.get("seat") == "words" for p in P) and not c.get("on") and sum(p.get("seat") == "words" for p in P) < 2 and not (k.get("seats") or {}).get("words"): bad.append("words: one single title is no agent of its own; it belongs to side. The seat words stands where words run through the whole video")
     w = k.get("world")
     if sum(p.get("seat") == "animation" for p in P) > 1 and not w: bad.append("world is missing: several animation pieces need one world that is drawn once (figures, places, light)")
     if w and (len(str(w.get("looks") or "").split()) < 30 or not isinstance(w.get("parts"), list) or not w["parts"] or not all(isinstance(q, dict) and NAME.match(str(q.get("name"))) and len(str(q.get("what") or "").split()) > 3 for q in w["parts"])): bad.append("world: looks (at least 30 words), and parts, each with name and what (what it is and what can be different about it)")
@@ -88,7 +102,7 @@ def faults(k):
 def clean(k):
     """the design as it is kept"""
     P = [{"name": p["name"], "seat": p["seat"], "space": p["space"], "about": str(p["about"]).strip(), "when": str(p.get("when") or "").strip(), "looks": str(p["looks"]).strip(), "seconds": float(p.get("seconds") or 2), "slots": p.get("slots") or {}, "example": p.get("example") or {}, "hard": p.get("hard") or {}, "sound": p.get("sound") or "", "behind": bool(p.get("behind")), "seen_at": [round(float(x), 2) for x in p.get("seen_at") or []][:8]} for p in k.get("pieces") or []]
-    return {**{x: k.get(x) for x in ("kind", "shape", "told_by", "recording", "person")}, "windows": [{q: w.get(q, 0) for q in ("x", "y", "w", "h", "blur", "dark", "round")} for w in k["windows"]], "captions": {"on": False, **(k.get("captions") or {})}, "music": k.get("music") or {}, "world": {"looks": str(k["world"]["looks"]).strip(), "parts": k["world"]["parts"][:8], "seen_at": [round(float(x), 2) for x in k["world"].get("seen_at") or []][:8]} if k.get("world") else None, "pieces": P}
+    return {**{x: k.get(x) for x in ("kind", "shape", "told_by", "recording", "person", "side_footage")}, "seats": {s: {"name": str(q["name"]).strip(), "does": [str(x).strip() for x in q["does"]]} for s, q in (k.get("seats") or {}).items()}, "over": k.get("over") or [], "windows": [{q: w.get(q, 0) for q in ("x", "y", "w", "h", "blur", "dark", "round")} for w in k["windows"]], "captions": {"on": False, **(k.get("captions") or {})}, "music": k.get("music") or {}, "world": {"looks": str(k["world"]["looks"]).strip(), "parts": k["world"]["parts"][:8], "seen_at": [round(float(x), 2) for x in k["world"].get("seen_at") or []][:8]} if k.get("world") else None, "pieces": P}
 
 # ---------- building it ----------
 def lines_for(k, secs=6.0):

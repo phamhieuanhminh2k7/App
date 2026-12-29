@@ -1,5 +1,5 @@
 # THE ONE WHO MAKES A WORKFLOW (28 December 2026; its structure since 29 December): the chat of the page where a finished video is taken apart. One strong model, Opus; it stands outside the workflow and works on no video.
-#   the video was taken apart (engine/take_apart.py) -> it reads what was found, looks, and FILLS THE SEATS, which are always the same (engine/seats.py): the way of the kind, the orders for the kit of finished pieces
+#   the video was taken apart (engine/take_apart.py) -> it reads what was found, looks, and answers five questions and FILLS THE SEATS that follow from them (engine/seats.py): the way of the kind, the orders for the kit of finished pieces
 #   (engine/kit.py; Sonnets draw them meanwhile), each agent's skill; it looks at the pieces, and says in a few plain sentences what it made
 #   what it knows: engine/kinds/maker/skill.md (general, for any kind of video) and form.md (how it is written down here), and the sounds and music the app owns
 #   code: checks the design and says what is wrong with it, lays the seats and the drawing out, refuses a skill that holds this one video, and sends it back to work while a skill or a piece is missing
@@ -15,20 +15,35 @@ def catalogue():
     one = lambda c: f"- {c['id']}: {c['what']}. For: {c['fits']}. Not for: {c['not_for']}"; return "# What can be heard: the app owns it, nothing else exists, and nobody has listened to it\n\nSounds:\n" + "\n".join(map(one, T.cards("sounds").values())) + "\n\nMusic:\n" + "\n".join(map(one, T.cards("music").values()))
 
 # ---------- the drawing ----------
-PAIR, OWN, HIGH = 580, 260, 150                                               # an agent and what it gives stand close; between it and the next agent is room for the lines
+CARD, PILL, GATE, STEP, LANE = 172, 150, 43, 38, 150                          # as wide as the page draws them; a gate's room behind its box; between a box and the next; from the middle row to the one above or below
 def laid(R, A):
-    """places on the drawing: from left to right in the order of the work; within a column near what it reads"""
-    made = {g: a["id"] for a in A for s in a["steps"] for g in s["gives"]}; by = {a["id"]: a for a in A}; col = {}
-    def c(i, seen=()):
-        if i not in col: col[i] = 1 + max([c(made[r], (*seen, i)) + 1 for r in by[i]["reads"] if r in made and made[r] not in seen] or [0])
-        return col[i]
-    for a in A: c(a["id"])
-    at = {r["id"]: 0 if r["id"] not in made else col[made[r["id"]]] + 1 for r in R}; at.update(col); L = {}
-    for x in [r for r in R if r["id"] not in made] + [y for a in A for y in [a, *[r for r in R if made.get(r["id"]) == a["id"]]]]: L.setdefault(at[x["id"]], []).append(x)
-    y = {}
-    for k in sorted(L):
-        want = lambda x: [y[q] for q in (x["reads"] if "steps" in x else [made[x["id"]]] if x["id"] in made else []) if q in y]; Q = sorted(enumerate(L[k]), key=lambda e: (sum(w) / len(w) if (w := want(e[1])) else e[0] * HIGH, e[0])); top = 60
-        for _, x in Q: w = want(x); x["x"] = 0 if not k else (k - 1) // 2 * PAIR + 290 + (0 if k % 2 else OWN); x["y"] = y[x["id"]] = max(top, round(sum(w) / len(w)) if w and len(Q) < 3 else top); top = x["y"] + HIGH
+    """places on the drawing. What the next agent reads runs from left to right in the middle row: recording, notes, script, Assignments, agents, logs, reviewer. What is not on that way is drawn outward: the voice goes out above and comes back
+    to the Allocator, a change of the video hangs on the outer side of its agent. Agents that work at the same time stand above each other; who waits for a log stands behind it. The final reviewer stands apart from all"""
+    S = {a["id"]: a for a in A}; Q = {r["id"]: r for r in R}; P = {}; right = lambda i: P[i][0] + (CARD if i in S else PILL + (GATE if Q[i].get("gate") else 0)); mid = lambda i: P[i][0] + (CARD if i in S else PILL) / 2
+    def put(i, x, y=0):
+        if i in S or i in Q: P[i] = (x, y)
+        return i
+    def high(i): return 24 + 17 * sum(len(s["works"]) + bool(s.get("after")) for s in S[i]["steps"]) / 2 + (9 if S[i].get("made_with") or S[i].get("wants") else 0)      # half of how high its box is, about
+    under = lambda i, w: mid(i) - w / 2; first = put("recording" if "recording" in Q else "topic", 0); x = PILL + STEP
+    if "reading" in S: put("reading", x); put("notes", x + CARD + STEP); x = right("notes") + STEP
+    if "script_writer" in S:
+        put("script_writer", x); put("script", x + CARD + STEP + 6); put("voice_say", under("script_writer", PILL), -LANE); put("story", P["script"][0], 62); put("side_ask", P["script"][0], 116); put("side_footage", P["script"][0], 170); x = right("script") + STEP + 6
+        put("allocator", x); put("voice_time", under("allocator", PILL), -LANE); put("voice", (right("voice_say") + P["voice_time"][0] - CARD) / 2, -LANE); put("spoken", under("voice", PILL), -LANE - high("voice") - 40)
+    else: put("allocator", x); put("side_footage", under("allocator", PILL), LANE - 20)
+    put("assignments", x + CARD + STEP); x = right("assignments") + STEP + 22; way = lambda s: [l[:-4] for l in S[s].get("waits") or []]; lane = {"effects": -1, "animation": 1}; done = []
+    def seat(s, x, k):
+        """an agent, its log behind it, its change on the outer side"""
+        y = k * LANE; put(s, x, y); put(f"{s}_log", x + CARD + STEP, y); put(f"{s}_change", under(s, PILL), y + (-1 if k <= 0 else 1) * (high(s) + 40)); lane[s] = k; done.append(s)
+    left = [s for s in ("effects", "animation", "side", "finder", "words") if s in S]
+    while left:
+        s = next((s for s in left if all(w in done for w in way(s))), left[0]); left.remove(s); W = [w for w in way(s) if w in done]
+        if s in ("effects", "animation"): seat(s, max([x, *(right(f"{w}_log") + STEP + 12 for w in W)]), lane[s]); continue
+        k = 0 if s != "finder" else lane[W[0]] if len(W) == 1 and lane[W[0]] else 1; same = [d for d in done if lane[d] == k]      # in its own row it stands behind the last one there; a log of another row comes down to it from above or below
+        seat(s, max([x, *(right(f"{d}_log") + STEP + (12 if d in W else 0) for d in same), *(mid(f"{w}_log") + 56 for w in W if lane[w] != k)]), k)
+    put("workflow_reviewer", max([x, *(right(f"{d}_log") for d in done)]) + STEP + 12); put("review", right("workflow_reviewer") + STEP)
+    low = max([y for _, y in P.values()]) + 104; end = right("review"); put("final", end - PILL, low); put("final_reviewer", end - PILL - STEP - CARD, low); q = P["final_reviewer"][0] - STEP - PILL; put("video", q, low - 21); put("reference", q, low + 21); top = 40 - min(y for _, y in P.values())
+    for i, (x, y) in P.items(): o = S.get(i) or Q[i]; o["x"], o["y"] = round(x), round(y + top)
+    for o in [*R, *A]: o.setdefault("x", 0); o.setdefault("y", 0)
     return R, A
 def set_aside(name):
     q = places.project(name, places.EARLIER); os.makedirs(q, exist_ok=True); t, k = time.strftime("%Y-%m-%d %H.%M.%S"), 2; to = os.path.join(q, t + ".flow")
@@ -44,7 +59,7 @@ def bring_back(name, file):
         d = FS.read(name)
         if d["agents"]: set_aside(name)
         d.update(n); d["branches"] = o.get("branches") or {}; d["shape"] = o.get("shape") or d.get("shape") or FS.SHAPES[0]; d["made_from"] = o.get("made_from") or ""; FS.write(name, d, "an earlier workflow was brought back")
-    os.remove(f); return name
+    os.remove(f); renewed(name); return name                                    # it runs on the seats of today, with its own skills and kit
 def put(name, k):      # made_from: the video by its name, nothing else of it
     """the seats filled for a kind (k: engine/kit.py) in place of what stood in the project -> (its name, the date of its kit). The old one is kept in the project (Earlier workflows; the page Files brings it back)"""
     import seats, take_apart
@@ -55,6 +70,11 @@ def put(name, k):      # made_from: the video by its name, nothing else of it
     if d["agents"]: set_aside(name)
     with FS._locked(name): d = FS.read(name); d.update(n); d["branches"] = {}; d["shape"] = k["shape"]; d["made_from"] = take_apart.told(name).get("title") or ""; FS.write(name, d, "made from a finished video")
     return name, i
+def two(mine, k):
+    """stickers and memes, and words that do not run through the whole video, were two agents and are one now: it knows what both knew"""
+    L = [mine.pop(i) for i in ("subtitles", "stickers") if i in mine and not (i == "subtitles" and k["captions"].get("on"))]; T = [a["instructions"].strip() for a in L if (a.get("instructions") or "").strip()]
+    if "subtitles" in mine: mine["words"] = mine.pop("subtitles")
+    if L: mine["side"] = {**L[-1], "instructions": T[0] if len(T) == 1 else "You do two kinds of work, each with its own rules. Your kit has the pieces for both.\n\n" + "\n\n---\n\n".join(T) if T else "", "rules": [x for a in L for x in a["rules"]], "examples": [x for a in L for x in a["examples"]]}
 TAUGHT = ("model", "effort", "examples", "rules", "x", "y")                                      # of an agent: what the project owns. The rest of a seat is the app's
 def renewed(name):
     """the app got better: the seats of a project made before follow it, by code and without a model. Skills, kit and everything taught stay. A workflow somebody built on (other agents, a branch) or that this PC never signed is left as it is -> was anything changed"""
@@ -63,12 +83,14 @@ def renewed(name):
         d = FS.read(name); i = next((x for a in d["agents"] if (x := K.of_agent(a))), ""); k = K.read(name, i) if i else {}
         if not k or not d.get("trusted") or d["branches"]: return False
         R, A = laid(*seats.workflow(k, i)); R = [{"id": r["id"], **FS.resource(r)} for r in R]; A = [{"id": a["id"], **FS.agent(a)} for a in A]; mine, his = {a["id"]: a for a in d["agents"]}, {r["id"]: r for r in d["resources"]}
-        if set(mine) - {a["id"] for a in A} or set(his) - {r["id"] for r in R}: return False
+        before = {"subtitles", "stickers", "person", "film"} & set(mine) and set(mine) <= {a["id"] for a in A} | {"subtitles", "stickers", "person"} and "assignments" not in his
+        if before: set_aside(name); two(mine, k)                               # the seats as they stood until the evening of 29 December 2026: the workflow lies whole among the earlier ones, its skills go on in the new seats
+        elif set(mine) - {a["id"] for a in A} or set(his) - {r["id"] for r in R}: return False
         same_ = set(mine) == {a["id"] for a in A}
         for a in A:
-            if (o := mine.get(a["id"])): a.update({x: o[x] for x in TAUGHT if x in o and (same_ or x not in "xy")}, **({"instructions": o["instructions"]} if seats.WRITTEN(a) and o.get("instructions") else {}))
+            if (o := mine.get(a["id"])): a.update({x: o[x] for x in TAUGHT if x in o and (same_ and not before or x not in "xy")}, **({"instructions": o["instructions"]} if seats.WRITTEN(a) and o.get("instructions") else {}))
         for r in R:
-            if (o := his.get(r["id"])): r.update({x: o[x] for x in ("gate", *("xy" if same_ else "")) if x in o})
+            if (o := his.get(r["id"])): r.update({x: o[x] for x in ("gate", *("xy" if same_ and not before else "")) if x in o})
         n = {"resources": R, "agents": A}; FS.no_circle(FS.check(FS.tidy(n)))
         if all(json.dumps(n[x], sort_keys=True) == json.dumps(d[x], sort_keys=True) for x in n): return False
         d.update(n); FS.write(name, d, "the app's newer seats"); return True
@@ -150,13 +172,13 @@ def chat_class():
         def stand_in(self, a):
             """a free check: a small kit, no model"""
             S = {"word": {"is": "text", "most": 20, "what": "the word"}}; p = lambda n, s, q="film", **m: {"name": n, "seat": s, "space": q, "about": f"a stand-in called {n}", "when": "a word asks for it", "looks": "a white word on the picture", "seconds": 2, "slots": S, "example": {"word": "hello"}, "hard": {"word": "twenty letters here"}, **m}
-            self.make({"kind": "a stand-in", "shape": "wide", "told_by": "speech", "recording": True, "windows": [{"x": 0, "y": 0, "w": 1, "h": 1}], "captions": {"on": False}, "music": {}, "pieces": [p("mark", "effects"), p("scene", "animation", "window"), p("title", "subtitles"), p("reaction", "stickers")]}); self.build.done.wait(120)
+            self.make({"kind": "a stand-in", "shape": "wide", "told_by": "speech", "recording": True, "windows": [{"x": 0, "y": 0, "w": 1, "h": 1}], "captions": {"on": False}, "music": {}, "pieces": [p("mark", "effects"), p("scene", "animation", "window"), p("title", "side"), p("reaction", "side", slots={**S, "face": {"is": "picture", "what": "a face"}}, example={"word": "hello", "face": "a face"}, hard={"word": "twenty letters here", "face": "a face"})]}); self.build.done.wait(120)
             if not self.tool("kit", {})[0]: raise RuntimeError("the pieces cannot be looked at")
             self.tool("mend_piece", {"pieces": [{"piece": "mark", "what": "larger"}, {"piece": "title", "what": "smaller"}]})
             for x in self.view()["agents"]: x["kind"] == "tool" or x["instructions"].strip() or self.app.flows.ops(self.skill, None, [{"op": "agent.set", "id": x["id"], "set": {"instructions": f"(stand-in) You are {x['name']}."}}])
             self.making = False; a.put("", "maker", save=True); self.say("claude", "(stand-in) I saw a video and filled the seats."); self.does_now("")
         def make(self, a):
-            L = lambda q: json.loads(q) if isinstance(q, str) else q; o = {k: L(a.get(k)) if k in ("windows", "captions", "music", "world", "pieces") else a.get(k) for k in ("kind", "shape", "told_by", "recording", "person", "windows", "captions", "music", "world", "pieces")}; o.update(shape="wide" if o["shape"] == "wide" else "upright", told_by="speech" if o["told_by"] == "speech" else "voice", person=bool(o["person"])); o["recording"] = bool(o["recording"]) or o["told_by"] == "speech"
+            L = lambda q: json.loads(q) if isinstance(q, str) else q; o = {k: L(a.get(k)) if k in ("windows", "captions", "music", "world", "pieces", "seats", "over") else a.get(k) for k in ("kind", "shape", "told_by", "recording", "person", "side_footage", "windows", "captions", "music", "world", "pieces", "seats", "over")}; o.update(shape="wide" if o["shape"] == "wide" else "upright", told_by="speech" if o["told_by"] == "speech" else "voice", person=bool(o["person"]), side_footage=bool(o["side_footage"])); o["recording"] = bool(o["recording"]) or o["told_by"] == "speech"
             if not isinstance(o["windows"], list) or not isinstance(o["pieces"], list) or not all(isinstance(x, dict) for x in o["windows"] + o["pieces"]): raise check.Refused("windows and pieces are lists of objects")
             bad = K.faults(o)
             if bad: raise check.Refused("nothing was made. Wrong in it:\n- " + "\n- ".join(bad[:24]))

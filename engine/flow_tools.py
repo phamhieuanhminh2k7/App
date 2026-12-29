@@ -432,6 +432,13 @@ def before(job):
         if not fn: raise Broke(f"the app has no code '{h}'", True)
         out.append(fn(job) or "")
     return "\n".join(x for x in out if x)
+SEEN = {}                                                                      # what an agent gets with its pictures, by name: fn(job) -> (words, [pictures])
+THEN = {}                                                                      # "then" of a step: fn(job, {resource id: content}, maker) -> the same with what only code can do (a cut, pictures, a film)
+def then(job, out, maker):
+    fn = found("THEN", job.step.get("then"), job.run) if job.step.get("then") else None
+    if job.step.get("then") and not fn: raise Broke(f"the app has no code '{job.step['then']}'", True)
+    if not fn or not isinstance(out, dict) or out.get("asks") and not any(g in out for g in job.gives) or maker.spec is not None and job.step["then"] not in maker.spec.get("real", []): return out
+    return fn(job, out, maker) or out
 def owned(job, fn, title, heavy=None):
     b = bench(job); b.owner = job.agent["id"]; card = b.card(job, title)
     try:
@@ -472,6 +479,7 @@ BEFORE["animation_slots"] = lambda job: ""
 # ---------- what an agent is given ----------
 def get(name, job):
     """one of the crew's gives (engine/crew.py Gives), of this video as it is now -> text, pictures or both; '' when there is nothing yet"""
+    if name in SEEN: return SEEN[name](job) if job.run.maker.spec is None else ""
     if name == "workspace_list": import workspace, footage; return workspace.told(footage.of_run(job.run))
     m = job.run.maker
     if m.spec is not None and not m.spec.get("hooks"): return ""
@@ -508,7 +516,7 @@ def hand_over(run):
         r = run.R.get(i) or {}
         if run.loose(i) or not r.get("v"): continue
         for f in (run.load_content(i, r["v"]) or {}).get("files") or []:
-            if f.rsplit(".", 1)[-1].lower() in flow.CLIPS and os.path.isfile(f) and safe.inside(f, run.folder): L.append((i not in read, q["kind"] == "video", os.path.getmtime(f), f))
+            if f.rsplit(".", 1)[-1].lower() in flow.CLIPS and os.path.isfile(f) and safe.inside(f, run.folder): L.append((q["kind"] != "change" and not q.get("holds"), i not in read, q["kind"] == "video", os.path.getmtime(f), f))      # a change, or the cut in the Assignments, is the video on its way (engine/seats.py), never the finished one
     if not L: return ""
     f = max(L)[-1]; d = os.path.join(run.folder, places.FINISHED); stem = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "", title_of(run)).strip(" .")[:100] or os.path.basename(run.folder); ext = os.path.splitext(f)[1].lower(); to, n = os.path.join(d, stem + ext), 2; had = [os.path.join(d, x) for x in os.listdir(d)] if os.path.isdir(d) else []
     if any(os.path.isfile(x) and os.path.getsize(x) == os.path.getsize(f) and footage.print_of(x) == footage.print_of(f) for x in had): return ""

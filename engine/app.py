@@ -732,7 +732,7 @@ class Answer(BaseHTTPRequestHandler):
         if m and (m[1] or m[2]): lo, hi = (int(m[1]), min(n - 1, int(m[2] or n - 1))) if m[1] else (max(0, n - int(m[2])), n - 1)
         if lo > hi: return self.give(b"", "text/plain", code=416)
         self.send_response(206 if m else 200); end = path.rsplit(".", 1)[-1].lower()
-        for k, v in (("Content-Type", {"webm": "video/webm", "mov": "video/quicktime", "jpg": "image/jpeg", "jpeg": "image/jpeg", "png": "image/png", "gif": "image/gif", "webp": "image/webp", "bmp": "image/bmp"}.get(end, "video/mp4")), ("Content-Length", str(hi - lo + 1)), ("Accept-Ranges", "bytes"), ("Cache-Control", "no-store"), *([("Content-Range", f"bytes {lo}-{hi}/{n}")] if m else [])): self.send_header(k, v)
+        for k, v in (("Content-Type", {"webm": "video/webm", "mov": "video/quicktime", "wav": "audio/wav", "jpg": "image/jpeg", "jpeg": "image/jpeg", "png": "image/png", "gif": "image/gif", "webp": "image/webp", "bmp": "image/bmp"}.get(end, "video/mp4")), ("Content-Length", str(hi - lo + 1)), ("Accept-Ranges", "bytes"), ("Cache-Control", "no-store"), *([("Content-Range", f"bytes {lo}-{hi}/{n}")] if m else [])): self.send_header(k, v)
         self.end_headers()
         left = hi - lo + 1
         while not held and left > 0:

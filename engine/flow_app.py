@@ -8,7 +8,7 @@ from edit import Edit
 from preview import Show
 from skill_chat import SkillChat
 import places, workspace, footage, take_apart, project_files
-SHOWN = {"mp4": "video", "mov": "video", "webm": "video", "jpg": "image", "jpeg": "image", "png": "image"}      # what the preview of a video shows of a resource, by the end of the file's name
+SHOWN = {"mp4": "video", "mov": "video", "webm": "video", "wav": "sound", "jpg": "image", "jpeg": "image", "png": "image"}      # what the preview of a video shows of a resource, by the end of the file's name
 def same(p): return os.path.normcase(os.path.abspath(p))
 def raw_items(p): return {x["id"]: json.dumps({k: v for k, v in x.items() if k != "parts"}, sort_keys=True) for t in (p or {}).get("tracks", []) for i in t["items"] for x in [i] + i.get("parts", [])}
 

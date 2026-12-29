@@ -53,6 +53,7 @@ class Google(Service):
     """Google's directed voice (Gemini text-to-speech), the stock voices only. Request shape as the owner's tool
     animation channels/shared/tools/google_voice.py. One model for a whole video: a voice never changes model in the middle."""
     name = "google"; URL = "https://generativelanguage.googleapis.com/v1beta/interactions"; TIMEOUT = 180
+    TITLE = "Gemini 3.8 Flash TTS"                                             # what the owner reads: the first of MODELS
     MODELS = ["gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts", "gemini-3.1-flash-tts-preview"]
     VOICES = {"Zephyr": "bright", "Puck": "upbeat", "Charon": "informative", "Kore": "firm", "Fenrir": "excitable", "Leda": "youthful", "Orus": "firm",
               "Aoede": "breezy", "Callirrhoe": "easy-going", "Autonoe": "bright", "Enceladus": "breathy", "Iapetus": "clear", "Umbriel": "easy-going",

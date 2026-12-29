@@ -6,7 +6,7 @@ import { credits } from "./credits.js";
 /** switched off since which video; quiet: how many finished videos in a row it was not needed; off_after: the number at which it goes off */
 export type Off = { since: string; at: string } | null;
 type Counted = { off_after: number | null; off: Off; quiet: number };
-export type Res = Counted & { id: string; name: string; type: "variable" | "made"; kind: string; gate: boolean; about: string; x: number; y: number; asked_by?: string | null };
+export type Res = Counted & { id: string; name: string; type: "variable" | "made"; kind: string; gate: boolean; about: string; x: number; y: number; asked_by?: string | null; holds?: string[] | null };
 export type Step = { works: string[]; gives: string[]; after: string | null; reads: string[]; inside?: Inside[] };
 /** one of those who work inside a step, and what they did in a video */
 export type Inside = { id: string; title: string; role: string; model: string; works: string };
@@ -14,9 +14,10 @@ export type Did = { calls: number; credits: number; seconds: number; back: numbe
 export type Rule = { text: string; date: string; video: string; reach: "always" | "when" | "option"; when: string; reason: string };
 export type Kind = Counted & { name: string; about: string };
 export type Numbers = { asks: number; warn: number; stop: number; video: number | null };
-export type Agent = { pieces?: { id: string; name: string; about: string; ready: boolean }[]; about?: string; code?: string; work?: string | null; id: string; name: string; kind: "one" | "crew" | "tool"; model: string | null; reads: string[]; waits?: string[]; fixed: { name: string; count: number }[]; always: string[]; steps: Step[]; crew: { rule: string; size: string; jobs?: { name: string; text: string }[] } | null; tool: string | null; breaks: string; finds: string | null; instructions: string; named_in?: string | null; examples: string[]; checks: string[]; rules: Rule[]; questions: Kind[]; x: number; y: number } & Counted;
+/** hidden: code that belongs to no seat, not drawn; made_with: the model behind a tool, in words; wants: the model this seat is meant for */
+export type Agent = { hidden?: boolean; made_with?: string | null; wants?: string | null; pieces?: { id: string; name: string; about: string; ready: boolean }[]; about?: string; code?: string; work?: string | null; id: string; name: string; kind: "one" | "crew" | "tool"; model: string | null; reads: string[]; waits?: string[]; fixed: { name: string; count: number }[]; always: string[]; steps: Step[]; crew: { rule: string; size: string; jobs?: { name: string; text: string }[] } | null; tool: string | null; breaks: string; finds: string | null; instructions: string; named_in?: string | null; examples: string[]; checks: string[]; rules: Rule[]; questions: Kind[]; x: number; y: number } & Counted;
 export type Skill = { numbers: Numbers; name: string; branch: string; resources: Res[]; agents: Agent[]; back: { from: string; to: string }[]; trusted?: boolean; outside?: boolean };
-export type RunRes = { state: "empty" | "making" | "approval" | "give" | "ready" | "check"; v: number; notes: { text: string; at: number | null; v: number }[] };
+export type RunRes = { state: "empty" | "making" | "approval" | "give" | "ready" | "check"; v: number; at?: number; notes: { text: string; at: number | null; v: number }[] };
 export type RunStep = { state: "todo" | "working" | "waits" | "done" | "check" | "failed" | "left"; mode: "" | "note" | "adjust" | "request"; waits: null | { for: "request" | "question" | "hold"; id: string }; expected: { credits: number; seconds: number } | null; over: "" | "warn" | "stop"; now: string; progress: number; credits: number; seconds: number; error: string; unused?: boolean };
 export type Ask = { kind: "approve" | "give" | "go_on" | "question" | "ceiling"; resource?: string; agent?: string; question?: string; request?: string };
 export type Request = { id: string; step: string; on: string; to: string; kind: "more" | "change"; text: string; offer: string; state: "open" | "done" | "no"; answer: string; v: number | null; at: string };
@@ -30,9 +31,18 @@ export type Run = { inside?: Record<string, Record<string, Did>>; assigned?: Rec
 export const MODELS: [string, string][] = [["opus", "Opus 5.6"], ["sonnet", "Sonnet 5.6"], ["haiku", "Haiku 5.5"]];
 export const modelName = (m: string | null) => MODELS.find(x => x[0] === m)?.[1] ?? (m || "");
 export const KINDS: [string, string][] = [["", "gives"], ["crew", "crew of subagents"], ["give", "waits for you to give"], ["wait", "waits for another agent"], ["back", "sent back by a reviewer"]];
+/** in the drawing of a workflow of seats: what the lines and boxes mean */
+const SEATS: [string, string][] = [["", "reads it"], ["wait", "waits for that log"], ["out", "you see or hear it"]];
 export const kindName = (k: string) => KINDS.find(x => x[0] === k)?.[1] ?? k;
 export const resOf = (s: Skill, id: string) => s.resources.find(r => r.id === id);
 export const agentOf = (s: Skill, id: string) => s.agents.find(a => a.id === id);
+/** a workflow split by kind of work (engine/seats.py): code that belongs to no seat is not drawn */
+export const ofSeats = (s: Skill) => s.agents.some(a => a.hidden);
+const drawn = (s: Skill) => s.agents.filter(a => !a.hidden);
+/** what stands in a box: whose change it is, its place in the drawing says */
+export const label = (r: Res) => (r.kind === "change" || r.kind === "log") && r.name.includes(": ") ? (t => t.charAt(0).toUpperCase() + t.slice(1))(r.name.split(": ").pop()!) : r.name;
+/** which model works here, in words */
+export const modelOf = (a: Agent) => a.kind === "tool" ? a.made_with ? a.made_with : "Tool: code, no model" : modelName(a.model);
 export const makerOf = (s: Skill, id: string) => s.agents.find(a => a.steps.some(k => k.gives.includes(id)));
 export const givesOf = (a: Agent) => a.steps.flatMap(k => k.gives);
 /** what a step reads: its own, else the agent's; and all that any step of an agent reads */
@@ -105,17 +115,18 @@ export const waiting = (r: Run) => [...new Set(r.now.waits.map(x => x.on))];
 // ---------- the lines ----------
 type Box = { x: number; y: number; w: number; h: number };      // left, middle height, width, height
 type P = [number, number];
-type Seg = { a: P; b: P; from: string };
-export type Wire = { from: string; to: string; kind: string; a: string; b: string; step?: number; turn?: number; all?: Wire[] };      // from and to: the ids; a and b: the drawn boxes (a gate stands for its resource); all: the lines this one stands for, at a stack
+type Seg = { a: P; b: P; from: string; kind: string };
+export type Wire = { from: string; to: string; kind: string; a: string; b: string; step?: number; turn?: number; all?: Wire[]; free?: boolean };      // from and to: the ids; a and b: the drawn boxes (a gate stands for its resource); all: the lines this one stands for, at a stack; free: it may leave and enter a box above and below too
 export const CARD = 172, PILL = 150, TALL = 28;
 const GAP = 5;
 
 export function wiresOf(s: Skill): Wire[] {
-  const has = new Set([...s.resources, ...s.agents].map(x => x.id)), out = (id: string) => resOf(s, id)?.gate ? `gate ${id}` : id, W: Wire[] = [];
-  for (const a of s.agents) a.steps.forEach((k, i) => { for (const g of k.gives) W.push({ from: k.after ?? a.id, to: g, kind: "", a: k.after ? out(k.after) : a.id, b: g, step: i }); });
+  const seats = ofSeats(s), A = drawn(s), has = new Set([...s.resources, ...A].map(x => x.id)), out = (id: string) => resOf(s, id)?.gate ? `gate ${id}` : id, W: Wire[] = [];
+  const seen = (g: string) => ["change", "sound"].includes(resOf(s, g)?.kind ?? "") && !A.some(a => readsOf(a).includes(g));      // it is for the user: nobody reads it
+  for (const a of A) a.steps.forEach((k, i) => { for (const g of k.gives) W.push(seats ? { from: a.id, to: g, kind: seen(g) ? "out" : "", a: a.id, b: g, step: i, free: true } : { from: k.after ?? a.id, to: g, kind: "", a: k.after ? out(k.after) : a.id, b: g, step: i }); });
   for (const r of s.resources) { if (r.gate) W.push({ from: r.id, to: r.id, kind: "gate", a: r.id, b: `gate ${r.id}` }); if (r.asked_by) W.push({ from: r.asked_by, to: r.id, kind: "give", a: out(r.asked_by), b: r.id }); }
-  for (const a of s.agents) for (const r of readsOf(a)) W.push({ from: r, to: a.id, kind: a.kind === "crew" ? "crew" : a.waits?.includes(r) ? "wait" : "", a: out(r), b: a.id });
-  for (const b of s.back) W.push({ from: b.from, to: b.to, kind: "back", a: b.from, b: b.to });
+  for (const a of A) for (const r of readsOf(a)) W.push({ from: r, to: a.id, kind: a.kind === "crew" ? "crew" : a.waits?.includes(r) ? "wait" : "", a: out(r), b: a.id, free: seats && !resOf(s, r)?.gate });
+  if (!seats) for (const b of s.back) W.push({ from: b.from, to: b.to, kind: "back", a: b.from, b: b.to });
   return W.filter(w => has.has(w.from) && has.has(w.to));
 }
 /** the lines of the agents in a stack go to and from the stack, each once */
@@ -128,13 +139,13 @@ function gathered(W: Wire[], K: Stack[]): Wire[] {
 }
 const through = (p: P, q: P, r: number[]) => Math.max(p[0], q[0]) > r[0] && Math.min(p[0], q[0]) < r[2] && Math.max(p[1], q[1]) > r[1] && Math.min(p[1], q[1]) < r[3];
 /** what a way costs: through a box is the worst, then along another line, then over one, then corners and length */
-function cost(L: P[], from: string, rects: number[][], done: Seg[]) {
+function cost(L: P[], from: string, kind: string, rects: number[][], done: Seg[]) {
   let c = 0;
   for (let i = 1; i < L.length; i++) {
     const p = L[i - 1], q = L[i], flat = p[1] === q[1]; c += (Math.abs(p[0] - q[0]) + Math.abs(p[1] - q[1])) * 0.2 + 8; if (p[0] === q[0] && p[1] === q[1]) continue;
     for (const r of rects) if (through(p, q, r)) c += 5000;
     for (const s of done) {
-      if (s.from === from) continue; const f2 = s.a[1] === s.b[1];
+      if (s.from === from && s.kind === kind) continue; const f2 = s.a[1] === s.b[1];
       if (flat === f2) { const k = flat ? 1 : 0, l = 1 - k; if (Math.abs(p[k] - s.a[k]) < 6) { const o = Math.min(Math.max(p[l], q[l]), Math.max(s.a[l], s.b[l])) - Math.max(Math.min(p[l], q[l]), Math.min(s.a[l], s.b[l])); if (o > 0) c += 200 + o; } }
       else { const h = flat ? [p, q] : [s.a, s.b], v = flat ? [s.a, s.b] : [p, q]; if (v[0][0] > Math.min(h[0][0], h[1][0]) && v[0][0] < Math.max(h[0][0], h[1][0]) && h[0][1] > Math.min(v[0][1], v[1][1]) && h[0][1] < Math.max(v[0][1], v[1][1])) c += 25; }
     }
@@ -155,7 +166,7 @@ export function route(W: Wire[], BOX: Record<string, Box>): Map<Wire, P[]> {
   const far = (w: Wire) => Math.abs(BOX[w.a].y - (port.get(w) ?? BOX[w.b].y)) + (w.kind === "back" ? 1e5 : 0) + Math.abs(BOX[w.b].x - BOX[w.a].x) / 1000;
   for (const w of [...W].sort((p, q) => far(p) - far(q))) {
     const s = BOX[w.a], t = BOX[w.b], rects = ids.map(i => rect(BOX[i], i === w.a || i === w.b ? -0.5 : GAP)); let best: P[] = [], least = Infinity;
-    const at = (L: P[], more = 0) => { const c = cost(L, w.a, rects, done) + more; if (c < least) { least = c; best = L; } };
+    const at = (L: P[], more = 0) => { const c = cost(L, w.a, w.kind, rects, done) + more; if (c < least) { least = c; best = L; } };
     if (w.kind === "gate") at([[s.x + s.w, s.y], [t.x, t.y]]);
     else if (w.kind === "back") {
       const x1 = s.x + s.w / 2, x2 = t.x + t.w / 2;
@@ -170,9 +181,17 @@ export function route(W: Wire[], BOX: Record<string, Box>): Map<Wire, P[]> {
           for (const x of X) if (x >= x1 + m - 1 && x <= x2 - 10) at([[x1, y1], [x, y1], [x, y2], [x2, y2]], Math.abs(x - want) * 0.3);
         }
       }
+      if (w.free) {      // up and down as well: a change hangs at its agent, a log comes from its row into another one
+        const sx = s.x + s.w / 2, tx = t.x + t.w / 2, up = t.y < s.y, off = (b: Box, u: boolean) => u ? b.y - b.h / 2 : b.y + b.h / 2;
+        if (Math.abs(sx - tx) < 3) at([[sx, off(s, up)], [sx, off(t, !up)]], -60);
+        else if (Math.abs(t.y - s.y) > (s.h + t.h) / 2 + 10) {
+          if (x2 > sx + 24) at([[sx, off(s, up)], [sx, y2], [x2, y2]]); if (tx > x1 + 14) at([[x1, y1], [tx, y1], [tx, off(t, !up)]]);
+          for (const y of rails) for (const v of [true, false]) if (v ? y < off(s, true) - 9 && y < off(t, true) - 11 : y > off(s, false) + 9 && y > off(t, false) + 11) at([[sx, off(s, v)], [sx, y], [tx, y], [tx, off(t, v)]], 20);
+        }
+      }
       if (least > 4000) for (const y of rails) for (const a of [m, m + 7, m + 14, m + 21]) for (const b of [12, 19, 26, 33]) at([[x1, y1], [x1 + a, y1], [x1 + a, y], [x2 - b, y], [x2 - b, y2], [x2, y2]], a + b);
     }
-    ways.set(w, best); for (let i = 1; i < best.length; i++) done.push({ a: best[i - 1], b: best[i], from: w.a });
+    ways.set(w, best); for (let i = 1; i < best.length; i++) done.push({ a: best[i - 1], b: best[i], from: w.a, kind: w.kind });
   }
   return ways;
 }
@@ -180,14 +199,20 @@ export function route(W: Wire[], BOX: Record<string, Box>): Map<Wire, P[]> {
 // ---------- the signs on the lines, and the legend ----------
 const NS = "http://www.w3.org/2000/svg";
 const svg = (t: string, a: Record<string, string | number>) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, String(a[k])); return e; };
-const mark = (k: string, x: number, y: number) => k === "crew" ? [svg("path", { class: "mks", d: `M${x - 6} ${y}l10 -6M${x - 6} ${y}l10 6` })] : k === "give" || k === "wait" ? [svg("circle", { class: "mk", cx: x, cy: y, r: 6 }), svg("path", { class: "mks", d: k === "give" ? `M${x - 3} ${y}h6M${x} ${y - 3}v6` : `M${x - 2} ${y - 2.5}v5M${x + 2} ${y - 2.5}v5` })] : [];
+const mark = (k: string, x: number, y: number) => k === "crew" ? [svg("path", { class: "mks", d: `M${x - 6} ${y}l10 -6M${x - 6} ${y}l10 6` })] : k === "wait" ? [svg("circle", { class: "mk ring", cx: x, cy: y, r: 4.5 })] : k === "give" ? [svg("circle", { class: "mk", cx: x, cy: y, r: 6 }), svg("path", { class: "mks", d: `M${x - 3} ${y}h6M${x} ${y - 3}v6` })] : [];
+/** where a line carries its sign: at its beginning; a line that waits, in the middle of its longest piece */
+function signAt(k: string, L: P[]): P { if (k !== "wait") return [L[0][0] + 14, L[0][1]]; let b = 1; const far = (i: number) => Math.abs(L[i][0] - L[i - 1][0]) + Math.abs(L[i][1] - L[i - 1][1]); for (let i = 2; i < L.length; i++) if (far(i) > far(b)) b = i; return [(L[b][0] + L[b - 1][0]) / 2, (L[b][1] + L[b - 1][1]) / 2]; }
+const LOOKS: Record<string, string> = { wait: " waitl", out: " outl" };
 /** a small sample of a line, for the legend and the Link menu */
-export function sample(k: string) { const s = svg("svg", { width: 46, height: 14, class: "sample" }); s.append(svg("path", { class: k === "back" ? "wire back on" : "wire live", d: "M2 7H44" }), svg("path", { class: k === "back" ? "ah on" : "ah live", d: k === "back" ? "M9 3L2 7l7 4z" : "M37 3l7 4-7 4z" }), ...mark(k, 18, 7)); return s; }
-export function legend() {
+export function sample(k: string) { const s = svg("svg", { width: 46, height: 14, class: "sample" }); s.append(svg("path", { class: k === "back" ? "wire back on" : `wire live${LOOKS[k] ?? ""}`, d: "M2 7H44" }), svg("path", { class: k === "back" ? "ah on" : `ah live${LOOKS[k] ?? ""}`, d: k === "back" ? "M9 3L2 7l7 4z" : "M37 3l7 4-7 4z" }), ...mark(k, 18, 7)); return s; }
+export function legend(s?: Skill | null) {
   const box = make("div", "legend"), row = (a: Element, t: string) => { const d = make("div"); d.append(a, make("span", "", t)); box.append(d); };
+  if (s && ofSeats(s)) { for (const [k, t] of SEATS) row(sample(k), t); row(make("span", "gate"), "your yes"); return box; }
   for (const [k, t] of KINDS) row(sample(k), t); row(make("span", "gate"), "stops for your approval"); row(make("span", "pill"), "made"); row(make("span", "pill variable"), "variable: you give it"); return box;
 }
 
+/** a box that is seen or heard, and one that holds words for models */
+const looksOf = (r: Res) => (["change", "sound"].includes(r.kind) || r.kind === "video" && r.type === "made" ? " seen" : r.kind === "log" ? " log" : "") + (r.holds?.length ? " tall" : "");
 /** the small marks of an agent: ? it asked something (filled: it waits for the answer), ! above the expected credits */
 function flags(e: HTMLElement, r: Run | null, a: Agent) {
   const Q = r ? questionsOf(r, a).filter(q => q.state === "open" || q.state === "guess") : [], o = r ? overOf(r, a) : "", k = `${Q.map(q => q.id + q.state)}|${o}`; if (e.dataset.k === k) return; e.dataset.k = k; e.replaceChildren();
@@ -222,7 +247,7 @@ export class Graph {
   }
   /** the names, from left to right as the agents stand on the drawing */
   private names() {
-    const L = [...(this.skill?.agents ?? []).filter(a => this.boxOf(a.id) === a.id), ...this.K.map(k => ({ id: k.id, name: k.name, x: k.agents[0].x, y: k.agents[0].y }))].sort((a, b) => a.x - b.x || a.y - b.y), k = JSON.stringify(L.map(a => [a.id, a.name])); if (k === this.named) return; this.named = k; this.chips.clear(); this.sight = "";
+    const L = [...(this.skill ? drawn(this.skill) : []).filter(a => this.boxOf(a.id) === a.id), ...this.K.map(k => ({ id: k.id, name: k.name, x: k.agents[0].x, y: k.agents[0].y }))].sort((a, b) => a.x - b.x || a.y - b.y), k = JSON.stringify(L.map(a => [a.id, a.name])); if (k === this.named) return; this.named = k; this.chips.clear(); this.sight = "";
     this.row.replaceChildren(...L.map(a => { const b = make("button", "an"); b.dataset.agent = a.id; if (!this.edit) b.append(make("i")); b.append(make("span", "", a.name)); if (!this.edit) b.append(make("small"), make("b", "fl"), make("em")); this.chips.set(a.id, b); return b; }));
   }
   /** what the run says of each: an agent whose input the owner still has to give waits for him too */
@@ -261,21 +286,21 @@ export class Graph {
       const e = make("div", "card stack"), { x, y } = k.agents[0]; e.dataset.id = k.id; e.append(make("div", "ct cut", k.name), make("div", "mb", `${k.agents.length} agents`)); if (!this.edit) { const f = make("div", "cf"); f.append(make("span", "st"), make("span", "cr")); e.append(f, make("div", "bar")); }
       c.append(e); this.cards.set(k.id, e); const h = e.offsetHeight; e.style.left = `${x}px`; e.style.top = `${y - h / 2}px`; this.BOX[k.id] = { x, y, w: CARD, h };
     }
-    for (const a of s.agents) {
+    for (const a of drawn(s)) {
       if (this.boxOf(a.id) !== a.id) continue;
-      const e = make("div", `card ${a.kind}`), top = make("div", "ct cut", a.name), what = a.kind === "tool" ? "Tool: code, no model" : modelName(a.model) + (a.kind === "crew" ? ` · crew${a.crew?.size ? `, ${a.crew.size}` : ""}` : "") + (a.named_in && this.edit ? " · only when named" : ""), list = make("ol"); let n = 0; e.dataset.id = a.id; e.title = "";
+      const e = make("div", `card ${a.kind}`), top = make("div", "ct cut", a.name), what = a.wants ? `${a.wants}, until then ${modelName(a.model)} from stills` : a.kind === "tool" ? modelOf(a) : modelName(a.model) + (a.kind === "crew" ? ` · crew${a.crew?.size ? `, ${a.crew.size}` : ""}` : "") + (a.named_in && this.edit ? " · only when named" : ""), list = make("ol"); let n = 0; e.dataset.id = a.id; e.title = "";
       a.steps.forEach((k, i) => { if (k.after) list.append(make("li", "after", "after your approval")); if (k.reads?.length && i) list.append(make("li", "after", `reads ${k.reads.map(x => resOf(s, x)?.name ?? x).join(", ")}`)); for (const w of k.works) { const li = make("li", "", w) as HTMLLIElement; li.value = ++n; li.dataset.step = String(i); li.dataset.work = w; list.append(li); } });
-      const mb = make("div", `mb${this.edit ? " cut" : ""}`, this.edit ? what : ""); if (!this.edit) { const w = make("span", "cut", what); w.title = what; mb.append(w, make("span", "ex")); } e.append(top, mb, list); if (!this.edit) { e.append(make("div", "flags")); const f = make("div", "cf"); f.append(make("span", "st"), make("span", "cr")); e.append(f, make("div", "bar")); }
+      const more = !!a.wants || !!a.made_with, mb = make("div", `mb${this.edit && !more ? " cut" : ""}`, this.edit ? what : ""); if (!this.edit) { const w = make("span", more ? "" : "cut", what); w.title = what; mb.append(w, make("span", "ex")); } e.append(top, mb, list); if (!this.edit) { e.append(make("div", "flags")); const f = make("div", "cf"); f.append(make("span", "st"), make("span", "cr")); e.append(f, make("div", "bar")); }
       c.append(e); this.cards.set(a.id, e); const h = e.offsetHeight; e.style.left = `${a.x}px`; e.style.top = `${a.y - h / 2}px`; this.BOX[a.id] = { x: a.x, y: a.y, w: CARD, h };
     }
     for (const r of s.resources) {
-      const e = make("div", `pill ${r.type}`); e.dataset.id = r.id; e.append(make("i"), make("span", "n", r.name), make("span", "v")); e.style.left = `${r.x}px`; e.style.top = `${r.y - TALL / 2}px`; e.title = r.name; c.append(e); this.cards.set(r.id, e); this.BOX[r.id] = { x: r.x, y: r.y, w: PILL, h: TALL };
+      const e = make("div", `pill ${r.type}${looksOf(r)}`), h = TALL + (r.holds?.length ? 6 + 14 * r.holds.length : 0); e.dataset.id = r.id; e.append(make("i"), make("span", "n", label(r)), make("span", "v")); if (r.holds?.length) { const l = make("div", "holds"); for (const t of r.holds) l.append(make("div", "", t)); e.append(l); e.style.height = `${h}px`; } e.style.left = `${r.x}px`; e.style.top = `${r.y - h / 2}px`; e.title = r.name; c.append(e); this.cards.set(r.id, e); this.BOX[r.id] = { x: r.x, y: r.y, w: PILL, h };
       if (r.gate) { const g = make("div", "gate"), x = r.x + PILL + 30; g.dataset.id = r.id; g.title = "Stops for your approval"; g.style.left = `${x}px`; g.style.top = `${r.y}px`; c.append(g); this.cards.set(`gate ${r.id}`, g); this.BOX[`gate ${r.id}`] = { x: x - 13, y: r.y, w: 26, h: 26 }; }
     }
     const W = gathered(wiresOf(s), this.K); this.ways = route(W, this.BOX);
     for (const w of [...W].sort((p, q) => Number(q.kind === "back") - Number(p.kind === "back"))) {
       const L = this.ways.get(w)!, [x, y] = L[L.length - 1], [px, py] = L[L.length - 2] ?? L[0], d = "M" + L.map(p => p.join(" ")).join("L"); if (this.edit && !this.fixed && w.kind !== "gate" && !w.all) { const hit = svg("path", { class: "hit", d }); (hit as any).wire = w; lines.append(hit); }
-      const path = svg("path", { d }), head = w.kind === "gate" ? null : svg("path", { d: px === x ? py < y ? `M${x - 4} ${y - 7}l4 7 4-7z` : `M${x - 4} ${y + 7}l4-7 4 7z` : `M${x - 7} ${y - 4}l7 4-7 4z` }), marks = mark(w.kind, L[0][0] + 14, L[0][1]);
+      const path = svg("path", { d }), head = w.kind === "gate" ? null : svg("path", { d: px === x ? py < y ? `M${x - 4} ${y - 7}l4 7 4-7z` : `M${x - 4} ${y + 7}l4-7 4 7z` : `M${x - 7} ${y - 4}l7 4-7 4z` }), marks = mark(w.kind, ...signAt(w.kind, L));
       lines.append(path); if (head) lines.append(head); lines.append(...marks); this.lines.set(w, { path, head, marks });
     }
     this.paint();
@@ -287,14 +312,14 @@ export class Graph {
       const e = this.cards.get(k.id)!, st = r ? stackState(r, k) : "", out = k.agents.every(a => this.edit ? !!a.off : !!r && offIn(r, a.id)); e.className = `card stack${st ? ` s-${st}` : ""}${out ? " out" : ""}${this.boxOf(this.sel) === k.id ? " sel" : ""}`; if (!r || this.edit) continue;
       const n = k.agents.reduce((m, a) => m + spentOf(r, a), 0), g = assignedOf(r, k), w = k.agents.flatMap(a => stepsOf(r, a)).filter(x => x.state === "working").map(x => x.progress); e.querySelector(".mb")!.textContent = g === null ? `${k.agents.length} agents` : `${g} of ${k.agents.length} agents`; e.querySelector(".st")!.textContent = AGENT_SAYS[st]; e.querySelector(".cr")!.textContent = n ? `${Math.round(n).toLocaleString("en")} cr` : ""; e.querySelector<HTMLElement>(".bar")!.style.width = w.length ? `${Math.round(100 * w.reduce((a, b) => a + b, 0) / w.length)}%` : "0";
     }
-    for (const a of s.agents) {
+    for (const a of drawn(s)) {
       if (this.boxOf(a.id) !== a.id) continue;
       const e = this.cards.get(a.id)!, st = r ? stateOf(r, a) : ""; e.className = `card ${a.kind}${st ? ` s-${st}` : ""}${(this.edit ? a.off : r && offIn(r, a.id)) ? " out" : ""}${lit(a.id)}`; if (this.edit) e.title = a.off ? `Off since ${a.off.since}` : ""; if (!r || this.edit) continue;
       const S = stepsOf(r, a), w = S.find(k => k.state === "working"), n = spentOf(r, a), x = expectedOf(r, a), over = overOf(r, a); e.querySelector(".st")!.textContent = wordOf(s, r, a); const cr = e.querySelector(".cr")!; cr.textContent = n ? `${Math.round(n).toLocaleString("en")} cr` : ""; cr.className = `cr${over ? ` over-${over}` : ""}`; e.querySelector(".ex")!.textContent = !x ? "" : `exp. ${Math.round(x).toLocaleString("en")}`; flags(e.querySelector<HTMLElement>(".flags")!, r, a); e.querySelector<HTMLElement>(".bar")!.style.width = w ? `${Math.round(100 * w.progress)}%` : "0";
       for (const li of e.querySelectorAll<HTMLElement>("li[data-step]")) { const k = S[Number(li.dataset.step)]; li.className = k.unused ? "" : k.state === "working" && (!k.now || k.now === li.dataset.work || !a.steps[Number(li.dataset.step)].works.includes(k.now)) ? "now" : k.state === "done" ? "ok" : k.state === "left" ? "left" : ""; }
     }
     for (const x of s.resources) {
-      const e = this.cards.get(x.id)!, q = r ? resState(r, x.id) : null; const out = this.edit ? !!x.off : !!r && offIn(r, x.id); e.className = `pill ${x.type}${q ? ` r-${q.state}` : ""}${out && x.asked_by ? " out" : ""}${lit(x.id)}`; e.title = x.off && this.edit ? `${x.name}: off since ${x.off.since}` : x.name; e.querySelector(".v")!.textContent = q && q.v > 1 ? `v${q.v}` : "";
+      const e = this.cards.get(x.id)!, q = r ? resState(r, x.id) : null; const out = this.edit ? !!x.off : !!r && offIn(r, x.id); e.className = `pill ${x.type}${looksOf(x)}${q ? ` r-${q.state}` : ""}${out && x.asked_by ? " out" : ""}${lit(x.id)}`; e.title = x.off && this.edit ? `${x.name}: off since ${x.off.since}` : x.name; e.querySelector(".v")!.textContent = q && q.v > 1 ? `v${q.v}` : "";
       const g = this.cards.get(`gate ${x.id}`); if (g) g.className = `gate${!q ? "" : q.state === "approval" ? " wait" : ["ready", "check"].includes(q.state) ? " ok" : " off"}${out ? " out" : ""}`; if (g) g.title = !out ? "Stops for your approval" : x.off && this.edit ? `Off since ${x.off.since}` : "Switched off";
     }
     for (const [w, l] of this.lines) {
@@ -304,7 +329,7 @@ export class Graph {
         const from = resOf(s, w.from), to = resOf(s, w.to), a = agentOf(s, w.to), q = from ? resState(r, from.id).state : "", ok = from ? q === "ready" || (q === "give" && resState(r, from.id).v > 0) : ["ready", "approval", "check"].includes(resState(r, w.to).state);
         const hold = (w.kind === "gate" && q === "approval") || (w.kind === "give" && !!to && resState(r, to.id).state === "give") || (w.kind === "wait" && !!a && q !== "ready" && ["idle", "check"].includes(stateOf(r, a)) && readsOf(a).some(x => resState(r, x).state === "ready")); c = hold ? " hold" : ok ? " live" : "";
       } return c; }), c = [" hold", " back on", " live", " back"].find(x => looks.includes(x)) ?? "";
-      l.path.setAttribute("class", `wire${c}${sel}`); l.head?.setAttribute("class", `ah${c}${sel}`); for (const m of l.marks) m.setAttribute("class", `${m.tagName === "circle" ? "mk" : "mks"}${c === " hold" ? c : ""}`);
+      const own = LOOKS[w.kind] ?? ""; l.path.setAttribute("class", `wire${c}${own}${sel}`); l.head?.setAttribute("class", `ah${c}${own}${sel}`); for (const m of l.marks) m.setAttribute("class", `${m.tagName === "circle" ? "mk" : "mks"}${w.kind === "wait" ? " ring" : ""}${[" hold", " live"].includes(c) ? c : ""}`);
     }
     this.view.classList.toggle("link", this.linking); this.states(); this.frame();
   }

@@ -385,7 +385,7 @@ class Maker:
         T.unknown(job)
         if any(job.run.Q[g]["kind"] == "sound" for g in job.gives if g in job.run.Q): raise Broke("a sound is never made by a model: let the Voice maker give it, or a resource of the skill", True)
         if a["kind"] == "crew" or a.get("named_in") in job.used: return self.crew(job)      # named in a plan: once for each moment, like a crew
-        import flow_grow; return flow_grow.work(job, self)                     # one model: as always, or by small workers once the project has learnt the job (engine/flow_grow.py)
+        import flow_grow; return T.then(job, flow_grow.work(job, self), self)      # one model: as always, or by small workers once the project has learnt the job (engine/flow_grow.py); then code finishes it, when the step says so
     def hears(self, a, n, Q, faults=False):
         """can words change what this step gives? faults: a reviewer's words, which only a tool reads that says so"""
         import flow_tools as T

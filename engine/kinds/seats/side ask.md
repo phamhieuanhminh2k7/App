@@ -1,0 +1,1 @@
+THE FORM OF WHAT IS STILL TO BE FILMED: a short list for the person who films. Only clips the story cannot do without and the recording does not have, at most five: what is to be seen, how long, how it is held. If nothing is missing, answer only: none

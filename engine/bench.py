@@ -105,12 +105,12 @@ def shown(d, rows, F, a, what):
     return out
 
 # ---------- the camera ----------
-def camera(d, page, shots, w=None, h=None, who="", clear=False, probe=0, query="", moves=False, wait=900, measure=()):
+def camera(d, page, shots, w=None, h=None, who="", clear=False, probe=0, query="", moves=False, wait=900, measure=(), scale=1):
     """shots: [{t, file}] -> {ms, said, letters, measured}. measure: seconds for which the page's own window.measure(t) is asked, before the pictures"""
     import tempfile
     t0 = time.time(); w, h = w or dims(d)[0], h or dims(d)[1]
     with open(page, encoding="utf-8", errors="replace") as q: gpu = bool(re.search(r"<meta[^>]+name=[\"']camera[\"'][^>]+gpu", q.read(20000)))
-    f = os.path.join(tempfile.gettempdir(), f"bench_{os.getpid()}_{time.time_ns()}.json"); safe.write_json(f, {"page": page, "w": int(w), "h": int(h), "who": who, "clear": clear, "gpu": gpu, "probe": probe, "query": query, "moves": moves, "shots": shots, "measure": list(measure), "by": os.getpid()}, None)
+    f = os.path.join(tempfile.gettempdir(), f"bench_{os.getpid()}_{time.time_ns()}.json"); safe.write_json(f, {"page": page, "w": int(w), "h": int(h), "who": who, "clear": clear, "gpu": gpu, "probe": probe, "query": query, "moves": moves, "shots": shots, "measure": list(measure), "scale": scale, "by": os.getpid()}, None)
     q = subprocess.Popen(["node", os.path.join(HERE, "bench_shot.mjs"), f], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="replace", creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
     try: o, e = q.communicate(timeout=max(5, wait)); p = subprocess.CompletedProcess([], q.returncode, o, e)
     except subprocess.TimeoutExpired:                                          # with the browser it started

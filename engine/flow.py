@@ -169,7 +169,7 @@ class FlowRun:
     def content_file(self, rid, v): return os.path.join(self.folder, "Made", rid, f"v{v}.json")
     def load_content(self, rid, v): return safe.read_json(self.content_file(rid, v)) if v else None
     def store(self, rid, c):
-        r = self.R[rid]; r["v"] += 1; safe.write_json(self.content_file(rid, r["v"]), c); return r["v"]
+        r = self.R[rid]; r["v"] += 1; r["at"] = round(time.time(), 2); safe.write_json(self.content_file(rid, r["v"]), c); return r["v"]
     def refresh(self):
         """the skill may be changed while a video runs: new boxes come in empty, what is gone is forgotten, the state of the rest stays"""
         with self.lock:
@@ -234,7 +234,7 @@ class FlowRun:
         with self.lock:
             E, whole = self.usually(); pick = lambda x, *K: {k: x[k] for k in K}
             return json.loads(json.dumps({"state": "finished" if self.d.get("old") else self.r["state"], "credits": round(sum(s["credits"] for s in self.S.values())), "parked": self.r["parked"], "word": self.r["word"], "off": self.r["off"], "expected": whole, "hold": self.held(),
-                    "requests": [pick(x, "id", "step", "on", "to", "kind", "text", "offer", "state", "answer", "v", "at") for x in self.r["requests"]], "questions": [pick(x, "id", "step", "name", "text", "choices", "guess", "state", "answer", "at") for x in self.r["questions"]], "resources": {i: {"state": r["state"], "v": r["v"], "notes": r["notes"]} for i, r in self.R.items()},
+                    "requests": [pick(x, "id", "step", "on", "to", "kind", "text", "offer", "state", "answer", "v", "at") for x in self.r["requests"]], "questions": [pick(x, "id", "step", "name", "text", "choices", "guess", "state", "answer", "at") for x in self.r["questions"]], "resources": {i: {"state": r["state"], "v": r["v"], "at": r.get("at") or 0, "notes": r["notes"]} for i, r in self.R.items()},
                     "steps": {k: {**{x: s[x] for x in ("state", "mode", "now", "progress", "error")}, **{x: s[x] for x in ("said", "refused", "plan", "unused") if s.get(x)}, "credits": round(s["credits"]), "seconds": round(s["seconds"] + (time.time() - s["t0"] if s["state"] == "working" and s.get("t0") else 0)), "waits": s.get("waits"), "over": s.get("over") or "", "expected": E.get(k)} for k, s in self.S.items()},
                     "notes": [{"reach": "video", "when": "", **{k: v for k, v in x.items() if k not in ("reason", "from", "yes")}} for x in self.r["notes"]], "back": (self.r["backs"] or [None])[0], "says": [{k: x.get(k) for k in ("id", "who", "text", "ask", "done", "at")} for x in self.r["says"]], **({"wrong": self.wrong} if self.wrong else {})}))
     def tell(self, now=False):
