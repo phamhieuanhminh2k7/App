@@ -77,7 +77,7 @@ function chips() {
 }
 async function add(L: File[]) {
   const n = name; if (!L.length || !S) return; let bad = false; coming += L.length; chips();
-  for (const f of L) { const r = await fetch("/upload", { method: "POST", headers: { "Content-Type": "application/octet-stream", "X-Chat": encodeURIComponent(n), "X-Name": encodeURIComponent(f.name) }, body: f }).catch(() => null); coming--; if (r?.ok) { const u = await r.json() as Up; if (n === name) ups.push(u); } else { bad = true; say(r ? await r.text() : `${f.name} could not be added`); } if (bad) later = false; chips(); }
+  for (const f of L) { const r = await fetch("/upload", { method: "POST", headers: { "Content-Type": "application/octet-stream", "X-Chat": encodeURIComponent(n), "X-Name": encodeURIComponent(f.name) }, body: f }).catch(() => null); if (r?.ok) { const u = await r.json() as Up; if (n === name) ups.push(u); } else { bad = true; say(r ? await r.text() : `${f.name} could not be added`); } coming--; if (bad) later = false; chips(); }      // counted as in only when it stands above the message: else a message leaves without it, and it sticks to the next one
   if (later && !coming && n === name) { later = false; chips(); void send(); }
 }
 async function send() { const t = el<HTMLTextAreaElement>("talksay"), x = t.value.trim(), F = ups; if (!x && !F.length && !coming || !S) return; if (coming) { later = true; chips(); return; }      // sent by itself as soon as the files are in
