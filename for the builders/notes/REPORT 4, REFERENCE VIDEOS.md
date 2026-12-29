@@ -9,7 +9,7 @@
 - **The page Files** shows no reference videos. Under Workflow it says "Made from: ..." by name, also for each earlier workflow.
 - **The page of the video** (the timeline of what was found) is still there. The film can be played while it is looked at; afterwards the kept picture of each moment stands in its place and follows the line. It does not play any more, and there is no sound.
 
-## Your project "Intro"
+## Your project "Intro" (called "Among us" since about 10:00)
 Its copy and `D:\App data\References\kudoREAL\20261206 The 500 IQ Checkmate...` are the same film: compared by content, not by name.
 While this was built your app was open and was drawing the pieces of "Intro", for which it needs the pictures of the video. So nothing was taken away under it. **The copy goes by itself at the next start of the app**, which compares the two films once more before it does. Tried on a copy of "Intro": the project went from 134 MB to 3 MB, the workflow and its 12 agents are there, the film in References was not touched.
 
@@ -34,3 +34,26 @@ The kept pictures were laid beside the old ones on real data: just as readable.
 ## What was not checked
 - No real model has made a workflow from the smaller pictures yet.
 - `test_workspace.py` fails now and then, **also without this change**: rarely, a recording you rename in Windows is not found again by one of its videos ("missing"). "Show where it is..." should bring it back. The cause is not found yet; nothing was changed there.
+
+# Added the same day: what counts, and a limit for the materials
+
+## What changed for you
+- **A reference video counts nowhere in a project's size**, not on the page Files and not in the list of projects. Also not one that still lies in a project from before.
+- **A limit for the materials of a project.** Page Files, the button beside "Materials" ("12 MB of 200 MB"): No limit, 100 MB to 5 GB, or an amount of your own. It counts your own files and what the Finder brings, together. Recordings and videos do not count.
+- **The default for other projects**: the last line of the same menu, or Settings, General, "Materials of a project, at most". It holds for every project that has no limit of its own, new ones too.
+- **Nothing goes over the limit.** A file that would is not taken, and the app says the numbers. Several files at once: all or none. The Finder asks whether it may raise the limit. Nothing that is already there is ever removed; if you set a limit below it, the button turns red.
+- **The Finder asks before the first download** of a project, also when a limit is set. Beside the limit: "From the internet: Ask me first", or "Without asking".
+
+## Decided on the way
+- Without a word from you there is no limit.
+- A limit and the permission to download were one thing before. They are two now: else a default for all projects would have let the Finder download everywhere without asking.
+- "Only for this video" does not go over the limit either.
+- A project you import comes in whole, also when its materials are over your default.
+
+## Checked
+All free checks that run on this PC, with stand-in models; nothing was paid. New ones in `test_workspace.py` (61), `test_seats.py` (85) and `test_apart_page.mjs` (42): the limit, the default, a file over it (also a big one that is dropped), the Finder at the limit. The pages were looked at as pictures.
+Three checks were red once and green when run again: `test_phone.py` and `test_security.py` (a connection of the PC itself broke off), and `test_workspace.py` (the renamed recording that is now and then not found again, see above; its cause is still open).
+Found on the way and repaired: when the app refused a file dropped on a page, the page got a broken connection instead of the reason.
+
+## Not checked
+No real model has met the limit in a real run.

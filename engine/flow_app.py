@@ -108,21 +108,24 @@ class Flows:
         elif do == "clear":                                                    # recordings, to have the room back
             for x in a.get("ids") or []: self.app.desk.put_file(n, "recording", str(x))
         elif do == "throw": self.app.desk.put_file(n, str(a.get("what")), i)
-        elif do == "room": self.room(n, a.get("mb"))                         # how much what is found on the internet may take (none: it asks first)
+        elif do == "finder": project_files.let_finder(n, a.get("yes"))          # may the Finder download for this project without asking
+        elif do == "room": self.room(n, a.get("mb"), a.get("default"))     # how much its materials may take; default: the same for the projects nothing was said for
         elif do == "bring_back":
             if self.chats.get((n, FS.MAIN, "")) and self.chats[(n, FS.MAIN, "")].at_work(): raise check.Refused("The workflow is being made at this moment. Wait until it is done, or press Stop.")
             flow_maker.bring_back(n, i); self.told(n)
         else: raise check.Refused("this cannot be done with files")
         diary.note("files", project=n, do=do, what=a.get("what") or a.get("to"), id=i or a.get("ids")); project_files._room.pop(n, None); self.listed(); return project_files.view(self, n)
-    def room(self, n, mb):
-        try: finds.allow(n, mb)
+    def room(self, n, mb, default=None):
+        try: project_files.set_limit(n, mb)
         except ValueError as e: raise check.Refused(str(e))
+        if default is not None: self.app.settings.change({"materials_mb": (project_files.limit(n)["mb"] or 0) if default else 0}); self.app.tell({"type": "settings", "settings": self.app.choices()})
     def drop_in(self, project, to, name, length, read):
         """a file dropped on the page Files: copied piece by piece into the project itself, then it is a recording or a material of it"""
         n = FS.read(project)["name"]; name = os.path.basename(str(name).replace("\\", "/")).strip(" .")
         if not name or safe.device(name) or re.search(r'[<>:"/\\|?*\x00-\x1f]', name): raise check.Refused("This name cannot be used for a file.")
         if to == "recordings" and not name.lower().endswith(footage.CLIPS): raise check.Refused("Only films can be recordings.")
         if to != "recordings" and not project_files.kind(name): raise check.Refused(f"Not taken: {name}. Pictures, clips, sounds, fonts and texts can be used.")
+        if to != "recordings": project_files.fits(n, length)
         if length > (safe.free_bytes(places.SPACE) or 0) - 2e9: raise check.Refused("There is not enough free space on the disk for this file.")
         d = places.project(n, "Footage", "arriving " + uuid.uuid4().hex[:6]); os.makedirs(d); f = os.path.join(d, name)
         try:
@@ -317,6 +320,7 @@ class Flows:
         return {"ok": True, "skill": self.take_files(name, branch, a, to, [f.replace("\\", "/") for f in self.app.pick("files")])}
     def take_files(self, name, branch, a, to, F):
         if F:
+            project_files.fits(name, sum(os.path.getsize(f) for f in F if not safe.inside(f, places.project(name)) and not footage.beside(places.project(name, places.FIXED), f)[1]))
             for k, f in enumerate(F):
                 if not safe.inside(f, places.project(name)): q, had = footage.beside(places.project(name, places.FIXED), f); had or footage.lay(f, q, link=False); F[k] = q.replace("\\", "/")
             have = {x["name"] for x in a[to]}

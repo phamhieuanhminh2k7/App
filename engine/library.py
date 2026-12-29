@@ -133,7 +133,8 @@ def bin(app, name):
 class Settings:
     ACCENTS = ["clay", "blue", "green", "violet", "rose"]
     RULES = {"theme": ("dark", ["system", "dark", "light"]), "accent": ("clay", ACCENTS), "text": ("normal", ["small", "normal", "large"]),
-             "small": (True, bool), "resume": (True, bool), "awake": (True, bool), "tell": (False, bool), "guard": (0, [0, 15, 30, 50]), "phone": (False, bool), "voice_key_file": ("", str), "lead_model": ("sonnet", ["sonnet", "opus"]), "agent_model": ("opus", ["opus", "sonnet", "haiku"]), "user_name": ("", "name"), "phone_days": (30, [7, 30, 90, 365])}
+             "small": (True, bool), "resume": (True, bool), "awake": (True, bool), "tell": (False, bool), "guard": (0, [0, 15, 30, 50]), "phone": (False, bool), "voice_key_file": ("", str), "lead_model": ("sonnet", ["sonnet", "opus"]), "agent_model": ("opus", ["opus", "sonnet", "haiku"]), "user_name": ("", "name"), "phone_days": (30, [7, 30, 90, 365]),
+             "materials_mb": (0, "number")}                                     # how much the materials of a project may take when nothing is said for it (project_files.py); 0 = no limit
 
     def __init__(self, file):
         self.file = file; self.d = {k: v[0] for k, v in self.RULES.items()}
@@ -146,7 +147,7 @@ class Settings:
         for k, v in dict(new).items():
             if k not in self.RULES: continue
             ok = self.RULES[k][1]
-            if (isinstance(ok, list) and v in ok) or (ok is bool and isinstance(v, bool)) or (ok is str and isinstance(v, str) and len(v) < 1000 and (not v or os.path.isabs(v))) or (ok == "name" and isinstance(v, str) and len(v) <= 60 and (not v or v.isprintable())):
+            if (isinstance(ok, list) and v in ok) or (ok is bool and isinstance(v, bool)) or (ok is str and isinstance(v, str) and len(v) < 1000 and (not v or os.path.isabs(v))) or (ok == "number" and isinstance(v, (int, float)) and not isinstance(v, bool) and (v == 0 or 1 <= v <= 1_000_000)) or (ok == "name" and isinstance(v, str) and len(v) <= 60 and (not v or v.isprintable())):
                 if self.d[k] != v: self.d[k] = v; did[k] = v
         if did and keep: os.makedirs(os.path.dirname(os.path.abspath(self.file)), exist_ok=True); save(self.file, self.d)
         return did

@@ -16,10 +16,30 @@ def room(project, fresh=False):
     if had and not fresh and time.time() - had[0] < 60: return had[1]
     top = places.project(project); part = {"Footage/Raw": "recordings", "Footage/Analysis": "analysis", places.VIDEOS: "videos", places.FIXED: "materials"}; out = dict.fromkeys([*part.values(), "workflow"], 0)
     for x in os.listdir(top) if os.path.isdir(top) else []:
+        if x == places.REFERENCES: continue                                    # a finished video he made the workflow from is no part of the project (his word, 29 December 2026); one that still lies there from before goes at a start
         if x == "Footage":
             for y in ("Raw", "Analysis"): out[part[f"Footage/{y}"]] += size(os.path.join(top, x, y))
         else: out[part.get(x, "workflow")] += size(os.path.join(top, x))
     out["total"] = sum(out.values()); _room[project] = (time.time(), out); return out
+# ---------- how much the materials of a project may take: his own files and what the Finder brings, together. Recordings and videos do not count ----------
+LIMIT = "finds.json"                                                           # {"allow_mb": a number; 0 = no limit, said for this project; "finder": it may download without asking}; no number = the default of the app (Settings: materials_mb)
+def _mb(x): return x if isinstance(x, (int, float)) and not isinstance(x, bool) and x >= 0 else None
+def limit_default(): return _mb((safe.read_json(os.path.join(places.STATE, "settings.json"), {}) or {}).get("materials_mb")) or None
+def limit(project):
+    """-> {used (bytes), mb (what holds, None = no limit), own (said for this project, 0 = none), default}"""
+    own = _mb((safe.read_json(places.project(project, LIMIT), {}) or {}).get("allow_mb")); d = limit_default(); return {"used": size(places.project(project, places.FIXED)), "mb": (d if own is None else own) or None, "own": own, "default": d}
+def good_limit(mb):
+    if mb is not None and (_mb(mb) is None or mb and not 1 <= mb <= 1_000_000): raise ValueError("Say how much, for example 300 MB or 2 GB.")
+    return mb
+def _say(project, **m): safe.write_json(places.project(project, LIMIT), {**(safe.read_json(places.project(project, LIMIT), {}) or {}), **m})
+def set_limit(project, mb): _say(project, allow_mb=good_limit(mb))
+def finder_may(project): return (safe.read_json(places.project(project, LIMIT), {}) or {}).get("finder") is True      # may the Finder download for this project without asking? A limit alone is no permission
+def let_finder(project, yes): _say(project, finder=yes is True)
+def say_mb(n): return f"{n / 1000:.3g} GB" if n >= 999.5 else f"{n:.0f} MB" if n >= .95 or not n else "less than 1 MB"
+def fits(project, more):
+    """before more bytes come into the materials"""
+    x = limit(project)
+    if x["mb"] and more > 0 and x["used"] + more > x["mb"] * 1e6: raise check.Refused(f"Not taken: the materials would then take {say_mb((x['used'] + more) / 1e6)}, and the limit of this project is {say_mb(x['mb'])}.")
 def title(d): return str((safe.read_json(os.path.join(d, "project.json"), {}) or {}).get("title") or os.path.basename(d))
 def materials(project):
     import workspace; top = places.project(project, places.FIXED); src = safe.read_json(os.path.join(top, SOURCES), {}) or {}; out = []
@@ -37,8 +57,8 @@ def view(flows, project):
     n = FS.read(project)["name"]; C = F.cards(n); U = F.used(n); state = {v["name"]: v["state"] for v in flows.videos()}
     vid = lambda d: {"name": f"projects/{os.path.basename(d)}", "title": title(d), "state": state.get(f"projects/{os.path.basename(d)}", "")}
     R = [{"id": c["name"], "name": os.path.basename(F.path(c)), "seconds": c.get("seconds"), "size": c.get("size") or 0, "state": F.state(c), "added": c.get("added") or "", "what": c.get("what") or "", "outside": F.path(c).replace("\\", "/") if c.get("at") else "", "analysis": [a["what"] for a in c.get("analysis") or []], "videos": [vid(d) for d in U.get(c["name"], [])]} for c in C]
-    import finds; w = FS.read(n)
-    return {"files": {"project": n, "room": room(n, True), "recordings": sorted(R, key=lambda x: x["added"]), "materials": materials(n), "finds": {"used": round(finds.used(n) * 1e6), "allow": finds.allowed(n)}, "earlier": earlier(n), "agents": len(w["agents"]), "from": str(w.get("made_from") or "")}}
+    w = FS.read(n)
+    return {"files": {"project": n, "room": room(n, True), "recordings": sorted(R, key=lambda x: x["added"]), "materials": materials(n), "limit": limit(n), "finder": finder_may(n), "earlier": earlier(n), "agents": len(w["agents"]), "from": str(w.get("made_from") or "")}}
 def thing(project, what, i, state_dir):
     """the picture of a thing on that page -> its file, or None. Never a path from outside"""
     n = FS.read(project)["name"]
@@ -63,6 +83,6 @@ def usable(project):
 def add_materials(project, L):
     """his own files, copied into the project's Materials. Only what an agent can use: nothing that can run"""
     top = places.project(project, places.FIXED); bad = [os.path.basename(f) for f in L if not kind(f)]
-    for f in L:
-        if kind(f): to, had = F.beside(top, f); had or F.lay(f, to, link=False)
+    new = [f for f in L if kind(f) and not F.beside(top, f)[1]]; fits(project, sum(map(size, new)))      # all of them or none
+    for f in new: to, had = F.beside(top, f); had or F.lay(f, to, link=False)
     if bad: raise check.Refused(f"Not taken: {', '.join(bad[:4])}. Pictures, clips, sounds, fonts and texts can be used.")

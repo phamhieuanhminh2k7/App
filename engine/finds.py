@@ -2,7 +2,7 @@
 #   code searches libraries that let a program search (Tenor, Giphy, Imgflip, Openverse, Wikimedia Commons: no key, nothing paid) and shows what came as small pictures; one Sonnet
 #   finds the words to search with and chooses; the file is downloaded and written ANEW by this PC's own programs (only pictures and short clips, never a sound); another Sonnet,
 #   which knows nothing of the search, looks at it and takes or refuses it. Text from a page is a line of data, never an order.
-#   the room its finds may take is set for each project (finds.json; the page Files, or the question it asks before the first download); over it nothing is fetched
+#   it asks before the first download of a project (finds.json: "finder"; the page Files), and never goes over the limit for the project's materials (project_files.py): there it asks whether the limit may be raised
 #   where a find came from stands beside the materials (sources.json) and on the screen
 import os, re, sys, json, time, html, hashlib, shutil, subprocess, threading, urllib.parse, concurrent.futures
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
@@ -12,14 +12,10 @@ GUARD = threading.RLock()
 TEXTS = os.path.join(HERE, "kinds", "seats")
 text_of = lambda n: open(os.path.join(TEXTS, n), encoding="utf-8").read()
 
-# ---------- the room he allows ----------
-def allowed(project): x = (safe.read_json(places.project(project, ROOM), {}) or {}).get("allow_mb"); return x if isinstance(x, (int, float)) and x > 0 else None
-def allow(project, mb):
-    """how much the finds of the project may take. None: it asks before each video"""
-    if mb is not None and not (isinstance(mb, (int, float)) and not isinstance(mb, bool) and 1 <= mb <= 100000): raise ValueError("a number of megabytes")
-    safe.write_json(places.project(project, ROOM), {"allow_mb": mb})
+# ---------- the room he allows: the limit for all materials of the project (project_files.py, limit) ----------
+def allowed(project): return PF.limit(project)["mb"]
 def sources(project): return safe.read_json(places.project(project, places.FIXED, PF.SOURCES), {}) or {}
-def used(project): top = places.project(project, places.FIXED); return sum(os.path.getsize(p) for f, s in sources(project).items() if s.get("page") and os.path.isfile(p := os.path.join(top, *f.split("/")))) / MB
+def used(project): return PF.limit(project)["used"] / MB
 
 # ---------- the libraries ----------
 def page(url):
@@ -138,15 +134,19 @@ def book(d): return safe.read_json(file_of(d), {}) or {}
 def note_down(d, **m):
     with GUARD: b = {**book(d), **m}; safe.write_json(file_of(d), {k: v for k, v in b.items() if v is not None})
 def there(project, r): return bool(r) and r.get("state") == "found" and os.path.isfile(places.project(project, places.FIXED, *str(r.get("file")).split("/")))
-WORDS = {"room_yes": "Yes, up to {n} for this project", "once": "Only for this video", "no": "No, leave them out", "more": "Allow {n} for this project"}
-say_mb = lambda n: f"{n / 1000:g} GB" if n >= 1000 else f"{n:.0f} MB"
+WORDS = {"yes": "Yes, for this project", "once": "Only for this video", "no": "No, leave them out", "more": "Raise the limit to {n}"}
+say_mb = PF.say_mb
+NO_ROOM = "the materials of this project are at their limit"
 def choices(project):
-    a = allowed(project); return [WORDS["room_yes"].format(n=say_mb(n)) for n in (200, 1000)] + [WORDS["once"], WORDS["no"]] if a is None else [WORDS["more"].format(n=say_mb(n)) for n in [r for r in ROOMS if r > max(a, used(project))][:2]] + [WORDS["once"], WORDS["no"]]
+    a, u = allowed(project), used(project)
+    if a is None or u < a: return [WORDS[x] for x in ("yes", "once", "no")]
+    return [WORDS["more"].format(n=say_mb(n)) for n in ([r for r in ROOMS if r > max(a, u)] or [2 * max(a, u)])[:2]] + [WORDS["no"]]
 def answered(project, d, text):
-    """his answer to the question about the room"""
-    m = re.search(r"([\d.]+) ?(MB|GB)", text, re.I)
-    if re.match(r"\s*(no\b|leave)", text, re.I): note_down(d, _room="no")
-    elif m and float(m[1]) > 0: allow(project, float(m[1]) * (1000 if m[2].upper() == "GB" else 1)); note_down(d, _room=None)
+    """his answer to the question before a download: it may (this project, or this video), or not; a number is the limit of the materials"""
+    m = re.search(r"(\d+(?:[.,]\d+)?) ?(MB|GB)", text, re.I)
+    if m and not re.match(r"\s*(no|don'?t|do not|never)\b", text, re.I): PF.set_limit(project, min(max(float(m[1].replace(",", ".")) * (1000 if m[2].upper() == "GB" else 1), 1), 1e6)); PF.let_finder(project, True); note_down(d, _room=None)
+    elif re.match(r"\s*(no|not|don'?t|do not|never|leave|stop)\b", text, re.I): note_down(d, _room="no")
+    elif text.strip() == WORDS["yes"]: PF.let_finder(project, True); note_down(d, _room=None)
     else: note_down(d, _room="once")
 def lines(t):
     out = []
@@ -170,7 +170,7 @@ def look(L, folder, label):
 def hunt(job, maker, project, needs, k, d):
     """needs: {number: need} -> {number: {candidate, path of the file written anew, name} or {why}}"""
     import bench as B
-    model = job.agent["model"]; tmp = os.path.join(d, "looking"); shutil.rmtree(tmp, ignore_errors=True); os.makedirs(tmp); gone = {x["url"] for r in book(d).values() if isinstance(r, dict) for x in r.get("not") or []}; out, why, C = {}, {}, {n: [] for n in needs}; room = lambda: 1e9 if book(d).get("_room") == "once" else (allowed(project) or 0) - used(project)
+    model = job.agent["model"]; tmp = os.path.join(d, "looking"); shutil.rmtree(tmp, ignore_errors=True); os.makedirs(tmp); gone = {x["url"] for r in book(d).values() if isinstance(r, dict) for x in r.get("not") or []}; out, why, C = {}, {}, {n: [] for n in needs}; room = lambda: 1e9 if (a_ := allowed(project)) is None else a_ - used(project)
     w = maker.plain(job, model, text_of("finder.md"), "finder", "search", job.agent.get("effort") or "medium"); eye = maker.plain(job, model, text_of("finder check.md"), "finder eye", "check", "medium"); taken = set()
     def searched(L):
         """[{n, q: [words], in: clip | sticker | meme | photo}] -> the sheets of what came"""
@@ -209,7 +209,7 @@ def hunt(job, maker, project, needs, k, d):
                     if not p: why[n] = f"it could not be loaded ({bad})"; continue
                     try: q = anew(p, os.path.join(tmp, f"new {n} {len(why)} {hashlib.sha1(c['url'].encode()).hexdigest()[:6]}"))
                     except Exception as e: why[n] = f"it could not be used ({F._line(e, 80)})"; continue
-                    if os.path.getsize(q) / MB > room(): why[n] = "there is no room for it"; os.remove(q); continue
+                    if os.path.getsize(q) / MB > room(): why[n] = NO_ROOM; os.remove(q); continue
                     f = frames(q, 6); ready[n] = (c, q, f, length(q), p)
                 if not ready: continue
                 P = [B.jpg(d, B.board([[(flat(x, 480, 300), f"find {n}" + (f", at {s * (k_ + .5) / len(f):.1f} s" if len(f) > 1 else "")) for k_, x in enumerate(f)][j:j + 3] for j in range(0, len(f), 3)], min(3, len(f)), 480), "finder eye") for n, (_, _, f, s, _) in ready.items()]
@@ -241,16 +241,18 @@ def find(job, maker):
         if s: note_down(d, **{q: {"state": "found", "file": s, **{x: sources(project)[s].get(x) for x in ("site", "page", "title")}}}); todo.pop(q)
     if todo:
         a, u, say = allowed(project), used(project), book(d).get("_room")
-        if say not in ("once", "no") and (a is None or u >= a):
+        full = a is not None and u >= a; may = say == "once" or PF.finder_may(project)
+        if say != "no" and (full or not may):
             if job.questions_left:
-                n = len(todo); what = f"{n} picture{'s' * (n > 1)} or clip{'s' * (n > 1)} {'are' if n > 1 else 'is'} missing in this video. They stand under Materials. " + ("May I look on the internet and download what fits? It goes into this project's Materials." if a is None else f"What was found for this project takes {say_mb(u)} of the {say_mb(a)} you allowed. May I download more?")
+                n = len(todo); what = f"{n} picture{'s' * (n > 1)} or clip{'s' * (n > 1)} {'are' if n > 1 else 'is'} missing in this video. They stand under Materials. " + ("May I look on the internet and download what fits? It goes into this project's Materials." if not full else f"The materials of this project take {say_mb(u)}, and the limit is {say_mb(a)}. May I raise it and look on the internet for them?")
                 return {"asks": [{"what": "question", "text": what, "choices": choices(project), "guess": None, "name": "room"}]}
             say = "no"
-        if say == "no": note_down(d, **{q: {**(b.get(q) or {}), "state": "out", "why": "you left it out"} for q in todo})
+        if say == "no": note_down(d, **{q: {**(b.get(q) or {}), "state": "out", "why": NO_ROOM if full and book(d).get("_room") != "no" else "you left it out"} for q in todo})
         else:
             N = dict(enumerate(todo.items(), 1)); R, tmp = hunt(job, maker, project, {n: x for n, (_, x) in N.items()}, k, d)
             for n, (q, x) in N.items():
                 r = R.get(n) or {"why": "nothing that fits was found"}; had = {y: v for y, v in (book(d).get(q) or {}).items() if y in ("not", "files")}
+                if r.get("path") and (a_ := allowed(project)) is not None and used(project) + os.path.getsize(r["path"]) / MB > a_: r = {"why": NO_ROOM}      # several came at once, or he lowered it meanwhile
                 if r.get("path"): c = r["c"]; rel = keep(project, c, r["path"], r["name"], x["need"], job.run.name); note_down(d, **{q: {**had, "state": "found", "file": rel, "site": c["site"], "page": c["page"], "title": c["title"], "url": c["url"], "note": r["note"]}})
                 else: note_down(d, **{q: {**had, "state": "none", "why": r["why"]}})
             shutil.rmtree(tmp, ignore_errors=True)

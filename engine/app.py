@@ -765,18 +765,24 @@ class Answer(BaseHTTPRequestHandler):
         try: part = safe.address(self.path)
         except safe.Crooked: self.close_connection = True; return self.give(b"", "text/plain", code=404 if self.mine() else 403)
         if part == ["upload"]:
-            self.close_connection = True                                     # after a refusal the rest of the file is not read
+            self.close_connection = True                                     # after a refusal of who asks, the rest is not read
             if not self.mine() or self.headers.get("Content-Type") != "application/octet-stream": return self.give(b"", "text/plain", code=403)
             n = self.length(1 << 42)
             if n is None: return self.give(b"", "text/plain", code=400)
             if self.app.moving: return self.give(b"Your data is being moved. Wait until it is done.", "text/plain", code=400)
             of = unquote(self.headers.get("X-Reference", ""))                  # a finished video to make a project's workflow from (engine/take_apart.py); without it a file for the open video
+            left = [n]
+            def read(k): b = self.rfile.read(k); left[0] -= len(b); return b
             to = unquote(self.headers.get("X-Project", ""))                    # a recording or a material for a project (the page Files)
             try:
-                if to: return self.give(self.app.flows.drop_in(to, self.headers.get("X-To", ""), unquote(self.headers.get("X-Name", "")), n, self.rfile.read))
-                return self.give(self.app.flows.reference(of, unquote(self.headers.get("X-Name", "")), n, self.rfile.read) if of else self.app.take_in(unquote(self.headers.get("X-Name", "")), n, self.rfile.read))
+                if to: return self.give(self.app.flows.drop_in(to, self.headers.get("X-To", ""), unquote(self.headers.get("X-Name", "")), n, read))
+                return self.give(self.app.flows.reference(of, unquote(self.headers.get("X-Name", "")), n, read) if of else self.app.take_in(unquote(self.headers.get("X-Name", "")), n, read))
             except (BrokenPipeError, ConnectionError): return
-            except Exception as e: return self.sorry(e)
+            except Exception as e:
+                try:
+                    while 0 < left[0] < 4e9 and read(min(left[0], 1 << 20)): pass      # who is still sending does not hear the answer, only a broken connection: the rest is taken and thrown away
+                except OSError: return
+                return self.sorry(e)
         n = self.length(BODY)                                                  # who asks and how much: looked at before anything is read
         if not self.mine() or not self.headers.get("Content-Type", "").startswith("application/json"): self.close_connection = True; return self.give(b"", "text/plain", code=403)
         if n is None: self.close_connection = True; return self.give(b"This is too much at once.", "text/plain", code=413)

@@ -1,13 +1,14 @@
 // The settings: a list of parts at the left, the rows of the open part at the right. Every part has its address (#settings/phone); #settings alone is General. The page History opens from General.
 import { make, question } from "./menu.js";
+import { limitMenu, sayLimit } from "./limit.js";
 import { setRate } from "./credits.js";
 
 type Look = { theme: string; accent: string; text: string };
 type Post = (what: string, body: object) => Promise<any | null>;
-let post: Post, S: Record<string, any> = {};
+let post: Post, note: (t: string) => void = () => {}, S: Record<string, any> = {};
 const root = document.documentElement, light = matchMedia("(prefers-color-scheme: light)"), $ = <T extends HTMLElement>(s: string) => document.querySelector(s) as T;
 const ACCENTS: [string, string][] = [["clay", "Clay"], ["blue", "Blue"], ["green", "Green"], ["violet", "Violet"], ["rose", "Rose"]];
-export function start(p: Post) { post = p; }
+export function start(p: Post, n: (t: string) => void) { post = p; note = n; }
 /** the data goes to another place: how far it is. Over: the app opens again from there, and this window goes on with it */
 export function moving(o: { to: string; done?: number; all?: number; over?: boolean; problem?: string }) {
   S = { ...S, moving: o.problem ? null : { to: o.to, done: o.done ?? 0, all: o.all ?? 1 } }; again(); if (o.problem) { void question(o.problem, "", "OK"); return; }
@@ -56,6 +57,10 @@ type Door = { on: boolean; address: string; code: string; until: number; page: s
 const door = () => (S.phone_door ?? {}) as Partial<Door>, hand = async (body: object) => { const a = await post("phone", body); if (a?.phone) settings({ phone_door: a.phone }); return !!a?.phone; };
 
 type Kept = { title: string; size: number };
+/** how much the materials of a project may take, when nothing else was set on its page Files */
+function limitRow() {
+  const now = S.materials_mb ?? 0, b = button(sayLimit(now), x => limitMenu(x, now, n => void change("materials_mb", n), note), "Materials of a project, at most"); b.id = "materialslimit"; return row("Materials of a project, at most", b);
+}
 /** what the app remembers of finished videos that were taken apart: never the films themselves */
 async function foundIn(to: HTMLElement, had?: Kept[]) {
   const L: Kept[] = had ?? await fetch("/flow/aparts").then(r => r.ok ? r.json() : { kept: [] }, () => ({ kept: [] })).then(a => a.kept ?? []), n = L.reduce((x, k) => x + k.size, 0), names = L.map(k => k.title).join("\n"), w = value(L.length ? `${L.length} video${L.length === 1 ? "" : "s"}, ${room(n)}` : ""); w.firstElementChild!.className = "said"; (w.firstElementChild as HTMLElement).title = names; w.id = "keptfound";
@@ -67,7 +72,7 @@ async function foundIn(to: HTMLElement, had?: Kept[]) {
 function general(to: HTMLElement) {
   const m = S.moving as { to: string; done: number; all: number } | null, open = button("Open", () => void post("reveal", { data: true }), "Open the folder with your data");
   const kept = make("div"); void foundIn(kept);
-  group(to, "Your data", row("Folder", m ? said(value(`${room(m.done)} of ${room(m.all)} moved to ${m.to}`)) : value(S.data ?? "", open, button("Move...", () => void move(), "Move your data"))), kept);
+  group(to, "Your data", row("Folder", m ? said(value(`${room(m.done)} of ${room(m.all)} moved to ${m.to}`)) : value(S.data ?? "", open, button("Move...", () => void move(), "Move your data"))), kept, limitRow());
   group(to, "Work", row("Stop a job at", choose([[0, "Never"], [15, "15%"], [30, "30%"], [50, "50%"]], S.guard ?? 0, v => void change("guard", v), t => `Stop a job at: ${t}`)),
     toggle("resume", "Go on after the limit resets"), toggle("small", "Light memory"), toggle("awake", "Keep the PC awake"), toggle("tell", "Windows messages"));
   group(to, "Records", row("History", button("Show", () => { location.hash = "history"; }, "Show the history")), row("Logs", button("Open", () => void post("logs", {}), "Open the logs")));
