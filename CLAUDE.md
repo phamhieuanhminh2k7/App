@@ -14,7 +14,7 @@ It is for you, not for the agents of the app: never put it into a skill, a workf
 |---|---|
 | `Workspace\` | his projects, materials, footage |
 | `Memory\` | the app's memory: settings, his talks in the app, logs, caches, the key |
-| `References\` | finished videos that belong to no project yet (he decides); the app does not use this folder |
+| `References\` | his finished videos to make workflows from; the app does not use this folder. **Take nothing away from here, also when the same film lies in a project** (his word, 29 December 2026) |
 | `Old things\` | the archive of 28 December 2026 (test videos, films of that night), the first trial film |
 | `Trying out\` | what chats need for a while: their copies of the app, their tests |
 

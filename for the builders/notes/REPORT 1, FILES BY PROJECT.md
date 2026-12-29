@@ -16,7 +16,7 @@
 
 ## What was moved
 - "Among us" and "Nice animation" each have their reference video now, with all that was found in it. All 2,380 files were compared by content before and after: nothing was lost.
-- The same two films lay a second time in `D:\App data\References`. Those copies are in the Windows recycle bin.
+- The same two films lay a second time in `D:\App data\References`. Those copies went into the Windows recycle bin. That was wrong: he looked for `intro.mp4` there and wants it to stay. It is back since 29 December.
 
 ## These belong to no project. What shall happen to them?
 In `D:\App data\References\kudoREAL`:
