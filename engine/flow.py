@@ -10,7 +10,7 @@
 #   a step that is stopped or breaks leaves its half-done edits in the video (they are paid, others may have built on them) and is told exactly which
 #   when it starts again (S[k]["half"], engine/flow_work.py). What was spent and each finished piece of a crew is kept at once, not only at the end.
 # Kept in the video's own folder: flow.json (the state) and Made/<resource>/v<n>.json (every version of every resource).
-import os, re, sys, json, time, uuid, threading
+import contextlib, copy, os, re, sys, json, time, uuid, threading
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import places, safe, credits as C, flow_skill as FS
 ROUNDS = 2                                                                    # how often ONE reviewer may send ONE thing back by itself. Counted anew when the owner writes a note on that thing (what he then approves is not sent back at all), or when the run has finished
@@ -131,7 +131,7 @@ class Job:
 class FlowRun:
     def __init__(self, folder, maker, tell=lambda o: None, name=None, start=None):
         """folder: the video's own. maker(job) -> {resource id: content, "issues": [...], "said": text}. tell(event)"""
-        self.folder, self.maker, self.out = os.path.abspath(folder), maker, tell; self.name = name or "projects/" + os.path.basename(self.folder); self.lock = threading.RLock(); self.jobs = {}; self.sent = 0.0; self.later = None; self.closed = []; self.kept, self.keeping, self.ending = 0.0, None, set()      # ending: jobs that were stopped and whose thread has not ended yet. closed: what to call when the run rests
+        self.folder, self.maker, self.out = os.path.abspath(folder), maker, tell; self.name = name or "projects/" + os.path.basename(self.folder); self.lock = threading.RLock(); self.jobs = {}; self.helpers = {}; self.sent = 0.0; self.later = None; self.closed = []; self.kept, self.keeping, self.ending = 0.0, None, set()      # ending: jobs that were stopped and whose thread has not ended yet. closed: what to call when the run rests
         # usual: what the steps usually cost (None: to be read again); finished: what to call when the video is finished
         d = start or safe.read_json(self.file(), {}) or {}; self.d = d; at = places.project_of(self.folder); d.update({"skill": at} if at else {})      # it belongs to the project it lies in
         if maker is not None: maker.project = lambda: self.d.get("skill") or ""
@@ -187,6 +187,8 @@ class FlowRun:
                     if self.r["ended"]: Z.append(i)
             for i in [i for i in self.R if i not in self.Q]: del self.R[i]
             keys = [f"{a['id']}.{n}" for a in o["agents"] for n in range(len(a["steps"]))]
+            for k in keys:                                                     # a helper is never begun by the run and never waited for: whoever needs it calls it (called)
+                if self.split(k)[0].get("helps") and (self.S.get(k) or {}).get("state") not in ("working", "done"): s = self.S.setdefault(k, {"mode": "", "progress": 0, "credits": 0, "seconds": 0}); [s.pop(x, None) for x in ("pend", "prev", "waits", "held")]; s.update(state="done", now="", error="", job=None, t0=None, **({} if s.get("ran") else {"unused": True}))
             for k in keys:
                 if k not in self.S:
                     self.S[k] = {"state": "todo", "mode": "", "now": "", "progress": 0, "credits": 0, "seconds": 0, "error": ""}
@@ -315,7 +317,33 @@ class FlowRun:
         """a step that did not end stands where it stood before it started"""
         s = self.S[k]
         if s["state"] != "working": return
+        if s.get("helps"): return self.helped(k)
         s.update(state=s.pop("prev", "todo"), now="", progress=0, job=None, tries=0, pend=more(s.pop("held", {}), s.get("pend")), seconds=round(s["seconds"] + (time.time() - s["t0"] if s.get("t0") else 0), 1), t0=None); self.gives_back(k)
+    # ---------- a helper: an agent that another one calls in the middle of its own work ----------
+    @contextlib.contextmanager
+    def called(self, aid, job):
+        """the agent of this job sends a helper for something -> the helper's own job: what it does and what it costs stand at the helper, Stop ends both. It serves one at a time"""
+        k = f"{aid}.0"; line = self.helpers.setdefault(aid, threading.Lock())
+        while not line.acquire(timeout=.5): job.check()
+        sub = copy.copy(job); sub.id = uuid.uuid4().hex[:8]
+        try:
+            with self.lock:
+                job.check()
+                if k not in self.S: raise Broke("the helper it called is not in the workflow any more", True)
+                sub.agent, sub.n, sub.key, sub.step, sub.gives = self.A[aid], 0, k, self.step(k), []; s = self.S[k]; s.pop("unused", None); s.update(state="working", helps=job.key, now="", progress=0, error="", t0=time.time(), job=sub.id, ran=True); self.changed()
+            yield sub
+        finally:
+            with self.lock:
+                if (self.S.get(k) or {}).get("job") == sub.id: self.helped(k); self.changed()
+            line.release()
+    def helped(self, k): s = self.S[k]; s.pop("helps", None); s.update(state="done", now="", progress=0, job=None, seconds=round(s["seconds"] + (time.time() - s["t0"] if s.get("t0") else 0), 1), t0=None)
+    def look_again(self, agent):
+        """something this agent had asked a helper for is different now (another file, or none): it lays it anew and keeps the rest of its work"""
+        with self.lock:
+            self.open(); k = f"{agent}.0"
+            if k not in self.S: raise Refused("there is no such agent in this workflow")
+            if k in self.r["asleep"]: self.rouse(agent)
+            self.recheck(k, missing=self.gives(k)); [self.recheck(d) for d in self.downstream(self.gives(k)) if d != k and self.S[d]["state"] == "done"]; self.go_on(agent) if self.S[k]["state"] == "failed" else self.wake()
     def gives_back(self, k):
         for r in self.R.values():
             if r.get("by") == k:
@@ -459,6 +487,7 @@ class FlowRun:
         with self.lock:
             self.open(); a = self.A.get(agent)
             if not a: raise Refused("there is no such agent in this workflow")
+            if a.get("helps"): raise Refused(f"{a['name']} works when another agent calls it")
             keys = [f"{agent}.{n}" for n in range(len(a["steps"]))]
             if any(self.S[k]["state"] == "working" for k in keys): raise Refused(f"{a['name']} is at work")
             if any(self.S[k]["state"] == "failed" for k in keys): return self.go_on(agent)

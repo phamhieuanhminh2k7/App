@@ -18,7 +18,7 @@ def catalogue():
 CARD, PILL, GATE, STEP, LANE = 172, 150, 43, 38, 150                          # as wide as the page draws them; a gate's room behind its box; between a box and the next; from the middle row to the one above or below
 def laid(R, A):
     """places on the drawing. What the next agent reads runs from left to right in the middle row: recording, notes, script, Assignments, agents, logs, reviewer. What is not on that way is drawn outward: the voice goes out above and comes back
-    to the Allocator, a change of the video hangs on the outer side of its agent. Agents that work at the same time stand above each other; who waits for a log stands behind it. The final reviewer stands apart from all"""
+    to the Allocator, a change of the video hangs on the outer side of its agent. The Finder stands straight beside the agent that sends it: nothing goes on from it. Agents that work at the same time stand above each other; who waits for a log stands behind it. The final reviewer stands apart from all"""
     S = {a["id"]: a for a in A}; Q = {r["id"]: r for r in R}; P = {}; right = lambda i: P[i][0] + (CARD if i in S else PILL + (GATE if Q[i].get("gate") else 0)); mid = lambda i: P[i][0] + (CARD if i in S else PILL) / 2
     def put(i, x, y=0):
         if i in S or i in Q: P[i] = (x, y)
@@ -31,15 +31,18 @@ def laid(R, A):
         put("allocator", x); put("voice_time", under("allocator", PILL), -LANE); put("voice", (right("voice_say") + P["voice_time"][0] - CARD) / 2, -LANE); put("spoken", under("voice", PILL), -LANE - high("voice") - 40)
     else: put("allocator", x); put("side_footage", under("allocator", PILL), LANE - 20)
     put("assignments", x + CARD + STEP); x = right("assignments") + STEP + 22; way = lambda s: [l[:-4] for l in S[s].get("waits") or []]; lane = {"effects": -1, "animation": 1}; done = []
+    helps = [s for s in ("side", "words", "animation", "effects") if s in S and s in (S.get("finder") or {}).get("helps", [])]; by = helps[0] if helps else ""; k_, far = lane.get(by, 0), {-1: LANE, 1: LANE}
+    if by: fy = (k_ or 1) * (22 + high("finder")) if k_ else high(by) + 48 + high("finder"); far[k_ or 1] = max(LANE, abs(fy) + high("finder") + (48 + high(by) if k_ else 40))      # the Finder stands on the inner side of its agent, straight beside it; the row behind it makes room
     def seat(s, x, k):
         """an agent, its log behind it, its change on the outer side"""
-        y = k * LANE; put(s, x, y); put(f"{s}_log", x + CARD + STEP, y); put(f"{s}_change", under(s, PILL), y + (-1 if k <= 0 else 1) * (high(s) + 40)); lane[s] = k; done.append(s)
-    left = [s for s in ("effects", "animation", "side", "finder", "words") if s in S]
+        y = k * far.get(k, 0); put(s, x, y); put(f"{s}_log", x + CARD + STEP, y); put(f"{s}_change", under(s, PILL), y + (-1 if k <= 0 else 1) * (high(s) + 40)); lane[s] = k; done.append(s)
+    left = [s for s in ("effects", "animation", "side", "words") if s in S]
     while left:
         s = next((s for s in left if all(w in done for w in way(s))), left[0]); left.remove(s); W = [w for w in way(s) if w in done]
         if s in ("effects", "animation"): seat(s, max([x, *(right(f"{w}_log") + STEP + 12 for w in W)]), lane[s]); continue
-        k = 0 if s != "finder" else lane[W[0]] if len(W) == 1 and lane[W[0]] else 1; same = [d for d in done if lane[d] == k]      # in its own row it stands behind the last one there; a log of another row comes down to it from above or below
+        k = 0; same = [d for d in done if lane[d] == k]      # in its own row it stands behind the last one there; a log of another row comes down to it from above or below
         seat(s, max([x, *(right(f"{d}_log") + STEP + (12 if d in W else 0) for d in same), *(mid(f"{w}_log") + 56 for w in W if lane[w] != k)]), k)
+    if by: put("finder", P[by][0], fy)
     put("workflow_reviewer", max([x, *(right(f"{d}_log") for d in done)]) + STEP + 12); put("review", right("workflow_reviewer") + STEP)
     low = max([y for _, y in P.values()]) + 104; end = right("review"); put("final", end - PILL, low); put("final_reviewer", end - PILL - STEP - CARD, low); q = P["final_reviewer"][0] - STEP - PILL; put("video", q, low - 21); put("reference", q, low + 21); top = 40 - min(y for _, y in P.values())
     for i, (x, y) in P.items(): o = S.get(i) or Q[i]; o["x"], o["y"] = round(x), round(y + top)
@@ -85,8 +88,8 @@ def renewed(name):
         R, A = laid(*seats.workflow(k, i)); R = [{"id": r["id"], **FS.resource(r)} for r in R]; A = [{"id": a["id"], **FS.agent(a)} for a in A]; mine, his = {a["id"]: a for a in d["agents"]}, {r["id"]: r for r in d["resources"]}
         before = {"subtitles", "stickers", "person", "film"} & set(mine) and set(mine) <= {a["id"] for a in A} | {"subtitles", "stickers", "person"} and "assignments" not in his
         if before: set_aside(name); two(mine, k)                               # the seats as they stood until the evening of 29 December 2026: the workflow lies whole among the earlier ones, its skills go on in the new seats
-        elif set(mine) - {a["id"] for a in A} or set(his) - {r["id"] for r in R}: return False
-        same_ = set(mine) == {a["id"] for a in A}
+        elif set(mine) - {a["id"] for a in A} or set(his) - {r["id"] for r in R} - {"finder_change", "finder_log"}: return False
+        same_ = set(mine) == {a["id"] for a in A} and "finder_log" not in his      # until then the Finder stood in the row, with a change and a log of its own (29 December 2026)
         for a in A:
             if (o := mine.get(a["id"])): a.update({x: o[x] for x in TAUGHT if x in o and (same_ and not before or x not in "xy")}, **({"instructions": o["instructions"]} if seats.WRITTEN(a) and o.get("instructions") else {}))
         for r in R:
@@ -94,10 +97,10 @@ def renewed(name):
         n = {"resources": R, "agents": A}; FS.no_circle(FS.check(FS.tidy(n)))
         if all(json.dumps(n[x], sort_keys=True) == json.dumps(d[x], sort_keys=True) for x in n): return False
         d.update(n); FS.write(name, d, "the app's newer seats"); return True
-def renew_all():
-    for name in FS.names():
-        try: renewed(name) and print(f"workflow: {name} follows the app's newer seats", flush=True)
-        except Exception as e: print("workflow: renew", name, repr(e), flush=True)          # one broken project does not stop the start
+def renew(name):
+    try: renewed(name) and print(f"workflow: {name} follows the app's newer seats", flush=True)
+    except Exception as e: print("workflow: renew", name, repr(e), flush=True)              # one broken project does not stop the start
+def renew_all(): [renew(name) for name in FS.names()]
 def own_words(a):
     """what only this one video has: its writing and its sentences, to find them in a skill"""
     c = a.d.get("code") or {}; T = [t["text"] for t in c.get("text") or []]; q = lambda s: re.findall(r"[\w']+", s.lower()); W = [q(w[0])[0] for w in (c.get("sound") or {}).get("words") or [] if q(w[0])]

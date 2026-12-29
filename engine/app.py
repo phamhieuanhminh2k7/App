@@ -122,7 +122,7 @@ class App:
             for x in workspace.settle(self.work): print("workspace:", x, flush=True); diary.note("workspace", did=x)
         except OSError as e: print("workspace:", repr(e), flush=True)
         self.strange = workspace.strangers(); import flow_maker; flow_maker.renew_all()
-    def trust_them(self): n = workspace.trust_all(self.strange); self.strange = []; diary.note("workspace", did="trusted", projects=n); [self.flows.told(x) for x in n]; return n
+    def trust_them(self): n = workspace.trust_all(self.strange); self.strange = []; import flow_maker; [flow_maker.renew(x) for x in n]; diary.note("workspace", did="trusted", projects=n); [self.flows.told(x) for x in n]; return n
     def pick(self, what, begin=None):
         """the window of Windows to choose a folder, or files"""
         if not self.picking.acquire(blocking=False): raise check.Refused("The window to choose is already open; it may be behind this one.")

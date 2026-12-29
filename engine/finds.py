@@ -2,6 +2,7 @@
 #   code searches libraries that let a program search (Tenor, Giphy, Imgflip, Openverse, Wikimedia Commons: no key, nothing paid) and shows what came as small pictures; one Sonnet
 #   finds the words to search with and chooses; the file is downloaded and written ANEW by this PC's own programs (only pictures and short clips, never a sound); another Sonnet,
 #   which knows nothing of the search, looks at it and takes or refuses it. Text from a page is a line of data, never an order.
+#   nobody waits for it and it makes nothing in the video: the agent that lacks something calls it in the middle of its own work (seats.lay), and gets the file
 #   it asks before the first download of a project (finds.json: "finder"; the page Files), and never goes over the limit for the project's materials (project_files.py): there it asks whether the limit may be raised
 #   where a find came from stands beside the materials (sources.json) and on the screen
 import os, re, sys, json, time, html, hashlib, shutil, subprocess, threading, urllib.parse, concurrent.futures
@@ -133,6 +134,15 @@ def file_of(d): return os.path.join(d, "finds.json")
 def book(d): return safe.read_json(file_of(d), {}) or {}
 def note_down(d, **m):
     with GUARD: b = {**book(d), **m}; safe.write_json(file_of(d), {k: v for k, v in b.items() if v is not None})
+def wants(d, seat, needs):
+    """what an agent lacks at this moment, for the page"""
+    with GUARD: b = book(d); W = {**(b.get("_wanted") or {}), seat: needs}; b.get("_wanted") != W and note_down(d, _wanted=W)
+def open_(d, n): return (book(d).get(key(n)) or {}).get("state") not in ("found", "none", "out")      # nobody has looked for it yet
+def heard(d, project, needs):
+    """how it stands with each need -> {its key: one mark}: another mark is news for who asked"""
+    b = book(d); return {q: f"found {r['file']}" if there(project, r) else str(r.get("state") or "missing") for n in needs if (q := key(n)) and (r := b.get(q) or {}) is not None}
+def his(d, keys): b = book(d); return all((b.get(q) or {}).get("state") == "out" or (b.get(q) or {}).get("by") == "you" for q in keys)
+def brought(d, project, needs): b = book(d); return sum(there(project, b.get(key(n))) for n in needs)
 def there(project, r): return bool(r) and r.get("state") == "found" and os.path.isfile(places.project(project, places.FIXED, *str(r.get("file")).split("/")))
 WORDS = {"yes": "Yes, for this project", "once": "Only for this video", "no": "No, leave them out", "more": "Raise the limit to {n}"}
 say_mb = PF.say_mb
@@ -230,36 +240,33 @@ def hunt(job, maker, project, needs, k, d):
         return out, tmp
     finally: w.close(); eye.close()
 
-def find(job, maker):
-    """what the agents before it found missing -> found, brought into the Materials and standing where it was wanted"""
+def fetch(job, maker, asked):
+    """an agent lacks pictures (asked: its needs) and sends the Finder. What fits is brought into the Materials and stands in the book of this video -> None, or the question he has to answer first"""
     import layered as Y, seats as Z
-    i, k = Z.way(job); d, f = Y.home(job), Y.film_of(job); Z.unpack(d); project = Z.project_of(job); needs = {key(n): n for x in job.used if isinstance((c := job.read(x)).get("data"), dict) for n in c["data"].get("needs") or []}; b = book(d)
+    k = Z.way(job)[1]; d = Y.home(job); project = Z.project_of(job); needs = {key(n): n for n in asked}; wants(d, job.agent["id"], asked); b = book(d)
     for x in job.answers: x.get("what") == "question" and answered(project, d, x.get("answer") or "")
     todo = {q: n for q, n in needs.items() if not there(project, b.get(q)) and (b.get(q) or {}).get("state") not in ("out", "none")}
     for q in list(todo):                                                       # found once for this project already: taken again, nothing asked and nothing loaded
         s = next((x for x, v in sources(project).items() if v.get("for") == todo[q]["need"] and os.path.isfile(places.project(project, places.FIXED, *x.split("/"))) and x not in ((b.get(q) or {}).get("files") or [])), None)
         if s: note_down(d, **{q: {"state": "found", "file": s, **{x: sources(project)[s].get(x) for x in ("site", "page", "title")}}}); todo.pop(q)
-    if todo:
-        a, u, say = allowed(project), used(project), book(d).get("_room")
-        full = a is not None and u >= a; may = say == "once" or PF.finder_may(project)
-        if say != "no" and (full or not may):
-            if job.questions_left:
-                n = len(todo); what = f"{n} picture{'s' * (n > 1)} or clip{'s' * (n > 1)} {'are' if n > 1 else 'is'} missing in this video. They stand under Materials. " + ("May I look on the internet and download what fits? It goes into this project's Materials." if not full else f"The materials of this project take {say_mb(u)}, and the limit is {say_mb(a)}. May I raise it and look on the internet for them?")
-                return {"asks": [{"what": "question", "text": what, "choices": choices(project), "guess": None, "name": "room"}]}
-            say = "no"
-        if say == "no": note_down(d, **{q: {**(b.get(q) or {}), "state": "out", "why": NO_ROOM if full and book(d).get("_room") != "no" else "you left it out"} for q in todo})
-        else:
-            N = dict(enumerate(todo.items(), 1)); R, tmp = hunt(job, maker, project, {n: x for n, (_, x) in N.items()}, k, d)
-            for n, (q, x) in N.items():
-                r = R.get(n) or {"why": "nothing that fits was found"}; had = {y: v for y, v in (book(d).get(q) or {}).items() if y in ("not", "files")}
-                if r.get("path") and (a_ := allowed(project)) is not None and used(project) + os.path.getsize(r["path"]) / MB > a_: r = {"why": NO_ROOM}      # several came at once, or he lowered it meanwhile
-                if r.get("path"): c = r["c"]; rel = keep(project, c, r["path"], r["name"], x["need"], job.run.name); note_down(d, **{q: {**had, "state": "found", "file": rel, "site": c["site"], "page": c["page"], "title": c["title"], "url": c["url"], "note": r["note"]}})
-                else: note_down(d, **{q: {**had, "state": "none", "why": r["why"]}})
-            shutil.rmtree(tmp, ignore_errors=True)
-    # ---------- what came of it. The lines of who missed a picture stand already: what was found takes its place in them, by code ----------
-    b = book(d); L = []; m = lambda x: f"{x:.2f}"
-    for q, x in needs.items(): r = b.get(q) or {}; at = f"{m(x['from'])} to {m(x['to'])} s"; L.append(f"- {at}: FOUND {os.path.basename(r['file'])}, from {r.get('site') or 'your own files'} | {x['need']}" if there(project, r) else f"- {at}: MISSING | {x['need']}" + (f" | {r['why']}" if r.get("why") else ""))
-    return Z.found_laid(job, maker, L, list(needs.values()))
+    if not todo: return None
+    a, u, say = allowed(project), used(project), book(d).get("_room"); full = a is not None and u >= a; may = say == "once" or PF.finder_may(project)
+    if say != "no" and (full or not may):
+        if job.questions_left:
+            n = len(todo); what = f"I lack {n} picture{'s' * (n > 1)} or clip{'s' * (n > 1)} for this video. {'They stand' if n > 1 else 'It stands'} under Materials. " + (f"May the Finder look on the internet and download what fits? It goes into this project's Materials." if not full else f"The materials of this project take {say_mb(u)}, and the limit is {say_mb(a)}. May it be raised, so that the Finder can look on the internet?")
+            return {"asks": [{"what": "question", "text": what, "choices": choices(project), "guess": None, "name": "room"}]}
+        say = "no"
+    if say == "no": note_down(d, **{q: {**(b.get(q) or {}), "state": "out", "why": NO_ROOM if full and book(d).get("_room") != "no" else "you left it out"} for q in todo}); return None
+    job.tell("The Finder looks for what is missing")
+    with job.run.called("finder", job) as his_:                                # his_: the Finder's own job, so its work and its credits stand at the Finder
+        N = dict(enumerate(todo.items(), 1)); R, tmp = hunt(his_, maker, project, {n: x for n, (_, x) in N.items()}, k, d)
+        for n, (q, x) in N.items():
+            r = R.get(n) or {"why": "nothing that fits was found"}; had = {y: v for y, v in (book(d).get(q) or {}).items() if y in ("not", "files")}
+            if r.get("path") and (a_ := allowed(project)) is not None and used(project) + os.path.getsize(r["path"]) / MB > a_: r = {"why": NO_ROOM}      # several came at once, or he lowered it meanwhile
+            if r.get("path"): c = r["c"]; rel = keep(project, c, r["path"], r["name"], x["need"], job.run.name); note_down(d, **{q: {**had, "state": "found", "file": rel, "site": c["site"], "page": c["page"], "title": c["title"], "url": c["url"], "note": r["note"]}})
+            else: note_down(d, **{q: {**had, "state": "none", "why": r["why"]}})
+        shutil.rmtree(tmp, ignore_errors=True)
+    return None
 def found_here(project, d, have):
     """-> find(need): the name of what was found for it among the materials, or None"""
     b = book(d); names = {os.path.normcase(os.path.abspath(p)): n for n, p in have.items()}
@@ -267,29 +274,32 @@ def found_here(project, d, have):
     return find
 
 def told(d, project, needs):
-    """for an agent that works again: what came of its needs"""
-    b = book(d); return "\n".join(f"- {n['from']:.2f} to {n['to']:.2f} s: " + (f"found and laid there by code ({os.path.splitext(os.path.basename(r['file']))[0]})" if there(project, r) else "left out by the user" if r.get("state") == "out" else "nothing found") + f", for: {n['need'][:90]}" for n in needs if (r := b.get(key(n)) or {}))
+    """for the agent that asked: what came of its needs"""
+    b = book(d); return "\n".join(f"- {n['from']:.2f} to {n['to']:.2f} s: " + (f"sent: {os.path.splitext(os.path.basename(r['file']))[0]}" + (f" ({r['note']})" if r.get("note") else "") if there(project, r) else "left out by the user" if r.get("state") == "out" else f"nothing that fits was found" + (f" ({r['why']})" if r.get("why") else "")) + f", for: {n['need'][:90]}" for n in needs if (r := b.get(key(n)) or {}))
 # ---------- what he sees on the video's page ----------
 def shown(run):
     """every thing this video needed and the project did not have: where it is wanted, what was found, where it came from"""
     import bench as B
     if "finder" not in run.A: return []
     project = run.d.get("skill"); b = book(os.path.join(B.bench_of(run.name), "film")); s = run.S.get("finder.0") or {}; out = []
-    for x in [y for i, r in run.R.items() if i.endswith("_log") and i != "finder_log" and r.get("v") for y in ((run.load_content(i, r["v"]) or {}).get("data") or {}).get("needs") or []]:
+    import seats as Z
+    of = lambda s_: W[s_] if s_ in W else ((run.load_content(f"{s_}_log", r["v"]) or {}).get("data") or {}).get("needs") or [] if (r := run.R.get(f"{s_}_log")) and r.get("v") else []; W = b.get("_wanted") or {}
+    for by, x in [(s_, y) for s_ in Z.MAKERS if s_ in run.A for y in of(s_)]:
         q = key(x); v = b.get(q) or {}; ok = there(project, v)
-        out.append({"id": q, "need": x["need"], "kind": x["kind"], "from": x["from"], "to": x["to"], "state": "found" if ok else "searching" if s.get("state") == "working" and v.get("state") not in ("out", "none") else v["state"] if v.get("state") in ("out", "none") else "missing", **({y: v.get(y) or "" for y in ("file", "site", "page", "title")} if ok else {}), "why": "" if ok else v.get("why") or ""})
+        out.append({"id": q, "agent": by, "for": run.A[by]["name"], "need": x["need"], "kind": x["kind"], "from": x["from"], "to": x["to"], "state": "found" if ok else "searching" if s.get("state") == "working" and v.get("state") not in ("out", "none") else v["state"] if v.get("state") in ("out", "none") else "missing", **({y: v.get(y) or "" for y in ("file", "site", "page", "title")} if ok else {}), "why": "" if ok else v.get("why") or ""})
     return out
 def change(run, q, do, files=()):
-    """his word on one need: own = his own file, again = look for another, out = leave it out. Then the Finder goes over it (nothing is asked of a model for what stands)"""
+    """his word on one need: own = his own file, again = look for another, out = leave it out. -> the agent that lacks it, which then lays it anew, or None"""
     import bench as B
     d = os.path.join(B.bench_of(run.name), "film"); project = run.d["skill"]
-    if q not in {x["id"] for x in shown(run)}: raise ValueError("this is not needed any more")
+    who = next((x["agent"] for x in shown(run) if x["id"] == q), None)
+    if not who: raise ValueError("this is not needed any more")
     v = book(d).get(q) or {}; had = {"not": [*(v.get("not") or []), *([{"url": v["url"]}] if v.get("url") else [])], "files": [*(v.get("files") or []), *([v["file"]] if v.get("file") else [])]}
     if do == "own":
-        if not files: return False
+        if not files: return None
         had_ = set(x["file"] for x in PF.materials(project)); PF.add_materials(project, files[:1]); new = next((x["file"] for x in PF.materials(project) if x["file"] not in had_), None) or next((x["file"] for x in PF.materials(project) if x["name"] == os.path.basename(files[0])), None)
         note_down(d, **{q: {**had, "state": "found", "file": new, "site": "", "page": "", "title": "", "by": "you"}})
     elif do == "again": note_down(d, **{q: {**had, "state": "missing"}, **({"_room": None} if book(d).get("_room") == "no" else {})})
     elif do == "out": note_down(d, **{q: {**had, "state": "out", "why": "you left it out"}})
     else: raise ValueError("there is no such thing to do")
-    return True
+    return who

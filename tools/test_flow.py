@@ -71,6 +71,29 @@ FS.apply(N, None, [{"op": "rule.delete", "id": "teller", "index": 0}, {"op": "re
 t("rename is an op too", FS.apply(N, None, [{"op": "rename", "to": "Drawn Two"}]) == "Drawn Two" and FS.names() == ["Among Us Short", "Drawn Two"]); N = "Drawn Two"
 f = FS.path(N); raw = json.load(open(f, encoding="utf-8")); raw["agents"][0]["instructions"] = "by hand"; json.dump(raw, open(f, "w", encoding="utf-8")); t("a file changed outside the app is not trusted and cannot be changed", not FS.read(N)["trusted"] and refused(FS.apply, N, None, [{"op": "move", "id": "teller", "x": 1, "y": 1}]))
 
+# ---------- a helper: an agent that another one calls in the middle of its own work (the Finder) ----------
+H = FS.new("Helped"); FS.apply(H, None, [{"op": "resource.add", "resource": {"id": "thing", "name": "Thing", "kind": "text"}}, {"op": "resource.add", "resource": {"id": "end", "name": "End", "kind": "text"}}, {"op": "agent.add", "agent": {"id": "maker", "name": "Maker", "steps": [{"works": ["makes"], "gives": ["thing"], "after": None}]}}, {"op": "agent.add", "agent": {"id": "helper", "name": "Helper", "helps": ["maker"], "steps": [{"works": ["brings"], "gives": [], "after": None}]}}, {"op": "agent.add", "agent": {"id": "last", "name": "Last", "reads": ["thing"], "steps": [{"works": ["ends"], "gives": ["end"], "after": None}]}}])
+t("a helper reads nothing and gives nothing of its own", "called by others" in refused(FS.apply, H, None, [{"op": "agent.set", "id": "helper", "set": {"reads": ["thing"]}}]) and [a["helps"] for a in FS.view(H)["agents"]] == [[], ["maker"], []])
+class Calls:
+    """maker: spends 0.01 itself, and sends the helper, which spends 0.02"""
+    hold, seen, needs = threading.Event(), [], True
+    def __call__(self, job):
+        me = job.agent["id"]; self.seen.append((me, job.mode)); job.spend(.01)
+        if me == "maker" and self.needs:
+            with job.run.called("helper", job) as sub:
+                sub.tell("Looks"); sub.spend(.02)
+                while not self.hold.wait(.02): sub.check()
+        return {g: flow.content(f"{me} {len(self.seen)}") for g in job.gives}
+def video_of(n): d = os.path.join(places.project(H, places.VIDEOS), n); os.makedirs(d); json.dump({"skill": H}, open(os.path.join(d, "flow.json"), "w")); return flow.FlowRun(d, None, name=n)
+C_ = Calls(); r_ = video_of("helped"); r_.maker = C_; h_ = lambda: r_.S["helper.0"]; t("the run does not wait for a helper and never begins it", h_()["state"] == "done" and h_()["unused"] and not r_.needs("last.0") == [] and "helper" not in str(r_.needs("last.0")))
+r_.start(); t("called: it is seen at work, and what it costs stands at the helper", wait(lambda: h_()["state"] == "working" and h_()["now"] == "Looks" and h_()["credits"] == 20) and r_.S["maker.0"]["credits"] == 10 and r_.S["last.0"]["state"] == "todo", (h_(), r_.S["maker.0"]))
+r_.stop(); t("Stop ends both, and nothing is left hanging", h_()["state"] == "done" and r_.S["maker.0"]["state"] == "todo" and not r_.at_work() and wait(lambda: not r_.helpers["helper"].locked()), (h_(), r_.S["maker.0"]))
+C_.hold.set(); r_.start(); t("then it goes on to the end", wait(lambda: r_.r["state"] == "finished") and h_()["state"] == "done" and not h_().get("unused") and h_()["credits"] == 40 and [x for x, _ in C_.seen] == ["maker", "maker", "last"], (r_.r["state"], C_.seen, h_()))
+t("a helper is not started by hand", "when another agent calls it" in refused(r_.again, "helper")); r_.look_again("maker"); t("something it had asked for changed: the asker looks again, and who reads it adjusts", wait(lambda: r_.r["state"] == "finished" and len(C_.seen) == 5) and C_.seen[3:] == [("maker", "adjust"), ("last", "adjust")], C_.seen)
+json.dump({**r_.d, "run": {**r_.r, "state": "running", "steps": {**r_.S, "helper.0": {**h_(), "state": "working", "helps": "maker.0", "job": "x"}}}}, open(r_.file(), "w")); r2_ = flow.FlowRun(r_.folder, None, name="helped"); t("the app was closed while it worked: after a start it stands ready", r2_.S["helper.0"]["state"] == "done" and not r2_.at_work())
+C_.needs = False; r_ = video_of("alone"); r_.maker = C_; r_.start(); t("nobody lacks anything: it is not called, costs nothing, and the video ends", wait(lambda: r_.r["state"] == "finished") and h_().get("unused") and not h_()["credits"], h_())
+FS.delete(H) if hasattr(FS, "delete") else shutil.rmtree(places.project(H), ignore_errors=True)
+
 # ---------- a run, by the rules of the brief ----------
 class Host:
     address = key = ""; program = staticmethod(lambda: "claude")

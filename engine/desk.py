@@ -121,7 +121,7 @@ class Desk:
             if what == "import_look": return self.bring({**a, "look": True})
             if what == "import": return self.bring(a)
             if what == "trust_look": return self.would_run(a.get("project"))
-            if what == "trust": n = FS.trust(str(a.get("project") or ""), a.get("sign")); diary.note("project file", do="trust", skill=n); self.app.flows.told(n); self.told("projects"); return {"ok": True, "project": n}
+            if what == "trust": n = FS.trust(str(a.get("project") or ""), a.get("sign")); import flow_maker; flow_maker.renew(n); diary.note("project file", do="trust", skill=n); self.app.flows.told(n); self.told("projects"); return {"ok": True, "project": n}
         except (FS.SkillError, TimeoutError) as e: raise Refused(str(e))
         return None
     # ---------- what there is ----------

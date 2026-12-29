@@ -19,7 +19,7 @@ A finished video creates no agent. It FILLS seats: with skills, and with a kit o
    - `words`: only where words run through the whole video: running subtitles, or spoken words that stand large in the picture all through. A title at the beginning is a side thing.
    Leave out what the video does not have.
 3. **Can two of them get in each other's way?** Effects lie on footage and animations are other moments: they do not meet, so they work at the same time. Side things and words lie on top of both, so they come after. In a kind where effects lie on the animations too, say so (`over`).
-4. **What will the project not have?** Wherever a piece shows somebody else's picture (a face, a meme, a photo of a thing), the one who fills it writes down what is missing, and the Finder looks for it. It comes by itself when a piece has a slot for a picture, right after the agent whose log says what is missing.
+4. **What will the project not have?** Wherever a piece shows somebody else's picture (a face, a meme, a photo of a thing), the one who fills it may lack it. That agent sends the Finder, gets the file, and lays it itself. The Finder makes nothing in the video: no change, no log, and nobody waits for it but the one who sent it. It comes by itself when a piece has a slot for a picture; you never plan it as a kind of work.
 5. **What is always there?** The Allocator with its Assignments, and the two reviewers.
 
 None of the makers draws. They CHOOSE pieces from the kit and fill their slots. That is what makes every video look the same and cost little.

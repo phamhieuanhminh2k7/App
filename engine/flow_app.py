@@ -565,7 +565,7 @@ class Flows:
                 w = a.get("what"); F = ([self.app.files.pop(i)["path"] for i in a.get("files") or [] if i in self.app.files] or self.app.pick("materials")) if w == "own" else []
                 try: did = finds.change(r, str(a.get("id") or ""), w, F)
                 except ValueError as e: raise check.Refused(str(e))
-                if did: project_files._room.pop(r.d["skill"], None); self.app.tell({"type": "files", "name": r.d["skill"]}); (r.S["finder.0"]["state"] in ("done", "failed", "check", "left") or r.r["state"] == "finished") and r.again("finder")
+                if did: project_files._room.pop(r.d["skill"], None); self.app.tell({"type": "files", "name": r.d["skill"]}); r.look_again(did)
                 return {"materials": self.materials(r)}
             if do == "pick": self.add(r, self.app.pick("files")); return {"materials": self.materials(r)}
             if do == "add":                                                  # what was dropped on the page (POST /upload copied it into the video), or files named by their place on this PC (they stay where they are, as with the file window)

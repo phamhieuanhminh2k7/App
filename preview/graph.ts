@@ -14,8 +14,8 @@ export type Did = { calls: number; credits: number; seconds: number; back: numbe
 export type Rule = { text: string; date: string; video: string; reach: "always" | "when" | "option"; when: string; reason: string };
 export type Kind = Counted & { name: string; about: string };
 export type Numbers = { asks: number; warn: number; stop: number; video: number | null };
-/** hidden: code that belongs to no seat, not drawn; made_with: the model behind a tool, in words; wants: the model this seat is meant for */
-export type Agent = { hidden?: boolean; made_with?: string | null; wants?: string | null; pieces?: { id: string; name: string; about: string; ready: boolean }[]; about?: string; code?: string; work?: string | null; id: string; name: string; kind: "one" | "crew" | "tool"; model: string | null; reads: string[]; waits?: string[]; fixed: { name: string; count: number }[]; always: string[]; steps: Step[]; crew: { rule: string; size: string; jobs?: { name: string; text: string }[] } | null; tool: string | null; breaks: string; finds: string | null; instructions: string; named_in?: string | null; examples: string[]; checks: string[]; rules: Rule[]; questions: Kind[]; x: number; y: number } & Counted;
+/** hidden: code that belongs to no seat, not drawn; made_with: the model behind a tool, in words; wants: the model this seat is meant for; helps: the agents that may send it in the middle of their own work */
+export type Agent = { hidden?: boolean; made_with?: string | null; wants?: string | null; helps?: string[]; pieces?: { id: string; name: string; about: string; ready: boolean }[]; about?: string; code?: string; work?: string | null; id: string; name: string; kind: "one" | "crew" | "tool"; model: string | null; reads: string[]; waits?: string[]; fixed: { name: string; count: number }[]; always: string[]; steps: Step[]; crew: { rule: string; size: string; jobs?: { name: string; text: string }[] } | null; tool: string | null; breaks: string; finds: string | null; instructions: string; named_in?: string | null; examples: string[]; checks: string[]; rules: Rule[]; questions: Kind[]; x: number; y: number } & Counted;
 export type Skill = { numbers: Numbers; name: string; branch: string; resources: Res[]; agents: Agent[]; back: { from: string; to: string }[]; trusted?: boolean; outside?: boolean };
 export type RunRes = { state: "empty" | "making" | "approval" | "give" | "ready" | "check"; v: number; at?: number; notes: { text: string; at: number | null; v: number }[] };
 export type RunStep = { state: "todo" | "working" | "waits" | "done" | "check" | "failed" | "left"; mode: "" | "note" | "adjust" | "request"; waits: null | { for: "request" | "question" | "hold"; id: string }; expected: { credits: number; seconds: number } | null; over: "" | "warn" | "stop"; now: string; progress: number; credits: number; seconds: number; error: string; unused?: boolean };
@@ -32,7 +32,7 @@ export const MODELS: [string, string][] = [["opus", "Opus 5.6"], ["sonnet", "Son
 export const modelName = (m: string | null) => MODELS.find(x => x[0] === m)?.[1] ?? (m || "");
 export const KINDS: [string, string][] = [["", "gives"], ["crew", "crew of subagents"], ["give", "waits for you to give"], ["wait", "waits for another agent"], ["back", "sent back by a reviewer"]];
 /** in the drawing of a workflow of seats: what the lines and boxes mean */
-const SEATS: [string, string][] = [["", "reads it"], ["wait", "waits for that log"], ["out", "you see or hear it"]];
+const SEATS: [string, string][] = [["", "reads it"], ["wait", "waits for that log"], ["out", "you see or hear it"]], HELP: [string, string] = ["help", "sends it, gets the file back"];
 export const kindName = (k: string) => KINDS.find(x => x[0] === k)?.[1] ?? k;
 export const resOf = (s: Skill, id: string) => s.resources.find(r => r.id === id);
 export const agentOf = (s: Skill, id: string) => s.agents.find(a => a.id === id);
@@ -56,7 +56,7 @@ export const resState = (r: Run, id: string): RunRes => r.resources[id] ?? { sta
 /** one word for the whole box, from its steps */
 export function stateOf(r: Run, a: Agent) {
   const S = stepsOf(r, a), any = (x: string) => S.some(s => s.state === x), w = S.find(s => s.state === "waits")?.waits;
-  return any("failed") ? "failed" : w?.for === "question" || (w && requestOf(r, w)?.to === "you") ? "asked" : w?.for === "hold" ? "held" : any("working") ? "working" : givesOf(a).some(g => resState(r, g).state === "approval") ? "ask" : w ? "waits" : any("check") ? "check" : S.length && S.every(s => s.state === "done" || s.state === "left") ? any("left") ? "left" : S.every(s => s.unused) ? "unused" : "done" : "idle";
+  return any("failed") ? "failed" : w?.for === "question" || (w && requestOf(r, w)?.to === "you") ? "asked" : w?.for === "hold" ? "held" : any("working") ? "working" : givesOf(a).some(g => resState(r, g).state === "approval") ? "ask" : w ? "waits" : any("check") ? "check" : S.length && S.every(s => s.state === "done" || s.state === "left") ? any("left") ? "left" : S.every(s => s.unused) ? a.helps?.length ? "idle" : "unused" : "done" : "idle";
 }
 /** the list of those inside a step; on a video with what each did. Who reads the notes, and who does all of it again, stand there only when they were called */
 export function insideOf(k: Step, did?: Record<string, Did>, over = false, given?: Assigned) {
@@ -100,6 +100,7 @@ export const offIn = (r: Run, key: string) => !!r.off?.includes(key);
 export const AGENT_SAYS: Record<string, string> = { idle: "waiting", working: "working", ask: "waits for your approval", done: "done", check: "to adjust", failed: "stopped", asked: "asks you", held: "at the ceiling", waits: "waits for an answer", left: "left out", unused: "not used" };
 /** the state of an agent in words, with what it asks for */
 export function wordOf(s: Skill, r: Run, a: Agent) {
+  if (a.helps?.length && stateOf(r, a) === "idle") return r.state === "finished" ? "was not needed" : "when it is sent";
   const st = stateOf(r, a), S = stepsOf(r, a), w = S.find(k => k.state === "working"), q = requestOf(r, S.find(k => k.state === "waits")?.waits ?? null);
   return st === "working" && w?.mode === "note" ? "works on your note" : st === "working" && w?.mode === "adjust" ? "adjusts, keeps its work" : st === "working" && w?.mode === "request" ? "answers a request" : st === "waits" && q ? `asks ${resOf(s, q.on)?.name ?? ""}` : offIn(r, a.id) && ["idle", "done"].includes(st) ? "switched off" : AGENT_SAYS[st];
 }
@@ -126,6 +127,7 @@ export function wiresOf(s: Skill): Wire[] {
   for (const a of A) a.steps.forEach((k, i) => { for (const g of k.gives) W.push(seats ? { from: a.id, to: g, kind: seen(g) ? "out" : "", a: a.id, b: g, step: i, free: true } : { from: k.after ?? a.id, to: g, kind: "", a: k.after ? out(k.after) : a.id, b: g, step: i }); });
   for (const r of s.resources) { if (r.gate) W.push({ from: r.id, to: r.id, kind: "gate", a: r.id, b: `gate ${r.id}` }); if (r.asked_by) W.push({ from: r.asked_by, to: r.id, kind: "give", a: out(r.asked_by), b: r.id }); }
   for (const a of A) for (const r of readsOf(a)) W.push({ from: r, to: a.id, kind: a.kind === "crew" ? "crew" : a.waits?.includes(r) ? "wait" : "", a: out(r), b: a.id, free: seats && !resOf(s, r)?.gate });
+  for (const a of A) for (const h of a.helps ?? []) W.push({ from: h, to: a.id, kind: "help", a: h, b: a.id, free: true });
   if (!seats) for (const b of s.back) W.push({ from: b.from, to: b.to, kind: "back", a: b.from, b: b.to });
   return W.filter(w => has.has(w.from) && has.has(w.to));
 }
@@ -183,7 +185,8 @@ export function route(W: Wire[], BOX: Record<string, Box>): Map<Wire, P[]> {
       }
       if (w.free) {      // up and down as well: a change hangs at its agent, a log comes from its row into another one
         const sx = s.x + s.w / 2, tx = t.x + t.w / 2, up = t.y < s.y, off = (b: Box, u: boolean) => u ? b.y - b.h / 2 : b.y + b.h / 2;
-        if (Math.abs(sx - tx) < 3) at([[sx, off(s, up)], [sx, off(t, !up)]], -60);
+        const l = Math.max(s.x, t.x), r = Math.min(s.x + s.w, t.x + t.w); if (w.kind === "help" && r - l > 24) { const x = Math.round((l + r) / 2); at([[x, off(s, up)], [x, off(t, !up)]], -60); }
+        else if (Math.abs(sx - tx) < 3) at([[sx, off(s, up)], [sx, off(t, !up)]], -60);
         else if (Math.abs(t.y - s.y) > (s.h + t.h) / 2 + 10) {
           if (x2 > sx + 24) at([[sx, off(s, up)], [sx, y2], [x2, y2]]); if (tx > x1 + 14) at([[x1, y1], [tx, y1], [tx, off(t, !up)]]);
           for (const y of rails) for (const v of [true, false]) if (v ? y < off(s, true) - 9 && y < off(t, true) - 11 : y > off(s, false) + 9 && y > off(t, false) + 11) at([[sx, off(s, v)], [sx, y], [tx, y], [tx, off(t, v)]], 20);
@@ -202,12 +205,14 @@ const svg = (t: string, a: Record<string, string | number>) => { const e = docum
 const mark = (k: string, x: number, y: number) => k === "crew" ? [svg("path", { class: "mks", d: `M${x - 6} ${y}l10 -6M${x - 6} ${y}l10 6` })] : k === "wait" ? [svg("circle", { class: "mk ring", cx: x, cy: y, r: 4.5 })] : k === "give" ? [svg("circle", { class: "mk", cx: x, cy: y, r: 6 }), svg("path", { class: "mks", d: `M${x - 3} ${y}h6M${x} ${y - 3}v6` })] : [];
 /** where a line carries its sign: at its beginning; a line that waits, in the middle of its longest piece */
 function signAt(k: string, L: P[]): P { if (k !== "wait") return [L[0][0] + 14, L[0][1]]; let b = 1; const far = (i: number) => Math.abs(L[i][0] - L[i - 1][0]) + Math.abs(L[i][1] - L[i - 1][1]); for (let i = 2; i < L.length; i++) if (far(i) > far(b)) b = i; return [(L[b][0] + L[b - 1][0]) / 2, (L[b][1] + L[b - 1][1]) / 2]; }
-const LOOKS: Record<string, string> = { wait: " waitl", out: " outl" };
+/** an arrow tip at p, for a line that comes from q */
+const tip = ([x, y]: P, [a, b]: P) => a === x ? b < y ? `M${x - 4} ${y - 7}l4 7 4-7z` : `M${x - 4} ${y + 7}l4-7 4 7z` : a < x ? `M${x - 7} ${y - 4}l7 4-7 4z` : `M${x + 7} ${y - 4}l-7 4 7 4z`;
+const LOOKS: Record<string, string> = { wait: " waitl", out: " outl", help: " helpl" };
 /** a small sample of a line, for the legend and the Link menu */
-export function sample(k: string) { const s = svg("svg", { width: 46, height: 14, class: "sample" }); s.append(svg("path", { class: k === "back" ? "wire back on" : `wire live${LOOKS[k] ?? ""}`, d: "M2 7H44" }), svg("path", { class: k === "back" ? "ah on" : `ah live${LOOKS[k] ?? ""}`, d: k === "back" ? "M9 3L2 7l7 4z" : "M37 3l7 4-7 4z" }), ...mark(k, 18, 7)); return s; }
+export function sample(k: string) { const s = svg("svg", { width: 46, height: 14, class: "sample" }); s.append(svg("path", { class: k === "back" ? "wire back on" : `wire live${LOOKS[k] ?? ""}`, d: "M2 7H44" }), svg("path", { class: k === "back" ? "ah on" : `ah live${LOOKS[k] ?? ""}`, d: k === "back" ? "M9 3L2 7l7 4z" : "M37 3l7 4-7 4z" }), ...(k === "help" ? [svg("path", { class: "ah live helpl", d: "M9 3L2 7l7 4z" })] : []), ...mark(k, 18, 7)); return s; }
 export function legend(s?: Skill | null) {
   const box = make("div", "legend"), row = (a: Element, t: string) => { const d = make("div"); d.append(a, make("span", "", t)); box.append(d); };
-  if (s && ofSeats(s)) { for (const [k, t] of SEATS) row(sample(k), t); row(make("span", "gate"), "your yes"); return box; }
+  if (s && ofSeats(s)) { for (const [k, t] of s.agents.some(a => a.helps?.length) ? [...SEATS, HELP] : SEATS) row(sample(k), t); row(make("span", "gate"), "your yes"); return box; }
   for (const [k, t] of KINDS) row(sample(k), t); row(make("span", "gate"), "stops for your approval"); row(make("span", "pill"), "made"); row(make("span", "pill variable"), "variable: you give it"); return box;
 }
 
@@ -255,7 +260,7 @@ export class Graph {
     const s = this.skill!, r = this.edit ? null : this.run;
     for (const a of s.agents) {
       const c = this.chips.get(a.id); if (!c) continue; let st = r ? stateOf(r, a) : ""; if (r && st === "idle" && readsOf(a).some(x => resState(r, x).state === "give" && !resState(r, x).v)) st = "ask"; const out = this.edit ? !!a.off : !!r && offIn(r, a.id); c.className = `an${st ? ` s-${st}` : ""}${out ? " out" : ""}${this.sel === a.id ? " sel" : ""}`; if (this.edit) continue;
-      const w = r && stepsOf(r, a).find(k => k.state === "working"), n = w ? Math.round(100 * w.progress) : 0; const say = r && (["waits"].includes(st) || out || w?.mode === "request") ? wordOf(s, r, a) : SHORT[st] ?? ""; c.querySelector("small")!.textContent = say + (n ? ` ${n}%` : ""); c.querySelector("em")!.style.width = `${n}%`; c.title = say; flags(c.querySelector<HTMLElement>(".fl")!, r, a);
+      const w = r && stepsOf(r, a).find(k => k.state === "working"), n = w ? Math.round(100 * w.progress) : 0; const say = r && (["waits"].includes(st) || st === "idle" && !!a.helps?.length || out || w?.mode === "request") ? wordOf(s, r, a) : SHORT[st] ?? ""; c.querySelector("small")!.textContent = say + (n ? ` ${n}%` : ""); c.querySelector("em")!.style.width = `${n}%`; c.title = say; flags(c.querySelector<HTMLElement>(".fl")!, r, a);
     }
     for (const k of this.K) {
       const c = this.chips.get(k.id); if (!c) continue; const st = r ? stackState(r, k) : "", out = k.agents.every(a => this.edit ? !!a.off : !!r && offIn(r, a.id)); c.className = `an${st ? ` s-${st}` : ""}${out ? " out" : ""}${this.boxOf(this.sel) === k.id ? " sel" : ""}`; if (this.edit) continue;
@@ -300,7 +305,7 @@ export class Graph {
     const W = gathered(wiresOf(s), this.K); this.ways = route(W, this.BOX);
     for (const w of [...W].sort((p, q) => Number(q.kind === "back") - Number(p.kind === "back"))) {
       const L = this.ways.get(w)!, [x, y] = L[L.length - 1], [px, py] = L[L.length - 2] ?? L[0], d = "M" + L.map(p => p.join(" ")).join("L"); if (this.edit && !this.fixed && w.kind !== "gate" && !w.all) { const hit = svg("path", { class: "hit", d }); (hit as any).wire = w; lines.append(hit); }
-      const path = svg("path", { d }), head = w.kind === "gate" ? null : svg("path", { d: px === x ? py < y ? `M${x - 4} ${y - 7}l4 7 4-7z` : `M${x - 4} ${y + 7}l4-7 4 7z` : `M${x - 7} ${y - 4}l7 4-7 4z` }), marks = mark(w.kind, ...signAt(w.kind, L));
+      const path = svg("path", { d }), head = w.kind === "gate" ? null : svg("path", { d: w.kind === "help" ? tip([x, y], [px, py]) : px === x ? py < y ? `M${x - 4} ${y - 7}l4 7 4-7z` : `M${x - 4} ${y + 7}l4-7 4 7z` : `M${x - 7} ${y - 4}l7 4-7 4z` }), marks = w.kind === "help" ? [svg("path", { d: tip(L[0], L[1] ?? L[0]) })] : mark(w.kind, ...signAt(w.kind, L));      // it goes there and back: a tip at both ends
       lines.append(path); if (head) lines.append(head); lines.append(...marks); this.lines.set(w, { path, head, marks });
     }
     this.paint();
@@ -326,10 +331,10 @@ export class Graph {
       const sel = this.wire && this.wire.from === w.from && this.wire.to === w.to && this.wire.kind === w.kind && w.kind !== "gate" ? " selw" : ""; const looks = (w.all ?? [w]).map(w => { let c = " live";
       if (w.kind === "back") c = ` back${this.edit || r?.back === w.to ? " on" : ""}`;
       else if (r) {
-        const from = resOf(s, w.from), to = resOf(s, w.to), a = agentOf(s, w.to), q = from ? resState(r, from.id).state : "", ok = from ? q === "ready" || (q === "give" && resState(r, from.id).v > 0) : ["ready", "approval", "check"].includes(resState(r, w.to).state);
+        const from = resOf(s, w.from), to = resOf(s, w.to), a = agentOf(s, w.to), q = from ? resState(r, from.id).state : "", ok = w.kind === "help" ? !!a && ["working", "done"].includes(stateOf(r, a)) : from ? q === "ready" || (q === "give" && resState(r, from.id).v > 0) : ["ready", "approval", "check"].includes(resState(r, w.to).state);
         const hold = (w.kind === "gate" && q === "approval") || (w.kind === "give" && !!to && resState(r, to.id).state === "give") || (w.kind === "wait" && !!a && q !== "ready" && ["idle", "check"].includes(stateOf(r, a)) && readsOf(a).some(x => resState(r, x).state === "ready")); c = hold ? " hold" : ok ? " live" : "";
       } return c; }), c = [" hold", " back on", " live", " back"].find(x => looks.includes(x)) ?? "";
-      const own = LOOKS[w.kind] ?? ""; l.path.setAttribute("class", `wire${c}${own}${sel}`); l.head?.setAttribute("class", `ah${c}${own}${sel}`); for (const m of l.marks) m.setAttribute("class", `${m.tagName === "circle" ? "mk" : "mks"}${w.kind === "wait" ? " ring" : ""}${[" hold", " live"].includes(c) ? c : ""}`);
+      const own = LOOKS[w.kind] ?? ""; l.path.setAttribute("class", `wire${c}${own}${sel}`); l.head?.setAttribute("class", `ah${c}${own}${sel}`); for (const m of l.marks) m.setAttribute("class", w.kind === "help" ? `ah${c}${own}${sel}` : `${m.tagName === "circle" ? "mk" : "mks"}${w.kind === "wait" ? " ring" : ""}${[" hold", " live"].includes(c) ? c : ""}`);
     }
     this.view.classList.toggle("link", this.linking); this.states(); this.frame();
   }

@@ -95,7 +95,7 @@ def expected(run):
         if k in memo: return memo[k]
         memo[k] = 0; a, n = run.split(k); B = ["{}.{}".format(*run.maker_of[y]) for x in run.needs(k) for y in [x if x in run.maker_of else run.Q[x].get("asked_by")] if y in run.maker_of] + ([f"{a['id']}.{n - 1}"] if n else [])
         memo[k] = (E.get(k) or {}).get("seconds", 0) + max((ends(b) for b in B if b != k and b in run.S), default=0); return memo[k]
-    return E, {"credits": round(sum(x["credits"] for x in E.values())) if E else None, "seconds": round(max(ends(k) for k in run.S)) if E else None, "unknown": sum(k not in E for k in run.S)}
+    return E, {"credits": round(sum(x["credits"] for x in E.values())) if E else None, "seconds": round(max(ends(k) for k in run.S)) if E else None, "unknown": sum(k not in E and not run.split(k)[0].get("helps") for k in run.S)}
 def off_now(run):
     """what is switched off in a video that starts now. A reviewer that is off still looks at every Nth video"""
     if run.d.get("testing"): return []
