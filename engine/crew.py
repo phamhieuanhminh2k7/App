@@ -130,7 +130,10 @@ class Worker:
             if "haiku" in a["model"] or a.get("still"): env["MAX_THINKING_TOKENS"] = "0"      # still: a stronger model that shall not think either
         place = os.path.join(places.STATE, "crew"); os.makedirs(place, exist_ok=True)
         self.p = subprocess.Popen(cmd, cwd=self.hands["folder"] if self.hands else place, env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="replace", bufsize=1, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
-        if self.hands: self.end = H.tied(self.p)
+        self.stuck = None
+        if self.hands:
+            self.end = H.tied(self.p)
+            if self.end: import hangs; self.stuck = hangs.Watch(self.end.job, self.p.pid, self.hands["folder"])
         self.asked = 0; threading.Thread(target=self._errors, daemon=True).start(); threading.Thread(target=self._watch, daemon=True).start()
     def told_as(self, text):
         """the system part, as the command takes it: a long one goes by a file (Windows: a command line has an end)"""
@@ -143,8 +146,14 @@ class Worker:
         """an agent that says nothing for ten minutes is stuck: ended, so its job can be tried again. One that runs programs may be silent as long as the longest of them"""
         most = 600
         if self.hands: import hands as H; most = H.LONGEST + 900
+        longest, k = most, 0
         while self.p.poll() is None:
-            time.sleep(5)
+            time.sleep(5); k += 1
+            if self.stuck:                                                     # the app ends what hangs (engine/hangs.py)
+                import hangs; most = longest if self.stuck.busy() else hangs.SILENT
+                try: L = self.stuck.look() if k % 2 == 0 else []
+                except Exception as e: L = []; print("hangs:", repr(e), flush=True)
+                for n, c in L: diary.note("hang ended", who=self.told_who, program=n, command=c)
             if self.asked and time.time() - self.asked > most: self.last = f"it did not answer for {most // 60} minutes"; self.close()
     def _errors(self):
         for l in self.p.stderr:
@@ -166,6 +175,7 @@ class Worker:
             try: o = json.loads(l)
             except ValueError: continue
             if o.get("type") == "system" and o.get("subtype") == "init": self.session = o.get("session_id")
+            if self.stuck and o.get("type") != "stream_event": self.stuck.heard(o)
             if o.get("type") == "result":
                 self.asked = 0; self.thought = (((o.get("usage") or {}).get("output_tokens_details") or {}).get("thinking_tokens"))      # of what it wrote, how much was thinking
                 self.worth = o.get("total_cost_usd") or self.worth; m = list((o.get("modelUsage") or {}).values())

@@ -7,7 +7,7 @@
 # The chat of a project (class ProjectChat, made in chat_class) is the same kind of worker: it learns from what he sends and builds the workflow with skill_ops.
 import os, re, sys, json, glob, shutil, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-import places, safe, structure
+import places, safe, structure, hangs
 KIND = os.path.join(HERE, "kinds", "hands"); LEARNED = "what I learned.md"
 OWN = ["voice", "search_online", "download", "watch_video", "compare_videos"]      # the app's tools an agent has beside those of Claude Code
 BUILT_IN = "Bash,PowerShell,Read,Write,Edit,NotebookEdit,Glob,Grep,WebSearch,WebFetch,Agent,Task,TaskOutput,TaskStop,Monitor,Skill,ToolSearch,TodoWrite,TaskCreate,TaskUpdate,TaskList,TaskGet"
@@ -23,7 +23,7 @@ def flags(own=()):
     return ["--tools", "default", "--allowedTools", ",".join([BUILT_IN, *("mcp__editor__" + t for t in own or OWN)]), "--disallowedTools", ",".join([NEVER, *closed()]), "--setting-sources", "", "--disable-slash-commands"]
 def env(model):
     """beside engine/claude_info.py environment(): long programs, and helpers on its own model. No Haiku for now (his word): Claude Code reads web pages with it by itself, so its name leads to Sonnet"""
-    return {"BASH_DEFAULT_TIMEOUT_MS": "600000", "BASH_MAX_TIMEOUT_MS": str(LONGEST * 1000), "MCP_TOOL_TIMEOUT": "7200000", "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1", "CLAUDE_CODE_SUBAGENT_MODEL": model, "ANTHROPIC_DEFAULT_HAIKU_MODEL": "claude-sonnet-5-6", "MAX_MCP_OUTPUT_TOKENS": "60000", "PYTHONUTF8": "1", "PATH": os.path.dirname(sys.executable) + os.pathsep + os.environ.get("PATH", "")}
+    return {"BASH_DEFAULT_TIMEOUT_MS": "600000", "BASH_MAX_TIMEOUT_MS": str(LONGEST * 1000), "MCP_TOOL_TIMEOUT": "7200000", "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1", "CLAUDE_CODE_SUBAGENT_MODEL": model, "ANTHROPIC_DEFAULT_HAIKU_MODEL": "claude-sonnet-5-6", "MAX_MCP_OUTPUT_TOKENS": "60000", "PYTHONUTF8": "1", **hangs.env(), "PATH": os.path.dirname(sys.executable) + os.pathsep + os.environ.get("PATH", "")}
 def tied(p):
     """everything this program starts, and what that starts, ends with it, also when the app dies"""
     if os.name != "nt": return
@@ -36,7 +36,7 @@ def tied(p):
     left = [h]
     def end():
         if left: x = left.pop(); k.TerminateJobObject(x, 1); k.CloseHandle(x)
-    return end
+    end.job = h; return end
 
 # ---------- an agent of a run ----------
 def of(a): return bool(a.get("hands")) and a["kind"] == "one"
