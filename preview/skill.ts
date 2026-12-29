@@ -12,12 +12,12 @@ type Said = { who: string; text: string; files?: string[] };
 type Up = { id: string; name: string; kind: string; size: number; thumb?: string };
 type Busy = { busy: boolean; now: string; can_stop: boolean; making?: boolean };
 const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-let post: Post, S: Skill | null = null, G: Graph, name = "", legendBox: HTMLElement | null = null, round = 0, ups: Up[] = [], coming = 0, busy: Busy = { busy: false, now: "", can_stop: false };
+let post: Post, S: Skill | null = null, G: Graph, name = "", legendBox: HTMLElement | null = null, round = 0, ups: Up[] = [], coming = 0, later = false, busy: Busy = { busy: false, now: "", can_stop: false };
 export const shown = () => name;
 
 // ---------- opening, and what the server says ----------
 export async function open(n: string) {
-  const other = n !== name, mine = ++round; name = n; if (other) { S = null; G.sel = ""; G.set(null); ups = []; chips(); took({ busy: false, now: "", can_stop: false }); el("talklines").replaceChildren(); box(); mode(); }
+  const other = n !== name, mine = ++round; name = n; if (other) { S = null; G.sel = ""; G.set(null); ups = []; later = false; chips(); took({ busy: false, now: "", can_stop: false }); el("talklines").replaceChildren(); box(); mode(); }
   const get = async (u: string) => { const r = await fetch(`/flow/${u}?name=${encodeURIComponent(n)}`); if (!r.ok) throw new Error(await r.text()); return r.json(); };
   try {
     const [s, c] = await Promise.all([get("skill"), get("skill/chat")]); if (mine !== round) return; say(""); take(s.skill); took(c.busy ?? busy); if (other) { mode(); G.home(); }
@@ -72,14 +72,16 @@ function took(b: Busy) { busy = b; el("talkbusy").hidden = !b.busy && !b.now; el
 const big = (n: number) => n > 1e9 ? `${(n / 1e9).toFixed(1)} GB` : n > 1e6 ? `${Math.round(n / 1e6)} MB` : `${Math.max(1, Math.round(n / 1e3))} KB`;
 /** the files that go with the next message */
 function chips() {
-  const B = el("talkfiles"); B.hidden = !ups.length && !coming; B.replaceChildren(...ups.map(u => { const c = make("span", "up"), x = make("button", "quiet", "×"); if (u.thumb) { const i = make("img") as HTMLImageElement; i.alt = ""; i.onerror = () => i.remove(); i.src = `/mark/${encodeURIComponent(u.thumb)}`; c.append(i); } x.setAttribute("aria-label", `Take out ${u.name}`); x.onclick = () => { ups = ups.filter(y => y !== u); chips(); }; const n = make("span", "cut", u.name); n.title = u.name; c.append(n, make("small", "", big(u.size)), x); return c; }), ...(coming ? [make("span", "up faint", coming > 1 ? `Adding ${coming} files` : "Adding the file")] : []));
-  el<HTMLButtonElement>("talksend").disabled = !!coming;
+  const B = el("talkfiles"); B.hidden = !ups.length && !coming; B.replaceChildren(...ups.map(u => { const c = make("span", "up"), x = make("button", "quiet", "×"); if (u.thumb) { const i = make("img") as HTMLImageElement; i.alt = ""; i.onerror = () => i.remove(); i.src = `/mark/${encodeURIComponent(u.thumb)}`; c.append(i); } x.setAttribute("aria-label", `Take out ${u.name}`); x.onclick = () => { ups = ups.filter(y => y !== u); chips(); }; const n = make("span", "cut", u.name); n.title = u.name; c.append(n, make("small", "", big(u.size)), x); return c; }), ...(coming ? [make("span", "up faint", (coming > 1 ? `Adding ${coming} files` : "Adding the file") + (later ? ", then it is sent" : ""))] : []));
+  el<HTMLButtonElement>("talksend").disabled = later;
 }
 async function add(L: File[]) {
-  const n = name; if (!L.length || !S) return; coming += L.length; chips();
-  for (const f of L) { const r = await fetch("/upload", { method: "POST", headers: { "Content-Type": "application/octet-stream", "X-Chat": encodeURIComponent(n), "X-Name": encodeURIComponent(f.name) }, body: f }).catch(() => null); coming--; if (r?.ok) { const u = await r.json() as Up; if (n === name) ups.push(u); } else say(r ? await r.text() : `${f.name} could not be added`); chips(); }
+  const n = name; if (!L.length || !S) return; let bad = false; coming += L.length; chips();
+  for (const f of L) { const r = await fetch("/upload", { method: "POST", headers: { "Content-Type": "application/octet-stream", "X-Chat": encodeURIComponent(n), "X-Name": encodeURIComponent(f.name) }, body: f }).catch(() => null); coming--; if (r?.ok) { const u = await r.json() as Up; if (n === name) ups.push(u); } else { bad = true; say(r ? await r.text() : `${f.name} could not be added`); } if (bad) later = false; chips(); }
+  if (later && !coming && n === name) { later = false; chips(); void send(); }
 }
-async function send() { const t = el<HTMLTextAreaElement>("talksay"), x = t.value.trim(), F = ups; if (!x && !F.length || !S || coming) return; t.value = ""; ups = []; chips(); const on = agent() ?? resource(); if (!await post("flow/skill/chat", { name: S.name, branch: "main", agent: null, text: x, files: F.map(f => f.id), ...(on ? { on: on.id } : {}) })) { t.value = t.value || x; ups = [...F, ...ups]; chips(); } }
+async function send() { const t = el<HTMLTextAreaElement>("talksay"), x = t.value.trim(), F = ups; if (!x && !F.length && !coming || !S) return; if (coming) { later = true; chips(); return; }      // sent by itself as soon as the files are in
+  t.value = ""; ups = []; chips(); const on = agent() ?? resource(); if (!await post("flow/skill/chat", { name: S.name, branch: "main", agent: null, text: x, files: F.map(f => f.id), ...(on ? { on: on.id } : {}) })) { t.value = t.value || x; ups = [...F, ...ups]; chips(); } }
 
 export function start(p: Post, note: (t: string) => void) {
   post = p; const page = el("skillpage"), pick = el<HTMLInputElement>("talkpick");
