@@ -50,6 +50,15 @@ def in_words(name, a):
     if name in ("Write", "Edit", "NotebookEdit"): return f"Writes {f}"
     if name in ("Glob", "Grep"): return f"Searches for {short(a.get('pattern', ''), 60)}"
     if name in ("Agent", "Task"): return f"Subagent: {a.get('description', '')}"
+    if name.startswith("mcp__editor__"):
+        q, w = name[13:], short(str(a.get("words") or a.get("name") or a.get("text") or ""), 40)
+        if q == "search_online": return f"Searches online: {a.get('kind', '')}, {w}"
+        if q == "download": return "Downloads" + (f": {w}" if w else "")
+        if q == "voice": return "Lists the voices" if a.get("list") else f"Has a voice made: {w}"
+        if q == "watch_video": return f"Watches {os.path.basename(str(a.get('file') or ''))}" + (f", {a['from']} to {a.get('to', '')} s" if a.get("from") is not None else "")
+        if q == "compare_videos": return "Compares its own with the example"
+        if q == "skill_ops": return "Builds the workflow" if a.get("ops") else "Reads the workflow"
+        if q == "video": return "Works with the videos of the project"
     if name == "Skill": return f"Uses the skill {a.get('skill', '')}"
     if name == "WebSearch": return f"Searches the web: {a.get('query', '')}"
     if name == "WebFetch": return f"Reads a web page: {short(a.get('url', ''), 80)}"
@@ -172,7 +181,7 @@ class Chat:
         if self.session and not memory.bring(self.work, self.session):         # the talk came along from another PC, Claude Code's own record of it did not: it starts anew and is told what was said
             L = [f"{'THEY' if x['kind'] == 'you' else 'YOU'}: {short(x.get('text') or '', 1500)}" for x in self.log if x["kind"] in ("you", "claude") and x.get("text")]; self.session, self.fork = None, False; i = cmd.index("--append-system-prompt") + 1; cmd[i] += "\n\nWhat was said in this talk before, oldest first:\n" + "\n".join(L[-24:])
         if self.session: cmd += ["--resume", self.session, *(["--fork-session"] if self.fork else [])]
-        env = environment(); env["MCP_TOOL_TIMEOUT"] = "7200000"      # bringing in forty voice takes takes minutes
+        env = {**environment(), **self.more_env()}; env["MCP_TOOL_TIMEOUT"] = "7200000"      # bringing in forty voice takes takes minutes
         self.meter = {}; self.diary("claude starts", model=self.model or self.info.d["usual"]["model"], effort=level, mode=self.mode, folder=self.work, goes_on=bool(self.session)); self.waiting.clear(); self.proc = subprocess.Popen(cmd, cwd=self.work, env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="replace", bufsize=1, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         threading.Thread(target=self.listen, args=(self.proc,), daemon=True).start(); threading.Thread(target=self.errors, args=(self.proc,), daemon=True).start()
     # what a chat beside a skill changes (SkillChat): its instructions, its tools, its model
@@ -180,6 +189,7 @@ class Chat:
     def mcp_env(self): return {}
     def allowed(self): return "mcp__editor,Skill(video-editor),Skill(workflow)"
     def more_flags(self): return []
+    def more_env(self): return {}
     def errors(self, proc):
         for l in proc.stderr:
             if l.strip(): self.last_error = short(l, 400)

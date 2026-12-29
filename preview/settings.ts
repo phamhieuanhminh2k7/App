@@ -65,7 +65,7 @@ function limitRow() {
 async function foundIn(to: HTMLElement, had?: Kept[]) {
   const L: Kept[] = had ?? await fetch("/flow/aparts").then(r => r.ok ? r.json() : { kept: [] }, () => ({ kept: [] })).then(a => a.kept ?? []), n = L.reduce((x, k) => x + k.size, 0), names = L.map(k => k.title).join("\n"), w = value(L.length ? `${L.length} video${L.length === 1 ? "" : "s"}, ${room(n)}` : ""); w.firstElementChild!.className = "said"; (w.firstElementChild as HTMLElement).title = names; w.id = "keptfound";
   if (L.length) w.append(button("Clear", async () => { if (!await question("Clear what was found in finished videos?", `${L.map(k => k.title).join(", ")}. The workflows made from them stay. To make one anew, give the video again: it is analysed and paid once more.`, "Clear")) return; const a = await post("flow/aparts", { do: "clear" }); if (a?.kept) void foundIn(to, a.kept); }, "Clear what was found in finished videos"));
-  to.replaceChildren(row("Found in finished videos", w));
+  to.replaceChildren(...(L.length ? [row("Found in finished videos", w)] : []));
 }
 
 // ---------- the parts ----------

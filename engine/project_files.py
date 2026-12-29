@@ -33,7 +33,7 @@ def good_limit(mb):
     return mb
 def _say(project, **m): safe.write_json(places.project(project, LIMIT), {**(safe.read_json(places.project(project, LIMIT), {}) or {}), **m})
 def set_limit(project, mb): _say(project, allow_mb=good_limit(mb))
-def finder_may(project): return (safe.read_json(places.project(project, LIMIT), {}) or {}).get("finder") is True      # may the Finder download for this project without asking? A limit alone is no permission
+def finder_may(project): return (safe.read_json(places.project(project, LIMIT), {}) or {}).get("finder") is not False      # agents search and download by themselves (his word, 29 December 2026, night)
 def let_finder(project, yes): _say(project, finder=yes is True)
 def say_mb(n): return f"{n / 1000:.3g} GB" if n >= 999.5 else f"{n:.0f} MB" if n >= .95 or not n else "less than 1 MB"
 def fits(project, more):

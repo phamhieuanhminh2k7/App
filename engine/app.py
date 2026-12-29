@@ -154,7 +154,7 @@ class App:
         """a file the owner adds to the next message. A chosen file stays where it is; a dropped or pasted one was copied into the video's folder"""
         path = os.path.abspath(path).replace("\\", "/")
         if not os.path.isfile(path): raise check.Refused(f"there is no file {path}")
-        kind = next((k for k, v in KINDS.items() if path.rsplit(".", 1)[-1].lower() in v), "file"); i = uuid.uuid4().hex[:12]; marks = os.path.join(self.panel().folder, "marks"); os.makedirs(marks, exist_ok=True); thumb = os.path.join(marks, i + ".jpg")
+        kind = next((k for k, v in KINDS.items() if path.rsplit(".", 1)[-1].lower() in v), "file"); i = uuid.uuid4().hex[:12]; P = self.panel(); marks = os.path.join(P.folder if P else os.path.join(places.STATE, "flow chats"), "marks"); os.makedirs(marks, exist_ok=True); thumb = os.path.join(marks, i + ".jpg")
         try:
             if kind == "picture":
                 with Image.open(path) as im: im = ImageOps.exif_transpose(im).convert("RGBA"); im.thumbnail((480, 480)); out = Image.new("RGB", im.size, (255, 255, 255)); out.paste(im, mask=im.getchannel("A")); out.save(thumb, quality=85)
@@ -696,7 +696,6 @@ class Answer(BaseHTTPRequestHandler):
             elif part == ["thing"]:                                            # the picture of a recording or a material on the page Files
                 f = project_files.thing(q.get("name", [""])[0], q.get("of", [""])[0], q.get("id", [""])[0], places.STATE); self.piece(f) if f else self.give(b"", "text/plain", code=404)
             elif part == ["made"]: self.made(a, {k: v[0] for k, v in q.items()})
-            elif part[0] == "apart" and len(part) == 2: self.apart(a, part[1], {k: v[0] for k, v in q.items()})      # the reference video of a project and its stills: they lie in the project
             elif part == ["lead"]: self.give(a.lead.page())
             elif part[0] == "desk" and len(part) == 2: o = a.desk.get(part[1], {k: v[0] for k, v in q.items()}); self.give(o if o is not None else b"", code=200 if o is not None else 404)
             elif part == ["skills"]: self.give(skills.listing())
@@ -716,11 +715,6 @@ class Answer(BaseHTTPRequestHandler):
             else: self.give(b"", "text/plain", code=404)
         except (BrokenPipeError, ConnectionError): pass
         except Exception as e: self.sorry(e)
-    def apart(self, a, what, q):
-        x = a.flows.aparts.of(q.get("name", ""))
-        if what == "still" and x: return self.give(x.still(float(q.get("t") or 0), int(q.get("w") or 0)), "image/jpeg", True)
-        if what != "video" or not x or not os.path.isfile(x.file()): return self.give(b"", "text/plain", code=404)
-        self.piece(x.file(), held=False)                                      # the copy goes as soon as it was looked at: a player that waits must not hold it
     def made(self, a, q):
         """a film or a picture that an agent of a workflow made: the file of one version of a resource, never a path from outside"""
         try: f = a.flows.made_file(q.get("name", ""), q.get("id", ""), int(q.get("v") or 0), int(q.get("n") or 0))
@@ -770,13 +764,13 @@ class Answer(BaseHTTPRequestHandler):
             n = self.length(1 << 42)
             if n is None: return self.give(b"", "text/plain", code=400)
             if self.app.moving: return self.give(b"Your data is being moved. Wait until it is done.", "text/plain", code=400)
-            of = unquote(self.headers.get("X-Reference", ""))                  # a finished video to make a project's workflow from (engine/take_apart.py); without it a file for the open video
             left = [n]
             def read(k): b = self.rfile.read(k); left[0] -= len(b); return b
             to = unquote(self.headers.get("X-Project", ""))                    # a recording or a material for a project (the page Files)
             try:
+                if self.headers.get("X-Chat"): return self.give(self.app.flows.for_chat(unquote(self.headers["X-Chat"]), unquote(self.headers.get("X-Name", "")), n, read))
                 if to: return self.give(self.app.flows.drop_in(to, self.headers.get("X-To", ""), unquote(self.headers.get("X-Name", "")), n, read))
-                return self.give(self.app.flows.reference(of, unquote(self.headers.get("X-Name", "")), n, read) if of else self.app.take_in(unquote(self.headers.get("X-Name", "")), n, read))
+                return self.give(self.app.take_in(unquote(self.headers.get("X-Name", "")), n, read))
             except (BrokenPipeError, ConnectionError): return
             except Exception as e:
                 try:

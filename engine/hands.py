@@ -1,0 +1,125 @@
+# AN AGENT WITH ALL ITS TOOLS (29 December 2026, night, the first simple version). An agent of a workflow that says `hands` is a whole Claude Code: it runs programs, reads and writes files,
+# searches and downloads from the internet, looks at pictures, and has the app's own tools (engine/tools.py): voice, search_online, download, watch_video, compare_videos.
+#   its folder     <video>\Work\<agent>\          everything it makes for this video; what it gives is copied from there into Made\
+#   its workshop   <project>\Code\<agent>\        kept for all videos of the project: programs, a mod, models, and `what I learned.md`, which it reads at the beginning and writes at the end
+#   its talk       is kept (run.d["talks"]): broken off, corrected, or asked again, it goes on in the same talk and knows what it did
+# What it gives as a file it names with a line `file: <path>` under the marker of the resource. Stop ends it with everything it started (a Windows job object).
+# The chat of a project (class ProjectChat, made in chat_class) is the same kind of worker: it learns from what he sends and builds the workflow with skill_ops.
+import os, re, sys, json, glob, shutil, subprocess
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+import places, safe
+KIND = os.path.join(HERE, "kinds", "hands"); LEARNED = "what I learned.md"
+OWN = ["voice", "search_online", "download", "watch_video", "compare_videos"]      # the app's tools an agent has beside those of Claude Code
+BUILT_IN = "Bash,PowerShell,Read,Write,Edit,NotebookEdit,Glob,Grep,WebSearch,WebFetch,Agent,Task,TaskOutput,TaskStop,Monitor,Skill,ToolSearch,TodoWrite,TaskCreate,TaskUpdate,TaskList,TaskGet"
+NEVER = "AskUserQuestion,EnterPlanMode,ExitPlanMode,EnterWorktree,ExitWorktree,CronCreate,CronDelete,ScheduleWakeup,RemoteTrigger,PushNotification"      # they wait for somebody, or outlive the work
+LONGEST = 2 * 3600                                                             # seconds one program of an agent may run
+def text_of(f):
+    with open(os.path.join(KIND, f), encoding="utf-8") as h: return h.read().strip()
+def closed():
+    """files no agent opens: the app itself, and what holds a key"""
+    import voice; F = [voice.key_file(), places.NOTE]; q = lambda p: "//" + os.path.abspath(p).replace("\\", "/").replace(":", "", 1).lstrip("/")
+    return [f"Read({q(f)})" for f in F] + [f"{t}({q(places.APP)}/**)" for t in ("Edit", "Write")]
+def flags(own=()):
+    return ["--tools", "default", "--allowedTools", ",".join([BUILT_IN, *("mcp__editor__" + t for t in own or OWN)]), "--disallowedTools", ",".join([NEVER, *closed()]), "--setting-sources", "", "--disable-slash-commands"]
+def env(model):
+    """beside engine/claude_info.py environment(): long programs, and helpers on its own model"""
+    return {"BASH_DEFAULT_TIMEOUT_MS": "600000", "BASH_MAX_TIMEOUT_MS": str(LONGEST * 1000), "MCP_TOOL_TIMEOUT": "7200000", "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1", "CLAUDE_CODE_SUBAGENT_MODEL": model, "MAX_MCP_OUTPUT_TOKENS": "60000", "PYTHONUTF8": "1", "PATH": os.path.dirname(sys.executable) + os.pathsep + os.environ.get("PATH", "")}
+def tied(p):
+    """everything this program starts, and what that starts, ends with it, also when the app dies"""
+    if os.name != "nt": return
+    import ctypes; from ctypes import wintypes as w; k = ctypes.WinDLL("kernel32", use_last_error=True)
+    class Basic(ctypes.Structure): _fields_ = [("a", ctypes.c_int64), ("b", ctypes.c_int64), ("flags", w.DWORD), ("c", ctypes.c_size_t), ("d", ctypes.c_size_t), ("e", w.DWORD), ("f", ctypes.c_size_t), ("g", w.DWORD), ("h", w.DWORD)]
+    class More(ctypes.Structure): _fields_ = [("basic", Basic), ("io", ctypes.c_uint64 * 6), ("m", ctypes.c_size_t * 4)]
+    k.CreateJobObjectW.restype = w.HANDLE; k.CreateJobObjectW.argtypes = [ctypes.c_void_p, w.LPCWSTR]; k.SetInformationJobObject.argtypes = [w.HANDLE, ctypes.c_int, ctypes.c_void_p, w.DWORD]; k.AssignProcessToJobObject.argtypes = [w.HANDLE, w.HANDLE]; k.TerminateJobObject.argtypes = [w.HANDLE, w.UINT]; k.CloseHandle.argtypes = [w.HANDLE]
+    h = k.CreateJobObjectW(None, None); o = More(); o.basic.flags = 0x2000      # JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE
+    if not h or not k.SetInformationJobObject(h, 9, ctypes.byref(o), ctypes.sizeof(o)) or not k.AssignProcessToJobObject(h, int(p._handle)): return
+    left = [h]
+    def end():
+        if left: x = left.pop(); k.TerminateJobObject(x, 1); k.CloseHandle(x)
+    return end
+
+# ---------- an agent of a run ----------
+def of(a): return bool(a.get("hands")) and a["kind"] == "one"
+def folder(run, aid): d = os.path.join(run.folder, "Work", aid); os.makedirs(d, exist_ok=True); return d
+def workshop(project, aid): d = places.project(project, places.CODE, aid); os.makedirs(d, exist_ok=True); return d
+def _p(x): return os.path.abspath(x).replace("\\", "/")
+def frame(job):
+    project = job.run.d.get("skill") or ""; return text_of("agent.md").format(name=job.agent["name"], project=project, folder=_p(folder(job.run, job.agent["id"])), workshop=_p(workshop(project, job.agent["id"])), materials=_p(places.project(project, places.FIXED)), learned=LEARNED, app=_p(places.APP), python=_p(sys.executable.replace("pythonw.exe", "python.exe")))
+def told(job):
+    """what it kept from the videos before, and what he gave to learn from -> [text]"""
+    d = workshop(job.run.d.get("skill") or "", job.agent["id"]); out = []; f = os.path.join(d, LEARNED)
+    if os.path.isfile(f) and (t := open(f, encoding="utf-8", errors="replace").read().strip()): out.append("WHAT YOU LEARNED IN THE VIDEOS BEFORE (your own notes)\n" + t[:40000])
+    import project_chat; G = project_chat.files_given(job.run.d.get("skill") or "")
+    if G: out.append("WHAT THE PERSON GAVE THE PROJECT TO LEARN FROM (watch it with watch_video, compare your own with compare_videos; never use a piece of it in the video)\n" + "\n".join(f"- {f}" for f in G))
+    F = [n + ("/" if os.path.isdir(os.path.join(d, n)) else "") for n in sorted(os.listdir(d)) if n != LEARNED]
+    if F: out.append(f"IN YOUR WORKSHOP ({_p(d)})\n" + "\n".join(f"- {n}" for n in F[:80]))
+    return out
+def unlearned(job, began):
+    """it gave its work and wrote nothing down for the next video -> what it is asked, or None"""
+    f = os.path.join(workshop(job.run.d.get("skill") or "", job.agent["id"]), LEARNED)
+    if os.path.isfile(f) and os.path.getmtime(f) >= began - 1: return None
+    return f"Your work is taken, change nothing in it any more. One thing is missing: write into {_p(f)} what will make the next video better or faster (what worked, with the exact way; what did not; where things lie). Short. Programs you will need again: put them into your workshop too. Then answer with the one word: written"
+ROOM_OF_FILE, ROOM_OF_ALL, NOT_TAKEN = 20 << 20, 200 << 20, {"venv", ".venv", "env", "node_modules", "__pycache__", ".git", ".gradle", "cache", ".cache", "build", "run"}
+def packed(project):
+    """what of a project's own code and workshops goes into its file: notes, programs, small things; never what a program sets up again by itself -> [file]"""
+    top, out, all_ = places.project(project, places.CODE), [], 0
+    for d, L, F in os.walk(top):
+        L[:] = [x for x in L if x.lower() not in NOT_TAKEN and not os.path.isfile(os.path.join(d, x, "pyvenv.cfg"))]
+        for x in F:
+            f = os.path.join(d, x); n = os.path.getsize(f)
+            if n <= ROOM_OF_FILE and all_ + n <= ROOM_OF_ALL: out.append(f); all_ += n
+    return out
+def talk_of(run, aid):
+    """the talk it can go on with -> its id, or None"""
+    import memory; s = (run.d.get("talks") or {}).get(aid); return s if s and memory.place(folder(run, aid), s) else None
+FILE = re.compile(r"^[ \t]*(?:[-*][ \t]*)?file:[ \t]*(.+?)[ \t]*$", re.M | re.I)
+def files_in(job, t):
+    """the files a text names -> [path], those that are not there"""
+    d = folder(job.run, job.agent["id"]); F = [m.strip("`\"' ") for m in FILE.findall(t)]; F = [f if os.path.isabs(f) else os.path.join(d, f) for f in F]; return [f for f in F if os.path.isfile(f)], [f for f in F if not os.path.isfile(f)]
+def lacking(job, out):
+    """what is wrong with the files it gives, in plain words; "" when all is there"""
+    import finder
+    for g, t in out.items():
+        k = job.run.Q[g]["kind"]; F, no = files_in(job, t)
+        if no: return f"{g}: this file is not there: {no[0]}"
+        if k in ("video", "sound", "change") and not F: return f"{g} is a {'sound' if k == 'sound' else 'video'}: name its file in a line of its own, file: <path>"
+        for f in F if k in ("video", "sound", "change") else []:
+            kind = finder.media_type(f); s = (finder.probe(f).get("format") or {}).get("duration")
+            if kind not in (("video",) if k != "sound" else ("sound", "video")) or not float(s or 0) > 0: return f"{g}: {os.path.basename(f)} is no {'sound' if k == 'sound' else 'video'} that plays"
+    return ""
+def given(job, g, t):
+    """what it gives, kept with the video: its words, and its files copied beside them, so that a later change of its folder changes no version"""
+    from flow import content
+    F, _ = files_in(job, t); keep = []; d = os.path.join(job.run.folder, "Made", g, f"v{job.run.R[g]['v'] + 1} files")
+    for f in F:
+        os.makedirs(d, exist_ok=True); to, n = os.path.join(d, os.path.basename(f)), 2; a, e = os.path.splitext(to)
+        while os.path.exists(to) and any(os.path.normcase(to) == os.path.normcase(x) for x in keep): to = f"{a} {n}{e}"; n += 1
+        shutil.copy2(f, to); keep.append(to)
+    return content(FILE.sub("", t).strip() or ", ".join(os.path.basename(f) for f in keep), keep, {"hands": True})
+def names_file(q): return {"video": "a line `file: <path of the mp4>`, then what is in it", "change": "a line `file: <path of the mp4>`, then what changed", "sound": "a line `file: <path>`, then what is in it"}.get(q["kind"], "its words; a file that belongs to it in a line `file: <path>`")
+
+# ---------- the drawing, laid out by code: whoever builds a workflow says only what reads what ----------
+CARD, PILL, GAP, GATE = 172, 150, 40, 43
+def laid(o):
+    """places for every agent and resource of a drawing {resources, agents}: from left to right in the order of the work; what nobody reads hangs above its agent -> [op move]"""
+    A = {a["id"]: a for a in o["agents"] if not a.get("hidden")}; R = {r["id"]: r for r in o["resources"]}; reads = {i: [x for s in a["steps"] for x in (s.get("reads") or a["reads"])] + a.get("waits", []) for i, a in A.items()}; gives = {i: [g for s in a["steps"] for g in s["gives"] if g in R] for i, a in A.items()}; maker = {g: i for i, L in gives.items() for g in L}; read = {x for L in reads.values() for x in L}
+    col = {}
+    def depth(i, seen=()):
+        if i not in col: col[i] = max([1 + depth(maker[x], (*seen, i)) for x in reads[i] if x in maker and maker[x] != i and maker[x] not in seen], default=0)
+        return col[i]
+    for i in A: depth(i)
+    high = lambda i: 66 + 17 * sum(len(s["works"]) + bool(s.get("after")) for s in A[i]["steps"]); P, rows, x0 = {}, {}, PILL + GAP; W = CARD + GAP + PILL + GATE + GAP; given = [r for r in R if r not in maker]
+    for c in sorted(set(col.values())):
+        I = [i for i in A if col[i] == c]; I.sort(key=lambda i: (sum(rows.get(maker[x], 0) for x in reads[i] if x in maker) / max(1, sum(x in maker for x in reads[i])))); T = []
+        for i in I: up = [g for g in gives[i] if g not in read]; on = [g for g in gives[i] if g in read]; T.append((i, up, on, max(high(i), 42 * len(on)) + 42 * len(up) + 34))
+        y = -sum(t[3] for t in T) / 2
+        for i, up, on, h in T:
+            m = y + 42 * len(up) + (h - 42 * len(up)) / 2; rows[i] = m; P[i] = (x0 + c * W, m)
+            for n, g in enumerate(up): P[g] = (x0 + c * W + (CARD - PILL) / 2, m - high(i) / 2 - 30 - 42 * n)
+            for n, g in enumerate(on): P[g] = (x0 + c * W + CARD + GAP, m + 42 * (n - (len(on) - 1) / 2))
+            y += h
+    for r in given:
+        L = [i for i in A if r in reads[i]]; c = min((col[i] for i in L), default=0); y = sum(P[i][1] for i in L if col[i] == c) / max(1, len([i for i in L if col[i] == c])); x = 0 if not c else x0 + c * W - PILL - GAP + 8
+        while any(abs(p[0] - x) < PILL and abs(p[1] - y) < 40 for p in P.values()): y += 42
+        P[r] = (x, y)
+    top = 60 - min([y for _, y in P.values()], default=0); return [{"op": "move", "id": i, "x": round(x), "y": round(y + top)} for i, (x, y) in P.items()]

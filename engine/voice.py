@@ -15,12 +15,12 @@ import numpy as np
 from scipy.io import wavfile
 import safe, places, credits as C
 
-DEFAULT_KEY_FILE = r"C:\Users\FPT\Documents\Claude\google_voice_key.txt"
+DEFAULT_KEY_FILE = os.path.join(places.SHARED, "google_voice_key.txt")      # the app's memory, also for the copies chats work in
 CACHE = os.environ.get("VOICE_CACHE") or os.path.join(places.STATE, "voices")
 STATES = {"daily_limit": "waiting for the voice service's daily limit", "no_network": "waiting for the network: the voice service cannot be reached",
           "no_key": "the voice service has no key: set where it is in the settings (voice_key_file)", "refused": "the voice service refused this text", "over": "over the allowance",
           "busy": "the voice service is busy (its limit per minute): try again in a minute", "bad_key": "the voice service does not accept the key: check the key file (voice_key_file)"}
-KEYLIKE = re.compile(r"AIza[0-9A-Za-z_\-]{20,}")                  # what a Google key looks like: never shown, whoever's it is
+KEYLIKE = re.compile(r"AIza[0-9A-Za-z_\-]{20,}|AQ\.[0-9A-Za-z_\-]{20,}")                  # what a Google key looks like: never shown, whoever's it is
 def _clean(s, k=None):
     """a text with any key in it made safe: the key itself and anything shaped like a Google key become [key]"""
     s = str(s or "")

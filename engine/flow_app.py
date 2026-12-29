@@ -55,17 +55,7 @@ class Flows:
         return ok, said, {**{i: "added" if i not in a else "changed" for i in b if a.get(i) != b[i]}, **{i: "removed" for i in a if i not in b}}
     # ---------- a finished video a workflow is made from (engine/take_apart.py) ----------
     def tell(self, o): self.app.tell(o)
-    def reference(self, project, name, length, read):
-        d = FS.read(project)
-        if not d["trusted"]: raise check.Refused(FS.not_run(d))
-        a = self.aparts.receive(d["name"], name, length, read); diary.note("flow", event="reference", skill=d["name"], seconds=a.d["video"]["seconds"]); return {"ok": True, "apart": a.view()}
-    def apart(self, project, do):
-        a = self.aparts.of(project)
-        if not a: raise check.Refused("There is no video here yet.")
-        if do == "stop": a.stop()
-        elif do == "go": self.aparts.go(a)
-        else: raise check.Refused("do is stop or go")
-        return {"ok": True}
+    def for_chat(self, project, name, length, read): import project_chat; return project_chat.receive(self.app, FS.read(project)["name"], name, length, read)      # what he sends to the chat of a project
     def clear_found(self, do):
         """Settings: what was found in finished videos is cleared. The workflows made from them stay"""
         if do != "clear": raise check.Refused("do is clear")
@@ -73,10 +63,6 @@ class Flows:
         P = list(self.aparts.open); n = self.aparts.clear(); diary.note("flow", event="found cleared", videos=n)
         for p in P: self.told(p)
         return {"ok": True, "kept": self.aparts.kept()}
-    def taken_apart(self, a):
-        """the watchers are done: a project without agents gets its workflow at once; one that has agents waits for the button"""
-        if not FS.read(a.project)["agents"]: self.make(a.project)
-    def make(self, name): self.chat(name, None, None).begin(); return {"ok": True}
     # ---------- what lies in a project (engine/project_files.py) ----------
     def look_for(self, project):
         """recordings he renamed or moved in Windows are known again, and what names them follows as soon as nothing of the project is at work"""
@@ -293,7 +279,7 @@ class Flows:
             if mine: self.app.shut()
             try: n = FS.apply(name, branch, ops, did)
             except OSError as e: print("rename:", repr(e), flush=True); raise check.Refused("Another program is using one of the project's files, so it keeps its name. Close what shows it and try again.")
-        self.moved(lambda v: v["skill"] == n, {"skill": n})
+        import project_chat; project_chat.moved(name, n); self.moved(lambda v: v["skill"] == n, {"skill": n})
         if back and os.path.isfile(places.at(back)): self.app.open(places.at(back))
         self.listed(); return self.changed(name, n, branch, ops)
     def emptied(self, project=None):
@@ -421,7 +407,7 @@ class Flows:
     def chat(self, name, branch, agent):
         d = FS.read(name); b = branch or FS.MAIN; o = FS.on(d, b); k = (d["name"], b, agent or "")
         if agent and agent != FL.ME and not any(a["id"] == agent for a in o["agents"]): raise check.Refused(f"there is no agent '{agent}' in this project")
-        if k not in self.chats: self.chats[k] = (LearnerChat if agent == FL.ME else FlowChat if agent else flow_maker.chat_class())(self.app, d["name"], b, agent or None)
+        if k not in self.chats: self.chats[k] = (LearnerChat if agent == FL.ME else FlowChat if agent else __import__("project_chat").ProjectChat)(self.app, d["name"], b, agent or None)
         return self.chats[k]
     # ---------- the tools an agent uses ----------
     def tool(self, name, a, who):
@@ -429,6 +415,7 @@ class Flows:
         kind, _, rest = who.partition(" "); L = json.loads(rest)
         if kind == "Flow":
             r = self.tests.get(L[0]) or self.run(L[0]); s = self.show(r)
+            if name == "spent": j = next((j for j in r.jobs.values() if j.agent["id"] == L[1]), None); j and j.spend(max(0.0, min(50.0, float(a.get("dollars") or 0))), "google_voice"); return "", False
             if name == "edit":
                 calls = a.get("calls"); calls = json.loads(calls) if isinstance(calls, str) else calls; calls = [calls] if isinstance(calls, dict) else calls
                 if not isinstance(calls, list) or not calls: raise check.Refused('send calls: a list like [{"do": "show"}]')
@@ -467,8 +454,8 @@ class Flows:
             if agent: raise check.Refused("only the chat of the whole project changes the drawing")
             ops = a.get("ops"); ops = json.loads(ops) if isinstance(ops, str) else ops
             if a.get("do") != "change" and not ops: return json.dumps(FS.view(n, b), ensure_ascii=False), False
-            if any(isinstance(o, dict) and o.get("op") == "rename" for o in ops): raise check.Refused("the owner names his projects himself")
-            ops = [{"reach": "option", **o} if isinstance(o, dict) and o.get("op") == "rule.add" else o for o in ops]; self.ops(n, b, ops); return "The skill is changed; the owner sees it.", False
+            import project_chat; return project_chat.ops(self, n, b, ops), False
+        if name == "video" and not agent: import project_chat; return project_chat.video(self, n, a), False
         raise check.Refused(f"there is no tool '{name}' here")
     def chat_tool(self, a):
         """the tool workflow in the open video's chat"""
@@ -496,7 +483,6 @@ class Flows:
             if what == "project": return self.project(q.get("name", ""))
             if what == "grow": return {**flow_grow.view(q.get("name", "")), "works": self.grower.works, "wrong": self.grower.wrong}
             if what == "grow/store": return {"text": flow_grow.readable(q.get("name", ""))}
-            if what == "apart": n = q.get("name", ""); x = self.aparts.of(n); return {"apart": x.view() if x else None, "from": "" if x or n not in FS.names() else FS.read(n).get("made_from") or take_apart.told(n).get("title") or ""}
             if what == "aparts": return {"kept": self.aparts.kept()}
             if what == "files": n = FS.read(q.get("name", ""))["name"]; self.look_for(n); return project_files.view(self, n)
             if what == "room": return {"room": {n: project_files.room(n)["total"] for n in FS.names()}}
@@ -547,14 +533,11 @@ class Flows:
                 v = flow_grow.switch(name, a); self.told(v["name"]); return {"ok": True, **v}
             if what == "tools/fresh":                                          # the code of the studio's tools as it is on the disk now, without closing the app: other videos may be at work in it. What runs at this moment ends with the old code
                 import importlib, flow_tools_studio; importlib.reload(flow_tools_studio); return {"ok": True}
-            if what == "apart": return self.apart(name, a.get("do"))
             if what == "aparts": return self.clear_found(a.get("do"))
             if what == "files": return self.files(a)
             if what == "skill/build": return self.build(name, a)
             if what == "proposal": return self.proposal(name, str(a.get("id") or ""), a.get("do"))
-            if what == "skill/chat": c = self.chat(name, branch, a.get("agent")); c.on = a.get("on"); c.tell_it(str(text or "")); return {"ok": True}
-            if what == "skill/make": return self.make(name)
-            if what == "skill/kit": return self.chat(name, branch, None).draw_missing()
+            if what == "skill/chat": c = self.chat(name, branch, a.get("agent")); c.on = a.get("on"); F = [self.app.files[i] for i in a.get("files") or [] if i in self.app.files]; c.tell_it(str(text or ""), F) if not a.get("agent") else c.tell_it(str(text or "")); [self.app.files.pop(f["id"], None) for f in F]; return {"ok": True}
             if what == "skill/chat_stop": c = self.chat(name, branch, None); c.stop(); return {"ok": True}
             if what == "skill/pick": return self.pick(name, branch, str(a.get("id") or ""), a.get("to"))
             if what == "skill/test": self.test(name, branch or FS.MAIN, str(a.get("agent") or ""), a.get("video")); return {"ok": True}
@@ -674,10 +657,10 @@ class FlowChat(SkillChat):
         e = o.get("entry") if o.get("type") == "chat" else None
         if not self.agent_id and (o.get("type") == "busy" or e and e["kind"] == "tool"):
             self.now_does = self.does(e["text"]) if e else ""; self.out({"type": "flow_busy", "name": self.skill, **self.standing()})
-        if not e or e["kind"] not in ("you", "claude", "error", "note") or not str(e.get("text") or "").strip() or self.seen.get(e["id"]) == e["text"]: return
-        self.seen[e["id"]] = e["text"]; self.out({"type": "flow_chat", "name": self.skill, "agent": self.agent_id, "who": self.name_of(e["kind"]), "text": e["text"], "branch": self.branch})
+        if not e or e["kind"] not in ("you", "claude", "error", "note") or not (str(e.get("text") or "").strip() or e.get("files")) or self.seen.get(e["id"]) == e["text"]: return
+        self.seen[e["id"]] = e["text"]; self.out({"type": "flow_chat", "name": self.skill, "agent": self.agent_id, "who": self.name_of(e["kind"]), "text": e["text"], "files": [f["name"] for f in e.get("files") or []], "branch": self.branch})
     def standing(self): return {"busy": self.at_work(), "now": self.now_does, "can_stop": self.at_work()}
-    def lines(self): return [{"who": self.name_of(e["kind"]), "text": e["text"], "at": e.get("at")} for e in self.log if e["kind"] in ("you", "claude", "error", "note") and str(e.get("text") or "").strip()]
+    def lines(self): return [{"who": self.name_of(e["kind"]), "text": e["text"], "files": [f["name"] for f in e.get("files") or []], "at": e.get("at")} for e in self.log if e["kind"] in ("you", "claude", "error", "note") and (str(e.get("text") or "").strip() or e.get("files"))]
     def tell_it(self, text):
         if not text.strip(): raise check.Refused("write something first")
         if self.at_work(): raise check.Refused("it is still answering")

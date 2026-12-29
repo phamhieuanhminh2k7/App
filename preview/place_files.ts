@@ -66,13 +66,8 @@ function limitOf(f: Files) {
     choice({ label: "The default for other projects", about: same ? "" : `Now: ${sayLimit(l.default ?? 0)}`, on: same, run: () => { if (!same || mb) void act({ do: "room", mb, default: !same }); } })]), `quiet limit${mb && l.used > mb * 1e6 ? " over" : ""}`);
   b.setAttribute("aria-label", "How much the materials may take"); return b;
 }
-/** may the Finder download for this project without asking */
-function finderMay(f: Files) {
-  const d = make("span", "finds"), L: [boolean, string][] = [[false, "Ask me first"], [true, "Without asking"]], b = button(L[Number(f.finder)][1], () => menu(b, 200, box => box.append(...L.map(([y, t]) => choice({ label: t, on: y === f.finder, run: () => void act({ do: "finder", yes: y }) })))), "quiet");
-  b.setAttribute("aria-label", "May the Finder download from the internet"); d.append(make("span", "soft", "From the internet:"), b); return d;
-}
 function materials(f: Files) {
-  const d = part("Materials", f.materials.length ? `${f.materials.length}` : "", ...(f.agents ? [finderMay(f)] : []), limitOf(f), button("Add...", b => void adding(b, "materials"), "main")), box = make("div", "mats"); if (!f.materials.length) { d.append(make("p", "none", "No material yet.")); return d; }
+  const d = part("Materials", f.materials.length ? `${f.materials.length}` : "", limitOf(f), button("Add...", b => void adding(b, "materials"), "main")), box = make("div", "mats"); if (!f.materials.length) { d.append(make("p", "none", "No material yet.")); return d; }
   for (const m of f.materials) {
     const t = make("div", "mat1"), x = button("×", () => void throwAway("material", m.file, m.name), "x"), n = make("span", "cut", m.name); t.dataset.material = m.file; t.title = `${m.file}\n${size(m.size)}${m.from?.site ? `\nfrom ${m.from.site}\nfor: ${m.from.for ?? ""}` : ""}`; x.setAttribute("aria-label", `Move ${m.name} to the trash`);
     if (m.kind === "picture") { const i = make("img", "pic") as HTMLImageElement; i.alt = ""; i.loading = "lazy"; i.src = thumb("material", m.file); t.append(i); } else if (m.kind === "video") { const v = make("video", "pic") as HTMLVideoElement; v.muted = v.loop = true; v.preload = "metadata"; v.src = thumb("material", m.file); t.onpointerenter = () => void v.play().catch(() => {}); t.onpointerleave = () => v.pause(); t.append(v); } else t.append(make("span", "pic word", m.kind || "file"));

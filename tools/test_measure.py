@@ -58,8 +58,8 @@ for f in files:
     t(name + "every word has a time inside the take", [w["w"] for w in W] == text.split() and all(0 <= w["s"] < w["e"] <= long + .001 for w in W), str([w for w in W if not 0 <= w["s"] < w["e"] <= long + .001][:3] or ""))
     t(name + "times never go backwards", all(q["s"] > p["s"] and q["s"] >= p["e"] - .001 for p, q in zip(W, W[1:])), str([(p, q) for p, q in zip(W, W[1:]) if not (q["s"] > p["s"] and q["s"] >= p["e"] - .001)][:2] or ""))
     P = []
-    for u, v in pauses_and_starts(x, sr): w = min(W, key=lambda w: abs(w["s"] - v)); inside = [q["w"] for q in W if u + .05 < q["s"] < v - NEAR]; P.append((w["w"], round(w["s"] - v, 3), inside)); late.append(abs(w["s"] - v))
-    t(name + "after the five longest pauses a word begins where the sound begins (80 ms), none inside the pause", all(abs(d) <= NEAR and not i for _, d, i in P), " ".join(f"{w} {d * 1000:+.0f}" for w, d, _ in P))
+    for u, v in [(u, v) for u, v in pauses_and_starts(x, sr) if v - u >= .25]: w = min(W, key=lambda w: abs(w["s"] - v)); inside = [q["w"] for q in W if u + .05 < q["s"] < v - NEAR]; P.append((w["w"], round(w["s"] - v, 3), inside)); late.append(abs(w["s"] - v))
+    t(name + "after the five longest pauses (a quarter of a second or more: a short take has only the stops inside its words) a word begins where the sound begins (80 ms), none inside the pause", all(abs(d) <= NEAR and not i for _, d, i in P), " ".join(f"{w} {d * 1000:+.0f}" for w, d, _ in P))
     t(name + "nine of ten words are heard, not guessed", len(G) <= len(W) / 10, f"{len(W)} words, {len(W) - len(E)} matched, {len(E)} estimated" + (f": {' '.join(E)}" if E else "") + (f"; of these not heard: {' '.join(G)}" if G else ""))
     try: import make_voice as MV
     except ImportError: MV = None

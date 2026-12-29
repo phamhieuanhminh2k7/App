@@ -608,9 +608,9 @@ class Desk:
                 k = f"{PACK}/{len(roots)}"; lib = os.path.isfile(f) and os.path.basename(f) == "index.json"; top = os.path.dirname(f) if lib else f      # a library: its list, and everything beside it that the list names
                 if os.path.isfile(f) and not lib: F[f"{k}/{os.path.basename(f)}"] = f
                 else:
-                    for p, _, L in os.walk(top):
-                        for x in L:
-                            q = os.path.join(p, x)
+                    import hands; code_ = same(f) == same(places.project(n, places.CODE))
+                    for L in [hands.packed(n)] if code_ else ([os.path.join(p, x) for x in L] for p, _, L in os.walk(top)):
+                        for q in L:
                             if same(q) not in never: F[f"{k}/{os.path.relpath(q, os.path.dirname(top) if not lib else top)}".replace("\\", "/")] = q
                 roots[same(f)] = f"{k}/{os.path.basename(f)}"
             return roots[same(f)]
@@ -665,9 +665,9 @@ class Desk:
         return laid
     @staticmethod
     def only_code(src):
-        """what may lie in a project's own code: tools (.py), and kits: kit/<date>/ with kit.json, its pieces (.js) and their pictures (.jpg). Nothing else comes in"""
+        """what may lie in a project's own code: tools (.py), and kits: kit/<date>/ with kit.json, its pieces (.js) and their pictures (.jpg), and the workshops of agents with hands (engine/hands.py): <agent>/ with what it put there. Nothing of it runs before his yes"""
         import re; F = [os.path.relpath(os.path.join(t, f), src).replace("\\", "/") for t, _, L in os.walk(src) for f in L]
-        return bool(F) and all(re.fullmatch(r"[^/]+\.py|kit/[\w .-]+/(kit\.json|[a-z][a-z0-9_]*\.(js|jpg))", f, re.I) for f in F)
+        return bool(F) and all(re.fullmatch(r"[^/]+\.py|kit/[\w .-]+/(kit\.json|[a-z][a-z0-9_]*\.(js|jpg))|(?!kit/)[a-z][a-z0-9_]*/.+", f, re.I) for f in F)
     @staticmethod
     def free(f):
         stem, ext = f[:-len(".project.zip")], ".project.zip"; n = 2
@@ -682,7 +682,7 @@ class Desk:
         for o in [FS.on(d, b) for b in FS.branches(d)]:
             for g in o["agents"]: A.setdefault(g["id"], []).append(g)
         G = [g for L in A.values() for g in L]; own = lambda t: quoted(one_line(str(t).replace("\"", "'"), 40)); T = list(dict.fromkeys(t for g in G for t in [g.get("tool"), *(s.get("tool") for s in g["steps"])] if t in flow_tools.TOOLS)); H = [h for g in G for s in g["steps"] for h in [*(s.get("before") or []), *self.listed(s.get("check"))]]; mine = FS.code_files(d["name"])
-        models = [own(L[0]["name"]) for L in A.values() if any(g["kind"] != "tool" for g in L)]; top = FS.numbers(d)["video"]; code = bool(mine) or any(flow_tools.runs_code(x) for x in [*T, *H])
+        models = [own(L[0]["name"]) for L in A.values() if any(g["kind"] != "tool" for g in L)]; top = FS.numbers(d)["video"]; code = bool(mine) or any(flow_tools.runs_code(x) for x in [*T, *H]) or any(g.get("hands") for g in G)      # an agent with all its tools runs programs of its own
         say = [f"It came from a file. With your yes this can run on this PC: {names(models, 8)}, with the instructions that stand in the file" if models else "It came from a file. With your yes it can run on this PC", *([f"these tools of the app: {', '.join(pretty(t) for t in T)}"] if T else []), *([f"{len(P)} finished pieces that came with it (they are code, run on a page of their own)"] if (P := [f for f in FS.kit_files(d["name"]) if f.endswith(".js")]) else []), *([f"the program code that came with it ({names([own(os.path.basename(f)) for f in mine], 6)})"] if mine else []), f"up to {round(top):,} credits for a video" if top else "with no ceiling of credits for a video"]
         text = "; ".join(say) + "." + ((" It brings program code, and this PC runs it." if mine else " Its agents write program code, and this PC runs it.") + " Such code can do everything you can do here: read, change and delete your files, and send them away. Say yes only if you know who made this project." if code else "")
         return {"ok": True, "project": d["name"], "sign": FS.seal(d), "agents": len(A), "tools": T, "code": code, "say": text}

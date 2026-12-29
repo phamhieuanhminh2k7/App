@@ -188,7 +188,7 @@ class FlowRun:
             for i in [i for i in self.R if i not in self.Q]: del self.R[i]
             keys = [f"{a['id']}.{n}" for a in o["agents"] for n in range(len(a["steps"]))]
             for k in keys:                                                     # a helper is never begun by the run and never waited for: whoever needs it calls it (called)
-                if self.split(k)[0].get("helps") and (self.S.get(k) or {}).get("state") not in ("working", "done"): s = self.S.setdefault(k, {"mode": "", "progress": 0, "credits": 0, "seconds": 0}); [s.pop(x, None) for x in ("pend", "prev", "waits", "held")]; s.update(state="done", now="", error="", job=None, t0=None, **({} if s.get("ran") else {"unused": True}))
+                if self.quiet(k) and (self.S.get(k) or {}).get("state") not in ("working", "done"): s = self.S.setdefault(k, {"mode": "", "progress": 0, "credits": 0, "seconds": 0}); [s.pop(x, None) for x in ("pend", "prev", "waits", "held")]; s.update(state="done", now="", error="", job=None, t0=None, **({} if s.get("ran") else {"unused": True}))
             for k in keys:
                 if k not in self.S:
                     self.S[k] = {"state": "todo", "mode": "", "now": "", "progress": 0, "credits": 0, "seconds": 0, "error": ""}
@@ -196,13 +196,14 @@ class FlowRun:
             for k in [k for k in self.S if k not in keys]: self.halt_job(k); del self.S[k]
             Z[:] = [i for i in dict.fromkeys(Z) if i in self.Q or i in keys]; self.N = {k: [x for x in FS.needs(o, *self.split(k)) if x not in Z or k in Z] for k in keys}
             for k in keys:                                                     # a line drawn after the step was done: it is asked for what is missing
-                s, new = self.S[k], [g for g in self.gives(k) if not self.R[g]["v"]]
+                s, new = self.S[k], [g for g in self.gives(k) if not self.R[g]["v"]] if not self.quiet(k) else []
                 if s["state"] == "done" and new: s["state"] = "check"; s.setdefault("pend", {})["missing"] = new
             for x in self.r["questions"]:
                 if x["step"] not in keys and x["state"] in ("open", "guess"): x["state"] = "dropped"; self.answered("question", x["id"])
             for x in self.r["requests"]:                                       # who asked, or who was asked, is gone
                 if x["state"] == "open" and (x["step"] not in keys or x["on"] not in self.Q or (x["to"] not in keys if x["to"] != "you" else not self.loose(x["on"]))): self.close(x, "no", "it is not in the workflow any more")
             if new_a: self.say("Video", f"The skill has grown since this video was finished: {', '.join(dict.fromkeys(new_a))}. This video stays as it is. To have it here too, run that agent again from here."); self.save()
+    def quiet(self, key): a = self.split(key)[0]; return bool(a.get("helps") or a.get("rests"))      # the run never begins it: a helper is called by others; a seat that rests waits for a model that is not there yet
     def step(self, key): i, n = key.rsplit(".", 1); return self.A[i]["steps"][int(n)]
     def split(self, key): i, n = key.rsplit(".", 1); return self.A[i], int(n)
     def needs(self, key): return self.N[key]
@@ -276,6 +277,7 @@ class FlowRun:
         return [k for k in self.order() if k in seen]
     def recheck(self, k, **pend):
         """a finished step looks again: it keeps its work"""
+        if self.quiet(k): return
         s = self.S[k]
         if s["state"] == "done": s["state"] = "check"
         if s["state"] == "check":
@@ -488,6 +490,7 @@ class FlowRun:
             self.open(); a = self.A.get(agent)
             if not a: raise Refused("there is no such agent in this workflow")
             if a.get("helps"): raise Refused(f"{a['name']} works when another agent calls it")
+            if a.get("rests"): raise Refused(f"{a['name']} is not used yet: it waits for {a.get('wants') or 'its model'}")
             keys = [f"{agent}.{n}" for n in range(len(a["steps"]))]
             if any(self.S[k]["state"] == "working" for k in keys): raise Refused(f"{a['name']} is at work")
             if any(self.S[k]["state"] == "failed" for k in keys): return self.go_on(agent)
@@ -529,7 +532,7 @@ class FlowRun:
         return self.usual
     def dear(self, k, coming=0):
         """after each payment, and before one whose price is known: is it far above what is usual?"""
-        s = self.S[k]; e = (self.usually()[0].get(k) or {}).get("credits") or 0; N = self.numbers; c = s["credits"] + coming; name = self.split(k)[0]["name"]; whole = sum(x["credits"] for x in self.S.values()) + coming; top = self.r.get("limit") or N["video"]
+        s = self.S[k]; e = 0 if self.split(k)[0].get("hands") else (self.usually()[0].get(k) or {}).get("credits") or 0; N = self.numbers; c = s["credits"] + coming; name = self.split(k)[0]["name"]; whole = sum(x["credits"] for x in self.S.values()) + coming; top = self.r.get("limit") or N["video"]
         if e and s["credits"] > N["warn"] * e and not s.get("over"): s["over"] = "warn"; self.say(name, f"I have taken {round(s['credits']):,} credits; usually it is about {round(e):,}. The work goes on.", news="credits", to=self.split(k)[0]["id"])
         if self.r["hold"]: return
         late = lambda J: not coming and any(j.landing for j in J)              # paid before he said Go on, and only now counted: he was told of it ("what is at work is finished, and still costs"), so it does not stop the work a second time
@@ -711,7 +714,7 @@ class FlowRun:
     # ---------- the run itself ----------
     def can(self, k):
         s = self.S[k]; a, n = self.split(k); notes = (s.get("pend") or {}).get("notes")
-        if self.r["hold"] or k in self.r["asleep"] or s["state"] in ("done", "left") and not notes and not (s.get("pend") or {}).get("requests") or s["state"] not in ("todo", "check", "done", "left"): return False
+        if self.quiet(k) or self.r["hold"] or k in self.r["asleep"] or s["state"] in ("done", "left") and not notes and not (s.get("pend") or {}).get("requests") or s["state"] not in ("todo", "check", "done", "left"): return False
         others = [self.S[f"{a['id']}.{m}"]["state"] for m in range(len(a["steps"])) if m != n]
         if "working" in others or (n and any(self.S[f"{a['id']}.{m}"]["state"] != "done" for m in range(n))): return False      # an agent does one thing at a time, in its order
         if notes and any(self.R[x["on"]]["state"] == "making" for x in notes if x["on"] in self.R): return False
@@ -829,7 +832,7 @@ class FlowRun:
             except Stopped: return self.dropped(k, job)
             except Paused: return self.paused(k, job)
             except Broke as e: why, final = str(e), e.final
-            except safe.LimitReached as e: why, final = f"the usage limit of your {getattr(e, 'plan', 'Claude')} plan is reached" + (f"; it is free again at {e.until()}" if e.until() else ""), True
+            except safe.LimitReached as e: self.limit_over(job, e); why, final = f"the usage limit of your {getattr(e, 'plan', 'Claude')} plan is reached" + (f"; it is free again at {e.until()}" if e.until() else ""), True
             except Exception as e:
                 if job.halt.is_set(): return self.dropped(k, job)
                 if type(e) is not RuntimeError: import traceback; traceback.print_exc()
@@ -843,6 +846,15 @@ class FlowRun:
             job.attempt += 1; print("flow: once more", k, why, flush=True)
             try: job.tell("Tries once more", 0)
             except Stopped: return self.dropped(k, job)
+    def limit_over(self, job, e):
+        """the limit of the plan is reached: the agent goes on by itself when it is free again (Settings: resume), so a video can be made while nobody is there"""
+        if getattr(e, "plan", "Claude") != "Claude" or not (safe.read_json(os.path.join(places.STATE, "settings.json"), {}) or {}).get("resume", True): return
+        def on(i=job.agent["id"]):
+            with self.lock:
+                if getattr(self, "let_go", False) or self.r["state"] != "running" or not any(k.rsplit(".", 1)[0] == i and s["state"] == "failed" for k, s in self.S.items()): return
+                try: self.go_on(i)
+                except Refused as x: print("flow: after the limit", x, flush=True)
+        t = threading.Timer(max(60, (e.at or time.time() + 1700) - time.time() + 90), on); t.daemon = True; t.start()
     def dropped(self, k, job):
         with self.lock:
             if self.jobs.get(k) is job: del self.jobs[k]
@@ -1009,7 +1021,7 @@ class FlowRun:
         Z = self.r["asleep"]; S = {k: s for k, s in self.S.items() if k not in Z}; R = {i: r for i, r in self.R.items() if i not in Z}
         left = [k for k in self.order() if k in S and S[k]["state"] == "left"]
         if self.r["hold"] and any((s.get("pend") or {}).get("notes") for s in S.values()): return      # his note waits at the ceiling: that is not the end
-        if S and all(s["state"] in ("done", "left") for s in S.values()) and all(r["state"] == "ready" or r["state"] == "empty" and (self.loose(i) or "{}.{}".format(*self.maker_of[i]) in left) for i, r in R.items()):
+        if S and all(s["state"] in ("done", "left") for s in S.values()) and all(r["state"] == "ready" or r["state"] == "empty" and (self.loose(i) or (m_ := "{}.{}".format(*self.maker_of[i])) in left or self.quiet(m_)) for i, r in R.items()):
             self.r["hold"] = None; self.answered("ceiling", None); self.record(); self.r["state"] = "finished"; self.r["ended"] = True; self.r["backs"] = []; self.r["sent"].clear(); self.r["mending"].clear(); last = self.order()[-1]; self.say("Video", "The video ends here, as you chose. Left out: " + ", ".join(dict.fromkeys(self.split(k)[0]["name"] for k in left)) + ".", news="finished") if left else self.say(self.split(last)[0]["name"], "The video is finished. To change something, click what it is about (a resource, an agent or a moment on the timeline) and write your note.", news="finished")
             threading.Thread(target=self.rest, daemon=True).start()
         elif S and not self.wrong and not self.r["hold"] and not any(s["state"] in ("working", "failed") or s["state"] == "waits" and s["waits"]["for"] != "request" for s in S.values()) and not any(r["state"] in ("approval", "give") for r in R.values()):      # nobody works, nobody is asked, and it is not finished: that is never left without a word

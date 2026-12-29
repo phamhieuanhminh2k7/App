@@ -1,7 +1,7 @@
 # The app's tools for an agent (MCP, over its own input and output): edit, look, videos, export, crew (the analysis), find, fetch, voice; and those of a skill's chats: workflow, my_skill, run_my_step. Any agent that speaks MCP can
 # use them. The work is done by the running app, so every change is seen in the preview at once.
 # Started by the app itself (engine/chat.py), which passes its address and key.
-import os, re, sys, json, urllib.request, urllib.error
+import os, re, sys, json, threading, urllib.request, urllib.error
 FORMAT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "format"); CARDS = os.path.join(FORMAT, "FUNCTIONS.md")
 
 TOOLS = [
@@ -77,6 +77,7 @@ if os.environ.get("EDITOR_WHO") == "Lead":                                     #
 BENCH = {"reference": "bench", "talk": "bench_talk", "footage": "bench_talk"}.get(os.environ.get("EDITOR_TOOLS", "").split(",")[0])      # an agent that makes a whole picture by itself: its workbench (engine/bench.py), done here, beside the agent
 if "material" in os.environ.get("EDITOR_TOOLS", "").split(","): BENCH = "bench_piece"      # the same bench with free clips to look at (engine/bench_piece.py)
 if BENCH: import importlib; bench = importlib.import_module(BENCH); TOOLS = list(bench.TOOLS)
+if os.environ.get("HANDS"): import hand_tools; TOOLS = [t for t in TOOLS if t["name"] not in hand_tools.NAMES] + hand_tools.TOOLS + [hand_tools.VIDEO]      # an agent with all its tools, and the chat of a project (engine/hands.py)
 ONLY = [x for x in os.environ.get("EDITOR_TOOLS", "").split(",") if x]          # an agent of the crew gets only what its job needs
 if ONLY: TOOLS = [t for t in TOOLS if t["name"] in ONLY]
 HOW = 'How they are written: send {"do": "how"} alone for the rules of every call and the list, {"do": "how", "what": "add"} for one call, or "what": a kind of thing or a property (text, image, cutout, style, place, enter, changes, effect, reveal...) for all it can have. Read that before your first change.'
@@ -163,6 +164,9 @@ def voiced(a):
         t += "\n" + "\n".join(c.get("text", "") for c in o.get("content", []))
     return _say(t)
 
+ONE = threading.Lock()
+def _out(o):
+    with ONE: print(json.dumps(o, ensure_ascii=False), flush=True)
 def main():
     sys.stdin.reconfigure(encoding="utf-8"); sys.stdout.reconfigure(encoding="utf-8", newline="\n")
     for l in sys.stdin:
@@ -173,9 +177,11 @@ def main():
         if m == "initialize": out["result"] = {"protocolVersion": p.get("protocolVersion", "2025-06-18"), "capabilities": {"tools": {}}, "serverInfo": {"name": "editor", "version": "1"}}
         elif m == "tools/list": out["result"] = {"tools": TOOLS}
         elif m == "tools/call" and BENCH: out["result"] = bench.do(p.get("name"), p.get("arguments") or {}, os.environ.get("EDITOR_WHO", "")) if p.get("name") in bench.NAMES else _say("there is no such tool", True)
+        elif m == "tools/call" and os.environ.get("HANDS"):                    # side by side: a slow search never holds up a voice
+            threading.Thread(target=lambda o=out, n=p.get("name"), a=p.get("arguments") or {}: _out({**o, "result": hand_tools.apart(n, a) if n in hand_tools.NAMES else app(n, a)}), daemon=True).start(); continue
         elif m == "tools/call": out["result"] = {"edit": edited, "find": found, "fetch": fetched, "voice": voiced}.get(p.get("name"), lambda x, n=p.get("name"): app(n, x))(p.get("arguments") or {})
         elif m == "ping": out["result"] = {}
         else: out["error"] = {"code": -32601, "message": f"unknown: {m}"}
-        print(json.dumps(out, ensure_ascii=False), flush=True)
+        _out(out)
 
 if __name__ == "__main__": main()

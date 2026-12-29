@@ -115,15 +115,22 @@ class Worker:
         mcp = {"mcpServers": {"editor": {"command": sys.executable.replace("pythonw.exe", "python.exe"), "args": [os.path.join(HERE, "tools.py")], "env": {"EDITOR_APP": server[0], "EDITOR_KEY": server[1], "EDITOR_WHO": who, "EDITOR_TOOLS": ",".join(a["tools"])}}} if tools else {}}
         cmd = [program, "-p", "--input-format", "stream-json", "--output-format", "stream-json", "--verbose", "--include-partial-messages", "--model", a["model"], "--effort", a["effort"], *self.told_as(a["prompt"] + ((LEAN if a.get("bare") else "") if lean else ALONE)),
                "--tools", "", "--mcp-config", json.dumps(mcp), "--strict-mcp-config", "--setting-sources", "", "--disable-slash-commands", "--no-session-persistence", "--max-turns", str(a.get("turns") or 24)]
-        if tools: cmd += ["--allowedTools", ",".join(tools)]
+        if tools and not a.get("hands"): cmd += ["--allowedTools", ",".join(tools)]
+        self.hands, self.session, self.end = a.get("hands"), None, None
+        if self.hands:                                                          # an agent with all its tools, in its own folder; it may go on in a talk it had (engine/hands.py)
+            import hands as H
+            mcp["mcpServers"]["editor"]["env"]["HANDS"] = json.dumps({k: self.hands[k] for k in ("project", "video", "folder") if k in self.hands}, ensure_ascii=False); said = self.told_as(a["prompt"]); said[0] = "--append" + said[0][1:]
+            cmd = [program, "-p", "--input-format", "stream-json", "--output-format", "stream-json", "--verbose", "--include-partial-messages", "--model", a["model"], "--effort", a["effort"], *said, "--mcp-config", json.dumps(mcp), "--strict-mcp-config", *H.flags(a["tools"]), *(["--resume", self.hands["talk"]] if self.hands.get("talk") else [])]
         env = environment(); env.update(MCP_TOOL_TIMEOUT="7200000", ENABLE_TOOL_SEARCH="0", CLAUDE_CODE_DISABLE_AUTO_MEMORY="1")
+        if self.hands: env.update(H.env(a["model"]))
         if a.get("few") and not cache: env["DISABLE_PROMPT_CACHING"] = "1"                  # asked once or twice (engine/flow_work.py): keeping its text to be read again costs double and is hardly read. Measured 25 December: 231 of the final reviewer's 252 credits were that
         if lean:                                                               # no project files, no side traffic, no thinking on Haiku, nothing written down to be read again (writing costs double)
             env.update(CLAUDE_CODE_DISABLE_CLAUDE_MDS="1", CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC="1")
             if not cache: env["DISABLE_PROMPT_CACHING"] = "1"             # a crew of three or more that shares a long system part keeps it (engine/flow_work.py SHARED_PAYS)
             if "haiku" in a["model"] or a.get("still"): env["MAX_THINKING_TOKENS"] = "0"      # still: a stronger model that shall not think either
         place = os.path.join(places.STATE, "crew"); os.makedirs(place, exist_ok=True)
-        self.p = subprocess.Popen(cmd, cwd=place, env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="replace", bufsize=1, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        self.p = subprocess.Popen(cmd, cwd=self.hands["folder"] if self.hands else place, env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="replace", bufsize=1, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        if self.hands: self.end = H.tied(self.p)
         self.asked = 0; threading.Thread(target=self._errors, daemon=True).start(); threading.Thread(target=self._watch, daemon=True).start()
     def told_as(self, text):
         """the system part, as the command takes it: a long one goes by a file (Windows: a command line has an end)"""
@@ -133,10 +140,12 @@ class Worker:
             import safe; safe.write_text(f, text)
         return ["--system-prompt-file", f]
     def _watch(self):
-        """an agent that says nothing for ten minutes is stuck: ended, so its job can be tried again"""
+        """an agent that says nothing for ten minutes is stuck: ended, so its job can be tried again. One that runs programs may be silent as long as the longest of them"""
+        most = 600
+        if self.hands: import hands as H; most = H.LONGEST + 900
         while self.p.poll() is None:
             time.sleep(5)
-            if self.asked and time.time() - self.asked > 600: self.last = "it did not answer for ten minutes"; self.p.kill()
+            if self.asked and time.time() - self.asked > most: self.last = f"it did not answer for {most // 60} minutes"; self.close()
     def _errors(self):
         for l in self.p.stderr:
             if l.strip(): self.last = l.strip()[:300]
@@ -156,6 +165,7 @@ class Worker:
             self.asked = time.time()
             try: o = json.loads(l)
             except ValueError: continue
+            if o.get("type") == "system" and o.get("subtype") == "init": self.session = o.get("session_id")
             if o.get("type") == "result":
                 self.asked = 0; self.thought = (((o.get("usage") or {}).get("output_tokens_details") or {}).get("thinking_tokens"))      # of what it wrote, how much was thinking
                 self.worth = o.get("total_cost_usd") or self.worth; m = list((o.get("modelUsage") or {}).values())
@@ -187,6 +197,7 @@ class Worker:
         self.worth, self.use = dollars, use
     def close(self):
         if self.p.poll() is None: self.p.kill()
+        if self.end: self.end()                                                 # and whatever it had started
 
 # ---------- what an agent can be given ----------
 def num(x, other):
