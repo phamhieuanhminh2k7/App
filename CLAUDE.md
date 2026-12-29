@@ -112,7 +112,7 @@ The owner's app for making videos with agents, on this PC (a Python server and p
 - **The voice key** lies in `D:\App data\Memory\google_voice_key.txt` (`voice.DEFAULT_KEY_FILE`).
 - **YouTube** refuses downloads from this PC ("confirm you're not a bot"): not gone around. He gives such videos as files.
 - **He wants to run Minecraft himself, as a user**: nothing about it is prepared from outside, the old Minecraft tools are not used, what goes wrong is noted and repaired afterwards.
-- Checks: `test_structure.py` (35), `test_hangs.py` (10), `test_hands.py` (32), `test_chat_page.mjs` (21).
+- Checks: `test_structure.py` (36), `test_hangs.py` (10), `test_hands.py` (32), `test_chat_page.mjs` (21).
 
 ### The way before: seats and a kit of drawn pieces (only workflows brought back from "Earlier workflows" run on it)
 `engine\seats.py`, `kit.py`, `flow_tools_seats.py`, `finds.py` (the Finder), `kinds\seats\`, `flow_maker.py`, `take_apart.py`, `kinds\maker\`: a finished video was taken apart by watchers, one Opus filled seats, Sonnets drew a kit once, makers chose pieces, code laid and filmed them. Told whole in `for the builders/notes/` REPORT 2 to 6. The page and the routes for taking apart are gone; `eyes.py` still uses the measuring of `take_apart.py`.
