@@ -4,7 +4,7 @@
 #   sound: <file> | from 12.4 | to 15.2 | db -8                  music, a sound effect
 # The same lines in the Assignments are what lies under all changes (the recording as the Allocator cut it). A voice made in the workflow is laid by itself. Who reads another's change log lies on top of it.
 # After each agent the video as it stands with its change is made small, for the owner; at the end the whole one. It is made in parts of ten seconds: after a correction only the parts it touches are made again.
-import concurrent.futures, hashlib, json, math, os, re, shutil
+import concurrent.futures, filecmp, hashlib, json, math, os, re, shutil
 import safe, structure, layered as Y, kit as K, flow_skill as FS
 from flow import Broke, content
 LINE = re.compile(r"^[ \t]*(?:[-*][ \t]*)?`?(piece|sound):[ \t]*(.+?)`?[ \t]*$", re.M | re.I); PART, LOUD, PEAK = 10, -14, -1.2; IMAGE = ("png", "jpg", "jpeg", "webp", "bmp")
@@ -52,13 +52,22 @@ def lines(text, folder):
 # ---------- what lies in a video now ----------
 def of(run, rid):
     r = run.R.get(rid) or {}; c = run.load_content(rid, r.get("v") or 0) or {}; return [dict(p) for p in (c.get("data") or {}).get("pieces") or [] if os.path.isfile(p["file"])]
+def whole(p): return p["kind"] == "piece" and "w" not in p and p["yuv"] and not p["clear"]      # it fills the picture and lets nothing through
+def again(p, u):
+    """is it what the Assignments lay under everything already? An agent that names it once more among its own pieces would hide the work of all the others with it (30 December 2026: 64 effects gone)"""
+    return whole(p) and abs(p["from"] - u["from"]) < .02 and os.path.getsize(p["file"]) == os.path.getsize(u["file"]) and filecmp.cmp(p["file"], u["file"], shallow=False)
+def side_by_side(C):
+    """the pieces of agents that do not know of each other -> one list: the whole pictures of all of them, over these what lets something through (a flash, a sign). Inside the pieces of one agent its own order holds"""
+    if len(C) < 2: return [p for L in C for p in L]
+    low = [[whole(p) or any(whole(q) and q["from"] < p["to"] and p["from"] < q["to"] for q in L[k + 1:]) for k, p in enumerate(L)] for L in C]
+    return [p for want in (True, False) for L, M in zip(C, low) for p, m in zip(L, M) if m == want]
 def layers(run, own=None, mine=None):
     """everything from the bottom to the top. own: the resource that is just being given, mine: its pieces -> (pieces, the voice or None)"""
     o = run.skill; Q = run.Q; L = mine if own == structure.BOX else of(run, structure.BOX); L = [{**p, "by": "assignments"} for p in L or []]
     if own != structure.BOX:
-        for a in structure.makers(o):
-            for g in structure.gives(a):
-                if g in Q and Q[g]["kind"] == "change": L += [{**p, "by": a["id"]} for p in (mine if g == own else of(run, g))]
+        under = [p for p in L if whole(p)]
+        for group in structure.levels(o):
+            C = [[{**p, "by": a["id"]} for g in structure.gives(a) if g in Q and Q[g]["kind"] == "change" for p in (mine if g == own else of(run, g)) if not any(again(p, u) for u in under)] for a in group]; L += side_by_side(C)
     v = next((f for a in o["agents"] if not a.get("rests") for g in structure.gives(a) if g in Q and Q[g]["kind"] == "sound" and run.R[g]["v"] for f in (run.load_content(g, run.R[g]["v"]) or {}).get("files") or []), None); return L, v
 def ends(L, voice): return probe(voice)["seconds"] if voice else max([p["to"] for p in L if p["by"] == "assignments"] or [p["to"] for p in L] or [0])
 def rate(L): return 60 if any(p["kind"] == "piece" and p["fps"] > 45 and "w" not in p for p in L) else 30
@@ -84,7 +93,7 @@ def pictures(job, L, seconds, wh, fps, small, d, to):
         b = min(n, a + step); on = [p for p in P if round(p["from"] * fps) < b and round(p["to"] * fps) > a]
         for k in range(len(on) - 1, -1, -1):                                   # what lies wholly under a picture that lets nothing through is not laid at all
             p = on[k]
-            if "w" not in p and p["yuv"] and not p["clear"] and round(p["from"] * fps) <= a and round(p["to"] * fps) >= b: on = on[k:]; break
+            if whole(p) and round(p["from"] * fps) <= a and round(p["to"] * fps) >= b: on = on[k:]; break
         X.append((on, a, b, os.path.join(d, mark(on, a, b, wh, fps, small) + ".mp4")))
     todo = [x for x in X if not os.path.isfile(x[3])]; done = [len(X) - len(todo)]
     def one(x): job.check(); part(x[0], x[1], x[2], wh, fps, small, x[3]); done[0] += 1; job.tell(f"Puts the video together: {done[0]} of {len(X)} parts", done[0] / len(X))
