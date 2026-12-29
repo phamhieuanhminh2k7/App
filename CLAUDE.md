@@ -91,7 +91,7 @@ The owner's app for making videos with agents, on this PC (a Python server and p
 - The final reviewer is outside of the workflow.
 - It stands ONCE in the app: `engine/kinds/structure.md`. The chat that builds workflows gets it from there word for word; `tools/test_structure.py` holds his words against it. Never write it anew in another text, never adapt that check. If something seems to collide with it, ask him before you build.
 - **The app refuses a workflow that breaks it**, whoever built it (`engine/structure.py` `wrong`): when it is made or changed (`flow_skill.apply`, `new`) and when a video is started (`flow.py start`). It says which line is wrong.
-- **Code puts the video together** (`engine/together.py`, a hidden step the app adds by itself), so no agent needs another agent's video. An agent gives its change as lines `piece: <file> | from | to | x | y | w` and `sound: <file> | from | db`; the Assignments may hold the same lines for what lies under everything (the cut recording). The voice is laid by itself. Who reads another's log lies on top of it. After each agent he sees the video as it stands with its change.
+- **Code puts the video together** (`engine/together.py`, a hidden step the app adds by itself), so no agent needs another agent's video. An agent gives its change as lines `piece: <file> | from | to | x | y | w` and `sound: <file> | from | db`; the Assignments may hold the same lines for what lies under everything (the cut recording). The voice is laid by itself. Who reads another's log lies on top of it; of agents working side by side the see-through pieces lie over the whole pictures; what the Assignments lay is not laid again when an agent names it once more. After each agent he sees the video as it stands with its change.
 - **What hangs is ended by the app** (`engine/hangs.py`): nothing an agent starts waits for input; a program that does nothing at all for 3 minutes while the agent waits for it is ended (number 124, `ended by the app.txt` in its folder); a model silent for 15 minutes is begun again and goes on in its talk. Checks: `test_hangs.py`, with programs that really hang.
 - An agent's workshop belongs to one video at a time: the same agent of a second video waits (`hands.alone`).
 
@@ -112,7 +112,7 @@ The owner's app for making videos with agents, on this PC (a Python server and p
 - **The voice key** lies in `D:\App data\Memory\google_voice_key.txt` (`voice.DEFAULT_KEY_FILE`).
 - **YouTube** refuses downloads from this PC ("confirm you're not a bot"): not gone around. He gives such videos as files.
 - **He wants to run Minecraft himself, as a user**: nothing about it is prepared from outside, the old Minecraft tools are not used, what goes wrong is noted and repaired afterwards.
-- Checks: `test_structure.py` (36), `test_hangs.py` (10), `test_hands.py` (32), `test_chat_page.mjs` (21).
+- Checks: `test_structure.py` (39), `test_hangs.py` (10), `test_hands.py` (32), `test_chat_page.mjs` (21).
 
 ### The way before: seats and a kit of drawn pieces (only workflows brought back from "Earlier workflows" run on it)
 `engine\seats.py`, `kit.py`, `flow_tools_seats.py`, `finds.py` (the Finder), `kinds\seats\`, `flow_maker.py`, `take_apart.py`, `kinds\maker\`: a finished video was taken apart by watchers, one Opus filled seats, Sonnets drew a kit once, makers chose pieces, code laid and filmed them. Told whole in `for the builders/notes/` REPORT 2 to 6. The page and the routes for taking apart are gone; `eyes.py` still uses the measuring of `take_apart.py`.
