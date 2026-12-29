@@ -796,6 +796,27 @@ def window(url):
         if os.path.exists(exe): subprocess.Popen([exe, f"--app={url}", "--window-size=1560,980"]); return
     import webbrowser; webbrowser.open(url)
 
+def front(name=None):
+    """the window of this app that is open already comes to the front, out of the taskbar too. True: there is one. It is known by the end of its title, the product's name (preview/app.ts)"""
+    if os.name != "nt" or places.COPY: return False                             # a check's app has the same title as his: it never touches his window
+    from ctypes import wintypes as w
+    u = ctypes.WinDLL("user32"); name = name or places.product_name() + (" (a chat's copy)" if places.TRIAL and not places.COPY else ""); found = []; each = ctypes.WINFUNCTYPE(w.BOOL, w.HWND, w.LPARAM)
+    for f in (u.GetWindowTextW, u.GetClassNameW): f.argtypes = [w.HWND, w.LPWSTR, ctypes.c_int]
+    for f in (u.IsWindowVisible, u.IsIconic, u.SetForegroundWindow, u.BringWindowToTop): f.argtypes = [w.HWND]
+    u.ShowWindow.argtypes = [w.HWND, ctypes.c_int]; u.GetForegroundWindow.restype = w.HWND; u.GetWindowThreadProcessId.argtypes = [w.HWND, ctypes.c_void_p]
+    def look(h, _):
+        t, c = ctypes.create_unicode_buffer(400), ctypes.create_unicode_buffer(80); u.GetWindowTextW(h, t, 400); u.GetClassNameW(h, c, 80)
+        if u.IsWindowVisible(h) and c.value.startswith("Chrome_WidgetWin") and (t.value == name or t.value.endswith(" - " + name)): found.append(h)
+        return True
+    if not name: return False
+    u.EnumWindows(each(look), 0)
+    if not found: return False
+    h = found[0]; u.IsIconic(h) and u.ShowWindow(h, 9)                          # 9: as it was before it went into the taskbar
+    if not u.SetForegroundWindow(h) or u.GetForegroundWindow() != h:           # Windows lets only the program in front do this: joined to it for a moment
+        me, his = ctypes.WinDLL("kernel32").GetCurrentThreadId(), u.GetWindowThreadProcessId(u.GetForegroundWindow(), None)
+        u.AttachThreadInput(me, his, True); u.BringWindowToTop(h); u.SetForegroundWindow(h); u.AttachThreadInput(me, his, False)
+    return True
+
 def answers(port):
     """something answers there. Asked with little patience: Windows itself tries for two seconds to reach a program that is gone"""
     try:
@@ -821,9 +842,12 @@ def leave(old):
     time.sleep(1.5); return True
 
 def show(old, project=None):
-    """the window of the app that is open already"""
+    """the window of the app that is open already: the one there is comes to the front; only when it was closed a new one is opened"""
     if project: urllib.request.urlopen(urllib.request.Request(old["address"] + "/tool", json.dumps({"name": "videos", "args": {"open": os.path.basename(os.path.dirname(os.path.abspath(project)))}}).encode(), {"X-Key": old["key"], "Content-Type": "application/json"}))
-    window(f"{old['address']}/?key={old['key']}")
+    d = safe.read_json(os.path.join(os.path.dirname(NOTE), "app.lock"), {}) or {}; till = (d.get("at") or 0) + 12      # clicked twice quickly: the first start is only just opening its window
+    while not front():
+        if not 0 < till - time.time() <= 12: return window(f"{old['address']}/?key={old['key']}")
+        time.sleep(0.25)
 def say_plain(words):
     """to him, when there is no window to say it in"""
     if os.name == "nt" and sys.stdout is None: ctypes.windll.user32.MessageBoxW(0, words, places.product_name() or "The app", 0x40)

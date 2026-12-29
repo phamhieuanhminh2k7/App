@@ -24,6 +24,7 @@ It is for you, not for the agents of the app: never put it into a skill, a workf
 2. Work, run the checks and commit in the copy.
 3. `python tools/change_app.py finish <name>`: brought in whole, or refused with the reason; the copy and its data are removed. Is his app open, the change waits and comes in the next time he opens it (`engine/start.py`): tell him so. Do not push (see the rules).
 - Notes the app does not read (this file, `for the builders/`, reports) may be written here directly; commit them at once.
+- **One window**: a start while the app is open brings its window to the front (`front`, `show` in `engine/app.py`), a new one opens only when it was closed.
 - Never close his app, never test in his workspace. A real run for a test belongs into the workspace of a copy.
 - Try a change of the start the way he starts it: by `Open the app.cmd`, without a black window (`pythonw`). From a console it can work and still be dead for him (28 December).
 - **The app writes nothing into its own folder.** `test_workspace.py` and `test_one_app.py` watch it. Ask `engine/places.py` for every path, build none by hand.
