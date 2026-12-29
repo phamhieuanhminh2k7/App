@@ -24,30 +24,31 @@ class App:
     def __init__(s): s.said, s.files = [], {}
     def tell(s, o): s.said.append(o)
 A = App(); FL = FA.Flows(A); P = FS.new("Little places")
-OPS = [{"op": "resource.add", "resource": {"id": "subject", "name": "Subject", "type": "variable", "kind": "text"}}, {"op": "resource.add", "resource": {"id": "script", "name": "Script", "type": "made", "kind": "text", "gate": True}}, {"op": "resource.add", "resource": {"id": "film", "name": "Film", "type": "made", "kind": "video"}},
-       {"op": "resource.add", "resource": {"id": "film_log", "name": "Change log", "type": "made", "kind": "log"}}, {"op": "resource.add", "resource": {"id": "final", "name": "Feedback", "type": "made", "kind": "text"}},
-       {"op": "agent.add", "agent": {"id": "writer", "name": "Writer", "model": "opus", "reads": ["subject"], "steps": [{"works": ["writes"], "gives": ["script"]}], "instructions": "Write."}}, {"op": "agent.add", "agent": {"id": "maker", "name": "Maker", "model": "sonnet", "reads": ["script"], "steps": [{"works": ["films"], "gives": ["film", "film_log"]}]}}]
+res = lambda i, n, k, **m: {"op": "resource.add", "resource": {"id": i, "name": n, "type": "made", "kind": k, **m}}
+OPS = [res("subject", "Subject", "text", type="variable"), res("script", "Script", "text", gate=True), res("assignments", "Assignments", "text"), res("film", "Change", "change"), res("film_log", "Change log", "log"), res("final", "Feedback", "text"),
+       {"op": "agent.add", "agent": {"id": "writer", "name": "Writer", "model": "opus", "reads": ["subject"], "steps": [{"works": ["writes"], "gives": ["script"]}], "instructions": "Write."}}, {"op": "agent.add", "agent": {"id": "allocator", "name": "Allocator", "model": "opus", "reads": ["script"], "steps": [{"works": ["plans"], "gives": ["assignments"]}], "instructions": "Plan."}},
+       {"op": "agent.add", "agent": {"id": "maker", "name": "Maker", "model": "sonnet", "reads": ["assignments"], "steps": [{"works": ["films"], "gives": ["film", "film_log"]}]}}]
 said = PC.ops(FL, P, None, OPS); o = FS.on(FS.read(P), "main"); g = {a["id"]: a for a in o["agents"]}; q = {r["id"]: r for r in o["resources"]}
-t("every agent the chat makes has its tools, whether it says so or not", all(a["hands"] for a in g.values()) and g["maker"]["model"] == "sonnet")
-t("code lays the drawing out from left to right", q["subject"]["x"] < g["writer"]["x"] < q["script"]["x"] < g["maker"]["x"] < q["film"]["x"] or q["film"]["y"] < g["maker"]["y"], {**{i: (a["x"], a["y"]) for i, a in g.items()}, **{i: (r["x"], r["y"]) for i, r in q.items()}})
+t("every agent the chat makes has its tools, whether it says so or not", all(a.get("hands") for a in g.values() if a["kind"] != "tool") and g["maker"]["model"] == "sonnet")
+t("code lays the drawing out from left to right", q["subject"]["x"] < g["writer"]["x"] < q["script"]["x"] < g["allocator"]["x"] < q["assignments"]["x"] < g["maker"]["x"] and q["film"]["y"] < g["maker"]["y"], {**{i: (a["x"], a["y"]) for i, a in g.items()}, **{i: (r["x"], r["y"]) for i, r in q.items()}})
 t("the chat hears what is still lacking", "Maker: has no instructions yet" in said and "Subject: nobody makes it" in said and "Feedback: nobody makes and nobody reads it" in said, said)
 t("no Haiku, no crew, no other name for the project", "opus or sonnet" in refused(PC.ops, FL, P, None, [{"op": "agent.set", "id": "maker", "set": {"model": "haiku"}}]) and refused(PC.ops, FL, P, None, [{"op": "rename", "to": "x"}]) and "one model" in refused(PC.ops, FL, P, None, [{"op": "agent.set", "id": "maker", "set": {"kind": "crew"}}]))
-PC.ops(FL, P, None, [{"op": "agent.set", "id": "maker", "set": {"instructions": "Film."}}, {"op": "agent.add", "agent": {"id": "judge", "name": "Final reviewer", "model": "opus", "reads": ["film"], "steps": [{"works": ["looks"], "gives": ["final"]}], "instructions": "Look.", "rests": True, "wants": "GPT-6.3 Astra"}}]); v = {a["id"]: a for a in FS.view(P)["agents"]}
+PC.ops(FL, P, None, [{"op": "agent.set", "id": "maker", "set": {"instructions": "Film."}}, {"op": "agent.add", "agent": {"id": "judge", "name": "Final reviewer", "model": "opus", "reads": ["video"], "steps": [{"works": ["looks"], "gives": ["final"]}], "instructions": "Look.", "rests": True, "wants": "GPT-6.3 Astra"}}]); v = {a["id"]: a for a in FS.view(P)["agents"]}
 t("the page is told which seat rests and for what", v["judge"]["rests"] and v["judge"]["wants"] == "GPT-6.3 Astra" and v["maker"]["hands"] and not v["maker"]["rests"])
 # ---------- a run ----------
 class Host:
     def show(self, run): return None
     def worker(self, *a): raise RuntimeError("no model here")
 d = os.path.join(places.project(P, places.VIDEOS), "one"); os.makedirs(d); json.dump({"skill": P}, open(os.path.join(d, "flow.json"), "w")); m = flow_work.Maker(Host()); r = flow.FlowRun(d, m, name="projects/one"); W = hands.folder(r, "maker")
-ff("-f", "lavfi", "-i", "color=c=0x305080:s=320x568:r=25:d=2", "-pix_fmt", "yuv420p", os.path.join(W, "film.mp4")); open(os.path.join(W, "film.txt"), "w").write("not a film")
-SPEC = {"writer.0": "=== script ===\nA place.", "maker.0": ["=== film ===\nfile: nowhere.mp4\n=== film_log ===\n0 to 2: all", "=== film ===\nfile: film.txt\n=== film_log ===\n0 to 2: all", "=== film ===\nfile: `film.mp4`\nThe whole film.\n=== film_log ===\n0 to 2: all"]}; m.spec.update(SPEC)
+ff("-f", "lavfi", "-i", "color=c=0x305080:s=360x640:r=25:d=2", "-pix_fmt", "yuv420p", os.path.join(W, "film.mp4")); open(os.path.join(W, "film.txt"), "w").write("not a film")
+SPEC = {"writer.0": "=== script ===\nA place.", "allocator.0": "=== assignments ===\nMaker: all.", "maker.0": ["=== film ===\npiece: nowhere.mp4 | from 0 | to 2\n=== film_log ===\n0 to 2: all", "=== film ===\npiece: film.txt | from 0 | to 2\n=== film_log ===\n0 to 2: all", "=== film ===\npiece: `film.mp4` | from 0 | to 2\nThe whole film.\n=== film_log ===\n0 to 2: all"], "real": ["film_together"]}; m.spec.update(SPEC)
 r.give("subject", {"text": "Hoi An"}); r.start(); wait(lambda: r.R["script"]["state"] == "approval"); t("the agents before a gate work, then it waits for his yes", r.R["script"]["state"] == "approval" and r.S["maker.0"]["state"] == "todo"); r.approve("script")
 wait(lambda: r.r["state"] in ("finished", "stopped") or r.S["maker.0"]["state"] == "failed"); t("a file that is not there or no film is sent back, the right one is taken", r.S["maker.0"]["state"] == "done", (r.S["maker.0"], r.r["state"]))
-c = r.load_content("film", 1) or {"files": [], "text": ""}; t("what it gives is kept with the video as a version of its own", len(c["files"]) == 1 and "/Made/film/v1 files/film.mp4" in c["files"][0] and c["text"] == "The whole film.", c)
+c = r.load_content("film", 1) or {"files": [], "text": ""}; t("what it gives is kept with the video as a version of its own", len(c["files"]) == 2 and c["files"][0].endswith("/Made/film/v1 with it.mp4") and "/Made/film/v1 files/film.mp4" in c["files"][1] and c["text"].endswith("The whole film."), c)
 t("the video is finished, though the final reviewer rests", r.r["state"] == "finished" and r.S["judge.0"]["state"] == "done" and not r.S["judge.0"].get("ran") and not r.R["final"]["v"], (r.r["state"], r.S["judge.0"])); t("  ... and cannot be started by hand", "GPT-6.3 Astra" in refused(r.again, "judge"))
 flow_tools.hand_over(r); t("the film lies in Finished", [x.endswith(".mp4") for x in os.listdir(os.path.join(d, places.FINISHED))] == [True])
-os.remove(os.path.join(W, "film.mp4")); t("a change in its folder changes no version", os.path.isfile(c["files"][0]))
-j = flow.Job(r, r.A["maker"], 0, "", {"script": 1}, {}, 1); t("it has the app's tools and is told where it works", m.tools_of(j) == hands.OWN and all(x in hands.frame(j) for x in (W.replace("\\", "/"), "Never draw a picture", "what I learned.md")), m.tools_of(j))
+os.remove(os.path.join(W, "film.mp4")); t("a change in its folder changes no version", os.path.isfile(c["files"][1]))
+j = flow.Job(r, r.A["maker"], 0, "", {"assignments": 1}, {}, 1); t("it has the app's tools and is told where it works", m.tools_of(j) == hands.OWN and all(x in hands.frame(j) for x in (W.replace("\\", "/"), "Never draw a picture", "what I learned.md")), m.tools_of(j))
 open(os.path.join(hands.workshop(P, "maker"), hands.LEARNED), "w").write("The map is best from above."); os.makedirs(PC.given(P)); open(os.path.join(PC.given(P), "example.mp4"), "w").write("x"); L = "\n".join(hands.told(j)); t("it reads what it learned in the videos before, and knows what he gave to learn from", "best from above" in L and "example.mp4" in L, L)
 t("a video that costs much is not stopped for it", not r.r["hold"] and (r.S["maker.0"].update(credits=99999), r.dear("maker.0"), not r.r["hold"])[-1])
 # ---------- what it may do ----------
@@ -77,4 +78,12 @@ import types, desk; J = types.SimpleNamespace(run=types.SimpleNamespace(d={"skil
 for q in ("tool.py", "mod/src/A.java", "venv/Lib/big.py", "py/pyvenv.cfg", "py/x.py", "mod/node_modules/y.js"): os.makedirs(os.path.dirname(os.path.join(w, q)), exist_ok=True); open(os.path.join(w, q), "w").write("x")
 L = sorted(os.path.relpath(x, w).replace("\\", "/") for x in hands.packed(P) if x.startswith(w)); t("a project's file takes the workshops along, not what programs set up again by themselves", L == ["mod/src/A.java", "tool.py", hands.LEARNED] and desk.Desk.only_code(os.path.dirname(w)), L)
 t("the helpers Claude Code starts by itself are never on Haiku", "sonnet" in hands.env("claude-opus-5-6")["ANTHROPIC_DEFAULT_HAIKU_MODEL"] and "haiku" not in str(hands.env("claude-sonnet-5-6").values()).lower())
+class Two:
+    def __init__(s, n): s.said, s.agent, s.run = [], {"id": "maker"}, types.SimpleNamespace(d={"skill": P}, title=lambda: n)
+    def check(s): pass
+    def tell(s, x): s.said.append(x)
+A1, A2, inside_, most = Two("One"), Two("Two"), [0], [0]
+def both(j):
+    with hands.alone(j): inside_[0] += 1; most[0] = max(most[0], inside_[0]); time.sleep(1.6); inside_[0] -= 1
+L = [threading.Thread(target=both, args=(j,)) for j in (A1, A2)]; [x.start() for x in L]; [x.join() for x in L]; t("two videos never work in the same workshop at once; the second one says whom it waits for", most[0] == 1 and any("it works on" in x for x in A1.said + A2.said), (most, A1.said, A2.said))
 print(f"{good} good, {bad} bad", flush=True); os._exit(1 if bad else 0)

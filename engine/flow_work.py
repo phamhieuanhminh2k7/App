@@ -566,6 +566,9 @@ class Maker:
                 x = self.open.pop(i, None)
                 if x: x["w"].close()
     def one(self, job):
+        if not hands.of(job.agent) or self.spec is not None: return self.one_alone(job)
+        with hands.alone(job): return self.one_alone(job)                      # two videos of a project never work in the same workshop at once
+    def one_alone(self, job):
         import flow_tools as T
         run, a = job.run, job.agent; why = T.nothing(job)
         if why: return {**{g: content(why) for g in job.gives if not job.earlier(g)}, "said": why, **({"issues": []} if judging(job) else {})}

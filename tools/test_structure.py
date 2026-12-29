@@ -40,7 +40,7 @@ def drawing():
             "agents": [a("writer", "Writer", ["subject"], ["script"]), a("speaker", "Speaker", ["script"], ["spoken", "words"]), a("allocator", "Allocator", ["script", "words"], ["assignments"]), a("anim", "Animator", ["assignments"], ["anim_change", "anim_log"]), a("text", "Captions", ["assignments", "anim_log"], ["text_change", "text_log"]),
                        a("fit", "Workflow reviewer", ["anim_log", "text_log"], ["review"], finds="send_back", back=["anim", "text"]), a("final_reviewer", "Final reviewer", ["video"], ["final"], rests=True, wants="GPT-6.3 Astra")]}
 P = FS.new("Right", drawing()); o = FS.on(FS.read(P), "main"); g = {a["id"]: a for a in o["agents"]}
-t("a workflow on the structure is taken", not Z.wrong(o), Z.wrong(o)); t("code that puts the video together is added by itself, hidden, and reads every change, log, the voice and the review", g["film"]["hidden"] and set(g["film"]["reads"]) == {"assignments", "anim_change", "anim_log", "text_change", "text_log", "spoken", "review"}, g.get("film"))
+t("a workflow on the structure is taken", not Z.wrong(o), Z.wrong(o)); t("code that puts the video together is added by itself, hidden, and reads every change, log, the voice and the review", g[Z.FILM]["hidden"] and set(g[Z.FILM]["reads"]) == {"assignments", "anim_change", "anim_log", "text_change", "text_log", "spoken", "review"}, g.get(Z.FILM))
 def broken(*F):
     d = drawing(); A = {a["id"]: a for a in d["agents"]}; R = {r["id"]: r for r in d["resources"]}
     for f in F: f(d, A, R)

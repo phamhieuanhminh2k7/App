@@ -5,7 +5,7 @@
 #   its talk       is kept (run.d["talks"]): broken off, corrected, or asked again, it goes on in the same talk and knows what it did
 # What it gives as a file it names with a line `file: <path>` under the marker of the resource. Stop ends it with everything it started (a Windows job object).
 # The chat of a project (class ProjectChat, made in chat_class) is the same kind of worker: it learns from what he sends and builds the workflow with skill_ops.
-import os, re, sys, json, glob, shutil, subprocess
+import os, re, sys, json, glob, shutil, contextlib, threading, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import places, safe, structure, hangs
 KIND = os.path.join(HERE, "kinds", "hands"); LEARNED = "what I learned.md"
@@ -42,6 +42,14 @@ def tied(p):
 def of(a): return bool(a.get("hands")) and a["kind"] == "one"
 def folder(run, aid): d = os.path.join(run.folder, "Work", aid); os.makedirs(d, exist_ok=True); return d
 def workshop(project, aid): d = places.project(project, places.CODE, aid); os.makedirs(d, exist_ok=True); return d
+ROOMS, ROOM = {}, threading.Lock()
+@contextlib.contextmanager
+def alone(job):
+    """an agent's workshop belongs to one video at a time (its mod, its game, its notes): the same agent of another video of the project waits here until it is free"""
+    with ROOM: r = ROOMS.setdefault((job.run.d.get("skill") or "", job.agent["id"]), {"lock": threading.Lock(), "who": ""})
+    while not r["lock"].acquire(timeout=1): job.check(); job.tell(f"Waits for its workshop: it works on {r['who']} now")
+    try: r["who"] = job.run.title(); yield
+    finally: r["who"] = ""; r["lock"].release()
 def _p(x): return os.path.abspath(x).replace("\\", "/")
 def frame(job):
     """what every agent is told; who gives a change, or the Assignments, is told in which form code needs it (engine/together.py)"""

@@ -1,9 +1,9 @@
 # THE STRUCTURE OF EVERY WORKFLOW (the owner's own words of 29 December 2026: kinds/structure.md). It stands once in the app, there. The chat that builds workflows gets it from there, word for word.
 # NOBODY REWORDS IT, shortens it or "simplifies" it, whoever builds on this app: Claude drifted away from it in several builds. If something seems to collide with it, ask him first. tools/test_structure.py holds his words
 # and this file against each other. wrong() below refuses a workflow that breaks it: when it is built or changed (engine/flow_skill.py apply, new, write of a drawing) and when a video is started (engine/flow.py start).
-# So that it can be kept, code puts the video together (engine/together.py): the hidden step "film" is added here, nobody has to think of it.
+# So that it can be kept, code puts the video together (engine/together.py): a hidden step is added here, nobody has to think of it.
 import copy, os
-HERE = os.path.dirname(os.path.abspath(__file__)); FILE = os.path.join(HERE, "kinds", "structure.md"); BOX, FILM, VIDEO, TOOL = "assignments", "film", "video", "film_together"
+HERE = os.path.dirname(os.path.abspath(__file__)); FILE = os.path.join(HERE, "kinds", "structure.md"); BOX, FILM, VIDEO, TOOL = "assignments", "code_puts_it_together", "video", "film_together"
 def law():
     with open(FILE, encoding="utf-8") as f: return f.read().strip()
 reads = lambda a: list(dict.fromkeys(x for s in a["steps"] for x in (s.get("reads") or a["reads"])))
@@ -22,6 +22,7 @@ def wrong(o):
     if not o["agents"] or not holds_for(o): return []
     R = {r["id"]: r for r in o["resources"]}; name = lambda x: f'"{R[x]["name"]}"' if x in R else x; kind = lambda x: (R.get(x) or {}).get("kind"); A = [a for a in o["agents"] if not a.get("helps")]; maker = {g: a for a in A for g in gives(a)}; bad = []
     M = makers(o); mine = {a["id"] for a in M}; starts = [a for a in A if BOX in gives(a)]; logs = {g for a in M for g in gives(a) if kind(g) == "log"}
+    if VIDEO in R and VIDEO not in maker and any(VIDEO in reads(a) and not a.get("rests") for a in A): bad.append(f'the id {VIDEO} belongs to the finished video that code puts together: give {name(VIDEO)} another id')
     if not starts: bad.append(f'nobody gives the one box "Assignments" (id {BOX}): the Allocator is missing, and it starts all the work')
     elif R[BOX]["name"] != "Assignments": bad.append(f'the box the Allocator gives is called "Assignments", not {name(BOX)}')
     for a in starts:
@@ -58,7 +59,7 @@ def whole(o):
     if not M or BOX not in K: return o
     import flow_skill as FS
     made = {g for a in o["agents"] for g in gives(a)}; R = {r["id"]: r for r in o["resources"]}
-    if VIDEO in made: return o                                                 # an agent gives it: wrong() says so
+    if VIDEO in made or VIDEO in R and any(VIDEO in reads(a) and not a.get("rests") for a in o["agents"]): return o                                                 # an agent gives it: wrong() says so
     if VIDEO not in R: r = {"id": VIDEO, **FS.resource({"name": "The whole video", "type": "made", "kind": "video", "about": "All changes together, with the voice, in full size."})}; o["resources"].append(r)
     if not R[BOX].get("holds"): R[BOX]["holds"] = ["who does what, and when"]
     L = [BOX, *(g for a in o["agents"] if a.get("finds") for g in gives(a)), *(g for a in M for g in gives(a)), *(g for a in o["agents"] if not a.get("rests") for g in gives(a) if K.get(g) == "sound")]
