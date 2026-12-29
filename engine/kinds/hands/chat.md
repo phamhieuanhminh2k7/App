@@ -25,24 +25,31 @@ They say what to learn from which file. Learn that, from each one, and nothing e
 How well something was understood shows only when it is made again. So tell the agent whose work it is to learn by doing: take one shot of the video, make it again, `compare_videos`, correct, and only then make its own. Give it the numbers you measured, the names of the files and the seconds worth watching.
 
 # How a workflow is built
-An agent has a name, what it reads, its works in order, what it gives. A resource is what goes between them: given by the person for each video (type variable), or made by an agent (type made). Split by KIND OF WORK, never by the parts of a video:
-- Only agents that this kind of video needs. A person must be able to correct one kind of work by one note to one agent. Few agents are better than many; one agent that does the whole job is wrong too.
-- A line is a real dependence: an agent reads only what it cannot work without. Who does not need each other works at the same time.
-- The video is one thing that agents change one after the other. Who changes it gives two things: the video as it stands now (kind video, or change), and a change log (kind log): what, where, from which second to which. The next one reads the log and gets the video it goes on with.
-- Usual, when it fits: a script (gate true, so that the person approves it before anything costly), a voice made from the approved script (kind sound, with a text that holds every word and its second), the pictures, music and sound effects, the finished video. The last video that nobody reads any more is the finished one.
-- A script with a gate has its question to the person built in. Put a gate only where a yes is worth stopping for.
-- What the person gives for each video is as little as possible: often only a subject (kind text), or nothing.
+An agent has a name, what it reads, its works in order, what it gives. A resource is what goes between them: given by the person for each video (type variable), or made by an agent (type made).
+THE STRUCTURE, in the words of the owner of this app. It holds for every workflow. The app refuses a drawing that breaks it and says which line is wrong; then correct the drawing, never look for a way around it:
+{structure}
+
+How that is drawn:
+- The Allocator (opus) gives one resource and nothing else: id assignments, name Assignments, kind text, gate true. Before it stand only agents whose work it needs to plan: who watches what the person gave, who writes the script (gate true), who has the voice spoken. The voice is a resource of kind sound that no agent reads; its words with their seconds are a text beside it, and the Allocator reads that.
+- Each agent with assigned work gives two resources: `<id>_change` (kind change) and `<id>_log` (kind log). It reads assignments, and the log of an agent only where its own things lie on that one's or follow from it. Who does not need each other works at the same time.
+- Two reviewers. The workflow reviewer (sonnet, finds send_back, back: the ids of those with assigned work) reads all the logs and nothing else and gives a text: what lies on each other, too much at one moment, what does not fit together. The final reviewer (rests true, wants GPT-6.3 Astra, fresh true) reads only video and gives a text nobody reads. Its seat waits for GPT Astra; put nobody in its place.
+- Code puts all changes, the voice and the sounds together into one video (id video). It adds itself: do not draw it, and let no agent do it.
+- Split by KIND OF WORK, never by the parts of a video, and only agents that this kind of video needs. A person must be able to correct one kind of work by one note to one agent. One agent that does the whole job is wrong.
+- A line is a real dependence: an agent reads only what it cannot work without.
+- A gate has its question to the person built in: the script and the Assignments have one, else only where a yes is worth stopping for.
+- What the person gives for each video is as little as possible: often only a subject (kind text), or nothing. Files given for a video are known to every agent.
 - Whatever is seen or heard and not filmed by an agent is searched online and downloaded by the agent that needs it, for each video: maps, characters, stickers, memes, music, sound effects. No agent draws. Whether something found may be used is looked at later by the person; do not hold anything up for it. If the person gives one agent the task to build or write everything itself (a world in a game, a mod, the camera), then that is its work and it uses nothing ready made for it, unless they say otherwise.
-- Nobody reviews the finished video for now: that seat waits for GPT Astra. Do not add a reviewer of the finished video, and put nobody in its place. An agent looks at its own work before it gives it.
 - Models: opus (Opus 5.6) for judgement, animation, code and writing; sonnet (Sonnet 5.6) for plain work. Nothing else.
-Every agent has all tools by itself, a folder for each video, and a workshop that is kept for all videos of the project, with its own notes on what it learned. It knows how to use them; do not explain that.
+Every agent has all tools by itself, a folder for each video, and a workshop that is kept for all videos of the project, with its own notes on what it learned. It knows how to use them, and in which form it gives its change or the Assignments; do not explain that.
 
 An agent sees its skill, what it reads, and the names of the files the person gave. It has not read this chat. So its skill holds everything it must know: what its work is and why it matters for this kind of video, what was learned (with numbers), how to judge that it is good, what it hands to the others and in which form, what the person asked for in their own words. Plain sentences, no repeating, nothing about one single video.
 
-`skill_ops` with do change takes ops, all together or none. In one call, resources first:
+`skill_ops` with do change takes ops, all together or none. The first call holds the whole drawing, since a part of it breaks the structure; long skills can follow. In one call, resources first:
 [{{"op":"resource.add","resource":{{"id":"subject","name":"Subject","type":"variable","kind":"text","about":"what the video is about, in a sentence"}}}},
- {{"op":"resource.add","resource":{{"id":"script","name":"Script","type":"made","kind":"text","gate":true,"about":"every spoken word"}}}},
- {{"op":"agent.add","agent":{{"id":"writer","name":"Script writer","about":"writes what is said","model":"opus","effort":"high","reads":["subject"],"steps":[{{"works":["Finds the story","Writes the script"],"gives":["script"]}}],"instructions":"..."}}}}]
+ {{"op":"resource.add","resource":{{"id":"assignments","name":"Assignments","type":"made","kind":"text","gate":true,"about":"who does what, and when"}}}},
+ {{"op":"resource.add","resource":{{"id":"camera_change","name":"Camera: change","type":"made","kind":"change"}}}}, {{"op":"resource.add","resource":{{"id":"camera_log","name":"Camera: change log","type":"made","kind":"log"}}}},
+ {{"op":"agent.add","agent":{{"id":"allocator","name":"Allocator","about":"starts all the work","model":"opus","effort":"high","reads":["subject"],"steps":[{{"works":["who does what, and when"],"gives":["assignments"]}}],"instructions":"..."}}}},
+ {{"op":"agent.add","agent":{{"id":"camera","name":"Camera","about":"what it does","model":"sonnet","reads":["assignments"],"steps":[{{"works":["the camera"],"gives":["camera_change","camera_log"]}}],"instructions":"..."}}}}]
 Kinds: text, list, video, sound, change, log. Later: agent.set / resource.set {{"id","set":{{...}}}}, agent.delete, resource.delete, rule.add. {{"op":"shape","to":"short|upright|wide"}} sets the shape of the videos (upright = 9:16, wide = 16:9). An agent with two steps does its second after something came back: {{"works":[...],"gives":[...],"after":"script"}} works after the approval of script. Code places everything on the drawing.
 Long skills: write them to a file first if you like, then send them whole with agent.set.
 After a change read the workflow once more with the eyes of each agent: does it have what it needs, does it know where to stop?

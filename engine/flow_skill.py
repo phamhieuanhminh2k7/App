@@ -17,7 +17,7 @@
 # A branch holds only what differs from main, per item and field; "up to main" writes it into main. Every write is whole, under the skill's lock.
 import os, re, sys, json, glob, uuid, copy, time, hashlib, threading
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); sys.path.insert(0, HERE)
-import places, supplier, skills as OLD
+import places, supplier, structure, skills as OLD
 from skills import SkillError, clean_name, clean_branch, slug, now, MAIN, _sig, trusted
 ONE = threading.RLock()
 class _locked(OLD._locked):
@@ -356,7 +356,7 @@ def new(name, d=None, outside=None):
         d = copy.deepcopy(d) if d else {"resources": [], "agents": []}
         for r in d["resources"]: known(r, "resource")
         for a in d["agents"]: known(a, "agent")
-        d["resources"] = [{"id": r["id"], **resource(r)} for r in d["resources"]]; d["agents"] = [{"id": a["id"], **agent(a)} for a in d["agents"]]; numbered(no_circle(check(tidy(d)))); write(n, {**d, "kind": "flow", "format": 2, "branches": d.get("branches") or {}, "history": []}, "from a file" if outside else "made", outside)
+        d["resources"] = [{"id": r["id"], **resource(r)} for r in d["resources"]]; d["agents"] = [{"id": a["id"], **agent(a)} for a in d["agents"]]; outside or structure.ask(structure.whole(tidy(d))); numbered(no_circle(check(tidy(d)))); write(n, {**d, "kind": "flow", "format": 2, "branches": d.get("branches") or {}, "history": []}, "from a file" if outside else "made", outside)
     return n
 def rename(name, to):
     to = clean_name(to); a, b = path(name), path(to)
@@ -467,7 +467,7 @@ def apply(name, branch_, ops, did=None):
             d = read(name)
             if not d["trusted"]: bad(not_run(d))
             own = on(d, b); N = carried(own); said = [x for x in (do_op(own, o) for o in rest) if x]
-            if rest: numbered(no_circle(check(tidy(own))))
+            if rest: structure.ask(structure.whole(tidy(own))); numbered(no_circle(check(tidy(own))))      # his structure: a drawing that breaks it is not taken (engine/structure.py)
             if b == MAIN: d.update(own)
             else: d["branches"][b]["changes"] = diff({"resources": d["resources"], "agents": d["agents"]}, own)
             for k, v in carried(own).items():

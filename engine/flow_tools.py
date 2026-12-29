@@ -633,3 +633,4 @@ import flow_tools_workspace                                                   # 
 import flow_tools_night                                                       # words on screen with Haiku workers, run inside the app (research/night of roles/in the app)
 import flow_tools_layered                                                     # the general tools of a film made of layers: every workflow made from a finished video stands on them (engine/layered.py)
 import flow_tools_seats                                                       # the tools of a workflow split by kind of work: Allocator, effects, animation, subtitles, stickers (engine/seats.py)
+import flow_tools_together                                                     # the changes of all agents put together into one video by code (engine/together.py), so that no agent needs another one's video

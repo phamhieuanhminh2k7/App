@@ -2,7 +2,7 @@
 # the app (engine/hand_tools.py), in a folder of its own in the app's memory; what he sends it lies beside it (given\), is no part of the project and is kept. Its texts: kinds/hands/chat.md.
 import os, re, sys, json
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-import places, safe, check, diary, hands, standing, flow_skill as FS
+import places, safe, check, diary, hands, standing, structure, flow_skill as FS
 from flow_app import FlowChat
 MODEL, EFFORT = "opus", "high"; TOOLS = ["skill_ops", "video", *hands.OWN]
 def home(project): return os.path.join(places.STATE, "flow chats", FS.slug(project), FS.slug(FS.MAIN), "_skill")
@@ -41,7 +41,7 @@ class ProjectChat(FlowChat):
     def about(self):
         o = self.view(); A = [a for a in o["agents"] if not a.get("hidden")]; F = files_given(self.skill); old = [a["name"] for a in A if a["kind"] != "tool" and not a.get("hands")]
         now = ("The project is empty: no agents yet." if not A else f"Its agents now: {', '.join(a['name'] for a in A)}. Read them with skill_ops before you change something.") + (f" {'These agents' if len(old) == len(A) else ', '.join(old)} work on seats of the app: code lays, films and measures what they write in a fixed form. Change only their skills (agent.set, instructions), never what they read and give." if old and any(a["kind"] == "tool" for a in A) else "") + (" They sent: " + ", ".join(os.path.basename(f) for f in F) + "." if F else "")
-        return hands.text_of("chat.md").format(project=self.skill, now=now, folder=hands._p(self.work), given=hands._p(given(self.skill)), app=hands._p(places.APP), python=hands._p(sys.executable.replace("pythonw.exe", "python.exe")))
+        return hands.text_of("chat.md").format(project=self.skill, structure=structure.law(), now=now, folder=hands._p(self.work), given=hands._p(given(self.skill)), app=hands._p(places.APP), python=hands._p(sys.executable.replace("pythonw.exe", "python.exe")))
     def line(self): o = self.view(); on = next((x for x in o["agents"] + o["resources"] if x["id"] == getattr(self, "on", None)), None); return f"[app: the project \"{self.skill}\"" + (f"; the person has \"{on['name']}\" ({on['id']}) open" if on else "") + "]"
     def start(self): super().start(); self.end = hands.tied(self.proc)
     def close(self):

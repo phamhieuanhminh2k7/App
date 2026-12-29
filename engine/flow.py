@@ -12,7 +12,7 @@
 # Kept in the video's own folder: flow.json (the state) and Made/<resource>/v<n>.json (every version of every resource).
 import contextlib, copy, os, re, sys, json, time, uuid, threading
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-import places, safe, credits as C, flow_skill as FS
+import places, safe, structure, credits as C, flow_skill as FS
 ROUNDS = 2                                                                    # how often ONE reviewer may send ONE thing back by itself. Counted anew when the owner writes a note on that thing (what he then approves is not sent back at all), or when the run has finished
 SAYS = 300
 class Stopped(RuntimeError): pass
@@ -299,6 +299,7 @@ class FlowRun:
         with self.lock:
             self.open()
             if not self.S: raise Refused("this skill has no agents yet")
+            if (L := structure.wrong(self.skill)): raise Refused(structure.told(L))      # whoever built it: a workflow that breaks his structure makes no video
             if self.r["state"] != "finished": self.wake()
     def stop(self, why="You stopped it."):
         """why: kept with the time, for the phone (engine/phone_app.py)"""

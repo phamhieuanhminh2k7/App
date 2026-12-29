@@ -1,0 +1,4 @@
+- Each agent with assigned work gives two things: its change of the video and its change log. The change is for the video and for me. The change log is for the other agents.
+- Agents work together only through the Assignments and the change logs. An agent that depends on another reads its change log, never its change.
+- The Allocator starts all the work. Its result is one box, "Assignments". Every agent links to it and reads its own part.
+- The final reviewer is outside of the workflow.
