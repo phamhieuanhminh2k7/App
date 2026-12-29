@@ -1,3 +1,5 @@
+> **30 December 2026: what this report says about the structure of a workflow was wrong and is repaired.** The build of this night had lost his structure (REPORT 8). It stands now once in `engine/kinds/structure.md`, and the app refuses a workflow that breaks it.
+
 # Report 7: the simple version (29 December 2026, night)
 
 His words: "I want a first version of the app that is simple, makes a video and runs smoothly. Where something here would make the app more complicated, choose the simpler way."
@@ -27,7 +29,8 @@ His words: "I want a first version of the app that is simple, makes a video and 
 5. The first agent wrote nothing down for the next video, though its text says so. Code now asks for it once, after the work is taken.
 6. A project's file (export) would have taken along 400 MB of a program an agent had set up, and would have been refused when it comes in. Now notes and small programs go along, what sets itself up again does not.
 7. YouTube refuses downloads from this PC. He gives such videos as files.
-8. Helpers that Claude Code starts by itself to read a web page ran on Haiku. They run on Sonnet now (seen in a real call).
+
+8. Helpers that Claude Code starts by itself to read a web page ran on Haiku. They run on Sonnet now (seen in a real call).
 
 ## Open
 - `test_measure.py` reads the takes that lie in the memory it runs with: in one of the new takes the word "prison" begins 0.17 s before its sound. Not looked for.

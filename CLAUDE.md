@@ -1,7 +1,7 @@
 # The video app (`D:\App`)
 
 Read this instead of reading the app. Keep it current: when you change something it describes, change the line here in the
-same piece of work, and move the date. Last brought up to date: 2026-12-29, late night (THE SIMPLE VERSION: a project begins as a blank page with a chat; everything is built by talking to it; every agent has all its tools;
+same piece of work, and move the date. Last brought up to date: 2026-12-30, night (THE SIMPLE VERSION: a project begins as a blank page with a chat; everything is built by talking to it; every agent has all its tools;
 nobody draws, what a video needs is searched online and downloaded; the final reviewer's seat rests until GPT Astra is there; the voice key lies in the app's memory). Lines about days before that tell of the app as it was then: a path in them that begins with `skills\`, `projects\` or `cache\` is an OLD one (see "Where things lie").
 
 The owner is not a programmer: plain words, short, results as pictures. He designs the app; discuss before big building.
@@ -84,6 +84,17 @@ The owner's app for making videos with agents, on this PC (a Python server and p
   also after his yes (twice at most); what he had approved after a note and that changes then waits for his yes again.
 - Nothing asks before it spends credits. Money on screen is credits (1000 = 1 dollar).
 
+## THE STRUCTURE OF EVERY WORKFLOW (his words; never reworded, shortened or "simplified" by anybody)
+- Each agent with assigned work gives two things: its change of the video and its change log. The change is for the video and for me. The change log is for the other agents.
+- Agents work together only through the Assignments and the change logs. An agent that depends on another reads its change log, never its change.
+- The Allocator starts all the work. Its result is one box, "Assignments". Every agent links to it and reads its own part.
+- The final reviewer is outside of the workflow.
+- It stands ONCE in the app: `engine/kinds/structure.md`. The chat that builds workflows gets it from there word for word; `tools/test_structure.py` holds his words against it. Never write it anew in another text, never adapt that check. If something seems to collide with it, ask him before you build.
+- **The app refuses a workflow that breaks it**, whoever built it (`engine/structure.py` `wrong`): when it is made or changed (`flow_skill.apply`, `new`) and when a video is started (`flow.py start`). It says which line is wrong.
+- **Code puts the video together** (`engine/together.py`, a hidden step the app adds by itself), so no agent needs another agent's video. An agent gives its change as lines `piece: <file> | from | to | x | y | w` and `sound: <file> | from | db`; the Assignments may hold the same lines for what lies under everything (the cut recording). The voice is laid by itself. Who reads another's log lies on top of it. After each agent he sees the video as it stands with its change.
+- **What hangs is ended by the app** (`engine/hangs.py`): nothing an agent starts waits for input; a program that does nothing at all for 3 minutes while the agent waits for it is ended (number 124, `ended by the app.txt` in its folder); a model silent for 15 minutes is begun again and goes on in its talk. Checks: `test_hangs.py`, with programs that really hang.
+- An agent's workshop belongs to one video at a time: the same agent of a second video waits (`hands.alone`).
+
 ## 29 December 2026, night: THE SIMPLE VERSION (his words: "simple, makes a video and runs smoothly"; `for the builders/notes/REPORT 7, THE SIMPLE VERSION.md`)
 **Where something would make the app more complicated, choose the simpler way.** No Haiku anywhere for now, no stage where one Opus does the whole job, nobody edits agents or resources by hand: the drawing is to look at.
 - **A project begins as a blank page, the chat at its side** (`preview\skill.ts`). He sends it several files and videos at once and says what to learn from which, and what to do first; the chat builds the workflow. Nothing of a video being analysed is shown any more.
@@ -97,15 +108,15 @@ The owner's app for making videos with agents, on this PC (a Python server and p
 - **NOBODY DRAWS**: no picture, figure, map, icon or sticker is made by an agent, not with code either; it is searched and downloaded each time, and nothing is deleted for now. Except where he gives an agent the making as its work (the Minecraft animator writes everything itself, also the mod).
 - **Learning from a video** (`engine\eyes.py`): cuts, words, sound; stills up to every 0.1 s; the camera measured from picture to picture (sideways, up, zoom, roll, how it speeds up and slows down, whether it travels). On movements that are known it is right to about 2 percent. Layers that move differently confuse it: then stills decide. The way: measure each shot, make one again, compare, correct.
 - **The final reviewer's seat rests** (`rests: true`, `wants: "GPT-6.3 Astra"`): it stands on the drawing, is never begun, and nobody takes its place.
-- **"Among us"** has nine such agents since then: the knowledge of its skills stayed, the kit of drawn pieces and the Finder are out (the old workflow: Files, Earlier workflows). Assignments and script still wait for his yes. Side things puts everything into one film and lays music and sounds.
+- **"Among us"** has nine such agents since then: the knowledge of its skills stayed, the kit of drawn pieces and the Finder are out (the old workflow: Files, Earlier workflows). Assignments and script still wait for his yes. Side things lays headline, faces, music and sounds.
 - **The voice key** lies in `D:\App data\Memory\google_voice_key.txt` (`voice.DEFAULT_KEY_FILE`).
 - **YouTube** refuses downloads from this PC ("confirm you're not a bot"): not gone around. He gives such videos as files.
 - **He wants to run Minecraft himself, as a user**: nothing about it is prepared from outside, the old Minecraft tools are not used, what goes wrong is noted and repaired afterwards.
-- Checks: `test_hands.py` (31), `test_chat_page.mjs` (19).
+- Checks: `test_structure.py` (35), `test_hangs.py` (10), `test_hands.py` (32), `test_chat_page.mjs` (21).
 
 ### The way before: seats and a kit of drawn pieces (only workflows brought back from "Earlier workflows" run on it)
 `engine\seats.py`, `kit.py`, `flow_tools_seats.py`, `finds.py` (the Finder), `kinds\seats\`, `flow_maker.py`, `take_apart.py`, `kinds\maker\`: a finished video was taken apart by watchers, one Opus filled seats, Sonnets drew a kit once, makers chose pieces, code laid and filmed them. Told whole in `for the builders/notes/` REPORT 2 to 6. The page and the routes for taking apart are gone; `eyes.py` still uses the measuring of `take_apart.py`.
-- **BROKEN SINCE THIS BUILD, TO BE REPAIRED (his word, 29 December 2026, late):** the chat's text (`kinds\hands\chat.md`) does NOT hold his structure: it knows no Allocator and no Assignments and lets one agent hand the video to the next; in "Among us" the changes and the voice go to Side things. Do not build on it and do not reword the structure. It stands right in REPORT 5 and at the top of `engine\seats.py`: each agent gives its change (for the video and for him) and its change log (for the other agents); agents work together only through the Assignments and the change logs; the Allocator starts all the work with one box, "Assignments"; the final reviewer is outside of the workflow.
+- The structure of every workflow: see right below.
 - `flow_maker.renew_all` still lets signed seat workflows follow `seats.py` at a start; it leaves workflows of the new kind alone.
 - What was found in finished videos before is still in the memory (`taken apart\`); Settings shows it only while there is any.
 

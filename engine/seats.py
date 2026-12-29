@@ -1,3 +1,4 @@
+# HIS STRUCTURE STANDS IN kinds/structure.md, once, in his own words; engine/structure.py refuses a workflow that breaks it. What follows are the reasons of this kind of workflow, not another wording of it.
 # A WORKFLOW IS SPLIT BY KIND OF WORK, AND EVERY LINE IN IT IS A REAL DEPENDENCE (29 December 2026, the owner's word and drawing; his model: "Among Us Short", tag before-the-workspace).
 #   reading -> (script -> voice) -> ALLOCATOR -> "Assignments" -> effects | animation -> side things -> words -> workflow reviewer;  apart from all: the whole video -> final reviewer
 # THE REASONS (for every kind of video; which seats stand follows from them, workflow() below):
