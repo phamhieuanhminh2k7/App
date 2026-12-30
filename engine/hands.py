@@ -9,7 +9,7 @@ import os, re, sys, json, glob, shutil, contextlib, threading, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import places, safe, structure, hangs
 KIND = os.path.join(HERE, "kinds", "hands"); LEARNED = "what I learned.md"
-GUIDE = "skill for helpers.md"                                                # in its workshop: what it writes down for helpers on another model
+RECORD = "helpers.md"; GUIDE = "skill for helpers.md"                                                # in its workshop: what it writes down for helpers on another model
 OWN = ["voice", "search_online", "download", "watch_video", "compare_videos"]      # the app's tools an agent has beside those of Claude Code
 BUILT_IN = "Bash,PowerShell,Read,Write,Edit,NotebookEdit,Glob,Grep,WebSearch,WebFetch,Agent,Task,TaskOutput,TaskStop,Monitor,Skill,ToolSearch,TodoWrite,TaskCreate,TaskUpdate,TaskList,TaskGet"
 NEVER = "AskUserQuestion,EnterPlanMode,ExitPlanMode,EnterWorktree,ExitWorktree,CronCreate,CronDelete,ScheduleWakeup,RemoteTrigger,PushNotification"      # they wait for somebody, or outlive the work
@@ -76,10 +76,13 @@ def told(job):
     if F: out.append(f"IN YOUR WORKSHOP ({_p(d)})\n" + "\n".join(f"- {n}" for n in F[:80]))
     return out
 def unlearned(job, began):
-    """it gave its work and wrote nothing down for the next video -> what it is asked, or None"""
-    f = os.path.join(workshop(job.run.d.get("skill") or "", job.agent["id"]), LEARNED)
-    if os.path.isfile(f) and os.path.getmtime(f) >= began - 1: return None
-    return f"Your work is taken, change nothing in it any more. One thing is missing: write into {_p(f)} what will make the next video better or faster (what worked, with the exact way; what did not; where things lie). Short. Programs you will need again: put them into your workshop too. Then answer with the one word: written"
+    """it gave its work and wrote nothing down for the next video, or not what its helpers on another model could do -> what it is asked, or None"""
+    new = lambda f: os.path.isfile(f) and os.path.getmtime(f) >= began - 1
+    f = os.path.join(workshop(job.run.d.get("skill") or "", job.agent["id"]), LEARNED); lacks = []
+    if not new(f): lacks.append(f"write into {_p(f)} what will make the next video better or faster (what worked, with the exact way; what did not; where things lie). Short. Programs you will need again: put them into your workshop too")
+    if other(job.agent) and not new(r := os.path.join(folder(job.run, job.agent["id"]), RECORD)): lacks.append(f"write {_p(r)}, a line for each piece of this work: which piece, who made it in the end, how many tries, what was wrong, why a helper could not when it could not, and which pieces you kept for yourself and why")
+    if not lacks: return None
+    return f"Your work is taken, change nothing in it any more. {'One thing is' if len(lacks) == 1 else 'Two things are'} missing: {'. Then '.join(lacks)}. Then answer with the one word: written"
 ROOM_OF_FILE, ROOM_OF_ALL, NOT_TAKEN = 20 << 20, 200 << 20, {"venv", ".venv", "env", "node_modules", "__pycache__", ".git", ".gradle", "cache", ".cache", "build", "run"}
 def packed(project):
     """what of a project's own code and workshops goes into its file: notes, programs, small things; never what a program sets up again by itself -> [file]"""
