@@ -67,6 +67,10 @@ def did(f, room=SHOWN):
         n += 1; s = S[x]; a = s["in"]; what = next((str(a[k]) for k in ("command", "file_path", "pattern", "query", "url", "prompt", "words", "text", "path") if a.get(k)), json.dumps(a, ensure_ascii=False)); out.append(f"{n}. {s['name']}" + (f" ({s['s']:.0f} s)" if s["s"] >= 1 else "") + (" FAILED" if s["bad"] else "") + ": " + _cut(what, one * 2 // 3) + (" -> " + _cut(s["out"], one // 3) if s["out"].strip() else ""))
     t = "\n".join(out); L = list(S.values()); return {"steps": len(L), "looked": sum(s["name"] in ("Read", "watch_video", "compare_videos") for s in L), "failed": sum(s["bad"] for s in L), "seconds": round(sum(s["s"] for s in L)), "lines": t if len(t) <= room * 1.3 else t[:int(room * 1.3)] + "\n(the rest is left out)"}
 def spent(run, aid): K = [s for k, s in run.S.items() if k.rsplit(".", 1)[0] == aid]; return round(sum(s["credits"] for s in K)), round(sum(s["seconds"] for s in K))
+def made(d):
+    """when a video was made: when its last agent worked; for one from before that was noted, when it was begun"""
+    r = (safe.read_json(os.path.join(d, "flow.json"), {}) or {}).get("run") or {}; b = r.get("began")
+    return max([b if isinstance(b, (int, float)) else 0, *(s.get("worked") or 0 for s in (r.get("steps") or {}).values())])
 def before(run, aid):
     """the same agent's steps in the video before this one -> (its title, its lines), or None"""
     k = kept(run.d["skill"], aid); x = next((x for x in reversed(k["versions"]) if x.get("lines") and x.get("folder") != os.path.basename(run.folder)), None)
@@ -157,7 +161,7 @@ def write(run, job, aid):
     form = ("=== person ===\n(the sentences of the old text that stay, word for word)\n" if first else "") + "=== skill ===\n(your part, whole)\n=== changed ===\n(for the person: one to four short plain lines, what is different now and what it will spare)"
     text_ = hands.text_of("update.md").format(name=a["name"], project=P, limit=f"{LIMIT:,}", program=plain(prog), example=plain(q), workshop=plain(hands.workshop(P, aid)), notes=", ".join(os.path.basename(x) for x in F) or "there are none", first=hands.text_of("update first.md") + "\n" if first else "", form=form)
     sub = copy.copy(job); sub.agent = {**a, "effort": "high" if a.get("effort") == "xhigh" else a.get("effort") or "high", "helpers": None}; sub.goes_on = None; sub.learns = True
-    began = time.time(); m = run.maker
+    began = time.time(); m = run.maker; had = open(prog, encoding="utf-8", errors="replace").read() if os.path.isfile(prog) else None
     with hands.alone(sub):
         w = m.worker(sub, list(hands.OWN), prompt=text_, who="Flow " + json.dumps([run.name, structure.UPDATE], ensure_ascii=False), piece=aid)
         if m.spec is not None: w.names = [f"{structure.UPDATE}/{aid}"]
@@ -176,6 +180,10 @@ def write(run, job, aid):
                 if not bad: break
                 if turn == 2: raise RuntimeError("its skill was not taken: " + "; ".join(bad))
                 answer = m.talk(sub, w, "This is not taken yet:\n- " + "\n- ".join(bad) + "\nThen give the whole answer again, in the same form.")
+        except BaseException:                                                   # broken off or not taken: nothing half done stays, code would run it in the next video
+            if had is not None: safe.write_text(prog, had)
+            elif os.path.isfile(prog): os.remove(prog)
+            raise
         finally: w.close()
     if first: FS.apply(P, None, [{"op": "agent.set", "id": aid, "set": {"instructions": got["person"], "two_parts": True}}], f"{a['name']}: its skill has two parts now"); run.out({"type": "flow_skill", "name": P})
     for x in notes(P, aid): aside(P, aid, x)

@@ -550,7 +550,7 @@ class Flows:
                 self.told(n); return {"ok": True}
             if what == "skill/update":                                         # the agents bring their skills up to date from the last video in which they worked
                 n = FS.read(name)["name"]
-                for v in sorted((v for v in self.videos() if v["skill"] == n and v["state"] == "finished"), key=lambda v: -os.path.getmtime(os.path.join(places.at(v["name"]), "flow.json"))):
+                for v in sorted((v for v in self.videos() if v["skill"] == n and v["state"] == "finished"), key=lambda v: -own_skill.made(places.at(v["name"]))):      # the newest is the one that was made last, whatever was written to since
                     r = self.run(v["name"])
                     if r.at_work(): raise check.Refused("they are at it")
                     if r.not_yet(): r.up_to_date(); return {"ok": True, "video": r.name}
