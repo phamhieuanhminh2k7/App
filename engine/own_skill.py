@@ -45,13 +45,18 @@ def view(project, aid):
 # ---------- what it did, counted by code ----------
 def talk(run, aid):
     """the file in which Claude Code keeps the talk in which it worked; also of a video that was made in another folder"""
-    import memory; s = (run.d.get("talks") or {}).get(aid)
+    return record(run, aid, (run.d.get("talks") or {}).get(aid))
+def record(run, aid, s):
+    import memory
     if not s: return None
     home = os.environ.get("CLAUDE_CONFIG_DIR") or os.path.join(os.path.expanduser("~"), ".claude"); L = [memory.place(os.path.join(run.folder, "Work", aid), s)] + glob.glob(os.path.join(glob.escape(home), "projects", "*", f"{glob.escape(str(s))}.jsonl"))
     return next((f for f in L if f and os.path.isfile(f)), None)
 def _cut(s, n): s = " ".join(str(s).split()); return s if len(s) <= n else f"{s[:n * 2 // 3]} ... {s[-n // 3:]}"
-def did(f, room=SHOWN):
-    """every step of a talk in order, one line each -> {steps, looked, failed, seconds, lines}. Shortened only as far as the room asks"""
+def tried(f, since):
+    """did it run its program after this second, to its end (0: all done; 1: it hands over to the agent), without breaking"""
+    return any(s["name"] in ("Bash", "PowerShell") and PROGRAM in (c := str(s["in"].get("command"))) and "python" in c.lower() and s["t"] + s["s"] >= since - 1 and "Traceback (most recent" not in s["out"] for s in steps(f)[0].values())
+def steps(f):
+    """what a talk holds -> ({id: step}, what was said and done in its order)"""
     import memory; S, order = {}, []
     when = lambda o: datetime.datetime.fromisoformat(o["timestamp"].replace("Z", "+00:00")).timestamp() if o.get("timestamp") else 0
     for o in memory.lines(f):
@@ -61,6 +66,10 @@ def did(f, room=SHOWN):
             elif o["type"] == "assistant" and x.get("type") == "tool_use": S[x["id"]] = {"name": x["name"].replace("mcp__editor__", ""), "in": x.get("input") or {}, "t": when(o), "out": "", "s": 0, "bad": False}; order.append(("step", x["id"]))
             elif x.get("type") == "tool_result" and x.get("tool_use_id") in S:
                 s, y = S[x["tool_use_id"]], x.get("content"); s["out"] = y if isinstance(y, str) else " ".join(z.get("text", "") if z.get("type") == "text" else "<picture>" for z in y or []); s["s"] = max(0, when(o) - s["t"]); s["bad"] = bool(x.get("is_error"))
+    return S, order
+def did(f, room=SHOWN):
+    """every step of a talk in order, one line each -> {steps, looked, failed, seconds, lines}. Shortened only as far as the room asks"""
+    S, order = steps(f)
     one = max(110, min(900, room // max(1, len(order)))); out, n = [], 0
     for kind, x in order:
         if kind == "said": out.append("   you: " + _cut(x, one)); continue
@@ -152,6 +161,7 @@ def write(run, job, aid):
     T = [f"THE PERSON'S PART OF YOUR SKILL{' (the old text, still in one piece)' if first else ''}\n{a['instructions'].strip()}" + ("\n\nTheir rules:\n" + "\n".join(f"- {x['text']}" for x in a["rules"]) if a["rules"] else "")]
     if old: T.append(f"YOUR PART, AS IT IS NOW ({len(old['text']):,} letters)\n{old['text']}")
     if F: T.append("YOUR NOTES IN THE WORKSHOP\n" + old_notes(P, aid)[:60000])
+    elif first and version(k, 0): T.append("YOUR NOTES (they stood in the workshop before)\n" + version(k, 0)["text"][:60000])      # a try before this one broke off in the middle
     T.append(f"YOUR WORK ON \"{run.title()}\", COUNTED BY CODE\n{now['steps']} steps ({now['looked']} of them looking, {now['failed']} failed), {credits:,} credits, {seconds // 60} minutes." + ("\nBefore: " + "; ".join(f"{y['video']}: {y['steps']} steps, {y['credits']:,} credits" for y in hist) if hist else "") + "\n" + now["lines"])
     if was: T.append(f"YOUR STEPS IN THE VIDEO BEFORE, \"{was[0]}\" (short)\n{was[1]}")
     last = os.path.join(hands.folder(run, aid), "program", "job.json")
@@ -161,7 +171,7 @@ def write(run, job, aid):
     form = ("=== person ===\n(the sentences of the old text that stay, word for word)\n" if first else "") + "=== skill ===\n(your part, whole)\n=== changed ===\n(for the person: one to four short plain lines, what is different now and what it will spare)"
     text_ = hands.text_of("update.md").format(name=a["name"], project=P, limit=f"{LIMIT:,}", program=plain(prog), example=plain(q), workshop=plain(hands.workshop(P, aid)), notes=", ".join(os.path.basename(x) for x in F) or "there are none", first=hands.text_of("update first.md") + "\n" if first else "", form=form)
     sub = copy.copy(job); sub.agent = {**a, "effort": "high" if a.get("effort") == "xhigh" else a.get("effort") or "high", "helpers": None}; sub.goes_on = None; sub.learns = True
-    began = time.time(); m = run.maker; had = open(prog, encoding="utf-8", errors="replace").read() if os.path.isfile(prog) else None
+    began = time.time(); m = run.maker; had = small(P, aid)
     with hands.alone(sub):
         w = m.worker(sub, list(hands.OWN), prompt=text_, who="Flow " + json.dumps([run.name, structure.UPDATE], ensure_ascii=False), piece=aid)
         if m.spec is not None: w.names = [f"{structure.UPDATE}/{aid}"]
@@ -175,14 +185,14 @@ def write(run, job, aid):
                 elif first and (odd := not_his(got["person"], a["instructions"])): bad.append("these sentences do not stand like that in the old text; take them word for word or leave them out: " + " | ".join(odd[:12]))
                 if os.path.isfile(prog) and os.path.getmtime(prog) >= began - 1:
                     ans = safe.read_json(q)["answer"]
-                    if not (os.path.isfile(ans) and os.path.getmtime(ans) >= os.path.getmtime(prog)) and m.spec is None: bad.append(f"your program was not tried after your last change to it: run it once with {plain(q)}, or delete it")
+                    f2 = record(run, aid, getattr(w, "session", None)); at = os.path.getmtime(prog)
+                    if not (os.path.isfile(ans) and os.path.getmtime(ans) >= at) and not (f2 and tried(f2, at)) and m.spec is None: bad.append(f"your program was not tried after your last change to it: run it once with {plain(q)}, or delete it")
                 if (F2 := notes(P, aid)) and m.spec is None and turn == 0: bad.append("these notes still stand beside your skill: " + ", ".join(os.path.basename(x) for x in F2) + ". What is worth keeping goes into your part, then delete them")
                 if not bad: break
                 if turn == 2: raise RuntimeError("its skill was not taken: " + "; ".join(bad))
                 answer = m.talk(sub, w, "This is not taken yet:\n- " + "\n- ".join(bad) + "\nThen give the whole answer again, in the same form.")
-        except BaseException:                                                   # broken off or not taken: nothing half done stays, code would run it in the next video
-            if had is not None: safe.write_text(prog, had)
-            elif os.path.isfile(prog): os.remove(prog)
+        except BaseException:                                                   # broken off or not taken: the workshop is as it was. A half program would run in the next video, notes it has put away already would be missing at the next try
+            put_back(P, aid, had)
             raise
         finally: w.close()
     if first: FS.apply(P, None, [{"op": "agent.set", "id": aid, "set": {"instructions": got["person"], "two_parts": True}}], f"{a['name']}: its skill has two parts now"); run.out({"type": "flow_skill", "name": P})
@@ -191,6 +201,22 @@ def write(run, job, aid):
     shutil.rmtree(d, ignore_errors=True)
     with run.lock: run.r.setdefault("learnt", {})[aid] = began; run.save_soon()
     run.out({"type": "flow_skill", "name": P})
+def small(project, aid):
+    """the files of its workshop as they are now, not the big ones and not the folders -> {place: bytes}"""
+    out = {}
+    for f in glob.glob(os.path.join(glob.escape(places.project(project, places.CODE, aid)), "*")):
+        if os.path.isfile(f) and f != file(project, aid) and os.path.getsize(f) < 5e6:
+            with open(f, "rb") as h: out[f] = h.read()
+    return out
+def put_back(project, aid, had):
+    for f in small(project, aid):
+        if f not in had: os.remove(f)
+    for f, b in had.items():
+        if small_of(f) != b:
+            with open(f, "wb") as h: h.write(b)
+def small_of(f):
+    if not os.path.isfile(f): return None
+    with open(f, "rb") as h: return h.read()
 def aside(project, aid, f):
     """notes that would stand beside the skill go into the trash of the workspace, not away"""
     d = os.path.join(places.TRASH, f"{time.strftime('%Y-%m-%d %H.%M.%S')} notes of {project}, {aid}"); os.makedirs(d, exist_ok=True); shutil.move(f, os.path.join(d, os.path.basename(f)))

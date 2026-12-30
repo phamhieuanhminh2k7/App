@@ -104,7 +104,7 @@ The owner's app for making videos with agents, on this PC (a Python server and p
 - **After the end of a video** (and after a note of his) each agent that worked is asked by itself, in a NEW talk, with its steps, seconds and credits counted by code out of its old talk (`own_skill.did`). An older skill in one piece is parted once: his sentences stay word for word, code compares them; version 0 is the skill as it was.
 - **What was the same in two videos becomes one program**, `Code\<agent>\work.py`: code runs it first (`own_skill.ran`); ends it with 0, no model is called; with 1, the agent is called with its words. It is taken only when it ran after its last change.
 - On the page: the agent's card has both parts, "What changed" after each video, Read, Go back to this; the box Update lists all agents and has "Update now". Routes: `skill/own`, `skill/update`, `building`.
-- Check: `python tools\test_own_skill.py` (40).
+- Check: `python tools\test_own_skill.py` (43).
 
 ## 29 December 2026, night: THE SIMPLE VERSION (his words: "simple, makes a video and runs smoothly"; `for the builders/notes/REPORT 7, THE SIMPLE VERSION.md`)
 **Where something would make the app more complicated, choose the simpler way.** No Haiku anywhere for now, no stage where one Opus does the whole job, nobody edits agents or resources by hand: the drawing is to look at.
@@ -125,7 +125,7 @@ The owner's app for making videos with agents, on this PC (a Python server and p
 - **YouTube** refuses downloads from this PC ("confirm you're not a bot"): not gone around. He gives such videos as files.
 - **The night of 30 December** (`for the builders/notes/REPORT 8, THE NIGHT OF 30 DECEMBER.md`): five videos made in the app, now in his workspace (`Minecraft shorts`: four, with the animator's mod and notes in `Code\animator`; `Among us`: "The Engineer's Case"). He has judged none yet; what is open stands in the report.
 - **He wants to run Minecraft himself, as a user**: nothing about it is prepared from outside, the old Minecraft tools are not used, what goes wrong is noted and repaired afterwards.
-- Checks: `test_structure.py` (39), `test_hangs.py` (10), `test_hands.py` (38), `test_own_skill.py` (40), `test_chat_page.mjs` (28).
+- Checks: `test_structure.py` (39), `test_hangs.py` (10), `test_hands.py` (38), `test_own_skill.py` (43), `test_chat_page.mjs` (28).
 
 ### The way before: seats and a kit of drawn pieces (only workflows brought back from "Earlier workflows" run on it)
 `engine\seats.py`, `kit.py`, `flow_tools_seats.py`, `finds.py` (the Finder), `kinds\seats\`, `flow_maker.py`, `take_apart.py`, `kinds\maker\`: a finished video was taken apart by watchers, one Opus filled seats, Sonnets drew a kit once, makers chose pieces, code laid and filmed them. Told whole in `for the builders/notes/` REPORT 2 to 6. The page and the routes for taking apart are gone; `eyes.py` still uses the measuring of `take_apart.py`.

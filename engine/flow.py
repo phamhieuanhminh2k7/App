@@ -194,7 +194,7 @@ class FlowRun:
             for i in [i for i in self.R if i not in self.Q]: del self.R[i]
             keys = [f"{a['id']}.{n}" for a in o["agents"] for n in range(len(a["steps"]))]
             for k in keys:                                                     # a helper is never begun by the run and never waited for: whoever needs it calls it (called)
-                if self.quiet(k) and (self.S.get(k) or {}).get("state") not in ("working", "done"): s = self.S.setdefault(k, {"mode": "", "progress": 0, "credits": 0, "seconds": 0}); [s.pop(x, None) for x in ("pend", "prev", "waits", "held")]; s.update(state="done", now="", error="", job=None, t0=None, **({} if s.get("ran") else {"unused": True}))
+                if self.quiet(k) and (self.S.get(k) or {}).get("state") not in ("working", "done", *(["failed"] if k == UPDATES else [])): s = self.S.setdefault(k, {"mode": "", "progress": 0, "credits": 0, "seconds": 0}); [s.pop(x, None) for x in ("pend", "prev", "waits", "held")]; s.update(state="done", now="", error="", job=None, t0=None, **({} if s.get("ran") else {"unused": True}))
             for k in keys:
                 if k not in self.S:
                     self.S[k] = {"state": "todo", "mode": "", "now": "", "progress": 0, "credits": 0, "seconds": 0, "error": ""}
