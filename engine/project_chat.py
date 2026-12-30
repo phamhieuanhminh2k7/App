@@ -4,6 +4,8 @@ import os, re, sys, json
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import places, safe, check, diary, hands, standing, structure, flow_skill as FS
 from flow_app import FlowChat
+SKILL = "building a workflow.md"                                                # the one skill every project's chat builds with (engine/kinds/hands); he sees it in the app: "How it builds" beside the chat
+def building(law=None): return hands.text_of(SKILL).format(structure=law or structure.law())
 MODEL, EFFORT = "opus", "high"; TOOLS = ["skill_ops", "video", *hands.OWN]
 def home(project): return os.path.join(places.STATE, "flow chats", FS.slug(project), FS.slug(FS.MAIN), "_skill")
 def given(project): return os.path.join(home(project), "given")
@@ -41,7 +43,7 @@ class ProjectChat(FlowChat):
     def about(self):
         o = self.view(); A = [a for a in o["agents"] if not a.get("hidden")]; F = files_given(self.skill); old = [a["name"] for a in A if a["kind"] != "tool" and not a.get("hands")]
         now = ("The project is empty: no agents yet." if not A else f"Its agents now: {', '.join(a['name'] for a in A)}. Read them with skill_ops before you change something.") + (f" {'These agents' if len(old) == len(A) else ', '.join(old)} work on seats of the app: code lays, films and measures what they write in a fixed form. Change only their skills (agent.set, instructions), never what they read and give." if old and any(a["kind"] == "tool" for a in A) else "") + (" They sent: " + ", ".join(os.path.basename(f) for f in F) + "." if F else "")
-        return hands.text_of("chat.md").format(project=self.skill, structure=structure.law(), now=now, folder=hands._p(self.work), given=hands._p(given(self.skill)), app=hands._p(places.APP), python=hands._p(sys.executable.replace("pythonw.exe", "python.exe")))
+        return hands.text_of("chat.md").format(project=self.skill, structure=structure.law(), skill=building("(It stands above, word for word.)"), now=now, folder=hands._p(self.work), given=hands._p(given(self.skill)), app=hands._p(places.APP), python=hands._p(sys.executable.replace("pythonw.exe", "python.exe")))
     def line(self): o = self.view(); on = next((x for x in o["agents"] + o["resources"] if x["id"] == getattr(self, "on", None)), None); return f"[app: the project \"{self.skill}\"" + (f"; the person has \"{on['name']}\" ({on['id']}) open" if on else "") + "]"
     def start(self): super().start(); self.end = hands.tied(self.proc)
     def close(self):
@@ -61,19 +63,33 @@ class ProjectChat(FlowChat):
         self.ask(text, self.line(), files=files)
 
 # ---------- its tools in the app ----------
+def says(flows, name, branch, words):
+    """are these really the person's words, out of this talk?"""
+    p = lambda t: re.sub(r"[\W_]+", " ", str(t or "").lower()).strip(); w = p(words)
+    return len(w) >= 4 and any(l["who"] == "you" and w in p(l["text"]) for l in flows.chat(name, branch, None).lines())
 def ops(flows, name, branch, L):
     """what the chat says, made whole: every agent has its tools, no Haiku, and the drawing is laid out by code"""
-    out = []
+    out = []; again = [o for o in L if isinstance(o, dict) and o.get("op") == "anew"]
     for o in L:
         if not isinstance(o, dict): raise check.Refused("ops is a list of objects")
+        if o.get("op") == "anew": continue
+        his = o.pop("his_words", None) if isinstance(o, dict) else None
         if o.get("op") == "rename": raise check.Refused("the person names their projects themselves")
         o = {"reach": "option", **o} if o.get("op") == "rule.add" else dict(o); a = o.get("agent") if o.get("op") == "agent.add" else o.get("set") if o.get("op") == "agent.set" else None
         if isinstance(a, dict):
             if a.get("model") not in (None, "opus", "sonnet"): raise check.Refused("the model is opus or sonnet")
-            if o["op"] == "agent.add" and a.get("kind") != "tool": a = {"effort": "high", **a, "kind": "one", "hands": True}; o["agent"] = a
+            if "two_parts" in a or a.get("id") == structure.UPDATE: raise check.Refused("the agent's own part, and the box Update, are not yours to change")
+            if a.get("finds") == "send_back" or a.get("back"): raise check.Refused("nobody sends work back: every agent runs one time. A reviewer tells the person (finds tell_me)")
+            if a.get("model") == "opus" and not says(flows, name, branch, his): raise check.Refused("every agent is sonnet. opus only when the person says so for this agent: give their own words with it, copied exactly (his_words)")
+            if o["op"] == "agent.add" and a.get("kind") != "tool": a = {"effort": "high", "model": "sonnet", **a, "kind": "one", "hands": True, "two_parts": True}; o["agent"] = a
             if a.get("kind") == "crew": raise check.Refused("an agent is one model here (kind one)")
         out.append(o)
-    flows.ops(name, branch, out); o = FS.on(FS.read(name), branch); said = []
+    if again:
+        import flow_maker
+        if any(r.at_work() for r in list(flows.runs.values()) if r.d.get("skill") == name): raise check.Refused("a video of this project is at work: wait until it is done")
+        flow_maker.anew(name, lambda: out and flows.ops(name, branch, out))
+    else: flows.ops(name, branch, out)
+    o = FS.on(FS.read(name), branch); said = []
     if o["agents"] and all(a.get("hands") or a["kind"] == "tool" for a in o["agents"]): (m := hands.laid(o)) and flows.ops(name, branch, m)
     maker = {g for a in o["agents"] for s in a["steps"] for g in s["gives"]}; read = {x for a in o["agents"] for x in FS.all_reads(a)}
     said += [f"{r['name']}: nobody makes it, so the person is asked for it with every video" for r in o["resources"] if r["type"] == "variable" and r["id"] in read] + [f"{r['name']}: nobody makes and nobody reads it" for r in o["resources"] if r["id"] not in maker | read] + [f"{a['name']}: has no instructions yet" for a in o["agents"] if a["kind"] != "tool" and not a["instructions"].strip()]

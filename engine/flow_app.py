@@ -3,6 +3,7 @@
 import os, re, sys, json, glob, time, uuid, shutil, threading, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); sys.path.insert(0, HERE)
 import check, crew, diary, finds, library, safe, supplier, flow, flow_skill as FS, flow_work, flow_tools, flow_learn as FL, flow_grow, flow_maker, standing
+import own_skill
 from chat import program
 from edit import Edit
 from preview import Show
@@ -479,7 +480,9 @@ class Flows:
     def get(self, what, q):
         try:
             if what == "skills": return self.skills()
-            if what == "skill": s = FS.view(q.get("name", ""), q.get("branch")); [a.update(code=(flow_tools.found("TOOLS", a["tool"], s["name"]) or {}).get("about", "")) for a in s["agents"] if a["kind"] == "tool"]; return {"skill": s}
+            if what == "skill": s = FS.view(q.get("name", ""), q.get("branch")); [a.update(code=(flow_tools.found("TOOLS", a["tool"], s["name"]) or {}).get("about", "")) for a in s["agents"] if a["kind"] == "tool"]; [a.update(own=own_skill.view(s["name"], a["id"])) for a in s["agents"] if a.get("hands") and not a.get("rests")]; return {"skill": s}
+            if what == "building": import project_chat; return {"text": project_chat.building()}
+            if what == "skill/own": x = own_skill.version(own_skill.kept(FS.read(q.get("name", ""))["name"], q.get("agent", "")), int(q.get("v") or 0)); return {"text": x["text"] if x else ""}
             if what == "project": return self.project(q.get("name", ""))
             if what == "grow": return {**flow_grow.view(q.get("name", "")), "works": self.grower.works, "wrong": self.grower.wrong}
             if what == "grow/store": return {"text": flow_grow.readable(q.get("name", ""))}
@@ -539,6 +542,19 @@ class Flows:
             if what == "proposal": return self.proposal(name, str(a.get("id") or ""), a.get("do"))
             if what == "skill/chat": c = self.chat(name, branch, a.get("agent")); c.on = a.get("on"); F = [self.app.files[i] for i in a.get("files") or [] if i in self.app.files]; c.tell_it(str(text or ""), F) if not a.get("agent") else c.tell_it(str(text or "")); [self.app.files.pop(f["id"], None) for f in F]; return {"ok": True}
             if what == "skill/chat_stop": c = self.chat(name, branch, None); c.stop(); return {"ok": True}
+            if what == "skill/own":                                            # back to an earlier version of what an agent wrote for itself
+                n = FS.read(name)["name"]; i = str(a.get("agent") or "")
+                if i not in [x["id"] for x in FS.read(n)["agents"]]: raise check.Refused("there is no such agent in this workflow")
+                try: own_skill.back(n, i, a.get("v"))
+                except (ValueError, TypeError) as e: raise check.Refused(str(e))
+                self.told(n); return {"ok": True}
+            if what == "skill/update":                                         # the agents bring their skills up to date from the last video in which they worked
+                n = FS.read(name)["name"]
+                for v in sorted((v for v in self.videos() if v["skill"] == n and v["state"] == "finished"), key=lambda v: -os.path.getmtime(os.path.join(places.at(v["name"]), "flow.json"))):
+                    r = self.run(v["name"])
+                    if r.at_work(): raise check.Refused("they are at it")
+                    if r.not_yet(): r.up_to_date(); return {"ok": True, "video": r.name}
+                raise check.Refused("every agent's skill knows its last video already")
             if what == "skill/pick": return self.pick(name, branch, str(a.get("id") or ""), a.get("to"))
             if what == "skill/test": self.test(name, branch or FS.MAIN, str(a.get("agent") or ""), a.get("video")); return {"ok": True}
             if what == "video/new": return self.new_video(a, show=a.get("open") is not False)      # open: false = it is made and run, and what is open on the PC stays open (as from the phone); then no folder has to be chosen first

@@ -170,7 +170,9 @@ def spoken(a):
     if not a.get("text") or not a.get("voice"): raise No("voice needs text and voice (list: true gives the voices)")
     try: r = V.make(a["text"], a["voice"], a.get("style") or "", float(a.get("speed") or 1), video=ME.get("video") or f"chat of {ME.get('project')}", folder=os.path.join(folder(), "voice"), words=bool(a.get("words")))      # listening is slow: a trial take is only made
     except V.VoiceStopped as e: return say(f"No voice: {e}. Nothing was made; make none any other way.", bad=True)
-    if r["dollars"]: tools.app("spent", {"dollars": r["dollars"]})
+    if r["dollars"] and os.environ.get("HANDS_SPENT"):                         # called by an agent's own program (engine/own_skill.py): the step pays when it ends
+        with open(os.environ["HANDS_SPENT"], "a") as h: h.write(f"{r['dollars']}\n")
+    elif r["dollars"]: tools.app("spent", {"dollars": r["dollars"]})
     return say(f"{r['file']}\n  {r['length']} s" + ("\nThe same call with words: true gives the second of every word." if not a.get("words") else "\nWords: ") + " ".join(f"{w['w']}@{w['s']:.2f}" if "s" in w else str(w.get("w")) for w in r.get("words") or []) + (f"\nNot heard back: {' '.join(r['not_heard'])}" if r.get("not_heard") else ""))
 
 # ---------- watching ----------

@@ -2,8 +2,8 @@
 // comes to stand here to be looked at. Nobody adds, deletes or changes an agent or a resource by hand: whoever wants something else tells the chat.
 import { make } from "./menu.js";
 import { write } from "./chat.js";
-import { Graph, stackOf, stacksOf, stackRows, insideOf, modelName, helpersOf, resOf, agentOf, makerOf, givesOf, readsOf, legend } from "./graph.js";
-import type { Skill, Agent, Res } from "./graph.js";
+import { Graph, isUpdate, stackOf, stacksOf, stackRows, insideOf, modelName, helpersOf, resOf, agentOf, makerOf, givesOf, readsOf, legend } from "./graph.js";
+import type { Skill, Agent, Res, Version } from "./graph.js";
 import * as list from "./list.js";
 import { credits } from "./credits.js";
 
@@ -42,6 +42,27 @@ const agent = () => S && G.sel ? agentOf(S, G.sel) : undefined, resource = () =>
 function choose(id: string) { G.sel = id; G.paint(); box(); mode(); if (id) requestAnimationFrame(() => G.show(id)); }
 const tag = (id: string) => { const r = resOf(S!, id), t = make("button", `tag ${r?.type ?? ""}`, r?.name ?? id); t.onclick = () => choose(id); return t; }, who = (a: Agent) => { const t = make("button", "tag", a.name); t.onclick = () => choose(a.id); return t; };
 function kv(...L: ([string, ...(Node | string)[]] | null)[]) { const d = make("div", "kv"); for (const x of L) { if (!x || x.length < 2) continue; const [k, ...v] = x, c = make("div"); c.append(...v); d.append(make("div", "", k), c); } return d; }
+const heading = (t: string, ...more: Node[]) => { const d = make("div", "grp", t); d.append(...more); return d; }, day = (at: number) => new Date(at * 1000).toLocaleString("en", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false });
+/** a long text to read, over the page: the skill the chat builds with, or an earlier version of what an agent wrote */
+function sheet(title: string, t: string, ...more: Node[]) {
+  document.getElementById("sheet")?.remove(); const d = make("dialog") as HTMLDialogElement, h = make("div", "head"), x = make("button", "quiet", "×"), b = make("div", "body"); d.id = "sheet"; x.setAttribute("aria-label", "Close"); x.onclick = () => d.close(); d.onclose = () => d.remove(); h.append(make("b", "cut", title), make("span", "sp"), ...more, x); b.append(text(t)); d.append(h, b); document.body.append(d); d.showModal(); return d;
+}
+/** one line for each version of an agent's own part, newest first */
+function versions(a: Agent) {
+  const box = make("div", "versions");
+  for (const v of a.own?.versions ?? []) {
+    const d = make("div", `ver${v.v === a.own!.now ? " on" : ""}`), top = make("div", "vt"), go = make("button", "quiet", "Read") as HTMLButtonElement; d.dataset.v = String(v.v);
+    const back = (after?: () => void) => { const b = make("button", "quiet", "Go back to this") as HTMLButtonElement; b.onclick = async () => { b.disabled = true; const r = await post("flow/skill/own", { name, agent: a.id, v: v.v }); b.disabled = false; if (r?.ok) after?.(); }; return b; };
+    go.onclick = async () => { const r = await fetch(`/flow/skill/own?name=${encodeURIComponent(name)}&agent=${encodeURIComponent(a.id)}&v=${v.v}`).catch(() => null); if (r?.ok) { const s = sheet(`${a.name}, ${v.v ? `version ${v.v}` : "as it was before"}`, (await r.json()).text, ...(v.v === a.own!.now ? [] : [back(() => s.close())])); } };
+    top.append(make("b", "", v.v ? `Version ${v.v}` : "Before"), make("span", "faint", [v.video, day(v.at), v.steps ? `${v.steps} steps` : "", v.credits ? credits(v.credits) : "", v.program ? "with a program" : ""].filter(Boolean).join(" · ")), make("span", "sp"), ...(v.v === a.own!.now ? [make("span", "faint", "in use")] : [back()]), go); d.append(top); if (v.changed) d.append(text(v.changed)); box.append(d);
+  } return box;
+}
+/** the box Update: how far the skill of each agent is, and what changed last */
+function ofUpdate() {
+  const c = make("div", "cols one"), one = make("div"), b = make("button", "", "Update now") as HTMLButtonElement; b.id = "updateb"; b.onclick = async () => { b.disabled = true; const r = await post("flow/skill/update", { name }); b.disabled = false; if (r?.ok) say("The agents bring their skills up to date"); }; one.append(b);
+  for (const a of S!.agents.filter(a => a.hands && !a.rests)) { const v = a.own?.versions.find(x => x.v === a.own!.now) as Version | undefined, d = make("div", "ver"), top = make("div", "vt"); top.append(who(a), make("span", "faint", !v || !v.v ? a.two_parts ? "no part of its own yet" : "its skill is still in one piece" : [`version ${v.v}`, v.video, v.steps ? `${v.steps} steps` : "", v.credits ? credits(v.credits) : "", v.program ? "with a program" : ""].filter(Boolean).join(" · "))); d.append(top); if (v?.v && v.changed) d.append(text(v.changed)); one.append(d); }
+  c.append(one); return c;
+}
 const text = (t: string) => { const d = make("div", "skilltext"); write(d, t); return d; };
 function box() {
   const E = el("edit"), key = `${name}|${G?.sel ?? ""}`, at = E.dataset.of === key ? [...E.querySelectorAll<HTMLElement>(".cols > div")].map(d => d.scrollTop) : []; E.dataset.of = key; E.replaceChildren(); if (!S) return; const a = agent(), r = resource(), k = stack(), h = make("div", "head"), x = make("button", "quiet", "×"); x.setAttribute("aria-label", "Close"); x.id = "eclose"; x.onclick = () => choose("");
@@ -49,6 +70,7 @@ function box() {
   E.classList.toggle("small", !!r); E.querySelectorAll<HTMLElement>(".cols > div").forEach((d, i) => { d.scrollTop = at[i] ?? 0; });
 }
 function ofAgent(a: Agent) {
+  if (isUpdate(a)) return ofUpdate();
   const c = make("div", "cols agent"), one = make("div"), two = make("div"), none = (t: string) => make("span", "faint", t), fixed = a.fixed.filter(f => f.name !== "kit").map(f => make("span", "tag fixed", f.count > 1 ? `${f.name} (${f.count})` : f.name)), works = make("ol", "works1");
   for (const k of a.steps) { if (k.after) works.append(make("li", "after", `after you approved ${resOf(S!, k.after)?.name ?? ""}`)); for (const w of k.works) works.append(make("li", "", w)); if (k.inside?.length) works.append(insideOf(k)); }
   const back = S!.back.filter(b => b.from === a.id).map(b => agentOf(S!, b.to)).filter(x => !!x) as Agent[];
@@ -59,7 +81,8 @@ function ofAgent(a: Agent) {
     for (const p of a.pieces) { const d = make("div", "kitpiece"); d.append(make("b", "", p.name), make("span", "faint", p.about)); if (p.ready) { const i = make("img") as HTMLImageElement; i.alt = p.name; i.loading = "lazy"; i.src = `/thing?name=${encodeURIComponent(S!.name)}&of=piece&id=${encodeURIComponent(p.id)}&v=${busy.making ? round : 0}`; i.onclick = () => window.open(i.src); d.append(i); } else d.append(make("span", "faint wait", busy.making ? "being drawn" : "not drawn")); K.append(d); }
     two.append(K);
   }
-  two.append(make("div", "grp", a.kind === "tool" ? "What the code does" : "Skill")); two.append(a.instructions?.trim() ? text(a.instructions) : none(busy.making && a.kind !== "tool" ? "being written" : a.kind === "tool" ? a.code ?? "" : "not written yet")); if (a.rules?.length) { two.append(make("div", "grp", "Learnt rules")); for (const x of a.rules) two.append(make("p", "", x.text)); } c.append(one, two); return c;
+  const parts = !!a.hands && !a.rests; two.append(make("div", "grp", a.kind === "tool" ? "What the code does" : parts && a.two_parts ? "Yours: what the work is, and what you want" : "Skill")); two.append(a.instructions?.trim() ? text(a.instructions) : none(busy.making && a.kind !== "tool" ? "being written" : a.kind === "tool" ? a.code ?? "" : "not written yet")); if (a.rules?.length) { two.append(make("div", "grp", "Learnt rules")); for (const x of a.rules) two.append(make("p", "", x.text)); } c.append(one, two);
+  if (parts) { const o = a.own, three = make("div"); c.classList.add("three"); three.append(heading("Its own: how it does the work", ...(o?.now ? [make("span", "faint", ` ${o.text.length.toLocaleString("en")} of ${o.limit.toLocaleString("en")} letters`)] : []))); three.append(o?.now ? text(o.text) : none("written after its next video")); if (o?.versions.length) three.append(heading("What changed"), versions(a)); c.append(three); } return c;
 }
 function ofResource(r: Res) { const c = make("div", "cols two"), a = make("div"), b = make("div"), m = makerOf(S!, r.id), R = S!.agents.filter(x => !x.hidden && readsOf(x).includes(r.id)); a.append(kv(["What it is", r.about || make("span", "faint", "not said")], ["Kind", r.kind])); b.append(kv(m ? ["Made by", who(m)] : ["Given by", "you, for each video"], ["Read by", ...(R.length ? R.map(who) : [make("span", "faint", "nobody")])], r.gate ? ["Stops", `for your approval${r.off ? `; off since ${r.off.since}` : ""}`] : null)); c.append(a, b); return c; }
 
@@ -89,6 +112,7 @@ export function start(p: Post, note: (t: string) => void) {
   el("newvideo").onclick = () => S && void list.newVideo(S.name); el("trustb").onclick = async () => { if (await list.trust(name)) await open(name); };
   const n = el<HTMLInputElement>("sname"); n.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); n.blur(); } }; n.onchange = async () => { if (!S) return; const was = S.name, to = n.value.trim(); if (!to || to === was) { n.value = was; return; } const a = await post("flow/skill", { name: was, branch: "main", ops: [{ op: "rename", to }] }); if (!a?.ok) { n.value = was; say(a?.why ?? "Not renamed"); return; } name = a.skill.name; S = a.skill; await list.load(); list.go("skill", a.skill.name); };
   el("filesb").onclick = () => { if (S) location.hash = `files/${encodeURIComponent(S.name)}`; };
+  el("guideb").onclick = async () => { const r = await fetch("/flow/building").catch(() => null); if (r?.ok) sheet("How a workflow is built", (await r.json()).text); };
   el("legendb").onclick = () => { if (legendBox) { legendBox.remove(); legendBox = null; } else { legendBox = legend(G.skill); el("build").append(legendBox); } el("legendb").classList.toggle("on", !!legendBox); };
   el("talksend").onclick = () => void send(); el("talksay").onkeydown = e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); void send(); } }; el("talkstop").onclick = () => void post("flow/skill/chat_stop", { name });
   el("talkadd").onclick = () => pick.click(); pick.onchange = () => { void add([...pick.files ?? []]); pick.value = ""; };

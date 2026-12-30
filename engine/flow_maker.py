@@ -4,6 +4,7 @@
 #   what it knows: engine/kinds/maker/skill.md (general, for any kind of video) and form.md (how it is written down here), and the sounds and music the app owns
 #   code: checks the design and says what is wrong with it, lays the seats and the drawing out, refuses a skill that holds this one video, and sends it back to work while a skill or a piece is missing
 import json, os, re, shutil, threading, time
+import structure as S_, hands as H
 import check, diary, kit as K, places, safe, flow_skill as FS, skills as S
 HERE = os.path.dirname(os.path.abspath(__file__)); KIND = os.path.join(HERE, "kinds", "maker"); MODEL, EFFORT = "opus", "high"
 PART = 60_000                                                                  # letters of one answer of the tool found
@@ -51,7 +52,24 @@ def laid(R, A):
 def set_aside(name):
     q = places.project(name, places.EARLIER); os.makedirs(q, exist_ok=True); t, k = time.strftime("%Y-%m-%d %H.%M.%S"), 2; to = os.path.join(q, t + ".flow")
     while os.path.exists(to): to = os.path.join(q, f"{t} {k}.flow"); k += 1
-    shutil.copy2(FS.path(name), to); os.utime(to)
+    shutil.copy2(FS.path(name), to); os.utime(to); return to
+def workshops(name, file, back=False):
+    """the workshops of the agents in an earlier workflow (their own skills, programs, notes) lie beside it, or go back with it"""
+    here, there = places.project(name, places.CODE), os.path.splitext(file)[0] + " workshops"
+    a, b = (there, here) if back else (here, there); I = [x["id"] for x in (safe.read_json(file, {}) or {}).get("agents") or []]
+    for i in I:
+        if os.path.isdir(os.path.join(a, i)) and not os.path.exists(os.path.join(b, i)): os.makedirs(b, exist_ok=True); shutil.move(os.path.join(a, i), os.path.join(b, i))
+    if back and os.path.isdir(there) and not os.listdir(there): os.rmdir(there)
+def anew(name, build):
+    """the workflow is built again from scratch: the one of now lies whole among the earlier ones, with the workshops of its agents. build(): makes the new one; does it fail, everything stays as it was"""
+    to = set_aside(name)
+    def empty(d): d.update(resources=[], agents=[], branches={})
+    FS.change(name, empty, "laid aside, to be built again")
+    try: r = build()
+    except BaseException:
+        with FS._locked(name): shutil.copy2(to, FS.path(name)); os.remove(to)
+        raise
+    workshops(name, to); return r
 def bring_back(name, file):
     """an earlier workflow of the project becomes its workflow again; the one that stood is kept in its place"""
     f = os.path.join(places.project(name, places.EARLIER), os.path.basename(str(file))); o = safe.read_json(f)
@@ -60,9 +78,11 @@ def bring_back(name, file):
     n = {k: json.loads(json.dumps(o[k])) for k in ("resources", "agents")}; FS.no_circle(FS.check(FS.tidy(n)))
     with FS._locked(name):
         d = FS.read(name)
-        if d["agents"]: set_aside(name)
+        if d["agents"]:
+            was = set_aside(name)
+            if os.path.isdir(os.path.splitext(f)[0] + " workshops"): workshops(name, was)
         d.update(n); d["branches"] = o.get("branches") or {}; d["shape"] = o.get("shape") or d.get("shape") or FS.SHAPES[0]; d["made_from"] = o.get("made_from") or ""; FS.write(name, d, "an earlier workflow was brought back")
-    os.remove(f); renewed(name); return name                                    # it runs on the seats of today, with its own skills and kit
+    workshops(name, f, True); os.remove(f); renewed(name); return name                                    # it runs on the seats of today, with its own skills and kit
 def put(name, k):      # made_from: the video by its name, nothing else of it
     """the seats filled for a kind (k: engine/kit.py) in place of what stood in the project -> (its name, the date of its kit). The old one is kept in the project (Earlier workflows; the page Files brings it back)"""
     import seats, take_apart
@@ -100,7 +120,20 @@ def renewed(name):
 def renew(name):
     try: renewed(name) and print(f"workflow: {name} follows the app's newer seats", flush=True)
     except Exception as e: print("workflow: renew", name, repr(e), flush=True)              # one broken project does not stop the start
-def renew_all(): [renew(name) for name in FS.names()]
+def updated(name):
+    """a workflow of agents with all their tools, made before 30 December 2026: it gets the box Update, and nobody sends work back any more (engine/structure.py whole)"""
+    with FS._locked(name):
+        d = FS.read(name)
+        if not d.get("trusted") or not any(a.get("hands") for a in d["agents"]) or any(a["id"] == S_.UPDATE for a in d["agents"]): return False
+        S_.whole(d)
+        for m in H.laid(d):
+            if m["id"] == S_.UPDATE: u = next(a for a in d["agents"] if a["id"] == S_.UPDATE); u["x"], u["y"] = m["x"], m["y"]
+        FS.no_circle(FS.check(FS.tidy(d))); FS.write(name, d, "the box Update; every agent runs one time"); return True
+def renew_all():
+    for name in FS.names():
+        renew(name)
+        try: updated(name)
+        except Exception as e: print("workflow: updated", name, repr(e), flush=True)
 def own_words(a):
     """what only this one video has: its writing and its sentences, to find them in a skill"""
     c = a.d.get("code") or {}; T = [t["text"] for t in c.get("text") or []]; q = lambda s: re.findall(r"[\w']+", s.lower()); W = [q(w[0])[0] for w in (c.get("sound") or {}).get("words") or [] if q(w[0])]

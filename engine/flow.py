@@ -49,6 +49,7 @@ def moments_for(rows, a):
         if plain_agent(who) in me: out.setdefault(m, []).append(line)
     return out
 REACH = {"video": "", "when": "when", "fits": "option", "always": "always"}    # how far his note reaches -> the reach of the rule it becomes
+UPDATES = structure.UPDATE + ".0"                                             # the step of the box Update
 QUESTIONS = 2                                                                 # what one step may ask him, counted like the requests
 def pure(old, new):
     """is the new version only more of the same? Every line that was there is still there, word for word and in its order"""
@@ -208,7 +209,7 @@ class FlowRun:
             for x in self.r["requests"]:                                       # who asked, or who was asked, is gone
                 if x["state"] == "open" and (x["step"] not in keys or x["on"] not in self.Q or (x["to"] not in keys if x["to"] != "you" else not self.loose(x["on"]))): self.close(x, "no", "it is not in the workflow any more")
             if new_a: self.say("Video", f"The skill has grown since this video was finished: {', '.join(dict.fromkeys(new_a))}. This video stays as it is. To have it here too, run that agent again from here."); self.save()
-    def quiet(self, key): a = self.split(key)[0]; return bool(a.get("helps") or a.get("rests"))      # the run never begins it: a helper is called by others; a seat that rests waits for a model that is not there yet
+    def quiet(self, key): a = self.split(key)[0]; return bool(a.get("helps") or a.get("rests") or a["id"] == structure.UPDATE and a["kind"] == "tool")      # the box Update works when the video is finished (up_to_date). the run never begins it: a helper is called by others; a seat that rests waits for a model that is not there yet
     def step(self, key): i, n = key.rsplit(".", 1); return self.A[i]["steps"][int(n)]
     def split(self, key): i, n = key.rsplit(".", 1); return self.A[i], int(n)
     def needs(self, key): return self.N[key]
@@ -243,7 +244,7 @@ class FlowRun:
             E, whole = self.usually(); pick = lambda x, *K: {k: x[k] for k in K}
             return json.loads(json.dumps({"state": "finished" if self.d.get("old") else self.r["state"], "credits": round(sum(s["credits"] for s in self.S.values())), "parked": self.r["parked"], "word": self.r["word"], "off": self.r["off"], "expected": whole, "hold": self.held(),
                     "requests": [pick(x, "id", "step", "on", "to", "kind", "text", "offer", "state", "answer", "v", "at") for x in self.r["requests"]], "questions": [pick(x, "id", "step", "name", "text", "choices", "guess", "state", "answer", "at") for x in self.r["questions"]], "resources": {i: {"state": r["state"], "v": r["v"], "at": r.get("at") or 0, "notes": r["notes"]} for i, r in self.R.items()},
-                    "steps": {k: {**{x: s[x] for x in ("state", "mode", "now", "progress", "error")}, **{x: s[x] for x in ("said", "refused", "plan", "unused", "models") if s.get(x)}, "credits": round(s["credits"]), "seconds": round(s["seconds"] + (time.time() - s["t0"] if s["state"] == "working" and s.get("t0") else 0)), "waits": s.get("waits"), "over": s.get("over") or "", "expected": E.get(k)} for k, s in self.S.items()},
+                    "steps": {k: {**{x: s[x] for x in ("state", "mode", "now", "progress", "error")}, **{x: s[x] for x in ("said", "refused", "plan", "unused", "models", "program") if s.get(x)}, **({"due": self.not_yet()} if k == UPDATES else {}), "credits": round(s["credits"]), "seconds": round(s["seconds"] + (time.time() - s["t0"] if s["state"] == "working" and s.get("t0") else 0)), "waits": s.get("waits"), "over": s.get("over") or "", "expected": E.get(k)} for k, s in self.S.items()},
                     "notes": [{"reach": "video", "when": "", **{k: v for k, v in x.items() if k not in ("reason", "from", "yes")}} for x in self.r["notes"]], "back": (self.r["backs"] or [None])[0], "says": [{k: x.get(k) for k in ("id", "who", "text", "ask", "done", "at")} for x in self.r["says"]], **({"wrong": self.wrong} if self.wrong else {})}))
     def tell(self, now=False):
         """at most about three times a second; the last state always goes out"""
@@ -267,7 +268,7 @@ class FlowRun:
         if st != "running": return st
         if any(r["state"] in ("approval", "give") for r in self.R.values()) or self.r["hold"] or any(x["state"] == "open" for x in self.r["questions"]): return "waits"
         if any(s["state"] == "working" for s in self.S.values()): return "working"
-        return "failed" if any(s["state"] == "failed" for s in self.S.values()) else "working"
+        return "failed" if any(s["state"] == "failed" for k, s in self.S.items() if k != UPDATES) else "working"
     def at_work(self): return any(s["state"] == "working" for s in self.S.values())
     # ---------- the graph ----------
     def downstream(self, rids):
@@ -309,7 +310,7 @@ class FlowRun:
     def stop(self, why="You stopped it."):
         """why: kept with the time, for the phone (engine/phone_app.py)"""
         with self.lock:
-            if self.r["state"] != "running" and not (self.r["state"] == "parked" and self.at_work()): return
+            if self.r["state"] != "running" and not (self.r["state"] in ("parked", "finished") and self.at_work()): return
             if self.r["state"] == "running": self.r["state"] = "stopped"; self.r["halted"] = {"at": round(time.time(), 2), "why": why}
             for k in list(self.S): self.halt_job(k); self.put_back(k)
             self.changed()
@@ -490,8 +491,37 @@ class FlowRun:
         for x in list(self.r["sent"]):
             who, to = x.split(">", 1)
             if which(who, to.split(",")): del self.r["sent"][x]
+    # ---------- the box Update: after the end of the video each agent brings its own skill up to date (engine/own_skill.py) ----------
+    def not_yet(self):
+        """the names of the agents whose skill does not know this video yet"""
+        import own_skill; return [self.A[i]["name"] for i in own_skill.due(self)]
+    def up_to_date(self):
+        """begins it, when somebody worked since the last time. The video is finished meanwhile and can be looked at; a note of his starts nothing twice: who works again learns again afterwards"""
+        import own_skill
+        with self.lock:
+            L = own_skill.due(self); s = self.S.get(UPDATES)
+            if not L or not s or s["state"] == "working" or self.wrong or self.d.get("testing") or self.d.get("old"): return
+            s.pop("unused", None); job = Job(self, self.A[structure.UPDATE], 0, "", {}, {}, 1); s.update(prev="done", state="working", mode="", now="", progress=0, error="", t0=time.time(), job=job.id, ran=True, waits=None); self.jobs[UPDATES] = job; self.changed()
+        def go():
+            why, limit = {}, None
+            try:
+                with safe.working_for(job): why = own_skill.work(self, job, L)
+            except Stopped: return self.dropped(UPDATES, job)
+            except safe.LimitReached as e: limit = e
+            except Exception as e:
+                if job.halt.is_set(): return self.dropped(UPDATES, job)
+                import traceback; traceback.print_exc(); why = {"": str(e)[:300]}
+            finally: self.ending.discard(job)
+            with self.lock:
+                if not self.mine(UPDATES, job): return
+                self.jobs.pop(UPDATES, None); t = "; ".join(f"{self.A[i]['name']}: {w}" if i in self.A else w for i, w in why.items()) or (f"the usage limit of your plan is reached" if limit else ""); s = self.S[UPDATES]
+                s.update(state="failed" if t else "done", error=t[:600], now="", progress=0 if t else 1, job=None, seconds=round(s["seconds"] + time.time() - s["t0"], 1), t0=None); s.pop("prev", None); self.r["state"] == "running" and self.pump(); self.changed()
+            if limit: T = threading.Timer(max(60, (limit.at or time.time() + 1700) - time.time() + 90), lambda: getattr(self, "let_go", False) or self.up_to_date()); T.daemon = True; T.start()
+            elif not why: self.up_to_date()                                    # somebody worked on a note of his meanwhile
+        threading.Thread(target=go, daemon=True).start()
     def again(self, agent):
         """this agent's work once more from its first step; what comes after it adjusts"""
+        if agent == structure.UPDATE: return self.up_to_date()
         with self.lock:
             self.open(); a = self.A.get(agent)
             if not a: raise Refused("there is no such agent in this workflow")
@@ -519,6 +549,7 @@ class FlowRun:
             self.count_anew(lambda who, steps: who == agent or any(k in keys for k in steps), keys); self.wake()
     def go_on(self, agent=None):
         """an agent that broke starts again; without an agent: on past the ceiling"""
+        if agent == structure.UPDATE: return self.up_to_date()
         with self.lock:
             self.open()
             if not agent:
@@ -538,7 +569,7 @@ class FlowRun:
         return self.usual
     def dear(self, k, coming=0):
         """after each payment, and before one whose price is known: is it far above what is usual?"""
-        s = self.S[k]; e = 0 if self.split(k)[0].get("hands") else (self.usually()[0].get(k) or {}).get("credits") or 0; N = self.numbers; c = s["credits"] + coming; name = self.split(k)[0]["name"]; whole = sum(x["credits"] for x in self.S.values()) + coming; top = self.r.get("limit") or N["video"]
+        s = self.S[k]; e = 0 if self.split(k)[0].get("hands") or k == UPDATES else (self.usually()[0].get(k) or {}).get("credits") or 0; N = self.numbers; c = s["credits"] + coming; name = self.split(k)[0]["name"]; whole = sum(x["credits"] for x in self.S.values()) + coming; top = self.r.get("limit") or N["video"]
         if e and s["credits"] > N["warn"] * e and not s.get("over"): s["over"] = "warn"; self.say(name, f"I have taken {round(s['credits']):,} credits; usually it is about {round(e):,}. The work goes on.", news="credits", to=self.split(k)[0]["id"])
         if self.r["hold"]: return
         late = lambda J: not coming and any(j.landing for j in J)              # paid before he said Go on, and only now counted: he was told of it ("what is at work is finished, and still costs"), so it does not stop the work a second time
@@ -884,6 +915,8 @@ class FlowRun:
                     if (job.mode == "request" or job.follow and "change" not in job.follow) and pure(old, c): r.setdefault("plus", []).append(r["v"]); grew.append(g)
             del self.jobs[k]; s.update(state="done", now="", progress=1, job=None, used=job.used, ran=True, seconds=round(s["seconds"] + time.time() - s["t0"], 1), t0=None, tries=0); s.pop("held", None); s.pop("prev", None); s.pop("half", None); asks = []
             if said: s["said"] = said                                          # its closing words, kept with the step
+            if out.get("program"): s["program"] = out["program"]               # what its own program did or could not do (engine/own_skill.py)
+            if not out.get("by_program"): s["worked"] = round(time.time(), 2)  # a model worked: there is something to learn from
             for t, yes in (out.get("used") or {}).items(): u = self.r["used"].setdefault(job.agent["id"], {}); u[t] = bool(u.get(t) or yes)
             if out.get("issues") is not None and job.agent["finds"] and not job.passes: self.r["looked"][job.agent["id"]] = bool(self.r["looked"].get(job.agent["id"]) or any(isinstance(x, dict) and str(x.get("problem") or "").strip() for x in out["issues"]))
             sent = bool(out.get("issues") is not None and job.agent["finds"] and not job.passes and self.found(k, job, out["issues"], said))      # first what it found: nothing is asked of the owner while work goes back
@@ -1024,12 +1057,13 @@ class FlowRun:
         self.say(a["name"], (said + "\n" if said else "") + (f"Your note went to {', '.join(dict.fromkeys(sent))}." if sent else "I found nobody whose work this note is about. Click the thing it is about and write it there."))
     def settle(self):
         """is it finished?"""
-        Z = self.r["asleep"]; S = {k: s for k, s in self.S.items() if k not in Z}; R = {i: r for i, r in self.R.items() if i not in Z}
+        Z = self.r["asleep"]; S = {k: s for k, s in self.S.items() if k not in Z and k != UPDATES}; R = {i: r for i, r in self.R.items() if i not in Z}
         left = [k for k in self.order() if k in S and S[k]["state"] == "left"]
         if self.r["hold"] and any((s.get("pend") or {}).get("notes") for s in S.values()): return      # his note waits at the ceiling: that is not the end
         if S and all(s["state"] in ("done", "left") for s in S.values()) and all(r["state"] == "ready" or r["state"] == "empty" and (self.loose(i) or (m_ := "{}.{}".format(*self.maker_of[i])) in left or self.quiet(m_)) for i, r in R.items()):
-            self.r["hold"] = None; self.answered("ceiling", None); self.record(); self.r["state"] = "finished"; self.r["ended"] = True; self.r["backs"] = []; self.r["sent"].clear(); self.r["mending"].clear(); last = self.order()[-1]; self.say("Video", "The video ends here, as you chose. Left out: " + ", ".join(dict.fromkeys(self.split(k)[0]["name"] for k in left)) + ".", news="finished") if left else self.say(self.split(last)[0]["name"], "The video is finished. To change something, click what it is about (a resource, an agent or a moment on the timeline) and write your note.", news="finished")
+            self.r["hold"] = None; self.answered("ceiling", None); self.record(); self.r["state"] = "finished"; self.r["ended"] = True; self.r["backs"] = []; self.r["sent"].clear(); self.r["mending"].clear(); last = [k for k in self.order() if not self.quiet(k)][-1]; self.say("Video", "The video ends here, as you chose. Left out: " + ", ".join(dict.fromkeys(self.split(k)[0]["name"] for k in left)) + ".", news="finished") if left else self.say(self.split(last)[0]["name"], "The video is finished. To change something, click what it is about (a resource, an agent or a moment on the timeline) and write your note.", news="finished")
             threading.Thread(target=self.rest, daemon=True).start()
+            if self.not_yet(): threading.Timer(.5, self.up_to_date).start()    # by itself, for now (his word)
         elif S and not self.wrong and not self.r["hold"] and not any(s["state"] in ("working", "failed") or s["state"] == "waits" and s["waits"]["for"] != "request" for s in S.values()) and not any(r["state"] in ("approval", "give") for r in R.values()):      # nobody works, nobody is asked, and it is not finished: that is never left without a word
             T = [f"- {self.split(k)[0]['name']} waits for {', '.join(L)}" for k in self.order() if k in S and S[k]["state"] != "done" and (L := [self.Q[x]["name"] for x in self.needs(k) if not self.settled(x)])]
             self.r["state"] = "stopped"; self.say("Video", "The work cannot go on: what is left waits for each other.\n" + "\n".join(T[:12]) + "\nChange the drawing of the skill, then press Run.", news="stuck")

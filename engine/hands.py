@@ -66,20 +66,18 @@ def helping(job):
     return "\n\n" + text_of("helpers.md").format(helpers=n.get(other(job.agent), other(job.agent)), own=n.get(job.agent["model"], job.agent["model"]), now=text_of("helpers has.md" if there else "helpers new.md").format(guide=_p(f)))
 def told(job):
     """what it kept from the videos before, and what he gave to learn from -> [text]"""
-    d = workshop(job.run.d.get("skill") or "", job.agent["id"]); out = []; f = os.path.join(d, LEARNED)
-    if os.path.isfile(f) and (t := open(f, encoding="utf-8", errors="replace").read().strip()): out.append("WHAT YOU LEARNED IN THE VIDEOS BEFORE (your own notes)\n" + t[:40000])
+    import own_skill; d = workshop(job.run.d.get("skill") or "", job.agent["id"]); out = own_skill.told(job.run.d.get("skill") or "", job.agent["id"])
     V = [f"- {q['name']}: {f}" for i, q in job.run.Q.items() if q["type"] == "variable" and (job.run.R.get(i) or {}).get("v") for f in (job.run.load_content(i, job.run.R[i]["v"]) or {}).get("files") or []]
     if V: out.append("THE FILES GIVEN FOR THIS VIDEO\n" + "\n".join(V))
     import project_chat; G = project_chat.files_given(job.run.d.get("skill") or "")
     if G: out.append("WHAT THE PERSON GAVE THE PROJECT TO LEARN FROM (watch it with watch_video, compare your own with compare_videos; never use a piece of it in the video)\n" + "\n".join(f"- {f}" for f in G))
-    F = [n + ("/" if os.path.isdir(os.path.join(d, n)) else "") for n in sorted(os.listdir(d)) if n != LEARNED]
+    F = [n + ("/" if os.path.isdir(os.path.join(d, n)) else "") for n in sorted(os.listdir(d)) if n not in (LEARNED, own_skill.FILE)]
     if F: out.append(f"IN YOUR WORKSHOP ({_p(d)})\n" + "\n".join(f"- {n}" for n in F[:80]))
     return out
 def unlearned(job, began):
-    """it gave its work and wrote nothing down for the next video, or not what its helpers on another model could do -> what it is asked, or None"""
+    """it gave its work and did not write down what its helpers on another model could do -> what it is asked, or None. (What it learned itself it writes after the video: engine/own_skill.py)"""
     new = lambda f: os.path.isfile(f) and os.path.getmtime(f) >= began - 1
-    f = os.path.join(workshop(job.run.d.get("skill") or "", job.agent["id"]), LEARNED); lacks = []
-    if not new(f): lacks.append(f"write into {_p(f)} what will make the next video better or faster (what worked, with the exact way; what did not; where things lie). Short. Programs you will need again: put them into your workshop too")
+    lacks = []
     if other(job.agent) and not new(r := os.path.join(folder(job.run, job.agent["id"]), RECORD)): lacks.append(f"write {_p(r)}, a line for each piece of this work: which piece, who made it in the end, how many tries, what was wrong, why a helper could not when it could not, and which pieces you kept for yourself and why")
     if not lacks: return None
     return f"Your work is taken, change nothing in it any more. {'One thing is' if len(lacks) == 1 else 'Two things are'} missing: {'. Then '.join(lacks)}. Then answer with the one word: written"
@@ -133,11 +131,11 @@ def given(job, g, t):
 def names_file(q): return {"video": "a line `file: <path of the mp4>`, then what is in it", "change": "a line for each piece, `piece: <file> | from <second> | to <second>` or `sound: <file> | from <second>`, then what you did", "sound": "a line `file: <path>`, then what is in it"}.get(q["kind"], "its words; a file that belongs to it in a line `file: <path>`")
 
 # ---------- the drawing, laid out by code: whoever builds a workflow says only what reads what ----------
-CARD, PILL, GAP, GATE = 172, 150, 40, 43
+CARD, PILL, GAP, GATE = 172, 150, 40, 43; code_ = structure.code
 def laid(o):
     """places for every agent and resource of a drawing {resources, agents}: from left to right in the order of the work; what nobody reads hangs above its agent -> [op move]"""
-    byc = {g for a in o["agents"] if a.get("hidden") for g in structure.gives(a)}; apart = [a for a in o["agents"] if not a.get("hidden") and a["reads"] and all(x in byc for x in a["reads"])]; out = {x for a in apart for x in [*a["reads"], *structure.gives(a)]} | byc      # outside of the workflow: the finished video and who looks at it
-    A = {a["id"]: a for a in o["agents"] if not a.get("hidden") and a not in apart}; R = {r["id"]: r for r in o["resources"] if r["id"] not in out}; reads = {i: [x for s in a["steps"] for x in (s.get("reads") or a["reads"])] + a.get("waits", []) for i, a in A.items()}; gives = {i: [g for s in a["steps"] for g in s["gives"] if g in R] for i, a in A.items()}; maker = {g: i for i, L in gives.items() for g in L}; read = {x for L in reads.values() for x in L}
+    byc = {g for a in o["agents"] if a.get("hidden") for g in structure.gives(a)}; after = [a for a in o["agents"] if a["id"] == structure.UPDATE and code_(a)]; apart = [a for a in o["agents"] if not a.get("hidden") and a["reads"] and all(x in byc for x in a["reads"])]; out = {x for a in apart for x in [*a["reads"], *structure.gives(a)]} | byc      # outside of the workflow: the finished video and who looks at it
+    A = {a["id"]: a for a in o["agents"] if not a.get("hidden") and a not in apart and a not in after}; R = {r["id"]: r for r in o["resources"] if r["id"] not in out}; reads = {i: [x for s in a["steps"] for x in (s.get("reads") or a["reads"])] + a.get("waits", []) for i, a in A.items()}; gives = {i: [g for s in a["steps"] for g in s["gives"] if g in R] for i, a in A.items()}; maker = {g: i for i, L in gives.items() for g in L}; read = {x for L in reads.values() for x in L}
     col = {}
     def depth(i, seen=()):
         if i not in col: col[i] = max([1 + depth(maker[x], (*seen, i)) for x in reads[i] if x in maker and maker[x] != i and maker[x] not in seen], default=0)
@@ -160,4 +158,5 @@ def laid(o):
     x, y = max([p[0] for p in P.values()], default=0) + PILL - CARD, max([p[1] for p in P.values()], default=0) + 190
     for a in apart: P[a["id"]] = (x, y); P.update({r: (x - GAP - PILL, y + 42 * n) for n, r in enumerate(a["reads"])}, **{g: (x + (CARD - PILL) / 2, y + 88 + 42 * n) for n, g in enumerate(structure.gives(a))}); y += 190
     if not apart: P.update({g: (x, y + 42 * n) for n, g in enumerate(sorted(byc))})
+    for a in after: P[a["id"]] = (max([p[0] for p in P.values()], default=0) + PILL + GAP, y - 190 if apart else y)      # the box Update: at the end, beside the final review, connected to nothing
     top = 60 - min([y for _, y in P.values()], default=0); return [{"op": "move", "id": i, "x": round(x), "y": round(y + top)} for i, (x, y) in P.items()]

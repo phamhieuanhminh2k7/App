@@ -513,7 +513,7 @@ class Maker:
         def heard(o):
             job = at["job"]
             if at["w"] is not None: self.settle(job, at["w"])                  # paid message by message: what it had used is counted also when it is stopped, and is in the file when the app dies
-            if o.get("type") == "system" and o.get("subtype") == "init" and hands.of(a) and o.get("session_id"):      # its talk is known by the app, so it can go on in it
+            if o.get("type") == "system" and o.get("subtype") == "init" and hands.of(a) and o.get("session_id") and not getattr(job, "learns", False):      # its talk is known by the app, so it can go on in it
                 with job.run.lock: job.run.d.setdefault("talks", {})[a["id"]] = o["session_id"]; job.run.save_soon()
             if o.get("type") != "assistant" or job.halt.is_set(): return
             from chat import in_words
@@ -576,11 +576,24 @@ class Maker:
         import flow_tools as T
         run, a = job.run, job.agent; why = T.nothing(job)
         if why: return {**{g: content(why) for g in job.gives if not job.earlier(g)}, "said": why, **({"issues": []} if judging(job) else {})}
+        prog = None
+        if hands.of(a) and not judging(job):                                   # what is always the same its own program does; does all fit, no model is called (engine/own_skill.py)
+            import own_skill; r = own_skill.ran(job) if self.spec is None or os.environ.get("OWN_PROGRAMS") else None
+            if r:
+                got, prog = r
+                if got is not None:
+                    try:
+                        out, _, _ = read(job, got, True); no = hands.lacking(job, out)
+                        if not no: return {**{g: hands.given(job, g, t) for g, t in out.items()}, "said": "Its own program did all of it; no model was called.", "program": "did all of it", "by_program": True}
+                    except (BadAnswer, Broke) as e: no = str(e)
+                    prog += f"\nCode did not take its answer: {no}"
         tools = self.tools_of(job); mine = system(a, run.d.get("skill"), notes_here(run))
         with self.guard: s = self.open.get(a["id"])
         if s and (a.get("fresh") and not job.answers or not self.alive(s["w"]) or s["tools"] != tools or s["prompt"] != mine): self.shut(a["id"]); s = None
         if hands.of(a): mine += "\n\n" + hands.frame(job); job.goes_on = None if s or a.get("fresh") else hands.talk_of(run, a["id"])      # broken off, a note, an adjusting: it goes on in the talk it had
-        text, pics = message(job, s["seen"] if s else None, tools); long = 0 if hands.of(a) else len(mine)
+        text, pics = message(job, s["seen"] if s else None, tools)
+        if prog: text = f"YOUR OWN PROGRAM WORKED BEFORE YOU, AND NOT ALL OF IT FITS. It wrote into {hands._p(os.path.join(hands.folder(run, a['id']), 'program'))} (answer.txt there, if it gave one). What it did, stands: do only what is missing, and give the whole answer.\nIt said:\n{prog}\n\n" + text
+        long = 0 if hands.of(a) else len(mine)
         if not s:
             prompt = None
             if long > 24000: prompt = "Your instructions are the first part of the first message." + FRAME.format(name=a["name"], skill=run.d.get("skill")); text = "YOUR INSTRUCTIONS\n" + mine + "\n\n" + text      # Windows: a command line has an end
@@ -601,6 +614,7 @@ class Maker:
         res = {g: hands.given(job, g, t) if hands.of(a) else content(t, none=self.asks_nothing(run, g, t)) for g, t in out.items()}; res.update({g: content(readable(issues, said), data={"waiting": True}) for g in (lacks(job, out) if judging(job) else [])}); res.update(self.by_code(job, readable(issues, said) if judging(job) else "" if texts_of(job) else answer))
         res["said"] = said or ("" if texts_of(job) else answer)
         if judging(job): res["issues"] = issues
+        if prog: res["program"] = prog[-600:]
         return {**res, **besides}
     def mender(self, job):
         """the cheaper model that may do this small correction, or None: the agent itself. Not when the last one was the cheaper model's and it came back"""

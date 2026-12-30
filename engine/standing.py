@@ -24,7 +24,7 @@ def state(run, open_=True, old=False):
     """run: the run as flow.json keeps it (FlowRun.r)"""
     return "finished" if old else flow.FlowRun.status(_Kept(_run(run, open_)))
 def at_work(run, open_=True): return any(s.get("state") == "working" for s in (_run(run, open_).get("steps") or {}).values())
-def can_stop(run, open_=True): r = _run(run, open_); return r["state"] == "running" or r["state"] == "parked" and at_work(run, open_)      # what FlowRun.stop can end
+def can_stop(run, open_=True): r = _run(run, open_); return r["state"] == "running" or r["state"] in ("parked", "finished") and at_work(run, open_)      # what FlowRun.stop can end
 def counts(x):
     """does this item of the inbox (Phone.inbox) wait for him?"""
     return bool(x["open"] and x["kind"] != "told" and not x.get("aside"))

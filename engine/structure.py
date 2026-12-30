@@ -2,8 +2,8 @@
 # NOBODY REWORDS IT, shortens it or "simplifies" it, whoever builds on this app: Claude drifted away from it in several builds. If something seems to collide with it, ask him first. tools/test_structure.py holds his words
 # and this file against each other. wrong() below refuses a workflow that breaks it: when it is built or changed (engine/flow_skill.py apply, new, write of a drawing) and when a video is started (engine/flow.py start).
 # So that it can be kept, code puts the video together (engine/together.py): a hidden step is added here, nobody has to think of it.
-import copy, os
-HERE = os.path.dirname(os.path.abspath(__file__)); FILE = os.path.join(HERE, "kinds", "structure.md"); BOX, FILM, VIDEO, TOOL = "assignments", "code_puts_it_together", "video", "film_together"
+import copy, os, re
+HERE = os.path.dirname(os.path.abspath(__file__)); FILE = os.path.join(HERE, "kinds", "structure.md"); BOX, FILM, VIDEO, TOOL, UPDATE = "assignments", "code_puts_it_together", "video", "film_together", "update"
 def law():
     with open(FILE, encoding="utf-8") as f: return f.read().strip()
 reads = lambda a: list(dict.fromkeys(x for s in a["steps"] for x in (s.get("reads") or a["reads"])))
@@ -59,6 +59,11 @@ def whole(o):
     """the drawing with what code does by itself: the hidden step that puts the video together, always reading exactly the changes, logs and voices there are now -> the same drawing, changed"""
     if not any(a.get("hands") for a in o["agents"]) or any((s.get("tool") or a.get("tool") or "") == "seat_film" for a in o["agents"] for s in a["steps"]): return o
     M = makers(o); K = {r["id"]: r["kind"] for r in o["resources"]}; o["agents"] = [a for a in o["agents"] if not (code(a) and a.get("tool") == TOOL)]
+    for a in o["agents"]:                                                      # an agent runs one time for a video (his word, 30 December 2026): a reviewer tells what it saw, nobody sends work back
+        if a.get("hands") and (a.get("finds") == "send_back" or a.get("back")): a["finds"], a["back"] = "tell_me" if a.get("finds") else None, []; a["steps"] = [{**s, "works": [w for w in s["works"] if not re.search(r"\bback\b", w, re.I)] or ["what does not fit together"]} for s in a["steps"]]
+    if M and BOX in K and not any(a["id"] == UPDATE for a in o["agents"]):      # the box at the end, connected to nothing (engine/own_skill.py). It gives nothing, so nothing waits for it
+        import flow_skill as FS
+        o["agents"].append({"id": UPDATE, **FS.agent({"name": "Update", "about": "After the end of a video each agent brings its own skill up to date.", "kind": "tool", "tool": UPDATE, "made_with": "Each agent itself", "reads": [], "steps": [{"works": ["skills up to date"], "gives": []}]}), "x": max([a["x"] for a in o["agents"]] or [0]), "y": max([a["y"] for a in o["agents"]] or [0]) + 150})
     if not M or BOX not in K: return o
     import flow_skill as FS
     made = {g for a in o["agents"] for g in gives(a)}; R = {r["id"]: r for r in o["resources"]}
