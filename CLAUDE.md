@@ -1,7 +1,7 @@
 # The video app (`D:\App`)
 
 Read this instead of reading the app. Keep it current: when you change something it describes, change the line here in the
-same piece of work, and move the date. Last brought up to date: 2026-12-30, night (THE SIMPLE VERSION: a project begins as a blank page with a chat; everything is built by talking to it; every agent has all its tools;
+same piece of work, and move the date. Last brought up to date: 2026-12-30, evening (one skill builds every workflow; every agent writes its own part of its skill after each video; every agent runs one time. Before: THE SIMPLE VERSION: a project begins as a blank page with a chat; everything is built by talking to it; every agent has all its tools;
 nobody draws, what a video needs is searched online and downloaded; the final reviewer's seat rests until GPT Astra is there; the voice key lies in the app's memory). Lines about days before that tell of the app as it was then: a path in them that begins with `skills\`, `projects\` or `cache\` is an OLD one (see "Where things lie").
 
 The owner is not a programmer: plain words, short, results as pictures. He designs the app; discuss before big building.
@@ -80,7 +80,7 @@ The owner's app for making videos with agents, on this PC (a Python server and p
   (`research\night of roles\engine functions\REPORT.md`).
 - **A gate** on a resource: the agent's work stops there for the owner's approval; what reads it comes after.
 - **A note** of the owner goes to the agent that made the thing; it keeps its work and changes only what the note touches;
-  the new version waits for approval; the agents after it adjust without redoing. A reviewer may send work back by itself,
+  the new version waits for approval; the agents after it adjust without redoing. In workflows of before a reviewer may send work back by itself,
   also after his yes (twice at most); what he had approved after a note and that changes then waits for his yes again.
 - Nothing asks before it spends credits. Money on screen is credits (1000 = 1 dollar).
 
@@ -92,15 +92,26 @@ The owner's app for making videos with agents, on this PC (a Python server and p
 - It stands ONCE in the app: `engine/kinds/structure.md`. The chat that builds workflows gets it from there word for word; `tools/test_structure.py` holds his words against it. Never write it anew in another text, never adapt that check. If something seems to collide with it, ask him before you build.
 - **The app refuses a workflow that breaks it**, whoever built it (`engine/structure.py` `wrong`): when it is made or changed (`flow_skill.apply`, `new`) and when a video is started (`flow.py start`). It says which line is wrong.
 - **Code puts the video together** (`engine/together.py`, a hidden step the app adds by itself), so no agent needs another agent's video. An agent gives its change as lines `piece: <file> | from | to | x | y | w` and `sound: <file> | from | db`; the Assignments may hold the same lines for what lies under everything (the cut recording). The voice is laid by itself. Who reads another's log lies on top of it; of agents working side by side the see-through pieces lie over the whole pictures; what the Assignments lay is not laid again when an agent names it once more. After each agent he sees the video as it stands with its change.
+- **EVERY AGENT RUNS ONE TIME for a video** (his word, 30 December 2026: "If it makes a mistake, the problem belongs to the prompt, the Allocator or something else"). No reviewer sends work back: the workflow reviewer only tells (`finds: "tell_me"`); `structure.whole` turns `send_back` of agents with all their tools into it. His own notes still reach the agent. What broke off technically goes on, and a missing `file:` line is asked for once.
+- **The box "Update"** stands at the end, connected to nothing (`structure.UPDATE`; in a run the step `update.0`): see "Agents build their own skills".
 - **What hangs is ended by the app** (`engine/hangs.py`): nothing an agent starts waits for input; a program that does nothing at all for 3 minutes while the agent waits for it is ended (number 124, `ended by the app.txt` in its folder); a model silent for 15 minutes is begun again and goes on in its talk. Checks: `test_hangs.py`, with programs that really hang.
 - An agent's workshop belongs to one video at a time: the same agent of a second video waits (`hands.alone`).
+
+## Agents build their own skills (his word, 30 December 2026; `for the builders/notes/REPORT 10, AGENTS BUILD THEIR OWN SKILLS.md`)
+- **Nobody writes a workflow or an agent's skill by hand any more, no builder either.** The chat of the project builds, with ONE skill: `engine\kinds\hands\building a workflow.md` (button "How it builds" above the chat). To change how workflows are built, change that text; to change a workflow, tell its chat.
+- It takes **Sonnet for every agent**; Opus only when his own words for that agent are given with it (`his_words`, checked against the talk by `project_chat.says`). `{"op": "anew"}` builds from scratch: the old workflow with its workshops goes among the earlier ones (`flow_maker.anew`, `bring_back`).
+- **A skill has two parts** (`two_parts` on the agent): HIS (instructions and rules: what the work is, what he wants), closed to the agent; ITS OWN (`Code\<agent>\skill.json`, at most 10,000 letters, every version kept), which it writes whole after each video. `engine\own_skill.py`; texts: `kinds\hands\update.md`, `update first.md`.
+- **After the end of a video** (and after a note of his) each agent that worked is asked by itself, in a NEW talk, with its steps, seconds and credits counted by code out of its old talk (`own_skill.did`). An older skill in one piece is parted once: his sentences stay word for word, code compares them; version 0 is the skill as it was.
+- **What was the same in two videos becomes one program**, `Code\<agent>\work.py`: code runs it first (`own_skill.ran`); ends it with 0, no model is called; with 1, the agent is called with its words. It is taken only when it ran after its last change.
+- On the page: the agent's card has both parts, "What changed" after each video, Read, Go back to this; the box Update lists all agents and has "Update now". Routes: `skill/own`, `skill/update`, `building`.
+- Check: `python tools\test_own_skill.py` (37).
 
 ## 29 December 2026, night: THE SIMPLE VERSION (his words: "simple, makes a video and runs smoothly"; `for the builders/notes/REPORT 7, THE SIMPLE VERSION.md`)
 **Where something would make the app more complicated, choose the simpler way.** No Haiku anywhere for now, no stage where one Opus does the whole job, nobody edits agents or resources by hand: the drawing is to look at.
 - **A project begins as a blank page, the chat at its side** (`preview\skill.ts`). He sends it several files and videos at once and says what to learn from which, and what to do first; the chat builds the workflow. Nothing of a video being analysed is shown any more.
 - **The chat** is `engine\project_chat.py` (Opus, high), its text `engine\kinds\hands\chat.md`: a whole Claude Code with all its tools, in a folder of its own in the app's memory (`flow chats\<project>\main\_skill\desk`). What he sends lies beside it (`given\`): no part of the project, not in its size, not exported, kept. The agents may watch it too (`hands.told`). It builds with `skill_ops` (code lays the drawing out, `hands.laid`), and can make, start, read and correct videos (`video`). Nobody asks for permission in between: what is not allowed is refused by code.
 - **An agent has all its tools** (`hands: true` in the workflow; every agent the chat makes). `engine\hands.py`, its frame `kinds\hands\agent.md`: a whole Claude Code that runs programs, writes files, searches, downloads.
-  - Its folder for a video: `<video>\Work\<agent>\`. Its workshop for all videos of the project: `Code\<agent>\`, with `what I learned.md`, which it reads at the beginning and writes at the end (forgotten, code asks once). Notes and small programs go along with an export (`hands.packed`).
+  - Its folder for a video: `<video>\Work\<agent>\`. Its workshop for all videos of the project: `Code\<agent>\`, with its own part of its skill and its program (above; `what I learned.md` only until its skill has two parts). They go along with an export (`hands.packed`).
   - What it gives as a file stands in a line `file: <path>`; code checks it and copies it into `Made\`.
   - Its talk is kept (`run.d["talks"]`): broken off, corrected or asked again it goes on in the same talk. At the usage limit it goes on by itself when the plan is free again (`flow.limit_over`). The warnings and the ceiling of credits do not hold for it.
   - Stop ends it with everything it started (a Windows job object, `hands.tied`). It may not change this app and not open the key.
@@ -114,7 +125,7 @@ The owner's app for making videos with agents, on this PC (a Python server and p
 - **YouTube** refuses downloads from this PC ("confirm you're not a bot"): not gone around. He gives such videos as files.
 - **The night of 30 December** (`for the builders/notes/REPORT 8, THE NIGHT OF 30 DECEMBER.md`): five videos made in the app, now in his workspace (`Minecraft shorts`: four, with the animator's mod and notes in `Code\animator`; `Among us`: "The Engineer's Case"). He has judged none yet; what is open stands in the report.
 - **He wants to run Minecraft himself, as a user**: nothing about it is prepared from outside, the old Minecraft tools are not used, what goes wrong is noted and repaired afterwards.
-- Checks: `test_structure.py` (39), `test_hangs.py` (10), `test_hands.py` (38), `test_chat_page.mjs` (21).
+- Checks: `test_structure.py` (39), `test_hangs.py` (10), `test_hands.py` (38), `test_own_skill.py` (37), `test_chat_page.mjs` (28).
 
 ### The way before: seats and a kit of drawn pieces (only workflows brought back from "Earlier workflows" run on it)
 `engine\seats.py`, `kit.py`, `flow_tools_seats.py`, `finds.py` (the Finder), `kinds\seats\`, `flow_maker.py`, `take_apart.py`, `kinds\maker\`: a finished video was taken apart by watchers, one Opus filled seats, Sonnets drew a kit once, makers chose pieces, code laid and filmed them. Told whole in `for the builders/notes/` REPORT 2 to 6. The page and the routes for taking apart are gone; `eyes.py` still uses the measuring of `take_apart.py`.
