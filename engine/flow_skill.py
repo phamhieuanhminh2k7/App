@@ -33,7 +33,8 @@ TYPES, KINDS = ("variable", "made"), ("text", "list", "video", "sound", "change"
 WHO, MODELS, BREAKS, FINDS = ("one", "crew", "tool"), ("opus", "sonnet", "haiku"), ("retry_once", "stop"), ("send_back", "tell_me")
 R_KEYS = {"name": "", "type": "variable", "kind": "text", "gate": False, "about": "", "x": 0, "y": 0, "asked_by": None, "view": None, "off_after": None, "holds": []}
 A_KEYS = {"name": "", "about": "", "kind": "one", "model": "opus", "reads": [], "fixed": [], "always": [], "steps": [], "crew": None, "tool": None, "breaks": "retry_once", "finds": None, "instructions": "",
-          "examples": [], "checks": [], "rules": [], "x": 0, "y": 0, "back": [], "waits": [], "gets": [], "tools": None, "effort": "high", "off_after": None, "questions": [], "fresh": False, "sees": [], "mender": None, "work": None, "named_in": None, "answers_once": None, "hidden": False, "made_with": None, "wants": None, "helps": [], "hands": False, "rests": False}      # helps: the agents that may call it in the middle of their own work: it reads nothing, gives nothing, and nobody waits for it (engine/flow.py called). work: agents of the same work (one for each type or style of it) are one stack in the drawing
+          "examples": [], "checks": [], "rules": [], "x": 0, "y": 0, "back": [], "waits": [], "gets": [], "tools": None, "effort": "high", "off_after": None, "questions": [], "fresh": False, "sees": [], "mender": None, "work": None, "named_in": None, "answers_once": None, "hidden": False, "made_with": None, "wants": None, "helps": [], "hands": False, "rests": False, "helpers": None}      # helpers: the model of the helpers an agent with all its tools may give work to; None = its own (engine/hands.py). helps: the agents that may call it in the middle of their own work: it reads nothing, gives nothing, and nobody waits for it (engine/flow.py called). work: agents of the same work (one for each type or style of it) are one stack in the drawing
+HELPERS = ("sonnet", "opus")                                                   # no Haiku for now (his word)
 HIDDEN = ("tool", "before", "check", "then", "block", "once")                                          # of a step: the pages do not know them, so a new list of steps keeps them. once: this work looks at one footage and is done one time for it, whatever video needs it next (engine/footage.py)
 S_KEYS, C_KEYS = ("works", "gives", "after", "reads", *HIDDEN), ("rule", "size", "jobs")
 NUMBERS = {"asks": 2, "warn": 2, "stop": 5, "video": None}                    # requests a step may make; times the expected credits: a warning, the ceiling; the sum for a whole video
@@ -100,7 +101,7 @@ def bare(base, old=None):
     N = after_videos(base.pop("off_after", None))
     if N: base["off_after"] = N
     if not base.get("questions"): base.pop("questions", None)
-    for k in ("holds", "hidden", "made_with", "wants", "helps", "hands", "rests"):
+    for k in ("holds", "hidden", "made_with", "wants", "helps", "hands", "rests", "helpers"):
         if not base.get(k): base.pop(k, None)
     if "steps" in base and not base.get("about"): base.pop("about", None)      # of an agent: why it is there, in one sentence
     for k in ("named_in", "answers_once"):
@@ -162,6 +163,7 @@ def agent(a, old=None):
         elif k == "named_in": v = str(v) if v else None
         elif k == "answers_once" and v is not None: v = bool(v)
         elif k in ("hands", "rests"): v = bool(v)
+        elif k == "helpers": v = v or None; v is None or v in HELPERS or bad(f"helpers is one of {', '.join(HELPERS)}, or empty: then they work on the agent's own model")
         base[k] = v
     if base["kind"] not in WHO: bad(f"an agent's kind is one of {', '.join(WHO)}")
     if base["kind"] == "tool": base["model"] = None
@@ -173,6 +175,7 @@ def agent(a, old=None):
     if base["finds"] is not None and base["finds"] not in FINDS: bad(f"finds is one of {', '.join(FINDS)}")
     base["name"] = " ".join(str(base["name"] or "").split())[:60] or bad("an agent needs a name"); base["x"], base["y"] = place(base)
     if not base["steps"]: base["steps"] = [{"works": [], "gives": [], "after": None}]
+    if base.get("helpers") and not (base.get("hands") and base["kind"] == "one"): bad(f"{base['name']} cannot give work to helpers: only an agent that has all its tools can")
     return bare(base, old)
 
 def tidy(d):
@@ -518,7 +521,7 @@ def view(name, branch_=None):
     """SKILL of the contract. More than it says: a resource's asked_by, an agent's waits, back, tools and effort, a crew's jobs, the branches"""
     d = read(name); b = branch_ or MAIN; o = on(d, b)
     def count_of(key, x): q, r, _ = quiet(d, key, x.get("off_after")); return {"off_after": x.get("off_after"), "off": {"since": r["title"], "at": time.strftime("%Y-%m-%d", time.localtime(r["at"]))} if r else None, "quiet": q}
-    A = [{**{k: a.get(k, A_KEYS.get(k)) for k in ("id", "name", "about", "kind", "model", "reads", "always", "tool", "breaks", "finds", "instructions", "checks", "x", "y", "back", "waits", "tools", "effort", "fresh", "work", "named_in", "answers_once", "hidden", "made_with", "wants", "helps", "hands", "rests")}, **count_of(a["id"], a), "questions": [{"name": q["name"], "about": q.get("about", ""), **count_of(f"{a['id']}?{q['name']}", q)} for q in a.get("questions") or []],
+    A = [{**{k: a.get(k, A_KEYS.get(k)) for k in ("id", "name", "about", "kind", "model", "reads", "always", "tool", "breaks", "finds", "instructions", "checks", "x", "y", "back", "waits", "tools", "effort", "fresh", "work", "named_in", "answers_once", "hidden", "made_with", "wants", "helps", "hands", "rests", "helpers")}, **count_of(a["id"], a), "questions": [{"name": q["name"], "about": q.get("about", ""), **count_of(f"{a['id']}?{q['name']}", q)} for q in a.get("questions") or []],
           "rules": [{"text": r["text"], "date": r.get("date", ""), "video": r.get("video", ""), "reach": r.get("reach") or "always", "when": r.get("when", ""), "reason": r.get("reason", "")} for r in a["rules"]],
           "fixed": [{"name": f["name"], "count": count(f)} for f in a["fixed"]], "steps": [{**{k: s[k] for k in ("works", "gives", "after")}, "reads": s.get("reads") or [], **({"inside": inside(s["block"])} if s.get("block") else {})} for s in a["steps"]], "crew": a["crew"], "examples": [e["name"] for e in a["examples"]], **pieces(d["name"], a)} for a in o["agents"]]
     return {"name": d["name"], "branch": b, "format": 2, "numbers": numbers(d), "shape": d.get("shape") or SHAPES[0], "resources": [{**{k: r.get(k, R_KEYS.get(k)) for k in ("id", "name", "type", "kind", "gate", "about", "x", "y", "asked_by", "holds")}, **count_of(r["id"], r)} for r in o["resources"]], "agents": A,

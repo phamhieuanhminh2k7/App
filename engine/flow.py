@@ -103,6 +103,11 @@ class Job:
         if now is not None: s["now"] = str(now)[:200]
         if progress is not None: s["progress"] = round(max(0.0, min(1.0, float(progress))), 3)
         self.run.tell()
+    def split(self, by):
+        """what each model cost in this step, when more than one worked in it: an agent and its helpers -> kept as credits"""
+        with self.run.lock:
+            s = self.run.S.get(self.key)
+            if s is not None: M = s.setdefault("models", {}); [M.__setitem__(m, round(M.get(m, 0) + C.credits(d, m), 2)) for m, d in by.items() if d]
     def spend(self, dollars, by=None):
         """at once, so what a step cost is right also when it breaks"""
         with self.run.lock:
@@ -238,7 +243,7 @@ class FlowRun:
             E, whole = self.usually(); pick = lambda x, *K: {k: x[k] for k in K}
             return json.loads(json.dumps({"state": "finished" if self.d.get("old") else self.r["state"], "credits": round(sum(s["credits"] for s in self.S.values())), "parked": self.r["parked"], "word": self.r["word"], "off": self.r["off"], "expected": whole, "hold": self.held(),
                     "requests": [pick(x, "id", "step", "on", "to", "kind", "text", "offer", "state", "answer", "v", "at") for x in self.r["requests"]], "questions": [pick(x, "id", "step", "name", "text", "choices", "guess", "state", "answer", "at") for x in self.r["questions"]], "resources": {i: {"state": r["state"], "v": r["v"], "at": r.get("at") or 0, "notes": r["notes"]} for i, r in self.R.items()},
-                    "steps": {k: {**{x: s[x] for x in ("state", "mode", "now", "progress", "error")}, **{x: s[x] for x in ("said", "refused", "plan", "unused") if s.get(x)}, "credits": round(s["credits"]), "seconds": round(s["seconds"] + (time.time() - s["t0"] if s["state"] == "working" and s.get("t0") else 0)), "waits": s.get("waits"), "over": s.get("over") or "", "expected": E.get(k)} for k, s in self.S.items()},
+                    "steps": {k: {**{x: s[x] for x in ("state", "mode", "now", "progress", "error")}, **{x: s[x] for x in ("said", "refused", "plan", "unused", "models") if s.get(x)}, "credits": round(s["credits"]), "seconds": round(s["seconds"] + (time.time() - s["t0"] if s["state"] == "working" and s.get("t0") else 0)), "waits": s.get("waits"), "over": s.get("over") or "", "expected": E.get(k)} for k, s in self.S.items()},
                     "notes": [{"reach": "video", "when": "", **{k: v for k, v in x.items() if k not in ("reason", "from", "yes")}} for x in self.r["notes"]], "back": (self.r["backs"] or [None])[0], "says": [{k: x.get(k) for k in ("id", "who", "text", "ask", "done", "at")} for x in self.r["says"]], **({"wrong": self.wrong} if self.wrong else {})}))
     def tell(self, now=False):
         """at most about three times a second; the last state always goes out"""

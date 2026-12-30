@@ -523,7 +523,7 @@ class Maker:
                     except Stopped: return
         d = {"id": a["id"], "title": a["name"], "model": model or a["model"] or "sonnet", "effort": a.get("effort") or "high", "tools": tools, "turns": turns or (60 if "edit" in tools else 12), "few": not tools, "prompt": prompt or system(a, job.run.d.get("skill"), notes_here(job.run))}
         if self.lean(a, tools): d.update(lean=True, bare=True, cache=cache, effort="low" if d["model"] == "haiku" else d["effort"])
-        if hands.of(a): d["hands"] = {"project": job.run.d.get("skill"), "video": job.run.name, "folder": hands.folder(job.run, a["id"]), "talk": getattr(job, "goes_on", None)}
+        if hands.of(a): d["hands"] = {"project": job.run.d.get("skill"), "video": job.run.name, "folder": hands.folder(job.run, a["id"]), "talk": getattr(job, "goes_on", None), "helpers": hands.other(a)}
         if self.spec is not None: s = StandIn(job, self.spec, piece); s.d = d; StandIn.made.append((job.key, d)); return s
         w = at["w"] = self.host.worker(who or f"Flow {json.dumps([job.run.name, a['id'], *([piece] if piece else [])], ensure_ascii=False)}", d, heard); w.at = at; w.by = d["model"]; return w
     def plain(self, job, model, prompt, who, why, effort=None, cache=False):
@@ -536,6 +536,10 @@ class Maker:
         """what it used since it was last asked goes to the step"""
         d = w.worth - getattr(w, "paid", 0.0); w.paid = w.worth
         if d: job.spend(d, getattr(w, "by", None))
+        if hands.other(job.agent) and hasattr(w, "split"):
+            was = getattr(w, "shown", {}); by = {}
+            for m, x in w.split.items(): k = next((n for n in ("opus", "sonnet", "haiku") if n in m), m); by[k] = by.get(k, 0) + x - was.get(m, 0)
+            w.shown = dict(w.split); job.split(by)
         supplier.noted(job, w)
     def talk(self, job, w, text, pics=()):
         """one question -> the answer; paid at once, kept beside the run"""

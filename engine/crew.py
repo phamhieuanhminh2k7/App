@@ -110,7 +110,7 @@ class Worker:
     """a small Claude Code that stays open, so it can be asked again without learning everything anew"""
     def __init__(self, who, a, server, program, heard):
         self.told_who, self.told_model, self.told_effort, self.told_system = who, a["model"], a["effort"], a["prompt"]      # for the record (engine/record.py)
-        self.heard, self.worth, self.use, self.last = heard, 0.0, {"new": 0, "read": 0, "out": 0}, ""; self.settled, self.parts, self.part = (0.0, dict(self.use)), {}, None; tools = ["mcp__editor__" + t for t in a["tools"]]
+        self.heard, self.worth, self.use, self.last = heard, 0.0, {"new": 0, "read": 0, "out": 0}, ""; self.settled, self.parts, self.part, self.split, self.whole = (0.0, dict(self.use)), {}, None, {}, {}; tools = ["mcp__editor__" + t for t in a["tools"]]
         lean, cache = bool(a.get("lean")), bool(a.get("cache"))              # lean: one question, one text back, no tools (engine/flow_work.py)
         mcp = {"mcpServers": {"editor": {"command": sys.executable.replace("pythonw.exe", "python.exe"), "args": [os.path.join(HERE, "tools.py")], "env": {"EDITOR_APP": server[0], "EDITOR_KEY": server[1], "EDITOR_WHO": who, "EDITOR_TOOLS": ",".join(a["tools"])}}} if tools else {}}
         cmd = [program, "-p", "--input-format", "stream-json", "--output-format", "stream-json", "--verbose", "--include-partial-messages", "--model", a["model"], "--effort", a["effort"], *self.told_as(a["prompt"] + ((LEAN if a.get("bare") else "") if lean else ALONE)),
@@ -122,7 +122,7 @@ class Worker:
             mcp["mcpServers"]["editor"]["env"]["HANDS"] = json.dumps({k: self.hands[k] for k in ("project", "video", "folder") if k in self.hands}, ensure_ascii=False); said = self.told_as(a["prompt"]); said[0] = "--append" + said[0][1:]
             cmd = [program, "-p", "--input-format", "stream-json", "--output-format", "stream-json", "--verbose", "--include-partial-messages", "--model", a["model"], "--effort", a["effort"], *said, "--mcp-config", json.dumps(mcp), "--strict-mcp-config", *H.flags(a["tools"]), *(["--resume", self.hands["talk"]] if self.hands.get("talk") else [])]
         env = environment(); env.update(MCP_TOOL_TIMEOUT="7200000", ENABLE_TOOL_SEARCH="0", CLAUDE_CODE_DISABLE_AUTO_MEMORY="1")
-        if self.hands: env.update(H.env(a["model"]))
+        if self.hands: env.update(H.env(a["model"], self.hands.get("helpers")))
         if a.get("few") and not cache: env["DISABLE_PROMPT_CACHING"] = "1"                  # asked once or twice (engine/flow_work.py): keeping its text to be read again costs double and is hardly read. Measured 25 December: 231 of the final reviewer's 252 credits were that
         if lean:                                                               # no project files, no side traffic, no thinking on Haiku, nothing written down to be read again (writing costs double)
             env.update(CLAUDE_CODE_DISABLE_CLAUDE_MDS="1", CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC="1")
@@ -180,6 +180,7 @@ class Worker:
                 self.asked = 0; self.thought = (((o.get("usage") or {}).get("output_tokens_details") or {}).get("thinking_tokens"))      # of what it wrote, how much was thinking
                 self.worth = o.get("total_cost_usd") or self.worth; m = list((o.get("modelUsage") or {}).values())
                 if m: self.use = {"new": sum(x.get("cacheCreationInputTokens", 0) + x.get("inputTokens", 0) for x in m), "read": sum(x.get("cacheReadInputTokens", 0) for x in m), "out": sum(x.get("outputTokens", 0) for x in m)}
+                self.whole = {k: x["costUSD"] for k, x in (o.get("modelUsage") or {}).items() if x.get("costUSD")} or self.split; self.split = dict(self.whole)      # what each model cost: an agent may have helpers on another one
                 self.settled, self.parts, self.part = (self.worth, dict(self.use)), {}, None
                 if o.get("is_error"): raise RuntimeError(str(o.get("result") or o.get("subtype"))[:300])
                 return o.get("result") or ""
@@ -199,12 +200,12 @@ class Worker:
         if m and not e and not p["whole"]: p["letters"] = max(p["letters"], len(json.dumps(m.get("content") or "", ensure_ascii=False)))
         self.reckon()
     def reckon(self):
-        dollars, use = self.settled[0], dict(self.settled[1])
+        dollars, use = self.settled[0], dict(self.settled[1]); split = dict(self.whole)
         for p in self.parts.values():
             u = p["use"]; out = u.get("output_tokens", 0) if p["whole"] else max(u.get("output_tokens", 0), p["letters"] // 4)      # while it writes only its letters are known
-            dollars += diary.worth({p["model"]: {"inputTokens": u.get("input_tokens", 0), "cacheCreationInputTokens": u.get("cache_creation_input_tokens", 0), "cacheReadInputTokens": u.get("cache_read_input_tokens", 0), "outputTokens": out}}, one=True)
+            one = diary.worth({p["model"]: {"inputTokens": u.get("input_tokens", 0), "cacheCreationInputTokens": u.get("cache_creation_input_tokens", 0), "cacheReadInputTokens": u.get("cache_read_input_tokens", 0), "outputTokens": out}}, one=True); dollars += one; split[p["model"]] = split.get(p["model"], 0) + one
             use["new"] += u.get("input_tokens", 0) + u.get("cache_creation_input_tokens", 0); use["read"] += u.get("cache_read_input_tokens", 0); use["out"] += out
-        self.worth, self.use = dollars, use
+        self.worth, self.use, self.split = dollars, use, split
     def close(self):
         if self.p.poll() is None: self.p.kill()
         if self.end: self.end()                                                 # and whatever it had started

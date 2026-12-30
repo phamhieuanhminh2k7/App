@@ -9,6 +9,7 @@ import os, re, sys, json, glob, shutil, contextlib, threading, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import places, safe, structure, hangs
 KIND = os.path.join(HERE, "kinds", "hands"); LEARNED = "what I learned.md"
+GUIDE = "skill for helpers.md"                                                # in its workshop: what it writes down for helpers on another model
 OWN = ["voice", "search_online", "download", "watch_video", "compare_videos"]      # the app's tools an agent has beside those of Claude Code
 BUILT_IN = "Bash,PowerShell,Read,Write,Edit,NotebookEdit,Glob,Grep,WebSearch,WebFetch,Agent,Task,TaskOutput,TaskStop,Monitor,Skill,ToolSearch,TodoWrite,TaskCreate,TaskUpdate,TaskList,TaskGet"
 NEVER = "AskUserQuestion,EnterPlanMode,ExitPlanMode,EnterWorktree,ExitWorktree,CronCreate,CronDelete,ScheduleWakeup,RemoteTrigger,PushNotification"      # they wait for somebody, or outlive the work
@@ -21,9 +22,9 @@ def closed():
     return [f"Read({q(f)})" for f in F] + [f"{t}({q(places.APP)}/**)" for t in ("Edit", "Write")]
 def flags(own=()):
     return ["--tools", "default", "--allowedTools", ",".join([BUILT_IN, *("mcp__editor__" + t for t in own or OWN)]), "--disallowedTools", ",".join([NEVER, *closed()]), "--setting-sources", "", "--disable-slash-commands"]
-def env(model):
-    """beside engine/claude_info.py environment(): long programs, and helpers on its own model. No Haiku for now (his word): Claude Code reads web pages with it by itself, so its name leads to Sonnet"""
-    return {"BASH_DEFAULT_TIMEOUT_MS": "600000", "BASH_MAX_TIMEOUT_MS": str(LONGEST * 1000), "MCP_TOOL_TIMEOUT": "7200000", "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1", "CLAUDE_CODE_SUBAGENT_MODEL": model, "ANTHROPIC_DEFAULT_HAIKU_MODEL": "claude-sonnet-5-6", "MAX_MCP_OUTPUT_TOKENS": "60000", "PYTHONUTF8": "1", **hangs.env(), "PATH": os.path.dirname(sys.executable) + os.pathsep + os.environ.get("PATH", "")}
+def env(model, helpers=None):
+    """beside engine/claude_info.py environment(): long programs, and helpers on its own model, or on the one its workflow names (helpers). No Haiku for now (his word): Claude Code reads web pages with it by itself, so its name leads to Sonnet"""
+    return {"BASH_DEFAULT_TIMEOUT_MS": "600000", "BASH_MAX_TIMEOUT_MS": str(LONGEST * 1000), "MCP_TOOL_TIMEOUT": "7200000", "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1", "CLAUDE_CODE_SUBAGENT_MODEL": helpers or model, "ANTHROPIC_DEFAULT_HAIKU_MODEL": "claude-sonnet-5-6", "MAX_MCP_OUTPUT_TOKENS": "60000", "PYTHONUTF8": "1", **hangs.env(), "PATH": os.path.dirname(sys.executable) + os.pathsep + os.environ.get("PATH", "")}
 def tied(p):
     """everything this program starts, and what that starts, ends with it, also when the app dies"""
     if os.name != "nt": return
@@ -55,7 +56,14 @@ def frame(job):
     """what every agent is told; who gives a change, or the Assignments, is told in which form code needs it (engine/together.py)"""
     project = job.run.d.get("skill") or ""; K = [job.run.Q[g]["kind"] for g in structure.gives(job.agent) if g in job.run.Q]; more = "change.md" if "change" in K else "assignments.md" if structure.BOX in structure.gives(job.agent) else ""
     if more: import together; w, h = together.size(job.run); more = "\n\n" + text_of(more).format(w=w, h=h, **({"who": ", ".join(a["name"] for a in structure.makers(job.run.skill)) or "none"} if more == "assignments.md" else {}))
-    return text_of("agent.md").format(name=job.agent["name"], project=project, folder=_p(folder(job.run, job.agent["id"])), workshop=_p(workshop(project, job.agent["id"])), materials=_p(places.project(project, places.FIXED)), learned=LEARNED, app=_p(places.APP), python=_p(sys.executable.replace("pythonw.exe", "python.exe"))) + more
+    return text_of("agent.md").format(name=job.agent["name"], project=project, folder=_p(folder(job.run, job.agent["id"])), workshop=_p(workshop(project, job.agent["id"])), materials=_p(places.project(project, places.FIXED)), learned=LEARNED, app=_p(places.APP), python=_p(sys.executable.replace("pythonw.exe", "python.exe"))) + (helping(job) if other(job.agent) else "") + more
+def other(a):
+    """the model of its helpers, when it is another one than its own; else None"""
+    h = a.get("helpers"); return h if of(a) and h and h != a["model"] else None
+def helping(job):
+    """what an agent is told whose helpers work on another model: who does what, and where their skill lies"""
+    n = {"sonnet": "Sonnet 5.6", "opus": "Opus 5.6"}; f = os.path.join(workshop(job.run.d.get("skill") or "", job.agent["id"]), GUIDE); there = os.path.isfile(f) and os.path.getsize(f) > 0
+    return "\n\n" + text_of("helpers.md").format(helpers=n.get(other(job.agent), other(job.agent)), own=n.get(job.agent["model"], job.agent["model"]), now=text_of("helpers has.md" if there else "helpers new.md").format(guide=_p(f)))
 def told(job):
     """what it kept from the videos before, and what he gave to learn from -> [text]"""
     d = workshop(job.run.d.get("skill") or "", job.agent["id"]); out = []; f = os.path.join(d, LEARNED)
