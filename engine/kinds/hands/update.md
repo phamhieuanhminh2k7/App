@@ -22,6 +22,7 @@ What you did the same way in two videos is no work for a model. Hand it over as 
 - The app's tools (voice, search_online, download, watch_video, compare_videos) it calls with the list "tool" and two files: subprocess.run([*job["tool"], ask, answer]), where ask is a json file {{"name": "voice", "args": {{...}}}} and answer gets {{"content": [{{"text": ...}}]}}, with "isError": true when it went wrong.
 - It may use the other programs in your workshop. It is one program: no second one that does nearly the same, and what it has made needless you delete.
 - Try it before you hand it over: `python "{program}" "{example}"` is this very video. Its result must be as good as what you gave. Code takes it only when it ran after your last change to it.
+This updating costs too, and it comes after every video: it stays well below what the work itself cost, in at most about 20 steps, the program and its tries among them. A program that does the certain part and says plainly what it leaves to you is enough; it grows with the next videos. Do not polish it until it does everything.
 If nothing was the same yet, write no program and say so in one sentence. If there is one already, make it fit more, from what it could not do this time.
 
 # Your workshop
