@@ -40,7 +40,7 @@ def works(): a = Agent("works"); o, c, E, s = a.asks("python -c \"import time\nt
 def background():
     a = Agent("background"); a.start([sys.executable, "-c", "import time; time.sleep(60)"], False); time.sleep(1); n = len(hangs.inside(a.end.job)); E = []
     for _ in range(STILL + 4): time.sleep(1); E += a.w.look()
-    t("nothing is ended while the agent waits for no command", not E and len(hangs.inside(a.end.job)) == n and not a.w.busy(), (E, n)); a.w.heard({"type": "assistant", "message": {"content": [{"type": "tool_use", "id": "b", "name": "mcp__editor__voice", "input": {}}]}}); t("the app knows when a tool works", a.w.busy()); a.end()
+    t("nothing is ended while the agent waits for no command", not E and len(hangs.inside(a.end.job)) == n and not a.w.busy(), (E, n)); a.w.heard({"type": "assistant", "message": {"content": [{"type": "tool_use", "id": "b", "name": "mcp__editor__voice", "input": {}}]}}); t("the app knows when a tool works", a.w.busy()); a.w.heard({"type": "system", "message": "only words"}); t("a line of the stream whose message is only words disturbs nobody", a.w.busy()); a.end()
 import threading
 with concurrent.futures.ThreadPoolExecutor(7) as X: L = [X.submit(f) for f in (input_, still, server, pauses, pauses2, works, background)]
 for x in L:

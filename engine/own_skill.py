@@ -60,7 +60,7 @@ def steps(f):
     import memory; S, order = {}, []
     when = lambda o: datetime.datetime.fromisoformat(o["timestamp"].replace("Z", "+00:00")).timestamp() if o.get("timestamp") else 0
     for o in memory.lines(f):
-        c = (o.get("message") or {}).get("content"); c = c if isinstance(c, list) else []
+        c = (m_ if isinstance(m_ := o.get("message"), dict) else {}).get("content"); c = c if isinstance(c, list) else []
         for x in c:
             if o["type"] == "assistant" and x.get("type") == "text" and x["text"].strip(): order.append(("said", x["text"].strip()))
             elif o["type"] == "assistant" and x.get("type") == "tool_use": S[x["id"]] = {"name": x["name"].replace("mcp__editor__", ""), "in": x.get("input") or {}, "t": when(o), "out": "", "s": 0, "bad": False}; order.append(("step", x["id"]))

@@ -41,7 +41,7 @@ class Watch:
     """beside one agent at work. heard(o): each line of its stream; look(): called every few seconds"""
     def __init__(self, job, root, folder, still=STILL): self.job, self.root, self.folder, self.still = job, root, folder, still; self.asked, self.was, self.since, self.names, self.lock = {}, {}, {}, {}, threading.Lock(); self.wrote = []; self.step = min(LOOK, still / 4)
     def heard(self, o):
-        L = (o.get("message") or {}).get("content"); now = time.time()
+        L = (m_ if isinstance(m_ := o.get("message"), dict) else {}).get("content"); now = time.time()
         with self.lock:
             for x in L if isinstance(L, list) else []:
                 if o.get("type") == "assistant" and x.get("type") == "tool_use": self.asked[x["id"]] = (now, x.get("name") or "", x.get("input") if isinstance(x.get("input"), dict) else {})

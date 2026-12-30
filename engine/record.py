@@ -36,7 +36,7 @@ def heard(w, o):
     """the tools an agent used, whole: what it asked and what it was told (pictures only counted)"""
     if not ON or o.get("type") not in ("assistant", "user"): return
     try:
-        video, agent, worker, _ = of(w.told_who); C = (o.get("message") or {}).get("content")
+        video, agent, worker, _ = of(w.told_who); C = (m_ if isinstance(m_ := o.get("message"), dict) else {}).get("content")
         for c in C if isinstance(C, list) else []:
             if c.get("type") == "tool_use": line(video, {"what": "tool", "agent": agent, "worker": worker, "tool": str(c.get("name")).split("__")[-1], "id": c.get("id"), "asked": c.get("input")})
             elif c.get("type") == "tool_result": r = c.get("content"); r = r if isinstance(r, list) else [{"type": "text", "text": str(r)}]; line(video, {"what": "told", "agent": agent, "worker": worker, "id": c.get("tool_use_id"), "text": "\n".join(x.get("text", "") for x in r if x.get("type") == "text"), "pictures": sum(x.get("type") == "image" for x in r), "refused": bool(c.get("is_error"))})

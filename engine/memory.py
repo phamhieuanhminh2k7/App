@@ -46,7 +46,7 @@ def read(path, in_words):
     """what was said and done, in order: (who, text) and for steps (call, result)"""
     said, steps, files = [], {}, {}
     for o in lines(path):
-        c = (o.get("message") or {}).get("content")
+        c = (m_ if isinstance(m_ := o.get("message"), dict) else {}).get("content")
         if o["type"] == "user":
             if o.get("isCompactSummary"): said = [("summary", "\n".join(words(c)))]; continue
             for x in c if isinstance(c, list) else []:
