@@ -96,4 +96,23 @@ A1, A2, inside_, most = Two("One"), Two("Two"), [0], [0]
 def both(j):
     with hands.alone(j): inside_[0] += 1; most[0] = max(most[0], inside_[0]); time.sleep(1.6); inside_[0] -= 1
 L = [threading.Thread(target=both, args=(j,)) for j in (A1, A2)]; [x.start() for x in L]; [x.join() for x in L]; t("two videos never work in the same workshop at once; the second one says whom it waits for", most[0] == 1 and any("it works on" in x for x in A1.said + A2.said), (most, A1.said, A2.said))
+# ---------- downloads: a stand-in for yt-dlp (no internet): "hang" starts a program that never ends, as its ffmpeg did, "crawl" gets a little for ever, the others give a made film ----------
+import finder as F
+FAKE = os.path.join(T, "fake_dl.py"); ff("-f", "lavfi", "-i", "testsrc=s=320x240:d=1", "-pix_fmt", "yuv420p", os.path.join(T, "good.mp4"))
+open(FAKE, "w").write("""import os, shutil, subprocess, sys, time
+A = sys.argv; out = A[A.index("-o") + 1].replace("%(ext)s", "mp4"); u = A[-1]; here = os.path.dirname(os.path.abspath(__file__))
+if "hang" in u: p = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(120)"]); open(os.path.join(here, "child.txt"), "w").write(str(p.pid)); p.wait()
+if "crawl" in u:
+    with open(out + ".part", "wb", 0) as f:
+        while True: f.write(b"x" * 100); time.sleep(.2)
+time.sleep(1); shutil.copy(os.path.join(here, "good.mp4"), out)
+""")
+F.YTDLP, F.STILL = [sys.executable, FAKE], 5; yt = lambda n: "https://www.youtube.com/watch?v=" + n.ljust(11, "_"); t0 = time.time(); HT.ME.update(project=P, folder=T)
+d = HT.do("download", {"url": [yt("hang"), yt("one"), yt("two"), yt("three")], "kind": "clip", "name": ["h", "one", "two", "three"]}); d1, took = d["content"][0]["text"], time.time() - t0
+t("a download that hangs is given up, and the others of the call are there all the same", d1.count("Not loaded") == 1 and "h: yt-dlp: nothing came for 5 seconds" in d1 and all(f"/{x}.mp4" in d1 for x in ("one", "two", "three")) and not d.get("isError"), d1)
+t("  ... side by side: no longer than the hanging one alone", took < 5 + 9, round(took, 1)); time.sleep(.5)
+pid = open(os.path.join(T, "child.txt")).read(); alive = pid in subprocess.run(["tasklist", "/FI", f"PID eq {pid}", "/NH"], capture_output=True, text=True).stdout; t("  ... and what it had started is ended with it", not alive)
+t0 = time.time(); ok_, why = F._watch([*F.YTDLP, "-o", os.path.join(T, "slow", "yt.%(ext)s"), "--", yt("crawl")], (os.makedirs(os.path.join(T, "slow")), os.path.join(T, "slow"))[1], 1e6, 7); t("a download that only crawls is given up too", not ok_ and "not there after 7 seconds" in why and time.time() - t0 < 12, (why, time.time() - t0))
+t("in the app it is given up after a minute at the latest, a whole piece of music after three", F._watch.__defaults__[0] == 60 and F.MOST == {"music": 180} and "STILL, MOST = 40" in open(F.__file__, encoding="utf-8").read())
+one = HT.do("download", {"url": yt("one"), "kind": "clip", "name": "one"})["content"][0]["text"]; t("one address alone works as before, and nothing is written over", "/one 2.mp4" in one, one); t("a list of names that does not fit is refused", "one name for each" in HT.do("download", {"url": [yt("one"), yt("two")], "kind": "clip", "name": ["a"]})["content"][0]["text"])
 print(f"{good} good, {bad} bad", flush=True); os._exit(1 if bad else 0)

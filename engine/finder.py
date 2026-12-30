@@ -328,20 +328,35 @@ def media_type(path):
     if "audio" in kinds: return "sound"
     return None
 
-def _watch(cmd, folder, cap, most=MAX_SECONDS * 2):
-    """runs yt-dlp and stops it the moment its files pass `cap` bytes or it runs too long (its own size limit does not hold for parts
+STILL, MOST = 40, {"music": 180}               # YouTube: given up when nothing new came for so many seconds, or after 60 seconds in all (a whole piece of music: 180). A good clip takes about 10
+def _size(folder):
+    n = 0
+    for d, _, L in os.walk(folder):
+        for f in L:
+            try: n += os.stat(os.path.join(d, f)).st_size
+            except OSError: pass
+    return n
+def _end(p):
+    """yt-dlp and the ffmpeg it started: ended alone, its ffmpeg would hang on"""
+    if p.poll() is None and os.name == "nt": subprocess.run(["taskkill", "/T", "/F", "/PID", str(p.pid)], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=30, creationflags=subprocess.CREATE_NO_WINDOW)
+    if p.poll() is None: p.kill()
+    p.wait(30)
+def _watch(cmd, folder, cap, most=60, still=None):
+    """runs yt-dlp and stops it the moment its files pass `cap` bytes, it hangs or it runs too long (its own size limit does not hold for parts
     of a video) -> (finished, why)"""
     p = subprocess.Popen(cmd, cwd=folder, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="replace")
-    t0, why = time.time(), None
+    t0 = new = time.time(); was, why = 0, None
     try:
         while p.poll() is None:
-            time.sleep(0.3)
-            if R.folder_mb(folder) * 1e6 > cap: why = f"bigger than {cap / 1e6:.0f} MB: stopped"
-            elif time.time() - t0 > most: why = "too slow: stopped"
-            if why: p.kill(); p.wait(30); return False, why
+            time.sleep(0.3); n, now = _size(folder), time.time()
+            if n != was: was, new = n, now
+            if n > cap: why = f"bigger than {cap / 1e6:.0f} MB: stopped"
+            elif now - new > (still or STILL): why = f"nothing came for {still or STILL} seconds: stopped. Take another one"
+            elif now - t0 > most: why = f"not there after {most} seconds: stopped. Take another one"
+            if why: _end(p); return False, why
         return p.returncode == 0, (p.stderr.read() or "")[-160:].strip()
     finally:
-        if p.poll() is None: p.kill()
+        if p.poll() is None: _end(p)
 
 def download(c, kind, folder, cap_mb=MAX_FILE_MB):
     """-> path of a checked media file, or (None, why). Only media; a file that is not media is deleted at once. The transfer is cut the
@@ -351,7 +366,7 @@ def download(c, kind, folder, cap_mb=MAX_FILE_MB):
         if not re.fullmatch(r"https://www\.youtube\.com/watch\?v=[A-Za-z0-9_-]{11}", c["url"]): return None, "not one YouTube video: refused"
         out = os.path.join(folder, "yt.%(ext)s"); sec = {"sound": "*0-20", "clip": "*0-15", "music": "*0-200"}.get(kind, "*0-20")
         fmt = ["-f", "ba/b", "-x", "--audio-format", "wav"] if kind in ("sound", "music") else ["-f", "b[height<=720][ext=mp4]/bv*[height<=720]+ba/b"]
-        okd, why = _watch([*YTDLP, "--no-playlist", "--no-warnings", "--max-filesize", f"{int(cap / 1e6) or 1}M", "--download-sections", sec, "-o", out, *fmt, "--", c["url"]], folder, cap)
+        okd, why = _watch([*YTDLP, "--no-playlist", "--no-warnings", "--max-filesize", f"{int(cap / 1e6) or 1}M", "--download-sections", sec, "-o", out, *fmt, "--", c["url"]], folder, cap, MOST.get(kind, 60))
         files = [os.path.join(folder, f) for f in os.listdir(folder) if f.startswith("yt.") and not f.endswith((".part", ".ytdl")) and ".part-" not in f]
         if not okd or not files:
             shutil.rmtree(folder, ignore_errors=True); return None, f"yt-dlp: {why}"

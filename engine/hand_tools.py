@@ -1,14 +1,14 @@
 # The app's own tools of an agent with hands and of a project's chat (engine/hands.py): searching the free libraries, downloading into the project's Materials, watching a video, comparing two.
 # They work here, beside the agent (engine/tools.py starts this). HANDS = {project, video, folder} says whose they are. What is downloaded is checked by its content and written anew by this PC.
-import os, re, sys, json, time, base64, shutil, hashlib, subprocess, tempfile, threading
+import os, re, sys, json, time, base64, shutil, hashlib, subprocess, tempfile, threading, concurrent.futures
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path.join(os.path.dirname(HERE), "tools")]
 import places, safe
 ME = json.loads(os.environ.get("HANDS") or "{}"); KINDS = ["clip", "sticker", "meme", "photo", "map", "icon", "sound", "music"]; HEARD = ("sound", "music")
 TOOLS = [
     {"name": "search_online", "description": "Search free libraries on the internet for something a video needs: clip (short moving clips: Tenor, Giphy), sticker (moving, see-through), meme (meme pictures), photo, map, icon (see-through pictures), sound (sound effects), music. words: 1 to 4 plain English words work best; try other words when nothing fits. Pictures come as one numbered sheet, sounds as a numbered list. Take one with download (n). For anything these libraries lack use WebSearch and download by url.",
      "inputSchema": {"type": "object", "required": ["words", "kind"], "properties": {"words": {"type": "string"}, "kind": {"enum": KINDS}}}},
-    {"name": "download", "description": "Download into the project's materials, checked and ready to use, with where it came from noted. n: a number of your searches with search_online (a list takes several), or url: the direct address of a picture, clip, sound or piece of music (a page of YouTube works for sound, music and clips when YouTube allows it). kind is needed with url. name: a few words for the file. Answers the file, its size or length, and for sounds the measured loudness (nobody can listen here).",
-     "inputSchema": {"type": "object", "properties": {"n": {"type": ["integer", "array"], "items": {"type": "integer"}}, "url": {"type": "string"}, "kind": {"enum": KINDS}, "name": {"type": "string"}}}},
+    {"name": "download", "description": "Download into the project's materials, checked and ready to use, with where it came from noted. n: a number of your searches with search_online (a list takes several), or url: the direct address of a picture, clip, sound or piece of music (a page of YouTube works for sound, music and clips when YouTube allows it), a list takes several. Several files: ALL in ONE call as a list, then they load side by side; separate calls wait for one another. What hangs is given up after about a minute: take another one. kind is needed with url. name: a few words for the file (with a list of url also a list, one for each). Answers the file, its size or length, and for sounds the measured loudness (nobody can listen here).",
+     "inputSchema": {"type": "object", "properties": {"n": {"type": ["integer", "array"], "items": {"type": "integer"}}, "url": {"type": ["string", "array"], "items": {"type": "string"}}, "kind": {"enum": KINDS}, "name": {"type": ["string", "array"], "items": {"type": "string"}}}}},
     {"name": "watch_video", "description": "Watch a video file. Without from/to: its size, length, cuts, spoken words with seconds, measured sound, and stills over the whole length. With from and to (one shot is best, at most 60 s): stills close together in that stretch and the measured camera (sideways, up and down, zoom, roll, second by second, how it speeds up and slows down, whether it travels through space or only turns). every: seconds between stills (0.1 shows a quick movement). at: exact seconds, large stills (at most 12).",
      "inputSchema": {"type": "object", "required": ["file"], "properties": {"file": {"type": "string"}, "from": {"type": "number"}, "to": {"type": "number"}, "every": {"type": "number"}, "at": {"type": "array", "items": {"type": "number"}}}}},
     {"name": "compare_videos", "description": "Put a stretch of your own video beside a stretch of the video you learn from, at the same share of their time: stills above each other and both measured cameras side by side. Use it after every try, correct what differs, compare again.",
@@ -137,19 +137,26 @@ def downloaded(a):
         o = (safe.read_json(book(), {}) or {}).get("L") or {}; N = n if isinstance(n, list) else [n]; bad = [k for k in N if str(k) not in o]
         if bad: raise No(f"there is no number {bad[0]} in your searches: search again")
         W = [tuple(o[str(k)]) for k in N]
-    elif re.match(r"https?://", str(a.get("url") or "")) and a.get("kind") in KINDS:
-        u = str(a["url"]).strip(); y = re.search(r"(?:youtube\.com/(?:watch\?(?:.*&)?v=|shorts/)|youtu\.be/)([\w-]{11})", u); u = f"https://www.youtube.com/watch?v={y[1]}" if y else u; W = [({"site": "youtube" if y else re.sub(r"^https?://([^/]+).*", r"\1", u), "url": u, "page": u, "title": a.get("name") or os.path.basename(u.split("?")[0]) or "find"}, a["kind"])]
+    elif (U := a.get("url") if isinstance(a.get("url"), list) else [a.get("url") or ""]) and all(re.match(r"https?://", str(u).strip()) for u in U) and a.get("kind") in KINDS:
+        N = a.get("name") if isinstance(a.get("name"), list) else [a.get("name")] * len(U); W = []
+        if len(N) != len(U): raise No(f"{len(U)} addresses and {len(N)} names: one name for each, or one for all")
+        for u, name in zip(U, N):
+            u = str(u).strip(); y = re.search(r"(?:youtube\.com/(?:watch\?(?:.*&)?v=|shorts/)|youtu\.be/)([\w-]{11})", u); u = f"https://www.youtube.com/watch?v={y[1]}" if y else u; W.append(({"site": "youtube" if y else re.sub(r"^https?://([^/]+).*", r"\1", u), "url": u, "page": u, "title": name or os.path.basename(u.split("?")[0]) or "find", "name": name}, a["kind"]))
     else: raise No("give n (a number of your last search), or url and kind")
-    out = []
-    for c, kind in W:
-        tmp = tempfile.mkdtemp()
-        try:
-            p = why = None
-            for k in ((kind,) if kind in HEARD or kind == "clip" and c["site"] == "youtube" else ("clip", "picture") if kind == "clip" or c["url"].lower().split("?")[0].endswith((".mp4", ".webm")) else ("picture", "clip")):
-                p, why = F.download(c, k, os.path.join(tmp, k))
-                if p: break
+    if len(W) > 24: raise No("at most 24 at once")
+    def load(w, tmp):
+        c, kind = w; p = why = None
+        for k in ((kind,) if kind in HEARD or kind == "clip" and c["site"] == "youtube" else ("clip", "picture") if kind == "clip" or c["url"].lower().split("?")[0].endswith((".mp4", ".webm")) else ("picture", "clip")):
+            p, why = F.download(c, k, os.path.join(tmp, k))
+            if p: break
+        return p, why
+    T = [tempfile.mkdtemp() for _ in W]; out = []
+    try:
+        with concurrent.futures.ThreadPoolExecutor(6) as X: L = [X.submit(load, w, d) for w, d in zip(W, T)]      # side by side: one that hangs holds up none of the others
+        for (c, kind), tmp, x in zip(W, T, L):
+            p, why = x.result()
             if not p: out.append(f"Not loaded: {c['title'][:60]}: {why}"); continue
-            name = " ".join(re.sub(r"[^\w\- ]", " ", a.get("name") or c["title"] or kind).split())[:50].strip() or kind; G = written(p, kind, os.path.join(tmp, "new")); PF.fits(ME["project"], sum(os.path.getsize(g) for g in G))
+            name = " ".join(re.sub(r"[^\w\- ]", " ", c.get("name") or (a.get("name") if isinstance(a.get("name"), str) else "") or c["title"] or kind).split())[:50].strip() or kind; G = written(p, kind, os.path.join(tmp, "new")); PF.fits(ME["project"], sum(os.path.getsize(g) for g in G))
             top = places.project(ME["project"], places.FIXED); os.makedirs(top, exist_ok=True)
             with once(os.path.join(tempfile.gettempdir(), "video app " + hashlib.sha1(os.path.abspath(top).encode()).hexdigest()[:12])): R = [finds.keep(ME["project"], c, G[0], name, kind, ME.get("video") or "")]
             first = os.path.join(top, R[0])
@@ -161,7 +168,8 @@ def downloaded(a):
                 from PIL import Image
                 with Image.open(first) as im: what = f"{im.width}x{im.height}" + (f", moves ({im.n_frames} pictures); for ffmpeg, see-through: {os.path.splitext(F_)[0]}.mov" if getattr(im, "n_frames", 1) > 1 else ", see-through" if first.endswith(".png") else "")
             out.append(f"{F_}\n  {what}\n  from {c['page']}")
-        finally: shutil.rmtree(tmp, ignore_errors=True)
+    finally:
+        for d in T: shutil.rmtree(d, ignore_errors=True)
     return say("\n".join(out), bad=all(x.startswith("Not loaded") for x in out))
 
 def spoken(a):
