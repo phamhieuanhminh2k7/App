@@ -41,7 +41,7 @@ The pattern: movement, places and seconds are right; size, framing and signs are
 All judged by Claude on stills (every half second; some places closer). Nobody has seen the films in motion or heard them. The sounds were placed for the old pictures, so they may sit slightly off.
 
 ## In his app now
-An agent can give work to helpers on another model (`helpers`: Sonnet or Opus, never Haiku). It stays one box; the page shows the helpers' model and what each model cost. The chat sets it; no workflow of his uses it. Checks green: hands 38, structure 39, flow 320, pages 303, chat page 21, and eleven others; the whole `check_all` was not run.
+An agent can give work to helpers on another model (`helpers`: Sonnet or Opus, never Haiku). It stays one box; the page shows the helpers' model and what each model cost. The chat sets it; no workflow of his uses it. Checks green: hands 38, structure 39, flow 320, pages 303, chat page 21, and nine others; the whole `check_all` was not run.
 Found in the test and repaired: none of the three wrote the record of its helpers. The app asks once for it now; that was proven by a check only, not in a real run.
 
 ## He decides
