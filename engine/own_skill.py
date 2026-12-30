@@ -92,16 +92,16 @@ def order(run, a, n, used, name):
     to = os.path.join(d, "job.json"); safe.write_json(to, q); return to
 def env(run, a, d):
     """for its calls of the app's tools; what a voice costs is written down in the folder and paid by the step"""
-    return {"HANDS": json.dumps({"project": run.d.get("skill"), "video": run.name, "folder": d}, ensure_ascii=False), "HANDS_SPENT": os.path.join(d, "spent.txt"), "PYTHONUTF8": "1", "PATH": os.path.dirname(sys.executable) + os.pathsep + os.environ.get("PATH", "")}
+    return {"HANDS": json.dumps({"project": run.d.get("skill"), "video": run.name, "folder": d}, ensure_ascii=False), "HANDS_SPENT": os.path.join(d, hands.SPENT), "PYTHONUTF8": "1", "PATH": os.path.dirname(sys.executable) + os.pathsep + os.environ.get("PATH", "")}
 def ran(job):
     """code runs the agent's program in its place -> (its answer or None, what it said)"""
     run, a = job.run, job.agent; p = program(run.d.get("skill") or "", a["id"])
     if job.mode or job.again or job.missing or getattr(job, "goes_on", None) or not os.path.isfile(p): return None
-    q = order(run, a, job.n, job.used, "program"); d = os.path.dirname(q); job.tell("Its program works, no model"); sp = os.path.join(d, "spent.txt"); os.path.isfile(sp) and os.remove(sp)
+    q = order(run, a, job.n, job.used, "program"); d = os.path.dirname(q); job.tell("Its program works, no model"); hands.paid(d)
     try: r = programs.run([sys.executable.replace("pythonw.exe", "python.exe"), p, q], 3600, "its program", cwd=d, env=env(run, a, d)); code, said = r.returncode, ((r.stdout or "") + ("\n" + r.stderr if r.returncode else "")).strip()[-4000:]
     except (programs.TooLong, OSError) as e: code, said = 1, str(e)
     finally:
-        if os.path.isfile(sp): job.spend(sum(float(x) for x in open(sp).read().split()), "google_voice")
+        job.spend(hands.paid(d), "google_voice")
     f = safe.read_json(q)["answer"]; return (open(f, encoding="utf-8", errors="replace").read() if code == 0 and os.path.isfile(f) else None), said or ("It said nothing." if code else "It gave no answer.")
 def told(project, aid):
     """what it is given at the beginning of its work: its own part, or, as long as there is none, its notes"""

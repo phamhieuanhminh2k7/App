@@ -22,6 +22,13 @@ def closed():
     return [f"Read({q(f)})" for f in F] + [f"{t}({q(places.APP)}/**)" for t in ("Edit", "Write")]
 def flags(own=()):
     return ["--tools", "default", "--allowedTools", ",".join([BUILT_IN, *("mcp__editor__" + t for t in own or OWN)]), "--disallowedTools", ",".join([NEVER, *closed()]), "--setting-sources", "", "--disable-slash-commands"]
+SPENT = "spent.txt"                                                               # what a voice cost that a program of an agent asked for (engine/hand_tools.py)
+def paid(folder):
+    """the dollars noted there since the last time; the note is taken away"""
+    f = os.path.join(folder, SPENT)
+    if not os.path.isfile(f): return 0.0
+    with open(f, encoding="utf-8") as h: L = h.read().split()
+    os.remove(f); return sum(float(x) for x in L)
 def env(model, helpers=None):
     """beside engine/claude_info.py environment(): long programs, and helpers on its own model, or on the one its workflow names (helpers). No Haiku for now (his word): Claude Code reads web pages with it by itself, so its name leads to Sonnet"""
     return {"BASH_DEFAULT_TIMEOUT_MS": "600000", "BASH_MAX_TIMEOUT_MS": str(LONGEST * 1000), "MCP_TOOL_TIMEOUT": "7200000", "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1", "CLAUDE_CODE_SUBAGENT_MODEL": helpers or model, "ANTHROPIC_DEFAULT_HAIKU_MODEL": "claude-sonnet-5-6", "MAX_MCP_OUTPUT_TOKENS": "60000", "PYTHONUTF8": "1", **hangs.env(), "PATH": os.path.dirname(sys.executable) + os.pathsep + os.environ.get("PATH", "")}

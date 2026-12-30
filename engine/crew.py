@@ -119,10 +119,10 @@ class Worker:
         self.hands, self.session, self.end = a.get("hands"), None, None
         if self.hands:                                                          # an agent with all its tools, in its own folder; it may go on in a talk it had (engine/hands.py)
             import hands as H
-            mcp["mcpServers"]["editor"]["env"]["HANDS"] = json.dumps({k: self.hands[k] for k in ("project", "video", "folder") if k in self.hands}, ensure_ascii=False); said = self.told_as(a["prompt"]); said[0] = "--append" + said[0][1:]
+            mcp["mcpServers"]["editor"]["env"]["HANDS"] = json.dumps({k: self.hands[k] for k in ("project", "video", "folder") if k in self.hands}, ensure_ascii=False); mcp["mcpServers"]["editor"]["env"]["HANDS_SPENT"] = ""; said = self.told_as(a["prompt"]); said[0] = "--append" + said[0][1:]
             cmd = [program, "-p", "--input-format", "stream-json", "--output-format", "stream-json", "--verbose", "--include-partial-messages", "--model", a["model"], "--effort", a["effort"], *said, "--mcp-config", json.dumps(mcp), "--strict-mcp-config", *H.flags(a["tools"]), *(["--resume", self.hands["talk"]] if self.hands.get("talk") else [])]
         env = environment(); env.update(MCP_TOOL_TIMEOUT="7200000", ENABLE_TOOL_SEARCH="0", CLAUDE_CODE_DISABLE_AUTO_MEMORY="1")
-        if self.hands: env.update(H.env(a["model"], self.hands.get("helpers")))
+        if self.hands: env.update(H.env(a["model"], self.hands.get("helpers")), HANDS=mcp["mcpServers"]["editor"]["env"]["HANDS"], HANDS_SPENT=os.path.join(self.hands["folder"], H.SPENT))      # its own program, run by itself, may call the app's tools too; the step pays (hands.paid)
         if a.get("few") and not cache: env["DISABLE_PROMPT_CACHING"] = "1"                  # asked once or twice (engine/flow_work.py): keeping its text to be read again costs double and is hardly read. Measured 25 December: 231 of the final reviewer's 252 credits were that
         if lean:                                                               # no project files, no side traffic, no thinking on Haiku, nothing written down to be read again (writing costs double)
             env.update(CLAUDE_CODE_DISABLE_CLAUDE_MDS="1", CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC="1")
