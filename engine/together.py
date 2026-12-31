@@ -70,7 +70,11 @@ def layers(run, own=None, mine=None):
             C = [[{**p, "by": a["id"]} for g in structure.gives(a) if g in Q and Q[g]["kind"] == "change" for p in (mine if g == own else of(run, g)) if not any(again(p, u) for u in under)] for a in group]; L += side_by_side(C)
     v = next((f for a in o["agents"] if not a.get("rests") for g in structure.gives(a) if g in Q and Q[g]["kind"] == "sound" and run.R[g]["v"] for f in (run.load_content(g, run.R[g]["v"]) or {}).get("files") or []), None); return L, v
 def ends(L, voice): return probe(voice)["seconds"] if voice else max([p["to"] for p in L if p["by"] == "assignments"] or [p["to"] for p in L] or [0])
-def rate(L): return 60 if any(p["kind"] == "piece" and p["fps"] > 45 and "w" not in p for p in L) else 30
+def rate(L):
+    """pictures a second: 60 when a whole picture has them, as many as the recording under everything has when that is a film's 24 or 25 (it would stutter otherwise), else 30"""
+    if any(p["kind"] == "piece" and p["fps"] > 45 and "w" not in p for p in L): return 60
+    F = {round(p["fps"]) for p in L if p["by"] == "assignments" and whole(p) and not p["still"]}; return F.pop() if len(F) == 1 and F <= {24, 25} else 30
+def as_it_is(S, voice): return not voice and len(S) == 1 and S[0].get("by") == "assignments" and not S[0].get("db")      # the sound of the recording and nothing else: its loudness stays as it is
 # ---------- the pictures ----------
 def mark(L, a, b, wh, fps, small):
     # a piece is copied from version to version with its time: the same name, size and time are the same piece
@@ -112,7 +116,7 @@ def sounds(L, voice, seconds, to, small):
     G.append("".join(f"[a{k}]" for k in range(len(S))) + f"amix=inputs={len(S)}:normalize=0:duration=longest,apad,atrim=0:{seconds:.4f}[m]"); g, w = to + ".txt", to + ".wav"; safe.write_text(g, ";\n".join(G))
     try:
         Y.ff(*I, "-/filter_complex", g, "-map", "[m]", "-c:a", "pcm_f32le", w, what="laying the sounds"); more = []
-        if not small:
+        if not small and not as_it_is(S, voice):
             m = loudness(w)
             if m and m["input_i"] > -60: more = ["-af", f"loudnorm=I={LOUD}:TP={PEAK}:LRA=20:linear=true:" + ":".join(f"{a}={m[b]}" for a, b in (("measured_I", "input_i"), ("measured_TP", "input_tp"), ("measured_LRA", "input_lra"), ("measured_thresh", "input_thresh"), ("offset", "target_offset")))]
         Y.ff("-i", w, *more, "-ar", 48000, "-c:a", "aac", "-b:a", "128k" if small else "256k", to, what="the sound of the video")
