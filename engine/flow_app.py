@@ -417,6 +417,7 @@ class Flows:
         if kind == "Flow":
             r = self.tests.get(L[0]) or self.run(L[0]); s = self.show(r)
             if name == "spent": j = next((j for j in r.jobs.values() if j.agent["id"] == L[1]), None); j and j.spend(max(0.0, min(50.0, float(a.get("dollars") or 0))), "google_voice"); return "", False
+            if name == "asked": import hands; hands.asked(r, L[1]); return "", False
             if name == "edit":
                 calls = a.get("calls"); calls = json.loads(calls) if isinstance(calls, str) else calls; calls = [calls] if isinstance(calls, dict) else calls
                 if not isinstance(calls, list) or not calls: raise check.Refused('send calls: a list like [{"do": "show"}]')
@@ -456,6 +457,7 @@ class Flows:
             ops = a.get("ops"); ops = json.loads(ops) if isinstance(ops, str) else ops
             if a.get("do") != "change" and not ops: return json.dumps(FS.view(n, b), ensure_ascii=False), False
             import project_chat; return project_chat.ops(self, n, b, ops), False
+        if name == "asked" and not agent: self.chat(n, b, None).asked(); return "", False
         if name == "video" and not agent: import project_chat; return project_chat.video(self, n, a), False
         raise check.Refused(f"there is no tool '{name}' here")
     def chat_tool(self, a):
@@ -676,7 +678,7 @@ class FlowChat(SkillChat):
         if not e or e["kind"] not in ("you", "claude", "error", "note") or not (str(e.get("text") or "").strip() or e.get("files")) or self.seen.get(e["id"]) == e["text"]: return
         self.seen[e["id"]] = e["text"]; self.out({"type": "flow_chat", "name": self.skill, "agent": self.agent_id, "who": self.name_of(e["kind"]), "text": e["text"], "files": [f["name"] for f in e.get("files") or []], "branch": self.branch})
     def standing(self): return {"busy": self.at_work(), "now": self.now_does, "can_stop": self.at_work()}
-    def lines(self): return [{"who": self.name_of(e["kind"]), "text": e["text"], "files": [f["name"] for f in e.get("files") or []], "at": e.get("at")} for e in self.log if e["kind"] in ("you", "claude", "error", "note") and (str(e.get("text") or "").strip() or e.get("files"))]
+    def lines(self): return [{"who": self.name_of(e["kind"]), "text": e["text"], "files": [f["name"] for f in e.get("files") or []], "at": e.get("at")} for e in self.log if e["kind"] in ("you", "claude", "astra", "error", "note") and (str(e.get("text") or "").strip() or e.get("files"))]
     def tell_it(self, text):
         if not text.strip(): raise check.Refused("write something first")
         if self.at_work(): raise check.Refused("it is still answering")

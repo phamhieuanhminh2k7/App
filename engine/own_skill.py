@@ -114,7 +114,7 @@ def ran(job):
     try: r = programs.run([sys.executable.replace("pythonw.exe", "python.exe"), p, q], 3600, "its program", cwd=d, env=env(run, a, d)); code, said = r.returncode, ((r.stdout or "") + ("\n" + r.stderr if r.returncode else "")).strip()[-4000:]
     except (programs.TooLong, OSError) as e: code, said = 1, str(e)
     finally:
-        job.spend(hands.paid(d), "google_voice")
+        job.spend(hands.paid(d), "google_voice"); hands.asked(run, job.agent["id"])
     f = safe.read_json(q)["answer"]; return (open(f, encoding="utf-8", errors="replace").read() if code == 0 and os.path.isfile(f) else None), said or ("It said nothing." if code else "It gave no answer.")
 def told(project, aid):
     """what it is given at the beginning of its work: its own part, or, as long as there is none, its notes"""

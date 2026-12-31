@@ -14,14 +14,16 @@ TOOLS = [
     {"name": "compare_videos", "description": "Put a stretch of your own video beside a stretch of the video you learn from, at the same share of their time: stills above each other and both measured cameras side by side. Use it after every try, correct what differs, compare again.",
      "inputSchema": {"type": "object", "required": ["theirs", "mine"], "properties": {"theirs": {"type": "string"}, "theirs_from": {"type": "number"}, "theirs_to": {"type": "number"}, "mine": {"type": "string"}, "mine_from": {"type": "number"}, "mine_to": {"type": "number"}}}},
 ]
-TOOLS.append({"name": "voice", "description": "The only way to a voice: Google's voice service speaks your text. voice: a stock voice name (list: true gives them all). style: how it is spoken, in plain words (who speaks, mood, pace, where it rises). speed: 1.0 is natural. Answers a wav file in your folder and its length, in seconds. words: true also listens to it: every word with the second it begins, and words that were not heard back. That takes a minute or two, so ask for it once, for the take you keep (the same call again with words: true). A long text may be given whole. The same text and settings are never paid twice. If it says there is no voice now, say so in your answer and make none any other way.",
-     "inputSchema": {"type": "object", "properties": {"text": {"type": "string"}, "voice": {"type": "string"}, "style": {"type": "string"}, "speed": {"type": "number", "minimum": 0.5, "maximum": 2}, "words": {"type": "boolean"}, "list": {"type": "boolean"}}}})
+TOOLS.append({"name": "voice", "description": "The only way to a voice: Google's voice service speaks your text. voice: a stock voice name (list: true gives them all). style: how it is spoken, in plain words (who speaks, mood, pace, where it rises). speed: 1.0 is natural. Answers a wav file in your folder and its length, in seconds. words: true also listens to it: every word with the second it begins, and words that were not heard back. That takes a minute or two, so ask for it once, for the take you keep (the same call again with words: true). A long text may be given whole. model: flash (Gemini 3.8 Flash, the usual one) or flash lite (Gemini 3.8 Flash Lite): each has a daily limit of its own, so when one says its limit is reached, go on with the other; all that one speaker says in a video is spoken by one model. The same text and settings are never paid twice. If it says there is no voice now, say so in your answer and make none any other way.",
+     "inputSchema": {"type": "object", "properties": {"text": {"type": "string"}, "voice": {"type": "string"}, "style": {"type": "string"}, "speed": {"type": "number", "minimum": 0.5, "maximum": 2}, "model": {"enum": ["flash", "flash lite"]}, "words": {"type": "boolean"}, "list": {"type": "boolean"}}}})
+TOOLS.append({"name": "ask_astra", "description": "Ask GPT-6.3 Astra, which can really SEE a video and HEAR its sound (you cannot hear). For when you do not know or are not sure and it needs eyes or ears: what is seen or heard in a stretch, which of several voices fits, whether music covers a voice, what a sound is. question: everything it must know, for it sees nothing else; ask for what is there, not whether something is good. files: videos, sounds or pictures (up to 8). from, to: seconds, only that stretch of them (short stretches are seen best: under a minute; at most five). It decides nothing: you do. A question takes about a minute; ask only what matters. The person sees what was asked and answered.",
+              "inputSchema": {"type": "object", "required": ["question"], "properties": {"question": {"type": "string"}, "files": {"type": "array", "items": {"type": "string"}, "maxItems": 8}, "from": {"type": "number"}, "to": {"type": "number"}}}})
 NAMES = {t["name"] for t in TOOLS}
 VIDEO = {"name": "video", "description": "The videos of this project. do: list | new (title; words: {id of a given text resource: its words}; files: {id of a given resource: path of a file}; run: true starts it at once) | run (video) | state (video: every agent, what it made, what waits for the person) | read (video, thing: the text of one resource) | note (video, thing: what it is about, text: the person's words) | stop (video). Approvals are the person's: they give them on the video's page. Start a video only when the person wants one.",
          "inputSchema": {"type": "object", "required": ["do"], "properties": {"do": {"enum": ["list", "new", "run", "state", "read", "note", "stop"]}, "video": {"type": "string"}, "title": {"type": "string"}, "words": {"type": "object"}, "files": {"type": "object"}, "run": {"type": "boolean"}, "thing": {"type": "string"}, "text": {"type": "string"}}}}      # of a project's chat; the app does it (engine/project_chat.py)
 class No(ValueError): pass
 def say(*parts, bad=False): return {"content": [{"type": "image", "data": base64.b64encode(p).decode(), "mimeType": "image/jpeg"} if isinstance(p, bytes) else {"type": "text", "text": p} for p in parts], **({"isError": True} if bad else {})}
-MOST = {"voice": 1500, "watch_video": 1500, "compare_videos": 600, "download": 1200, "search_online": 240}      # seconds a call may take
+MOST = {"voice": 1500, "watch_video": 1500, "compare_videos": 600, "download": 1200, "search_online": 240, "ask_astra": 1500}      # seconds a call may take
 def apart(name, a):
     """a call in a process of its own: several work side by side, one that hangs is ended, and nothing is loaded in the process that waits for the agent's orders (on Windows that stands still for good)"""
     d = tempfile.mkdtemp(); q, r = os.path.join(d, "ask.json"), os.path.join(d, "answer.json")
@@ -30,7 +32,7 @@ def apart(name, a):
     except subprocess.TimeoutExpired: return say(f"{name} did not finish in {MOST[name] // 60} minutes and was ended. Try something smaller.", bad=True)
     finally: shutil.rmtree(d, ignore_errors=True)
 def do(name, a):
-    try: return {"search_online": searched, "download": downloaded, "watch_video": watched, "compare_videos": compared, "voice": spoken}[name](a)
+    try: return {"search_online": searched, "download": downloaded, "watch_video": watched, "compare_videos": compared, "voice": spoken, "ask_astra": asked}[name](a)
     except (ValueError, OSError, RuntimeError, subprocess.SubprocessError) as e: return say(f"{name}: {str(e)[:500] or type(e).__name__}", bad=True)
 def folder(): d = ME.get("folder") or os.getcwd(); os.makedirs(d, exist_ok=True); return d
 class once:
@@ -176,12 +178,29 @@ def spoken(a):
     import voice as V, tools
     if a.get("list"): return say("Stock voices: " + ", ".join(f"{v['name']} ({v['about']})" for v in V.service("google").voices()))
     if not a.get("text") or not a.get("voice"): raise No("voice needs text and voice (list: true gives the voices)")
-    try: r = V.make(a["text"], a["voice"], a.get("style") or "", float(a.get("speed") or 1), video=ME.get("video") or f"chat of {ME.get('project')}", folder=os.path.join(folder(), "voice"), words=bool(a.get("words")))      # listening is slow: a trial take is only made
-    except V.VoiceStopped as e: return say(f"No voice: {e}. Nothing was made; make none any other way.", bad=True)
+    try: r = V.make(a["text"], a["voice"], a.get("style") or "", float(a.get("speed") or 1), svc=V.service("google", model_name=V.Google.MODELS[1] if a.get("model") == "flash lite" else None), video=ME.get("video") or f"chat of {ME.get('project')}", folder=os.path.join(folder(), "voice"), words=bool(a.get("words")))      # listening is slow: a trial take is only made
+    except V.VoiceStopped as e: return say(f"No voice: {e}. Nothing was made; make none any other way." + ("" if e.state != "daily_limit" else f" The other model has a limit of its own: call again with model: \"{'flash' if a.get('model') == 'flash lite' else 'flash lite'}\", for all lines of this speaker."), bad=True)
     if r["dollars"] and os.environ.get("HANDS_SPENT"):                         # called by an agent's own program (engine/own_skill.py): the step pays when it ends
         with open(os.environ["HANDS_SPENT"], "a") as h: h.write(f"{r['dollars']}\n")
     elif r["dollars"]: tools.app("spent", {"dollars": r["dollars"]})
     return say(f"{r['file']}\n  {r['length']} s" + ("\nThe same call with words: true gives the second of every word." if not a.get("words") else "\nWords: ") + " ".join(f"{w['w']}@{w['s']:.2f}" if "s" in w else str(w.get("w")) for w in r.get("words") or []) + (f"\nNot heard back: {' '.join(r['not_heard'])}" if r.get("not_heard") else ""))
+
+# ---------- eyes and ears ----------
+def asked(a):
+    import astra; from flow import Broke
+    q = str(a.get("question") or "").strip(); F = [path_of(f) for f in a.get("files") or []][:8]; x, y = a.get("from"), a.get("to")
+    if len(q) < 8: raise No("ask a whole question")
+    if x and y and y <= x: raise No("to must lie after from")
+    for f in F:
+        if f.lower().endswith((".mp4", ".mov", ".mkv", ".webm", ".avi", ".m4v")):
+            import eyes
+            if (min(float(y or 1e9), eyes.info(f)["seconds"]) - float(x or 0)) > 301: raise No("at most five minutes at once: give from and to")
+    try: said, took = astra.ask(q, F, x, y)
+    except (Broke, safe.LimitReached) as e: return say(f"Astra cannot be asked now: {e}. Decide by yourself, by looking and measuring.", bad=True)
+    astra.note(folder(), q, F, said, x, y, took)
+    if os.environ.get("EDITOR_APP"):
+        import tools; tools.app("asked", {})
+    return say(said)
 
 # ---------- watching ----------
 def path_of(f):

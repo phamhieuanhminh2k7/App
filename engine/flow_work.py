@@ -563,7 +563,7 @@ class Maker:
             raise
         finally:
             self.settle(job, w); job.procs.remove(kill)
-            if hands.of(job.agent): job.spend(hands.paid(hands.folder(job.run, job.agent["id"])), "google_voice")
+            if hands.of(job.agent): job.spend(hands.paid(hands.folder(job.run, job.agent["id"])), "google_voice"); hands.asked(job.run, job.agent["id"])
             if self.spec is None: diary.note("flow job", video=job.run.name, skill=job.run.d.get("skill"), branch=job.run.d.get("branch"), step=job.key, mode=job.mode, model=getattr(w, "by", None) or job.agent["model"], worth=round(w.worth - before, 6), tokens=w.use)
     def shut(self, aid=None):
         with self.guard:

@@ -34,8 +34,12 @@ class ProjectChat(FlowChat):
         if L and not any(os.path.normcase(os.path.abspath(t.get("work") or k)) == own for k, t in L.items()):
             t = max(L.values(), key=lambda t: len(t.get("log") or [])); on = os.path.basename(str(t.get("work") or "").rstrip("\\/")) == "desk"; d["talks"] = {**L, own: {**t, "work": me, **({} if on else {"session": None, "fork": False, "context": None})}}
         return d
-    def name_of(self, kind): return {"you": "you", "claude": "Opus"}.get(kind, "app")
+    def name_of(self, kind): return {"you": "you", "claude": "Opus", "astra": "Astra"}.get(kind, "app")
     def say(self, kind, text, **more): return super().say(kind, "Stopped." if str(text).startswith("Stopped. What Claude") else text, **more)
+    def asked(self):
+        """what this chat asked Astra, and what it answered, stands in the talk"""
+        import astra; n = sum(1 for e in self.log if e.get("kind") == "astra"); L, _ = astra.news(self.work, n)
+        for t in L: self.say("astra", t)
     def mcp_env(self): return {"EDITOR_WHO": self.who(), "EDITOR_TOOLS": ",".join(TOOLS), "HANDS": json.dumps({"project": self.skill, "folder": self.work}, ensure_ascii=False)}
     def allowed(self): return ",".join([hands.BUILT_IN, *("mcp__editor__" + t for t in TOOLS)])
     def more_flags(self): return hands.flags(TOOLS)[4:]                        # what is allowed is said by allowed()

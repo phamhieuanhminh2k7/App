@@ -10,7 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import places, safe, structure, hangs
 KIND = os.path.join(HERE, "kinds", "hands"); LEARNED = "what I learned.md"
 RECORD = "helpers.md"; GUIDE = "skill for helpers.md"                                                # in its workshop: what it writes down for helpers on another model
-OWN = ["voice", "search_online", "download", "watch_video", "compare_videos"]      # the app's tools an agent has beside those of Claude Code
+OWN = ["voice", "search_online", "download", "watch_video", "compare_videos", "ask_astra"]      # the app's tools an agent has beside those of Claude Code
 BUILT_IN = "Bash,PowerShell,Read,Write,Edit,NotebookEdit,Glob,Grep,WebSearch,WebFetch,Agent,Task,TaskOutput,TaskStop,Monitor,Skill,ToolSearch,TodoWrite,TaskCreate,TaskUpdate,TaskList,TaskGet"
 NEVER = "AskUserQuestion,EnterPlanMode,ExitPlanMode,EnterWorktree,ExitWorktree,CronCreate,CronDelete,ScheduleWakeup,RemoteTrigger,PushNotification"      # they wait for somebody, or outlive the work
 LONGEST = 2 * 3600                                                             # seconds one program of an agent may run
@@ -29,6 +29,14 @@ def paid(folder):
     if not os.path.isfile(f): return 0.0
     with open(f, encoding="utf-8") as h: L = h.read().split()
     os.remove(f); return sum(float(x) for x in L)
+ASKED = threading.Lock()
+def asked(run, aid):
+    """what this agent asked Astra since the last time, and what it answered, comes into the video's talk (engine/astra.py)"""
+    import astra
+    with ASKED: K = run.d.setdefault("asked", {}); L, K[aid] = astra.news(folder(run, aid), K.get(aid, 0))
+    name = next((a["name"] for a in run.skill["agents"] if a["id"] == aid), aid)
+    for t in L: run.say("Astra", f"{name} asked me. {t}", to=aid)
+    if L: run.changed()
 def env(model, helpers=None):
     """beside engine/claude_info.py environment(): long programs, and helpers on its own model, or on the one its workflow names (helpers). No Haiku for now (his word): Claude Code reads web pages with it by itself, so its name leads to Sonnet"""
     return {"BASH_DEFAULT_TIMEOUT_MS": "600000", "BASH_MAX_TIMEOUT_MS": str(LONGEST * 1000), "MCP_TOOL_TIMEOUT": "7200000", "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1", "CLAUDE_CODE_SUBAGENT_MODEL": helpers or model, "ANTHROPIC_DEFAULT_HAIKU_MODEL": "claude-sonnet-5-6", "MAX_MCP_OUTPUT_TOKENS": "60000", "PYTHONUTF8": "1", **hangs.env(), "PATH": os.path.dirname(sys.executable) + os.pathsep + os.environ.get("PATH", "")}

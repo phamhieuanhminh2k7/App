@@ -115,4 +115,22 @@ pid = open(os.path.join(T, "child.txt")).read(); alive = pid in subprocess.run([
 t0 = time.time(); ok_, why = F._watch([*F.YTDLP, "-o", os.path.join(T, "slow", "yt.%(ext)s"), "--", yt("crawl")], (os.makedirs(os.path.join(T, "slow")), os.path.join(T, "slow"))[1], 1e6, 7); t("a download that only crawls is given up too", not ok_ and "not there after 7 seconds" in why and time.time() - t0 < 12, (why, time.time() - t0))
 t("in the app it is given up after a minute at the latest, a whole piece of music after three", F._watch.__defaults__[0] == 60 and F.MOST == {"music": 180} and "STILL, MOST = 40" in open(F.__file__, encoding="utf-8").read())
 one = HT.do("download", {"url": yt("one"), "kind": "clip", "name": "one"})["content"][0]["text"]; t("one address alone works as before, and nothing is written over", "/one 2.mp4" in one, one); t("a list of names that does not fit is refused", "one name for each" in HT.do("download", {"url": [yt("one"), yt("two")], "kind": "clip", "name": ["a"]})["content"][0]["text"])
+# ---------- Astra: a stand-in for the Codex program (no internet): it answers what it was asked and which files lay before it ----------
+import astra
+CX = os.path.join(T, "fake_codex.py"); open(CX, "w").write("""import json, os, subprocess, sys
+if sys.argv[1:3] == ["login", "status"]: print("Logged in using ChatGPT"); sys.exit()
+q = sys.stdin.read()
+if "LIMIT" in q: print(json.dumps({"type": "turn.failed", "error": {"message": "You've hit your usage limit. Try again in 2 hours 5 minutes"}})); sys.exit(1)
+f = [x for x in os.listdir(".")]; s = [subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", x], capture_output=True, text=True).stdout.strip() for x in f]
+print(json.dumps({"type": "item.completed", "item": {"type": "agent_message", "text": "I see " + ", ".join(f) + " long " + ",".join(s) + " for: " + q.split("THE QUESTION")[1].strip()}})); print(json.dumps({"type": "turn.completed", "usage": {}}))
+""")
+os.environ["CODEX_PROGRAM"] = json.dumps([sys.executable, CX]); ff("-f", "lavfi", "-i", "testsrc=s=320x240:d=4", "-pix_fmt", "yuv420p", os.path.join(T, "long.mp4"))
+said = HT.do("ask_astra", {"question": "Who stands in the picture?", "files": ["long.mp4"], "from": 1, "to": 3}); a1 = said["content"][0]["text"]
+t("Astra gets the question and only the stretch asked for", not said.get("isError") and "Who stands in the picture?" in a1 and "1 long.mp4" in a1 and "2.0" in a1, a1); L, n = astra.news(T, 0)
+t("  ... and what was asked and answered is written down for the page", n == 1 and "Asked: Who stands" in L[0] and "long.mp4 (0:01 to 0:03)" in L[0] and "Answered: I see" in L[0] and astra.news(T, 1) == ([], 1), L)
+said = HT.do("ask_astra", {"question": "LIMIT of the plan?"}); t("without Astra the work goes on: it is told so, and nothing is written down", said.get("isError") and "Decide by yourself" in said["content"][0]["text"] and astra.news(T, 1)[1] == 1, said)
+RUN = r; d_ = hands.folder(RUN, "maker"); astra.note(d_, "Is it night?", ["a.mp4"], "Yes, it is night."); hands.asked(RUN, "maker"); hands.asked(RUN, "maker"); W_ = [x for x in RUN.r["says"] if x["who"] == "Astra"]; t("it stands in the video's talk once, with who asked", len(W_) == 1 and "Maker asked me" in W_[0]["text"] and "Yes, it is night." in W_[0]["text"], W_)
+A.work, A.info, A.settings = T, None, types.SimpleNamespace(d={"agent_model": "opus"}); CH = FL.chat(P, None, None); astra.note(CH.work, "Which map?", [], "The desert one."); FL.tool("asked", {}, "FlowSkill " + json.dumps([P, "main", ""])); FL.tool("asked", {}, "FlowSkill " + json.dumps([P, "main", ""])); A_ = [x for x in CH.lines() if x["who"] == "Astra"]; t("what the project's chat asks stands in its talk once", len(A_) == 1 and "The desert one." in A_[0]["text"], A_)
+t("agents and the chat have the tool", "ask_astra" in hands.OWN and "ask_astra" in PC.TOOLS and "ask_astra" in HT.NAMES)
+os.environ["VOICE_STANDIN"] = "limit"; v1, v2 = (HT.do("voice", {"text": "Hello there", "voice": "Puck", **m})["content"][0]["text"] for m in ({}, {"model": "flash lite"})); t("at the daily limit of one voice model it is told to take the other", 'model: "flash lite"' in v1 and 'model: "flash"' in v2, (v1, v2)); t("the two models it may take are Flash and Flash Lite", voice.Google.MODELS[:2] == ["gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"])
 print(f"{good} good, {bad} bad", flush=True); os._exit(1 if bad else 0)
