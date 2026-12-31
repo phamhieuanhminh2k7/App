@@ -97,15 +97,24 @@ def unlearned(job, began):
     if not lacks: return None
     return f"Your work is taken, change nothing in it any more. {'One thing is' if len(lacks) == 1 else 'Two things are'} missing: {'. Then '.join(lacks)}. Then answer with the one word: written"
 ROOM_OF_FILE, ROOM_OF_ALL, NOT_TAKEN = 20 << 20, 200 << 20, {"venv", ".venv", "env", "node_modules", "__pycache__", ".git", ".gradle", "cache", ".cache", "build", "run"}
-def packed(project):
-    """what of a project's own code and workshops goes into its file: notes, programs, small things; never what a program sets up again by itself -> [file]"""
-    top, out, all_ = places.project(project, places.CODE), [], 0
+ROOM_FOR_FILES = 15000                                                          # a project's file holds 20,000 at most, with its materials
+def packing(project):
+    """what of a project's own code and workshops goes into its file: notes, programs, small things; never what a program sets up again by itself. Folder by folder, the small ones first, so that one agent's
+    game never pushes out what the others wrote; a folder goes whole or not at all, for half a program is none -> ([file], [folder that stays here])"""
+    top, G = places.project(project, places.CODE), {}
     for d, L, F in os.walk(top):
         L[:] = [x for x in L if x.lower() not in NOT_TAKEN and not os.path.isfile(os.path.join(d, x, "pyvenv.cfg"))]
-        for x in F:
-            f = os.path.join(d, x); n = os.path.getsize(f)
-            if n <= ROOM_OF_FILE and all_ + n <= ROOM_OF_ALL: out.append(f); all_ += n
-    return out
+        k = tuple(os.path.relpath(d, top).replace("\\", "/").split("/")[:2])         # an agent's own files, and each folder in its workshop
+        for x in F: f = os.path.join(d, x); G.setdefault(k, []).append((os.path.getsize(f), f))
+    out, left, all_ = [], [], 0
+    for k, L in sorted(G.items(), key=lambda g: sum(n for n, _ in g[1])):
+        big = [f for n, f in L if n > ROOM_OF_FILE]
+        if len(k) < 2: left += [os.path.relpath(f, top).replace("\\", "/") for f in big]; L = [x for x in L if x[0] <= ROOM_OF_FILE]; big = []      # beside the folders: file by file
+        n = sum(x for x, _ in L)
+        if big or all_ + n > ROOM_OF_ALL or len(out) + len(L) > ROOM_FOR_FILES: left.append("/".join(k)); continue
+        out += [f for _, f in L]; all_ += n
+    return out, left
+def packed(project): return packing(project)[0]
 def talk_of(run, aid):
     """the talk it can go on with -> its id, or None"""
     import memory; s = (run.d.get("talks") or {}).get(aid); return s if s and memory.place(folder(run, aid), s) else None

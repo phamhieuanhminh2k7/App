@@ -608,7 +608,7 @@ class Desk:
                 k = f"{PACK}/{len(roots)}"; lib = os.path.isfile(f) and os.path.basename(f) == "index.json"; top = os.path.dirname(f) if lib else f      # a library: its list, and everything beside it that the list names
                 if os.path.isfile(f) and not lib: F[f"{k}/{os.path.basename(f)}"] = f
                 else:
-                    import hands; code_ = same(f) == same(places.project(n, places.CODE))
+                    import hands; code_ = same(f) == same(places.project(n, places.CODE)); code_ and lack.extend(f"in the workshops: {x}" for x in hands.packing(n)[1])
                     for L in [hands.packed(n)] if code_ else ([os.path.join(p, x) for x in L] for p, _, L in os.walk(top)):
                         for q in L:
                             if same(q) not in never: F[f"{k}/{os.path.relpath(q, os.path.dirname(top) if not lib else top)}".replace("\\", "/")] = q
