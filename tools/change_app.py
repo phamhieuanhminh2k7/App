@@ -46,6 +46,7 @@ def new(n):
     if os.path.exists(d): raise No(f"there is a copy of this name already: {d}")
     os.makedirs(TRY, exist_ok=True); must("worktree", "add", "-q", "-b", f"change/{n}", d, tip()); return f"{d}\nWork, check and commit there; its data lies in \"{d} data\". Then: python tools/change_app.py finish {n}"
 def finish(n):
+    if os.path.normcase(os.path.realpath(os.path.dirname(HERE))) != os.path.normcase(os.path.realpath(MAIN)): sys.exit(subprocess.run([sys.executable, os.path.join(MAIN, "tools", "change_app.py"), "finish", n], cwd=MAIN).returncode)      # called inside a copy: the app's own one does it, it looks at the app's own lock
     d = os.path.join(TRY, name_of(n)); b = f"change/{n}"
     if not os.path.isdir(d): raise No(f"there is no copy {d}")
     loose = must("status", "--porcelain", at=d)
