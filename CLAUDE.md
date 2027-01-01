@@ -107,6 +107,7 @@ The owner's app for making videos with agents, on this PC (a Python server and p
 - Check: `python tools\test_own_skill.py` (43).
 
 ## 29 December 2026, night: THE SIMPLE VERSION (his words: "simple, makes a video and runs smoothly"; `for the builders/notes/REPORT 7, THE SIMPLE VERSION.md`)
+- **The videos of 31 December and 1 January** (one finance short, two war shorts, a 12:48 remake in Minecraft; what is wrong in each): `for the builders/notes/REPORT 11, THE VIDEOS OF 31 DECEMBER.md`. Projects: `Finance shorts`, `War shorts`, `Minecraft remakes`.
 - **The work in parts** (1 January 2027, written down only, nothing built, no test run): the way from the idea to the finished video in 81 parts, each with skill, agent and test: `for the builders/notes/REPORT 12, THE WORK IN PARTS.md`. Its tests need `D:\App data\Trying out\cheaper data`: do not clear that folder.
 
 **Where something would make the app more complicated, choose the simpler way.** No Haiku anywhere for now, no stage where one Opus does the whole job, nobody edits agents or resources by hand: the drawing is to look at.
