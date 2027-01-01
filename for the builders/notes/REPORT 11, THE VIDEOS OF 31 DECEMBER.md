@@ -8,9 +8,9 @@ His order: a finance short, a war short, and a 12-minute video replicated in Min
 | Why can't we just print money for everyone? | Finance shorts | 1:01 | 35,096 | "Leave as it is" |
 | Bayonet, Little Round Top 1863 | War shorts | 0:52 | 46,574 | "Leave the war short as it is" |
 | War short 2, the speech and the fight (Agincourt 1415) | War shorts | 1:27 | 56,457 | not judged |
-| How to Make Crazy Video Editing, in Minecraft | Minecraft remakes | 12:48 | about 296,000 for the film | not judged |
+| How to Make Crazy Video Editing, in Minecraft | Minecraft remakes | 12:48 | 308,955 | not judged |
 
-The credits of the first three hold the agents' own updates of their skills. Those of the long video did not when this was written: the updates began after the film was finished. The state at each moment stands on the video's page.
+The credits hold the agents' own updates of their skills. For the long video these were 12,844 of the 308,955 (all nine agents, done at 13:59).
 
 ## The long video
 - **Time:** ordered on 31 December, finished on 1 January at 13:07. The makers' own time: watcher 24 minutes, measurer 113, builder 182, speaking woman 138, scenes 297, What stays 211. Joining took 5 minutes.
