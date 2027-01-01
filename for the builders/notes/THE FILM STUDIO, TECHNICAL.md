@@ -57,7 +57,10 @@ The grey draft uses none of it (`uDraft`). `node studio.mjs took film.txt --t 12
 - Ground: only pieces inside the camera's view are made.
 - People: each is asked whether he stands in the view; the others are not moved, not clothed, not drawn. Far men get fewer parts and a simpler pose, and are moved fewer times.
 - A man of a crowd needs no memory: his place, step, face and start are worked out from his number and the second. So any second can be filmed without the ones before it.
-- Extras who stand between the lens and the one it films are left out.
+- Who of the many would hide somebody the camera films is found before the shot (`scout`, `hides` in `scene.js`: the shot is walked through every 0.16 s without drawing) and left out of the whole shot, so nobody pops in or out.
+
+## Tried by fresh agents before the real work
+On 1 January 2027, at about 17:15, three agents who knew only the guide each filmed one part (speech, battle, ending) side by side. They found 35 faults; the ones that mattered were repaired within the hour: a change at a cut came a quarter of a second late, nobody could get off a horse, the hood did not change heads, a dead man stood up when his hand was held, blows were too quick to read, the crowd covered the king, arrows hit nobody, the two lines had no crash. This is a cheap way to test a tool: about 165,000 tokens each, 8 to 13 minutes.
 
 ## The doors that stay open
 - **Real light.** Everything about light goes through one function in `glsl.js` (`LIGHT`) and one table in `light.js`. Every surface already brings what a lamp needs: place, direction, colour, skylight, shadow from the sun. A lamp is then a line in a scene (place, colour, strength, follows whom). Scenes, people and cameras do not change.
