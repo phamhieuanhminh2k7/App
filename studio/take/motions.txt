@@ -44,7 +44,6 @@ jog | quaternius universal animation library/AnimationLibrary_Godot_Standard.glb
 sprint | quaternius universal animation library/AnimationLibrary_Godot_Standard.glb#Sprint_Loop | loop=2 | is=go
 run_kk | kaykit/Knight.glb#Running_B | loop=2 | is=go
 carry | quaternius universal animation library 2/UAL2_Standard.glb#Walk_Carry_Loop | loop=2 | is=go
-walk_back | accad/Male1_B6_WalkBackwards.bvh | cut=.2:3 | loop | is=go
 # ---- shoving
 push | quaternius universal animation library/AnimationLibrary_Godot_Standard.glb#Push_Loop | loop=2 | is=push
 push_heavy | cmu/81_05.bvh | cut=3:6.4 | loop | most=2.4 | is=push
