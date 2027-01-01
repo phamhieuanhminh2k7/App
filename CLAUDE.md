@@ -191,7 +191,7 @@ The owner's word of the day: everything is made and tried INSIDE the app, in his
 - A video can be made again with the script (and the voice) of an older one: the chat's tool `video`, `keep`.
 - **Voices later**: says the script "voices later", Voices plans the seconds only (silent file, a room for each line) and the film is made to them; the real voices are laid into the rooms afterwards, the pictures stay.
 - **Looks and stills stand in the line for heavy work too** (`ROOM` in `engine\studio.py`; sorts `studio`, `look` in `engine\safe.py`): each hidden browser takes 3 to 4 GB. Three films at once filled the PC to 97 % on 1 January 2027.
-- **The four war shorts of that night** (project `War shorts`): Agincourt once more with new voices (91 scenes), Thermopylae (85), Vienna (81), Osowiec (70); what they cost and what is open: `THE FILM STUDIO, TECHNICAL.md`, "The night of four films".
+- **The four war shorts of that night** (project `War shorts`): Agincourt once more with new voices (91 scenes), Thermopylae (85), Vienna (81), all three finished with real voices, Osowiec (70) still without; he has judged none yet; who must be named when they are posted: `for the builders/notes/THE WAR SHORTS, TEXTS FOR THE DESCRIPTIONS.md`; what they cost and what is open: `THE FILM STUDIO, TECHNICAL.md`, "The night of four films".
 - Check: `python tools\test_film_studio.py` (25, with made-up pictures and people). Trials of a builder: never in his workspace.
 - The game stays for videos about Minecraft itself; what follows is for those.
 

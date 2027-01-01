@@ -77,15 +77,17 @@ Four war shorts made by the agents of `War shorts`, all at the same time. Credit
 
 | Film | Scenes | Seconds | Animator | Characters | Whole video |
 |---|---|---|---|---|---|
-| Agincourt once more (filmed once, 5 scenes corrected) | 91 | 136 | 13,042 | 1,101 | 46,700 |
-| Thermopylae (filmed twice) | 85 | 149 | 14,918 | 9,341 | 71,800, voices in work |
-| Vienna (filmed twice) | 81 | 136 | 15,087 | 10,530 | 59,000 |
-| Osowiec (filmed twice) | 70 | 127 | 14,933 | 8,604 | 63,800 |
+| Agincourt once more (filmed once, 5 scenes corrected) | 91 | 136 | 13,042 | 1,101 | 49,900 |
+| Thermopylae (filmed twice, speaking scenes a third time to the real voices) | 85 | 149 | 17,967 | 10,651 | 98,900 |
+| Vienna (the same) | 81 | 136 | 19,570 | 12,743 | 97,700 |
+| Osowiec (filmed twice, still without voices) | 70 | 127 | 14,933 | 8,604 | 65,700 |
 
 - **The goal of a tenth (3,000) was missed**: a film of about 90 scenes costs 13,000 in the studio; the same kind of film in the game had cost 30,052. About 145 credits a scene.
 - The three new films were filmed twice because their voice plan changed; the first versions alone had cost 8,503, 4,214 and 6,073.
 - Added in `studio/` since: a rider knocked out of the saddle (`unhorsed`), nothing hides the lens, a clearer dawn, a named person with empty hands, a shot filmed again only when somebody in it changed.
 - **Two causes of waiting taken out of the app**: one agent on several videos at once (`side_by_side`), and `later` (sounds and words begin from the plan). With four videos at once the processor is full, the memory reached 97 %, and the Claude plan ran into its limit at 00:52.
+- **Voices later works**: all lines of Thermopylae (32) and Vienna (33) lay inside their planned rooms at once; 19 and 15 takes. From the finished voices to the finished video: 71 and 104 minutes, most of it the sounds (Astra was asked again and again about single sounds). It was not cheap: 27,000 and 39,000 credits for a film that was ready without voices.
+- **Left open**: Osowiec's voices (note on its voice; the text used for the others is in the talk of its speaker in Thermopylae). Vienna: "RIDE!" at 100.41 is 3 dB too loud against the army, the knocks at 54.5 come 0.12 s early, the king's and the narrator's lines want a second take. Thermopylae: 82.5 and 98.7 want a second take. The army's shouts sound a little like a stadium in all films.
 - Weak in the studio still: no movement seizes a sleeve, coughs, ties a knot or lets go slowly; a rider cannot get off in the middle of a fight (let it fall on a cut); blows are often filmed too wide; a sign in one long line gets small letters (set it in short lines).
 
 ## The doors that stay open
