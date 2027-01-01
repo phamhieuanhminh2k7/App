@@ -10,7 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import places, safe, structure, hangs
 KIND = os.path.join(HERE, "kinds", "hands"); LEARNED = "what I learned.md"
 RECORD = "helpers.md"; GUIDE = "skill for helpers.md"                                                # in its workshop: what it writes down for helpers on another model
-OWN = ["voice", "search_online", "download", "watch_video", "compare_videos", "ask_astra"]      # the app's tools an agent has beside those of Claude Code
+OWN = ["voice", "search_online", "download", "watch_video", "compare_videos", "ask_astra", "studio"]      # the app's tools an agent has beside those of Claude Code
 BUILT_IN = "Bash,PowerShell,Read,Write,Edit,NotebookEdit,Glob,Grep,WebSearch,WebFetch,Agent,Task,TaskOutput,TaskStop,Monitor,Skill,ToolSearch,TodoWrite,TaskCreate,TaskUpdate,TaskList,TaskGet"
 NEVER = "AskUserQuestion,EnterPlanMode,ExitPlanMode,EnterWorktree,ExitWorktree,CronCreate,CronDelete,ScheduleWakeup,RemoteTrigger,PushNotification"      # they wait for somebody, or outlive the work
 LONGEST = 2 * 3600                                                             # seconds one program of an agent may run

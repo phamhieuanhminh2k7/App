@@ -1,13 +1,14 @@
 # The film studio
-A film is one plain text file, `film.txt`. You write who stands where, what each does at which second, and where the camera stands. You only pick names. No code, no game, no drawing. Seconds are those of the voice. Distances are in blocks (a man is 1.85 high). x grows to the east (right on a map), z grows to the south. `n` is -z.
+A film is one plain text file, `film.txt`. You write who stands where, what each does at which second, and where the camera stands. You only pick names. No code, no game, no drawing. Seconds are those of the voice. Everything goes through the tool `studio`. Distances are in blocks (a man is 1.85 high). x grows to the east (right on a map), z grows to the south. `n` is -z.
 
 ## The process (like a real film: cheap changes first)
 1. **Plan**: group the shots into scenes (one place, one hour, who stands where). Several shots share a scene and its staging. Write the whole `film.txt` in one go, all shots from 0 to the end, without gaps.
-2. **Grey draft**: `STUDIO look film.txt --draft` gives one sheet with 3 stills of each shot and the faults found by code. Look at it once. Who is where? Does every shot show what its words say? Repair all in one go.
-3. **Lock**: `STUDIO draft film.txt` makes the grey film (draft.mp4) for the owner.
-4. **Film**: `STUDIO look film.txt` (real pictures), repair, then `STUDIO film film.txt` (film.mp4, 1080x1920, 60 a second, with the voice; about 4 minutes for 90 s). After a change only the changed shots are filmed again.
-5. `STUDIO log film.txt` writes the change log: every shot, who is seen where, every blow, step, arrow and fall to the hundredth of a second, free strips for the words.
-More: `--shots 3,4` only these. `--at 12.3,12.6` stills at seconds. `--each 5`. `STUDIO still film.txt --t 12.3`. `STUDIO names` prints all people, things and movements (long; rarely needed). A picture of a sheet costs you money each time: look at whole sheets, not at single stills.
+2. **Grey draft**: `do: look, draft: true` gives one sheet with 3 stills of each shot and the faults found by code. Look at it once. Who is where? Does every shot show what its words say? Repair all in one go.
+3. **Real pictures**: `do: look` (the same sheet in colour), repair, and look again only at the shots you changed (`shots: "3,4"`).
+4. **Film**: `do: draft` makes the grey film draft.mp4 (1 minute), `do: film` the real one, film.mp4, 1080x1920, 60 a second, with the voice (about 4 minutes for 90 s). After a change only the changed shots are filmed again.
+5. `do: log` writes change log.md: every shot, who is seen where, every blow, step, arrow and fall to the hundredth of a second, free strips for the words.
+More: `at: "12.3,12.6"` stills at seconds, `each: 5` stills for a shot, `do: still, t: 12.3` one large picture, `do: names` all people, things and movements (long; rarely needed). Every picture costs money each time you go on: whole sheets, not single stills.
+All files lie beside film.txt.
 
 ## Lines
 ```
