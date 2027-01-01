@@ -74,12 +74,13 @@ t("the sun throws shadows: from the other side they fall elsewhere, and there is
 t("the grey draft knows no sun: it stays the same, and it is grey", X is not None and Y is not None and abs(X - Y).max() == 0, None if X is None else abs(X - Y).max())
 t("the night is darker than the day", N is not None and N.mean() < .75 * A.mean(), None if N is None else (N.mean(), A.mean()))
 RUN = FILM.split("scene a ")[0] + """scene a set=field light=morning
-  press reds vs blues from -6,0 6,0 ranks=4 facing=n ; flee blues @2 over=1
+  press reds vs blues from -6,0 6,0 ranks=4 facing=n ; meet @1 from=8 ; flee blues @2 over=1
   shot 1 0-3
     cam mass of 0,0 from s tower 28mm
   shot 2 3-6
     cam mass of 0,0 from s tower 28mm
 scene b set=field light=morning
+  crowd blues 60 in -14,-8 -4,8 facing=s ; fall 20 @6.2-7
   column reds 400 along 0,40 0,-90 wide=4 head=60
   shot 3 6-8
     cam mass of 0,0 from e tower 28mm

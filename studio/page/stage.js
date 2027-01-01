@@ -47,8 +47,8 @@ export class Stage {
     tick("sky"); T.done(); tick("smooth"); g.disable(g.DEPTH_TEST); g.bindVertexArray(this.empty); const at_ = (n, t) => { g.activeTexture(g.TEXTURE0 + n); g.bindTexture(g.TEXTURE_2D, t); }, NF = [this.near, this.far], Z = this.Z; at_(12, T.color); at_(13, T.depth);
     const pass = (to, prog, u) => { to.begin(); prog.use(u); g.drawArrays(g.TRIANGLES, 0, 3); };
     if (real) {
-      const ty = Math.tan(c.fov * D / 2), px = z => [1 / z.w, 1 / z.h]; pass(Z.close, this.pClose, { uDepth: 13, uNF: NF, uTan: [ty * this.w / this.h, ty], uPx: [1 / T.w, 1 / T.h] }); Z.close.bind(15); pass(Z.close2, this.pMild, { uPic: 15, uPx: px(Z.close) });
-      tick("corners"); if (L.mist) { pass(Z.rays, this.pRays, { ...U, uDepth: 13, uNF: NF, uInv: this.inv, uMist: L.mist }); Z.rays.bind(15); pass(Z.rays2, this.pMild, { uPic: 15, uPx: px(Z.rays) }); } else { Z.rays2.begin(); g.clearColor(0, 0, 0, 1); g.clear(g.COLOR_BUFFER_BIT); }
+      const ty = Math.tan(c.fov * D / 2), px = z => [1 / z.w, 1 / z.h]; pass(Z.close, this.pClose, { uDepth: 13, uNF: NF, uTan: [ty * this.w / this.h, ty], uPx: [1 / T.w, 1 / T.h] }); Z.close.bind(15); pass(Z.close2, this.pMild, { uPic: 15, uPx: px(Z.close), uDepth: 13, uNF: NF });
+      tick("corners"); if (L.mist) { pass(Z.rays, this.pRays, { ...U, uDepth: 13, uNF: NF, uInv: this.inv, uMist: L.mist }); Z.rays.bind(15); pass(Z.rays2, this.pMild, { uPic: 15, uPx: px(Z.rays), uDepth: 13, uNF: NF }); } else { Z.rays2.begin(); g.clearColor(0, 0, 0, 1); g.clear(g.COLOR_BUFFER_BIT); }
       tick("rays"); Z.close2.bind(8); Z.rays2.bind(15); pass(Z.join, this.pJoin, { uPic: 12, uClose: 8, uRays: 15, uDepth: 13, uNF: NF, uInv: this.inv, uVP: c.VP, uCam: c.p, uTime: P.time }); Z.join.bind(12);
       let from = Z.join; Z.down.forEach((z, i) => { from.bind(15); pass(z, this.pDown, { uPic: 15, uPx: px(from), uFirst: i ? 0 : 1 }); from = z; }); Z.down[3].bind(15); pass(Z.meter, this.pMeter, { uPic: 15 }); for (let i = Z.up.length - 1; i >= 0; i--) { from.bind(15); Z.down[i].bind(8); pass(Z.up[i], this.pUp, { uPic: 15, uMore: 8, uPx: px(from) }); from = Z.up[i]; } from.bind(8); Z.meter.bind(15); Z.join.bind(12);
     }

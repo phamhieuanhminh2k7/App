@@ -44,6 +44,8 @@ export class Moves {
   /** rows a, b and how much of b, for second t */
   rows(c, t, stage) { const r = this.row(c, stage), n = c.n; let f = t * FPS; if (c.loop) { const m = n - 1; f = ((f % m) + m) % m; } else f = clamp(f, 0, n - 1); const i = Math.floor(f); return [r + i, r + Math.min(n - 1, i + 1), f - i]; }
 }
+/** a blow that can be read: where the weapon is furthest from the one it hits, it hangs for a moment before it comes down */
+export function hang(M, c, d = .2) { const a = Math.max(0, c.key - .5), P = t => joints(M.sample(c, t)).T[J.hand_r], K = P(c.key); let best = c.key - .08, far = -1; for (let t = a; t <= c.key - .05; t += 1 / FPS) { const q = len(sub(P(t), K)); if (q >= far) { far = q; best = t; } } const at_ = Math.round(best * FPS), add_ = Math.round(d * FPS), n = c.n + add_, data = new Float32Array(n * POSE); for (let i = 0; i < n; i++) { const f = i <= at_ - 2 ? i : i <= at_ + add_ ? at_ - 2 + (i - at_ + 2) / (add_ + 2) * 2 : i - add_; data.set(M.sample({ ...c, loop: false }, f / FPS), i * POSE); } return { ...c, n, data, dur: (n - 1) / FPS, key: c.key + d, row: undefined }; }
 const TALL3 = 16384 * 3;
 /** the same movement with left and right changed */
 export function mirror(c) { const d = new Float32Array(c.data.length), M = [0, 1, 2, 5, 6, 3, 4, 9, 10, 7, 8, 12, 11]; for (let i = 0; i < c.n; i++) { const a = i * POSE; d[a] = -c.data[a]; d[a + 1] = c.data[a + 1]; d[a + 2] = c.data[a + 2]; for (let j = 0; j < NJ; j++) { const s = a + 3 + j * 4, t = a + 3 + M[j] * 4; d[t] = c.data[s]; d[t + 1] = -c.data[s + 1]; d[t + 2] = -c.data[s + 2]; d[t + 3] = c.data[s + 3]; } } return { ...c, data: d, row: undefined }; }
