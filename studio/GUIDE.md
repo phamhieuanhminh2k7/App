@@ -36,6 +36,8 @@ scene speech set=field light=morning breath=yes
 **Two together**: `duel A B KIND @second`: blow and answer on the same frame, distance measured. B should stand within 1.5 to 2.5 blocks. Kinds: caught parried beaten_off staggered to_knee (B stays up) | thrown struck_down cut_down swept toppled rammed tackled kicked (B falls) | grabbed (A seizes B from behind) pulled_up hood held hand comforted.
 **Many**:
 - `crowd UNIT 800 in x,z x,z facing=n doing=stand,stand_b face=.. ; roar,weapon_up @46.5 wave=30 ; move 0,-20 50-56 with=run_kk face=scream ; do pole_ready @58` (wave = blocks a second the movement runs through them; `every=.9` instead of a number: how dense; `says=none`).
+- an army that breaks: `flee @76` behind a crowd, `flee FRENCH @76` behind a fight or press. One turns and runs, those near him follow, then all; they throw their weapons away, some fall, the winners cheer. `from=x,z` who is first, `over=2.2` seconds until the last one runs, `flee n @76` where to, `fall=.05`. Show the first man near the lens (a named man or the crowd's near edge), then the whole field.
+- an army on the march: `column UNIT 600 along 0,60 0,0 8,-60 wide=4 head=40 with=walk_b,limp carry=..` (head = how many blocks along the way its first man is at the scene's beginning)
 - `row UNIT from x,z to x,z every=1`, `horsemen UNIT 60 in .. ; move ..`
 - `fight A vs B 200 in x,z x,z facing=n winning=.6 deadly=1` (pairs everywhere: blows, parries, falls, new men run in; facing = where A looks)
 - `press A vs B from x,z to x,z ranks=6 facing=n ; push 3 72.4-75.4` (two walls of men shove)

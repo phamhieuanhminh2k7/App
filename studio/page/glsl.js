@@ -28,7 +28,7 @@ vec4 lit(vec3 c, vec3 p, vec3 n, vec3 face, float open, float sky, float lamp, f
   vec3 r=reflect(-v,n); o+=(r.y>-0.1?skyAt(normalize(vec3(r.x,max(r.y,0.02),r.z))):uGround)*(f0+(1.0-f0)*fr*0.6)*smooth_*k*open*mix(0.55,0.85,metal);
   float ls=dot(diff*soft,vec3(0.3,0.5,0.2)), la=dot(o,vec3(0.3,0.5,0.2)); return vec4(o,clamp(ls/max(la,0.0001),0.0,1.0)); }
 vec3 air(vec3 c, vec3 p){ vec3 v=p-uCam; float d=length(v); vec3 w=v/max(d,0.001); float f=smoothstep(uFog.x*0.35,uFog.y,d)*uFog.z; f=1.0-(1.0-f)*(1.0-uFog.w*(1.0-exp(-d*0.010))*exp(-max(p.y-uCam.y+6.0,0.0)*0.05)); f=max(f,(1.0-exp(-d*0.0032))*0.55);
-  return mix(c,skyAt(normalize(vec3(w.x,max(w.y,0.0)+0.015,w.z))),clamp(f,0.0,1.0)); }
+  vec3 k=mix(mix(uFogL,uTopL,0.08),skyAt(normalize(vec3(w.x,max(w.y,0.0)+0.015,w.z))),smoothstep(0.35,0.98,length(w.xz))); return mix(c,k,clamp(f,0.0,1.0)); }
 float dice(vec2 p){ p=fract(p*vec2(0.1031,0.1030)); p+=dot(p,p.yx+33.33); return fract((p.x+p.y)*p.x*43.7); }
 float even(vec2 p){ vec2 i=floor(p), f=p-i; f=f*f*f*(f*(f*6.0-15.0)+10.0); return mix(mix(dice(i),dice(i+vec2(1,0)),f.x),mix(dice(i+vec2(0,1)),dice(i+vec2(1,1)),f.x),f.y); }
 float heap(vec2 p){ float a=0.5, s=0.0; for(int i=0;i<5;i++){ s+=a*even(p); p=mat2(1.58,1.21,-1.21,1.58)*p+7.3; a*=0.5; } return s; }

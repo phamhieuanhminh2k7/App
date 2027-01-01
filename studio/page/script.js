@@ -6,7 +6,7 @@ export const span = s => { const m = /^(-?[\d.]+)-(-?[\d.]+)$/.exec(s || ""); re
 const words = s => s.match(/[^\s"]+="[^"]*"|"[^"]*"|\S+/g) || [];
 /** "walk to 3,4 2.1-3 fast x=1" -> {w: [words], o: {x: "1"}, at: second, span: [from, to]} */
 export function item(s) { const w = [], o = {}; let at = null, sp = null; for (const x of words(s.trim())) { const m = /^([a-z_]+)=(.*)$/i.exec(x); if (m) o[m[1]] = m[2].replace(/^"|"$/g, ""); else if (/^@-?[\d.]+$/.test(x)) at = +x.slice(1); else if (span(x)) sp = span(x); else if (/^@[\d.]+-[\d.]+$/.test(x)) sp = span(x.slice(1)); else w.push(x.replace(/^"|"$/g, "")); } return { w, o, at, span: sp, raw: s.trim() }; }
-const GROUPS = new Set(["crowd", "fight", "press", "volley", "fallen", "thing", "duel", "splash", "dust", "horsemen", "row", "smoke", "fire", "blast"]);
+const GROUPS = new Set(["crowd", "fight", "press", "volley", "fallen", "thing", "duel", "splash", "dust", "horsemen", "row", "column", "smoke", "fire", "blast"]);
 export const hash = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return h >>> 0; };
 export function parse(text) {
   const F = { film: {}, who: {}, units: {}, sets: {}, scenes: [], shots: [], signs: [] }; let scene = null, shot = null, set = null; const bad = (n, m) => { throw new Wrong(`line ${n}: ${m}`); };
@@ -22,7 +22,7 @@ export function parse(text) {
     if (a === "cam" || a === "to" || a === "shake" || a === "push" || a === "pull" || a === "follow" || a === "drift" || a === "orbit" || a === "slide" || a === "rise") { if (!shot) bad(n, "a camera stands in a shot"); for (const p of s.split(";")) { const q = item(p); q.line = n; q.key = i.key; shot.cams.push(q); } return; }
     const m = /^([\w, -]+?)\s*:\s*(.*)$/.exec(s), t0 = shot ? shot.from : null; if (m && !GROUPS.has(m[1].split(" ")[0])) { for (const nm of m[1].split(",").map(x => x.trim())) { const it = m[2].split(";").map(item).filter(x => x.w.length || Object.keys(x.o).length); for (const x of it) { x.line = n; x.t0 = t0; } (shot || scene).lines.push({ who: nm, items: it, line: n, shot }); } return; }
     if (GROUPS.has(a)) { i.t0 = t0; i.shot = shot; scene.lines.push({ group: a, ...i }); return; }
-    bad(n, `"${a}" is not known here. A line begins with a name and ":", or with cam, to, shake, crowd, fight, press, volley, fallen, thing, duel, splash, dust, smoke, fire, blast, row, horsemen, sign, shot, scene.`);
+    bad(n, `"${a}" is not known here. A line begins with a name and ":", or with cam, to, shake, crowd, column, fight, press, volley, fallen, thing, duel, splash, dust, smoke, fire, blast, row, horsemen, sign, shot, scene.`);
   });
   for (const s of F.scenes) { s.from = Math.min(...s.shots.map(x => x.from)); s.to = Math.max(...s.shots.map(x => x.to)); if (!s.shots.length) bad(s.line, `scene ${s.name} has no shot`); for (const x of s.shots) for (const l of x.lines) s.lines.push(l); }
   const S = [...F.shots].sort((a, b) => a.from - b.from); F.shots = S; for (let i = 1; i < S.length; i++) if (Math.abs(S[i].from - S[i - 1].to) > .02) bad(S[i].line, `shot ${S[i].n} begins at ${S[i].from}, but shot ${S[i - 1].n} ends at ${S[i - 1].to}: no gap and no overlap, please`);

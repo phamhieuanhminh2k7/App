@@ -73,6 +73,19 @@ A, B, X, Y, N = still("90,20", "a.png"), still("270,20", "b.png"), still("90,20"
 t("the sun throws shadows: from the other side they fall elsewhere, and there is bright and dark ground", A is not None and B is not None and abs(A - B)[240:].mean() > 4 and np.percentile(A[300:].mean(2), 90) > 1.35 * np.percentile(A[300:].mean(2), 10), None if A is None else (abs(A - B)[240:].mean(), np.percentile(A[300:].mean(2), [10, 90])))
 t("the grey draft knows no sun: it stays the same, and it is grey", X is not None and Y is not None and abs(X - Y).max() == 0, None if X is None else abs(X - Y).max())
 t("the night is darker than the day", N is not None and N.mean() < .75 * A.mean(), None if N is None else (N.mean(), A.mean()))
+RUN = FILM.split("scene a ")[0] + """scene a set=field light=morning
+  press reds vs blues from -6,0 6,0 ranks=4 facing=n ; flee blues @2 over=1
+  shot 1 0-3
+    cam mass of 0,0 from s tower 28mm
+  shot 2 3-6
+    cam mass of 0,0 from s tower 28mm
+scene b set=field light=morning
+  column reds 400 along 0,40 0,-90 wide=4 head=60
+  shot 3 6-8
+    cam mass of 0,0 from e tower 28mm
+"""
+c, o, e = go(RUN, "look", "--at", "1,5.8,6.1,7.9", "--cols", "4", "--name", "run.jpg"); R = np.asarray(Image.open(os.path.join(V, "run.jpg")).convert("RGB")).astype(int) if c == 0 else np.zeros((384, 864, 3)); c2, L, e2 = go(RUN, "log"); L = open(os.path.join(V, "change log.md"), encoding="utf-8").read() if c2 == 0 else e2
+t("an army breaks and runs away, and another marches along the road", c == 0 and "break and run away" in L and "march along the way" in L and (abs(R[40:, :216] - R[40:, 216:432]).max(2) > 30).mean() > .01, ((abs(R[40:, :216] - R[40:, 216:432]).max(2) > 30).mean(), e, L[:300]))
 for what, text, says in (("an unknown movement", FILM.replace("roar @1.2", "dance @1.2"), 'no movement "dance"'), ("an unknown person", FILM.replace("= captain", "= general"), 'nobody and nothing is called "general"'), ("a gap between two shots", FILM.replace("shot 2 2-4", "shot 2 2.5-4"), "no gap and no overlap"), ("a wrong camera word", FILM.replace("chest of", "chst of"), 'does not know "chst"'), ("an unknown part of a place", FILM.replace("  road 0,40", "  rode 0,40"), 'has no "rode"')):
     c, o, e = go(text, "check", name="wrong.txt"); t(f"{what} gets one plain sentence with the line", c == 1 and says in e and "line " in e or what == "an unknown movement" and says in e, (o, e))
 c, o, e = go(FILM.replace("    cam chest of CAPTAIN front-right eye 50mm", "    cam chest of CAPTAIN front-right eye 50mm\n    CAPTAIN: walk to 0,-1.5 0-.2"), "check", name="wrong.txt"); t("feet that would slide are told", "the feet will slide" in o, (o, e))
