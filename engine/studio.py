@@ -4,6 +4,7 @@ import os, re, sys, glob, json, shutil, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); HOME = os.path.join(APP, "studio")
 import places, safe
 DO = ("guide", "look", "draft", "film", "still", "check", "log", "names", "people"); MINUTES = {"film": 60, "draft": 20}
+ROOM = {"film": "studio", "draft": "studio", "look": "look", "still": "look"}      # what each holds (engine/safe.py SORTS): a hidden browser takes 3 to 4 GB also for one picture, so looks stand in the line too (the night of 1 January 2027: 97 % of the memory)
 def data(): return os.path.join(places.DATA, "Studio")
 def game():
     """the newest game on this PC -> its jar, "" when there is none"""
@@ -30,9 +31,14 @@ def run(do, project, folder, film="film.txt", more=()):
     ready(); env = {**os.environ, "STUDIO_DATA": data(), "STUDIO_CAST": ";".join(casts(project)), "FFMPEG": shutil.which("ffmpeg") or "ffmpeg"}; f = film if os.path.isabs(film) else os.path.join(folder, film)
     if do == "people": cmd = [python(), os.path.join(HOME, "wardrobe", "wardrobe.py"), *more]
     else: cmd = ["node", "--no-warnings", os.path.join(HOME, "studio.mjs"), do, *([f] if do != "names" else []), *more]
-    def work(): return subprocess.run([str(x) for x in cmd], cwd=folder, env=env, stdin=subprocess.DEVNULL, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=MINUTES.get(do, 10) * 60)
-    if do in MINUTES:
-        with safe.heavy("filming in the studio", sort="stills"): r = work()
+    def work(h=None):
+        p = subprocess.Popen([str(x) for x in cmd], cwd=folder, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="replace")
+        if h: h.started(p)                                                     # its memory is measured, so the next one knows what it takes
+        try: out, err = p.communicate(timeout=MINUTES.get(do, 10) * 60)
+        except BaseException: p.kill(); p.communicate(); raise
+        return subprocess.CompletedProcess(cmd, p.returncode, out, err)
+    if do in ROOM:
+        with safe.heavy("filming in the studio" if do in MINUTES else "a look in the studio", sort=ROOM[do]) as h: r = work(h)
     else: r = work()
     if r.returncode: raise ValueError((r.stderr or r.stdout).strip()[-1500:] or "the studio stopped without a word")
     return r.stdout.strip()

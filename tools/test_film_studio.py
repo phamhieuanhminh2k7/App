@@ -95,6 +95,18 @@ for what, text, says in (("an unknown movement", FILM.replace("roar @1.2", "danc
     c, o, e = go(text, "check", name="wrong.txt"); t(f"{what} gets one plain sentence with the line", c == 1 and says in e and "line " in e or what == "an unknown movement" and says in e, (o, e))
 c, o, e = go(FILM.replace("    cam chest of CAPTAIN front-right eye 50mm", "    cam chest of CAPTAIN front-right eye 50mm\n    CAPTAIN: walk to 0,-1.5 0-.2"), "check", name="wrong.txt"); t("feet that would slide are told", "the feet will slide" in o, (o, e))
 os.environ.setdefault("APP_NOTE", os.path.join(T, "state", "app.json")); os.makedirs(os.path.join(T, "state"), exist_ok=True); sys.path.insert(0, os.path.join(APP, "engine")); import hands, hand_tools, project_chat; t("the agents and the chat of a project have it as a tool, and it tells its guide", "studio" in hands.OWN and "studio" in project_chat.TOOLS and "## The process" in hand_tools.do("studio", {"do": "guide"})["content"][0]["text"])
+# ---------- every look and film stands in the line for heavy work, and its memory is measured ----------
+import studio, safe; asked = []
+class Line(safe.heavy):
+    def __init__(s, what, sort=None): super().__init__(what, sort=sort)
+    def __enter__(s): asked.append([s.sort, 0]); return s
+    def __exit__(s, *a): pass
+    def started(s, p): asked[-1][1] = p.pid
+was = safe.heavy, studio.ready; kinds_known = set(was[0].SORTS); safe.heavy, studio.ready = Line, lambda: None
+for do in ("look", "still", "draft", "film", "check"):
+    try: studio.run(do, None, V, "not there.txt")
+    except ValueError: pass
+safe.heavy, studio.ready = was; t("a look, a still, a draft and a film ask for room and are measured, a check does not", [x[0] for x in asked] == ["look", "look", "studio", "studio"] and all(x[1] for x in asked) and {"look", "studio"} <= kinds_known, asked)
 # ---------- the guide and the program know the same names ----------
 G = open(os.path.join(HOME, "GUIDE.md"), encoding="utf-8").read(); K = set(re.findall(r"^  (\w+): \[\[\[", open(os.path.join(HOME, "page", "keys.js"), encoding="utf-8").read(), re.M)) | set(names)
 part = G.split("## Movements")[1].split("Faces:")[0]; part = re.sub(r"^- [\w ,]+: |\([^)]*\)", "", part.split("\n", 1)[1], flags=re.M); part = re.sub(r"staggers:|falls:", "", part); said = set(re.findall(r"\b[a-z][a-z_]*[a-z](?:_\d?h)?\b", part)); t("every movement the guide names exists", not (said - K), sorted(said - K))

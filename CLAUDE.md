@@ -1,7 +1,7 @@
 # The video app (`D:\App`)
 
 Read this instead of reading the app. Keep it current: when you change something it describes, change the line here in the
-same piece of work, and move the date. Last brought up to date: 2027-01-01, evening (THE FILM STUDIO: the app's own 3D program for war shorts, in place of the game. Before: the work in 81 parts, on paper; agents and chats can ask GPT-6.3 Astra; a second voice model; one skill builds every workflow; every agent writes its own part of its skill after each video; every agent runs one time. Before: THE SIMPLE VERSION: a project begins as a blank page with a chat; everything is built by talking to it; every agent has all its tools;
+same piece of work, and move the date. Last brought up to date: 2027-01-02, night (several videos at once, agents begin from the plan; four war shorts of the studio. Before: THE FILM STUDIO: the app's own 3D program for war shorts, in place of the game. Before: the work in 81 parts, on paper; agents and chats can ask GPT-6.3 Astra; a second voice model; one skill builds every workflow; every agent writes its own part of its skill after each video; every agent runs one time. Before: THE SIMPLE VERSION: a project begins as a blank page with a chat; everything is built by talking to it; every agent has all its tools;
 nobody draws, what a video needs is searched online and downloaded; the final reviewer's seat rests until GPT Astra is there; the voice key lies in the app's memory). Lines about days before that tell of the app as it was then: a path in them that begins with `skills\`, `projects\` or `cache\` is an OLD one (see "Where things lie").
 
 The owner is not a programmer: plain words, short, results as pictures. He designs the app; discuss before big building.
@@ -189,7 +189,10 @@ The owner's word of the day: everything is made and tried INSIDE the app, in his
 - Only what the camera sees is made. The block pictures lie outside (`Studio\packs`), to be exchanged later.
 - A project's own people lie in `Code\characters\cast`; the studio reads every `cast` folder of a project.
 - A video can be made again with the script (and the voice) of an older one: the chat's tool `video`, `keep`.
-- Check: `python tools\test_film_studio.py` (22, with made-up pictures and people). Trials of a builder: never in his workspace.
+- **Voices later**: says the script "voices later", Voices plans the seconds only (silent file, a room for each line) and the film is made to them; the real voices are laid into the rooms afterwards, the pictures stay.
+- **Looks and stills stand in the line for heavy work too** (`ROOM` in `engine\studio.py`; sorts `studio`, `look` in `engine\safe.py`): each hidden browser takes 3 to 4 GB. Three films at once filled the PC to 97 % on 1 January 2027.
+- **The four war shorts of that night** (project `War shorts`): Agincourt once more with new voices (91 scenes), Thermopylae (85), Vienna (81), Osowiec (70); what they cost and what is open: `THE FILM STUDIO, TECHNICAL.md`, "The night of four films".
+- Check: `python tools\test_film_studio.py` (25, with made-up pictures and people). Trials of a builder: never in his workspace.
 - The game stays for videos about Minecraft itself; what follows is for those.
 
 ## Filming in Minecraft

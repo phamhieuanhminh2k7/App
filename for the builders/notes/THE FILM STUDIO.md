@@ -52,6 +52,11 @@ The pictures are filmed on planned seconds: for each line it is known who speaks
 ## The light
 It is the shader look your shorts have now, built with my own code: a warm low sun with long shadows, cool shade, haze with sun rays, soft clouds, steel that shines, puddles that mirror. Nothing was copied out of the shader pack. An agent picks the hour and where the sun stands.
 
+## What four films told (the night of 1 January 2027)
+- **Four war shorts were made in it at the same time**, between 70 and 91 scenes each. All stand in the project "War shorts".
+- **What the scenes cost:** about 13,000 to 15,000 credits for a whole film. In the game such a film had cost 30,000. So it costs half, not a tenth: that goal is not reached yet.
+- **Not good yet:** blows are often filmed from too far away, and some small gestures do not exist, like a cough or a hand that slowly lets go.
+
 ## What can come later without starting again
 - **Real lighting.** Lamps that an agent moves for one scene. All light is decided in one place of the program; people, places and cameras stay as they are.
 - **Other kinds of animation.** A Roblox player is another body with the same joints, so the movements work on it too.

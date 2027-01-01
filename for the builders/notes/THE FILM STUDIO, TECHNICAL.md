@@ -72,6 +72,22 @@ On 1 January 2027, at about 17:15, three agents who knew only the guide each fil
 | Guns: flash and smoke at the second of the shot | `shot` in `scene.js`, `muzzle`, `gunsmoke` in `bits.js` |
 | Shields: `shield_wall`, `shield_roof`, `shield_run`; `ride_lance` | `keys.js` |
 
+## The night of four films (1 to 2 January 2027)
+Four war shorts made by the agents of `War shorts`, all at the same time. Credits (1000 = 1 dollar), first version, longer version and corrections together:
+
+| Film | Scenes | Seconds | Animator | Characters | Whole video |
+|---|---|---|---|---|---|
+| Agincourt once more (filmed once, 5 scenes corrected) | 91 | 136 | 13,042 | 1,101 | 46,700 |
+| Thermopylae (filmed twice) | 85 | 149 | 14,918 | 9,341 | 71,800, voices in work |
+| Vienna (filmed twice) | 81 | 136 | 15,087 | 10,530 | 59,000 |
+| Osowiec (filmed twice) | 70 | 127 | 14,933 | 8,604 | 63,800 |
+
+- **The goal of a tenth (3,000) was missed**: a film of about 90 scenes costs 13,000 in the studio; the same kind of film in the game had cost 30,052. About 145 credits a scene.
+- The three new films were filmed twice because their voice plan changed; the first versions alone had cost 8,503, 4,214 and 6,073.
+- Added in `studio/` since: a rider knocked out of the saddle (`unhorsed`), nothing hides the lens, a clearer dawn, a named person with empty hands, a shot filmed again only when somebody in it changed.
+- **Two causes of waiting taken out of the app**: one agent on several videos at once (`side_by_side`), and `later` (sounds and words begin from the plan). With four videos at once the processor is full, the memory reached 97 %, and the Claude plan ran into its limit at 00:52.
+- Weak in the studio still: no movement seizes a sleeve, coughs, ties a knot or lets go slowly; a rider cannot get off in the middle of a fight (let it fall on a cut); blows are often filmed too wide; a sign in one long line gets small letters (set it in short lines).
+
 ## The doors that stay open
 - **Real light.** Everything about light goes through one function in `glsl.js` (`LIGHT`) and one table in `light.js`. Every surface already brings what a lamp needs: place, direction, colour, skylight, shadow from the sun. A lamp is then a line in a scene (place, colour, strength, follows whom). Scenes, people and cameras do not change.
 - **Other kinds of animation.** A figure is data: boxes, bones, pictures, faces. Another body (a Roblox player) is another set of boxes with the same bone names, and every movement works on it. Animals show the way for another skeleton: a table of its bones and gaits in `cast.js`.
