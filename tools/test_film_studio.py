@@ -25,7 +25,7 @@ np.concatenate([one.ravel()] * len(rows)).tofile(os.path.join(M, "motion.bin"));
 def box(n, b, f, s, pic="parts", uv=(0, 0), tag=""): return {"name": n, "bone": b, "from": f, "size": s, "picture": pic, "uv": list(uv), "grow": 0, "tag": tag}
 man = [box("head", "head", [-4, 24, -4], [8, 8, 8], "skin"), box("body", "body", [-4, 12, -2], [8, 12, 4], "skin", (32, 32)), *[box("arm" + s, "arm" + s, [x, 12, -2], [4, 12, 4], "skin", (80, 32)) for s, x in (("_r", -8), ("_l", 4))], *[box("leg" + s, "leg" + s, [x, 0, -2], [4, 12, 4], "skin", (0, 32)) for s, x in (("_r", -4), ("_l", 0))], box("hat", "cap", [-4.5, 31, -4.5], [9, 2, 9], tag="cap"), box("hair", "head", [-4.5, 31, -4.5], [9, 1, 9], tag="bare")]
 def figure(d, boxes, col, faces=("calm", "scream", "grit", "shut", "half", "open")):
-    os.makedirs(d); json.dump({"name": os.path.basename(d), "scale": 1, "texels_per_pixel": 2, "boxes": boxes, "bones": {}, "faces": {f: {"skin": f"skin_{f}.png"} for f in faces}, "states": {}}, open(os.path.join(d, "figure.json"), "w")); Image.new("RGBA", (256, 64), col).save(os.path.join(d, "parts.png"))
+    os.makedirs(d, exist_ok=True); json.dump({"name": os.path.basename(d), "scale": 1, "texels_per_pixel": 2, "boxes": boxes, "bones": {}, "faces": {f: {"skin": f"skin_{f}.png"} for f in faces}, "states": {}}, open(os.path.join(d, "figure.json"), "w")); Image.new("RGBA", (256, 64), col).save(os.path.join(d, "parts.png"))
     for f in faces: i = Image.new("RGBA", (128, 128), col); i.paste((230, 190, 150, 255), (16, 16, 32, 32)); i.save(os.path.join(d, f"skin_{f}.png"))
 for n in range(1, 4): figure(os.path.join(C, f"red_line_{n}"), man, (180, 40, 40, 255)); figure(os.path.join(C, f"blue_line_{n}"), man, (40, 60, 170, 255))
 figure(os.path.join(C, "captain"), man, (220, 200, 60, 255)); figure(os.path.join(C, "things", "sword"), [box("blade", "hand", [-.5, -.5, -3], [1, 1, 19])], (200, 200, 210, 255)); figure(os.path.join(C, "things", "arrow"), [box("shaft", "hand", [-.25, -.25, 0], [.5, .5, 14])], (200, 200, 160, 255))
@@ -66,6 +66,9 @@ c, o, e = go(FILM, "draft", "--size", "180x320"); f = os.path.join(V, "draft.mp4
 t("the grey draft is a film of every shot", c == 0 and p(f) == "180,180", (o, e, p(f)))
 c, o, e = go(FILM, "film", "--size", "180x320"); t("the real film has 60 pictures a second and every shot", c == 0 and p(os.path.join(V, "film.mp4")) == "180,360" and "3 of 3 shots" in o, (o, e))
 c, o, e = go(FILM.replace("tower 24mm", "tower 28mm"), "film", "--size", "180x320"); t("after a change only that shot is filmed again", c == 0 and "1 of 3 shots filmed now" in o, (o, e))
+W28 = FILM.replace("tower 24mm", "tower 28mm"); figure(os.path.join(C, "somebody_new"), man, (90, 200, 90, 255))
+c, o, e = go(W28, "film", "--size", "180x320"); t("a new soldier of the project films nothing again", c == 0 and "0 of 3 shots filmed now" in o, (o, e))
+figure(os.path.join(C, "captain"), man, (200, 120, 220, 255)); c, o, e = go(W28, "film", "--size", "180x320"); t("another look of somebody in the scene films it again", c == 0 and "3 of 3 shots filmed now" in o, (o, e))
 # ---------- the light ----------
 def still(sun, name, *a, light="noon"):
     c, o, e = go(FILM.replace("light=morning", f"light={light} sun={sun}").replace("crowd reds 200 in -14,6 14,26 facing=n ; roar @1.2", "").replace("weather", "").replace("cam group of CAPTAIN from e low 35mm", "cam group of CAPTAIN from e tower 35mm"), "still", "--t", "2.05", "--size", "270x480", "--name", name, *a); return np.asarray(Image.open(os.path.join(V, name)).convert("RGB")).astype(int) if c == 0 else None
