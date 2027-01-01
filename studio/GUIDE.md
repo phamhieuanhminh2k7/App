@@ -51,7 +51,9 @@ Extras step out of the line of sight to the one the camera films by themselves (
 - then in lines of their own: `to SIZE of .. 4-9` (flies to a second pick), `push .8`, `pull 1`, `rise 6`, `slide 2`, `orbit 40`, `drift` (held by hand), each with `a-b` if not the whole shot; `shake .6 @66` on a hard hit.
 **sign** `sign "AGINCOURT, FRANCE|25 OCTOBER 1415" 4.2-8 size=big y=.12` (big block letters over the picture)
 **set**: ground= mud field grass dry sand snow rock ash street. Parts: road puddles furrows woods(kind=oak,dark,birch,spruce,dead thick=.05) tree hill slope ridge trench ditch river craters rocks hedge fence wall(h= of= broken=) wire house(size=7x6 h=4 door=s kind=cottage|stone|brick|farm|white|sand|log ruined=.5) block mark(NAME x,z) thing stakes. Size 260 reaches to the horizon.
-**scene**: set= light= dawn morning noon golden dusk night grey storm smoke, `sun=120,12` (from where, how high), `breath=yes`, `weather=rain|snow`.
+**scene**: set= light= dawn morning noon golden dusk night grey storm smoke, `sun=120,12` (degrees from north over east, height), `breath=yes`, `weather=rain|snow`. Real pictures have sun, long shadows, haze, clouds and shine by themselves; you only pick the hour and where the sun stands. A low sun behind people (camera looks towards it) gives rays and dark outlines; a sun beside or behind the camera lights the faces. Faces that must be read: sun 30 to 100 degrees beside the camera's line.
+
+**people**: a project's own people first. Soldiers of 37 armies from the Romans to today stand ready in the wardrobe: `roman_legionary/* hold=pilum left=scutum`, `ww1_german/* hold=rifle_mauser`. `do: people, words: list` names all, with weapons, guns, tanks, flags, horses; `words: make order.txt` makes new men and units by picking (the list shows how).
 
 ## Movements (speed in blocks a second: take the one that fits the way and the time)
 - go: walk .6, walk_slow .8, march .8, wade .6, walk_sad .6, limp .9, walk_stern 1.5, walk_b 1.5, sprint 1.9, run 2.6, run_b 3, run_c 3, run_kk 3.5, jog 4.4, crawl, sneak, carry, push, drag

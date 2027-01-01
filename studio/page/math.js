@@ -29,5 +29,7 @@ export function mat4mul(a, b) { const o = new Float32Array(16); for (let c = 0; 
 /** where a point of the world stands in the picture: x and y from 0 to 1 from the upper left, and how far away (negative: behind the camera) */
 export function onScreen(vp, p) { const w = vp[3] * p[0] + vp[7] * p[1] + vp[11] * p[2] + vp[15], x = vp[0] * p[0] + vp[4] * p[1] + vp[8] * p[2] + vp[12], y = vp[1] * p[0] + vp[5] * p[1] + vp[9] * p[2] + vp[13]; return [x / Math.abs(w || 1e-6) / 2 + .5, .5 - y / Math.abs(w || 1e-6) / 2, w]; }
 /** the six sides of what the camera sees */
+/** a box seen without depth, as the sun sees it */
+export function ortho(r, near, far) { return new Float32Array([1 / r, 0, 0, 0, 0, 1 / r, 0, 0, 0, 0, -2 / (far - near), 0, 0, 0, -(far + near) / (far - near), 1]); }
 export function frustum(m) { const P = []; for (const [i, s] of [[0, 1], [0, -1], [1, 1], [1, -1], [2, 1], [2, -1]]) { const p = [m[3] + s * m[i], m[7] + s * m[4 + i], m[11] + s * m[8 + i], m[15] + s * m[12 + i]], l = Math.hypot(p[0], p[1], p[2]); P.push(p.map(v => v / l)); } return P; }
 export const sees = (F, x, y, z, r) => { for (const p of F) if (p[0] * x + p[1] * y + p[2] * z + p[3] < -r) return false; return true; };

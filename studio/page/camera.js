@@ -24,13 +24,20 @@ export function solve(c, t, who, floor) {
   const g = f[1]; if (hy === null || hy === undefined) hy = eye[1] - g - (big ? -1.2 : .05); let dy = g + hy - aim[1]; dy = clamp(dy, -d * .9, d * .96); const flat = Math.sqrt(Math.max(.04, d * d - dy * dy)); let p = [aim[0] + Math.sin(a) * flat, aim[1] + dy, aim[2] + Math.cos(a) * flat]; const r = [Math.cos(a), 0, -Math.sin(a)], sh = { left: -.19, right: .19 }[c.place] ?? (num(c.shift || "") ?? 0), off = sh * ext * (d / far) * 9 / 16; p = add(p, mul(r, -off)); const q = add(aim, mul(r, -off));
   const fl = floor(p[0], p[2]) + .16; if (p[1] < fl) p[1] = fl; return { p, t: q, fov, focus: len(sub(eye, p)), far: d, roll: +c.roll || 0, e: big ? aim : eye };
 }
+/** the same pick, when a wall, a bank or a tree stands between the lens and the one it films: a little round him, a little higher, or nearer with a wider lens, whichever changes least */
+export function clear(c, t, who, floor, free) {
+  const S = solve(c, t, who, floor); if (!free || c.over || c.h !== undefined || (+c.view || SIZES[c.size][0]) > 9 || free(S.p, S.e)) return S;
+  const ext = +c.view || SIZES[c.size][0], far = len(sub(S.t, S.p)); let best = null;
+  for (const k of [1, .75, .55, .4]) for (const a of [0, 14, -14, 28, -28, 45, -45]) for (const up of [0, .6, 1.3]) { const cost = (1 - k) * 2.2 + Math.abs(a) / 45 + up * .7; if (best && cost >= best.cost) continue; const fov = k < 1 ? 2 * Math.atan(ext / 2 / (far * k)) / D : c.fov; if (fov > 95) continue; const q = solve({ ...c, ...(k < 1 ? { fov } : {}), turn: +(c.turn || 0) + a, ...(up ? { h: S.p[1] + up - who(c.of, c.line).p(t)[1] } : {}) }, t, who, floor); if (free(q.p, q.e)) best = { cost, q }; }
+  return best ? best.q : S;
+}
 const EASE = { ease: smoother, even: t => t, fast: t => 1 - Math.pow(1 - clamp(t), 3), slow: t => clamp(t) * clamp(t) };
 /** all of a shot's camera lines -> a function of the second */
-export function camera(shot, who, floor) {
+export function camera(shot, who, floor, free) {
   const keys = [], shakes = [], adds = []; for (const i of shot.cams) { const v = i.w[0]; if (v === "cam") keys.unshift({ c: pick(i), a: shot.from, b: shot.from }); else if (v === "to") { const c = pick(i), sp = i.span || [keys.at(-1)?.b ?? shot.from, i.at ?? shot.to]; keys.push({ c, a: sp[0], b: sp[1] }); } else if (v === "follow") continue; else if (v === "shake") shakes.push({ t: i.at ?? shot.from, k: num(i.w[1]) ?? .5, d: num(i.w[2]) ?? .45 }); else adds.push({ v, k: num(i.w[1]) ?? (v === "drift" ? .3 : 1), sp: i.span || [shot.from, shot.to], e: i.w.find(x => x in EASE) || (v === "drift" ? "even" : "ease") }); }
   if (!keys.length) throw new Wrong(`line ${shot.line}: shot ${shot.n} has no camera`); const kept = new Map(), follow = keys.some(k => k.c.follow) || shot.cams.some(i => i.w.includes("follow"));
   // the camera is set up once; from then on it turns with the one it films (and goes along when it follows)
-  const at = (k, t) => { const c = k.c; let f = kept.get(c); if (!f) { const w = c.at !== undefined ? +c.at : k.b, sj = who(c.of, c.line); kept.set(c, f = { s: solve(c, w, who, floor), b: sj.base || sj.p, w }); f.at = f.b(w); } const n = f.b(t), d = sub(n, f.at), S = f.s; if (c.still || Math.hypot(...d) < .02) return S; const p = follow ? add(S.p, d) : S.p, q = add(S.t, d), e = add(S.e, d); return { ...S, p, t: q, e, focus: len(sub(e, p)) }; };
+  const at = (k, t) => { const c = k.c; let f = kept.get(c); if (!f) { const w = c.at !== undefined ? +c.at : k.b, sj = who(c.of, c.line); kept.set(c, f = { s: clear(c, w, who, floor, free), b: sj.base || sj.p, w }); f.at = f.b(w); } const n = f.b(t), d = sub(n, f.at), S = f.s; if (c.still || Math.hypot(...d) < .02) return S; const p = follow ? add(S.p, d) : S.p, q = add(S.t, d), e = add(S.e, d); return { ...S, p, t: q, e, focus: len(sub(e, p)) }; };
   return { first: keys[0].c, subject: keys.map(k => k.c.of), at(t) {
     let S = at(keys[0], t); for (let i = 1; i < keys.length; i++) { const k = keys[i]; if (t <= k.a) break; const T = at(k, t), u = EASE[k.c.ease || "ease"]((t - k.a) / Math.max(.01, k.b - k.a)); const dA = sub(S.t, S.p), dB = sub(T.t, T.p), dir = norm(lerp3(norm(dA), norm(dB), u)), L = mix(len(dA), len(dB), u), p = lerp3(S.p, T.p, u); S = { p, t: add(p, mul(dir, L)), fov: mix(S.fov, T.fov, u), focus: mix(S.focus, T.focus, u), far: mix(S.far, T.far, u), roll: mix(S.roll, T.roll, u), e: lerp3(S.e, T.e, u) }; }
     let { p, t: q } = S; const dir = norm(sub(q, p)), right = norm([-dir[2], 0, dir[0]]);

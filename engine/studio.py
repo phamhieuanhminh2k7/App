@@ -17,6 +17,8 @@ def ready():
         if not j: raise ValueError("the studio has no block pictures yet, and no Minecraft (Java) is installed on this PC to take them from")
         os.makedirs(p, exist_ok=True); r = subprocess.run([python(), os.path.join(HOME, "take", "blocks.py"), j, p], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=600)
         if r.returncode: raise ValueError("the block pictures could not be taken from the game: " + r.stderr[-300:])
+        m = os.path.join(data(), "more", "trenchline")                         # what the game does not have: sandbags, barbed wire, trench boards (a free mod, MIT)
+        if os.path.isdir(m): subprocess.run([python(), os.path.join(HOME, "take", "more.py"), m, p], capture_output=True, timeout=300)
     if not os.path.isfile(os.path.join(data(), "motion", "motion.bin")): raise ValueError(f"the studio's movements are missing in {data()}\\motion")
 def python(): return sys.executable.replace("pythonw.exe", "python.exe")
 def casts(project):
@@ -26,7 +28,6 @@ def guide(): return open(os.path.join(HOME, "GUIDE.md"), encoding="utf-8").read(
 def run(do, project, folder, film="film.txt", more=()):
     """-> what it says; the files lie beside the film script"""
     ready(); env = {**os.environ, "STUDIO_DATA": data(), "STUDIO_CAST": ";".join(casts(project)), "FFMPEG": shutil.which("ffmpeg") or "ffmpeg"}; f = film if os.path.isabs(film) else os.path.join(folder, film)
-    if do == "people" and not os.path.isfile(os.path.join(HOME, "wardrobe", "wardrobe.py")): raise ValueError("the wardrobe is not there yet")
     if do == "people": cmd = [python(), os.path.join(HOME, "wardrobe", "wardrobe.py"), *more]
     else: cmd = ["node", "--no-warnings", os.path.join(HOME, "studio.mjs"), do, *([f] if do != "names" else []), *more]
     def work(): return subprocess.run([str(x) for x in cmd], cwd=folder, env=env, stdin=subprocess.DEVNULL, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=MINUTES.get(do, 10) * 60)
