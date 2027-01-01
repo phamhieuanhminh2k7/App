@@ -15,7 +15,8 @@ Take the finished video apart into the things it is made of: idea, script, voice
 - Work of the same kind is one agent. A new agent begins where the kind of work changes. Never split by the parts of a video, and never give the whole job to one.
 - A person must be able to correct one kind of work with one note to one agent.
 - A line is a real dependence: an agent reads only what it cannot work without. Ask what could collide (words over an animation, a sound under a loud word) and solve it with the smallest thing handed over: a place in the Assignments, or a change log.
-- Who does not need each other works at the same time.
+- Who does not need each other works at the same time. An agent that could do much of its work from the Assignments alone, but must fit it to another's result at the end (sounds and words to a film), names that result in `later` (a list of ids it also has in `reads`): it begins at once and gets the result in the same talk when it is there. Use it wherever it spares waiting.
+- `side_by_side: true` for every agent whose workshop holds only programs and notes: then it works on several videos of the project at once. Not for one that runs a game or a server in its workshop.
 - The person gives as little as possible for each video: often only a subject (kind text), or a recording, or nothing.
 - Prefer the simpler drawing.
 

@@ -783,7 +783,17 @@ class FlowRun:
         others = [self.S[f"{a['id']}.{m}"]["state"] for m in range(len(a["steps"])) if m != n]
         if "working" in others or (n and any(self.S[f"{a['id']}.{m}"]["state"] != "done" for m in range(n))): return False      # an agent does one thing at a time, in its order
         if notes and any(self.R[x["on"]]["state"] == "making" for x in notes if x["on"] in self.R): return False
-        return all(self.settled(x) for x in self.needs(k))
+        L = self.coming(k); had = s.get("used") or {}
+        if L and s["state"] != "todo" and not notes and not (s.get("pend") or {}).get("requests") and not any(self.moved(x, had.get(x)) for x in self.needs(k) if x not in L): return False      # its work is done and only what comes later is being made: it waits for that
+        return all(self.settled(x) for x in self.needs(k) if x not in L)
+    def coming(self, k):
+        """what this agent reads but need not wait for (its `later` in the skill), as long as it is not there or is being made: it begins from the rest (the plan) and fits its work to this when it comes"""
+        return [x for x in self.needs(k) if x in (self.split(k)[0].get("later") or ()) and not self.settled(x)]
+    def has_come(self):
+        """what an agent had begun without is there now: it looks at its work again"""
+        for k, s in self.S.items():
+            L = self.split(k)[0].get("later")
+            if L and s["state"] == "done" and s.get("ran") and not s.get("unused") and any(x in L and x not in (s.get("used") or {}) and self.settled(x) for x in self.needs(k)): self.recheck(k)
     def settled(self, x):
         """it is there and nobody is about to change it. What the owner gives on a request counts only while that request stands: it may be written anew at this moment"""
         r, by = self.R[x], self.Q[x].get("asked_by"); b = self.R.get(by) if by and by not in self.r["asleep"] and self.loose(x) else None
@@ -792,7 +802,7 @@ class FlowRun:
         """starts everything that can start"""
         with self.lock:
             if self.r["state"] != "running": return
-            self.refresh(); again = not self.wrong
+            self.refresh(); again = not self.wrong; self.has_come()
             while again:
                 again = False; self.ask()
                 for k in self.order():
@@ -816,7 +826,7 @@ class FlowRun:
             elif r["state"] == "empty": r["state"] = "give"; self.say("Video", f"{q['name']} is needed.", {"kind": "give", "resource": i})
     def begin(self, k):
         """-> True when it was done at once (nothing it reads has changed, or there is nothing to work on)"""
-        s = self.S[k]; a, n = self.split(k); gives = self.gives(k); pend = s.pop("pend", None) or {}; used = {x: self.R[x]["v"] for x in self.needs(k)}; made = any(self.R[g]["v"] for g in gives) or s.get("ran")
+        s = self.S[k]; a, n = self.split(k); gives = self.gives(k); pend = s.pop("pend", None) or {}; L = self.coming(k); used = {x: self.R[x]["v"] for x in self.needs(k) if x not in L}; made = any(self.R[g]["v"] for g in gives) or s.get("ran")
         if pend.get("again") and pend.get("notes"): s["pend"] = {"notes": pend.pop("notes")}      # both were asked: first the whole work anew, then his note on it
         asked = [x for x in self.r["requests"] if x["id"] in (pend.get("requests") or []) and x["state"] == "open"]; pend["requests"] = [x["id"] for x in asked]; had = s.get("used") or {}
         notes = [x for x in pend.get("notes") or [] if x["on"] in gives]; mode = "note" if notes else "request" if asked and made else "adjust" if s["state"] in ("check", "done", "left") and made else ""

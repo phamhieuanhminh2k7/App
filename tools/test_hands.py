@@ -105,6 +105,24 @@ A1, A2, inside_, most = Two("One"), Two("Two"), [0], [0]
 def both(j):
     with hands.alone(j): inside_[0] += 1; most[0] = max(most[0], inside_[0]); time.sleep(1.6); inside_[0] -= 1
 L = [threading.Thread(target=both, args=(j,)) for j in (A1, A2)]; [x.start() for x in L]; [x.join() for x in L]; t("two videos never work in the same workshop at once; the second one says whom it waits for", most[0] == 1 and any("it works on" in x for x in A1.said + A2.said), (most, A1.said, A2.said))
+for x in (A1, A2): x.agent, x.said = {"id": "maker", "side_by_side": True}, []
+most[0] = 0; L = [threading.Thread(target=both, args=(j,)) for j in (A1, A2)]; [x.start() for x in L]; [x.join() for x in L]; t("an agent that may work side by side does two videos at once", most[0] == 2 and not A1.said + A2.said, (most, A1.said, A2.said))
+A2.learns = True; most[0] = 0; L = [threading.Thread(target=both, args=(j,)) for j in (A1, A2)]; [x.start() for x in L]; [x.join() for x in L]; t("  ... but while it writes its skill it is alone", most[0] == 1, most); del A2.learns
+# ---------- an agent begins from the plan and fits its work to what comes later ----------
+P2 = FS.new("Begins early"); PC.ops(FL, P2, None, [res("subject", "Subject", "text", type="variable"), res("assignments", "Assignments", "text"), *[res(i, n, k) for i, n, k in (("film_change", "Film", "change"), ("film_log", "Film log", "log"), ("sound_change", "Sounds", "change"), ("sound_log", "Sound log", "log"))],
+    *[{"op": "agent.add", "agent": {"id": i, "name": n, "model": "sonnet", "reads": R, "steps": [{"works": ["works"], "gives": G}], "instructions": "Work.", **m}} for i, n, R, G, m in (("allocator", "Allocator", ["subject"], ["assignments"], {}), ("film", "Animator", ["assignments"], ["film_change", "film_log"], {}), ("sound", "Sound", ["assignments", "film_log"], ["sound_change", "sound_log"], {"later": ["film_log", "nothing like it"], "side_by_side": True}))]])
+a_ = {a["id"]: a for a in FS.view(P2)["agents"]}; t("only what it reads can come later; the page is told", a_["sound"]["later"] == ["film_log"] and a_["sound"]["side_by_side"] and not a_["film"]["later"], a_["sound"])
+d2 = os.path.join(places.project(P2, places.VIDEOS), "one"); os.makedirs(d2); json.dump({"skill": P2}, open(os.path.join(d2, "flow.json"), "w")); m2 = flow_work.Maker(Host()); r2 = flow.FlowRun(d2, m2, name="projects/early")
+began, told2, go = [], {}, threading.Event(); film2 = os.path.join(hands.folder(r2, "film"), "film.mp4"); ff("-f", "lavfi", "-i", "color=c=0x305080:s=360x640:r=25:d=2", "-pix_fmt", "yuv420p", film2); snd = os.path.join(hands.folder(r2, "sound"), "s.mp4"); shutil.copyfile(film2, snd)
+def stands(job, *_):
+    i = job.agent["id"]; n = began.count(i); began.append(i); told2[(i, n)] = (job.mode, sorted(job.used), flow_work.message(job, None, ())[0]); job.gives
+    if i == "film": go.wait(20)
+    c = lambda text, **k: flow.content(text, **k); G = {"assignments": c("Sound: a bell at 1 s"), "film_change": c("piece: film.mp4 | from 0 | to 2", files=[film2]), "film_log": c("0 to 2: all"), "sound_change": c(f"sound: s{n}", files=[snd]), "sound_log": c(f"bell, looked {n + 1} times")}
+    return {g: G.get(g) or c("the video", files=[film2]) for g in job.gives}
+r2.maker = type("Stand", (flow_work.Maker,), {"__call__": lambda s, job: stands(job)})(Host())
+r2.give("subject", {"text": "A bell"}); r2.start(); wait(lambda: r2.S["sound.0"]["state"] == "done"); t("it works from the plan while the film is being made", began[:3] == ["allocator", *sorted(began[1:3])] and r2.S["sound.0"]["state"] == "done" and r2.S["film.0"]["state"] == "working" and told2[("sound", 0)][1] == ["assignments"] and "NOT THERE YET: Film log" in told2[("sound", 0)][2], (began, r2.S["sound.0"]["state"], told2.get(("sound", 0))))
+time.sleep(.4); t("  ... and does not begin again as long as nothing came", began.count("sound") == 1); go.set(); wait(lambda: began.count("sound") == 2 and r2.S["sound.0"]["state"] == "done"); time.sleep(.3)
+t("when the film is there it fits its work to it, once", began.count("sound") == 2 and told2[("sound", 1)][0] == "adjust" and "film_log" in told2[("sound", 1)][1] and "0 to 2: all" in told2[("sound", 1)][2] and "NOT THERE YET" not in told2[("sound", 1)][2] and r2.R["sound_log"]["v"] == 2, (began, told2.get(("sound", 1)))); r2.stop()
 # ---------- downloads: a stand-in for yt-dlp (no internet): "hang" starts a program that never ends, as its ffmpeg did, "crawl" gets a little for ever, the others give a made film ----------
 import finder as F
 FAKE = os.path.join(T, "fake_dl.py"); ff("-f", "lavfi", "-i", "testsrc=s=320x240:d=1", "-pix_fmt", "yuv420p", os.path.join(T, "good.mp4"))

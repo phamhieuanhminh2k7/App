@@ -145,6 +145,7 @@ def message(job, seen, tools):
         if x in skip or not (new or x == job.step["after"]): continue
         if job.answers and new and seen.get(x) and not a.get("fresh") and (d := diff((run.load_content(x, seen[x]) or {"text": ""})["text"], c["text"])): text.append(f"WHAT CHANGED IN {Q[x]['name'].upper()} SINCE YOU READ IT\n{d}"); continue      # it goes on in the middle of its work: the rest it knows
         text.append(("YOU MADE THIS IN AN EARLIER STEP\n" if x in mine else "") + told(Q[x], cut(x, c)) if x != job.step["after"] else "THE OWNER APPROVED THIS. NOT ONE WORD OF IT MAY CHANGE\n" + told(Q[x], c))
+    if L := [Q[x]["name"] for x in run.needs(job.key) if x in (a.get("later") or ()) and x not in job.used]: text.append("NOT THERE YET: " + ", ".join(L) + ". It is being made at this moment, and you do not wait for it. Begin now with what you have, the plan and its seconds, and do all of your work that can be done without it, as far as it goes. What it will decide, set by the plan and say in your log that it is set by the plan. When it is there, you get it in this same talk and fit your work to it.")
     for g in a["gets"]:                                                        # what code puts together for it; "live": the video as it is now, told anew each time
         if g.get("step") not in (None, job.n) or not (fresh or g.get("live") or any(x in job.used and seen.get(x) != job.used[x] for x in [g.get("instead"), *(g.get("instead_of") or [])])): continue
         v = T.get(g["give"], job)

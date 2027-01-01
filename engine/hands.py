@@ -5,7 +5,7 @@
 #   its talk       is kept (run.d["talks"]): broken off, corrected, or asked again, it goes on in the same talk and knows what it did
 # What it gives as a file it names with a line `file: <path>` under the marker of the resource. Stop ends it with everything it started (a Windows job object).
 # The chat of a project (class ProjectChat, made in chat_class) is the same kind of worker: it learns from what he sends and builds the workflow with skill_ops.
-import os, re, sys, json, glob, shutil, contextlib, threading, subprocess
+import os, re, sys, json, glob, time, shutil, contextlib, threading, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import places, safe, structure, hangs
 KIND = os.path.join(HERE, "kinds", "hands"); LEARNED = "what I learned.md"
@@ -61,17 +61,24 @@ def workshop(project, aid): d = places.project(project, places.CODE, aid); os.ma
 ROOMS, ROOM = {}, threading.Lock()
 @contextlib.contextmanager
 def alone(job):
-    """an agent's workshop belongs to one video at a time (its mod, its game, its notes): the same agent of another video of the project waits here until it is free"""
-    with ROOM: r = ROOMS.setdefault((job.run.d.get("skill") or "", job.agent["id"]), {"lock": threading.Lock(), "who": ""})
-    while not r["lock"].acquire(timeout=1): job.check(); job.tell(f"Waits for its workshop: it works on {r['who']} now")
-    try: r["who"] = job.run.title(); yield
-    finally: r["who"] = ""; r["lock"].release()
+    """an agent's workshop belongs to one video at a time (its mod, its game, its notes): the same agent of another video of the project waits here until it is free.
+    Only an agent whose skill says side_by_side works on several videos at once; while it brings its skill up to date (learns) it is alone all the same"""
+    with ROOM: r = ROOMS.setdefault((job.run.d.get("skill") or "", job.agent["id"]), {"in": {}})
+    me, shares = object(), bool(job.agent.get("side_by_side")) and not getattr(job, "learns", False)
+    while True:
+        with ROOM:
+            if not r["in"] or shares and all(x[1] for x in r["in"].values()): r["in"][me] = (job.run.title(), shares); break
+            who = ", ".join(x[0] for x in r["in"].values())
+        job.check(); job.tell(f"Waits for its workshop: it works on {who} now"); time.sleep(.5)
+    try: yield
+    finally:
+        with ROOM: r["in"].pop(me, None)
 def _p(x): return os.path.abspath(x).replace("\\", "/")
 def frame(job):
     """what every agent is told; who gives a change, or the Assignments, is told in which form code needs it (engine/together.py)"""
     project = job.run.d.get("skill") or ""; K = [job.run.Q[g]["kind"] for g in structure.gives(job.agent) if g in job.run.Q]; more = "change.md" if "change" in K else "assignments.md" if structure.BOX in structure.gives(job.agent) else ""
     if more: import together; w, h = together.size(job.run); more = "\n\n" + text_of(more).format(w=w, h=h, **({"who": ", ".join(a["name"] for a in structure.makers(job.run.skill)) or "none"} if more == "assignments.md" else {}))
-    return text_of("agent.md").format(name=job.agent["name"], project=project, folder=_p(folder(job.run, job.agent["id"])), workshop=_p(workshop(project, job.agent["id"])), materials=_p(places.project(project, places.FIXED)), learned=LEARNED, app=_p(places.APP), python=_p(sys.executable.replace("pythonw.exe", "python.exe"))) + (helping(job) if other(job.agent) else "") + more
+    return text_of("agent.md").format(name=job.agent["name"], project=project, folder=_p(folder(job.run, job.agent["id"])), workshop=_p(workshop(project, job.agent["id"])), materials=_p(places.project(project, places.FIXED)), learned=LEARNED, app=_p(places.APP), python=_p(sys.executable.replace("pythonw.exe", "python.exe"))) + (helping(job) if other(job.agent) else "") + (text_of("side by side.md") if job.agent.get("side_by_side") else "") + more
 def other(a):
     """the model of its helpers, when it is another one than its own; else None"""
     h = a.get("helpers"); return h if of(a) and h and h != a["model"] else None
