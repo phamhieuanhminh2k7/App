@@ -39,7 +39,7 @@ scene speech set=field light=morning breath=yes
 - `crowd UNIT 800 in x,z x,z facing=n doing=stand,stand_b face=.. ; roar,weapon_up @46.5 wave=30 ; move 0,-20 50-56 with=run_kk face=scream ; do pole_ready @58` (wave = blocks a second the movement runs through them; `every=.9` instead of the number 800: blocks between two men; behind a movement only wave= from= late= face= with=; mix what they do: `doing=on_one_knee,stand,sit_floor`; `hold=nothing`; `says=none`). The camera finds it by its unit's name or `as=NAME`.
 - an army that breaks: `flee @76` behind a crowd, `flee FRENCH @76` behind a fight or press. One turns and runs, those near him follow, then all; they throw their weapons away, some fall, the winners cheer. `from=x,z` who is first, `over=2.2` seconds until the last one runs, `flee n @76` where to, `fall=.05`. `speed=1.3` faster. With a crowd behind the front line, let that crowd run about half a second BEFORE the front, or the front runs into men who still stand; open ground appears after 2 to 3 seconds. Show the first man near the lens (a named man or the crowd's near edge), then the whole field.
 - an army on the march: `column UNIT 600 along 0,60 0,0 8,-60 wide=4 head=40 with=walk_b,limp carry=hold_shoulder` (head = how many blocks along the way its first man is at the scene's beginning; a named man may walk in it with `walk_b`, 1.5 blocks a second like the column, room is made round him; put `fallen` beside its way, not on it)
-- `row UNIT from x,z to x,z every=1`, `horsemen UNIT 60 in .. ; move ..`
+- `row UNIT from x,z to x,z every=1`, `horsemen UNIT 60 in .. ; move 0,44 57-62 with=ride_lance` (ride_gallop, or ride_lance with the weapon levelled; about 8 blocks a second; they part round a named man on foot). Men on foot in their way: `crowd TURKS 700 in .. ; ridden_down RIDERS stand=.5` (half of them stand until the horse throws them, the others run first and are caught or not); `as=NAME` names the riders
 - `fight A vs B 200 in x,z x,z facing=n winning=.6 deadly=1` (pairs everywhere: blows, parries, falls, new men run in; facing = where A looks)
 - `press A vs B from x,z to x,z ranks=6 facing=n ; meet @70 from=12 ; push 3 72.4-75.4` (two walls of men shove; `meet`: they stand 12 blocks apart, run at each other and crash at second 70)
 - `volley 900 from x,z x,z to x,z x,z @56.6 high=15 flight=2.1`; who it strikes: behind the crowd under it `; fall 90 @57.5-59` (90 of them, one after the other, an arrow in them), `fallen UNIT 100 in x,z x,z`
@@ -69,7 +69,7 @@ Who of the many would hide somebody named after `cam` or in a `duel` of this sho
 - shoot: bow_shoot bow_volley rifle_fire rifle_load pistol_shoot
 - hit and fall: staggers: hit_a hit_b hit_head stagger to_one_knee | falls: thrown_back die_back die_b die_c fall_face fall_back fall_slip stumble topple swept | lie_back lie_belly lie_side lie_calm | get_up get_up_back get_up_fast
 - near each other: kneel_beside hold_shoulders reach_down grab_from_behind give_hood both_hands | line_push hold_back push_low push_heavy
-- work: hammer_down dig kneel_work climb_down ride ride_gallop
+- work: hammer_down dig kneel_work climb_down ride ride_gallop ride_lance
 Faces: calm grit afraid amazed listening eyes_down scream shut; named people also firm shame soft sad bitter almost_smile sad_scream panic proud_scream exhausted (the mouth opens by itself when they speak).
 
 ## What makes it look like a film
