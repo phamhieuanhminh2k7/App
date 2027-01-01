@@ -26,6 +26,7 @@ def guide(): return open(os.path.join(HOME, "GUIDE.md"), encoding="utf-8").read(
 def run(do, project, folder, film="film.txt", more=()):
     """-> what it says; the files lie beside the film script"""
     ready(); env = {**os.environ, "STUDIO_DATA": data(), "STUDIO_CAST": ";".join(casts(project)), "FFMPEG": shutil.which("ffmpeg") or "ffmpeg"}; f = film if os.path.isabs(film) else os.path.join(folder, film)
+    if do == "people" and not os.path.isfile(os.path.join(HOME, "wardrobe", "wardrobe.py")): raise ValueError("the wardrobe is not there yet")
     if do == "people": cmd = [python(), os.path.join(HOME, "wardrobe", "wardrobe.py"), *more]
     else: cmd = ["node", "--no-warnings", os.path.join(HOME, "studio.mjs"), do, *([f] if do != "names" else []), *more]
     def work(): return subprocess.run([str(x) for x in cmd], cwd=folder, env=env, stdin=subprocess.DEVNULL, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=MINUTES.get(do, 10) * 60)
