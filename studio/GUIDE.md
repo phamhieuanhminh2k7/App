@@ -65,7 +65,7 @@ Who of the many would hide somebody named after `cam` or in a `duel` of this sho
 - roar: roar weapon_up bow_up pole_up cheer cheer_c | sink_head lift_head touch_head hood_off turn_round throw_down pick_up
 - ready: sword_ready axe_ready pole_ready pole_brace bow_ready rifle_aim
 - strike: sword_blow sword_cut sword_back sword_thrust strike_big chop slash | axe_blow axe_swing axe_sweep chop_2h slash_2h spin_2h hew | pole_thrust pole_thrust_high | punch kick throw shield_ram shoulder_ram tackle
-- guard: sword_catch sword_beat axe_catch pole_beat block duck shelter
+- guard: sword_catch sword_beat axe_catch pole_beat block duck shelter | with a shield in the left hand (`left=hoplite_shield`): shield_wall (stands behind it, spear over the edge), shield_roof (flat over his head), shield_run (runs behind it, 3.6), shield_ram
 - shoot: bow_shoot bow_volley rifle_fire rifle_load pistol_shoot
 - hit and fall: staggers: hit_a hit_b hit_head stagger to_one_knee | falls: thrown_back die_back die_b die_c fall_face fall_back fall_slip stumble topple swept | lie_back lie_belly lie_side lie_calm | get_up get_up_back get_up_fast
 - near each other: kneel_beside hold_shoulders reach_down grab_from_behind give_hood both_hands | line_push hold_back push_low push_heavy
