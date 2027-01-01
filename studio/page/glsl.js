@@ -71,6 +71,7 @@ void main(){ int b=uBoneFix<0.0?int(aB.x):int(uBoneFix); vec3 p,n;
 export const BODY_F = LIGHT + `
 in vec3 vU; in vec3 vN; in vec3 vP; flat in vec4 vI; flat in vec3 vM; in vec4 vE; flat in float vS; uniform sampler2DArray uSkins, uParts; uniform float uIds; out vec4 o;
 void main(){ vec4 t=vS<0.5?texture(uSkins,vec3(vU.xy/128.0,vU.z)):texture(uParts,vec3(vU.xy/256.0,vU.z)); if(t.a<0.5) discard;
+  if(distance(vP,uCam)<0.62) discard;      // a spear or an arm right before the lens would hide the picture
   if(uIds>0.5){ o=vec4(vM.z/255.0, vS<0.5&&vU.x<64.0&&vU.y<32.0&&vU.x>=16.0&&vU.x<32.0&&vU.y>=16.0?1.0:0.0, 0.0, 1.0); return; }
   vec3 n=normalize(vN); if(!gl_FrontFacing) n=-n;
   if(uDraft>0.5){ vec3 g=grey(vI.rgb,n,vE.xy,vE.zw,(fwidth(vE.x)+fwidth(vE.y))*0.9); if(vS<0.5&&vU.x>=16.0&&vU.x<32.0&&vU.y>=16.0&&vU.y<32.0) g*=0.35+1.25*dot(t.rgb,vec3(0.3,0.5,0.2)); o=vec4(mix(g,vec3(0.78,0.80,0.82),smoothstep(50.0,190.0,length(vP-uCam))*0.8),1.0); return; }
