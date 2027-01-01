@@ -103,11 +103,15 @@ def video(flows, project, a):
     V = [v for v in flows.videos() if v["skill"] == project]; do = a.get("do")
     if do == "list": return "\n".join(f"- {v['title']} ({v['name']}): {v['state']}" for v in V) or "No videos yet."
     if do == "new":
+        keep = a.get("keep") or {}; old = next((v for v in V if str(keep.get("video") or "").lower() in (v["name"].lower(), v["title"].lower())), None)
+        if keep and not old: raise check.Refused("there is no such video in this project to keep things from; list shows them")
+        if keep: flows.run(old["name"]).keepable(keep.get("things") or [])          # refused before anything is made
         r = flows.run(flows.new_video({"skill": project, "title": a.get("title"), "words": None}, show=False)["video"])
         for i, t in (a.get("words") or {}).items(): r.give(i, {"text": str(t)})
         for i, f in (a.get("files") or {}).items():
             if not os.path.isfile(str(f)): raise check.Refused(f"there is no file {f}")
             r.give(i, flows.add(r, [str(f)])[0])
+        if keep: r.keep(flows.run(old["name"]), keep.get("things") or [])
         if a.get("run"): r.start()
         return f"The video \"{flow_tools.title_of(r)}\" ({r.name}) is there" + (" and works." if a.get("run") else ". It has not begun.")
     w = str(a.get("video") or "").lower(); hit = [v for v in V if w in (v["name"].lower(), v["title"].lower())] or (V[-1:] if len(V) == 1 or not w else [])

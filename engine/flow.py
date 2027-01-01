@@ -10,7 +10,7 @@
 #   a step that is stopped or breaks leaves its half-done edits in the video (they are paid, others may have built on them) and is told exactly which
 #   when it starts again (S[k]["half"], engine/flow_work.py). What was spent and each finished piece of a crew is kept at once, not only at the end.
 # Kept in the video's own folder: flow.json (the state) and Made/<resource>/v<n>.json (every version of every resource).
-import contextlib, copy, os, re, sys, json, time, uuid, threading
+import contextlib, copy, os, re, sys, json, shutil, time, uuid, threading
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import places, safe, structure, credits as C, flow_skill as FS
 ROUNDS = 2                                                                    # how often ONE reviewer may send ONE thing back by itself. Counted anew when the owner writes a note on that thing (what he then approves is not sent back at all), or when the run has finished
@@ -399,6 +399,34 @@ class FlowRun:
             for k in [] if more_only else self.downstream([rid]): self.S[k]["state"] == "done" and self.recheck(k)
             if self.r["state"] == "new": self.changed()                       # the first thing given does not start the run: Run does
             else: self.wake()
+    def keepable(self, things):
+        """what of this video another one of the project may take over as it is -> [steps], [ids]. What belongs together comes together (the voice and its seconds), and what a thing was made from must come too, or its maker would have to work again"""
+        self.refresh(); things = [str(x) for x in things]
+        for g in things:
+            if g not in self.Q: raise Refused(f"there is no {g} in this workflow")
+            if g not in self.maker_of: raise Refused(f"{self.Q[g]['name']} is given by the person, not made: give it with words or files")
+        K = list(dict.fromkeys(f"{self.maker_of[g][0]}.{self.maker_of[g][1]}" for g in things)); take = [g for k in K for g in self.gives(k)]
+        if not take: raise Refused("say what is to be kept, by its id")
+        for g in take:
+            if not self.R[g]["v"]: raise Refused(f"{self.Q[g]['name']} was not made in that video")
+        for k in K:
+            for x in self.needs(k):
+                if x in self.maker_of and x not in take: raise Refused(f"{', '.join(self.Q[g]['name'] for g in self.gives(k))} was made from {self.Q[x]['name']}: keep that too")
+        return K, take
+    def keep(self, other, things):
+        """a video made again: what another video of this project made (its script, its voice) is taken over, and whoever made it there does not work here. Before the start only"""
+        with self.lock:
+            if self.r["state"] != "new": raise Refused("this video has begun already: what is kept from another one is said when it is made")
+            if other is self or other.d.get("skill") != self.d.get("skill"): raise Refused("only from another video of the same project")
+            self.refresh(); K, take = other.keepable(things)
+            for g in take:
+                v = other.R[g]["v"]; was, now = (os.path.join(r.folder, "Made", g, f"v{n} files") for r, n in ((other, v), (self, 1)))
+                if os.path.isdir(was): shutil.copytree(was, now, dirs_exist_ok=True)
+                forms = lambda d: [json.dumps(x, ensure_ascii=False)[1:-1] for x in (d, d.replace("\\", "/"))]; t = json.dumps(other.load_content(g, v), ensure_ascii=False)
+                for o, n in zip(forms(was), forms(now)): t = t.replace(o, n)
+                self.store(g, json.loads(t)); self.R[g]["state"] = "ready"
+            for k in K: self.S[k].update(state="done", progress=1, kept=other.name, used={x: self.R[x]["v"] for x in self.needs(k)})
+            self.say("Video", f"Kept from {other.title()}: {', '.join(self.Q[g]['name'] for g in take)}."); self.changed(); return take
     def given_text(self, q, M):
         out = []
         for m in M:
