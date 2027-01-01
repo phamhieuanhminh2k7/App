@@ -29,7 +29,7 @@ export class World {
   land(x, z) {
     const g = this.ground, s = this.seed; let h = g.rough ? (fbm(x / 23, z / 23, s, 3) - .5) * 2 * g.rough * 2.2 + (noise(x / 5, z / 5, s + 7) - .5) * g.rough : 0, top = null, wet = 0; const k = clamp((fbm(x / 11, z / 11, s + 11, 3) * .62 + rnd(x, z, s) * .38) * 1.5 - .25, 0, .999);
     if (g.furrows) { const f = (((g.turn ? x : z) % 3) + 3) % 3; h += f === 0 ? -.16 : .03; }
-    for (const f of this.shapes) { const r = f(x, z, h, k); if (r) { h = r.h ?? h; if (r.top) top = r.top; if (r.wet) wet = r.wet; } }
+    const small = h; this.h0 = small; for (const f of this.shapes) { const r = f(x, z, h, k); if (r) { h = r.h ?? h; if (r.top) top = r.top; if (r.wet) wet = r.wet; } }
     if (!top && g.patch && fbm(x / 9, z / 9, s + 21, 2) + (rnd(x, z, s + 2) - .5) * .05 < g.patch[1]) top = g.patch[0];
     if (!top) for (const [b, t] of g.mix) if (k < t) { top = b; break; }
     return { h: Math.round(h * 8) / 8, top, wet, k };

@@ -4,7 +4,7 @@
 //   air: [haze begins, whole, most, ground mist]; mist: how much the sun's rays are seen in the air; clouds: how much of the sky; ev: how long the film is lit; cool, warm: the tint of dark and bright parts
 const c = (s, k = 1) => [1, 3, 5].map(i => Math.pow(parseInt(s.slice(i, i + 2), 16) / 255, 2.2) * k), W = { cool: [.965, .985, 1.05], warm: [1.03, 1.0, .955] };
 export const LIGHTS = {
-  dawn: { beam: c("#ffbd8a", 4.6), shade: c("#a3b4da", .74), ground: c("#a9805f", .36), top: c("#4478c4", .80), fog: c("#eec3a6", .95), glowc: c("#ff9a4d", 2.2), glow: .9, where: [112, 7], air: [30, 300, .85, .07], mist: .0045, clouds: .9, ev: .98, stars: .1, ...W },
+  dawn: { beam: c("#ffc99c", 4.6), shade: c("#a3b4da", .74), ground: c("#a9805f", .36), top: c("#4478c4", .80), fog: c("#e6c8b6", .92), glowc: c("#ff9a4d", 2.2), glow: .9, where: [112, 7], air: [40, 380, .78, .04], mist: .0045, clouds: .9, ev: .98, stars: .1, ...W },
   morning: { beam: c("#ffdcb4", 5.4), shade: c("#a8bfe4", .74), ground: c("#b08a66", .42), top: c("#3a74d0", .80), fog: c("#e0d3c8", .86), glowc: c("#ffbe7a", 1.7), glow: .75, where: [118, 17], air: [50, 420, .8, .03], mist: .0022, clouds: .95, ev: .92, ...W },
   noon: { beam: c("#fff0d8", 5.6), shade: c("#b9d0f5", 1.0), ground: c("#a79a80", .42), top: c("#2f74e0", .85), fog: c("#c4dcfa", 1.0), glowc: c("#fff2d8", .9), glow: .25, where: [160, 54], air: [90, 460, .75, .01], mist: .0008, clouds: .9, ev: .82, cool: [.98, .99, 1.03], warm: [1.01, 1, .98] },
   golden: { beam: c("#ffb87a", 5.2), shade: c("#a4b2d6", .68), ground: c("#b27a4c", .42), top: c("#4a78c0", .74), fog: c("#ecc49e", .86), glowc: c("#ff8f3c", 2.9), glow: 1, where: [258, 9], air: [26, 300, .86, .07], mist: .0050, clouds: .9, ev: .96, ...W },
