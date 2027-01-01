@@ -13,11 +13,12 @@ export function pick(i) {
 }
 /** where the camera stands and looks for a pick at second t */
 export function solve(c, t, who, floor) {
-  const s = who(c.of, c.line), fov = c.fov ? +c.fov : fovOf(+c.mm || 35), [ext, eyes] = c.view ? [+c.view, +(c.eyes || .36)] : SIZES[c.size], k = Math.tan(fov * D / 2), far = ext / 2 / k; let f = s.p(t); const yaw = s.yaw(t) / D;
+  const s = who(c.of, c.line), fov = c.fov ? +c.fov : fovOf(+c.mm || 35), [ext0, eyes] = c.view ? [+c.view, +(c.eyes || .36)] : SIZES[c.size], k = Math.tan(fov * D / 2); let ext = ext0, far = ext / 2 / k, f = s.p(t); const yaw = s.yaw(t) / D;
   let eye = s.eye ? s.eye(t) : [f[0], f[1] + s.h * .86, f[2]], turn; const over = c.over && who(c.over, c.line);
   if (over) { const o = over.eye(t), d = norm([o[0] - eye[0], 0, o[2] - eye[2]]), L = Math.hypot(o[0] - eye[0], o[2] - eye[2]), sd = c.mirror ? -1 : 1, back = +(c.back || 1.45), side = +(c.by || .68) * sd, r = [d[2], 0, -d[0]]; let p = [o[0] + d[0] * back + r[0] * side, Math.max(floor(o[0], o[2]) + .3, (c.h !== undefined ? floor(o[0], o[2]) + +c.h : mix(o[1], eye[1], .25) + .2)), o[2] + d[2] * back + r[2] * side]; const q0 = [eye[0], eye[1] + (eyes - .5) * ext, eye[2]], w = len(sub(q0, p)), fv = clamp(2 * Math.atan(ext * .5 / w) / D * 1.12, 15, 62), rt = norm(cross(sub(q0, p), [0, 1, 0])); return { p, t: add(q0, mul(rt, -.13 * ext * 9 / 16 * sd * 1.3)), fov: fv, focus: w, far: w, roll: +c.roll || 0, e: eye, over: true }; }
   else if (c.side in COMPASS) turn = COMPASS[c.side]; else if (c.side in SIDES) turn = yaw + SIDES[c.side]; else if (num(c.side) !== null) turn = +c.side; else { const o = who(c.side, c.line).p(t); turn = Math.atan2(o[0] - f[0], o[2] - f[2]) / D; }
-  turn += +(c.turn || 0); const a = turn * D, big = ext > 9; let hy = c.h !== undefined ? +c.h : HEIGHTS[c.high]; if (c.dist) c.dist = +c.dist;
+  turn += +(c.turn || 0); const a = turn * D; if (s.list && !c.view && ext < 12) { const q = s.list.map(x => x.p(t)).map(p => p[0] * Math.cos(a) - p[2] * Math.sin(a)), need = (Math.max(...q) - Math.min(...q) + 1.25) * 16 / 9; if (need > ext) { ext = Math.min(12, need); far = ext / 2 / k; } }      // two or more: as wide as it takes to have them all in the upright picture
+  const big = ext > 9; let hy = c.h !== undefined ? +c.h : HEIGHTS[c.high]; if (c.dist) c.dist = +c.dist;
   let d = c.dist || far;
   const aim = big ? [f[0], f[1] + (+c.aim || 1.2), f[2]] : [eye[0], eye[1] + (eyes - .5) * ext * (d / far), eye[2]];
   if (hy === 1e3) return { p: [f[0] + Math.sin(a) * .02 * d, f[1] + d, f[2] + Math.cos(a) * .02 * d], t: [f[0], f[1], f[2]], fov, focus: d, far: d, roll: +c.roll || 0, e: [f[0], f[1], f[2]] };
@@ -27,7 +28,7 @@ export function solve(c, t, who, floor) {
 /** the same pick, when a wall, a bank or a tree stands between the lens and the one it films: a little round him, a little higher, or nearer with a wider lens, whichever changes least */
 export function clear(c, t, who, floor, free) {
   const S = solve(c, t, who, floor); if (!free || c.over || c.h !== undefined || (+c.view || SIZES[c.size][0]) > 9 || free(S.p, S.e)) return S;
-  const ext = +c.view || SIZES[c.size][0], far = len(sub(S.t, S.p)); let best = null;
+  const far = len(sub(S.t, S.p)), ext = 2 * far * Math.tan(S.fov * D / 2); let best = null;
   for (const k of [1, .75, .55, .4]) for (const a of [0, 14, -14, 28, -28, 45, -45]) for (const up of [0, .6, 1.3]) { const cost = (1 - k) * 2.2 + Math.abs(a) / 45 + up * .7; if (best && cost >= best.cost) continue; const fov = k < 1 ? 2 * Math.atan(ext / 2 / (far * k)) / D : c.fov; if (fov > 95) continue; const q = solve({ ...c, ...(k < 1 ? { fov } : {}), turn: +(c.turn || 0) + a, ...(up ? { h: S.p[1] + up - who(c.of, c.line).p(t)[1] } : {}) }, t, who, floor); if (free(q.p, q.e)) best = { cost, q }; }
   return best ? best.q : S;
 }

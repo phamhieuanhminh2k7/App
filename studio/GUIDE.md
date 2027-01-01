@@ -45,7 +45,7 @@ scene speech set=field light=morning breath=yes
 - `thing wayside_cross x,z turn=s`, `thing horse_small_grey x,z turn=s led=yes ; move 9,3 21-24`, `stakes x,z x,z facing=n rows=2`, `things arrow 80 in x,z x,z pitch=50`
 - `blast|splash|dust x,z @t k=1`, `smoke|fire x,z 3-9`
 Extras step out of the line of sight to the one the camera films by themselves (`through` at the camera: they stay).
-**cam** SIZE `of` WHOM FROM HEIGHT LENS. WHOM: a name, `A+B`, a place `3,-20`, a crowd with `as=NAME`.
+**cam** SIZE `of` WHOM FROM HEIGHT LENS. WHOM: a name, `A+B` (goes back as far as both need; for a tight pair take `from` along the line between them, or `over`), a place `3,-20`, a crowd with `as=NAME`.
 - sizes: eyes face close chest waist knees full group wide mass horizon (0.6 to 90 blocks high), or `view=5`
 - from: front front-right right back-right back .. (as he looks), `from n|ne|..`, `from NAME`, `over NAME` (past his shoulder; `mirror` the other one), `turn=15` degrees more
 - height: ground knee low eye high tower sky top, or `h=2.5`. Lenses 18mm to 200mm: long = flat, crowds pile up; short = deep, near things grow.
