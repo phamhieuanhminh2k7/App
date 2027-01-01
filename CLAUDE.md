@@ -1,7 +1,7 @@
 # The video app (`D:\App`)
 
 Read this instead of reading the app. Keep it current: when you change something it describes, change the line here in the
-same piece of work, and move the date. Last brought up to date: 2026-12-31, evening (agents and chats can ask GPT-6.3 Astra; a second voice model; one skill builds every workflow; every agent writes its own part of its skill after each video; every agent runs one time. Before: THE SIMPLE VERSION: a project begins as a blank page with a chat; everything is built by talking to it; every agent has all its tools;
+same piece of work, and move the date. Last brought up to date: 2027-01-01, noon (the work in 81 parts, on paper. Before: agents and chats can ask GPT-6.3 Astra; a second voice model; one skill builds every workflow; every agent writes its own part of its skill after each video; every agent runs one time. Before: THE SIMPLE VERSION: a project begins as a blank page with a chat; everything is built by talking to it; every agent has all its tools;
 nobody draws, what a video needs is searched online and downloaded; the final reviewer's seat rests until GPT Astra is there; the voice key lies in the app's memory). Lines about days before that tell of the app as it was then: a path in them that begins with `skills\`, `projects\` or `cache\` is an OLD one (see "Where things lie").
 
 The owner is not a programmer: plain words, short, results as pictures. He designs the app; discuss before big building.
@@ -107,6 +107,8 @@ The owner's app for making videos with agents, on this PC (a Python server and p
 - Check: `python tools\test_own_skill.py` (43).
 
 ## 29 December 2026, night: THE SIMPLE VERSION (his words: "simple, makes a video and runs smoothly"; `for the builders/notes/REPORT 7, THE SIMPLE VERSION.md`)
+- **The work in parts** (1 January 2027, written down only, nothing built, no test run): the way from the idea to the finished video in 81 parts, each with skill, agent and test: `for the builders/notes/REPORT 12, THE WORK IN PARTS.md`. Its tests need `D:\App data\Trying out\cheaper data`: do not clear that folder.
+
 **Where something would make the app more complicated, choose the simpler way.** No Haiku anywhere for now, no stage where one Opus does the whole job, nobody edits agents or resources by hand: the drawing is to look at.
 - **A project begins as a blank page, the chat at its side** (`preview\skill.ts`). He sends it several files and videos at once and says what to learn from which, and what to do first; the chat builds the workflow. Nothing of a video being analysed is shown any more.
 - **The chat** is `engine\project_chat.py` (Opus, high), its text `engine\kinds\hands\chat.md`: a whole Claude Code with all its tools, in a folder of its own in the app's memory (`flow chats\<project>\main\_skill\desk`). What he sends lies beside it (`given\`): no part of the project, not in its size, not exported, kept. The agents may watch it too (`hands.told`). It builds with `skill_ops` (code lays the drawing out, `hands.laid`), and can make, start, read and correct videos (`video`). Nobody asks for permission in between: what is not allowed is refused by code.
