@@ -16,7 +16,7 @@ export function parse(text) {
     if (a === "set") { set = F.sets[b] = { name: b, ...i.o, parts: [], line: n, raw: s }; scene = shot = null; return; }
     if (a === "scene") { set = null; shot = null; scene = { name: b, ...i.o, line: n, raw: s, lines: [], shots: [] }; F.scenes.push(scene); return; }
     if (a === "shot") { if (!scene) bad(n, "a shot stands in a scene"); if (!i.span) bad(n, "write: shot 7 12.3-14.6"); shot = { n: b, from: i.span[0], to: i.span[1], ...i.o, scene, cams: [], lines: [], line: n, key: i.key }; scene.shots.push(shot); F.shots.push(shot); return; }
-    if (a === "sign") { F.signs.push({ ...i, text: i.w.slice(1).join(" "), shot }); return; }
+    if (a === "sign") { if (i.o.size && !["small", "middle", "big", "huge"].includes(i.o.size)) bad(n, `a sign has no size "${i.o.size}". There are: small middle big huge`); F.signs.push({ ...i, text: i.w.slice(1).join(" "), shot }); return; }
     if (set) { set.parts.push(i); return; }
     if (!scene) bad(n, `"${a}" stands outside of a scene`);
     if (a === "cam" || a === "to" || a === "shake" || a === "push" || a === "pull" || a === "follow" || a === "drift" || a === "orbit" || a === "slide" || a === "rise") { if (!shot) bad(n, "a camera stands in a shot"); for (const p of s.split(";")) { const q = item(p); q.line = n; q.key = i.key; shot.cams.push(q); } return; }

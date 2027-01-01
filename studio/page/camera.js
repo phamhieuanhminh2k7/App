@@ -22,7 +22,7 @@ export function solve(c, t, who, floor) {
   if (ext > 2.9 && ext <= 9 && !c.view && !c.eyes) eyes = clamp(.70 - 1.6 / ext, eyes, .45);      // the feet stand at about two thirds: sky above instead of bare ground below
   const big = ext > 9; let hy = c.h !== undefined ? +c.h : HEIGHTS[c.high]; if (c.dist) c.dist = +c.dist;
   let d = c.dist || far;
-  const aim = big ? [f[0], f[1] + (+c.aim || 1.2), f[2]] : [eye[0], eye[1] + (eyes - .5) * ext * (d / far), eye[2]];
+  const aim = big ? [f[0], f[1] + (c.aim !== undefined ? +c.aim : 1.2 + (/^(ground|knee|low)$/.test(c.high) && !over ? .17 * ext : 0)), f[2]] : [eye[0], eye[1] + (eyes - .5) * ext * (d / far), eye[2]];
   if (hy === 1e3) return { p: [f[0] + Math.sin(a) * .02 * d, f[1] + d, f[2] + Math.cos(a) * .02 * d], t: [f[0], f[1], f[2]], fov, focus: d, far: d, roll: +c.roll || 0, e: [f[0], f[1], f[2]] };
   const g = f[1]; if (hy === null || hy === undefined) hy = eye[1] - g - (big ? -1.2 : .05); let dy = g + hy - aim[1]; dy = clamp(dy, -d * .9, d * .96); const flat = Math.sqrt(Math.max(.04, d * d - dy * dy)); let p = [aim[0] + Math.sin(a) * flat, aim[1] + dy, aim[2] + Math.cos(a) * flat]; const r = [Math.cos(a), 0, -Math.sin(a)], sh = { left: -.19, right: .19 }[c.place] ?? (num(c.shift || "") ?? 0), off = sh * ext * (d / far) * 9 / 16; p = add(p, mul(r, -off)); const q = add(aim, mul(r, -off));
   const fl = floor(p[0], p[2]) + .16; if (p[1] < fl) p[1] = fl; return { p, t: q, fov, focus: len(sub(eye, p)), far: d, roll: +c.roll || 0, e: big ? aim : eye };
