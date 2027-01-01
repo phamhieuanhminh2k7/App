@@ -19,6 +19,7 @@ export function solve(c, t, who, floor) {
   else if (c.side in COMPASS) turn = COMPASS[c.side]; else if (c.side in SIDES) turn = yaw + SIDES[c.side]; else if (isFinite(+c.side)) turn = +c.side; else { const o = who(c.side, c.line).p(t); turn = Math.atan2(o[0] - f[0], o[2] - f[2]) / D; }
   if (/^(low|knee|ground)$/.test(c.high) && !c.view && !c.eyes && ext0 >= 1.9) eyes += .07;      // a low camera shows more sky and less ground
   turn += +(c.turn || 0); const a = turn * D; if (s.list && !c.view && ext < 12) { const q = s.list.map(x => x.p(t)).map(p => p[0] * Math.cos(a) - p[2] * Math.sin(a)), need = (Math.max(...q) - Math.min(...q) + 1.05) * 16 / 9; if (need > ext) { ext = Math.min(12, need); far = ext / 2 / k; } }      // two or more: as wide as it takes to have them all in the upright picture
+  if (ext > 2.9 && ext <= 9 && !c.view && !c.eyes) eyes = clamp(.70 - 1.6 / ext, eyes, .45);      // the feet stand at about two thirds: sky above instead of bare ground below
   const big = ext > 9; let hy = c.h !== undefined ? +c.h : HEIGHTS[c.high]; if (c.dist) c.dist = +c.dist;
   let d = c.dist || far;
   const aim = big ? [f[0], f[1] + (+c.aim || 1.2), f[2]] : [eye[0], eye[1] + (eyes - .5) * ext * (d / far), eye[2]];
