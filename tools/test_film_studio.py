@@ -81,6 +81,7 @@ RUN = FILM.split("scene a ")[0] + """scene a set=field light=morning
     cam mass of 0,0 from s tower 28mm
 scene b set=field light=morning
   crowd blues 60 in -14,-8 -4,8 facing=s ; fall 20 @6.2-7
+  gas -20,-20 20,0 h=3 k=1 colour=yellow ; move 0,6 6-7.5
   column reds 400 along 0,40 0,-90 wide=4 head=60
   shot 3 6-8
     cam mass of 0,0 from e tower 28mm

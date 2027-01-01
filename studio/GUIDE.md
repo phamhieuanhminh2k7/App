@@ -44,7 +44,7 @@ scene speech set=field light=morning breath=yes
 - `press A vs B from x,z to x,z ranks=6 facing=n ; meet @70 from=12 ; push 3 72.4-75.4` (two walls of men shove; `meet`: they stand 12 blocks apart, run at each other and crash at second 70)
 - `volley 900 from x,z x,z to x,z x,z @56.6 high=15 flight=2.1`; who it strikes: behind the crowd under it `; fall 90 @57.5-59` (90 of them, one after the other, an arrow in them), `fallen UNIT 100 in x,z x,z`
 - `thing wayside_cross x,z turn=s`, `thing horse_small_grey x,z turn=s led=yes ; move 9,3 21-24`, `stakes x,z x,z facing=n rows=2`, `things arrow 80 in x,z x,z pitch=50`
-- `blast|splash|dust x,z @t k=1`, `smoke|fire x,z 3-9`
+- `blast|splash|dust x,z @t k=1`, `smoke|fire x,z 3-9`, `gas x,z x,z h=3 k=1 colour=green ; move 0,14 20-26` (one cloud that lies on a field, as high as a man and a half, and crawls; k=.4 thin, 2 thick; colours green yellow white grey; men who stand in it vanish from the feet up)
 Who of the many would hide somebody named after `cam` or in a `duel` of this shot, or stand right before the lens, is left out for the whole shot (`through` at the camera: they stay).
 **cam** SIZE `of` WHOM FROM HEIGHT LENS. WHOM: a name, a unit, `A+B` (goes back as far as both need; for a tight pair take `from` along the line between them, or `over` from 1.4 blocks apart on; two who touch each other are best seen from the side, or one face alone: `close of TOM front-left`), a place `3,-20`, a crowd with `as=NAME`.
 - sizes: eyes face close chest waist knees full group wide mass horizon (0.6 to 90 blocks high), or `view=5`

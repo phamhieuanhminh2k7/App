@@ -2,7 +2,7 @@
 // All of it is our own; brightness is counted as in nature (linear, without an upper end) and made into a picture at the very end (LAST_F). The grey draft uses none of it.
 export const LIGHT = `
 uniform vec3 uCam, uSunD, uBeam, uShade, uGround, uTopL, uFogL, uGlowL; uniform vec4 uFog; uniform float uDraft, uTime, uGlow, uClouds;
-uniform sampler2DShadow uSun1; uniform sampler2D uSun2; uniform mat4 uSunM[3]; uniform vec3 uSunR; uniform float uSunN;
+uniform vec4 uGas, uGasK; uniform vec3 uGasC; uniform sampler2DShadow uSun1; uniform sampler2D uSun2; uniform mat4 uSunM[3]; uniform vec3 uSunR; uniform float uSunN;
 vec3 lin(vec3 c){ return c*(c*(c*0.305306011+0.682171111)+0.012522878); }
 float curve(float l){ return l/(4.0-3.0*l); }
 float grain(vec2 p){ return fract(52.9829189*fract(dot(p,vec2(0.06711056,0.00583715)))); }
@@ -27,7 +27,12 @@ vec4 lit(vec3 c, vec3 p, vec3 n, vec3 face, float open, float sky, float lamp, f
   o+=uBeam*sun*max(ndl,0.0)*(f0+(1.0-f0)*pow(1.0-max(dot(h,v),0.0),5.0))*pow(max(dot(n,h),0.0),pw)*(pw+6.0)*0.055*smooth_;
   vec3 r=reflect(-v,n); o+=(r.y>-0.1?skyAt(normalize(vec3(r.x,max(r.y,0.02),r.z))):uGround)*(f0+(1.0-f0)*fr*0.6)*smooth_*k*open*mix(0.55,0.85,metal);
   float ls=dot(diff*soft,vec3(0.3,0.5,0.2)), la=dot(o,vec3(0.3,0.5,0.2)); return vec4(o,clamp(ls/max(la,0.0001),0.0,1.0)); }
-vec3 air(vec3 c, vec3 p){ vec3 v=p-uCam; float d=length(v); vec3 w=v/max(d,0.001); float f=smoothstep(uFog.x*0.35,uFog.y,d)*uFog.z; f=1.0-(1.0-f)*(1.0-uFog.w*(1.0-exp(-d*0.010))*exp(-max(p.y-uCam.y+6.0,0.0)*0.05)); f=max(f,(1.0-exp(-d*0.0032))*0.55);
+// a cloud that lies on the ground (poison gas): uGas its field x,z to x,z; uGasK ground, height, how thick, how soft its edge
+float billow(vec3 p){ vec3 q=p*vec3(0.34,0.55,0.34)+vec3(uTime*0.16,-uTime*0.05,uTime*0.22); float a=sin(q.x+1.7*sin(q.z*0.8))*sin(q.z*1.1+1.3*sin(q.x*0.7+q.y)); q=q*2.3+a; float b=sin(q.x+sin(q.y+q.z))*sin(q.z+1.1*sin(q.x)); return clamp(0.55+0.40*a+0.25*b,0.0,1.3); }
+float gasAt(vec3 p){ vec2 m=min(p.xz-uGas.xy,uGas.zw-p.xz); float e=min(m.x,m.y), n=billow(p); float side=smoothstep(0.0,uGasK.w,e+(n-0.6)*uGasK.w*0.8), top=1.0-smoothstep(0.35,1.0,(p.y-uGasK.x)/(uGasK.y*(0.45+0.75*n))); return side*top*(0.25+0.9*n); }
+vec3 gas(vec3 c, vec3 p){ if(uGasK.z<=0.0) return c; vec3 v=p-uCam; float d=length(v); v/=max(d,0.001); vec3 lo=vec3(uGas.x,uGasK.x-4.0,uGas.y), hi=vec3(uGas.z,uGasK.x+uGasK.y*1.3,uGas.w), iv=1.0/(v+vec3(equal(v,vec3(0.0)))*1e-5), a=(lo-uCam)*iv, b=(hi-uCam)*iv, n=min(a,b), f=max(a,b); float s=max(max(n.x,n.y),max(n.z,0.0)), e=min(min(f.x,f.y),min(f.z,min(d,s+70.0))); if(e<=s) return c;
+  float h=(e-s)/10.0, t=s+h*grain(gl_FragCoord.xy), dens=0.0; for(int i=0;i<10;i++){ dens+=gasAt(uCam+v*t)*h; t+=h; } float k=1.0-exp(-dens*uGasK.z*0.16); vec3 g=uGasC*(uShade*0.95+uBeam*(0.16+0.30*pow(max(dot(v,uSunD),0.0),3.0))); return mix(c,g,k*0.97); }
+vec3 air(vec3 c, vec3 p){ c=gas(c,p); vec3 v=p-uCam; float d=length(v); vec3 w=v/max(d,0.001); float f=smoothstep(uFog.x*0.35,uFog.y,d)*uFog.z; f=1.0-(1.0-f)*(1.0-uFog.w*(1.0-exp(-d*0.010))*exp(-max(p.y-uCam.y+6.0,0.0)*0.05)); f=max(f,(1.0-exp(-d*0.0032))*0.55);
   vec3 k=mix(mix(uFogL,uTopL,0.08),skyAt(normalize(vec3(w.x,max(w.y,0.0)+0.015,w.z))),smoothstep(0.80,0.995,length(w.xz))); return mix(c,k,clamp(f,0.0,1.0)); }
 float dice(vec2 p){ p=fract(p*vec2(0.1031,0.1030)); p+=dot(p,p.yx+33.33); return fract((p.x+p.y)*p.x*43.7); }
 float even(vec2 p){ vec2 i=floor(p), f=p-i; f=f*f*f*(f*(f*6.0-15.0)+10.0); return mix(mix(dice(i),dice(i+vec2(1,0)),f.x),mix(dice(i+vec2(0,1)),dice(i+vec2(1,1)),f.x),f.y); }
@@ -83,7 +88,7 @@ void main(){ vec4 a=uInv*vec4(v,1.0,1.0); vec3 d=normalize(a.xyz/a.w-uCam); if(u
   vec3 c=skyAt(d); float e=d.y, s=max(dot(d,uSunD),0.0);
   if(uStars>0.0&&e>0.0){ vec2 g=d.xz/(e+0.35)*170.0; float r=dice(floor(g)); if(r>0.990) c+=uStars*fract(r*91.0)*0.6; }
   vec3 x=normalize(cross(vec3(0.0,0.0,1.0),uSunD)), y=cross(uSunD,x); vec3 q=vec3(dot(d,x),dot(d,y),dot(d,uSunD)); if(q.z>0.0&&uSunS>0.001){ vec2 u=q.xy/q.z/uSunS*0.5+0.5; if(all(greaterThan(u,vec2(0.0)))&&all(lessThan(u,vec2(1.0)))){ vec4 t=texture(uSunT,u); c+=lin(t.rgb)*t.a*(uBeam*1.5+uGlowL); } }
-  c=clouds(c,d);
+  c=clouds(c,d); c=gas(c,uCam+d*400.0);
   o=vec4(min(c,vec3(20.0)),0.0); }`;
 export const SPOT_V = `
 layout(location=0) in vec2 aQ; layout(location=1) in vec4 iP; layout(location=2) in vec4 iQ; layout(location=3) in vec4 iC; layout(location=4) in vec4 iU;
