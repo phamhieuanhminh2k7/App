@@ -1,7 +1,7 @@
 # The video app (`D:\App`)
 
 Read this instead of reading the app. Keep it current: when you change something it describes, change the line here in the
-same piece of work, and move the date. Last brought up to date: 2027-01-01, noon (the work in 81 parts, on paper. Before: agents and chats can ask GPT-6.3 Astra; a second voice model; one skill builds every workflow; every agent writes its own part of its skill after each video; every agent runs one time. Before: THE SIMPLE VERSION: a project begins as a blank page with a chat; everything is built by talking to it; every agent has all its tools;
+same piece of work, and move the date. Last brought up to date: 2027-01-01, evening (THE FILM STUDIO: the app's own 3D program for war shorts, in place of the game. Before: the work in 81 parts, on paper; agents and chats can ask GPT-6.3 Astra; a second voice model; one skill builds every workflow; every agent writes its own part of its skill after each video; every agent runs one time. Before: THE SIMPLE VERSION: a project begins as a blank page with a chat; everything is built by talking to it; every agent has all its tools;
 nobody draws, what a video needs is searched online and downloaded; the final reviewer's seat rests until GPT Astra is there; the voice key lies in the app's memory). Lines about days before that tell of the app as it was then: a path in them that begins with `skills\`, `projects\` or `cache\` is an OLD one (see "Where things lie").
 
 The owner is not a programmer: plain words, short, results as pictures. He designs the app; discuss before big building.
@@ -17,6 +17,7 @@ It is for you, not for the agents of the app: never put it into a skill, a workf
 | `Memory\` | the app's memory: settings, his talks in the app, logs, caches, the key |
 | `References\` | his finished videos to make workflows from; the app does not use this folder. **Take nothing away from here, also when the same film lies in a project** (his word, 29 December 2026) |
 | `Old things\` | the archive of 28 December 2026 (test videos, films of that night), the first trial film |
+| `Studio\` | what the film studio films with: `packs\minecraft` (block pictures out of his own game), `motion` (recorded movements), `wardrobe` (soldiers of 37 armies), `more`. Never in git, never in a report: most of it is other people's |
 | `Trying out\` | what chats need for a while: their copies of the app, their tests |
 
 **NEVER CHANGE THE APP IN `D:\App`: he may have it open.** `engine/`, `preview/`, `phone/`, `tools/`, `resources/`, `crew/`, `format/`, `.claude/` are changed only like this:
@@ -179,6 +180,16 @@ The owner's word of the day: everything is made and tried INSIDE the app, in his
   stops at that wall; the sheets lie in `cache\watch\<id>\`.
 - OneDrive has TWO folders that both look like "Tài liệu" (accents stored differently). Tools given a full path can write into the wrong one: use paths
   relative to the app's folder.
+
+## The film studio (1 January 2027, his order; `for the builders/notes/THE FILM STUDIO.md` for him, `THE FILM STUDIO, TECHNICAL.md` for you)
+- **Minecraft is no longer used to make war shorts.** `studio/` is a 3D program of our own (Node, a hidden Chrome, plain JavaScript and WebGL2): one text, `film.txt`, gives the grey draft and the finished film. Agents pick people, movements, pairs of blow and answer, places, cameras; they write no code. The language on one page: `studio/GUIDE.md`.
+- The tool `studio` for every agent with all its tools and for the chat (`engine\studio.py`, `filmed` in `engine\hand_tools.py`): guide, look, draft, film, still, check, log, names, people.
+- **The light is our own shader** (his word: the look of the game's shader, own code, nothing copied out of the shader pack, pictures of the game only to compare). Moving lamps for single scenes: not yet; the door is `LIGHT` in `page\glsl.js` and the table in `page\light.js`.
+- Only what the camera sees is made. The block pictures lie outside (`Studio\packs`), to be exchanged later.
+- A project's own people lie in `Code\characters\cast`; the studio reads every `cast` folder of a project.
+- A video can be made again with the script (and the voice) of an older one: the chat's tool `video`, `keep`.
+- Check: `python tools\test_film_studio.py` (22, with made-up pictures and people). Trials of a builder: never in his workspace.
+- The game stays for videos about Minecraft itself; what follows is for those.
 
 ## Filming in Minecraft
 - The owner's rule: nobody plays and he is not needed. No Launcher, no account: a mod does it all. **The skill is `.claude\skills\minecraft-film\SKILL.md`.**
