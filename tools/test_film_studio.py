@@ -32,7 +32,7 @@ figure(os.path.join(C, "captain"), man, (220, 200, 60, 255)); figure(os.path.joi
 env = {**os.environ, "STUDIO_DATA": D, "STUDIO_CAST": os.path.join(T, "cast")}; WORDS = "length 6\n\n1  0.50  1.00  HOLD!\n2  3.20  3.60  now\n\n0.50 1.00 CAPTAIN\n3.20 3.60 CAPTAIN\n"; open(os.path.join(V, "words.txt"), "w").write(WORDS)
 FILM = """film title="t" words="%s"
 who CAPTAIN = captain hold=sword
-who ENEMY = blue_line_1 hold=sword
+who ENEMY = blue_line_1 hold=sword left=nothing
 unit reds = little/red_line_* hold=sword
 unit blues = little/blue_line_*
 set field ground=mud size=120

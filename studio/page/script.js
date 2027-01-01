@@ -12,7 +12,7 @@ export function parse(text) {
   const F = { film: {}, who: {}, units: {}, sets: {}, scenes: [], shots: [], signs: [] }; let scene = null, shot = null, set = null; const bad = (n, m) => { throw new Wrong(`line ${n}: ${m}`); };
   text.split(/\r?\n/).forEach((line, k) => { const n = k + 1, s = line.replace(/(^|\s)#.*$/, "").trim(); if (!s) return; const i = item(s), [a, b] = i.w; i.line = n; i.key = hash(s) % 1e6;
     if (a === "film") { F.film = { ...F.film, ...i.o }; return; }
-    if (a === "who" || a === "unit") { const m = /^(?:who|unit)\s+([\w-]+)\s*=\s*(.*)$/.exec(s); if (!m) bad(n, `write: ${a} NAME = FIGURE hold=..`); const d = item(m[2]); (a === "who" ? F.who : F.units)[m[1]] = { name: m[1], figures: d.w.join(" ").split(/[\s,]+/).filter(Boolean), ...d.o, line: n }; return; }
+    if (a === "who" || a === "unit") { const m = /^(?:who|unit)\s+([\w-]+)\s*=\s*(.*)$/.exec(s); if (!m) bad(n, `write: ${a} NAME = FIGURE hold=..`); const d = item(m[2]); for (const k of ["hold", "left"]) if (d.o[k] === "nothing") delete d.o[k]; (a === "who" ? F.who : F.units)[m[1]] = { name: m[1], figures: d.w.join(" ").split(/[\s,]+/).filter(Boolean), ...d.o, line: n }; return; }
     if (a === "set") { set = F.sets[b] = { name: b, ...i.o, parts: [], line: n, raw: s }; scene = shot = null; return; }
     if (a === "scene") { set = null; shot = null; scene = { name: b, ...i.o, line: n, raw: s, lines: [], shots: [] }; F.scenes.push(scene); return; }
     if (a === "shot") { if (!scene) bad(n, "a shot stands in a scene"); if (!i.span) bad(n, "write: shot 7 12.3-14.6"); shot = { n: b, from: i.span[0], to: i.span[1], ...i.o, scene, cams: [], lines: [], line: n, key: i.key }; scene.shots.push(shot); F.shots.push(shot); return; }
