@@ -14,7 +14,8 @@ An agent writes one text, `film.txt`. `studio/studio.mjs` (Node, no packages) op
 | Checking the plan | code: hidden faces, faces in the strip of the words, jumps between shots, sliding feet, somebody before the lens | free |
 | Locked draft | `draft`: draft.mp4, grey, people by the colour of their side, blocks as outlines | under a minute |
 | Shooting | `film`: 1080 x 1920, 60 pictures a second, about 8 to 13 pictures a second are made, with sun, shadows and haze | 7 to 11 minutes for 90 s |
-| A take again | every shot has a print (hash) of all it depends on; only changed ones are filmed; when the studio itself changed, all | seconds |
+| A take again | every shot has a print (`shotKey` in `film.js`) of all it depends on: its scene, the signs and words in it, and the content of the figures that stand in it. Only changed ones are filmed; a new soldier of the project changes nothing for the others; when the studio itself changed, all | seconds |
+| Voices later | Voices plans the seconds (silent file, list of words, room for each line). The mouths move from the list of words, so the real voice only films the shots with words again, no agent. Tried with the draft: of 5 shots the 3 with words were made again, in 7 to 10 s | no model |
 | Script supervisor | `log`: change log written by code, to the hundredth of a second | free |
 
 ## The files
@@ -35,7 +36,7 @@ An agent writes one text, `film.txt`. `studio/studio.mjs` (Node, no packages) op
 | `studio/take/` | `blocks.py` takes the block pictures out of the game on this PC; `motion.py` with `motions.txt` turns recorded movements into `motion.bin` |
 | `studio/wardrobe/` | makes soldiers of any war by picking |
 
-`engine/studio.py` is the door for the agents, `filmed` in `engine/hand_tools.py` the tool, `tools/test_film_studio.py` the check (22, with made-up pictures and people, 20 seconds).
+`engine/studio.py` is the door for the agents, `filmed` in `engine/hand_tools.py` the tool, `tools/test_film_studio.py` the check (24, with made-up pictures and people, about half a minute).
 
 ## The data, outside the program
 `D:\App data\Studio\`: `packs\minecraft` (block pictures), `motion`, `wardrobe`. **The pictures are exchangeable**: another folder under `packs` with the same three files gives another look. Nothing of it is ever in git (the repository is public). Missing block pictures are taken from the newest game on the PC at the first use.
@@ -61,6 +62,15 @@ The grey draft uses none of it (`uDraft`). `node studio.mjs took film.txt --t 12
 
 ## Tried by fresh agents before the real work
 On 1 January 2027, at about 17:15, three agents who knew only the guide each filmed one part (speech, battle, ending) side by side. They found 35 faults; the ones that mattered were repaired within the hour: a change at a cut came a quarter of a second late, nobody could get off a horse, the hood did not change heads, a dead man stood up when his hand was held, blows were too quick to read, the crowd covered the king, arrows hit nobody, the two lines had no crash. This is a cheap way to test a tool: about 165,000 tokens each, 8 to 13 minutes.
+
+## Added for the three wars of 1 January 2027 (evening)
+| What | Where |
+|---|---|
+| Signs: box, colour of the edge, four sizes, never wider than 78 % of the picture; letters of other languages are the plain letter and its mark | `BOX`, `SIGN`, `MARK`, `write` in `film.js` |
+| Gas: a bank that crawls, follows the ground, soft at its edge | `gas` in `scene.js`, the haze in `glsl.js` |
+| Riders break into men on foot: each man knows when the rider in his lane reaches him; he is thrown back, or runs first; horses part round a named man on foot | `ridden_down`, `struck` in `scene.js` |
+| Guns: flash and smoke at the second of the shot | `shot` in `scene.js`, `muzzle`, `gunsmoke` in `bits.js` |
+| Shields: `shield_wall`, `shield_roof`, `shield_run`; `ride_lance` | `keys.js` |
 
 ## The doors that stay open
 - **Real light.** Everything about light goes through one function in `glsl.js` (`LIGHT`) and one table in `light.js`. Every surface already brings what a lamp needs: place, direction, colour, skylight, shadow from the sun. A lamp is then a line in a scene (place, colour, strength, follows whom). Scenes, people and cameras do not change.

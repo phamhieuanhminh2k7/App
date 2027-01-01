@@ -36,14 +36,18 @@ This is the way real film studios work, moved to your app. They change things wh
 |---|---|
 | People | the characters of your project, and soldiers of 37 armies from the Romans to today |
 | Faces | each face exists once; the mouths move with the voice by themselves |
-| Movements | 103, most of them recorded from real people |
+| Movements | more than 100, most of them recorded from real people; also riding with a levelled lance, and a wall, a roof and a charge of shields |
 | Fights | blow and answer made for each other: caught, parried, struck down, thrown, and so on |
-| Many | a crowd, two lines that shove, a fight of hundreds, a rain of arrows, an army that breaks and runs, an army on the march |
+| Many | a crowd, two lines that shove, a fight of hundreds, a rain of arrows, riders who break into a line of men and throw them back, a cloud of gas that crawls over the field, an army that breaks and runs, an army on the march |
+| Words in the picture | signs in a dark box with a coloured edge, one colour for each side, in four sizes, one at a time |
 | Places | roads, woods, hills, trenches, rivers, houses, walls, craters |
 | Cameras | how much one sees, from which side, how high, which lens, how it moves |
 | Hours | dawn, morning, noon, golden, dusk, night, grey, storm, smoke |
 
 Only what the camera sees is made. A man who stands outside the picture is not clothed, not moved and not drawn.
+
+## When the voice comes later
+The pictures are filmed on planned seconds: for each line it is known who speaks, how long, and how much room is left. When the real voice is laid in, the computer films again only the shots in which somebody speaks, so that the mouths fit. No agent works for that. (Tried with the grey draft, not yet with a finished film.)
 
 ## The light
 It is the shader look your shorts have now, built with my own code: a warm low sun with long shadows, cool shade, haze with sun rays, soft clouds, steel that shines, puddles that mirror. Nothing was copied out of the shader pack. An agent picks the hour and where the sun stands.
