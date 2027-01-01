@@ -18,12 +18,14 @@ TOOLS.append({"name": "voice", "description": "The only way to a voice: Google's
      "inputSchema": {"type": "object", "properties": {"text": {"type": "string"}, "voice": {"type": "string"}, "style": {"type": "string"}, "speed": {"type": "number", "minimum": 0.5, "maximum": 2}, "model": {"enum": ["flash", "flash lite"]}, "words": {"type": "boolean"}, "list": {"type": "boolean"}}}})
 TOOLS.append({"name": "ask_astra", "description": "Ask GPT-6.3 Astra, which can really SEE a video and HEAR its sound (you cannot hear). For when you do not know or are not sure and it needs eyes or ears: what is seen or heard in a stretch, which of several voices fits, whether music covers a voice, what a sound is. question: everything it must know, for it sees nothing else; ask for what is there, not whether something is good. files: videos, sounds or pictures (up to 8). from, to: seconds, only that stretch of them (short stretches are seen best: under a minute; at most five). It decides nothing: you do. A question takes about a minute; ask only what matters. The person sees what was asked and answered.",
               "inputSchema": {"type": "object", "required": ["question"], "properties": {"question": {"type": "string"}, "files": {"type": "array", "items": {"type": "string"}, "maxItems": 8}, "from": {"type": "number"}, "to": {"type": "number"}}}})
+TOOLS.append({"name": "studio", "description": "The film studio: films people, armies, fights and places in Minecraft's look from a plain text, film.txt, in which you only pick names (figures, movements, cameras). No game, no code. do: guide (read it first: the whole language on one page) | look (a sheet with stills of every shot, which you see at once, and the faults found by code; draft: true = grey, shots: \"3,4\", at: \"12.3,12.6\", each: stills for a shot) | draft (the grey film draft.mp4) | film (film.mp4 in full size with the voice; only changed shots are filmed again) | still (t: second) | check | log (writes the change log of every shot) | names (everything that can be picked; long) | people (soldiers of any war by picking: words \"list\" shows how). film: path of the text, if not film.txt in your folder.",
+              "inputSchema": {"type": "object", "required": ["do"], "properties": {"do": {"enum": list(__import__("studio").DO)}, "film": {"type": "string"}, "draft": {"type": "boolean"}, "shots": {"type": "string"}, "at": {"type": "string"}, "each": {"type": "integer", "minimum": 1, "maximum": 12}, "t": {"type": "number"}, "words": {"type": "string", "description": "for people: list, or make order.txt"}}}})
 NAMES = {t["name"] for t in TOOLS}
 VIDEO = {"name": "video", "description": "The videos of this project. do: list | new (title; words: {id of a given text resource: its words}; files: {id of a given resource: path of a file}; run: true starts it at once) | run (video) | state (video: every agent, what it made, what waits for the person) | read (video, thing: the text of one resource) | note (video, thing: what it is about, text: the person's words) | stop (video). Approvals are the person's: they give them on the video's page. Start a video only when the person wants one.",
          "inputSchema": {"type": "object", "required": ["do"], "properties": {"do": {"enum": ["list", "new", "run", "state", "read", "note", "stop"]}, "video": {"type": "string"}, "title": {"type": "string"}, "words": {"type": "object"}, "files": {"type": "object"}, "run": {"type": "boolean"}, "thing": {"type": "string"}, "text": {"type": "string"}}}}      # of a project's chat; the app does it (engine/project_chat.py)
 class No(ValueError): pass
 def say(*parts, bad=False): return {"content": [{"type": "image", "data": base64.b64encode(p).decode(), "mimeType": "image/jpeg"} if isinstance(p, bytes) else {"type": "text", "text": p} for p in parts], **({"isError": True} if bad else {})}
-MOST = {"voice": 1500, "watch_video": 1500, "compare_videos": 600, "download": 1200, "search_online": 240, "ask_astra": 1500}      # seconds a call may take
+MOST = {"studio": 7200, "voice": 1500, "watch_video": 1500, "compare_videos": 600, "download": 1200, "search_online": 240, "ask_astra": 1500}      # seconds a call may take
 def apart(name, a):
     """a call in a process of its own: several work side by side, one that hangs is ended, and nothing is loaded in the process that waits for the agent's orders (on Windows that stands still for good)"""
     d = tempfile.mkdtemp(); q, r = os.path.join(d, "ask.json"), os.path.join(d, "answer.json")
@@ -32,7 +34,7 @@ def apart(name, a):
     except subprocess.TimeoutExpired: return say(f"{name} did not finish in {MOST[name] // 60} minutes and was ended. Try something smaller.", bad=True)
     finally: shutil.rmtree(d, ignore_errors=True)
 def do(name, a):
-    try: return {"search_online": searched, "download": downloaded, "watch_video": watched, "compare_videos": compared, "voice": spoken, "ask_astra": asked}[name](a)
+    try: return {"search_online": searched, "download": downloaded, "watch_video": watched, "compare_videos": compared, "voice": spoken, "ask_astra": asked, "studio": filmed}[name](a)
     except (ValueError, OSError, RuntimeError, subprocess.SubprocessError) as e: return say(f"{name}: {str(e)[:500] or type(e).__name__}", bad=True)
 def folder(): d = ME.get("folder") or os.getcwd(); os.makedirs(d, exist_ok=True); return d
 class once:
@@ -236,6 +238,16 @@ def compared(a):
     x, y = eyes.camera(A, a0, a1), eyes.camera(B, b0, b1); n = 12; near = lambda o, p, q, t: min(o["rows"], key=lambda r: abs(r["t"] - (p + (q - p) * t))); R = []
     for k in range(n + 1): t = k / n; u, v = near(x, a0, a1, t), near(y, b0, b1, t); R.append(f"{t * 100:3.0f}% | {u['x']:+.1f} / {v['x']:+.1f} | {u['y']:+.1f} / {v['y']:+.1f} | {u['zoom']:.3f} / {v['zoom']:.3f} | {u['roll']:+.1f} / {v['roll']:+.1f}")
     top = lambda o: o["told"].split("\n\n")[0]; return say(*P, f"Above the yellow line: theirs ({a1 - a0:.2f} s). Below: yours ({b1 - b0:.2f} s).\n\nTHEIRS\n{top(x)}\n\nYOURS\n{top(y)}\n\nshare of the time | sideways % theirs / yours | up % | zoom | roll\n" + "\n".join(R))
+def filmed(a):
+    import studio as S, shlex
+    do = a["do"]; d = folder(); f = str(a.get("film") or "film.txt"); f = f if os.path.isabs(f) else os.path.join(d, f)
+    if do == "guide": return say(S.guide())
+    if do == "people": return say(S.run(do, ME.get("project"), d, f, [*shlex.split(str(a.get("words") or "list"), posix=True), *([] if "--to" in str(a.get("words")) or str(a.get("words") or "list").startswith("list") else ["--to", places.project(ME["project"], places.CODE, "studio", "cast")])]))
+    if do != "names" and not os.path.isfile(f): raise No(f"there is no film script at {f}. Write it first (do: guide tells how)")
+    more = [x for k in ("shots", "at", "each", "t") if a.get(k) is not None for x in ("--" + k, a[k])] + (["--draft"] if a.get("draft") else []); o = S.run(do, ME.get("project"), d, f, more)
+    if do not in ("look", "still"): return say(o)
+    p = os.path.join(os.path.dirname(f), "still.png" if do == "still" else "draft sheet.jpg" if a.get("draft") else "sheet.jpg"); from PIL import Image; import eyes
+    with Image.open(p) as i: i = i.convert("RGB"); i.thumbnail((1568, 1568) if do == "look" else (720, 1280)); return say(eyes.jpg(i), o)
 if __name__ == "__main__":
     with open(sys.argv[1], encoding="utf-8") as h: Q = json.load(h)
     safe.write_json(sys.argv[2], do(Q["name"], Q["args"]))

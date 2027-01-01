@@ -1,0 +1,116 @@
+# Which movement is taken from where. name | file#clip | cut=from:to | loop (a round is found by itself; loop=2 the whole cut) | hit (the blow's second is measured) | key=second | jump | turn=degrees | is=tags
+# The files: CMU Graphics Lab Motion Capture Database (free to use), ACCAD (CC BY 3.0), Quaternius Universal Animation Library 1 and 2 (CC0), KayKit (CC0).
+# ---- standing
+stand | cmu/139_02.bvh | cut=.3:7.6 | loop=2 | is=stand
+stand_b | cmu/137_28.bvh | cut=5:13 | loop=2 | is=stand
+stand_c | cmu/140_06.bvh | cut=6:13 | loop=2 | is=stand
+stand_d | cmu/111_28.bvh | cut=1:8 | loop=2 | is=stand
+afraid | cmu/79_73.bvh | cut=1:7.2 | loop=2 | is=stand
+ready | kaykit/Skeleton_Warrior.glb#Idle_Combat | loop=2 | is=stand
+ready_2h | kaykit/Knight.glb#2H_Melee_Idle | loop=2 | is=stand
+ready_b | cmu/76_04.bvh | cut=1:5 | loop=2 | is=stand
+look_around | cmu/139_03.bvh | cut=.3:5 | loop=2
+# ---- speaking and answering
+talk | cmu/18_08.bvh | cut=1:15 | loop=2 | is=speak
+talk_b | quaternius universal animation library/AnimationLibrary_Godot_Standard.glb#Idle_Talking_Loop | loop=2 | is=speak
+quarrel | cmu/18_10.bvh | cut=.4:6.6 | loop=2 | is=speak
+quarrel_b | cmu/19_10.bvh | cut=.4:6.8 | loop=2 | is=speak
+argue | cmu/80_48.bvh | cut=.6:9 | loop=2 | is=speak
+direct | cmu/13_27.bvh | cut=12:22 | loop=2 | is=speak
+cheer | cmu/79_69.bvh | cut=1:6 | loop=2 | is=cheer
+cheer_b | cmu/80_43.bvh | cut=1:7 | loop=2 | is=cheer
+cheer_c | kaykit/Knight.glb#Cheer | loop=2 | is=cheer
+wave | cmu/111_37.bvh | cut=1:4 | loop=2
+weep | cmu/79_72.bvh | cut=2:7 | loop=2
+# ---- going
+walk | cmu/82_09.bvh | cut=5.5:10.5 | loop | is=go
+walk_b | cmu/07_12.bvh | cut=.2:2.6 | loop | is=go
+walk_slow | cmu/08_04.bvh | cut=.3:4 | loop | is=go
+walk_sad | cmu/91_13.bvh | cut=1.5:9 | loop | most=2.2 | is=go
+walk_stern | cmu/104_28.bvh | cut=.3:6 | loop | is=go
+walk_bent | cmu/136_01.bvh | cut=.5:4 | loop | is=go
+walk_old | cmu/137_33.bvh | cut=.5:9 | loop | most=2.2 | is=go
+wade | cmu/132_15.bvh | cut=1:4 | loop | is=go
+limp | cmu/91_16.bvh | cut=1.5:8 | loop | most=2.2 | is=go
+march | cmu/20_06.bvh | cut=.1:2.3 | loop | is=go
+march_b | cmu/138_01.bvh | cut=.4:4 | loop | is=go
+sneak | cmu/77_29.bvh | cut=1:6 | loop | most=2.6 | is=go
+crouch_walk | quaternius universal animation library/AnimationLibrary_Godot_Standard.glb#Crouch_Fwd_Loop | loop=2 | is=go
+crawl | cmu/111_03.bvh | cut=4:12 | loop | most=2.6 | is=go
+run | cmu/09_01.bvh | cut=.05:1.2 | loop | is=go
+run_b | cmu/16_55.bvh | cut=.05:3 | loop | is=go
+run_c | cmu/127_03.bvh | cut=.05:5 | loop | is=go
+jog | quaternius universal animation library/AnimationLibrary_Godot_Standard.glb#Jog_Fwd_Loop | loop=2 | is=go
+sprint | quaternius universal animation library/AnimationLibrary_Godot_Standard.glb#Sprint_Loop | loop=2 | is=go
+run_kk | kaykit/Knight.glb#Running_B | loop=2 | is=go
+carry | quaternius universal animation library 2/UAL2_Standard.glb#Walk_Carry_Loop | loop=2 | is=go
+# ---- shoving
+push | quaternius universal animation library/AnimationLibrary_Godot_Standard.glb#Push_Loop | loop=2 | is=push
+push_heavy | cmu/81_05.bvh | cut=3:6.4 | loop | most=2.4 | is=push
+push_low | cmu/82_06.bvh | cut=2.6:6 | loop | most=2.4 | is=push
+drag | cmu/81_08.bvh | cut=4:8 | loop | most=2.4 | is=push
+# ---- one hand with a weapon
+chop | kaykit/Knight.glb#1H_Melee_Attack_Chop | hit | is=strike1
+slash | kaykit/Knight.glb#1H_Melee_Attack_Slice_Diagonal | hit | is=strike1
+slash_flat | kaykit/Knight.glb#1H_Melee_Attack_Slice_Horizontal | hit | is=strike1
+stab | kaykit/Knight.glb#1H_Melee_Attack_Stab | hit | is=strike1
+strike_a | quaternius universal animation library 2/UAL2_Standard.glb#Sword_Regular_A | hit | is=strike1
+strike_b | quaternius universal animation library 2/UAL2_Standard.glb#Sword_Regular_B | hit | is=strike1
+strike_c | quaternius universal animation library 2/UAL2_Standard.glb#Sword_Regular_C | hit | is=strike1
+strike_big | quaternius universal animation library/AnimationLibrary_Godot_Standard.glb#Sword_Attack | hit | is=strike1
+strike_row | quaternius universal animation library 2/UAL2_Standard.glb#Sword_Regular_Combo | hit | is=strike1
+dash | quaternius universal animation library 2/UAL2_Standard.glb#Sword_Dash_RM | hit | is=strike1
+block | quaternius universal animation library 2/UAL2_Standard.glb#Sword_Block | is=guard1
+block_hit | kaykit/Knight.glb#Block_Hit | is=guard1
+blocking | kaykit/Knight.glb#Blocking | loop=2 | is=guard1
+# ---- two hands on a weapon
+chop_2h | kaykit/Knight.glb#2H_Melee_Attack_Chop | hit | is=strike2
+slash_2h | kaykit/Knight.glb#2H_Melee_Attack_Slice | hit | is=strike2
+stab_2h | kaykit/Knight.glb#2H_Melee_Attack_Stab | hit | is=strike2
+spin_2h | kaykit/Knight.glb#2H_Melee_Attack_Spin | hit | is=strike2
+hew | quaternius universal animation library 2/UAL2_Standard.glb#TreeChopping_Loop | loop=2 | hit | is=strike2
+# ---- without a weapon
+punch | quaternius universal animation library/AnimationLibrary_Godot_Standard.glb#Punch_Cross | hit | is=strike0
+punch_b | quaternius universal animation library 2/UAL2_Standard.glb#Melee_Hook | hit | is=strike0
+kick | kaykit/Knight.glb#Unarmed_Melee_Attack_Kick | key=.45 | is=strike0
+throw | quaternius universal animation library 2/UAL2_Standard.glb#OverhandThrow | hit
+duck | cmu/77_09.bvh | cut=1.4:3.6 | key=.9
+roll | quaternius universal animation library/AnimationLibrary_Godot_Standard.glb#Roll
+shelter | cmu/22_10.bvh | cut=.3:3 | key=1
+# ---- being hit
+hit_chest | quaternius universal animation library/AnimationLibrary_Godot_Standard.glb#Hit_Chest | is=hit
+hit_head | quaternius universal animation library/AnimationLibrary_Godot_Standard.glb#Hit_Head | is=hit
+hit_a | kaykit/Knight.glb#Hit_A | is=hit
+hit_b | kaykit/Knight.glb#Hit_B | is=hit
+shield_break | quaternius universal animation library 2/UAL2_Standard.glb#Idle_Shield_Break | is=hit
+knocked_down | quaternius universal animation library 2/UAL2_Standard.glb#Hit_Knockback | is=fall
+die_back | kaykit/Knight.glb#Death_A | is=fall
+die_b | kaykit/Knight.glb#Death_B | is=fall
+die_c | quaternius universal animation library/AnimationLibrary_Godot_Standard.glb#Death01 | is=fall
+fall_face | cmu/90_16.bvh | cut=2.3:4.4 | is=fall
+fall_slip | cmu/90_17.bvh | cut=2.5:4.4 | is=fall
+fall_back | cmu/90_18.bvh | cut=.4:2.2 | is=fall
+stumble | cmu/104_13.bvh | cut=.6:3.2 | is=fall
+stagger | cmu/22_12.bvh | cut=.1:1.6 | is=hit
+get_up | cmu/140_01.bvh | cut=1:5.6
+get_up_back | cmu/140_08.bvh | cut=1.2:5.8
+get_up_fast | kaykit/Knight.glb#Lie_StandUp
+pulled_up | cmu/23_01.bvh | cut=2:5
+# ---- near each other
+hand_on_shoulder | cmu/23_04.bvh | cut=.2:3 | key=1
+both_hands | cmu/23_06.bvh | cut=.2:3 | key=1
+kneel_by | cmu/23_03.bvh | cut=2.4:4.6 | loop=2
+kneel_down | cmu/23_03.bvh | cut=.1:3 | key=1.6
+kneel_work | quaternius universal animation library/AnimationLibrary_Godot_Standard.glb#Fixing_Kneeling | loop=2
+# ---- work and rest
+hammer | cmu/62_10.bvh | cut=2:5 | loop | most=1.6
+dig | cmu/79_04.bvh | cut=1:5 | loop | most=2.6
+sit_floor | kaykit/Knight.glb#Sit_Floor_Idle | loop=2
+sit | quaternius universal animation library/AnimationLibrary_Godot_Standard.glb#Sitting_Idle_Loop | loop=2
+sit_up | kaykit/Knight.glb#Sit_Floor_StandUp
+pick_up | kaykit/Knight.glb#PickUp | key=.5
+climb_up | quaternius universal animation library 2/UAL2_Standard.glb#ClimbUp_1m_RM | jump
+leap | accad/Male1_B18_Walk2Leap2Walk.bvh | cut=.8:2.4 | jump
+# ---- guns
+pistol_aim | quaternius universal animation library/AnimationLibrary_Godot_Standard.glb#Pistol_Idle_Loop | loop=2 | is=gun
+pistol_shoot | quaternius universal animation library/AnimationLibrary_Godot_Standard.glb#Pistol_Shoot | key=.05 | is=gun

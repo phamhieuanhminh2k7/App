@@ -122,6 +122,10 @@ FILE = re.compile(r"^[ \t]*(?:[-*][ \t]*)?file:[ \t]*(.+?)[ \t]*$", re.M | re.I)
 def files_in(job, t):
     """the files a text names -> [path], those that are not there"""
     d = folder(job.run, job.agent["id"]); F = [m.strip("`\"' ") for m in FILE.findall(t)]; F = [f if os.path.isabs(f) else os.path.join(d, f) for f in F]; return [f for f in F if os.path.isfile(f)], [f for f in F if not os.path.isfile(f)]
+def bare(run):
+    """a video is given and no agent makes a voice: then only the Assignments can lay its picture and its sound"""
+    Q = run.Q; made = {g for a in run.skill["agents"] if not a.get("rests") for g in structure.gives(a)}
+    return any(q.get("type") == "variable" and q["kind"] == "video" for q in Q.values()) and not any(Q[g]["kind"] == "sound" for g in made if g in Q)
 def lacking(job, out):
     """what is wrong with the files it gives, in plain words; "" when all is there"""
     import finder
@@ -132,6 +136,8 @@ def lacking(job, out):
             if bad: return f"{g}: " + "; ".join(bad[:8])
             if lost := [f for f in files_in(job, t)[0] if finder.media_type(f) in (("video",) if g == structure.BOX else ("video", "picture", "sound")) and not any(os.path.normcase(os.path.abspath(p["file"])) == os.path.normcase(os.path.abspath(f)) for p in L)]:      # 30 December: a cut recording named as a file only, and nothing lay under the animations
                 return f"{g}: {os.path.basename(lost[0])} stands in a line `file:`, and such a line lays nothing into the video. If it is to be seen or heard in it, give it a line of its own, piece: <file> | from <second> | to <second> (or sound: <file> | from <second>). If it is only for others to look at, name it in a sentence, without `file:`"
+            if g == structure.BOX and not L and bare(job.run) and not re.search(r"\bnothing lies under\b", t, re.I):      # 31 December: "the original lies under everything" stood there in words, and the film would have had neither its picture nor its sound
+                return f"{g}: no line lays anything under the changes, and this workflow makes no voice: the video would have no sound, and what no agent covers would be black. Words do not lay it. Give the recording, or what is cut out of it, in lines of their own, piece: <file> | from <second> | to <second>, and its sound: <file> | from <second> | db 0. If really no recording is to be seen or heard, say: nothing lies under"
             if k == "change" and not L and not re.search(r"\bnothing\b", t, re.I): return f"{g}: it names no piece. One line for each: piece: <file> | from <second> | to <second>, or sound: <file> | from <second>. If there is nothing to change in this video, say: nothing"
             continue
         F, no = files_in(job, t)
