@@ -482,7 +482,7 @@ class Flows:
     def get(self, what, q):
         try:
             if what == "skills": return self.skills()
-            if what == "skill": s = FS.view(q.get("name", ""), q.get("branch")); [a.update(code=(flow_tools.found("TOOLS", a["tool"], s["name"]) or {}).get("about", "")) for a in s["agents"] if a["kind"] == "tool"]; [a.update(own=own_skill.view(s["name"], a["id"])) for a in s["agents"] if a.get("hands") and not a.get("rests")]; return {"skill": s}
+            if what == "skill": s = FS.view(q.get("name", ""), q.get("branch")); [a.update(code=(flow_tools.found("TOOLS", a["tool"], s["name"]) or {}).get("about", "")) for a in s["agents"] if a["kind"] == "tool"]; [a.update(own=own_skill.view(s["name"], a["id"])) for a in s["agents"] if a.get("hands") and not a.get("rests")]; s["update_off"] = own_skill.OFF; return {"skill": s}
             if what == "building": import project_chat; return {"text": project_chat.building()}
             if what == "skill/own": x = own_skill.version(own_skill.kept(FS.read(q.get("name", ""))["name"], q.get("agent", "")), int(q.get("v") or 0)); return {"text": x["text"] if x else ""}
             if what == "project": return self.project(q.get("name", ""))
@@ -552,6 +552,7 @@ class Flows:
                 self.told(n); return {"ok": True}
             if what == "skill/update":                                         # the agents bring their skills up to date from the last video in which they worked
                 n = FS.read(name)["name"]
+                if own_skill.OFF: raise check.Refused("The agents do not change their skills for now")
                 for v in sorted((v for v in self.videos() if v["skill"] == n and v["state"] == "finished"), key=lambda v: -own_skill.made(places.at(v["name"]))):      # the newest is the one that was made last, whatever was written to since
                     r = self.run(v["name"])
                     if r.at_work(): raise check.Refused("they are at it")

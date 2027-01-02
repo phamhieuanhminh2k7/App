@@ -9,6 +9,7 @@ A film is one plain text file, `film.txt`. You write who stands where, what each
 5. `do: log` writes change log.md: every shot, who is seen where, every blow, step, arrow and fall to the hundredth of a second, free strips for the words.
 More: `at: "12.3,12.6"` stills at seconds, `each: 5` stills for a shot, `do: still, t: 12.3` one large picture, `do: names` all people, things and movements (long; rarely needed). Every picture costs money each time you go on: whole sheets, not single stills.
 All files lie beside film.txt.
+- `check` with `all`: every line that cannot be read, in one go, each with what is wrong.
 
 ## Lines
 ```
@@ -43,11 +44,13 @@ scene speech set=field light=morning breath=yes
 - `fight A vs B 200 in x,z x,z facing=n winning=.6 deadly=1` (pairs everywhere: blows, parries, falls, new men run in; facing = where A looks)
 - `press A vs B from x,z to x,z ranks=6 facing=n ; meet @70 from=12 ; push 3 72.4-75.4` (two walls of men shove; `meet`: they stand 12 blocks apart, run at each other and crash at second 70)
 - `volley 900 from x,z x,z to x,z x,z @56.6 high=15 flight=2.1`; who it strikes: behind the crowd under it `; fall 90 @57.5-59` (90 of them, one after the other, an arrow in them), `fallen UNIT 100 in x,z x,z`
+- `block NAME x,z size=3x1 y=0 h=2` (blocks by hand; without a known name planks)
 - `thing wayside_cross x,z turn=s`, `thing horse_small_grey x,z turn=s led=yes ; move 9,3 21-24`, `stakes x,z x,z facing=n rows=2`, `things arrow 80 in x,z x,z pitch=50`
 - `blast|splash|dust x,z @t k=1`, `smoke|fire x,z 3-9`, `gas x,z x,z h=3 k=1 colour=green ; move 0,14 20-26` (one cloud that lies on a field, as high as a man and a half, and crawls; k=.4 thin, 2 thick; colours green yellow white grey; men who stand in it vanish from the feet up)
 Who of the many would hide somebody named after `cam` or in a `duel` of this shot, or stand right before the lens, is left out for the whole shot (`through` at the camera: they stay).
 **cam** SIZE `of` WHOM FROM HEIGHT LENS. WHOM: a name, a unit, `A+B` (goes back as far as both need; for a tight pair take `from` along the line between them, or `over` from 1.4 blocks apart on; two who touch each other are best seen from the side, or one face alone: `close of TOM front-left`), a place `3,-20`, a crowd with `as=NAME`.
 - sizes: eyes face close chest waist knees full group wide mass horizon (0.6 to 90 blocks high), or `view=5`
+- **`cam auto SIZE of NAME from SIDE LENS`** and then `studio aim`: code tries about a hundred places round them and writes the best one into film.txt (the speaker's face free, lit and whole, the army filling the picture, no wall between, another side than the shot before), and sets the scene's sun for it. `aim` with `all` takes every shot; a `cam` without auto stays as it is
 - from: front front-right right back-right back .. (as he looks), `from n|ne|..`, `from NAME`, `over NAME` (past his shoulder; `mirror` the other one), `turn=15` degrees more
 - height: ground knee low eye high tower sky top, or `h=2.5` (fixed heights: `high` on a close size looks straight down on the head; take eye or h=). Lenses 18mm to 200mm: long = flat, crowds pile up; short = deep, near things grow.
 - `at=64.5`: set up for how they stand at that second (one when he stands upright) (default: the shot's beginning). It turns with the one it films; `follow` goes along; `still` does neither.

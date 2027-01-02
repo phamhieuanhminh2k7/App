@@ -127,7 +127,7 @@ class Worker:
         if lean:                                                               # no project files, no side traffic, no thinking on Haiku, nothing written down to be read again (writing costs double)
             env.update(CLAUDE_CODE_DISABLE_CLAUDE_MDS="1", CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC="1")
             if not cache: env["DISABLE_PROMPT_CACHING"] = "1"             # a crew of three or more that shares a long system part keeps it (engine/flow_work.py SHARED_PAYS)
-            if "haiku" in a["model"] or a.get("still"): env["MAX_THINKING_TOKENS"] = "0"      # still: a stronger model that shall not think either
+            if "haiku" in a["model"] and not a.get("think") or a.get("still"): env["MAX_THINKING_TOKENS"] = "0"      # still: a stronger model that shall not think either
         place = os.path.join(places.STATE, "crew"); os.makedirs(place, exist_ok=True)
         self.p = subprocess.Popen(cmd, cwd=self.hands["folder"] if self.hands else place, env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="replace", bufsize=1, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         self.stuck = None

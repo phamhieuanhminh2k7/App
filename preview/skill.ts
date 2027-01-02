@@ -59,7 +59,7 @@ function versions(a: Agent) {
 }
 /** the box Update: how far the skill of each agent is, and what changed last */
 function ofUpdate() {
-  const c = make("div", "cols one"), one = make("div"), b = make("button", "", "Update now") as HTMLButtonElement; b.id = "updateb"; b.onclick = async () => { b.disabled = true; const r = await post("flow/skill/update", { name }); b.disabled = false; if (r?.ok) say("The agents bring their skills up to date"); }; one.append(b);
+  const c = make("div", "cols one"), one = make("div"), b = make("button", "", "Update now") as HTMLButtonElement; b.id = "updateb"; b.onclick = async () => { b.disabled = true; const r = await post("flow/skill/update", { name }); b.disabled = false; if (r?.ok) say("The agents bring their skills up to date"); }; one.append(S!.update_off ? make("p", "faint", "Off for now") : b);
   for (const a of S!.agents.filter(a => a.hands && !a.rests)) { const v = a.own?.versions.find(x => x.v === a.own!.now) as Version | undefined, d = make("div", "ver"), top = make("div", "vt"); top.append(who(a), make("span", "faint", !v || !v.v ? a.two_parts ? "no part of its own yet" : "its skill is still in one piece" : [`version ${v.v}`, v.video, v.steps ? `${v.steps} steps` : "", v.credits ? credits(v.credits) : "", v.program ? "with a program" : ""].filter(Boolean).join(" · "))); d.append(top); if (v?.v && v.changed) d.append(text(v.changed)); one.append(d); }
   c.append(one); return c;
 }

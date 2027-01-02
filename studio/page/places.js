@@ -34,7 +34,7 @@ export const PARTS = {
   wall: ["wall x,z x,z h=3 of=cobblestone broken=.3", (W, i) => lay(W, pts(i), 0, (x, y, z, n) => { const H = +(i.o.h || 3), br = +(i.o.broken || 0), h = H - Math.floor(noise(n / 3, 1, 15) * H * br * 1.9); for (let b = -1; b < h; b++) W.put(x, y + b, z, rnd(x, b, z) < .18 && /cobble|^undefined$/.test(String(i.o.of)) ? "mossy_cobblestone" : i.o.of || "cobblestone"); })],
   wire: ["wire x,z x,z", (W, i) => lay(W, pts(i), 0, (x, y, z, n) => W.put(x, y, z, n % 4 ? has(W, "barbed_wire", "cobweb") : "spruce_fence"))],
   house: ["house x,z size=7x6 h=4 door=s kind=cottage|stone|brick|farm|white|sand|log ruined=.5", (W, i) => { const [[x0, z0]] = pts(i); W.grow(once(() => house(W, Math.round(x0), Math.round(z0), i.o))); }],
-  block: ["block NAME x,z y=0 h=1", (W, i) => { const b = i.w.find((w, k) => k && !two(w)); for (const [x, z] of pts(i)) W.grow(once(() => { const y = Math.ceil(W.land(Math.round(x), Math.round(z)).h - .2) + +(i.o.y || 0); for (let k = 0; k < +(i.o.h || 1); k++) W.put(x, y + k, z, b); })); }],
+  block: ["block NAME x,z size=1x1 y=0 h=1", (W, i) => { const b = has(W, i.w.find((w, k) => k && !two(w)) || i.o.of || "oak_planks", "oak_planks"), [a, c] = (i.o.size || "1x1").split("x").map(Number); for (const [x0, z0] of pts(i)) W.grow(once(() => { const X = Math.round(x0), Z = Math.round(z0), y = Math.ceil(W.land(X, Z).h - .2) + +(i.o.y || 0); for (let e = 0; e < (a || 1); e++) for (let f = 0; f < (c || a || 1); f++) for (let k = 0; k < +(i.o.h || 1); k++) W.put(X - (a >> 1) + e, y + k, Z - ((c || a) >> 1) + f, b); })); }],
   mark: ["mark NAME x,z", (W, i) => { const p = pts(i)[0]; W.marks[i.w[1]] = p; }],
 };
 const once = f => { let d = 0; return () => { if (!d) { d = 1; f(); } }; };

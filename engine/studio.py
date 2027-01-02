@@ -3,8 +3,8 @@
 import os, re, sys, glob, json, shutil, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); HOME = os.path.join(APP, "studio")
 import places, safe
-DO = ("guide", "look", "draft", "film", "still", "check", "log", "names", "people"); MINUTES = {"film": 60, "draft": 20}
-ROOM = {"film": "studio", "draft": "studio", "look": "look", "still": "look"}      # what each holds (engine/safe.py SORTS): a hidden browser takes 3 to 4 GB also for one picture, so looks stand in the line too (the night of 1 January 2027: 97 % of the memory)
+DO = ("guide", "look", "draft", "film", "still", "check", "aim", "log", "names", "people"); MINUTES = {"film": 60, "draft": 20}
+ROOM = {"film": "studio", "draft": "studio", "look": "look", "still": "look", "aim": "look"}      # what each holds (engine/safe.py SORTS): a hidden browser takes 3 to 4 GB also for one picture, so looks stand in the line too (the night of 1 January 2027: 97 % of the memory)
 def data(): return os.path.join(places.DATA, "Studio")
 def game():
     """the newest game on this PC -> its jar, "" when there is none"""

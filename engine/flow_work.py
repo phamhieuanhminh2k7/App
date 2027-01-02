@@ -564,7 +564,7 @@ class Maker:
             raise
         finally:
             self.settle(job, w); job.procs.remove(kill)
-            if hands.of(job.agent): job.spend(hands.paid(hands.folder(job.run, job.agent["id"])), "google_voice"); hands.asked(job.run, job.agent["id"])
+            if hands.of(job.agent): hands.pays(job, hands.folder(job.run, job.agent["id"])); hands.asked(job.run, job.agent["id"])
             if self.spec is None: diary.note("flow job", video=job.run.name, skill=job.run.d.get("skill"), branch=job.run.d.get("branch"), step=job.key, mode=job.mode, model=getattr(w, "by", None) or job.agent["model"], worth=round(w.worth - before, 6), tokens=w.use)
     def shut(self, aid=None):
         with self.guard:
@@ -579,14 +579,14 @@ class Maker:
         run, a = job.run, job.agent; why = T.nothing(job)
         if why: return {**{g: content(why) for g in job.gives if not job.earlier(g)}, "said": why, **({"issues": []} if judging(job) else {})}
         prog = None
-        if hands.of(a) and not judging(job):                                   # what is always the same its own program does; does all fit, no model is called (engine/own_skill.py)
+        if hands.of(a) and (not judging(job) or a.get("finds") == "tell_me"):     # what is always the same its own program does (a reviewer that only tells may have one too); does all fit, no model is called (engine/own_skill.py)
             import own_skill; r = own_skill.ran(job) if self.spec is None or os.environ.get("OWN_PROGRAMS") else None
             if r:
                 got, prog = r
                 if got is not None:
                     try:
-                        out, _, _ = read(job, got, True); no = hands.lacking(job, out)
-                        if not no: return {**{g: hands.given(job, g, t) for g, t in out.items()}, "said": "Its own program did all of it; no model was called.", "program": "did all of it", "by_program": True}
+                        out, found, told = read(job, got, True); no = hands.lacking(job, out)
+                        if not no: return {**{g: hands.given(job, g, t) for g, t in out.items()}, "said": told or "Its own program did all of it.", "program": "did all of it", "by_program": True, **({"issues": found} if judging(job) else {})}
                     except (BadAnswer, Broke) as e: no = str(e)
                     prog += f"\nCode did not take its answer: {no}"
         tools = self.tools_of(job); mine = system(a, run.d.get("skill"), notes_here(run))

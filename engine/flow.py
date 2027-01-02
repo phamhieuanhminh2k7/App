@@ -244,7 +244,7 @@ class FlowRun:
             E, whole = self.usually(); pick = lambda x, *K: {k: x[k] for k in K}
             return json.loads(json.dumps({"state": "finished" if self.d.get("old") else self.r["state"], "credits": round(sum(s["credits"] for s in self.S.values())), "parked": self.r["parked"], "word": self.r["word"], "off": self.r["off"], "expected": whole, "hold": self.held(),
                     "requests": [pick(x, "id", "step", "on", "to", "kind", "text", "offer", "state", "answer", "v", "at") for x in self.r["requests"]], "questions": [pick(x, "id", "step", "name", "text", "choices", "guess", "state", "answer", "at") for x in self.r["questions"]], "resources": {i: {"state": r["state"], "v": r["v"], "at": r.get("at") or 0, "notes": r["notes"]} for i, r in self.R.items()},
-                    "steps": {k: {**{x: s[x] for x in ("state", "mode", "now", "progress", "error")}, **{x: s[x] for x in ("said", "refused", "plan", "unused", "models", "program") if s.get(x)}, **({"due": self.not_yet()} if k == UPDATES else {}), "credits": round(s["credits"]), "seconds": round(s["seconds"] + (time.time() - s["t0"] if s["state"] == "working" and s.get("t0") else 0)), "waits": s.get("waits"), "over": s.get("over") or "", "expected": E.get(k)} for k, s in self.S.items()},
+                    "steps": {k: {**{x: s[x] for x in ("state", "mode", "now", "progress", "error")}, **{x: s[x] for x in ("said", "refused", "plan", "unused", "models", "program") if s.get(x)}, **({"due": self.not_yet(), "off": self.off()} if k == UPDATES else {}), "credits": round(s["credits"]), "seconds": round(s["seconds"] + (time.time() - s["t0"] if s["state"] == "working" and s.get("t0") else 0)), "waits": s.get("waits"), "over": s.get("over") or "", "expected": E.get(k)} for k, s in self.S.items()},
                     "notes": [{"reach": "video", "when": "", **{k: v for k, v in x.items() if k not in ("reason", "from", "yes")}} for x in self.r["notes"]], "back": (self.r["backs"] or [None])[0], "says": [{k: x.get(k) for k in ("id", "who", "text", "ask", "done", "at")} for x in self.r["says"]], **({"wrong": self.wrong} if self.wrong else {})}))
     def tell(self, now=False):
         """at most about three times a second; the last state always goes out"""
@@ -523,6 +523,7 @@ class FlowRun:
     def not_yet(self):
         """the names of the agents whose skill does not know this video yet"""
         import own_skill; return [self.A[i]["name"] for i in own_skill.due(self)]
+    def off(self): import own_skill; return own_skill.OFF
     def up_to_date(self):
         """begins it, when somebody worked since the last time. The video is finished meanwhile and can be looked at; a note of his starts nothing twice: who works again learns again afterwards"""
         import own_skill

@@ -10,7 +10,10 @@ const GROUPS = new Set(["crowd", "fight", "press", "volley", "fallen", "thing", 
 export const hash = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return h >>> 0; };
 export function parse(text) {
   const F = { film: {}, who: {}, units: {}, sets: {}, scenes: [], shots: [], signs: [] }; let scene = null, shot = null, set = null; const bad = (n, m) => { throw new Wrong(`line ${n}: ${m}`); };
-  text.split(/\r?\n/).forEach((line, k) => { const n = k + 1, s = line.replace(/(^|\s)#.*$/, "").trim(); if (!s) return; const i = item(s), [a, b] = i.w; i.line = n; i.key = hash(s) % 1e6;
+  const read = (line, k) => { const n = k + 1; let s = line.replace(/(^|\s)#.*$/, "").trim(); if (!s) return;
+    if (/^shot .*;/.test(s)) { for (const x of s.split(";")) read(x, k); return; }      // the camera or a deed behind the shot's seconds, on the same line
+    if (/^cam /.test(s)) s = s.replace(/(?<!;)\s+(drift|push|pull|rise|slide|orbit|shake)(?=\s|$)/g, " ; $1");
+    { const m = /^(\w+\s*:\s*.*?);?\s*(duel \w+ \w+ \w+ @[\d.]+)(.*)$/.exec(s); if (m && scene) { read(m[2], k); s = (m[1] + m[3]).replace(/;\s*;/g, ";").trim(); if (/:\s*$/.test(s)) return; } } const i = item(s), [a, b] = i.w; i.line = n; i.key = hash(s) % 1e6;
     if (a === "film") { F.film = { ...F.film, ...i.o }; return; }
     if (a === "who" || a === "unit") { const m = /^(?:who|unit)\s+([\w-]+)\s*=\s*(.*)$/.exec(s); if (!m) bad(n, `write: ${a} NAME = FIGURE hold=..`); const d = item(m[2]); for (const k of ["hold", "left"]) if (d.o[k] === "nothing") delete d.o[k]; (a === "who" ? F.who : F.units)[m[1]] = { name: m[1], figures: d.w.join(" ").split(/[\s,]+/).filter(Boolean), ...d.o, line: n }; return; }
     if (a === "set") { set = F.sets[b] = { name: b, ...i.o, parts: [], line: n, raw: s }; scene = shot = null; return; }
@@ -20,10 +23,11 @@ export function parse(text) {
     if (set) { set.parts.push(i); return; }
     if (!scene) bad(n, `"${a}" stands outside of a scene`);
     if (a === "cam" || a === "to" || a === "shake" || a === "push" || a === "pull" || a === "follow" || a === "drift" || a === "orbit" || a === "slide" || a === "rise") { if (!shot) bad(n, "a camera stands in a shot"); for (const p of s.split(";")) { const q = item(p); q.line = n; q.key = i.key; shot.cams.push(q); } return; }
-    const m = /^([\w, -]+?)\s*:\s*(.*)$/.exec(s), t0 = shot ? shot.from : null; if (m && !GROUPS.has(m[1].split(" ")[0])) { for (const nm of m[1].split(",").map(x => x.trim())) { const it = m[2].split(";").map(item).filter(x => x.w.length || Object.keys(x.o).length); for (const x of it) { x.line = n; x.t0 = t0; } (shot || scene).lines.push({ who: nm, items: it, line: n, shot }); } return; }
+    const m = /^([\w, -]+?)\s*:\s*(.*)$/.exec(s), t0 = shot ? shot.from : null; if (m && !GROUPS.has(m[1].split(" ")[0])) { for (const nm of m[1].split(",").map(x => x.trim())) { const it = m[2].split(";").map(item).filter(x => x.w.length || Object.keys(x.o).length); for (const x of it) { x.line = n; x.t0 = t0; if (x.w[0] === "facing") x.w = ["turn", "to", x.w[1] || "n"]; if (x.w[0] === "left" && x.w[1]) x.w = ["hold", x.w[1], "left"]; if (x.w[0] === "move" && x.w[1]) x.w = [x.o.with || "walk_b", "by", x.w[1]]; if (/^(speaks?|says|talks)$/.test(x.w[0] || "")) x.w = ["talk"]; } (shot || scene).lines.push({ who: nm, items: it, line: n, shot }); } return; }
     if (GROUPS.has(a)) { i.t0 = t0; i.shot = shot; scene.lines.push({ group: a, ...i }); return; }
     bad(n, `"${a}" is not known here. A line begins with a name and ":", or with cam, to, shake, crowd, column, fight, press, volley, fallen, thing, duel, splash, dust, smoke, fire, blast, gas, row, horsemen, sign, shot, scene.`);
-  });
+  };
+  text.split(/\r?\n/).forEach(read);
   for (const s of F.scenes) { s.from = Math.min(...s.shots.map(x => x.from)); s.to = Math.max(...s.shots.map(x => x.to)); if (!s.shots.length) bad(s.line, `scene ${s.name} has no shot`); for (const x of s.shots) for (const l of x.lines) s.lines.push(l); }
   const S = [...F.shots].sort((a, b) => a.from - b.from); F.shots = S; for (let i = 1; i < S.length; i++) if (Math.abs(S[i].from - S[i - 1].to) > .02) bad(S[i].line, `shot ${S[i].n} begins at ${S[i].from}, but shot ${S[i - 1].n} ends at ${S[i - 1].to}: no gap and no overlap, please`);
   F.end = S.length ? S.at(-1).to : 0; return F;

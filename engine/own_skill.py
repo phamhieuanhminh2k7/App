@@ -7,6 +7,7 @@
 import os, re, sys, json, glob, time, shutil, datetime, copy, concurrent.futures
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import places, safe, hands, structure, programs, flow_skill as FS
+OFF = os.environ.get("SKILLS_UPDATE") != "on"                                   # the owner, 2 January 2027: "Remove the self updating function temporarily." Nothing starts after a video or a note, and the page says so; to bring it back: OFF = False. Its check turns it on for itself
 LIMIT, FILE, PROGRAM, SIDE = 10_000, "skill.json", "work.py", 3                 # letters of its own part; how many agents write at the same time
 SHOWN, SHORT = 42_000, 11_000                                                  # letters of the steps it is shown: of this video, and of the one before
 MARK = re.compile(r"^===[ \t]*(person|skill|changed)[ \t]*===[ \t]*$", re.M)
@@ -114,7 +115,7 @@ def ran(job):
     try: r = programs.run([sys.executable.replace("pythonw.exe", "python.exe"), p, q], 3600, "its program", cwd=d, env=env(run, a, d)); code, said = r.returncode, ((r.stdout or "") + ("\n" + r.stderr if r.returncode else "")).strip()[-4000:]
     except (programs.TooLong, OSError) as e: code, said = 1, str(e)
     finally:
-        job.spend(hands.paid(d), "google_voice"); hands.asked(run, job.agent["id"])
+        hands.pays(job, d); hands.asked(run, job.agent["id"])
     f = safe.read_json(q)["answer"]; return (open(f, encoding="utf-8", errors="replace").read() if code == 0 and os.path.isfile(f) else None), said or ("It said nothing." if code else "It gave no answer.")
 def told(project, aid):
     """what it is given at the beginning of its work: its own part, or, as long as there is none, its notes"""
@@ -125,7 +126,7 @@ def told(project, aid):
 # ---------- after the video: the box Update ----------
 def due(run):
     """the agents that worked in this video and whose skill does not know it yet -> [agent id]"""
-    if not getattr(run, "A", None) or structure.UPDATE not in run.A or run.r["state"] != "finished": return []
+    if OFF or not getattr(run, "A", None) or structure.UPDATE not in run.A or run.r["state"] != "finished": return []
     L = run.r.get("learnt") or {}; none = lambda aid: not kept(run.d.get("skill") or "", aid)["now"]      # a video from before this was built counts only for an agent that has no part of its own yet
     when = lambda aid: max([s.get("worked") or (1 if s.get("ran") and s["credits"] > 0 and none(aid) else 0) for k, s in run.S.items() if k.rsplit(".", 1)[0] == aid], default=0)
     return [a["id"] for a in run.skill["agents"] if hands.of(a) and not a.get("rests") and when(a["id"]) > (L.get(a["id"]) or 0)]

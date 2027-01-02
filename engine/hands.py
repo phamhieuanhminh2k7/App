@@ -24,11 +24,15 @@ def flags(own=()):
     return ["--tools", "default", "--allowedTools", ",".join([BUILT_IN, *("mcp__editor__" + t for t in own or OWN)]), "--disallowedTools", ",".join([NEVER, *closed()]), "--setting-sources", "", "--disable-slash-commands"]
 SPENT = "spent.txt"                                                               # what a voice cost that a program of an agent asked for (engine/hand_tools.py)
 def paid(folder):
-    """the dollars noted there since the last time; the note is taken away"""
-    f = os.path.join(folder, SPENT)
-    if not os.path.isfile(f): return 0.0
-    with open(f, encoding="utf-8") as h: L = h.read().split()
-    os.remove(f); return sum(float(x) for x in L)
+    """the dollars noted there since the last time -> {who is paid: dollars}; the note is taken away. A line: the dollars, and the model when its program asked one (engine/small.py); without a name it was a voice"""
+    f, by = os.path.join(folder, SPENT), {}
+    if not os.path.isfile(f): return by
+    with open(f, encoding="utf-8") as h: L = [l.split() for l in h if l.strip()]
+    for l in L: k = l[1] if len(l) > 1 else "google_voice"; by[k] = by.get(k, 0) + float(l[0])
+    os.remove(f); return by
+def pays(job, folder):
+    """the step pays what its program spent; what each model cost stands on its card"""
+    by = paid(folder); [job.spend(d, k) for k, d in by.items()]; job.split({k: d for k, d in by.items() if k != "google_voice"})
 ASKED = threading.Lock()
 def asked(run, aid):
     """what this agent asked Astra since the last time, and what it answered, comes into the video's talk (engine/astra.py)"""
