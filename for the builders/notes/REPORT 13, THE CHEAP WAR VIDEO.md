@@ -53,3 +53,41 @@ Structure and agents are the same. Each agent's own program does the work with c
 ## The rehearsal (Cannae, 1:03, in a copy of the app, through the whole workflow)
 Without what the failed starts cost: about **0.83 dollars** (script .198, voices .101, Assignments .247, people .005, scenes .264 with Sonnet's repair, sounds .011, words 0, reviewer .005). With Opus's repair it would have been about 1.1. Every word is understood by the listener in the finished mix; loudness -14.3, peak -1.0. It lies in `D:\App data\Trying out\cheap data`.
 Faults found by it and repaired in the app: a program that breaks woke the expensive agent (now `exit 3` stops the step); a hairline of the next letter on signs; a half hidden face counted as seen; "one invader" became "1 invader".
+
+Round 1 cost about 10 to 11 dollars (added up by hand, not exact) of the 30.
+
+## Round 2: Stamford Bridge 1066 (`War short 6 - Stamford Bridge 1066`, 58.9 seconds, 34 scenes)
+**Stopped by the cap of 1 hour (60:04) at the very last step**, code putting the finished pieces together (about a minute, free). Everything else is done and kept. It waits for his yes.
+| Part | Dollars | Minutes |
+|---|---|---|
+| Script (Opus, facts by Haiku) | .21 | 1:45 |
+| Voices | .12 | 8:20 |
+| Assignments (Sonnet) | .25 | 2:35 |
+| People (Haiku) | .004 | 0:35 |
+| Scenes (3 scripts by Haiku .15, repair by Opus .54) | .69 | 34 (scripts 7, cameras of three scripts 13, repair 3, cameras again 4, filming 6) |
+| Words | 0 | 0:20 |
+| Sounds | .01 | 1:45 |
+| Workflow reviewer | .005 | 0:35 |
+| **What the way costs** | **1.28** | |
+| The expensive Voices agent, woken by Claude's own press on "again" | 1.66 | 1:30 |
+| **Spent on this video** | **2.94** | 60 |
+
+So the actual spending is over the 2 dollars he set; the way itself is under it. About 6 minutes went into the faults below.
+
+**Faults found and repaired on the way**
+- The writer writes ".8", the code read 8 seconds: every wait became 2.2 s and the film 76 s long. Now 58.9. (The rehearsal had it too.)
+- "Again" on an agent whose program does the whole work woke the expensive agent. Now the program does it itself and asks its questions anew (`ANEW`, `engine/own_skill.py`, `onepass/agents.py`).
+- People: a word the wardrobe does not know broke the order; a person written without "=" got lost. Code takes both, and stops when a person is missing.
+- Words: a height for seconds in which no word begins ended the program with a question. Left out now.
+- By hand, not by the program: two Norwegians, Eirik and Torvald had mail sleeves in a film about men without armour (new figures), and the white flag got its raven.
+
+**Against Agincourt** (stills side by side; nobody has heard or seen it move, every word is understood by the listener): story, masses, faces in the speech, duel on the bridge and light are on its level. **Below it are five places**: 7 to 9 s (the sign covers the king's face), 26.5 to 28.5 s (the flag is handed over behind the boy's back), 40.3 to 41.1 s (the man with the spear under the bridge is not seen), 50.8 to 53.2 s (a house roof with men on it in the middle), 56 to 58.9 s (the last picture is half hidden by a block). So "at least as good" is NOT reached yet.
+
+**New and usable again**: the Norwegians and the English of 1066 (`Code/characters/cast`), the raven flag, the programs.
+
+**Open**
+- Time: three scripts and their cameras take 20 of the 60 minutes. Two scripts, or cameras measured with fewer men, would save about 5.
+- "Voices later" is not known to the new Voices program: it would record at once. His stop of 1 January has to be built in before such a video.
+- The new Sound program writes a line that is not clear enough into its log and hands the work over all the same.
+- Nothing stops a sign from covering a face, and nothing notices armour where the story says there is none.
+
