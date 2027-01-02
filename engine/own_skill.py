@@ -111,9 +111,10 @@ STOPS = 3      # the exit code with which a program says: stop here, do not call
 def ran(job):
     """code runs the agent's program in its place -> (its answer or None, what it said)"""
     run, a = job.run, job.agent; p = program(run.d.get("skill") or "", a["id"])
-    if job.mode or job.again or job.missing or getattr(job, "goes_on", None) or not os.path.isfile(p): return None
+    if job.mode or job.missing or getattr(job, "goes_on", None) or not os.path.isfile(p): return None
+    if job.again and "ANEW" not in open(p, encoding="utf-8", errors="replace").read(): return None      # asked once more: a program that says how it begins anew (ANEW=1) does it; any other leaves it to the agent
     q = order(run, a, job.n, job.used, "program"); d = os.path.dirname(q); job.tell("Its program works, no model"); hands.paid(d)
-    try: r = programs.run([sys.executable.replace("pythonw.exe", "python.exe"), p, q], 3600, "its program", cwd=d, env=env(run, a, d)); code, said = r.returncode, ((r.stdout or "") + ("\n" + r.stderr if r.returncode else "")).strip()[-4000:]
+    try: r = programs.run([sys.executable.replace("pythonw.exe", "python.exe"), p, q], 3600, "its program", cwd=d, env={**env(run, a, d), **({"ANEW": "1"} if job.again else {})}); code, said = r.returncode, ((r.stdout or "") + ("\n" + r.stderr if r.returncode else "")).strip()[-4000:]
     except (programs.TooLong, OSError) as e: code, said = 1, str(e)
     finally:
         hands.pays(job, d); hands.asked(run, job.agent["id"])
