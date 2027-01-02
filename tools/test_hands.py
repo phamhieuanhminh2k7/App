@@ -161,4 +161,13 @@ RUN = r; d_ = hands.folder(RUN, "maker"); astra.note(d_, "Is it night?", ["a.mp4
 A.work, A.info, A.settings = T, None, types.SimpleNamespace(d={"agent_model": "opus"}); CH = FL.chat(P, None, None); astra.note(CH.work, "Which map?", [], "The desert one."); FL.tool("asked", {}, "FlowSkill " + json.dumps([P, "main", ""])); FL.tool("asked", {}, "FlowSkill " + json.dumps([P, "main", ""])); A_ = [x for x in CH.lines() if x["who"] == "Astra"]; t("what the project's chat asks stands in its talk once", len(A_) == 1 and "The desert one." in A_[0]["text"], A_)
 t("agents and the chat have the tool", "ask_astra" in hands.OWN and "ask_astra" in PC.TOOLS and "ask_astra" in HT.NAMES)
 os.environ["VOICE_STANDIN"] = "limit"; v1, v2 = (HT.do("voice", {"text": "Hello there", "voice": "Puck", **m})["content"][0]["text"] for m in ({}, {"model": "flash lite"})); t("at the daily limit of one voice model it is told to take the other", 'model: "flash lite"' in v1 and 'model: "flash"' in v2, (v1, v2)); t("the two models it may take are Flash and Flash Lite", voice.Google.MODELS[:2] == ["gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"])
+# ---------- one short question to a model, only from an agent's own program ----------
+import small
+class W_:
+    def __init__(self, name, d, *a): self.d, self.worth, self.use = d, .004, {"out": 5}; W_.got = d
+    def ask(self, text, P): return "ANSWER to " + text
+    def close(self): pass
+K_, crew.Worker = crew.Worker, W_; os.environ.pop("HANDS_SPENT", None); no = HT.do("ask_model", {"text": "x"}); f = os.path.join(T, "spent here.txt"); os.environ["HANDS_SPENT"] = f; yes = HT.do("ask_model", {"text": "x", "system": "s", "model": "haiku"}); wrong = HT.do("ask_model", {"text": "x", "model": "gpt"}); os.environ.pop("HANDS_SPENT"); crew.Worker = K_
+t("an agent's program may ask a model one short question: no tools, one turn, and what it cost is written down with its model", "ANSWER to x" in yes["content"][0]["text"] and W_.got["tools"] == [] and W_.got["turns"] == 1 and open(f).read().split() == ["0.004", "haiku"], (yes, W_.got))
+t("  ... nobody else may, and only models the app uses", bool(no.get("isError")) and bool(wrong.get("isError")) and "ask_model" not in hands.OWN, (no, wrong))
 print(f"{good} good, {bad} bad", flush=True); os._exit(1 if bad else 0)
