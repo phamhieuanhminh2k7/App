@@ -17,6 +17,7 @@ TAGS = {'cap': 'hat or helmet: on; off with a bare head', 'bare': 'hair: on only
 KEYS = dict(rank='private and ' + ' '.join(sorted({r for d in N.U.values() for r in d['ranks']})), face=' '.join(N.LOOK), beard=' '.join(N.BEARDS), style='hair: ' + ' '.join(N.STYLES), hair=' '.join(N.HAIR), skin=' '.join(N.SKIN), eyes=' '.join(N.EYES), hat='none ' + ' '.join(dress.HAT), state='clean muddy', size='.9 to 1.1',
             coat='a colour', facing='a colour (collar, cuffs)', legs='a colour', hat_colour='a colour', gloves='a colour', scarf='a colour', cloak='a colour', sash='a colour', plume='a colour', name='"Captain Weber"', like='1 to 6: dressed as that man of the line', side='german, union ..', seed='a number', men='how many', people=' '.join(N.P), weapon='a thing')
 KEYS['in'] = 'the unit whose folder he goes to'
+KEYS['chest'] = 'bare (no shirt, no armour: skin from the belt up)'
 
 
 class Wrong(Exception): pass
@@ -83,6 +84,7 @@ def wear(uni, i, seed, o):
         if k in o: c = col(o[k], {}, 'The colour'); sp[q] = re.sub(r'#\w{6}', c, sp[q], count=1) if q in ('coat', 'legs') and '#' in sp.get(q, '') else c
     for k in ('cloak', 'sash'):
         if k in o: sp['gear'] = {**sp.get('gear', {}), k: col(o[k], {}, 'The colour')}
+    if 'chest' in o: pick(o['chest'], {'bare': 1}, 'The chest'); [sp.pop(k, None) for k in ('over', 'over_skirt', 'shoulder', 'emblem', 'facing', 'sleeve', 'under', 'plate', 'breast')]; sp.update(cut='bare', coat='bare SKIN', sleeves='none', low=8.5, extra=[x for x in sp.get('extra') or [] if x != 'pelt'])
     if sp.get('plate') and sp.get('hat') == 'none': sp['hat'] = None
     pick(o.get('state', 'clean'), {'clean': 1, 'muddy': 1}, 'The state'); return {k: v.replace('SKIN', sp['skin']) if isinstance(v, str) else v for k, v in sp.items()}
 
