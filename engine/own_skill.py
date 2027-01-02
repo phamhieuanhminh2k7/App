@@ -107,6 +107,7 @@ def order(run, a, n, used, name):
 def env(run, a, d):
     """for its calls of the app's tools; what a voice costs is written down in the folder and paid by the step"""
     return {"HANDS": json.dumps({"project": run.d.get("skill"), "video": run.name, "folder": d}, ensure_ascii=False), "HANDS_SPENT": os.path.join(d, hands.SPENT), "PYTHONUTF8": "1", "PATH": os.path.dirname(sys.executable) + os.pathsep + os.environ.get("PATH", "")}
+STOPS = 3      # the exit code with which a program says: stop here, do not call the model in my place
 def ran(job):
     """code runs the agent's program in its place -> (its answer or None, what it said)"""
     run, a = job.run, job.agent; p = program(run.d.get("skill") or "", a["id"])
@@ -116,6 +117,8 @@ def ran(job):
     except (programs.TooLong, OSError) as e: code, said = 1, str(e)
     finally:
         hands.pays(job, d); hands.asked(run, job.agent["id"])
+    if code == STOPS:                                              # a program that is the whole agent and broke: the step stops with its words. Waking the model for the whole work would cost a hundred times as much (2 January 2027)
+        import flow; raise flow.Broke("Its program could not finish: "+(said.splitlines() or ["no reason given"])[-1][:400]+" Press Go on to let it try again; what it has paid for is kept.", final=True)
     f = safe.read_json(q)["answer"]; return (open(f, encoding="utf-8", errors="replace").read() if code == 0 and os.path.isfile(f) else None), said or ("It said nothing." if code else "It gave no answer.")
 def told(project, aid):
     """what it is given at the beginning of its work: its own part, or, as long as there is none, its notes"""
