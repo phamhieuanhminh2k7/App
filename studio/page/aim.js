@@ -25,6 +25,8 @@ export async function aim({ film, frame, onScreen, S, shots, all, log = () => {}
           if (me && !film.F.who[h.name]?.voice && q && star && p[2] > 0) { const big = q.n / N; if (big > .2) v -= 4 * (big - .2); } if (!me && q && p[2] > 0) { const big = q.n / N; if (big > .12) v -= 3.2 * (big - .12) * (sp ? .4 : 1) * 3; }
           if (!q) { v -= w * 1.6; continue; } const full_ = px * px, seen = clamp(q.f / Math.max(4, full_ * .62)), x = p[0], y = p[1], half = share * r.h / r.w * .5;
           v += w * 2.1 * Math.min(1, seen * 1.25);                                   // his face, free
+          if (me && seen < .2 && q.n / N > .1) v -= w * (.7 + 2.5 * (q.n / N));                                 // he is large in the picture, and it is his back
+          if (me && !S.world.open(f.p, [n.eye[0], n.eye[1] - .75, n.eye[2]])) v -= 1;                                // a floor, a wall or a heap hides him below the face
           v -= w * 2.4 * clamp((.10 + half * .8 - x) * 5) + w * 2.4 * clamp((x + half * .8 - .90) * 5);      // whole, not at the edge
           v -= w * 2.6 * clamp((y + share * .5 - .545) * 7) + w * 1.5 * clamp((.17 - y + share * .3) * 5);      // above the words, under the sign
           v -= w * 2 * clamp((share - .27) * 6); if (share < .035) v -= w * .5;
